@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atlas · AI 研究者注意力图谱</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="titlebar">
+  <div class="brand">Atlas <span class="brand-zh">· 观</span></div>
+  <button class="search" id="openSwitcher" title="快速切换 (⌘K)">
+    <span>搜索研究者、主题、信号…</span><kbd>⌘K</kbd>
+  </button>
+  <div class="titlebar-right">
+    <span class="snapshot" id="snapshotLabel"></span>
+    <button class="icon-btn" id="themeToggle" title="切换明暗">◐</button>
+  </div>
+</header>
+
+<main class="workspace" id="workspace">
+  <!-- Left: vault explorer -->
+  <aside class="sidebar left" id="leftSidebar">
+    <div class="pane-head">库</div>
+    <div class="tree" id="tree"></div>
+  </aside>
+  <div class="splitter" data-side="left"></div>
+
+  <!-- Center: tabs (graph + notes) -->
+  <section class="center">
+    <nav class="tabs" id="tabs"></nav>
+    <div class="view" id="graphView">
+      <canvas id="graph"></canvas>
+      <div class="graph-legend" id="legend"></div>
+      <details class="graph-settings" open>
+        <summary>图谱设置</summary>
+        <div class="gs-group">
+          <div class="gs-title">显示</div>
+          <label><input type="checkbox" id="fResearchers" checked> 研究者</label>
+          <label><input type="checkbox" id="fTopics" checked> 主题</label>
+          <label><input type="checkbox" id="fSignals" checked> 信号</label>
+          <label><input type="checkbox" id="fMentions" checked> 研究者互动</label>
+          <label><input type="checkbox" id="fLabels" checked> 常显标签</label>
+          <label><input type="checkbox" id="fOrphans"> 孤立节点</label>
+        </div>
+        <div class="gs-group">
+          <div class="gs-title">连线阈值：主题占其注意力 ≥ <span id="thrVal"></span></div>
+          <input type="range" id="threshold" min="0.05" max="0.5" step="0.01" value="0.12">
+        </div>
+        <div class="gs-group">
+          <div class="gs-title">只看变化</div>
+          <label><input type="checkbox" id="fDelta"> 高亮相对基线上升的连线</label>
+        </div>
+      </details>
+      <div class="graph-hint" id="hint">悬停看邻居 · 单击选中 · 双击打开笔记 · 拖动节点 · 滚轮缩放 · F 适配视图 · ⌥←/→ 切换日期</div>
+    </div>
+    <div class="view note-view hidden" id="noteView"></div>
+
+    <footer class="timeline" id="timeline">
+      <button class="icon-btn" id="play" title="回放">▶</button>
+      <div class="track-wrap">
+        <div class="track-signals" id="trackSignals"></div>
+        <input type="range" id="dateSlider" min="0" max="0" value="0">
+      </div>
+      <div class="date-label" id="dateLabel"></div>
+    </footer>
+  </section>
+
+  <div class="splitter" data-side="right"></div>
+  <!-- Right: context of the active node -->
+  <aside class="sidebar right" id="rightSidebar">
+    <div class="pane-head">局部图谱</div>
+    <canvas id="localGraph" height="220"></canvas>
+    <div class="pane-head">属性</div>
+    <div id="props" class="props"></div>
+    <div class="pane-head">反向链接 <span id="blCount" class="muted"></span></div>
+    <div id="backlinks" class="backlinks"></div>
+  </aside>
+</main>
+
+<div class="switcher hidden" id="switcher">
+  <div class="switcher-box">
+    <input id="switcherInput" placeholder="输入名字、主题、信号…" autocomplete="off">
+    <ul id="switcherList"></ul>
+    <div class="switcher-foot">↑↓ 选择 · ↵ 打开 · esc 关闭</div>
+  </div>
+</div>
+
+<script src="vendor/d3.min.js"></script>
+<script src="data/atlas.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
