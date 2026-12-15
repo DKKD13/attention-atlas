@@ -64,7 +64,8 @@
   const S = {
     dateIdx: DATES.length - 1,
     tabs: [],           // note ids open as tabs
-    active: "graph",    // "graph" or a note id
+    active: "inbox",    // "inbox" | "graph" | a note id
+    back: [], fwd: [],  // exploration trail (like a browser / ResearchRabbit's rabbit-hole)
     selected: null,     // node id highlighted in graph / right pane
     hover: null,
     thr: 0.12,
@@ -481,7 +482,8 @@
   }
 
   // ---------- right sidebar: local graph, properties, backlinks ----------
-  function focusId() { return S.active !== "graph" ? S.active : S.selected; }
+  const isNote = (id) => id !== "graph" && id !== "inbox";
+  function focusId() { return isNote(S.active) ? S.active : S.selected; }
 
   function backlinksOf(id) {
     const info = nodeInfo(id);
@@ -532,7 +534,7 @@
     } else {
       p += row("日期", info.obj.as_of) + row("分数", info.obj.score) + row("证据", info.obj.evidence.length + " 条");
     }
-    if (S.active === "graph") p += `<div class="row"><span></span><a class="wikilink" data-open="${esc(id)}">打开笔记</a></div>`;
+    if (!isNote(S.active)) p += `<div class="row"><span></span><a class="wikilink" data-open="${esc(id)}">打开笔记</a></div>`;
     props.innerHTML = p;
     const links = backlinksOf(id);
     $("#blCount").textContent = links.length || "";
@@ -579,7 +581,7 @@
     const r = lc.getBoundingClientRect();
     const x = ev.clientX - r.left, y = ev.clientY - r.top;
     const n = localNodes.find((n) => Math.hypot(n.x - x, n.y - y) < n.r + 6);
-    if (n) (S.active === "graph" ? select(n.id) : openNote(n.id));
+    if (n) (!isNote(S.active) ? select(n.id) : openNote(n.id));
   });
 
   // ---------- vault tree ----------
@@ -608,33 +610,153 @@
     $("#tree").dataset.init = "1";
   }
 
+
+  // ---------- inbox: signals as a triage queue + topic radar ----------
+  // Pattern borrowed from Feedly's Emerging Trends table (growth / size labels, sparkline,
+  // evidence on demand) and from alert triage tools: each signal gets a verdict, which is
+  // exactly the labelled set the tracker needs for its false-positive / false-negative review.
+  const JKEY = "atlas-judgements-v1";
+  let JUDGE = {};
+  try { JUDGE = JSON.parse(localStorage.getItem(JKEY) || "{}"); } catch { JUDGE = {}; }
+  const VERDICT = { tp: "真信号", fp: "误报", unsure: "待核实" };
+  function judge(sid, v) {
+    if (JUDGE[sid]?.v === v) delete JUDGE[sid];
+    else JUDGE[sid] = { v, at: new Date().toISOString() };
+    try { localStorage.setItem(JKEY, JSON.stringify(JUDGE)); } catch {}
+    renderTabs();
+    const st = $("#inboxView").scrollTop; renderInbox(); $("#inboxView").scrollTop = st;
+  }
+  async function copyJudgements() {
+    const out = A.signals.filter((s) => JUDGE[s.signal_id]).map((s) => ({ signal_id: s.signal_id, verdict: JUDGE[s.signal_id].v, judged_at: JUDGE[s.signal_id].at }));
+    try { await navigator.clipboard.writeText(JSON.stringify(out, null, 2)); $("#copyJudge").textContent = `已复制 ${out.length} 条`; }
+    catch { $("#copyJudge").textContent = "复制失败"; }
+  }
+
+  function spark(values, mark, w = 120, h = 26) {
+    const max = Math.max(...values, 1e-9);
+    const x = (i) => (i / (values.length - 1)) * (w - 2) + 1;
+    const y = (v) => h - 2 - (v / max) * (h - 4);
+    const pts = values.map((v, i) => `${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(" ");
+    const m = mark >= 0 ? `<line x1="${x(mark)}" x2="${x(mark)}" y1="0" y2="${h}" stroke="var(--amber)" stroke-dasharray="2 2"/>` : "";
+    const c = S.dateIdx;
+    return `<svg class="spark" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">${m}<line x1="${x(c)}" x2="${x(c)}" y1="0" y2="${h}" stroke="var(--faint)"/><polyline points="${pts}" fill="none" stroke="var(--accent)" stroke-width="1.5"/></svg>`;
+  }
+  // how many researchers have this topic as >= thr of their attention, per snapshot
+  const topicSeries = (tp) => DATES.map((d) => Object.values(ATT[d]).filter((m) => (m[tp]?.p || 0) >= S.thr).length);
+  const shareSeries = (rid, tp) => DATES.map((d) => ATT[d][rid]?.[tp]?.p || 0);
+
+  function growthLabel(series, i) {
+    // last 7 snapshots vs the 21 before them (both ending at the current date)
+    const avg = (a) => (a.length ? a.reduce((x, y) => x + y, 0) / a.length : 0);
+    const recent = avg(series.slice(Math.max(0, i - 6), i + 1));
+    const base = avg(series.slice(Math.max(0, i - 27), Math.max(0, i - 6)));
+    const g = base > 0 ? recent / base - 1 : recent > 0 ? Infinity : 0;
+    if (g === Infinity || g >= 1) return ["爆发", "g-hot", g];
+    if (g >= 0.25) return ["上升", "g-up", g];
+    if (g <= -0.25) return ["降温", "g-down", g];
+    return ["平稳", "g-flat", g];
+  }
+  const sizeLabel = (n) => (n >= 7 ? "主流" : n >= 3 ? "成形" : n >= 1 ? "小众" : "—");
+  const pct = (g) => (g === Infinity ? "新出现" : `${g >= 0 ? "+" : ""}${Math.round(g * 100)}%`);
+
+  function renderInbox() {
+    const d = date();
+    const sigs = A.signals.slice().sort((a, b) => b.as_of.localeCompare(a.as_of) || b.score - a.score);
+    const counts = { tp: 0, fp: 0, unsure: 0 };
+    for (const s of sigs) if (JUDGE[s.signal_id]) counts[JUDGE[s.signal_id].v]++;
+    const open = sigs.length - counts.tp - counts.fp - counts.unsure;
+    const maxScore = Math.max(...sigs.map((s) => s.score));
+    const rows = sigs.map((s) => {
+      const j = JUDGE[s.signal_id]?.v;
+      const series = s.researcher_id ? shareSeries(s.researcher_id, s.topic) : topicSeries(s.topic);
+      const future = s.as_of > d;
+      const btn = (v, label) => `<button class="vbtn ${j === v ? "on " + v : ""}" data-judge="${v}" data-sid="${esc(s.signal_id)}">${label}</button>`;
+      const ev = s.evidence.map((e) => `<div class="ev"><span class="muted">${esc(e.date)} · ${KIND[e.kind] || e.kind} ·</span> ${link("r:" + e.researcher)} <a href="${esc(e.url)}" target="_blank" rel="noopener">原文 ↗</a><div>${esc(unesc(e.snippet))}</div></div>`).join("");
+      return `
+        <div class="sig-row ${j ? "judged" : ""} ${future ? "future" : ""}" data-expand="${esc(s.signal_id)}">
+          <div class="sig-date">${s.as_of.slice(5)}</div>
+          <div class="sig-main">
+            <div class="sig-type">◆ ${SIGNAL_TYPE[s.type] || s.type}${future ? ' <span class="muted">· 晚于当前日期</span>' : ""}</div>
+            ${link("s:" + s.signal_id, s.title)}
+            <div class="sig-why">${esc(s.why)}</div>
+          </div>
+          <div class="sig-spark" title="${s.researcher_id ? "该主题占其注意力比例" : "关注该主题的人数"}；琥珀线 = 触发日">${spark(series, DATES.indexOf(s.as_of))}</div>
+          <div class="sig-score"><div class="bar"><div class="now" style="width:${(s.score / maxScore) * 100}%"></div></div><span class="muted">${s.score} · 证据 ${s.evidence.length}</span></div>
+          <div class="sig-verdict">${btn("tp", "真")}${btn("fp", "误报")}${btn("unsure", "?")}</div>
+        </div>
+        <div class="sig-ev hidden" id="ev-${esc(s.signal_id)}">${ev}${s.next_action ? `<div class="callout ok"><div class="c-title">下一步核实</div>${esc(s.next_action)}</div>` : ""}</div>`;
+    }).join("");
+
+    const radar = A.topics.map((t) => {
+      const ser = topicSeries(t.id);
+      const [label, cls, g] = growthLabel(ser, S.dateIdx);
+      return { t, ser, label, cls, g, n: ser[S.dateIdx] };
+    }).sort((a, b) => (b.g === a.g ? b.n - a.n : (b.g === Infinity ? 1e9 : b.g) - (a.g === Infinity ? 1e9 : a.g)));
+    const radarRows = radar.map((r) => `
+      <div class="rd-row">
+        <div>${link("t:" + r.t.id, r.t.label)}</div>
+        <div>${spark(r.ser, -1, 140, 24)}</div>
+        <div><span class="glabel ${r.cls}">${r.label}</span> <span class="muted mono">${pct(r.g)}</span></div>
+        <div><span class="mono">${r.n}</span> <span class="muted">人 · ${sizeLabel(r.n)}</span></div>
+      </div>`).join("");
+
+    $("#inboxView").innerHTML = `
+      <article class="note wide">
+        <h1>信号收件箱</h1>
+        <div class="subtitle">截至 ${d} · ${sigs.length} 个信号 · 待判定 ${open} · 真信号 ${counts.tp} · 误报 ${counts.fp} · 待核实 ${counts.unsure}
+          <button class="icon-btn" id="copyJudge" title="复制判定结果（JSON），可回写 tracker 做误报分析">复制判定 JSON</button></div>
+        <div class="sig-list">${rows}</div>
+        <p class="muted small">点一行展开证据原文。判定只保存在这台浏览器里，用「复制判定 JSON」带走。</p>
+        <h2>主题雷达 <span class="muted">（最近 7 天 vs 之前 21 天的关注人数；人数 = 该主题占其注意力 ≥ ${Math.round(S.thr * 100)}%）</span></h2>
+        <div class="rd-head"><span>主题</span><span>关注人数走势</span><span>变化</span><span>当前规模</span></div>
+        <div class="radar">${radarRows}</div>
+      </article>`;
+  }
+
   // ---------- tabs ----------
   function openNote(id) {
     if (!nodeInfo(id)) return;
     if (!S.tabs.includes(id)) { S.tabs.push(id); if (S.tabs.length > 8) S.tabs.shift(); }
+    go(id);
+  }
+  // every view change goes through go() so ← / → can retrace the path
+  function go(id, { record = true } = {}) {
+    if (record && id !== S.active) { S.back.push(S.active); S.fwd = []; }
+    if (isNote(id) && !S.tabs.includes(id)) { S.tabs.push(id); if (S.tabs.length > 8) S.tabs.shift(); }
     S.active = id;
-    S.selected = id;
+    if (isNote(id)) S.selected = id;
     renderAll();
     $("#noteView").scrollTop = 0;
+  }
+  function step(dir) {
+    const from = dir < 0 ? S.back : S.fwd, to = dir < 0 ? S.fwd : S.back;
+    while (from.length) {
+      const id = from.pop();
+      if (!isNote(id) || nodeInfo(id)) { to.push(S.active); go(id, { record: false }); return; }
+    }
   }
   function closeTab(id) {
     const i = S.tabs.indexOf(id);
     S.tabs.splice(i, 1);
     if (S.active === id) S.active = S.tabs[Math.max(0, i - 1)] || "graph";
+    S.back = S.back.filter((x) => x !== id); S.fwd = S.fwd.filter((x) => x !== id);
     renderAll();
   }
   function renderTabs() {
     const tab = (id, title, closable) =>
       `<div class="tab ${S.active === id ? "active" : ""}" data-tab="${esc(id)}"><span class="t-title">${esc(title)}</span>${closable ? `<span class="x" data-close="${esc(id)}">✕</span>` : ""}</div>`;
-    $("#tabs").innerHTML = tab("graph", "◎ 图谱", false) + S.tabs.map((id) => tab(id, nodeInfo(id)?.title || id, true)).join("");
+    const nav = `<span class="tab-nav"><button class="icon-btn" data-step="-1" ${S.back.length ? "" : "disabled"} title="后退 (⌥[)">←</button><button class="icon-btn" data-step="1" ${S.fwd.length ? "" : "disabled"} title="前进 (⌥])">→</button></span>`;
+    const open = A.signals.filter((x) => !JUDGE[x.signal_id]).length;
+    $("#tabs").innerHTML = nav + tab("inbox", `◆ 信号收件箱${open ? " · " + open : ""}`, false) + tab("graph", "◎ 图谱", false) + S.tabs.map((id) => tab(id, nodeInfo(id)?.title || id, true)).join("");
   }
 
   function renderAll() {
     renderTabs();
-    const g = S.active === "graph";
+    const g = S.active === "graph", ib = S.active === "inbox";
     $("#graphView").classList.toggle("hidden", !g);
-    $("#noteView").classList.toggle("hidden", g);
-    if (g) { resize(); } else renderNote();
+    $("#inboxView").classList.toggle("hidden", !ib);
+    $("#noteView").classList.toggle("hidden", g || ib);
+    if (g) resize(); else if (ib) renderInbox(); else renderNote();
     renderSide();
     renderTree();
     writeHash();
@@ -650,8 +772,10 @@
     const fired = A.signals.filter((s) => s.as_of === d);
     $("#dateLabel").textContent = d + (fired.length ? ` ◆${fired.length}` : "");
     if (relayout) applyGraph(0.25);
-    if (S.active !== "graph") {
+    if (isNote(S.active)) {
       const st = $("#noteView").scrollTop; renderNote(); $("#noteView").scrollTop = st;
+    } else if (S.active === "inbox") {
+      const st = $("#inboxView").scrollTop; renderInbox(); $("#inboxView").scrollTop = st;
     }
     renderSide();
     renderTree();
@@ -715,7 +839,10 @@
     if (e.target.tagName === "INPUT") return;
     if (e.key === "ArrowRight" && e.altKey) setDate(S.dateIdx + 1);
     if (e.key === "ArrowLeft" && e.altKey) setDate(S.dateIdx - 1);
-    if (e.key === "g" && !e.metaKey && !e.ctrlKey) { S.active = "graph"; renderAll(); }
+    if (e.key === "g" && !e.metaKey && !e.ctrlKey) go("graph");
+    if (e.key === "i" && !e.metaKey && !e.ctrlKey) go("inbox");
+    if (e.altKey && (e.code === "BracketLeft" || e.key === "[")) step(-1);
+    if (e.altKey && (e.code === "BracketRight" || e.key === "]")) step(1);
     if (e.key === "f" && !e.metaKey && !e.ctrlKey && S.active === "graph") fit();
   });
 
@@ -724,7 +851,14 @@
     const close = e.target.closest("[data-close]");
     if (close) { e.stopPropagation(); closeTab(close.dataset.close); return; }
     const tab = e.target.closest("[data-tab]");
-    if (tab) { S.active = tab.dataset.tab; if (S.active !== "graph") S.selected = S.active; renderAll(); return; }
+    if (tab) { go(tab.dataset.tab); return; }
+    const st = e.target.closest("[data-step]");
+    if (st) { step(+st.dataset.step); return; }
+    const jb = e.target.closest("[data-judge]");
+    if (jb) { judge(jb.dataset.sid, jb.dataset.judge); return; }
+    const ex = e.target.closest("[data-expand]");
+    if (ex && !e.target.closest("a,button")) { const r = $(`#ev-${CSS.escape(ex.dataset.expand)}`); if (r) r.classList.toggle("hidden"); return; }
+    if (e.target.closest("#copyJudge")) { copyJudgements(); return; }
     const sig = e.target.closest("[data-sig]");
     if (sig) { const s = SIG.get(sig.dataset.sig); setDate(DATES.indexOf(s.as_of)); openNote("s:" + s.signal_id); return; }
     const dt = e.target.closest("[data-date]");
@@ -739,7 +873,7 @@
     if (op) {
       e.preventDefault();
       // inside the tree while on the graph tab: select + highlight; elsewhere: open the note
-      if (S.active === "graph" && op.closest("#tree")) select(op.dataset.open);
+      if (!isNote(S.active) && op.closest("#tree")) select(op.dataset.open);
       else openNote(op.dataset.open);
     }
   });
@@ -812,7 +946,8 @@
   applyGraph(1);
   // settle the first layout before showing it, so the page doesn't open on a jumble
   sim.stop(); for (let i = 0; i < 260; i++) sim.tick(); sim.alpha(0.05).restart();
-  if (startNote && nodeInfo(startNote)) openNote(startNote); else renderAll();
+  if (startNote && nodeInfo(startNote)) openNote(startNote);
+  else { if (startNote === "graph" || (!startNote && S.selected)) S.active = "graph"; renderAll(); }
   requestAnimationFrame(() => { resize(); fit(0); });
-  window.__atlas = { S, G: () => G, setDate, openNote, select, fit };
+  window.__atlas = { S, G: () => G, setDate, openNote, select, fit, go };
 })();

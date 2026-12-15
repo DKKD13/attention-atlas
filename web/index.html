@@ -30,7 +30,7 @@
   <!-- Center: tabs (graph + notes) -->
   <section class="center">
     <nav class="tabs" id="tabs"></nav>
-    <div class="view" id="graphView">
+    <div class="view hidden" id="graphView">
       <canvas id="graph"></canvas>
       <div class="graph-legend" id="legend"></div>
       <details class="graph-settings" open>
@@ -55,6 +55,7 @@
       </details>
       <div class="graph-hint" id="hint">悬停看邻居 · 单击选中 · 双击打开笔记 · 拖动节点 · 滚轮缩放 · F 适配视图 · ⌥←/→ 切换日期</div>
     </div>
+    <div class="view note-view" id="inboxView"></div>
     <div class="view note-view hidden" id="noteView"></div>
 
     <footer class="timeline" id="timeline">
