@@ -1,95 +1,41 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-theme="dark">
+<html lang="zh-CN" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Atlas · AI 研究者注意力图谱</title>
-<meta name="claude:search" content="An Obsidian-style knowledge graph of AI researchers, the topics they post and publish about, and alert signals when their attention shifts. Three panes: a vault tree, a force-directed graph with a timeline replay slider, and notes with properties, backlinks and a local graph. Dark and light themes, quick switcher.">
+<title>Atlas · AI 研究者注意力</title>
+<meta name="claude:search" content="A triage desk for AI researchers' shifting attention: a signal inbox with true / false-alarm verdicts and links back to the original posts and papers, an attention-holdings table per researcher (new, adding, trimming, exited), a topic radar with growth labels, and a topic-ring map with timeline replay. Light and dark themes; works in a narrow side pane.">
+<script>try{var t=localStorage.getItem("atlas-theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header class="titlebar">
-  <div class="brand">Atlas <span class="brand-zh">· 观</span></div>
-  <button class="search" id="openSwitcher" title="快速切换 (⌘K)">
-    <span>搜索研究者、主题、信号…</span><kbd>⌘K</kbd>
-  </button>
-  <div class="titlebar-right">
-    <span class="snapshot" id="snapshotLabel"></span>
-    <button class="icon-btn" id="themeToggle" title="切换明暗">◐</button>
+<header class="topbar">
+  <a class="brand" href="#v=signals"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12.5" cy="8.5" r="2.6" style="fill:var(--accent)"/></svg>Atlas<span>观</span></a>
+  <nav class="tabs" aria-label="主导航">
+    <a href="#v=signals" data-tab="signals">信号<span class="badge" id="openCount"></span></a>
+    <a href="#v=people" data-tab="people">研究者</a>
+    <a href="#v=topics" data-tab="topics">主题</a>
+    <a href="#v=map" data-tab="map">图谱</a>
+  </nav>
+  <div class="spacer"></div>
+  <span class="stats-text muted" id="stats"></span>
+  <div class="when" role="group" aria-label="回放日期">
+    <button class="icon-btn" id="prevDay" aria-label="前一个快照"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <span class="label num" id="dateLabel" aria-live="polite"></span>
+    <button class="icon-btn" id="nextDay" aria-label="后一个快照"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
   </div>
+  <button class="icon-btn" id="searchBtn" aria-label="搜索研究者、主题或信号"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M11 11l3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span class="label">搜索</span><kbd>⌘K</kbd></button>
+  <button class="icon-btn" id="themeBtn" aria-label="切换明暗主题"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 2a6 6 0 0 1 0 12z" fill="currentColor"/></svg></button>
 </header>
-
-<main class="workspace" id="workspace">
-  <!-- Left: vault explorer -->
-  <aside class="sidebar left" id="leftSidebar">
-    <div class="pane-head">库</div>
-    <div class="tree" id="tree"></div>
-  </aside>
-  <div class="splitter" data-side="left"></div>
-
-  <!-- Center: tabs (graph + notes) -->
-  <section class="center">
-    <nav class="tabs" id="tabs"></nav>
-    <div class="view hidden" id="graphView">
-      <canvas id="graph"></canvas>
-      <div class="graph-legend" id="legend"></div>
-      <details class="graph-settings" open>
-        <summary>图谱设置</summary>
-        <div class="gs-group">
-          <div class="gs-title">显示</div>
-          <label><input type="checkbox" id="fResearchers" checked> 研究者</label>
-          <label><input type="checkbox" id="fTopics" checked> 主题</label>
-          <label><input type="checkbox" id="fSignals" checked> 信号</label>
-          <label><input type="checkbox" id="fMentions" checked> 研究者互动</label>
-          <label><input type="checkbox" id="fLabels" checked> 常显标签</label>
-          <label><input type="checkbox" id="fOrphans"> 孤立节点</label>
-        </div>
-        <div class="gs-group">
-          <div class="gs-title">连线阈值：主题占其注意力 ≥ <span id="thrVal"></span></div>
-          <input type="range" id="threshold" min="0.05" max="0.5" step="0.01" value="0.12">
-        </div>
-        <div class="gs-group">
-          <div class="gs-title">只看变化</div>
-          <label><input type="checkbox" id="fDelta"> 高亮相对基线上升的连线</label>
-        </div>
-      </details>
-      <div class="graph-hint" id="hint">悬停看邻居 · 单击选中 · 双击打开笔记 · 拖动节点 · 滚轮缩放 · F 适配视图 · ⌥←/→ 切换日期</div>
-    </div>
-    <div class="view note-view" id="inboxView"></div>
-    <div class="view note-view hidden" id="noteView"></div>
-
-    <footer class="timeline" id="timeline">
-      <button class="icon-btn" id="play" title="回放">▶</button>
-      <div class="track-wrap">
-        <div class="track-signals" id="trackSignals"></div>
-        <input type="range" id="dateSlider" min="0" max="0" value="0">
-      </div>
-      <div class="date-label" id="dateLabel"></div>
-    </footer>
-  </section>
-
-  <div class="splitter" data-side="right"></div>
-  <!-- Right: context of the active node -->
-  <aside class="sidebar right" id="rightSidebar">
-    <div class="pane-head">局部图谱</div>
-    <canvas id="localGraph" height="220"></canvas>
-    <div class="pane-head">属性</div>
-    <div id="props" class="props"></div>
-    <div class="pane-head">反向链接 <span id="blCount" class="muted"></span></div>
-    <div id="backlinks" class="backlinks"></div>
-  </aside>
-</main>
-
-<div class="switcher hidden" id="switcher">
-  <div class="switcher-box">
-    <input id="switcherInput" placeholder="输入名字、主题、信号…" autocomplete="off">
-    <ul id="switcherList"></ul>
-    <div class="switcher-foot">↑↓ 选择 · ↵ 打开 · esc 关闭</div>
+<main id="view" tabindex="-1"><p class="empty">正在载入…</p></main>
+<div class="switcher" id="switcher" hidden>
+  <div class="sw-box" role="dialog" aria-modal="true" aria-label="搜索">
+    <label class="sr" for="q">搜索研究者、主题或信号</label>
+    <input id="q" type="search" autocomplete="off" placeholder="搜索研究者、主题或信号">
+    <ul class="sw-list" id="results"></ul>
   </div>
 </div>
-
-<script src="vendor/d3.min.js"></script>
-<script src="data/atlas.js"></script>
+<script src="data/core.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
