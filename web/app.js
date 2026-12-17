@@ -1,193 +1,208 @@
-/* Atlas v0.4: a research terminal over the tracker's attention snapshots, styled like a finance research plugin.
-   Hierarchy: 主题族 → 主题 → 关注对象 → 信号 → 内容 (evidence), with researchers as holders, never as map nodes.
-   Loads up front: data/core.js (window.ATLAS_CORE) and data/notes.js (window.ATLAS_NOTES, the reading notes).
-   Loads lazily: data/items.js (every post and paper) and data/map.js (frozen semantic positions). No dependencies. */
+/* Atlas v0.5: reads the research agent's own graph (people pages, object pages, watchlist, signals, journal).
+   Field names and fixed words follow the agent's 「概念和字段」 (v1, tentative); see docs/FIELDS.md.
+   Atlas judges nothing itself: every state, depth and stance shown here is a word the agent wrote. */
 (() => {
   "use strict";
   const view = document.getElementById("view");
-  const C = window.ATLAS_CORE, NT = window.ATLAS_NOTES;
-  if (!C || !NT) {
-    view.innerHTML = '<p class="empty"><b>数据没有载入</b>缺少 data/core.js 或 data/notes.js，先运行 scripts/export_atlas.py 和 scripts/build_map.py。</p>';
-    return;
-  }
-  const t0 = performance.now();
+  const G = window.ATLAS_GRAPH, M = window.ATLAS_GMAP;
+  if (!G || !M) { view.innerHTML = '<p class="empty"><b>数据没有载入</b>请刷新页面再试一次。</p>'; return; }
+
+  // ---------- helpers ----------
   const $ = (s, el = document) => el.querySelector(s);
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
-  const md = (d) => String(d).slice(5, 10);
-  const sum = (a) => a.reduce((x, y) => x + y, 0);
-  const mean = (a) => (a.length ? sum(a) / a.length : 0);
-  const sgn = (v, digits = 0) => (v > 0 ? "+" : v < 0 ? "−" : "±") + Math.abs(v).toFixed(digits);
   const DAY = 864e5;
   const addDays = (d, n) => new Date(Date.parse(d.slice(0, 10)) + n * DAY).toISOString().slice(0, 10);
-  const fmt = (n) => n.toLocaleString("en-US");
+  const cut = (t, n) => { t = String(t || ""); return t.length > n ? t.slice(0, n) + "…" : t; };
+  const uniq = (a) => [...new Set(a)];
+  const plain = (t) => String(t || "").replace(/\[([^\]]+)\]\([^)\s]+\)/g, "$1").replace(/\*\*|`/g, "");
+
+  // ---------- the agent's fixed words (概念和字段, v1) ----------
+  const DEPTHS = ["顺口一提", "给出看法", "亲自测过", "正在做", "发了论文或代码"];
+  const STATES = ["刚出现", "扩散中", "已成默认", "退潮"];
+  const OUTSIDE = ["未见", "刚开始", "已广泛"];
+  const STC = { 支持: "sup", 质疑: "dbt", 否定: "neg", 探索: "neu", 告知: "neu", 跑题: "off" };
+  const STANCE_KEYS = [["sup", "支持"], ["neu", "探索 / 告知"], ["dbt", "质疑"], ["neg", "否定"], ["none", "没写立场"]];
+  const stCls = (w) => STC[w] || "none";
+  // a small pie per level word: how far along it is (退潮 = dashed empty ring, 未见 = empty ring)
+  const PIE = { 刚出现: 0.25, 扩散中: 0.5, 已成默认: 1, 退潮: 0, 未见: 0, 刚开始: 0.25, 已广泛: 1 };
+  function pie(word) {
+    const f = PIE[word], r = 4.2;
+    if (f === undefined) return "";
+    let fill = "";
+    if (f >= 1) fill = `<circle cx="5" cy="5" r="${r}" fill="currentColor"/>`;
+    else if (f > 0) { const a = f * 2 * Math.PI - Math.PI / 2; fill = `<path d="M5 5L5 ${5 - r}A${r} ${r} 0 ${f > 0.5 ? 1 : 0} 1 ${(5 + r * Math.cos(a)).toFixed(2)} ${(5 + r * Math.sin(a)).toFixed(2)}Z" fill="currentColor"/>`; }
+    return `<svg class="pie" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><circle cx="5" cy="5" r="${r}" fill="none" stroke="currentColor" stroke-width="1.1"${word === "退潮" ? ' stroke-dasharray="1.6 1.4"' : ""}/>${fill}</svg>`;
+  }
+  const PREFIX = { x: "X 帖子", bsky: "Bluesky 帖子", arxiv: "研究者署名的论文", gh: "研究者的 GitHub 仓库", blog: "研究者个人博客", hf: "HF 每日论文榜（只有题名）", lab: "实验室论文（只有题名）", rel: "开源仓库发版", a: "文章：媒体、通讯、实验室博客或分析师", t: "技术博主的拆解文章", h: "研究者的历史帖子（档案）" };
+  const ROLE_TIP = { 做的人: "亲手做技术的人", 拆的人: "亲手把别人的技术拆开看的人", 官方表态: "创始人和高管：只当事件标记，不算研究判断" };
+  const GLOSS = {
+    圈内状态: "整个研究圈对这个对象到了哪一步：刚出现 / 扩散中 / 已成默认 / 退潮。agent 看完全圈的材料后判。",
+    外部世界: "媒体、分析师和市场讲到哪一步：未见 / 刚开始 / 已广泛。只限当前覆盖的来源。",
+    深度: "一个人在这件事上花了多少真实精力：顺口一提 / 给出看法 / 亲自测过 / 正在做 / 发了论文或代码。",
+    立场: "支持 / 质疑 / 否定 / 探索 / 告知 / 跑题。关注不等于看好。",
+    观察清单: "还够不上信号、但值得继续看的事。agent 写明现在到哪、还差什么证据、什么会改变判断。",
+    信号: "读者现在就该去跟进的变化。agent 要写清六件事：是什么、为什么值得看、证据（至少两条一手，原话已核）、全局位置、把握和怎么会错、接下来盯什么。",
+  };
+  const ID_RX = /^(x|bsky|arxiv|gh|blog|hf|lab|rel|a|t|h):/;
+  const idTip = (id) => (PREFIX[id.split(":")[0]] || "来源") + "。编号 " + id + "，和档案里的相同";
 
   // ---------- data ----------
-  const D = C.dates, N = D.length, LAST = N - 1;
-  const R = C.researchers, T = C.topics;
-  const RI = Object.fromEntries(R.map((r, i) => [r.id, i]));
-  const TI = Object.fromEntries(T.map((t, i) => [t.id, i]));
-  const FAM = NT.families, TF = NT.topic_family, TZ = NT.topic_zh, TS = NT.topic_short;
-  const famDot = (fi) => `<i class="fam" style="background:var(--f${fi})"></i>`;
-  const total = (r) => sum(Object.values(r.counts || {}));
-  const ITEMS_TOTAL = sum(R.map(total));
-  const P = C.att.map(([r, t, p, rec, base, n]) => ({ r, t, p, rec, base, n }));
-  const byR = R.map(() => []), byT = T.map(() => []);
-  for (const x of P) { byR[x.r].push(x); byT[x.t].push(x); }
-  const HOLD = 1200; // a researcher holds a topic when it is at least 12% of their attention
-  const holders = T.map((_, ti) => D.map((_, di) => byT[ti].filter((x) => x.p[di] >= HOLD).length));
-  const totP = D.map((_, di) => sum(P.map((x) => x.p[di])) || 1);
-  const tShare = T.map((_, ti) => D.map((_, di) => sum(byT[ti].map((x) => x.p[di])) / totP[di]));
-  const fShare = FAM.map((_, fi) => D.map((_, di) => sum(T.map((_, ti) => (TF[ti] === fi ? tShare[ti][di] : 0)))));
-  const recent7 = (ri, di = LAST) => ((C.recent7 || {})[R[ri].id] || [])[di] || 0;
-  const pairOf = (ri, ti) => byR[ri].find((x) => x.t === ti);
-  const famTopics = FAM.map((_, fi) => T.map((_, ti) => ti).filter((ti) => TF[ti] === fi));
-  const dateIdx = (d) => { const i = D.indexOf(d); if (i >= 0) return i; const j = D.findIndex((x) => x > d); return j < 0 ? LAST : Math.max(0, j - 1); };
-  const actOf = (rc, b) => (b < 20 && rc >= 50 ? "新进" : rc < 10 && b >= 50 ? "退出" : rc - b >= 50 ? "加仓" : rc - b <= -50 ? "减仓" : "持平");
+  const O = G.objects, P = G.people, WL = G.watchlist || [], SG = G.signals || [];
+  const OI = Object.fromEntries(O.map((o, i) => [o.id, i])), PI = Object.fromEntries(P.map((p, i) => [p.id, i]));
+  const FAMS = M.families || [], FAM_OF = O.map((o, i) => (M.fam && M.fam[i] !== undefined ? M.fam[i] : -1));
+  const short = (o) => (o.index && o.index.short) || o.title;
+  const RUN_DATE = ((G.label || "").match(/\d{4}-\d{2}-\d{2}/) || [""])[0];
+  const IS_BOOT = /^boot/.test(G.label || "");
+  const RUN_NAME = IS_BOOT ? "冷启动（打底）" : "逐日运行";
+  const maxDate = (a) => a.filter(Boolean).reduce((m, d) => (d > m ? d : m), "");
+  O.forEach((o, i) => {
+    o.i = i; o.fam = FAM_OF[i];
+    o.last = maxDate(o.timeline.map((t) => t.date));
+    o.watch = WL.map((w, k) => (w.objects.includes(o.id) ? k : -1)).filter((k) => k >= 0);
+    o.sigs = SG.filter((s) => (s.objects || []).includes(o.id));
+    o.counts = { sup: 0, neu: 0, dbt: 0, neg: 0, off: 0, none: 0 };
+    o.timeline.forEach((t) => { o.counts[stCls(t.stances[0])]++; });
+    o.people = [];
+  });
+  P.forEach((p) => {
+    p.objs = uniq(p.attention.flatMap((a) => a.objects || [])).filter((id) => OI[id] !== undefined);
+    p.onTimeline = [];
+  });
+  O.forEach((o) => o.timeline.forEach((t, ti) => (t.people || []).forEach((pid) => { if (PI[pid] !== undefined) P[PI[pid]].onTimeline.push([o.i, ti]); })));
+  P.forEach((p) => uniq([...p.objs, ...p.onTimeline.map(([oi]) => O[oi].id)]).forEach((id) => O[OI[id]].people.push(p.id)));
+  O.forEach((o) => { o.people = uniq(o.people); });
+  const AS_OF = RUN_DATE || maxDate(O.map((o) => o.last));
+  const TL_TOTAL = O.reduce((n, o) => n + o.timeline.length, 0);
 
-  const TYPE = { focus_shift: "注意力转向", topic_convergence: "主题汇聚", new_direction_paper: "新方向论文" };
-  const KIND = { reply: "回复", quote: "引用", tweet: "原创", retweet: "转发", paper: "论文" };
-  const STANCE = { support: ["支持", "↑"], doubt: ["质疑", "?"], neutral: ["中性", "·"], mixed: ["混合", "±"] };
-  const VIEW = { tp: "真信号", fp: "大概率误报", unsure: "待核" };
-  const stanceHtml = (s) => { const x = STANCE[s] || STANCE.neutral; return `<span class="stance"><i aria-hidden="true">${x[1]}</i>立场：${x[0]}</span>`; };
-
-  const SIG = C.signals.map((s) => {
-    const n = NT.signals[s.signal_id] || {};
-    const ri = s.researcher_id != null ? RI[s.researcher_id] : undefined;
-    const ti = TI[s.topic];
-    const di = dateIdx(s.as_of);
-    const whoIds = (n.who || []).filter((id) => RI[id] !== undefined);
-    const o = {
-      id: s.signal_id, date: s.as_of, md: md(s.as_of), di, kind: s.type, type: TYPE[s.type] || s.type, ri, ti,
-      title: s.title, raw: s.why || "", next: s.next_action || "", evRaw: s.evidence || [], score: s.score,
-      object: n.object || s.title, short: n.short || (ti !== undefined ? TS[ti] : s.topic), stance: n.stance || "neutral",
-      reading: n.reading || "", view: n.view || "unsure", viewNote: n.view_note || "", hl: n.hl || [],
-      gates: n.gates || [], ev: n.ev || [], con: n.con || [], whoIds,
-      who: ri !== undefined ? R[ri].name : `${whoIds.length || "多"} 位研究者`, figs: [],
-    };
-    o.pass = o.gates.filter((g) => g[2] === true).length;
-    o.nodata = o.gates.filter((g) => g[2] === null).length;
-    const pr = ri !== undefined && ti !== undefined ? pairOf(ri, ti) : null;
-    if (pr) {
-      const r = Math.round(pr.rec[di] / 10), b = Math.round(pr.base[di] / 10);
-      o.figs = s.type === "new_direction_paper"
-        ? [["近 7 天占比", r + "%"], ["56 天基线", b + "%"], ["证据", "一篇论文"], ["作者", /第一|通讯/.test(o.raw) ? "一作或通讯" : "作者"]]
-        : [["近 7 天占比", r + "%"], ["56 天基线", b + "%"], ["提升", b ? (r / b).toFixed(1) + " 倍" : "新出现"], ["近 7 天相关内容", pr.n[di] + " 条"]];
-    } else if (s.type === "topic_convergence") {
-      const num = (re) => { const m = o.raw.match(re); return m ? m[1] : null; };
-      const k = num(/(\d+)\s*位研究者/), inst = num(/(\d+)\s*个不同机构/), base = num(/平均\s*([\d.]+)\s*位/), pv = num(/p\s*=\s*([\d.eE+-]+)/);
-      o.figs = [["本周投入", (k || "—") + " 人"], ["平时", (base || "—") + " 人/周"], ["机构", (inst || "—") + " 个"], ["显著性", pv ? "p = " + (+pv).toFixed(3) : "—"]];
-    }
-    return o;
-  }).sort((a, b) => b.date.localeCompare(a.date) || b.score - a.score);
-  const SIGI = Object.fromEntries(SIG.map((s) => [s.id, s]));
-  const sigOfTopic = (ti) => SIG.filter((s) => s.ti === ti);
-
-  // verdicts and watchlist stay in this browser (same verdict key and shape as v0.2 / v0.3)
+  // what the user marks in this browser: my picks (我的自选) and verdicts on the agent's signals
   const store = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* private mode: keep in memory */ } };
   const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k) || "null") || d; } catch (e) { return d; } };
-  const JKEY = "atlas-judgements-v1", WKEY = "atlas-watch-v1";
-  const JUDGE = load(JKEY, {});
-  const WATCH = Object.assign({ t: [], r: [] }, load(WKEY, {}));
-  const verdictOf = (id) => (JUDGE[id] && JUDGE[id].v) || "";
-  const VL = { tp: "真信号", fp: "误报", unsure: "待核实", "": "待判定" };
-  const isOpen = (s) => { const v = verdictOf(s.id); return !v || v === "unsure"; };
-  function setVerdict(id, v) {
-    if (verdictOf(id) === v) delete JUDGE[id]; else JUDGE[id] = { v, at: new Date().toISOString() };
-    store(JKEY, JUDGE);
-  }
-  const watching = (k, id) => WATCH[k].includes(id);
-  function toggleWatch(k, id) {
-    WATCH[k] = watching(k, id) ? WATCH[k].filter((x) => x !== id) : [...WATCH[k], id];
-    store(WKEY, WATCH);
-  }
-  const vChip = (id) => { const v = verdictOf(id); return `<span class="chip v-${v || "none"}">${VL[v]}</span>`; };
-  const gDots = (s) => `<span class="gdots" title="五道门：通过 ${s.pass} 道${s.nodata ? "，" + s.nodata + " 道没数据" : ""}" aria-label="五道门通过 ${s.pass} 道">${s.gates.map((g) => `<i class="${g[2] === true ? "p" : g[2] === null ? "n" : ""}"></i>`).join("")}</span>`;
+  const MINE = Object.assign({ o: [], p: [] }, load("atlas-mine-v1", {}));
+  const VERD = load("atlas-verdicts-v2", {});
+  const VL = { tp: "真信号", fp: "误报", unsure: "待核实" };
+  const mine = (k, id) => MINE[k].includes(id);
+  function toggleMine(k, id) { MINE[k] = mine(k, id) ? MINE[k].filter((x) => x !== id) : [...MINE[k], id]; store("atlas-mine-v1", MINE); }
 
-  // ---------- lazy data: items + map ----------
-  let ITEMS = null, MAP = null, lazyState = "idle", lazyP = null;
-  const IT = { byR: {}, byT: [], day: [], pos: {}, tp: {} };
-  let DAY0 = "2026-08-30", NDAYS = 1;
-  function inject(src) {
-    return new Promise((ok, bad) => {
-      const sc = document.createElement("script");
-      sc.src = src; sc.onload = ok; sc.onerror = () => { sc.remove(); bad(new Error(src)); };
-      document.head.appendChild(sc);
-    });
+  // ---------- routing ----------
+  const VIEWS = ["overview", "objects", "watch", "people", "map", "log"];
+  const S = { v: "overview", id: null, f: "all", o: null, p: null };
+  function readHash() {
+    const q = new URLSearchParams(location.hash.slice(1));
+    S.v = VIEWS.includes(q.get("v")) ? q.get("v") : "overview";
+    S.id = q.get("id"); S.f = q.get("f") || "all"; S.o = q.get("o"); S.p = q.get("p");
   }
-  function loadLazy() {
-    if (lazyP) return lazyP;
-    lazyState = "loading";
-    lazyP = Promise.all([inject("data/items.js"), inject("data/map.js")]).then(() => {
-      ITEMS = window.ATLAS_ITEMS || []; MAP = window.ATLAS_MAP || null;
-      DAY0 = ITEMS.reduce((m, it) => (it.t < m ? it.t : m), "9999").slice(0, 10);
-      const end = ITEMS.reduce((m, it) => (it.t > m ? it.t : m), "0000").slice(0, 10);
-      NDAYS = Math.round((Date.parse(end) - Date.parse(DAY0)) / DAY) + 1;
-      IT.byT = T.map(() => []);
-      ITEMS.forEach((it, i) => {
-        IT.day[i] = Math.round((Date.parse(it.t.slice(0, 10)) - Date.parse(DAY0)) / DAY);
-        (IT.byR[it.r] = IT.byR[it.r] || []).push(i);
-        for (const [t] of it.topics || []) if (TI[t] !== undefined) IT.byT[TI[t]].push(i);
-      });
-      for (const k in IT.byR) IT.byR[k].sort((a, b) => ITEMS[b].t.localeCompare(ITEMS[a].t));
-      for (const l of IT.byT) l.sort((a, b) => ITEMS[b].t.localeCompare(ITEMS[a].t));
-      if (MAP) MAP.ix.forEach((i, k) => { IT.pos[i] = [MAP.xy[2 * k], MAP.xy[2 * k + 1]]; IT.tp[i] = MAP.tp[k]; });
-      lazyState = "ready";
-      render(true);
-    }).catch(() => { lazyState = "error"; lazyP = null; render(true); });
-    return lazyP;
+  const hashFor = (v, id, extra = {}) => "#" + new URLSearchParams(Object.assign({ v }, id ? { id } : {}, extra)).toString();
+  const hO = (o) => hashFor("objects", o.id), hP = (p) => hashFor("people", p.id);
+
+  // ---------- markdown written by the agent: escaped first, only a few tags, only http(s) links ----------
+  function routeFor(path, base) {
+    const clean = path.split("#")[0], name = clean.split("/").pop().replace(/\.md$/, ""), bare = !clean.includes("/");
+    if (/(^|\/)people\//.test(clean) || (base === "people" && bare && PI[name] !== undefined)) return PI[name] !== undefined ? hashFor("people", name) : null;
+    if (/(^|\/)objects\//.test(clean) || (base === "objects" && bare && OI[name] !== undefined)) return OI[name] !== undefined ? hashFor("objects", name) : null;
+    if (/(^|\/)journal\//.test(clean)) return hashFor("log", name);
+    if (/(^|\/)signals\//.test(clean)) return hashFor("watch", name);
+    if (name === "watchlist") return hashFor("watch");
+    if (name === "roster-candidates") return hashFor("log", "candidates");
+    if (name === "index") return hashFor("log", "index");
+    return null;
   }
-  const lazyNote = (what) => lazyState === "error"
-    ? `<p class="muted">${what}没有载入。<button type="button" class="link-btn" data-act="retry">重试</button></p>`
-    : `<p class="muted">正在载入${what}…</p>`;
-  const mainTopic = (i) => {
-    if (IT.tp[i] !== undefined) return IT.tp[i];
-    const ts = (ITEMS[i].topics || []).filter(([t]) => TI[t] !== undefined).sort((a, b) => b[1] - a[1]);
-    return ts.length ? TI[ts[0][0]] : null;
+  function linkHtml(label, url, base) {
+    const text = label.replace(/\*\*|`/g, "");
+    if (/^https?:\/\//i.test(url)) {
+      const id = ID_RX.test(text);
+      return `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer"${id ? ` class="cite" data-tip="${esc(idTip(text))}"` : ""}>${esc(text)}</a>`;
+    }
+    const r = /\.md(#.*)?$/.test(url) ? routeFor(url, base) : null;
+    return r ? `<a href="${r}">${esc(text)}</a>` : esc(text);
+  }
+  const INL = /\[([^\]]+)\]\(([^)\s]+)\)|`([^`]+)`|\*\*([^*]+?)\*\*|\*([^*\s][^*\n]*?)\*/g;
+  function inline(src, base) {
+    src = String(src ?? "");
+    const rx = new RegExp(INL.source, "g");
+    let out = "", last = 0, m;
+    while ((m = rx.exec(src))) {
+      out += esc(src.slice(last, m.index));
+      if (m[1] !== undefined) out += linkHtml(m[1], m[2], base);
+      else if (m[3] !== undefined) out += ID_RX.test(m[3]) ? `<code class="id" data-tip="${esc(idTip(m[3]))}">${esc(m[3])}</code>` : `<code>${esc(m[3])}</code>`;
+      else if (m[4] !== undefined) out += `<b>${inline(m[4], base)}</b>`;
+      else out += `<i>${esc(m[5])}</i>`;
+      last = rx.lastIndex;
+    }
+    return out + esc(src.slice(last));
+  }
+  function md(src, base = "") {
+    const lines = String(src || "").replace(/\r/g, "").split("\n");
+    let html = "", para = [];
+    const stack = [];
+    const flushP = () => { if (para.length) { html += `<p>${inline(para.join(" "), base)}</p>`; para = []; } };
+    const closeLists = (lvl = -1) => { while (stack.length && stack[stack.length - 1].lvl > lvl) html += `</li></${stack.pop().tag}>`; };
+    const cells = (l) => l.trim().replace(/^\|/, "").replace(/\|$/, "").split("|").map((c) => c.trim());
+    for (let i = 0; i < lines.length; i++) {
+      const line = lines[i];
+      let m;
+      if (!line.trim()) { flushP(); closeLists(); continue; }
+      if ((m = line.match(/^(#{1,6})\s+(.*)$/))) { flushP(); closeLists(); const n = Math.min(5, m[1].length + 2); html += `<h${n} class="md-h">${inline(m[2], base)}</h${n}>`; continue; }
+      if (/^\s*\|/.test(line) && i + 1 < lines.length && /^\s*\|?\s*:?-{3,}/.test(lines[i + 1])) {
+        flushP(); closeLists();
+        const head = cells(line), rows = [];
+        i += 2;
+        while (i < lines.length && /^\s*\|/.test(lines[i])) rows.push(cells(lines[i++]));
+        i--;
+        html += `<div class="scroll-x"><table class="tbl md-tbl"><thead><tr>${head.map((c) => `<th>${inline(c, base)}</th>`).join("")}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((c) => `<td>${inline(c, base)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+        continue;
+      }
+      if ((m = line.match(/^(\s*)([-*+]|\d+[.)])\s+(.*)$/))) {
+        flushP();
+        const lvl = Math.min(3, Math.floor(m[1].replace(/\t/g, "  ").length / 2)), tag = /\d/.test(m[2]) ? "ol" : "ul";
+        closeLists(lvl);
+        const top = stack[stack.length - 1];
+        if (top && top.lvl === lvl) html += "</li><li>";
+        else { html += `<${tag}><li>`; stack.push({ tag, lvl }); }
+        html += inline(m[3], base);
+        continue;
+      }
+      if (stack.length && /^\s+\S/.test(line)) { html += " " + inline(line.trim(), base); continue; }
+      closeLists(); para.push(line.trim());
+    }
+    flushP(); closeLists();
+    return `<div class="md">${html}</div>`;
+  }
+  const sectionOf = (src, name) => {
+    const parts = String(src || "").split(/^##\s+/m);
+    const hit = parts.find((p) => p.startsWith(name));
+    return hit ? hit.slice(hit.indexOf("\n") + 1) : "";
   };
 
-  // ---------- state, routing ----------
-  const VIEWS = ["overview", "topics", "signals", "people", "map"];
-  const S = { v: "overview", id: null, s: null, t: null, filter: "all", range: "all", shown: [], cur: null };
-  function readHash() {
-    const p = new URLSearchParams(location.hash.slice(1));
-    S.v = VIEWS.includes(p.get("v")) ? p.get("v") : "overview";
-    S.id = p.get("id");
-    S.s = p.get("s");
-    S.t = p.get("t");
+  // ---------- small pieces ----------
+  const famDot = (fi) => `<i class="fam" style="background:${fi >= 0 ? `var(--f${fi})` : "var(--fam-none)"}"></i>`;
+  const famName = (fi) => (fi >= 0 && FAMS[fi] ? FAMS[fi].label : "未分组");
+  const tipAttr = (t) => ` data-tip="${esc(t)}"`;
+  const levelChip = (word, text, kind) => word
+    ? `<span class="chip lv"${tipAttr(kind + "：" + (text || word))}>${pie(word)}${esc(word)}</span>`
+    : `<span class="chip ghost"${tipAttr(kind + "：" + (text || "没写") + "（不是单个固定词，看原文）")}>见原文</span>`;
+  const stateChip = (o) => levelChip(o.state, o.state_text, "圈内状态");
+  const outChip = (o) => levelChip(o.outside, o.outside_text, "外部世界");
+  const stanceChip = (words, raw) => {
+    const w = (words || [])[0];
+    if (!w) return raw ? `<span class="chip ghost"${tipAttr("立场：" + raw)}>${esc(cut(raw, 10))}</span>` : "";
+    return `<span class="chip stc s-${stCls(w)}"${tipAttr("立场：" + (raw || w))}><i aria-hidden="true"></i>${esc(w)}</span>`;
+  };
+  function ladder(level, raw) {
+    const k = DEPTHS.indexOf(level);
+    if (k < 0) return raw ? `<span class="muted small"${tipAttr("深度：" + raw)}>${esc(cut(raw, 12))}</span>` : `<span class="muted small">—</span>`;
+    return `<span class="ladder"${tipAttr(`深度：${raw || level}（五级里的第 ${k + 1} 级）`)}><span class="steps" aria-hidden="true">${DEPTHS.map((_, j) => `<i class="${j <= k ? "on" : ""}"></i>`).join("")}</span>${esc(level)}</span>`;
   }
-  function hashFor(v, id, extra) {
-    const p = new URLSearchParams({ v });
-    if (id) p.set("id", id);
-    for (const [k, x] of Object.entries(extra || {})) if (x) p.set(k, x);
-    return "#" + p.toString();
+  const roleChips = (p) => p.roles.map((r) => `<span class="chip type"${tipAttr(ROLE_TIP[r] || r)}>${esc(r)}</span>`).join(" ");
+  const objLink = (o) => `<a href="${hO(o)}" class="olink">${famDot(o.fam)}<span>${esc(short(o))}</span></a>`;
+  const empty = (title, text) => `<div class="empty"><b>${esc(title)}</b>${esc(text)}</div>`;
+  function stanceBar(c, opt = {}) {
+    const total = STANCE_KEYS.reduce((n, [k]) => n + (c[k] || 0), 0) || 1;
+    const seg = STANCE_KEYS.filter(([k]) => c[k]).map(([k, l]) => `<i class="s-${k}" style="flex:${c[k]}"${tipAttr(`${l}：${c[k]} 条`)}></i>`).join("");
+    const leg = STANCE_KEYS.filter(([k]) => c[k]).map(([k, l]) => `<span><i class="sw s-${k}"></i>${esc(l)} <b class="num">${c[k]}</b></span>`).join("");
+    return `<div class="sbar${opt.thin ? " thin" : ""}" role="img" aria-label="立场分布：${STANCE_KEYS.filter(([k]) => c[k]).map(([k, l]) => `${l} ${c[k]} 条`).join("，")}，共 ${total} 条">${seg}</div>${opt.thin ? "" : `<div class="legend">${leg}</div>`}`;
   }
-  function go(v, id, extra) { const h = hashFor(v, id, extra); if (location.hash === h) render(); else location.hash = h; }
-  const hT = (ti) => hashFor("topics", T[ti].id), hR = (ri) => hashFor("people", R[ri].id), hS = (s) => hashFor("signals", s.id);
 
-  // ---------- small drawing helpers ----------
-  function spark(arr, w, h, opt = {}) {
-    if (!arr || !arr.length) return "";
-    const lo = opt.min ?? Math.min(...arr), hi = Math.max(opt.max ?? -Infinity, ...arr);
-    const span = hi - lo || 1;
-    const x = (i) => ((i * w) / Math.max(1, arr.length - 1)).toFixed(1);
-    const y = (v) => (h - 2 - ((v - lo) / span) * (h - 4)).toFixed(1);
-    const d = arr.map((v, i) => (i ? "L" : "M") + x(i) + " " + y(v)).join("");
-    const st = opt.color ? ` style="stroke:${opt.color}"` : "";
-    return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" aria-hidden="true"><path class="sp ${opt.cls || ""}" d="${d}"${st}/></svg>`;
-  }
-  const delta = (v, digits = 0, unit = "") => `<span class="${v > 0 ? "up" : v < 0 ? "down" : "muted"}">${v > 0 ? "▲" : v < 0 ? "▼" : ""} ${sgn(v, digits)}${unit}</span>`;
-  const pct = (f, digits = 1) => (f * 100).toFixed(digits) + "%";
-  function highlight(text, terms) {
-    let out = esc(text);
-    const ts = (terms || []).filter(Boolean).sort((a, b) => b.length - a.length).map((t) => esc(t).replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
-    if (!ts.length) return out;
-    const re = new RegExp("(" + ts.join("|") + ")", "gi");
-    return out.split(/(<[^>]+>)/).map((part) => (part.startsWith("<") ? part : part.replace(re, "<mark>$1</mark>"))).join("");
-  }
-  const clean = (t) => String(t || "").replace(/\s+/g, " ").replace(/&gt;/g, ">").replace(/&lt;/g, "<").replace(/&amp;/g, "&").trim();
-  const cut = (t, n) => (t.length > n ? t.slice(0, n) + "…" : t);
-
-  // tooltips shared by charts and maps
+  // ---------- tooltip ----------
   const tip = $("#tip");
   function showTip(html, x, y) {
     tip.innerHTML = html; tip.hidden = false;
@@ -199,426 +214,240 @@
   }
   const hideTip = () => { tip.hidden = true; };
 
-  // ---------- holders chart (DSH stock chart: green or red by direction, dashed start value, amber signal markers) ----------
-  const CHARTS = {};
-  function holdersChart(ti) {
-    const days = S.range === "2w" ? 14 : S.range === "1m" ? 30 : N;
-    const i0 = Math.max(0, N - days), idx = D.map((_, i) => i).slice(i0);
-    const vals = idx.map((i) => holders[ti][i]);
-    const W = 640, H = 210, L = 30, RP = 8, TP = 10, B = 24;
-    const top = Math.max(2, ...vals);
-    const yMax = top <= 4 ? 4 : top <= 6 ? 6 : top <= 8 ? 8 : Math.ceil(top / 4) * 4;
-    const X = (k) => L + (k * (W - L - RP)) / Math.max(1, idx.length - 1), Y = (v) => TP + (1 - v / yMax) * (H - TP - B);
-    const up = vals[vals.length - 1] >= vals[0];
-    const col = up ? "var(--up)" : "var(--down)";
-    const line = vals.map((v, k) => (k ? "L" : "M") + X(k).toFixed(1) + " " + Y(v).toFixed(1)).join("");
-    const area = line + `L${X(vals.length - 1).toFixed(1)} ${Y(0)}L${X(0).toFixed(1)} ${Y(0)}Z`;
-    const yt = [0, yMax / 2, yMax].map((v) => `<line x1="${L}" x2="${W - RP}" y1="${Y(v)}" y2="${Y(v)}"${v === 0 ? ' class="base"' : ""}/><text x="${L - 8}" y="${Y(v) + 4}" text-anchor="end">${v}</text>`).join("");
-    const nt = Math.min(4, idx.length - 1);
-    const xt = Array.from({ length: nt + 1 }, (_, j) => Math.round((j * (idx.length - 1)) / nt))
-      .map((k, j) => `<text x="${X(k)}" y="${H - 6}" text-anchor="${j === 0 ? "start" : j === nt ? "end" : "middle"}">${md(D[idx[k]])}</text>`).join("");
-    const sigs = sigOfTopic(ti).filter((s) => s.di >= i0).map((s) => {
-      const k = s.di - i0;
-      return `<circle class="ch-sig" cx="${X(k).toFixed(1)}" cy="${Y(vals[k]).toFixed(1)}" r="5.5" data-sig="${esc(s.id)}"><title>${esc(s.md + " " + s.short)}</title></circle>`;
-    }).join("");
-    const id = "c" + ti;
-    CHARTS[id] = { X, Y, L, W, RP, idx, vals, col, ti, i0, H, TP, B };
-    return `<div class="chart-box" data-chart="${id}">
-      <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="折线图：${esc(TZ[ti])} 的关注者人数，${md(D[i0])} 至 ${md(D[LAST])}">
-        <g class="ax">${yt}${xt}</g>
-        <line class="ch-prev" x1="${L}" x2="${W - RP}" y1="${Y(vals[0])}" y2="${Y(vals[0])}"/>
-        <path class="ch-area" d="${area}" style="fill:${col}"/><path class="ch-line" d="${line}" style="stroke:${col}"/>
-        <g class="hov" visibility="hidden"><line class="ch-cross" y1="${TP}" y2="${H - B}"/><circle class="ch-dot" r="4.5" style="fill:${col}"/></g>
-        ${sigs}
-        <rect class="hit" x="${L}" y="0" width="${W - L - RP}" height="${H - B}" fill="transparent"/>
-      </svg></div>`;
-  }
-  function chartHover(box, e) {
-    const c = CHARTS[box.dataset.chart]; if (!c) return;
-    const svg = box.querySelector("svg"), r = svg.getBoundingClientRect();
-    const sx = ((e.clientX - r.left) / r.width) * c.W;
-    const k = Math.max(0, Math.min(c.idx.length - 1, Math.round(((sx - c.L) / (c.W - c.L - c.RP)) * (c.idx.length - 1))));
-    const g = svg.querySelector(".hov"); g.setAttribute("visibility", "visible");
-    const x = c.X(k), y = c.Y(c.vals[k]);
-    g.querySelector("line").setAttribute("x1", x); g.querySelector("line").setAttribute("x2", x);
-    g.querySelector("circle").setAttribute("cx", x); g.querySelector("circle").setAttribute("cy", y);
-    const di = c.idx[k], sg = sigOfTopic(c.ti).filter((s) => s.di === di);
-    showTip(`<b>${D[di]}</b><br>关注者 ${c.vals[k]} 人 · 占全体注意力 ${pct(tShare[c.ti][di])}${sg.map((s) => `<br>信号：${esc(s.short)}`).join("")}`, e.clientX, e.clientY);
-  }
-
-  // ---------- formation strip: content nodes forming a signal, one lane per researcher ----------
-  function formation(s) {
-    if (lazyState !== "ready") { loadLazy(); return lazyNote("原文"); }
-    const lanes = (s.whoIds.length ? s.whoIds : s.ri !== undefined ? [R[s.ri].id] : []).filter((id) => RI[id] !== undefined);
-    const start = addDays(s.date, -20), end = addDays(s.date, 5), nd = 26;
-    const evs = new Set(s.ev), cons = new Set(s.con);
-    const W = 640, L = 124, RP = 10, TOP = 22;
-    const X = (d) => L + ((Date.parse(d) - Date.parse(start)) / DAY + 0.5) * ((W - L - RP) / nd);
-    let y = TOP, body = "", onT = 0, all = 0;
-    const fam = TF[s.ti];
-    for (const rid of lanes) {
-      const list = (IT.byR[rid] || []).filter((i) => { const d = ITEMS[i].t.slice(0, 10); return d >= start && d <= end; });
-      const byDay = {};
-      for (const i of list) (byDay[ITEMS[i].t.slice(0, 10)] = byDay[ITEMS[i].t.slice(0, 10)] || []).push(i);
-      const maxStack = Math.min(8, Math.max(1, ...Object.values(byDay).map((l) => l.length)));
-      const h = Math.max(30, maxStack * 8 + 14);
-      body += `<line class="lane" x1="${L}" x2="${W - RP}" y1="${y + h}" y2="${y + h}"/><text class="lane-l" x="0" y="${y + h / 2 + 4}">${esc(cut(R[RI[rid]].name, 17))}</text>`;
-      for (const [d, l] of Object.entries(byDay)) {
-        l.sort((a, b) => (evs.has(b) || cons.has(b)) - (evs.has(a) || cons.has(a)));
-        l.slice(0, 8).forEach((i, k) => {
-          const it = ITEMS[i], on = (it.topics || []).some(([t]) => t === T[s.ti].id);
-          const inWin = d >= addDays(s.date, -6) && d <= s.date;
-          if (inWin) { all++; if (on) onT++; }
-          const cy = y + h - 7 - k * 8, cx = X(d);
-          body += on
-            ? `<circle cx="${cx.toFixed(1)}" cy="${cy}" r="${evs.has(i) ? 4.2 : 3.6}" style="fill:var(--f${fam})" class="${evs.has(i) ? "dot-ev" : ""}" data-item="${i}"/>`
-            : `<circle cx="${cx.toFixed(1)}" cy="${cy}" r="2.6" class="dot-off" data-item="${i}"/>`;
-        });
-      }
-      y += h + 6;
-    }
-    const H = y + 18;
-    const wx0 = X(addDays(s.date, -6)) - (W - L - RP) / nd / 2, wx1 = X(s.date) + (W - L - RP) / nd / 2;
-    const ticks = [-20, -13, -6, 0, 5].map((k) => { const d = addDays(s.date, k); return `<text x="${X(d)}" y="${H - 4}" text-anchor="middle">${md(d)}</text>`; }).join("");
-    const svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(s.short)} 的形成过程：触发前 20 天到触发后 5 天的每条内容">
-      <rect class="win" x="${wx0}" y="${TOP - 6}" width="${wx1 - wx0}" height="${y - TOP + 6}"/>
-      <text class="lane-l" x="${wx0 + 4}" y="${TOP - 10}" style="font-size:11px">规则看的 7 天</text>
-      ${body}<line class="trig" x1="${X(s.date)}" x2="${X(s.date)}" y1="${TOP - 6}" y2="${y}"/>
-      <text class="trig-l" x="${X(s.date) + 5}" y="${TOP - 10}">触发 ${s.md}</text><g class="ax">${ticks}</g></svg>`;
-    const lead = lanes.length > 1
-      ? `${lanes.length} 个人在同一周把内容投向这个主题。彩色点是这个主题的内容，灰点是同一个人别的内容，黑圈是规则附上的证据。每天最多画 8 个点。`
-      : `触发前 7 天，他有 ${all} 条内容，其中 ${onT} 条在这个主题上。彩色点是这个主题的内容，灰点是他别的内容，黑圈是规则附上的证据。每天最多画 8 个点。`;
-    return `<p class="note">${lead}</p><div class="chart-box strip" data-strip="${esc(s.id)}">${svg}</div><div id="picked"></div>`;
-  }
-  function itemTip(i) {
-    const it = ITEMS[i], tps = (it.topics || []).filter(([t]) => TI[t] !== undefined).map(([t]) => TS[TI[t]]);
-    return `<b>${esc(R[RI[it.r]] ? R[RI[it.r]].name : it.r)}</b> · ${KIND[it.kind] || it.kind} · ${md(it.t)}<br>${esc(cut(clean(it.text), 170))}${tps.length ? `<br><span class="tm">主题：${esc(tps.join("、"))}</span>` : '<br><span class="tm">没有归入主题</span>'}`;
-  }
-  function pickedHtml(i) {
-    const it = ITEMS[i];
-    return `<div class="picked"><div class="m">${esc(R[RI[it.r]] ? R[RI[it.r]].name : it.r)} · ${KIND[it.kind] || it.kind} · ${it.t.slice(0, 10)}${it.url ? ` · <a href="${esc(it.url)}" target="_blank" rel="noopener">原文 ↗</a>` : ""}</div>${esc(clean(it.text))}</div>`;
-  }
-
-  // ---------- views: 概览 ----------
-  function topicMoves(di = LAST, back = 7) {
-    return T.map((t, ti) => ({ ti, n: holders[ti][di], d: holders[ti][di] - holders[ti][Math.max(0, di - back)], s: tShare[ti][di], ds: tShare[ti][di] - tShare[ti][Math.max(0, di - back)] }));
-  }
+  // ---------- 概览 ----------
+  const MATRIX_ROWS = [...STATES, null], MATRIX_COLS = [...OUTSIDE, null];
+  const hot = (s, x) => (s === "刚出现" || s === "扩散中") && (x === "未见" || x === "刚开始");
   function vOverview() {
-    const mv = topicMoves();
-    const top = [...mv].sort((a, b) => b.n - a.n || b.s - a.s)[0];
-    const m28 = topicMoves(LAST, 28);
-    const rise = [...m28].sort((a, b) => b.ds - a.ds)[0], fall = [...m28].sort((a, b) => a.ds - b.ds)[0];
-    const latest = SIG[0], open = SIG.filter(isOpen).length;
-    const best = [...SIG].sort((a, b) => b.pass - a.pass || b.date.localeCompare(a.date))[0];
-    const cT = (ti) => `<a class="cite" href="${hT(ti)}">${esc(TS[ti])}</a>`;
-    const lead = `<section class="card lead-card" aria-labelledby="lt"><h2 class="sec-h" id="lt">要点 <small>截至 ${D[LAST]}</small></h2><ul>
-      <li>关注的人最多的主题是 ${cT(top.ti)}，${top.n} 位研究者把 12% 以上的注意力放在这里。</li>
-      <li>四周里份额涨得最多的是 ${cT(rise.ti)}（${sgn(rise.ds * 100, 1)} 个点），降得最多的是 ${cT(fall.ti)}（${sgn(fall.ds * 100, 1)} 个点）。</li>
-      <li>最新信号是 ${latest.md} 的 <a class="cite" href="${hS(latest)}">${esc(latest.short)}</a>，${esc(latest.who)}，立场${(STANCE[latest.stance] || STANCE.neutral)[0]}，五道门过了 ${latest.pass} 道。</li>
-      <li>按严格定义，7 个信号里还没有一个五道门全过：「早于共识」这道门缺媒体数据。最接近的是 <a class="cite" href="${hS(best)}">${esc(best.short)}</a>（${best.pass}/5）。</li>
-      <li>${open ? `还有 ${open} 个信号等你判定。` : "所有信号都已判定。"}</li></ul>
-      <p class="by">这段要点由页面按数据规则生成，不是模型写的。</p></section>`;
-    const cards = FAM.map((f, fi) => {
-      const a = fShare[fi], d = a[LAST] - a[Math.max(0, LAST - 7)];
-      return `<a class="idx" href="${hashFor("topics", null, { f: f.id })}"><span class="n">${famDot(fi)}${esc(f.label)}</span><span class="v num">${pct(a[LAST])}</span>
-        <span class="d">${delta(d * 100, 1, " 点")} <span class="muted" style="font-weight:400">7 天</span></span>${spark(a, 128, 26, { color: `var(--f${fi})` })}</a>`;
-    }).join("");
-    const sigRows = SIG.slice(0, 5).map(sigRow).join("");
-    const cols = [];
-    for (let i = LAST; i >= 0 && cols.length < 7; i -= 7) cols.unshift(i);
-    const qmax = Math.max(1, ...T.map((_, ti) => Math.max(...cols.map((i) => holders[ti][i]))));
-    const qstep = (v) => (v <= 0 ? 0 : Math.min(6, Math.ceil((v / qmax) * 6)));
-    const heatRows = FAM.map((f, fi) => `<tr class="grp"><th colspan="${cols.length + 1}">${esc(f.label)}</th></tr>` + famTopics[fi].map((ti) =>
-      `<tr><th scope="row"><a href="${hT(ti)}">${famDot(fi)}${esc(TS[ti])}</a></th>${cols.map((i) => {
-        const v = holders[ti][i], q = qstep(v);
-        return `<td class="${q >= 4 ? "dk" : ""}" style="background:${q ? `var(--q${q})` : "var(--bg-2)"}" data-tip="${esc(TZ[ti])}<br>${D[i]}：${v} 人关注">${v || ""}</td>`;
-      }).join("")}</tr>`).join("")).join("");
-    const heat = `<div class="scroll-x"><table class="heat"><thead><tr><th></th>${cols.map((i) => `<th scope="col">${md(D[i])}</th>`).join("")}</tr></thead><tbody>${heatRows}</tbody></table></div>
-      <div class="legend"><span>格子 = 当周关注这个主题的人数（注意力 12% 以上）</span>${[1, 3, 6].map((q) => `<span><i class="sw" style="background:var(--q${q})"></i>${q === 1 ? "少" : q === 3 ? "中" : "多"}</span>`).join("")}</div>`;
-    return `<div class="page"><div class="main">
-      <div class="title-row"><div class="l"><h1 class="h-page">概览</h1><p class="sub">${R.length} 位研究者 · ${T.length} 个主题 · ${fmt(ITEMS_TOTAL)} 条内容 · ${SIG.length} 个信号</p></div>
-        <a class="btn" href="${hashFor("map")}">打开语义图谱</a></div>
-      ${lead}
-      <section class="sec" aria-labelledby="it"><div class="sec-head"><h2 class="sec-h" id="it">主题族指数 <small>占全体研究者注意力的份额</small></h2></div><div class="indices">${cards}</div></section>
-      <section class="sec" aria-labelledby="ls"><div class="sec-head"><h2 class="sec-h" id="ls">最新信号</h2><a class="more" href="${hashFor("signals")}">全部 ${SIG.length} 个 ›</a></div><ul class="sig-list">${sigRows}</ul></section>
-      <section class="sec" aria-labelledby="hm"><div class="sec-head"><h2 class="sec-h" id="hm">主题热力图 <small>按周</small></h2><a class="more" href="${hashFor("topics")}">主题列表 ›</a></div>${heat}</section>
-    </div><aside class="aside">${watchCard()}${moversCard(mv)}
-      <div class="card flat"><h3>数据口径</h3><p class="note">份额目前按关键词规则给内容打主题标签后计算，${fmt(ITEMS_TOTAL - NT.placed)} 条内容没有命中任何主题。研究 agent 接入后，主题、关注对象和立场改由模型阅读判断，数字会变。信号的关注对象、立场和五道门是 Claude 读证据后写的草稿，等你审。</p></div>
-    </aside></div>`;
-  }
-  function sigRow(s) {
-    return `<li><a class="sig-row" href="${hS(s)}"><span class="d">${s.md}</span><span class="o">${esc(s.short)}</span>
-      <span class="m"><span class="chip type">${esc(s.type)}</span><span>${esc(s.who)}</span><span class="fam-label">${famDot(TF[s.ti])}${esc(TS[s.ti])}</span>${stanceHtml(s.stance)}</span>
-      <span class="r">${gDots(s)}${vChip(s.id)}</span></a></li>`;
-  }
-  function watchCard() {
-    const ts = WATCH.t.filter((id) => TI[id] !== undefined).map((id) => TI[id]);
-    const rs = WATCH.r.filter((id) => RI[id] !== undefined).map((id) => RI[id]);
-    const li = [...ts.map((ti) => { const d = holders[ti][LAST] - holders[ti][Math.max(0, LAST - 7)]; return `<li><a href="${hT(ti)}">${famDot(TF[ti])}<span>${esc(TS[ti])}</span></a><span class="num">${holders[ti][LAST]} 人 ${delta(d)}</span></li>`; }),
-      ...rs.map((ri) => `<li><a href="${hR(ri)}"><span>${esc(R[ri].name)}</span></a><span class="num muted">近 7 天 ${recent7(ri)} 条</span></li>`)].join("");
-    return `<div class="card"><h3>关注列表</h3>${li ? `<ul class="movers">${li}</ul>` : '<p class="note">在主题页或研究者页点「☆ 关注」，就会出现在这里。</p>'}</div>`;
-  }
-  function moversCard(mv) {
-    const ups = mv.filter((x) => x.d > 0).sort((a, b) => b.d - a.d || b.n - a.n).slice(0, 4);
-    const downs = mv.filter((x) => x.d < 0).sort((a, b) => a.d - b.d).slice(0, 3);
-    const li = (x) => `<li><a href="${hT(x.ti)}">${famDot(TF[x.ti])}<span>${esc(TS[x.ti])}</span></a><span class="num">${x.n} 人 ${delta(x.d)}</span></li>`;
-    return `<div class="card"><h3>关注者变化最大 <span class="muted" style="font-weight:400;font-size:12px">7 天</span></h3>
-      ${ups.length ? `<ul class="movers">${ups.map(li).join("")}</ul>` : '<p class="note">这一周没有主题的关注者增加。</p>'}
-      ${downs.length ? `<ul class="movers" style="margin-top:10px">${downs.map(li).join("")}</ul>` : ""}</div>`;
-  }
-
-  // ---------- views: 主题 ----------
-  function vTopics() {
-    if (S.id && TI[S.id] !== undefined) return topicPage(TI[S.id]);
-    const p = new URLSearchParams(location.hash.slice(1)), ff = p.get("f");
-    const fams = FAM.map((f, fi) => fi).filter((fi) => !ff || FAM[fi].id === ff);
-    const rows = fams.map((fi) => {
-      const head = `<tr class="grp"><th colspan="6">${famDot(fi)} ${esc(FAM[fi].label)}<span class="muted">${esc(FAM[fi].desc)}</span></th></tr>`;
-      return head + famTopics[fi].map((ti) => {
-        const d = holders[ti][LAST] - holders[ti][Math.max(0, LAST - 7)], sg = sigOfTopic(ti);
-        return `<tr class="click" data-href="${hT(ti)}"><th scope="row"><a href="${hT(ti)}">${esc(TZ[ti])}</a><span class="t2">${esc(T[ti].label)}</span></th>
-          <td class="r b">${holders[ti][LAST]}</td><td class="r">${delta(d)}</td><td class="r">${pct(tShare[ti][LAST])}</td>
-          <td>${spark(holders[ti], 120, 24, { min: 0, cls: d > 0 ? "sp-up" : d < 0 ? "sp-down" : "" })}</td>
-          <td>${sg.length ? `<span class="ellip" style="display:block">${sg.length} 个 · ${esc(sg[0].short)}</span>` : '<span class="muted">—</span>'}</td></tr>`;
-      }).join("");
-    }).join("");
-    return `<div class="page single"><div class="main">
-      <div class="title-row"><div class="l"><h1 class="h-page">主题</h1><p class="sub">${T.length} 个主题，分成 ${FAM.length} 个主题族。关注者 = 把 12% 以上注意力放在这个主题的研究者。</p></div>
-      <div class="seg" role="group" aria-label="按主题族筛选"><button type="button" data-act="fam" data-f="" aria-pressed="${!ff}">全部</button>${FAM.map((f, fi) => `<button type="button" data-act="fam" data-f="${f.id}" aria-pressed="${ff === f.id}">${esc(f.label)}</button>`).join("")}</div></div>
-      <div class="scroll-x"><table class="tbl" style="min-width:760px"><thead><tr><th scope="col" style="width:32%">主题</th><th scope="col" class="r">关注者</th><th scope="col" class="r">7 天变化</th><th scope="col" class="r">注意力份额</th><th scope="col">${md(D[0])} 至 ${md(D[LAST])}</th><th scope="col" style="width:26%">信号</th></tr></thead><tbody>${rows}</tbody></table></div>
-      <p class="note">主题族是按语义分的组，同一族的主题在图谱上挨在一起、颜色相同。7 天变化是关注者人数和 7 天前比。</p>
-    </div></div>`;
-  }
-  function topicPage(ti) {
-    const t = T[ti], fi = TF[ti], n = holders[ti][LAST], d7 = n - holders[ti][Math.max(0, LAST - 7)];
-    const sg = sigOfTopic(ti);
-    const hold = byT[ti].filter((p) => p.p[LAST] >= HOLD || p.rec[LAST] >= 50 || p.base[LAST] >= 50).sort((a, b) => b.p[LAST] - a.p[LAST]);
-    const newIn = byT[ti].filter((p) => p.p[LAST] >= HOLD && p.p[Math.max(0, LAST - 7)] < HOLD).length;
-    const out = byT[ti].filter((p) => p.p[LAST] < HOLD && p.p[Math.max(0, LAST - 7)] >= HOLD).length;
-    const itemsN = lazyState === "ready" ? IT.byT[ti].length : null;
-    const papers = lazyState === "ready" ? IT.byT[ti].filter((i) => ITEMS[i].kind === "paper").length : null;
-    const pc = (v) => Math.round(v / 10);
-    const chip = { 新进: '<span class="chip up">新进</span>', 退出: '<span class="chip down">退出</span>', 加仓: '<span class="up">加仓</span>', 减仓: '<span class="down">减仓</span>', 持平: '<span class="muted">持平</span>' };
-    const holdRows = hold.map((p) => {
-      const a = actOf(p.rec[LAST], p.base[LAST]);
-      return `<tr class="click" data-href="${hR(p.r)}"><th scope="row"><a href="${hR(p.r)}">${esc(R[p.r].name)}</a><span class="t2">${esc(R[p.r].grp || "")}</span></th>
-        <td class="r b">${Math.round(p.p[LAST] / 100)}%</td><td class="r">${pc(p.rec[LAST])}%</td><td class="r muted">${pc(p.base[LAST])}%</td>
-        <td>${chip[a]}</td><td class="r">${p.n[LAST]}</td><td>${spark(p.p, 110, 22, { min: 0 })}</td></tr>`;
-    }).join("");
-    const objects = sg.length
-      ? `<p class="note">这个主题下有 ${sg.length} 个信号，指向 ${new Set(sg.map((s) => s.short)).size} 个不同的关注对象。信号是关注对象上的变化，不是主题本身的变化。</p><ul class="sig-list">${sg.map(sigRow).join("")}</ul>`
-      : '<p class="note">这个主题还没有信号。</p>';
-    const feed = lazyState === "ready"
-      ? (IT.byT[ti].length ? `<ul class="feed">${IT.byT[ti].slice(0, 8).map(feedLi).join("")}</ul><p class="note" style="margin-top:8px">共 ${IT.byT[ti].length} 条，按时间倒序。</p>` : '<p class="note">还没有内容。</p>')
-      : (loadLazy(), lazyNote("原文"));
-    const watched = watching("t", t.id);
-    return `<div class="page"><div class="main">
-      <nav class="crumbs" aria-label="位置"><a href="${hashFor("topics")}">主题</a><span>/</span><a href="${hashFor("topics", null, { f: FAM[fi].id })}">${esc(FAM[fi].label)}</a><span>/</span><span>${esc(TZ[ti])}</span></nav>
-      <div class="title-row"><div class="l"><h1 class="h-title"><span class="fam-label">${famDot(fi)}${esc(TZ[ti])}</span></h1><p class="sub">${esc(t.label)} · ${esc(FAM[fi].label)}</p></div>
-        <button type="button" class="btn" data-act="watch" data-k="t" data-id="${esc(t.id)}" aria-pressed="${watched}">${watched ? "★ 已关注" : "☆ 关注"}</button></div>
-      <nav class="subtabs" aria-label="本页"><a class="on" href="#sec-ov" data-jump="sec-ov">概述</a><a href="#sec-sig" data-jump="sec-sig">信号 ${sg.length}</a><a href="#sec-hold" data-jump="sec-hold">关注者</a><a href="#sec-feed" data-jump="sec-feed">内容</a><a href="#sec-map" data-jump="sec-map">图谱</a></nav>
-      <section class="sec" id="sec-ov">
-        <div class="price"><span class="big">${n}</span><span class="unit">人关注</span><span class="chg">${delta(d7)} <span class="muted" style="font-weight:400">较 7 天前</span></span><span class="when">占全体注意力 ${pct(tShare[ti][LAST])} · 截至 ${D[LAST]}</span></div>
-        <div class="chart-tools"><div class="seg" role="group" aria-label="时间范围">${[["2w", "2 周"], ["1m", "1 个月"], ["all", "全部"]].map(([k, l]) => `<button type="button" data-act="range" data-r="${k}" aria-pressed="${S.range === k}">${l}</button>`).join("")}</div>
-          <span class="legend"><span><svg width="18" height="6" aria-hidden="true"><line x1="0" x2="18" y1="3" y2="3" class="ch-prev"/></svg>区间起点</span><span><svg width="10" height="10" aria-hidden="true"><circle cx="5" cy="5" r="4" class="mk"/></svg>信号</span></span></div>
-        ${holdersChart(ti)}
-      </section>
-      <section class="sec" id="sec-sig" aria-labelledby="h-sig"><div class="sec-head"><h2 class="sec-h" id="h-sig">信号 <small>主题 → 关注对象 → 信号 → 证据</small></h2></div>${objects}</section>
-      <section class="sec" id="sec-hold" aria-labelledby="h-hold"><div class="sec-head"><h2 class="sec-h" id="h-hold">关注者 <small>像 13F 持仓：谁在这个主题上放了多少注意力</small></h2></div>
-        ${hold.length ? `<div class="scroll-x"><table class="tbl" style="min-width:640px"><thead><tr><th scope="col">研究者</th><th scope="col" class="r">注意力份额</th><th scope="col" class="r">近 7 天</th><th scope="col" class="r">56 天基线</th><th scope="col">动作</th><th scope="col" class="r">7 天条数</th><th scope="col">${md(D[0])} 至 ${md(D[LAST])}</th></tr></thead><tbody>${holdRows}</tbody></table></div>
-        <p class="note">注意力份额是衰减加权后的份额，12% 以上算关注者。动作：基线低于 2% 且近 7 天不低于 5% 为新进；近 7 天低于 1% 且基线不低于 5% 为退出；其余变化 5 个点以上为加仓或减仓。</p>` : '<p class="note">现在没有人在这个主题上投入明显的注意力。</p>'}</section>
-      <section class="sec" id="sec-feed" aria-labelledby="h-feed"><div class="sec-head"><h2 class="sec-h" id="h-feed">最新内容</h2></div>${feed}</section>
-      <section class="sec" id="sec-map" aria-labelledby="h-map"><div class="sec-head"><h2 class="sec-h" id="h-map">图谱 <small>这个主题和它的邻居</small></h2><a class="more" href="${hashFor("map", null, { t: t.id })}">在图谱中打开 ›</a></div>
-        <div class="mini-map" data-mini="topic" data-ti="${ti}">${lazyState === "ready" ? "" : lazyNote("图谱")}</div>
-        <p class="note">每个点是一条内容，颜色是主题族，位置由主题之间的语义关系决定（不是按人排）。这个主题的内容高亮，其余变淡。</p></section>
-    </div><aside class="aside">
-      <div class="card"><h3>主题资料</h3><dl class="kv">
-        <div><dt>主题族</dt><dd><span class="fam-label">${famDot(fi)}${esc(FAM[fi].label)}</span></dd></div>
-        <div><dt>关注者</dt><dd>${n} 人</dd></div><div><dt>7 天新进 / 退出</dt><dd>${newIn} / ${out}</dd></div>
-        <div><dt>注意力份额</dt><dd>${pct(tShare[ti][LAST])}</dd></div>
-        <div><dt>内容</dt><dd>${itemsN === null ? "…" : itemsN + " 条"}</dd></div><div><dt>其中论文</dt><dd>${papers === null ? "…" : papers + " 篇"}</dd></div>
-        <div><dt>信号</dt><dd>${sg.length} 个</dd></div></dl></div>
-      <div class="card"><h3>关注最多的人</h3>${hold.length ? `<ul class="holders">${hold.slice(0, 6).map((p) => `<li><div class="top"><a href="${hR(p.r)}">${esc(R[p.r].name)}</a><span class="num">${Math.round(p.p[LAST] / 100)}%</span></div><div class="bar"><i style="width:${Math.min(100, p.p[LAST] / 100)}%"></i></div></li>`).join("")}</ul>` : '<p class="note">暂无。</p>'}</div>
-      <div class="card flat"><h3>口径</h3><p class="note">${esc(FAM[fi].desc)}。主题标签目前来自关键词规则，之后由研究 agent 读内容判断。</p></div>
-    </aside></div>`;
-  }
-  function feedLi(i) {
-    const it = ITEMS[i];
-    return `<li><div class="m"><span class="src">${KIND[it.kind] || it.kind}</span><a href="${hR(RI[it.r])}" style="text-decoration:none;color:var(--ink);font-weight:500">${esc(R[RI[it.r]] ? R[RI[it.r]].name : it.r)}</a><span>${it.t.slice(0, 10)}</span></div>
-      <div class="x">${esc(cut(clean(it.text), 220))}</div>${it.url ? `<a class="open" href="${esc(it.url)}" target="_blank" rel="noopener">原文 ↗</a>` : ""}</li>`;
-  }
-
-  // ---------- views: 信号 ----------
-  function vSignals() {
-    const open = SIG.filter(isOpen).length;
-    const shown = SIG.filter((s) => S.filter === "all" || (S.filter === "open" ? isOpen(s) : !isOpen(s)));
-    const cur = (S.id && SIGI[S.id]) || shown[0] || SIG[0];
-    S.cur = cur ? cur.id : null;
-    S.shown = shown.map((s) => s.id);
-    const filt = [["all", "全部", SIG.length], ["open", "待判定", open], ["done", "已判定", SIG.length - open]]
-      .map(([k, l, n]) => `<button type="button" data-act="filter" data-f="${k}" aria-pressed="${S.filter === k}">${l}<span>${n}</span></button>`).join("");
-    const rows = shown.map((s) => `<li><a class="row" href="${hS(s)}" aria-current="${!!cur && s.id === cur.id}"><span class="t">${esc(s.short)}</span>${vChip(s.id)}
-      <span class="m"><span>${s.md}</span><span>${esc(s.type)}</span><span>${esc(s.who)}</span><span class="fam-label">${famDot(TF[s.ti])}${esc(TS[s.ti])}</span>${gDots(s)}</span></a></li>`).join("");
-    return `<div class="desk" data-open="${!!S.id && !!cur}">
-      <section class="desk-list" aria-labelledby="st"><div class="desk-head"><div class="top"><h1 class="h-page" id="st">信号</h1><span class="sub">${open} 个待判定</span></div>
-        <div class="seg" role="group" aria-label="筛选信号">${filt}</div></div>
-        ${shown.length ? `<ul class="rows">${rows}</ul>` : '<div class="empty"><b>这里是空的</b>换一个筛选看看。</div>'}
-        <p class="note" style="padding:14px 20px">J / K 上下切换，1 / 2 / 3 判定。<button type="button" class="link-btn" data-act="copy">复制判定 JSON</button></p></section>
-      <section class="desk-detail" aria-label="信号详情">${cur ? signalDetail(cur) : ""}</section></div>`;
-  }
-  function signalDetail(s) {
-    const v = verdictOf(s.id);
-    const vb = [["tp", "真信号", 1], ["fp", "误报", 2], ["unsure", "待核实", 3]]
-      .map(([k, l, n]) => `<button type="button" class="vbtn" data-act="verdict" data-v="${k}" aria-pressed="${v === k}">${l}<kbd>${n}</kbd></button>`).join("");
-    const gates = s.gates.map((g) => `<li><span class="g ${g[2] === true ? "p" : g[2] === null ? "n" : "f"}" aria-hidden="true">${g[2] === true ? "✓" : g[2] === null ? "–" : "×"}</span><b>${esc(g[1])}</b><span class="why">${g[2] === null ? "没数据：" : g[2] ? "" : "没过："}${esc(g[3])}</span></li>`).join("");
-    const figs = s.figs.length ? `<dl class="figs">${s.figs.map(([l, x]) => `<div><dt>${l}</dt><dd>${esc(x)}</dd></div>`).join("")}</dl>` : "";
-    const ev = s.evRaw.map((e) => {
-      const who = RI[e.researcher] !== undefined ? R[RI[e.researcher]].name : e.researcher;
-      const full = lazyState === "ready" ? (ITEMS.find((it) => it.url === e.url) || null) : null;
-      const text = clean(full ? full.text : e.snippet);
-      return `<li class="quote"><div class="m"><span class="src">${KIND[e.kind] || e.kind || "原文"} ›</span><span class="who">${esc(who)}</span><span>${esc(e.date || s.date)}</span>
-        ${e.url ? `<a class="open" href="${esc(e.url)}" target="_blank" rel="noopener">原文 ↗</a>` : ""}</div><div class="x">${highlight(text, s.hl)}</div></li>`;
-    }).join("");
-    const endD = addDays(s.date, 90);
-    const links = [s.ri !== undefined ? `<a href="${hR(s.ri)}">${esc(R[s.ri].name)} 的注意力持仓 ›</a>` : "", s.ti !== undefined ? `<a href="${hT(s.ti)}">主题：${esc(TZ[s.ti])} ›</a>` : "",
-      `<a href="${hashFor("map", null, { s: s.id })}">在图谱里回放形成过程 ›</a>`].join("");
-    return `<div class="detail">
-      <a class="back" href="${hashFor("signals")}"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>信号</a>
-      <div class="d-head"><div class="meta"><span class="chip type">${esc(s.type)}</span><span>${s.date}</span><span>${esc(s.who)}</span><span class="fam-label">${famDot(TF[s.ti])}${esc(TZ[s.ti])}</span></div>
-        <h2>${esc(s.object)}</h2><p class="orig">规则原标题：${esc(s.title)}</p>
-        <div class="meta">${stanceHtml(s.stance)}<span class="chip">Claude 初判：${esc(VIEW[s.view] || "待核")}</span>${s.viewNote ? `<span>${esc(s.viewNote)}</span>` : ""}</div>
-        <p class="links d-head" style="flex-direction:row">${links}</p></div>
-      <section class="sec" aria-labelledby="h-read"><h3 class="sec-h" id="h-read">这条在说什么</h3><p class="reading">${esc(s.reading)}</p><p class="reading-by">关注对象、立场和这段解读由 Claude 读证据原文后写成，是草稿。</p></section>
-      <section class="sec" aria-labelledby="h-gate"><h3 class="sec-h" id="h-gate">五道门 <small>五道全过才算信号（门槛是建议值）</small></h3><ul class="gates">${gates}<li class="sum">通过 ${s.pass} 道，${5 - s.pass - s.nodata} 道没过${s.nodata ? `，${s.nodata} 道没数据` : ""}。${s.pass === 5 ? "五道全过。" : "按严格定义，这条还不是信号，是值得看的变化。"}</li></ul></section>
-      ${figs}
-      <section class="sec" aria-labelledby="h-form"><h3 class="sec-h" id="h-form">形成过程 <small>触发前 20 天到触发后 5 天，每个点是一条内容</small></h3>${formation(s)}</section>
-      <section class="sec" aria-labelledby="h-ev"><h3 class="sec-h" id="h-ev">证据 <small>${s.evRaw.length} 条一手原文，黄色是和关注对象相关的原话</small></h3><ol class="quotes">${ev}</ol></section>
-      <section class="sec" aria-labelledby="h-fu"><h3 class="sec-h" id="h-fu">值得跟进吗 <small>观察期 ${s.date} 到 ${endD}（90 天，建议值）</small></h3>
-        <div class="follow"><div><b>技术扩散</b>论文、代码、开源模型跟进</div><div><b>资本</b>融资、招聘、人员流动</div><div><b>市场</b>相关公司股价异动</div></div>
-        <p class="note">观察期没结束，结果待定。到期后按命中、误报、漏报、正确沉默记账；立场是质疑的信号反向计。</p></section>
-      <section class="sec" aria-labelledby="h-v"><h3 class="sec-h" id="h-v">你的判断</h3><div class="verdicts">${vb}<span class="note">存在这台设备上，可以复制成 JSON 交回 tracker。</span></div></section>
-    </div>`;
-  }
-
-  // ---------- views: 研究者 ----------
-  function vPeople() {
-    if (S.id && RI[S.id] !== undefined) return personPage(RI[S.id]);
-    const rows = R.map((r, ri) => ({ r, ri, n: recent7(ri), tot: total(r) })).filter((x) => x.tot).sort((a, b) => b.n - a.n || b.tot - a.tot).map(({ r, ri, n }) => {
-      const tops = byR[ri].filter((p) => p.p[LAST] >= HOLD).sort((a, b) => b.p[LAST] - a.p[LAST]).slice(0, 2);
-      const mv = byR[ri].filter((p) => ["新进", "加仓"].includes(actOf(p.rec[LAST], p.base[LAST])) && p.n[LAST] >= 2).sort((a, b) => (b.rec[LAST] - b.base[LAST]) - (a.rec[LAST] - a.base[LAST]))[0];
-      const sg = SIG.filter((s) => s.ri === ri || s.whoIds.includes(r.id)).length;
-      return `<tr class="click" data-href="${hR(ri)}"><th scope="row"><a href="${hR(ri)}">${esc(r.name)}</a><span class="t2">${esc(r.grp || "")}</span></th>
-        <td>${esc(r.area || "")}</td><td class="r b">${n}</td>
-        <td>${tops.length ? tops.map((p) => `<span class="fam-label" style="margin-right:10px">${famDot(TF[p.t])}${esc(TS[p.t])} ${Math.round(p.p[LAST] / 100)}%</span>`).join("") : '<span class="muted">—</span>'}</td>
-        <td>${mv ? `<span class="up">${actOf(mv.rec[LAST], mv.base[LAST])}</span> ${esc(TS[mv.t])}` : '<span class="muted">—</span>'}</td><td class="r">${sg || ""}</td></tr>`;
-    }).join("");
-    const silent = R.filter((r) => !total(r)).length;
-    return `<div class="page single"><div class="main">
-      <div class="title-row"><div class="l"><h1 class="h-page">研究者</h1><p class="sub">一手技术判断的生产者：做研究的人（论文、核心开源）和写原创拆解的人。创始人、高管的发言另记为官方表态，不算在这里。</p></div></div>
-      <div class="scroll-x"><table class="tbl" style="min-width:760px"><thead><tr><th scope="col" style="width:24%">研究者</th><th scope="col">方向</th><th scope="col" class="r">近 7 天条数</th><th scope="col">主要持仓（注意力份额）</th><th scope="col">最近加码</th><th scope="col" class="r">信号</th></tr></thead><tbody>${rows}</tbody></table></div>
-      <p class="note">名单 v0 共 ${R.length} 人，${silent} 人这段时间没有抓到内容。名单缺中国实验室、硬件与推理系统方向的人，正在另外维护和扩充。</p>
-    </div></div>`;
-  }
-  function personPage(ri) {
-    const r = R[ri], c = r.counts || {}, pc = (v) => Math.round(v / 10);
-    const rows = byR[ri].filter((p) => Math.max(p.rec[LAST], p.base[LAST]) >= 50 || p.p[LAST] >= 600).sort((a, b) => b.p[LAST] - a.p[LAST]);
-    const chip = { 新进: '<span class="chip up">新进</span>', 退出: '<span class="chip down">退出</span>', 加仓: '<span class="up">加仓</span>', 减仓: '<span class="down">减仓</span>', 持平: '<span class="muted">持平</span>' };
-    const body = rows.map((p) => {
-      const d = pc(p.rec[LAST]) - pc(p.base[LAST]);
-      return `<tr class="click" data-href="${hT(p.t)}"><th scope="row"><a href="${hT(p.t)}" class="fam-label">${famDot(TF[p.t])}${esc(TZ[p.t])}</a></th><td class="r b">${Math.round(p.p[LAST] / 100)}%</td>
-        <td class="r">${pc(p.rec[LAST])}%</td><td class="r muted">${pc(p.base[LAST])}%</td><td class="r">${delta(d, 0)}</td><td>${chip[actOf(p.rec[LAST], p.base[LAST])]}</td><td>${spark(p.p, 110, 22, { min: 0 })}</td></tr>`;
-    }).join("");
-    const sigs = SIG.filter((s) => s.ri === ri || s.whoIds.includes(r.id));
-    const feed = lazyState === "ready"
-      ? ((IT.byR[r.id] || []).length ? `<ul class="feed">${IT.byR[r.id].slice(0, 6).map(feedLi).join("")}</ul>` : '<p class="note">没有内容。</p>')
-      : (loadLazy(), lazyNote("原文"));
-    const watched = watching("r", r.id);
-    const xN = (c.reply || 0) + (c.retweet || 0) + (c.tweet || 0) + (c.quote || 0);
-    return `<div class="page"><div class="main">
-      <nav class="crumbs" aria-label="位置"><a href="${hashFor("people")}">研究者</a><span>/</span><span>${esc(r.name)}</span></nav>
-      <div class="title-row"><div class="l"><h1 class="h-title">${esc(r.name)}</h1><p class="sub">${esc([r.grp, r.area].filter(Boolean).join(" · "))}${r.x_handle ? ` · <a href="https://x.com/${esc(r.x_handle)}" target="_blank" rel="noopener">X @${esc(r.x_handle)}</a>` : ""}${r.arxiv_name ? " · arXiv 作者名 " + esc(r.arxiv_name) : ""}</p></div>
-        <button type="button" class="btn" data-act="watch" data-k="r" data-id="${esc(r.id)}" aria-pressed="${watched}">${watched ? "★ 已关注" : "☆ 关注"}</button></div>
-      <dl class="figs"><div><dt>全部内容</dt><dd>${total(r)} 条</dd></div><div><dt>X（回复 ${c.reply || 0} · 转发 ${c.retweet || 0}）</dt><dd>${xN} 条</dd></div><div><dt>论文</dt><dd>${c.paper || 0} 篇</dd></div><div><dt>近 7 天</dt><dd>${recent7(ri)} 条</dd></div></dl>
-      <section class="sec" aria-labelledby="h-h"><div class="sec-head"><h2 class="sec-h" id="h-h">注意力持仓 <small>截至 ${D[LAST]}</small></h2></div>
-        ${rows.length ? `<div class="scroll-x"><table class="tbl" style="min-width:640px"><thead><tr><th scope="col" style="width:32%">主题</th><th scope="col" class="r">份额</th><th scope="col" class="r">近 7 天</th><th scope="col" class="r">56 天基线</th><th scope="col" class="r">变化（点）</th><th scope="col">动作</th><th scope="col">${md(D[0])} 至 ${md(D[LAST])}</th></tr></thead><tbody>${body}</tbody></table></div>
-        <p class="note">份额是衰减加权的注意力份额；近 7 天和 56 天基线是内容权重的占比。动作的规则和主题页一样。</p>` : '<p class="note">这段时间没有主题数据。</p>'}</section>
-      <section class="sec" aria-labelledby="h-pm"><div class="sec-head"><h2 class="sec-h" id="h-pm">他的内容在图谱上 <small>不以人为中心：同一个人的内容散在不同主题里</small></h2><a class="more" href="${hashFor("map", null, { r: r.id })}">在图谱中打开 ›</a></div>
-        <div class="mini-map" data-mini="person" data-rid="${esc(r.id)}">${lazyState === "ready" ? "" : lazyNote("图谱")}</div></section>
-    </div><aside class="aside">
-      <div class="card"><h3>相关信号</h3>${sigs.length ? `<ul class="movers">${sigs.map((s) => `<li><a href="${hS(s)}"><span>${s.md} ${esc(s.short)}</span></a>${gDots(s)}</li>`).join("")}</ul>` : '<p class="note">这段时间没有和他有关的信号。</p>'}</div>
-      <div class="card"><h3>最新内容</h3>${feed}</div>
-    </aside></div>`;
-  }
-
-  // ---------- views: 图谱 ----------
-  let mapApi = null;
-  function vMap() {
-    const fCounts = FAM.map(() => 0);
-    if (lazyState === "ready") for (const i of MAP.ix) fCounts[TF[IT.tp[i]]]++;
-    const fam = FAM.map((f, fi) => `<li><button type="button" data-act="mfam" data-fi="${fi}" aria-pressed="false"><i class="fam" style="background:var(--f${fi})"></i><span>${esc(f.label)}</span><span class="c">${lazyState === "ready" ? fCounts[fi] : ""}</span></button></li>`).join("");
-    const sigs = [...SIG].sort((a, b) => a.date.localeCompare(b.date)).map((s) => `<li><button type="button" data-act="msig" data-id="${esc(s.id)}" aria-pressed="false"><span class="ring" data-ring="${esc(s.id)}"></span><span>${esc(s.short)}<small>${s.md} · ${esc(s.who)} · ${esc(TS[s.ti])}</small></span></button></li>`).join("");
-    const people = R.map((r, ri) => ({ r, ri })).filter((x) => total(x.r)).sort((a, b) => a.r.name.localeCompare(b.r.name))
-      .map(({ r }) => `<option value="${esc(r.id)}">${esc(r.name)}</option>`).join("");
-    return `<div class="map-page">
-      <div class="map-stage" id="mapStage">${lazyState === "ready" ? "" : `<div class="empty" style="position:absolute;inset:0;display:grid;place-items:center">${lazyNote("图谱")}</div>`}
-        <div class="map-top"><p class="map-title" id="mapTitle"><b>语义图谱</b></p>
-          <div class="zoom"><button type="button" class="icon-btn" data-act="zin" aria-label="放大">+</button><button type="button" class="icon-btn" data-act="zout" aria-label="缩小">−</button><button type="button" class="icon-btn" data-act="zfit" aria-label="复位">⟲</button></div></div>
-        <div class="replay"><button type="button" class="play" data-act="mplay" aria-label="回放"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" id="playIcon"><path d="M3 1.5l7 4.5-7 4.5z" fill="currentColor"/></svg></button>
-          <span class="day" id="mapDay" aria-live="polite"></span><input type="range" id="mapRange" min="0" max="0" value="0" aria-label="回放日期"><span class="hint">最近 28 天的内容是实心，更早的变淡</span></div>
+    const idx = G.index || "";
+    const cell = (s, x) => {
+      const list = O.filter((o) => (o.state || null) === s && (o.outside || null) === x);
+      return `<td class="${hot(s, x) ? (list.length ? "hot" : "hot-empty") : ""}">${list.map((o) => `<a href="${hO(o)}" class="mchip">${famDot(o.fam)}${esc(short(o))}</a>`).join("")}</td>`;
+    };
+    const matrix = `<div class="scroll-x"><table class="matrix"><thead><tr><th scope="col"><span class="muted">圈内 ↓ · 外部 →</span></th>${MATRIX_COLS.map((x) => `<th scope="col"${tipAttr(GLOSS.外部世界)}>${x ? `${pie(x)}${esc(x)}` : "见原文"}</th>`).join("")}</tr></thead>
+      <tbody>${MATRIX_ROWS.map((s) => `<tr><th scope="row"${tipAttr(GLOSS.圈内状态)}>${s ? `${pie(s)}${esc(s)}` : "见原文"}</th>${MATRIX_COLS.map((x) => cell(s, x)).join("")}</tr>`).join("")}</tbody></table></div>`;
+    const high = WL.map((w, k) => ({ w, k })).filter(({ w }) => /高优先/.test(w.group)).slice(0, 6);
+    const watchRows = (high.length ? high : WL.slice(0, 6).map((w, k) => ({ w, k }))).map(({ w, k }) => `<li><a href="${hashFor("watch", null, { w: k })}" class="t">${esc(w.title)}</a>
+      <div class="m">${w.objects.map((id) => OI[id] !== undefined ? objLink(O[OI[id]]) : "").join(" ")}</div>
+      ${w.fields["下一触发"] ? `<p class="x"><span class="lab">下一触发</span>${inline(cut(w.fields["下一触发"], 150))}</p>` : ""}</li>`).join("");
+    const mineO = MINE.o.filter((id) => OI[id] !== undefined).map((id) => O[OI[id]]), mineP = MINE.p.filter((id) => PI[id] !== undefined).map((id) => P[PI[id]]);
+    const cands = (G.candidates || "").match(/^##\s+(.+)$/gm) || [];
+    return `<div class="page">
+      <div class="main">
+        <section class="sec">
+          <div class="title-row"><div class="l"><h1 class="h-page">概览</h1><p class="sub">研究 agent 的图谱 · ${esc(RUN_NAME)} · 截至 ${esc(AS_OF)}${G.generated ? ` · 展示页更新于 ${esc(G.generated)}` : ""}</p></div></div>
+          <dl class="figs"><div><dt>对象</dt><dd>${O.length}</dd></div><div><dt>研究者</dt><dd>${P.length}</dd></div><div><dt${tipAttr(GLOSS.观察清单)}>观察清单</dt><dd>${WL.length}</dd></div><div><dt${tipAttr(GLOSS.信号)}>信号</dt><dd>${SG.length}</dd></div><div><dt>时间线条目</dt><dd>${TL_TOTAL}</dd></div></dl>
+        </section>
+        <section class="sec card lead-card"><h2 class="sec-h">这一次运行的结论 <small>研究 agent 写的</small></h2>${md(sectionOf(idx, "本周认知变化审查结论"), "")}</section>
+        <section class="sec"><div class="sec-head"><h2 class="sec-h">圈内 × 外部 <small>每个对象页开头的两个判断</small></h2></div>
+          ${matrix}
+          <p class="note">高亮的格子是「圈内已经在动、外面还很少讲」。圈内状态和外部世界都取 agent 在对象页写的第一句；那句写成复合判断（比如分层、分阶段）的，放在「见原文」，点进对象页看全文。</p></section>
+        <section class="sec"><div class="sec-head"><h2 class="sec-h">观察清单 · 高优先</h2><a class="more" href="${hashFor("watch")}">全部 ${WL.length} 条</a></div><ul class="wlist">${watchRows}</ul></section>
       </div>
-      <aside class="map-rail" aria-label="图例和信号">
-        <section class="sec"><h2 class="sec-h">怎么读这张图</h2><p class="note">每个点是一条内容：论文最大，原创、引用、回复、转发依次变小。颜色是主题族。位置由主题之间的语义关系决定：常一起出现、被同一批人一起关注的主题挨得近（主题共现 + 研究者共同关注 + 主题族先验，SMACOF 排布，位置固定）。黑圈是信号，连线连到组成它的内容，圈里的弧是形成进度。</p></section>
-        <section class="sec"><h2 class="sec-h">主题族</h2><ul class="fam-list">${fam}</ul></section>
-        <section class="sec"><h2 class="sec-h">信号 <small>点一下回放它的形成</small></h2><ul class="rail-sigs">${sigs}</ul></section>
-        <section class="sec"><h2 class="sec-h">只看一个人</h2><select id="mapPerson" class="btn" style="width:100%"><option value="">全部研究者</option>${people}</select></section>
-        <div id="mapPick"></div>
-        <p class="note">${fmt(ITEMS_TOTAL - NT.placed)} 条内容没有归入任何主题（关键词规则没匹配上），不在图上。研究 agent 读过之后再上图。</p>
+      <aside class="aside">
+        ${mineO.length || mineP.length ? `<section class="card"><h3>我的自选</h3><ul class="plain">${mineO.map((o) => `<li>${objLink(o)}</li>`).join("")}${mineP.map((p) => `<li><a href="${hP(p)}">${esc(p.name)}</a></li>`).join("")}</ul></section>` : ""}
+        <section class="card"><h3>下一次运行先做 <small class="muted">agent 写给自己的</small></h3>${md(sectionOf(idx, "下一次运行先做"))}</section>
+        <section class="card flat"><h3>数据边界 <small class="muted">agent 写的</small></h3>${md(sectionOf(idx, "数据边界"))}</section>
+        ${cands.length ? `<section class="card"><h3>研究者候选 <small class="muted">agent 建议，等你确认</small></h3><ul class="plain">${cands.map((h) => `<li>${esc(h.replace(/^##\s+/, ""))}</li>`).join("")}</ul><p style="margin-top:8px"><a class="more" href="${hashFor("log", "candidates")}">看依据</a></p></section>` : ""}
+        <section class="card flat"><h3>这些词是什么意思</h3><dl class="gloss">${["圈内状态", "外部世界", "深度", "立场"].map((k) => `<div><dt>${k}</dt><dd>${esc(GLOSS[k])}</dd></div>`).join("")}</dl><p class="note" style="margin-top:8px">全部字段的定义在研究 agent 展示页的「概念和字段」。这里只显示 agent 写下的词，Atlas 自己不判断。</p></section>
       </aside></div>`;
   }
 
-  // ---------- the map renderer (canvas, frozen positions, replay by day) ----------
+  // ---------- 对象 ----------
+  const stateKey = (o) => (o.state ? STATES.indexOf(o.state) : STATES.length);
+  function vObjects() {
+    if (S.id && OI[S.id] !== undefined) return objectPage(O[OI[S.id]]);
+    const counts = { all: O.length }; MATRIX_ROWS.forEach((s) => { counts[s || "原文"] = O.filter((o) => (o.state || null) === s).length; });
+    const f = S.f in counts ? S.f : "all";
+    const list = O.filter((o) => f === "all" || (o.state || null) === (f === "原文" ? null : f))
+      .sort((a, b) => stateKey(a) - stateKey(b) || b.last.localeCompare(a.last));
+    const seg = ["all", ...STATES, "原文"].filter((k) => k === "all" || counts[k]).map((k) => `<button type="button" data-act="ofilter" data-f="${k}" aria-pressed="${f === k}">${k === "all" ? "全部" : k === "原文" ? "见原文" : k} <span>${counts[k]}</span></button>`).join("");
+    const rows = list.map((o) => `<tr class="click" data-href="${hO(o)}"><th scope="row"><a href="${hO(o)}" class="olink">${famDot(o.fam)}<span>${esc(short(o))}</span></a>${o.index ? `<span class="t2 clamp">${inline(plain(o.index.line))}</span>` : ""}</th>
+      <td>${stateChip(o)}</td><td class="hide-n">${outChip(o)}</td><td class="r num">${o.timeline.length}</td><td class="num hide-n">${esc(o.last || "—")}</td><td class="r num hide-n">${o.people.length || ""}</td></tr>`).join("");
+    return `<div class="page single"><div class="main">
+      <section class="sec"><div class="title-row"><div class="l"><h1 class="h-page">对象</h1><p class="sub">一个对象是一个具体到工程细节的技术做法，是图谱的基本单位。${O.length} 个对象页都由研究 agent 写，按圈内状态排。</p></div><div class="seg" role="group" aria-label="按圈内状态筛选">${seg}</div></div>
+      <div class="scroll-x"><table class="tbl"><thead><tr><th scope="col">对象 · agent 的一句话</th><th scope="col"${tipAttr(GLOSS.圈内状态)}>圈内</th><th scope="col" class="hide-n"${tipAttr(GLOSS.外部世界)}>外部</th><th scope="col" class="r">时间线</th><th scope="col" class="hide-n">最近一条</th><th scope="col" class="r hide-n">名单内研究者</th></tr></thead><tbody>${rows}</tbody></table></div>
+      <p class="note">颜色点是图谱上的颜色分组（${FAMS.map((f, fi) => `${famDot(fi)}${esc(f.label)}`).join("、")}）。分组是 Atlas 暂定的，只为上色，不是 agent 的判断。</p></section></div></div>`;
+  }
+  const OBJ_SECTIONS = [["工程上是什么", "工程上是什么"], ["值得盯的参数", "值得盯的参数"], ["涉及机构", "涉及机构"], ["上位 / 相关对象", "上位 / 相关对象"], ["证据限制", "证据限制"]];
+  function objectPage(o) {
+    const f = o.fields;
+    const tl = o.timeline.map((t) => `<li class="${t.title_only ? "to" : ""}">
+        <div class="m"><span class="d num">${esc(t.date || "日期不明")}</span><span class="who">${esc(t.who || "")}</span>${ladder(t.depth, t.depth_raw)}${stanceChip(t.stances, t.stance_raw)}${t.title_only ? `<span class="chip ghost"${tipAttr("只有题名或空正文，agent 不据此判断")}>只有题名</span>` : ""}</div>
+        <p class="x">${esc(t.text)}</p>${t.links.length ? `<p class="links">${t.links.map((l) => linkHtml(l.text, l.url, "objects")).join(" ")}</p>` : ""}${t.more.length ? `<ul class="more-l">${t.more.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}</li>`).join("");
+    const extra = Object.entries(o.sections || {}).filter(([, body]) => body.trim()).map(([k, body]) => `<details class="sec-d" open><summary>${esc(k)}</summary>${md(body, "objects")}</details>`).join("");
+    const people = o.people.map((pid) => P[PI[pid]]).map((p) => {
+      const a = p.attention.find((x) => (x.objects || []).includes(o.id));
+      return `<li><a href="${hP(p)}">${esc(p.name)}</a>${a ? `<span class="m">${ladder(a.depth, a.depth_raw)}${stanceChip(a.stances, a.stance_raw)}</span>` : `<span class="m muted small">出现在时间线上</span>`}</li>`;
+    }).join("");
+    const watch = o.watch.map((k) => watchCard(WL[k], k, true)).join("");
+    const rel = o.related.filter((id) => OI[id] !== undefined).map((id) => `<li>${objLink(O[OI[id]])}</li>`).join("");
+    const nSt = o.timeline.length - o.counts.none;
+    return `<div class="page"><div class="main">
+      <nav class="crumbs" aria-label="位置"><a href="${hashFor("objects")}">对象</a><span>/</span><span>${esc(short(o))}</span></nav>
+      <section class="sec">
+        <div class="title-row"><div class="l"><h1 class="h-title">${esc(o.title)}</h1></div>
+          <button type="button" class="btn" data-act="mine" data-k="o" data-id="${esc(o.id)}" aria-pressed="${mine("o", o.id)}">${mine("o", o.id) ? "★ 已加自选" : "☆ 加入我的自选"}</button></div>
+        <div class="meta">${stateChip(o)}${outChip(o)}<span class="muted small">${famDot(o.fam)} 图上分组：${esc(famName(o.fam))}（Atlas 暂定）</span><a class="small" href="${hashFor("map", null, { o: o.id })}">在图谱里看</a></div>
+        ${o.index ? `<p class="lead">${inline(o.index.line, "objects")}</p>` : ""}
+        <dl class="kv2"><div><dt${tipAttr(GLOSS.圈内状态)}>圈内状态</dt><dd>${md(f["圈内状态"] || "未写", "objects")}</dd></div><div><dt${tipAttr(GLOSS.外部世界)}>外部世界</dt><dd>${md(f["外部世界"] || "未写", "objects")}</dd></div></dl>
+      </section>
+      <section class="sec"><h2 class="sec-h">立场分布 <small>时间线 ${o.timeline.length} 条里写了立场的 ${nSt} 条</small></h2>${stanceBar(o.counts)}${f["立场分布"] ? md(f["立场分布"], "objects") : ""}</section>
+      ${OBJ_SECTIONS.filter(([k]) => f[k]).map(([k, label]) => `<section class="sec"><h2 class="sec-h">${esc(label)}</h2>${md(f[k], "objects")}</section>`).join("")}
+      <section class="sec"><h2 class="sec-h">时间线 <small>日期 · 谁 · 做了或说了什么 · 深度 · 立场 · 链接，按 agent 写的顺序</small></h2><ol class="tl">${tl || "<li class='muted'>没有时间线</li>"}</ol></section>
+      ${extra}
+      </div>
+      <aside class="aside">
+        <div class="mini-map" data-o="${o.i}"><p class="map-title"><b>${esc(short(o))}</b> 在图谱上</p></div>
+        ${watch ? `<section class="card"><h3>在观察清单上</h3>${watch}</section>` : ""}
+        ${o.sigs.length ? `<section class="card"><h3>信号</h3><ul class="plain">${o.sigs.map((s) => `<li><a href="${hashFor("watch", s.id)}">${esc(s.title)}</a></li>`).join("")}</ul></section>` : ""}
+        <section class="card"><h3>名单内研究者 <small class="muted">${o.people.length} 位</small></h3>${people ? `<ul class="plist">${people}</ul>` : `<p class="note">时间线上没有名单内的研究者。</p>`}<p class="note" style="margin-top:8px">人物页不直接链接对象页（v1），这里按两边引用了同一条证据、或时间线写了这个人来对上，可能漏。</p></section>
+        ${rel ? `<section class="card"><h3>agent 写的相关对象</h3><ul class="plain">${rel}</ul></section>` : ""}
+      </aside></div>`;
+  }
+
+  // ---------- 研究者 ----------
+  function vPeople() {
+    if (S.id && PI[S.id] !== undefined) return personPage(P[PI[S.id]]);
+    const rows = [...P].sort((a, b) => b.attention.length - a.attention.length || a.name.localeCompare(b.name)).map((p) => `<tr class="click" data-href="${hP(p)}"><th scope="row"><a href="${hP(p)}">${esc(p.name)}</a><span class="t2">${esc(p.handle)}</span></th>
+      <td class="hide-n">${roleChips(p)}</td><td class="r num">${p.attention.length}</td><td class="hide-n"><span class="clamp small">${p.index ? inline(plain(p.index.line)) : ""}</span></td></tr>`).join("");
+    return `<div class="page single"><div class="main"><section class="sec">
+      <div class="title-row"><div class="l"><h1 class="h-page">研究者</h1><p class="sub">名单内有人物页的 ${P.length} 位。研究者是一手技术判断的生产者：亲手做技术、或亲手把别人的技术拆开看，并公开说出判断。</p></div></div>
+      <div class="scroll-x"><table class="tbl"><thead><tr><th scope="col">研究者</th><th scope="col" class="hide-n">角色</th><th scope="col" class="r"${tipAttr("人物页「现在在关注」里的对象数")}>在关注</th><th scope="col" class="hide-n">agent 的一句话</th></tr></thead><tbody>${rows}</tbody></table></div>
+      <p class="note">候选人（agent 读材料时发现、不在名单里的人）在 <a href="${hashFor("log", "candidates")}">日志 · 研究者候选</a>。</p></section></div></div>`;
+  }
+  function personPage(p) {
+    const f = p.fields;
+    const att = p.attention.map((a) => `<tr><th scope="row">${(a.objects || []).length ? a.objects.filter((id) => OI[id] !== undefined).map((id) => objLink(O[OI[id]])).join(" ") + `<span class="t2">${esc(a.object)}</span>` : `<span>${esc(a.object)}</span>`}${a.note ? `<span class="t2">${esc(cut(a.note, 220))}</span>` : ""}</th>
+      <td>${ladder(a.depth, a.depth_raw)}</td><td>${stanceChip(a.stances, a.stance_raw)}</td><td class="num nowrap hide-n">${esc(a.first_seen || "—")}</td><td class="hide-n">${a.links.map((l) => linkHtml(l.text, l.url, "people")).join(" ")}</td></tr>`).join("");
+    const dated = (list) => list.length ? `<ol class="tl">${list.map((x) => `<li><div class="m"><span class="d num">${esc(x.date || "")}</span></div><p class="x">${esc(x.text.replace(/^\s*\d{4}(-\d{2}){0,2}\s*[·:：]?\s*/, ""))}</p>${x.links.length ? `<p class="links">${x.links.map((l) => linkHtml(l.text, l.url, "people")).join(" ")}</p>` : ""}${x.more.length ? `<ul class="more-l">${x.more.map((m) => `<li>${esc(m)}</li>`).join("")}</ul>` : ""}</li>`).join("")}</ol>` : `<p class="note">没有。</p>`;
+    const onObjs = uniq(p.onTimeline.map(([oi]) => oi)).map((oi) => O[oi]);
+    return `<div class="page"><div class="main">
+      <nav class="crumbs" aria-label="位置"><a href="${hashFor("people")}">研究者</a><span>/</span><span>${esc(p.name)}</span></nav>
+      <section class="sec">
+        <div class="title-row"><div class="l"><h1 class="h-title">${esc(p.name)} <span class="muted h-handle">${esc(p.handle)}</span></h1><div class="meta">${roleChips(p)}</div></div>
+          <button type="button" class="btn" data-act="mine" data-k="p" data-id="${esc(p.id)}" aria-pressed="${mine("p", p.id)}">${mine("p", p.id) ? "★ 已加自选" : "☆ 加入我的自选"}</button></div>
+        ${p.index ? `<p class="lead">${inline(p.index.line, "people")}</p>` : ""}
+        <dl class="kv2">${["为什么算研究者、从什么时候起", "实际在哪里发表", "可靠性备注"].filter((k) => f[k]).map((k) => `<div><dt>${esc(k)}</dt><dd>${md(f[k], "people")}</dd></div>`).join("")}</dl>
+      </section>
+      <section class="sec"><h2 class="sec-h">现在在关注 <small>${p.attention.length} 个对象 · 关注不等于看好</small></h2>
+        ${att ? `<div class="scroll-x"><table class="tbl"><thead><tr><th scope="col">对象</th><th scope="col"${tipAttr(GLOSS.深度)}>深度</th><th scope="col"${tipAttr(GLOSS.立场)}>立场</th><th scope="col" class="hide-n">首次</th><th scope="col" class="hide-n">证据</th></tr></thead><tbody>${att}</tbody></table></div>` : `<p class="note">没有。</p>`}</section>
+      <section class="sec"><h2 class="sec-h">在评价 / 争论 <small>对别人工作的反应，不算关注</small></h2>${dated(p.reacting)}</section>
+      <section class="sec"><h2 class="sec-h">淡出</h2>${dated(p.fading)}</section>
+      <section class="sec"><h2 class="sec-h">历史 <small>按日期</small></h2>${dated(p.history)}</section>
+      </div>
+      <aside class="aside">
+        <div class="mini-map" data-p="${esc(p.id)}"><p class="map-title"><b>${esc(p.name)}</b> 出现在哪些对象上</p></div>
+        <section class="card"><h3>出现在这些对象的时间线上</h3>${onObjs.length ? `<ul class="plain">${onObjs.map((o) => `<li>${objLink(o)} <span class="muted small num">${p.onTimeline.filter(([oi]) => oi === o.i).length} 条</span></li>`).join("")}</ul>` : `<p class="note">对象页的时间线上没有写到这个名字。</p>`}</section>
+      </aside></div>`;
+  }
+
+  // ---------- 观察与信号 ----------
+  const W_FIELDS = [["当前", "现在到哪"], ["还差", "还差什么证据"], ["下一触发", "什么会改变判断"]];
+  function watchCard(w, k, compact) {
+    return `<article class="wcard" id="w-${k}"><h3>${compact ? `<a href="${hashFor("watch", null, { w: k })}">${esc(w.title)}</a>` : esc(w.title)}</h3>
+      ${!compact && w.objects.length ? `<div class="m">${w.objects.filter((id) => OI[id] !== undefined).map((id) => objLink(O[OI[id]])).join(" ")}</div>` : ""}
+      ${W_FIELDS.filter(([key]) => w.fields[key]).filter(([key]) => !compact || key === "下一触发").map(([key, label]) => `<div class="wf${key === "下一触发" ? " trig" : ""}"><span class="lab">${esc(label)}</span>${md(w.fields[key], "")}</div>`).join("")}
+      ${!Object.keys(w.fields).length ? md(w.raw, "") : ""}</article>`;
+  }
+  const SIG_FIELDS = ["是什么", "为什么值得看", "证据", "全局位置", "把握", "什么情况说明我错了", "接下来盯什么", "粗略旁证", "复核结论"];
+  function signalPage(s) {
+    const v = (VERD[s.id] || {}).v || "";
+    return `<div class="page"><div class="main">
+      <nav class="crumbs" aria-label="位置"><a href="${hashFor("watch")}">观察与信号</a><span>/</span><span>信号</span></nav>
+      <section class="sec"><h1 class="h-title">${esc(s.title)}</h1><div class="meta"><span class="num">${esc(s.date || "")}</span>${s.confidence ? `<span class="chip type">把握 ${esc(s.confidence)}</span>` : ""}${(s.objects || []).filter((id) => OI[id] !== undefined).map((id) => objLink(O[OI[id]])).join(" ")}</div></section>
+      ${SIG_FIELDS.filter((k) => s.fields[k]).map((k) => `<section class="sec"><h2 class="sec-h">${esc(k)}</h2>${md(s.fields[k], "")}</section>`).join("")}
+      <details class="sec-d"><summary>原文</summary>${md(s.raw, "")}</details></div>
+      <aside class="aside"><section class="card"><h3>你的判定 <small class="muted">只存在这个浏览器里</small></h3><div class="verdicts">${Object.entries(VL).map(([k, l]) => `<button type="button" class="vbtn" data-act="verdict" data-id="${esc(s.id)}" data-v="${k}" aria-pressed="${v === k}">${esc(l)}</button>`).join("")}</div>
+        <p class="note" style="margin-top:8px">agent 的复核结论在左边「复核结论」里，和你的判定分开记。</p></section></aside></div>`;
+  }
+  function vWatch() {
+    const s = S.id && SG.find((x) => x.id === S.id);
+    if (s) return signalPage(s);
+    const sigs = SG.length ? `<ul class="sig-list">${[...SG].sort((a, b) => String(b.date).localeCompare(String(a.date))).map((x) => `<li><a class="sig-row" href="${hashFor("watch", x.id)}"><span class="d">${esc((x.date || "").slice(5))}</span><span class="o">${esc(x.title)}</span><span class="r">${x.confidence ? `<span class="chip type">把握 ${esc(x.confidence)}</span>` : ""}${VERD[x.id] ? `<span class="chip">${esc(VL[VERD[x.id].v])}</span>` : ""}</span></a></li>`).join("")}</ul>`
+      : `<div class="card flat">${empty("还没有信号", IS_BOOT ? "冷启动这一次按规则不发信号。从 11-25 起每天跑一次，agent 写出的信号会按六件事显示在这里：是什么、为什么值得看、证据、全局位置、把握和怎么会错、接下来盯什么；旁边是你的判定。" : "这次运行 agent 没有写信号。")}</div>`;
+    let k = 0;
+    const groups = (G.watch_groups || []).map((g) => {
+      const items = WL.map((w, i) => ({ w, i })).filter(({ w }) => w.group === g.title);
+      k += items.length;
+      return `<section class="sec"><h2 class="sec-h">${inline(g.title)}</h2>${items.length ? `<div class="wgrid">${items.map(({ w, i }) => watchCard(w, i, false)).join("")}</div>` : md(g.body, "")}</section>`;
+    }).join("");
+    return `<div class="page"><div class="main">
+      <section class="sec"><h1 class="h-page">观察与信号</h1>${G.watch_intro ? `<p class="sub">${inline(G.watch_intro)}</p>` : ""}</section>
+      <section class="sec"><h2 class="sec-h"${tipAttr(GLOSS.信号)}>信号 <small>${SG.length} 个</small></h2>${sigs}</section>
+      ${groups || WL.map((w, i) => watchCard(w, i, false)).join("")}
+      </div>
+      <aside class="aside"><section class="card flat"><h3>怎么读</h3><p class="note">${esc(GLOSS.观察清单)}</p><p class="note" style="margin-top:8px">清单是研究 agent 自己的，按「下一份能改变判断的证据」排序，不按热度。你自己加的在概览的「我的自选」里。</p></section></aside></div>`;
+  }
+
+  // ---------- 日志 ----------
+  function vLog() {
+    const days = Object.keys(G.journal || {}).sort().reverse();
+    const docs = [...days.map((d) => ({ id: d, t: `日志 ${d}`, m: "这次运行进来了什么、怎么读、改了什么", src: G.journal[d] })),
+      { id: "index", t: "图谱总览页", m: "agent 每次开工先读它", src: G.index }, { id: "candidates", t: "研究者候选", m: "名单外、持续产出一手判断的人", src: G.candidates }].filter((d) => d.src);
+    const cur = docs.find((d) => d.id === S.id) || docs[0];
+    const list = docs.map((d) => `<li><a class="row" href="${hashFor("log", d.id)}" aria-current="${d === cur}"><span class="t">${esc(d.t)}</span><span class="m">${esc(d.m)}</span></a></li>`).join("");
+    const body = cur ? String(cur.src).replace(/^#\s+.*\n/, "") : "";
+    const title = cur ? ((String(cur.src).match(/^#\s+(.*)$/m) || [])[1] || cur.t) : "";
+    return `<div class="desk" data-open="${S.id ? "true" : "false"}">
+      <div class="desk-list"><div class="desk-head"><div class="top"><h1 class="h-page">日志</h1></div><p class="note">研究 agent 写的运行日志和总览页，原样显示。</p></div><ul class="rows">${list}</ul></div>
+      <div class="desk-detail"><a class="back" href="${hashFor("log")}">‹ 全部日志</a>${cur ? `<article class="detail"><h2 class="h-title">${inline(title)}</h2>${md(body, "")}</article>` : empty("没有日志", "")}</div></div>`;
+  }
+
+  // ---------- 图谱: replay steps ----------
+  const LASTD = maxDate([AS_OF, ...O.map((o) => o.last)]).slice(0, 10) || AS_OF;
+  const DAYCUT = addDays(LASTD, -45), MONTHCUT = (+LASTD.slice(0, 4) - 2) + "-01";
+  const keyOf = (d) => (d.length >= 10 && d >= DAYCUT ? d.slice(0, 10) : d.length >= 7 && d.slice(0, 7) >= MONTHCUT ? d.slice(0, 7) : d.slice(0, 4));
+  const startOf = (k) => (k.length === 4 ? k + "-01-01" : k.length === 7 ? k + "-01" : k);
+  const endOf = (k) => { if (k.length === 4) return k + "-12-31"; if (k.length === 7) { const [y, m] = k.split("-").map(Number); return new Date(Date.UTC(y, m, 0)).toISOString().slice(0, 10); } return k; };
+  const KEYS = uniq([...O.flatMap((o) => o.timeline.map((t) => t.date).filter(Boolean).map(keyOf)), keyOf(LASTD), ...SG.filter((s) => s.date).map((s) => keyOf(s.date))])
+    .sort((a, b) => startOf(a).localeCompare(startOf(b)) || a.length - b.length);
+  const STEPS = KEYS.map((k) => { const end = endOf(k); return { k, at: end > LASTD ? LASTD : end, label: k.length === 4 ? k + " 年" : k }; });
+  const STEP_OF = Object.fromEntries(KEYS.map((k, i) => [k, i]));
+  const LAST_STEP = STEPS.length - 1, RUN_STEP = STEP_OF[keyOf(RUN_DATE || LASTD)] ?? LAST_STEP;
+  const stepOfDate = (d) => (d ? STEP_OF[keyOf(d)] ?? LAST_STEP : LAST_STEP);
+  const PTS = M.points.map(([oi, ti, x, y, r], k) => {
+    const e = O[oi].timeline[ti];
+    return { k, oi, ti, x, y, r, e, s: stepOfDate(e.date), at: STEPS[stepOfDate(e.date)].at, sc: stCls(e.stances[0]), to: !!e.title_only, f: FAM_OF[oi], ppl: e.people || [] };
+  });
+  const STEP_COUNTS = STEPS.map((_, i) => PTS.filter((p) => p.s === i).length);
+
+  // ---------- 图谱: the canvas (frozen positions, replay by step) ----------
   function MapView(host, opts) {
     const cv = document.createElement("canvas");
     cv.setAttribute("role", "img");
-    cv.setAttribute("aria-label", "语义图谱：每个点是一条内容，按主题语义排布");
+    cv.setAttribute("aria-label", "语义图谱：每个圆盘是一个对象，圈里的点是对象时间线上的条目");
     host.insertBefore(cv, host.firstChild);
     const ctx = cv.getContext("2d");
     const mini = opts.mode === "mini";
     let W = 0, H = 0, dpr = 1, raf = 0, colors = null;
     const cam = { x: 0, y: 0, k: 1 };
-    const st = { day: NDAYS - 1, sel: opts.signal || null, fam: null, person: opts.person || null, focusT: opts.topic ?? null, hover: null, pick: null, playing: 0, pulse: {} };
-    const RAD = { paper: 5.2, tweet: 3.4, quote: 3.2, reply: 2.6, retweet: 2.2 };
-    const pts = MAP.ix.map((i, k) => ({ i, x: MAP.xy[2 * k], y: MAP.xy[2 * k + 1], r: RAD[ITEMS[i].kind] || 2.6, f: TF[MAP.tp[k]], t: MAP.tp[k], d: IT.day[i], rid: ITEMS[i].r }));
-    const ptOf = {}; pts.forEach((p) => { ptOf[p.i] = p; });
-    const sigs = SIG.map((s) => ({ s, x: MAP.sig[s.id][0], y: MAP.sig[s.id][1], d: Math.round((Date.parse(s.date) - Date.parse(DAY0)) / DAY), items: [...s.ev, ...s.con].filter((i) => ptOf[i]) }));
+    const st = { step: LAST_STEP, sel: opts.object ?? null, anchor: null, person: opts.person || null, fam: null, hover: null, pick: null, playing: 0, color: opts.color || "group" };
+    const hubs = M.hubs.map(([x, y, r], oi) => ({ oi, x, y, r, s0: Math.min(LAST_STEP, ...PTS.filter((p) => p.oi === oi).map((p) => p.s)) }));
+    const anchors = M.anchors.map(([kind, key, oi, x, y]) => {
+      const sig = kind === "signal" ? SG.find((s) => s.id === key) : null;
+      return { kind, key, oi, x, y, s: sig ? stepOfDate(sig.date) : RUN_STEP, title: sig ? sig.title : (WL[+key] || {}).title || "" };
+    });
     const GC = 24, grid = new Map();
-    for (const p of pts) { const k = Math.floor(p.x / GC) + "," + Math.floor(p.y / GC); if (!grid.has(k)) grid.set(k, []); grid.get(k).push(p); }
+    for (const p of PTS) { const g = Math.floor(p.x / GC) + "," + Math.floor(p.y / GC); if (!grid.has(g)) grid.set(g, []); grid.get(g).push(p); }
     const readColors = () => {
-      const cs = getComputedStyle(document.documentElement);
-      const g = (n) => cs.getPropertyValue(n).trim();
-      colors = { f: FAM.map((_, fi) => g("--f" + fi)), bg: g("--map-bg"), ink: g("--map-ink"), halo: g("--map-halo"), trig: g("--trigger"), dim: parseFloat(g("--map-dim")) || 0.16, ink3: g("--ink-3") };
+      const cs = getComputedStyle(document.documentElement), g = (n) => cs.getPropertyValue(n).trim();
+      colors = { f: FAMS.map((_, fi) => g("--f" + fi)), none: g("--fam-none"), st: Object.fromEntries(["sup", "neu", "dbt", "neg", "off", "none"].map((k) => [k, g("--st-" + k)])),
+        bg: g("--map-bg"), ink: g("--map-ink"), halo: g("--map-halo"), edge: g("--map-edge"), dim: parseFloat(g("--map-dim")) || 0.16, font: getComputedStyle(document.body).fontFamily };
     };
+    const famColor = (fi) => (fi >= 0 ? colors.f[fi] : colors.none);
+    const ptColor = (p) => (st.color === "stance" ? colors.st[p.sc] : famColor(p.f));
     const toS = (x, y) => [(x - cam.x) * cam.k + W / 2, (y - cam.y) * cam.k + H / 2];
     const toW = (sx, sy) => [(sx - W / 2) / cam.k + cam.x, (sy - H / 2) / cam.k + cam.y];
     function fit(box, pad = 40) {
-      const [x0, y0, x1, y1] = box;
-      const bottom = mini ? 0 : 64;
-      cam.k = Math.min((W - pad * 2) / Math.max(40, x1 - x0), (H - pad * 2 - bottom) / Math.max(40, y1 - y0));
-      cam.k = Math.max(0.35, Math.min(6, cam.k));
-      cam.x = (x0 + x1) / 2; cam.y = (y0 + y1) / 2 + (bottom / 2) / cam.k;
+      const [x0, y0, x1, y1] = box, bottom = mini ? 0 : 84;
+      cam.k = Math.max(0.3, Math.min(6, Math.min((W - pad * 2) / Math.max(40, x1 - x0), (H - pad * 2 - bottom) / Math.max(40, y1 - y0))));
+      cam.x = (x0 + x1) / 2; cam.y = (y0 + y1) / 2 + bottom / 2 / cam.k;
     }
-    const bboxOf = (list, extra = []) => {
-      const xs = list.map((p) => p.x).concat(extra.map((e) => e[0])), ys = list.map((p) => p.y).concat(extra.map((e) => e[1]));
-      return xs.length ? [Math.min(...xs) - 20, Math.min(...ys) - 20, Math.max(...xs) + 20, Math.max(...ys) + 20] : MAP.bounds;
-    };
+    const bboxOf = (list) => list.length ? [Math.min(...list.map((p) => p[0])) - 24, Math.min(...list.map((p) => p[1])) - 24, Math.max(...list.map((p) => p[0])) + 24, Math.max(...list.map((p) => p[1])) + 24] : M.bounds;
     function home() {
-      if (st.sel) { const g = sigs.find((x) => x.s.id === st.sel); if (g) return fit(bboxOf(g.items.map((i) => ptOf[i]), [[g.x, g.y]]), 70); }
-      if (st.focusT !== null) {
-        const ti = st.focusT, h = MAP.hubs[ti];
-        const list = pts.filter((p) => p.t === ti);
-        return fit(bboxOf(list, [[h[0] - 60, h[1] - 60], [h[0] + 60, h[1] + 60], ...sigs.filter((g) => g.s.ti === ti).map((g) => [g.x, g.y])]), 30);
-      }
-      fit(MAP.bounds, mini ? 12 : 24);
+      if (st.sel !== null) { const h = hubs[st.sel]; return fit([h.x - h.r - 70, h.y - h.r - 50, h.x + h.r + 70, h.y + h.r + 50], 16); }
+      if (st.person) { const list = PTS.filter((p) => p.ppl.includes(st.person)); if (list.length) return fit(bboxOf(list.flatMap((p) => { const h = hubs[p.oi]; return [[h.x - h.r, h.y - h.r], [h.x + h.r, h.y + h.r]]; })), mini ? 14 : 40); }
+      fit(M.bounds, mini ? 10 : 24);
     }
     function resize() {
       const r = host.getBoundingClientRect();
@@ -628,130 +457,116 @@
     }
     const draw = () => { if (!raf) raf = requestAnimationFrame(paint); };
     function alphaOf(p) {
-      const age = st.day - p.d;
-      if (age < 0) return 0;
-      let a = mini ? 1 : age <= 28 ? 1 : 0.32;
-      if (st.sel) { const g = sigs.find((x) => x.s.id === st.sel); if (!g || !g.items.includes(p.i)) a *= colors.dim; }
-      else if (st.focusT !== null && p.t !== st.focusT) a *= 0.22;
+      if (p.s > st.step) return 0;
+      let a = mini || p.s === st.step || p.at >= addDays(STEPS[st.step].at, -28) ? 1 : 0.3;
+      if (st.sel !== null && p.oi !== st.sel) a *= mini ? 0.25 : colors.dim;
       if (st.fam !== null && p.f !== st.fam) a *= colors.dim;
-      if (st.person && p.rid !== st.person) a *= colors.dim;
+      if (st.person && !p.ppl.includes(st.person)) a *= colors.dim;
       return a;
     }
-    function label(text, x, y, boxes, opt = {}) {
-      ctx.font = `${opt.bold ? 600 : 500} ${opt.size || 12}px ${getComputedStyle(document.body).fontFamily}`;
-      const w = ctx.measureText(text).width, h = (opt.size || 12) + 4;
-      const cands = opt.cands || [[0, 0, "center"]];
-      for (const [dx, dy, al] of cands) {
+    function label(text, x, y, boxes, o = {}) {
+      ctx.font = `${o.bold ? 600 : 500} ${o.size || 12}px ${colors.font}`;
+      const w = ctx.measureText(text).width, h = (o.size || 12) + 4;
+      for (const [dx, dy, al] of o.cands || [[0, 0, "center"]]) {
         const lx = al === "left" ? x + dx : al === "right" ? x + dx - w : x + dx - w / 2, ly = y + dy - h / 2;
         const b = [lx - 3, ly - 1, lx + w + 3, ly + h + 1];
         if (b[0] < 2 || b[2] > W - 2 || b[1] < 2 || b[3] > H - 2) continue;
         if (boxes.some((q) => !(b[2] < q[0] || b[0] > q[2] || b[3] < q[1] || b[1] > q[3]))) continue;
         boxes.push(b);
         ctx.lineWidth = 3.5; ctx.strokeStyle = colors.halo; ctx.lineJoin = "round"; ctx.textBaseline = "middle"; ctx.textAlign = "left";
-        ctx.strokeText(text, lx, ly + h / 2); ctx.fillStyle = opt.color || colors.ink; ctx.fillText(text, lx, ly + h / 2);
+        ctx.strokeText(text, lx, ly + h / 2); ctx.fillStyle = o.color || colors.ink; ctx.fillText(text, lx, ly + h / 2);
         return true;
       }
       return false;
     }
+    const hubDim = (h) => (st.sel !== null && h.oi !== st.sel) || (st.fam !== null && FAM_OF[h.oi] !== st.fam) || (st.person && !O[h.oi].people.includes(st.person));
     function paint() {
       raf = 0;
       if (!colors) readColors();
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.fillStyle = colors.bg; ctx.fillRect(0, 0, W, H);
       const ks = Math.sqrt(cam.k);
-      // community halos (Augur): a soft disc per topic in its family colour
-      for (let ti = 0; ti < MAP.hubs.length; ti++) {
-        const h = MAP.hubs[ti], any = pts.some((p) => p.t === ti && p.d <= st.day);
-        if (!any) continue;
-        const [sx, sy] = toS(h[0], h[1]), rr = (h[2] + 26) * cam.k;
+      // halos: one soft disc per object, in its colour group (Augur's community colours)
+      for (const h of hubs) {
+        if (h.s0 > st.step) continue;
+        const [sx, sy] = toS(h.x, h.y), rr = (h.r + 18) * cam.k;
         const g = ctx.createRadialGradient(sx, sy, 0, sx, sy, rr);
-        const dimT = (st.focusT !== null && ti !== st.focusT) || (st.fam !== null && TF[ti] !== st.fam) ? 0.35 : 1;
-        ctx.globalAlpha = 0.13 * dimT; g.addColorStop(0, colors.f[TF[ti]]); g.addColorStop(1, "rgba(0,0,0,0)");
+        ctx.globalAlpha = (st.color === "stance" ? 0.07 : 0.14) * (hubDim(h) ? 0.35 : 1);
+        g.addColorStop(0, st.color === "stance" ? colors.none : famColor(FAM_OF[h.oi])); g.addColorStop(1, "rgba(0,0,0,0)");
         ctx.fillStyle = g; ctx.beginPath(); ctx.arc(sx, sy, rr, 0, Math.PI * 2); ctx.fill();
       }
-      ctx.globalAlpha = 1;
-      // evidence lines: content -> signal. Only for the selected or hovered signal, or, while replaying, for a signal
-      // in the two weeks before it fires: that is when its content nodes are gathering
-      const hov = st.hover && st.hover.sig ? st.hover.sig.s.id : null;
-      for (const g of sigs) {
-        const on = st.sel === g.s.id || hov === g.s.id;
-        const forming = st.playing && st.day >= g.d - 14 && st.day <= g.d + 4;
-        const show = on || (!st.sel && (forming || (mini && st.focusT === g.s.ti)));
-        if (!show) continue;
-        const [gx, gy] = toS(g.x, g.y);
-        for (const i of g.items) {
-          const p = ptOf[i]; if (p.d > st.day) continue;
-          const [px, py] = toS(p.x, p.y), ev = g.s.ev.includes(i);
-          ctx.globalAlpha = on ? (ev ? 0.75 : 0.4) : ev ? 0.32 : 0.14;
-          ctx.strokeStyle = colors.ink; ctx.lineWidth = on ? (ev ? 1.4 : 0.9) : 0.8;
-          ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(gx, gy); ctx.stroke();
-        }
+      // the agent's own links between object pages (上位 / 相关)
+      ctx.globalAlpha = 1; ctx.strokeStyle = colors.edge; ctx.lineWidth = 1;
+      for (const [i, j] of M.edges || []) {
+        if (hubs[i].s0 > st.step || hubs[j].s0 > st.step) continue;
+        const on = st.sel === i || st.sel === j;
+        ctx.globalAlpha = st.sel !== null && !on ? 0.25 : on ? 1 : 0.7;
+        const [ax, ay] = toS(hubs[i].x, hubs[i].y), [bx, by] = toS(hubs[j].x, hubs[j].y);
+        ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(bx, by); ctx.stroke();
       }
-      ctx.globalAlpha = 1;
-      // content nodes, older first so new ones sit on top
-      for (const p of pts) {
+      // timeline entries: older first so new ones sit on top; hollow = title only
+      for (const p of PTS) {
         const a = alphaOf(p); if (a <= 0) continue;
         const [sx, sy] = toS(p.x, p.y); if (sx < -10 || sy < -10 || sx > W + 10 || sy > H + 10) continue;
-        const r = Math.max(1.4, p.r * ks);
-        ctx.globalAlpha = a; ctx.fillStyle = colors.f[p.f];
-        ctx.beginPath(); ctx.arc(sx, sy, r, 0, Math.PI * 2); ctx.fill();
-        if (!mini && st.playing && st.day - p.d <= 1) { ctx.strokeStyle = colors.f[p.f]; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(sx, sy, r + 3.5, 0, Math.PI * 2); ctx.stroke(); }
+        const r = Math.max(1.6, p.r * ks), c = ptColor(p);
+        ctx.globalAlpha = a;
+        if (p.to) { ctx.strokeStyle = c; ctx.lineWidth = 1.3; ctx.beginPath(); ctx.arc(sx, sy, Math.max(1.2, r - 0.6), 0, Math.PI * 2); ctx.stroke(); }
+        else { ctx.fillStyle = c; ctx.beginPath(); ctx.arc(sx, sy, r, 0, Math.PI * 2); ctx.fill(); }
+        if (!mini && st.playing && p.s === st.step) { ctx.strokeStyle = c; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(sx, sy, r + 3.5, 0, Math.PI * 2); ctx.stroke(); }
       }
       ctx.globalAlpha = 1;
-      if (st.hover && st.hover.i !== undefined) { const [sx, sy] = toS(st.hover.x, st.hover.y); ctx.strokeStyle = colors.ink; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(sx, sy, st.hover.r * ks + 3, 0, Math.PI * 2); ctx.stroke(); }
-      if (st.pick !== null && ptOf[st.pick]) { const p = ptOf[st.pick], [sx, sy] = toS(p.x, p.y); ctx.strokeStyle = colors.ink; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(sx, sy, p.r * ks + 4, 0, Math.PI * 2); ctx.stroke(); }
-      // signals: ring, formation arc, filled once fired
+      const ring = (p, w, extra) => { const [sx, sy] = toS(p.x, p.y); ctx.strokeStyle = colors.ink; ctx.lineWidth = w; ctx.beginPath(); ctx.arc(sx, sy, p.r * ks + extra, 0, Math.PI * 2); ctx.stroke(); };
+      if (st.hover && st.hover.p) ring(st.hover.p, 1.5, 3);
+      if (st.pick !== null) ring(PTS[st.pick], 2, 4);
+      // anchors: dashed ring = watchlist item (观察中), solid ring = signal, filled once its date is reached
       const boxes = [];
-      for (const g of sigs) {
-        if (mini && st.focusT !== null && g.s.ti !== st.focusT && !st.person) continue;
-        if (st.person && !g.s.whoIds.includes(st.person) && !(g.s.ri !== undefined && R[g.s.ri].id === st.person)) continue;
-        const [sx, sy] = toS(g.x, g.y); const on = st.sel === g.s.id, faded = st.sel && !on;
-        const seen = g.items.filter((i) => ptOf[i].d <= st.day).length, frac = g.items.length ? seen / g.items.length : 1;
-        const fired = st.day >= g.d;
-        ctx.globalAlpha = faded ? 0.3 : 1;
-        if (st.pulse[g.s.id]) {
-          const t = (performance.now() - st.pulse[g.s.id]) / 900;
-          if (t < 1) { ctx.strokeStyle = colors.trig; ctx.lineWidth = 2; ctx.globalAlpha = 1 - t; ctx.beginPath(); ctx.arc(sx, sy, 9 + t * 22, 0, Math.PI * 2); ctx.stroke(); ctx.globalAlpha = 1; draw(); }
-          else delete st.pulse[g.s.id];
-        }
+      for (const an of anchors) {
+        if (an.s > st.step) continue;
+        if (mini && st.sel !== null && an.oi !== st.sel) continue;
+        const [sx, sy] = toS(an.x, an.y), on = st.anchor === an.kind + an.key, faded = (st.sel !== null && an.oi !== st.sel) || (st.anchor && !on);
+        ctx.globalAlpha = faded ? 0.35 : 1;
+        if (on || (st.hover && st.hover.an === an)) { const [hx, hy] = toS(hubs[an.oi].x, hubs[an.oi].y); ctx.strokeStyle = colors.ink; ctx.lineWidth = 1; ctx.setLineDash([3, 3]); ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(hx, hy); ctx.stroke(); ctx.setLineDash([]); }
         ctx.fillStyle = colors.bg; ctx.beginPath(); ctx.arc(sx, sy, 8, 0, Math.PI * 2); ctx.fill();
-        ctx.strokeStyle = colors.ink; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.arc(sx, sy, 8, 0, Math.PI * 2); ctx.stroke();
-        if (fired) { ctx.fillStyle = colors.ink; ctx.beginPath(); ctx.arc(sx, sy, 5.5, 0, Math.PI * 2); ctx.fill(); }
-        else if (frac > 0) { ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(sx, sy, 5, -Math.PI / 2, -Math.PI / 2 + frac * Math.PI * 2); ctx.stroke(); }
-        if (on) { ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(sx, sy, 13, 0, Math.PI * 2); ctx.stroke(); }
-        ctx.globalAlpha = faded ? 0.45 : 1;
-        if (!mini || st.focusT === g.s.ti || st.person) label((fired ? "" : "形成中 · ") + g.s.short, sx, sy, boxes, { bold: fired || on, cands: [[14, 0, "left"], [-14, 0, "right"], [0, -18, "center"], [0, 18, "center"]] });
+        ctx.strokeStyle = colors.ink; ctx.lineWidth = 1.6;
+        if (an.kind === "watch") ctx.setLineDash([3, 2.5]);
+        ctx.beginPath(); ctx.arc(sx, sy, 8, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]);
+        if (an.kind === "signal") { ctx.fillStyle = colors.ink; ctx.beginPath(); ctx.arc(sx, sy, 5, 0, Math.PI * 2); ctx.fill(); }
+        else { ctx.fillStyle = colors.ink; ctx.font = `600 10px ${colors.font}`; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText("?", sx, sy + 0.5); }
+        if (on) { ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(sx, sy, 12.5, 0, Math.PI * 2); ctx.stroke(); }
+        if (on && !mini) label(cut(an.title, 26), sx, sy, boxes, { bold: true, cands: [[14, 0, "left"], [-14, 0, "right"], [0, -18, "center"], [0, 18, "center"]] });
         ctx.globalAlpha = 1;
       }
-      // topic labels at the hubs, biggest topics first
-      const order = MAP.hubs.map((h, ti) => ti).sort((a, b) => IT.byT[b].length - IT.byT[a].length);
-      for (const ti of order) {
-        const h = MAP.hubs[ti]; if (!pts.some((p) => p.t === ti && p.d <= st.day)) continue;
-        const [sx, sy] = toS(h[0], h[1]);
-        const dimT = (st.focusT !== null && ti !== st.focusT) || (st.fam !== null && TF[ti] !== st.fam);
-        ctx.globalAlpha = dimT ? 0.55 : 1;
-        label(TS[ti], sx, sy, boxes, { bold: st.focusT === ti, size: st.focusT === ti ? 13 : 12, cands: [[0, 0, "center"], [0, -16, "center"], [0, 16, "center"]] });
+      for (const an of anchors) { if (an.s > st.step) continue; const [sx, sy] = toS(an.x, an.y); boxes.push([sx - 10, sy - 10, sx + 10, sy + 10]); }
+      // object labels at the hubs; the selected one first, then the larger ones
+      const order = hubs.filter((h) => h.s0 <= st.step).sort((a, b) => (b.oi === st.sel) - (a.oi === st.sel) || O[b.oi].timeline.length - O[a.oi].timeline.length);
+      for (const h of order) {
+        if (mini && st.sel !== null && h.oi !== st.sel && Math.hypot(h.x - hubs[st.sel].x, h.y - hubs[st.sel].y) > 260) continue;
+        const [sx, sy] = toS(h.x, h.y);
+        ctx.globalAlpha = hubDim(h) ? 0.5 : 1;
+        label(short(O[h.oi]), sx, sy, boxes, { bold: st.sel === h.oi, size: st.sel === h.oi ? 13 : 12, cands: [[0, 0, "center"], [0, -(h.r * cam.k) - 8, "center"], [0, h.r * cam.k + 8, "center"]] });
         ctx.globalAlpha = 1;
       }
       if (opts.onPaint) opts.onPaint(st);
     }
-    // hit testing
     function hit(sx, sy) {
-      for (const g of sigs) {
-        if (mini && st.focusT !== null && g.s.ti !== st.focusT) continue;
-        const [gx, gy] = toS(g.x, g.y); if (Math.hypot(gx - sx, gy - sy) <= 11) return { sig: g };
-      }
+      for (const an of anchors) { if (an.s > st.step) continue; const [ax, ay] = toS(an.x, an.y); if (Math.hypot(ax - sx, ay - sy) <= 11) return { an }; }
       const [wx, wy] = toW(sx, sy), ks = Math.sqrt(cam.k);
       let best = null, bd = Infinity;
       const cx = Math.floor(wx / GC), cy = Math.floor(wy / GC);
       for (let dx = -1; dx <= 1; dx++) for (let dy = -1; dy <= 1; dy++) for (const p of grid.get(cx + dx + "," + (cy + dy)) || []) {
-        if (alphaOf(p) < 0.3) continue;
+        if (alphaOf(p) < 0.2) continue;
         const [px, py] = toS(p.x, p.y), d = Math.hypot(px - sx, py - sy);
         if (d < Math.max(7, p.r * ks + 3) && d < bd) { bd = d; best = p; }
       }
-      return best;
+      if (best) return { p: best };
+      const h = hubs.find((q) => q.s0 <= st.step && Math.hypot(q.x - wx, q.y - wy) <= q.r + 6);
+      return h ? { h } : null;
     }
-    // pointer: drag to pan, wheel or pinch to zoom
+    function tipFor(h) {
+      if (h.an) { const w = h.an.kind === "watch" ? WL[+h.an.key] : null; return `<b>${esc(h.an.kind === "watch" ? "观察清单" : "信号")}：${esc(cut(h.an.title, 60))}</b>${w && w.fields["下一触发"] ? `<br><span class="tm">下一触发：${esc(cut(plain(w.fields["下一触发"]), 110))}</span>` : ""}`; }
+      if (h.p) { const e = h.p.e; return `<b>${esc(e.date || "")} · ${esc(cut(e.who, 40))}</b><br>${esc(cut(e.text, 150))}<br><span class="tm">${esc(short(O[h.p.oi]))}${e.depth ? " · " + esc(e.depth) : ""}${e.stances[0] ? " · " + esc(e.stances[0]) : ""}${e.title_only ? " · 只有题名" : ""}</span>`; }
+      const o = O[h.h.oi]; return `<b>${esc(short(o))}</b><br><span class="tm">圈内 ${esc(o.state || "见原文")} · 外部 ${esc(o.outside || "见原文")} · 时间线 ${o.timeline.length} 条</span>`;
+    }
     const ptrs = new Map(); let drag = null, moved = false, pinch = null;
     cv.addEventListener("pointerdown", (e) => {
       cv.setPointerCapture(e.pointerId); ptrs.set(e.pointerId, [e.offsetX, e.offsetY]); moved = false;
@@ -760,7 +575,7 @@
     });
     cv.addEventListener("pointermove", (e) => {
       if (ptrs.has(e.pointerId)) ptrs.set(e.pointerId, [e.offsetX, e.offsetY]);
-      if (pinch && ptrs.size === 2) { const [a, b] = [...ptrs.values()]; cam.k = Math.max(0.35, Math.min(8, pinch.k * Math.hypot(a[0] - b[0], a[1] - b[1]) / pinch.d)); moved = true; draw(); return; }
+      if (pinch && ptrs.size === 2) { const [a, b] = [...ptrs.values()]; cam.k = Math.max(0.3, Math.min(8, pinch.k * Math.hypot(a[0] - b[0], a[1] - b[1]) / pinch.d)); moved = true; draw(); return; }
       if (drag) {
         const dx = e.offsetX - drag.x, dy = e.offsetY - drag.y;
         if (Math.abs(dx) + Math.abs(dy) > 3) { moved = true; cv.classList.add("dragging"); hideTip(); }
@@ -768,17 +583,15 @@
         return;
       }
       const h = hit(e.offsetX, e.offsetY);
-      const same = h && st.hover && (h.sig ? h.sig === st.hover.sig : h === st.hover);
+      const same = h && st.hover && (h.an ? h.an === st.hover.an : h.p ? h.p === st.hover.p : h.h === st.hover.h);
       if (!same) { st.hover = h; draw(); }
       cv.classList.toggle("pointing", !!h);
-      if (!h) hideTip();
-      else if (h.sig) { const s = h.sig.s; showTip(`<b>${esc(s.short)}</b><br>${esc(s.type)} · ${s.md} · ${esc(s.who)}<br><span class="tm">五道门过了 ${s.pass} 道 · ${h.sig.items.length} 条内容连到这里</span>`, e.clientX, e.clientY); }
-      else showTip(itemTip(h.i), e.clientX, e.clientY);
+      if (h) showTip(tipFor(h), e.clientX, e.clientY); else hideTip();
     });
     const end = (e) => {
       ptrs.delete(e.pointerId); cv.classList.remove("dragging");
       if (ptrs.size < 2) pinch = null;
-      if (drag && !moved && e.type === "pointerup") { const h = hit(e.offsetX, e.offsetY); if (opts.onClick) opts.onClick(h); }
+      if (drag && !moved && e.type === "pointerup" && opts.onClick) opts.onClick(hit(e.offsetX, e.offsetY));
       drag = null;
     };
     cv.addEventListener("pointerup", end); cv.addEventListener("pointercancel", end);
@@ -787,127 +600,145 @@
       if (mini && !e.ctrlKey && !e.metaKey) return; // let the page scroll past a small map
       e.preventDefault();
       const [wx, wy] = toW(e.offsetX, e.offsetY);
-      cam.k = Math.max(0.35, Math.min(8, cam.k * Math.exp(-e.deltaY * 0.0015)));
+      cam.k = Math.max(0.3, Math.min(8, cam.k * Math.exp(-e.deltaY * 0.0015)));
       cam.x = wx - (e.offsetX - W / 2) / cam.k; cam.y = wy - (e.offsetY - H / 2) / cam.k; draw();
     }, { passive: false });
     const ro = new ResizeObserver(() => { resize(); home(); draw(); });
     ro.observe(host);
     resize(); readColors(); home(); draw();
     return {
-      st, draw, home, sigs,
-      setDay(d) {
-        const prev = st.day; st.day = Math.max(0, Math.min(NDAYS - 1, d));
-        if (st.playing) for (const g of sigs) if (prev < g.d && st.day >= g.d) st.pulse[g.s.id] = performance.now();
-        draw();
-      },
-      zoom(f) { cam.k = Math.max(0.35, Math.min(8, cam.k * f)); draw(); },
+      st, draw, home, anchors,
+      setStep(i) { st.step = Math.max(0, Math.min(LAST_STEP, i)); draw(); },
+      zoom(f) { cam.k = Math.max(0.3, Math.min(8, cam.k * f)); draw(); },
       recolor() { colors = null; draw(); },
       destroy() { ro.disconnect(); cancelAnimationFrame(raf); },
     };
   }
 
-  // full-page map wiring: replay, selection, rail
-  let playTimer = 0;
-  function stopPlay() { if (playTimer) { clearInterval(playTimer); playTimer = 0; } if (mapApi) mapApi.st.playing = 0; const ic = $("#playIcon"); if (ic) ic.innerHTML = '<path d="M3 1.5l7 4.5-7 4.5z" fill="currentColor"/>'; }
-  function play(from, to) {
+  // ---------- 图谱 page ----------
+  let mapApi = null, playTimer = 0;
+  function vMap() {
+    const famCounts = FAMS.map((_, fi) => O.filter((o) => o.fam === fi).length);
+    const fam = FAMS.map((f, fi) => famCounts[fi] ? `<li><button type="button" data-act="mfam" data-fi="${fi}" aria-pressed="false"${tipAttr(f.desc)}>${famDot(fi)}<span>${esc(f.label)}</span><span class="c">${famCounts[fi]}</span></button></li>` : "").join("");
+    const stanceLeg = STANCE_KEYS.map(([k, l]) => `<li><span class="sw-dot s-${k}"></span>${esc(l)}</li>`).join("");
+    const watch = M.anchors.map(([kind, key]) => `<li><button type="button" data-act="manchor" data-key="${esc(kind + key)}" aria-pressed="false"><span class="ring${kind === "watch" ? " dash" : ""}"></span><span>${esc(kind === "watch" ? (WL[+key] || {}).title : (SG.find((s) => s.id === key) || {}).title)}</span></button></li>`).join("");
+    const people = [...P].sort((a, b) => a.name.localeCompare(b.name)).filter((p) => p.onTimeline.length).map((p) => `<option value="${esc(p.id)}">${esc(p.name)}（${p.onTimeline.length}）</option>`).join("");
+    const bars = STEP_COUNTS.map((n, i) => `<rect x="${i}" y="${20 - Math.min(20, 3 + n * 1.4)}" width="0.72" height="${Math.min(20, 3 + n * 1.4)}" class="${i <= RUN_STEP && i >= STEP_OF[keyOf(DAYCUT)] ? "rec" : ""}"></rect>`).join("");
+    return `<div class="map-page">
+      <div class="map-stage" id="mapStage">
+        <div class="map-top"><p class="map-title" id="mapTitle"><b>语义图谱</b></p>
+          <div class="zoom"><button type="button" class="icon-btn" data-act="zin" aria-label="放大">+</button><button type="button" class="icon-btn" data-act="zout" aria-label="缩小">−</button><button type="button" class="icon-btn" data-act="zfit" aria-label="复位">⟲</button></div></div>
+        <div class="replay"><button type="button" class="play" data-act="mplay" aria-label="回放"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" id="playIcon"><path d="M3 1.5l7 4.5-7 4.5z" fill="currentColor"/></svg></button>
+          <span class="day" id="mapDay" aria-live="polite"></span>
+          <div class="track"><svg class="hist" viewBox="0 0 ${STEPS.length} 20" preserveAspectRatio="none" aria-hidden="true">${bars}</svg><input type="range" id="mapRange" min="0" max="${LAST_STEP}" value="${LAST_STEP}" aria-label="回放到哪一步"></div>
+          <span class="hint">远处按年，近两年按月，最近 45 天按天</span></div>
+      </div>
+      <aside class="map-rail" aria-label="图例和观察清单">
+        <section class="sec"><h2 class="sec-h">怎么读这张图</h2><p class="note">每个圆盘是研究 agent 的一个对象页。圆盘里的每个点是这个对象时间线上的一条：大小是深度，空心是只有题名。灰线是 agent 在对象页里写的上位 / 相关链接。虚线圈「?」是观察清单里的一项，实心圈是信号。研究者不是节点。</p>
+          <p class="note">位置是暂定算法：agent 写的链接、同一批研究者、共同证据、名称和定义的用词，再加同一颜色分组的轻微吸引，用 SMACOF 排一次，回放时不动。</p></section>
+        <section class="sec"><h2 class="sec-h">颜色</h2><div class="seg" role="group" aria-label="颜色表示什么"><button type="button" data-act="mcolor" data-c="group" aria-pressed="true">分组</button><button type="button" data-act="mcolor" data-c="stance" aria-pressed="false">立场</button></div>
+          <ul class="fam-list" id="legGroup">${fam}</ul><ul class="st-leg" id="legStance" hidden>${stanceLeg}</ul>
+          <p class="note" id="legNote">分组是 Atlas 暂定的六个主题族，只为上色，不是 agent 的判断。</p></section>
+        <section class="sec"><h2 class="sec-h">观察清单 <small>点一下看它挂在哪个对象上</small></h2><ul class="rail-sigs">${watch}</ul></section>
+        <section class="sec"><h2 class="sec-h">只看一个人</h2><select id="mapPerson" class="btn" style="width:100%"><option value="">全部研究者</option>${people}</select></section>
+        <div id="mapPick"></div>
+      </aside></div>`;
+  }
+  function stopPlay() {
+    if (playTimer) { clearInterval(playTimer); playTimer = 0; }
+    if (mapApi) mapApi.st.playing = 0;
+    const ic = $("#playIcon"); if (ic) ic.innerHTML = '<path d="M3 1.5l7 4.5-7 4.5z" fill="currentColor"/>';
+  }
+  function play(from) {
     stopPlay();
     if (!mapApi) return;
     mapApi.st.playing = 1;
-    if (from !== undefined) setMapDay(from);
+    setMapStep(from);
     const ic = $("#playIcon"); if (ic) ic.innerHTML = '<path d="M2.5 1.5h2.5v9H2.5zM7 1.5h2.5v9H7z" fill="currentColor"/>';
-    const stop = to ?? NDAYS - 1;
-    playTimer = setInterval(() => {
-      if (!mapApi || mapApi.st.day >= stop) { stopPlay(); return; }
-      setMapDay(mapApi.st.day + 1);
-    }, 140);
+    playTimer = setInterval(() => { if (!mapApi || mapApi.st.step >= LAST_STEP) { stopPlay(); return; } setMapStep(mapApi.st.step + 1); }, 320);
   }
-  function setMapDay(d) {
+  function setMapStep(i) {
     if (!mapApi) return;
-    mapApi.setDay(d);
-    const day = addDays(DAY0, mapApi.st.day);
-    const rg = $("#mapRange"); if (rg && +rg.value !== mapApi.st.day) rg.value = mapApi.st.day;
-    if (rg) rg.setAttribute("aria-valuetext", day);
-    const lab = $("#mapDay"); if (lab) lab.textContent = day;
+    mapApi.setStep(i);
+    const s = STEPS[mapApi.st.step], rg = $("#mapRange");
+    if (rg && +rg.value !== mapApi.st.step) rg.value = mapApi.st.step;
+    if (rg) rg.setAttribute("aria-valuetext", s.label);
+    const lab = $("#mapDay"); if (lab) lab.textContent = s.label;
     updateMapChrome();
   }
   function updateMapChrome() {
     if (!mapApi) return;
-    const st = mapApi.st, visible = mapApi.sigs;
-    const n = MAP.ix.filter((i) => IT.day[i] <= st.day).length;
-    const sel = st.sel ? SIGI[st.sel] : null;
-    let t = `<b>语义图谱</b> · ${fmt(n)} 条内容 · 截至 ${addDays(DAY0, st.day)}`;
-    if (sel) {
-      const g = visible.find((x) => x.s.id === sel.id), seen = g.items.filter((i) => IT.day[i] <= st.day).length;
-      t = `<b>${esc(sel.short)}</b> · ${st.day >= g.d ? "已触发" : "形成中"} · ${seen}/${g.items.length} 条内容`;
-    }
+    const st = mapApi.st, n = PTS.filter((p) => p.s <= st.step).length;
+    let t = `<b>语义图谱</b> · ${O.length} 个对象 · ${n} 条时间线 · 到 ${esc(STEPS[st.step].label)}`;
+    if (st.sel !== null) t = `<b>${esc(short(O[st.sel]))}</b> · ${PTS.filter((p) => p.oi === st.sel && p.s <= st.step).length} 条时间线`;
     $("#mapTitle").innerHTML = t;
-    document.querySelectorAll("[data-ring]").forEach((el) => { const g = visible.find((x) => x.s.id === el.dataset.ring); el.classList.toggle("on", st.day >= g.d); });
-    document.querySelectorAll('[data-act="msig"]').forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.id === st.sel)));
     document.querySelectorAll('[data-act="mfam"]').forEach((b) => b.setAttribute("aria-pressed", String(+b.dataset.fi === st.fam)));
+    document.querySelectorAll('[data-act="manchor"]').forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.key === st.anchor)));
+    document.querySelectorAll('[data-act="mcolor"]').forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.c === st.color)));
+    const lg = $("#legGroup"), ls = $("#legStance"), ln = $("#legNote");
+    if (lg) { lg.hidden = st.color !== "group"; ls.hidden = st.color !== "stance"; ln.textContent = st.color === "group" ? "分组是 Atlas 暂定的六个主题族，只为上色，不是 agent 的判断。" : "立场是 agent 在时间线每一条上写的词；没写的是浅灰。"; }
   }
-  function selectSignal(id, replay) {
-    if (!mapApi) return;
-    mapApi.st.sel = mapApi.st.sel === id && !replay ? null : id;
-    mapApi.home(); mapApi.draw();
-    const s = SIGI[mapApi.st.sel];
-    $("#mapPick").innerHTML = s ? `<div class="card"><h3>${esc(s.short)}</h3><p class="note">${esc(s.object)}</p><p class="note" style="margin-top:6px">${esc(s.type)} · ${s.date} · ${esc(s.who)} · ${stanceHtml(s.stance)}</p>
-      <p style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn primary" data-act="mreplay">回放形成过程</button><a class="btn" href="${hS(s)}">看信号详情</a></p></div>` : "";
-    if (s && replay) { const g = mapApi.sigs.find((x) => x.s.id === s.id); play(Math.max(0, g.d - 14), Math.min(NDAYS - 1, g.d + 3)); }
-    updateMapChrome();
+  function pickCard(h) {
+    const box = $("#mapPick"); if (!box) return;
+    if (!h) { box.innerHTML = ""; return; }
+    if (h.p) {
+      const e = h.p.e, o = O[h.p.oi];
+      box.innerHTML = `<div class="card"><h3>${esc(e.date || "")} · ${esc(cut(e.who, 50))}</h3><div class="meta">${objLink(o)}${ladder(e.depth, e.depth_raw)}${stanceChip(e.stances, e.stance_raw)}</div><p class="x" style="margin-top:8px">${esc(e.text)}</p>${e.links.length ? `<p class="links">${e.links.map((l) => linkHtml(l.text, l.url, "objects")).join(" ")}</p>` : ""}</div>`;
+    } else if (h.an) {
+      const w = h.an.kind === "watch" ? WL[+h.an.key] : null, s = h.an.kind === "signal" ? SG.find((x) => x.id === h.an.key) : null;
+      box.innerHTML = `<div class="card">${w ? watchCard(w, +h.an.key, false) : `<h3>${esc(s.title)}</h3>`}<p style="margin-top:10px"><a class="btn" href="${w ? hashFor("watch", null, { w: h.an.key }) : hashFor("watch", s.id)}">${w ? "在观察清单里看" : "看信号"}</a></p></div>`;
+    } else {
+      const o = O[h.h.oi];
+      box.innerHTML = `<div class="card"><h3>${esc(short(o))}</h3><div class="meta">${stateChip(o)}${outChip(o)}</div>${o.index ? `<p class="note" style="margin-top:8px">${inline(o.index.line, "objects")}</p>` : ""}<p style="margin-top:10px"><a class="btn primary" href="${hO(o)}">打开对象页</a></p></div>`;
+    }
   }
   function mountMap() {
-    const stage = $("#mapStage");
-    if (!stage || lazyState !== "ready") { if (lazyState !== "ready") loadLazy(); return; }
-    const rg = $("#mapRange"); rg.max = NDAYS - 1;
-    const topic = S.t && TI[S.t] !== undefined ? TI[S.t] : null;
+    const stage = $("#mapStage"); if (!stage) return;
+    const oi = S.o && OI[S.o] !== undefined ? OI[S.o] : null;
     mapApi = MapView(stage, {
-      mode: "full", topic, person: null,
+      mode: "full", object: oi, person: S.p && PI[S.p] !== undefined ? S.p : null,
       onClick: (h) => {
-        if (!h) { if (mapApi.st.pick !== null) { mapApi.st.pick = null; $("#mapPick").innerHTML = ""; mapApi.draw(); } return; }
-        if (h.sig) { selectSignal(h.sig.s.id, false); return; }
-        mapApi.st.pick = h.i; mapApi.draw();
-        $("#mapPick").innerHTML = `<div class="card"><h3>选中的内容</h3>${pickedHtml(h.i)}</div>`;
+        const st = mapApi.st;
+        if (!h) { st.pick = null; st.anchor = null; if (st.sel !== null) { st.sel = null; mapApi.home(); } pickCard(null); mapApi.draw(); updateMapChrome(); return; }
+        if (h.an) { st.anchor = st.anchor === h.an.kind + h.an.key ? null : h.an.kind + h.an.key; st.pick = null; pickCard(st.anchor ? h : null); }
+        else if (h.p) { st.pick = h.p.k; st.anchor = null; pickCard(h); }
+        else { st.sel = st.sel === h.h.oi ? null : h.h.oi; st.pick = null; st.anchor = null; pickCard(st.sel !== null ? h : null); mapApi.home(); }
+        mapApi.draw(); updateMapChrome();
       },
     });
-    const p = new URLSearchParams(location.hash.slice(1));
-    if (p.get("r") && RI[p.get("r")] !== undefined) { mapApi.st.person = p.get("r"); $("#mapPerson").value = p.get("r"); mapApi.home(); }
-    setMapDay(NDAYS - 1);
-    if (S.s && SIGI[S.s]) selectSignal(S.s, true);
+    if (S.p && PI[S.p] !== undefined) $("#mapPerson").value = S.p;
+    if (oi !== null) pickCard({ h: { oi } });
+    setMapStep(LAST_STEP);
   }
   const minis = [];
   function mountMinis() {
     while (minis.length) minis.pop().destroy();
-    if (lazyState !== "ready" || !MAP) return;
     document.querySelectorAll(".mini-map").forEach((el) => {
-      el.innerHTML = "";
-      const ti = el.dataset.ti !== undefined ? +el.dataset.ti : null, rid = el.dataset.rid || null;
-      const api = MapView(el, {
-        mode: "mini", topic: ti, person: rid,
-        onClick: (h) => { if (h && h.sig) go("signals", h.sig.s.id); else if (h) window.open(ITEMS[h.i].url, "_blank", "noopener"); },
-      });
-      minis.push(api);
+      const oi = el.dataset.o !== undefined ? +el.dataset.o : null, pid = el.dataset.p || null;
+      minis.push(MapView(el, { mode: "mini", object: oi, person: pid,
+        onClick: (h) => { if (!h) return; if (h.an) location.hash = h.an.kind === "watch" ? hashFor("watch", null, { w: h.an.key }) : hashFor("watch", h.an.key); else location.hash = hO(O[h.p ? h.p.oi : h.h.oi]); } }));
     });
   }
 
   // ---------- render ----------
   function renderChrome() {
     document.querySelectorAll(".nav a").forEach((a) => { if (a.dataset.tab === S.v) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
-    const open = SIG.filter(isOpen).length;
-    $("#openCount").textContent = open ? String(open) : "";
-    $("#status").textContent = `数据截至 ${D[LAST]} · ${R.length} 位研究者 · ${fmt(ITEMS_TOTAL)} 条内容 · ${SIG.length} 个信号 · 份额目前按关键词规则计算，研究 agent 接入后改为模型阅读判断`;
+    $("#sigCount").textContent = SG.length ? String(SG.length) : "";
+    $("#status").textContent = `数据：研究 agent 的图谱 · ${RUN_NAME} · 截至 ${AS_OF} · ${O.length} 个对象 · ${P.length} 位研究者 · 观察清单 ${WL.length} · 信号 ${SG.length} · 试跑 v1，字段暂定`;
   }
   function render(soft) {
     renderChrome();
     stopPlay();
     if (mapApi) { mapApi.destroy(); mapApi = null; }
-    const keep = soft ? { v: view.scrollTop, l: $(".desk-list") ? $(".desk-list").scrollTop : 0, d: $(".desk-detail") ? $(".desk-detail").scrollTop : 0 } : null;
-    view.innerHTML = S.v === "overview" ? vOverview() : S.v === "topics" ? vTopics() : S.v === "signals" ? vSignals() : S.v === "people" ? vPeople() : vMap();
-    view.classList.toggle("full", S.v === "map" || S.v === "signals");
-    if (keep) { view.scrollTop = keep.v; if ($(".desk-list")) $(".desk-list").scrollTop = keep.l; if ($(".desk-detail")) $(".desk-detail").scrollTop = keep.d; }
-    else view.scrollTop = 0;
+    const keep = soft ? view.scrollTop : 0;
+    view.innerHTML = S.v === "overview" ? vOverview() : S.v === "objects" ? vObjects() : S.v === "watch" ? vWatch() : S.v === "people" ? vPeople() : S.v === "log" ? vLog() : vMap();
+    view.classList.toggle("full", S.v === "map" || S.v === "log");
+    view.scrollTop = keep;
     if (S.v === "map") mountMap();
     mountMinis();
     hideTip();
+    const w = new URLSearchParams(location.hash.slice(1)).get("w");
+    if (S.v === "watch" && w !== null && !soft) { const el = document.getElementById("w-" + w); if (el) { el.scrollIntoView({ block: "start" }); el.classList.add("flash"); } }
   }
 
   // ---------- events ----------
@@ -915,53 +746,42 @@
   document.addEventListener("click", (e) => {
     const b = e.target.closest("[data-act]");
     if (b) {
-      const act = b.dataset.act;
-      if (act === "filter") { S.filter = b.dataset.f; render(true); }
-      else if (act === "verdict" && S.cur) { setVerdict(S.cur, b.dataset.v); render(true); }
-      else if (act === "copy") copyJudgements(b);
-      else if (act === "retry") { lazyState = "idle"; lazyP = null; loadLazy(); render(true); }
-      else if (act === "range") { S.range = b.dataset.r; render(true); }
-      else if (act === "watch") { toggleWatch(b.dataset.k, b.dataset.id); render(true); }
-      else if (act === "fam") { location.hash = hashFor("topics", null, { f: b.dataset.f }); }
-      else if (act === "mplay" && mapApi) { if (playTimer) stopPlay(); else play(mapApi.st.day >= NDAYS - 1 ? Math.max(0, Math.min(...mapApi.sigs.map((g) => g.d)) - 21) : undefined); }
-      else if (act === "msig") selectSignal(b.dataset.id, true);
-      else if (act === "mreplay" && mapApi && mapApi.st.sel) selectSignal(mapApi.st.sel, true);
-      else if (act === "mfam" && mapApi) { const fi = +b.dataset.fi; mapApi.st.fam = mapApi.st.fam === fi ? null : fi; mapApi.draw(); updateMapChrome(); }
-      else if (act === "zin" && mapApi) mapApi.zoom(1.35);
-      else if (act === "zout" && mapApi) mapApi.zoom(1 / 1.35);
-      else if (act === "zfit" && mapApi) { mapApi.st.sel = null; mapApi.st.fam = null; $("#mapPick").innerHTML = ""; mapApi.home(); mapApi.draw(); updateMapChrome(); }
+      const act = b.dataset.act, st = mapApi && mapApi.st;
+      if (act === "ofilter") location.hash = hashFor("objects", null, b.dataset.f === "all" ? {} : { f: b.dataset.f });
+      else if (act === "mine") { toggleMine(b.dataset.k, b.dataset.id); render(true); }
+      else if (act === "verdict") { const cur = (VERD[b.dataset.id] || {}).v; if (cur === b.dataset.v) delete VERD[b.dataset.id]; else VERD[b.dataset.id] = { v: b.dataset.v, at: new Date().toISOString() }; store("atlas-verdicts-v2", VERD); render(true); }
+      else if (act === "mplay" && st) { if (playTimer) stopPlay(); else play(st.step >= LAST_STEP ? 0 : st.step); }
+      else if (act === "mcolor" && st) { st.color = b.dataset.c; mapApi.draw(); updateMapChrome(); }
+      else if (act === "mfam" && st) { const fi = +b.dataset.fi; st.fam = st.fam === fi ? null : fi; mapApi.draw(); updateMapChrome(); }
+      else if (act === "manchor" && st) {
+        const an = mapApi.anchors.find((a) => a.kind + a.key === b.dataset.key);
+        st.anchor = st.anchor === b.dataset.key ? null : b.dataset.key; st.pick = null;
+        if (an && st.anchor) { st.sel = null; mapApi.home(); setMapStep(LAST_STEP); }
+        pickCard(st.anchor && an ? { an } : null); mapApi.draw(); updateMapChrome();
+      }
+      else if (act === "zin" && st) mapApi.zoom(1.35);
+      else if (act === "zout" && st) mapApi.zoom(1 / 1.35);
+      else if (act === "zfit" && st) { st.sel = null; st.fam = null; st.anchor = null; st.pick = null; pickCard(null); mapApi.home(); mapApi.draw(); updateMapChrome(); }
       return;
     }
-    const sig = e.target.closest(".ch-sig");
-    if (sig) { go("signals", sig.dataset.sig); return; }
-    const dot = e.target.closest(".strip circle[data-item]");
-    if (dot) { const box = $("#picked"); if (box) box.innerHTML = pickedHtml(+dot.dataset.item); return; }
-    const jump = e.target.closest("[data-jump]");
-    if (jump) { e.preventDefault(); const el = document.getElementById(jump.dataset.jump); if (el) el.scrollIntoView({ behavior: "smooth", block: "start" }); return; }
     const tr = e.target.closest("tr[data-href]");
     if (tr && !e.target.closest("a")) location.hash = tr.dataset.href;
   });
   document.addEventListener("input", (e) => {
-    if (e.target.id === "mapRange") { stopPlay(); setMapDay(+e.target.value); }
+    if (e.target.id === "mapRange") { stopPlay(); setMapStep(+e.target.value); }
     else if (e.target.id === "q") renderResults();
   });
   document.addEventListener("change", (e) => {
     if (e.target.id === "mapPerson" && mapApi) { mapApi.st.person = e.target.value || null; mapApi.st.sel = null; mapApi.home(); mapApi.draw(); updateMapChrome(); }
   });
   view.addEventListener("pointermove", (e) => {
-    const box = e.target.closest(".chart-box[data-chart]");
-    if (box) { chartHover(box, e); return; }
-    const dot = e.target.closest(".strip circle[data-item]");
-    if (dot && ITEMS) { showTip(itemTip(+dot.dataset.item), e.clientX, e.clientY); return; }
-    const cell = e.target.closest("[data-tip]");
-    if (cell) { showTip(cell.dataset.tip, e.clientX, e.clientY); return; }
+    const el = e.target.closest("[data-tip]");
+    if (el) { showTip(esc(el.dataset.tip), e.clientX, e.clientY); return; }
     if (!e.target.closest("canvas")) hideTip();
   });
   view.addEventListener("pointerleave", hideTip);
-  view.addEventListener("pointerout", (e) => {
-    const box = e.target.closest(".chart-box[data-chart]");
-    if (box && !box.contains(e.relatedTarget)) { const g = box.querySelector(".hov"); if (g) g.setAttribute("visibility", "hidden"); hideTip(); }
-  });
+  view.addEventListener("focusin", (e) => { const el = e.target.closest("[data-tip]"); if (el) { const r = el.getBoundingClientRect(); showTip(esc(el.dataset.tip), r.left, r.bottom); } });
+  view.addEventListener("focusout", hideTip);
   $("#themeBtn").addEventListener("click", () => {
     const t = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
     document.documentElement.dataset.theme = t;
@@ -970,32 +790,20 @@
     minis.forEach((m) => m.recolor());
   });
 
-  async function copyJudgements(btn) {
-    const out = SIG.filter((s) => JUDGE[s.id]).map((s) => ({ signal_id: s.id, as_of: s.date, type: s.kind,
-      researcher: s.ri !== undefined ? R[s.ri].id : null, topic: s.ti !== undefined ? T[s.ti].id : null, verdict: JUDGE[s.id].v, judged_at: JUDGE[s.id].at }));
-    const text = JSON.stringify(out, null, 2);
-    try { await navigator.clipboard.writeText(text); btn.textContent = `已复制 ${out.length} 条`; }
-    catch (e) {
-      btn.textContent = "浏览器不让直接复制，请手动复制下面的文本";
-      const ta = document.createElement("textarea");
-      ta.value = text; ta.rows = 6; ta.readOnly = true; ta.style.cssText = "display:block;width:100%;margin-top:8px;font:12px/1.5 ui-monospace,monospace";
-      btn.after(ta); ta.select();
-    }
-  }
-
-  // search: ⌘K or /
+  // ---------- search: ⌘K or / ----------
   const sw = $("#switcher"), qi = $("#q"), res = $("#results");
   let swSel = 0, swItems = [];
   function openSwitcher() { sw.hidden = false; qi.value = ""; renderResults(); qi.focus(); }
   function closeSwitcher() { sw.hidden = true; }
+  const ALL = [
+    ...O.map((o) => ({ label: short(o), kind: "对象 · " + (o.state || "见原文"), h: hO(o), k: (short(o) + " " + o.title + " " + o.id).toLowerCase() })),
+    ...P.map((p) => ({ label: p.name, kind: "研究者 · " + p.roles.join(" / "), h: hP(p), k: (p.name + " " + p.handle + " " + p.id + " " + (p.aka || []).join(" ")).toLowerCase() })),
+    ...WL.map((w, i) => ({ label: w.title, kind: "观察清单", h: hashFor("watch", null, { w: i }), k: (w.title + " " + w.objects.join(" ")).toLowerCase() })),
+    ...SG.map((s) => ({ label: s.title, kind: "信号 · " + (s.date || ""), h: hashFor("watch", s.id), k: (s.title + " " + (s.objects || []).join(" ")).toLowerCase() })),
+  ];
   function renderResults() {
     const q = qi.value.trim().toLowerCase();
-    const all = [
-      ...T.map((t, ti) => ({ label: TZ[ti], kind: "主题 · " + FAM[TF[ti]].label, h: hT(ti), k: (TZ[ti] + " " + TS[ti] + " " + t.label + " " + t.id).toLowerCase() })),
-      ...SIG.map((s) => ({ label: s.short, kind: "信号 · " + s.md, h: hS(s), k: (s.short + " " + s.object + " " + s.who + " " + TZ[s.ti]).toLowerCase() })),
-      ...R.filter((r) => total(r)).map((r) => ({ label: r.name, kind: "研究者", h: hashFor("people", r.id), k: (r.name + " " + (r.x_handle || "") + " " + (r.grp || "")).toLowerCase() })),
-    ];
-    swItems = (q ? all.filter((x) => x.k.includes(q)) : all.filter((x) => x.kind.startsWith("信号"))).slice(0, 12);
+    swItems = (q ? ALL.filter((x) => x.k.includes(q)) : ALL.filter((x) => x.kind.startsWith("对象"))).slice(0, 12);
     swSel = 0;
     res.innerHTML = swItems.length ? swItems.map((x, i) => `<li><a href="${x.h}" aria-selected="${i === swSel}"><span>${esc(x.label)}</span><span class="k">${esc(x.kind)}</span></a></li>`).join("")
       : '<li class="empty" style="padding:16px">没有匹配的结果</li>';
@@ -1010,27 +818,13 @@
         e.preventDefault();
         swSel = Math.max(0, Math.min(swItems.length - 1, swSel + (e.key === "ArrowDown" ? 1 : -1)));
         res.querySelectorAll("a").forEach((a, i) => a.setAttribute("aria-selected", String(i === swSel)));
-      } else if (e.key === "Enter" && swItems[swSel]) { e.preventDefault(); location.hash = swItems[swSel].h; closeSwitcher(); }
+      } else if (e.key === "Enter" && swItems[swSel]) { location.hash = swItems[swSel].h; closeSwitcher(); }
       return;
     }
-    const tag = (e.target.tagName || "").toLowerCase();
-    if (tag === "input" || tag === "textarea" || tag === "select" || tag === "button" || e.target.isContentEditable || e.metaKey || e.ctrlKey || e.altKey) return;
-    if (e.key === "/") { e.preventDefault(); openSwitcher(); }
-    else if (S.v === "map" && e.key === " " && mapApi) { e.preventDefault(); $('[data-act="mplay"]').click(); }
-    else if (S.v === "signals") {
-      const ids = S.shown || [];
-      if ((e.key === "j" || e.key === "k") && ids.length) {
-        const i = ids.indexOf(S.cur);
-        const next = ids[Math.max(0, Math.min(ids.length - 1, (i < 0 ? -1 : i) + (e.key === "j" ? 1 : -1)))];
-        if (next) go("signals", next);
-      } else if (["1", "2", "3"].includes(e.key) && S.cur) { setVerdict(S.cur, ["tp", "fp", "unsure"][Number(e.key) - 1]); render(true); }
-      else if (e.key === "Escape" && S.id) go("signals", null);
-    }
+    if (e.key === "/" && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) { e.preventDefault(); openSwitcher(); }
+    if (S.v === "map" && mapApi && e.key === " " && document.activeElement.tagName !== "INPUT") { e.preventDefault(); if (playTimer) stopPlay(); else play(mapApi.st.step >= LAST_STEP ? 0 : mapApi.st.step); }
   });
 
-  // ---------- boot ----------
   readHash();
   render();
-  window.__atlas = { S, ready: performance.now() - t0, signals: SIG.length, lazy: () => lazyState, map: () => mapApi };
-  (window.requestIdleCallback || ((f) => setTimeout(f, 1500)))(() => loadLazy(), { timeout: 4000 });
 })();
