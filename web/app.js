@@ -167,9 +167,9 @@
     flushP(); closeLists();
     return `<div class="md">${html}</div>`;
   }
-  const sectionOf = (src, name) => {
+  const sectionOf = (src, name) => {  // name: the heading's start, or a pattern for headings the agent rewords between runs
     const parts = String(src || "").split(/^##\s+/m);
-    const hit = parts.find((p) => p.startsWith(name));
+    const hit = parts.find((p) => (name instanceof RegExp ? name.test(p.slice(0, p.indexOf("\n"))) : p.startsWith(name)));
     return hit ? hit.slice(hit.indexOf("\n") + 1) : "";
   };
 
@@ -231,13 +231,15 @@
       ${w.fields["下一触发"] ? `<p class="x"><span class="lab">下一触发</span>${inline(cut(w.fields["下一触发"], 150))}</p>` : ""}</li>`).join("");
     const mineO = MINE.o.filter((id) => OI[id] !== undefined).map((id) => O[OI[id]]), mineP = MINE.p.filter((id) => PI[id] !== undefined).map((id) => P[PI[id]]);
     const cands = (G.candidates || "").match(/^##\s+(.+)$/gm) || [];
+    const keyHead = (String(idx || "").match(/^##\s+(.*最重要.*)$/m) || [])[1];
     return `<div class="page">
       <div class="main">
         <section class="sec">
           <div class="title-row"><div class="l"><h1 class="h-page">概览</h1><p class="sub">研究 agent 的图谱 · ${esc(RUN_NAME)} · 截至 ${esc(AS_OF)}${G.generated ? ` · 展示页更新于 ${esc(G.generated)}` : ""}</p></div></div>
           <dl class="figs"><div><dt>对象</dt><dd>${O.length}</dd></div><div><dt>研究者</dt><dd>${P.length}</dd></div><div><dt${tipAttr(GLOSS.观察清单)}>观察清单</dt><dd>${WL.length}</dd></div><div><dt${tipAttr(GLOSS.信号)}>信号</dt><dd>${SG.length}</dd></div><div><dt>时间线条目</dt><dd>${TL_TOTAL}</dd></div></dl>
         </section>
-        <section class="sec card lead-card"><h2 class="sec-h">这一次运行的结论 <small>研究 agent 写的</small></h2>${md(sectionOf(idx, "本周认知变化审查结论"), "")}</section>
+        <section class="sec card lead-card"><h2 class="sec-h">这一次运行的结论 <small>研究 agent 写的</small></h2>${md(sectionOf(idx, /审查结论/), "")}</section>
+        ${keyHead ? `<section class="sec card"><h2 class="sec-h">${esc(keyHead)} <small>研究 agent 写的</small></h2>${md(sectionOf(idx, keyHead), "")}</section>` : ""}
         <section class="sec"><div class="sec-head"><h2 class="sec-h">圈内 × 外部 <small>每个对象页开头的两个判断</small></h2></div>
           ${matrix}
           <p class="note">高亮的格子是「圈内已经在动、外面还很少讲」。圈内状态和外部世界都取 agent 在对象页写的第一句；那句写成复合判断（比如分层、分阶段）的，放在「见原文」，点进对象页看全文。</p></section>
@@ -342,7 +344,7 @@
   }
 
   // ---------- 观察与信号 ----------
-  const W_FIELDS = [["当前", "现在到哪"], ["还差", "还差什么证据"], ["下一触发", "什么会改变判断"]];
+  const W_FIELDS = [["当前", "现在到哪"], ["本日更新", "这次运行有什么新进展"], ["还差", "还差什么证据"], ["下一触发", "什么会改变判断"]];
   function watchCard(w, k, compact) {
     return `<article class="wcard" id="w-${k}"><h3>${compact ? `<a href="${hashFor("watch", null, { w: k })}">${esc(w.title)}</a>` : esc(w.title)}</h3>
       ${!compact && w.objects.length ? `<div class="m">${w.objects.filter((id) => OI[id] !== undefined).map((id) => objLink(O[OI[id]])).join(" ")}</div>` : ""}

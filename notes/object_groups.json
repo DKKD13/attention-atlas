@@ -49,6 +49,8 @@
   "base-model-perplexity-evaluation": "eval",
   "long-horizon-coding-time-budget-evaluation": "eval",
   "production-harness-grader-auditing": "eval",
-  "model-specs-as-behavior-contracts": "eval"
+  "model-specs-as-behavior-contracts": "eval",
+  "hidden-cot-policy-distillation": "train",
+  "synthetic-pre-pretraining-scaling": "train"
  }
 }

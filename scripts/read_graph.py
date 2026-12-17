@@ -30,6 +30,8 @@ LINK = re.compile(r"\[([^\]]+)\]\(([^)\s]+)\)")
 CODE_ID = re.compile(r"`((?:x|bsky|arxiv|gh|blog|hf|lab|rel|a|t|h):[^`\s]+)`")
 SEP = re.compile(r"\s*·\s*")
 TITLE_ONLY = re.compile(r"仅标题|仅题名|题名级|只有题名|仅出现题名|正文为\s*0|正文为空")
+# "标签：值", "**标签**：值" and "**标签：**值" (the colon inside the bold); a bold value after the label is kept
+LABEL = re.compile(r"^(\*\*)?([^:：*]{1,24}?)(\*\*)?\s*[:：]\s*(?(1)(?(3)|\*\*))\s*(.*)$")
 
 
 def plain(text):
@@ -46,11 +48,22 @@ def lead(text):
     return plain(re.split(r"(?<=[。；;])", text or "", maxsplit=1)[0])[:80]
 
 
+def verdict(text):
+    """A field's first sentence up to 。, keeping its ；-joined clauses, so a split verdict stays whole."""
+    m = re.match(r"\s*\*\*(.+?)\*\*", text or "")
+    if m:
+        return plain(m.group(1))
+    return plain(re.split(r"(?<=。)", text or "", maxsplit=1)[0])[:160]
+
+
 def level_of(headline, words):
-    """One of the agent's fixed words, only when its headline's first clause names exactly one."""
+    """One of the agent's fixed words, only when the headline's first clause names exactly one
+    and the rest of the headline names no other (a split verdict is left to the original text)."""
     clause = re.split(r"[；;，,。（(]", headline, maxsplit=1)[0]
     hits = first_of(words, clause)
-    return hits[0] if len(hits) == 1 else None
+    if len(hits) != 1 or set(first_of(words, headline)) - {hits[0]}:
+        return None
+    return hits[0]
 
 
 def links(text):
@@ -114,15 +127,21 @@ def bullets(body):
 
 
 def fields(head, names):
-    """Labelled bullets ('- 标签: 值' or '- **标签**：值'), lenient about bold and colons."""
+    """Labelled bullets ('- 标签: 值', '- **标签**：值', '- **标签：**值'), lenient about bold and colons.
+    A label that only starts with a wanted name ('当前／为什么在看' for '当前') counts when nothing matched exactly."""
     found = {}
     for b in bullets(head):
-        m = re.match(r"^\*{0,2}([^:：*]{1,24}?)\*{0,2}\s*[:：]\s*(.*)$", b["text"])
+        m = LABEL.match(b["text"])
         if not m:
             continue
-        label = re.sub(r"\s*/\s*", " / ", m.group(1).strip())
+        label = re.sub(r"\s*/\s*", " / ", m.group(2).strip())
+        value = "\n".join([m.group(4)] + b["more"]).strip()
         if label in names:
-            found[label] = "\n".join([m.group(2)] + b["more"]).strip()
+            found[label] = value
+        else:
+            near = next((n for n in names if label.startswith(n)), None)
+            if near:
+                found.setdefault(near, value)
     return found
 
 
@@ -229,7 +248,7 @@ def parse_timeline(b):
         who = who or rest
     tail = [plain(p) for p in parts[2:]] if len(parts) > 2 else [plain(p) for p in parts[1:]]
     text = " · ".join(t for t in tail if t)
-    title_only = bool(TITLE_ONLY.search(text))
+    title_only = bool(TITLE_ONLY.search(text) or (TITLE_ONLY.search(who) and not re.search(r"拆解|\+", who)))
     depth_raw, stance_raw = labelled(text, "深度"), labelled(text, "立场")
     for q in tail[1:]:  # template: what · depth · stance · link
         q = re.sub(r"[（(][^）)]*[）)]", "", q).strip(" 。.；;")
@@ -256,8 +275,8 @@ def parse_object(slug, md):
     extra = {k: v.strip() for k, v in sections.items() if "时间线" not in k}
     return {
         "id": slug, "title": title, "fields": f,
-        "state": level_of(lead(state), STATES), "outside": level_of(lead(outside), OUTSIDE),
-        "state_text": lead(state), "outside_text": lead(outside),
+        "state": level_of(verdict(state), STATES), "outside": level_of(verdict(outside), OUTSIDE),
+        "state_text": verdict(state), "outside_text": verdict(outside),
         "related": related,
         "timeline": [parse_timeline(b) for b in bullets(timeline_body(sections))],
         "sections": extra,
@@ -272,11 +291,11 @@ def parse_signal(stem, md):
     title, head, sections = split_page(md)
     f = {}
     for b in bullets(head):
-        m = re.match(r"^\*{0,2}([^:：*]{1,24}?)\*{0,2}\s*[:：]\s*(.*)$", b["text"])
+        m = LABEL.match(b["text"])
         if m:
-            label = re.sub(r"[（(].*$", "", m.group(1)).strip()
+            label = re.sub(r"[（(].*$", "", m.group(2)).strip()
             if label in SIGNAL_FIELDS:
-                f[label] = "\n".join([m.group(2)] + ["- " + x for x in b["more"]]).strip()
+                f[label] = "\n".join([m.group(4)] + ["- " + x for x in b["more"]]).strip()
     d = DATE.search(stem) or DATE.search(title)
     return {"id": stem, "date": d.group(1) if d else None, "title": re.sub(r"^标题[:：]\s*", "", title),
             "fields": f, "confidence": (first_of(["高", "中", "低"], plain(f.get("把握", ""))[:4]) or [None])[0],
@@ -297,7 +316,7 @@ def parse_watchlist(md):
         if m.group(1) == "##":
             groups.append({"title": m.group(2).strip(), "body": body, "items": 0})
             continue
-        f = fields(body, ["当前", "还差", "下一触发"])
+        f = fields(body, ["当前", "本日更新", "还差", "下一触发"])
         objs = sorted({os.path.basename(u)[:-3] for _, u in LINK.findall(body) if "objects/" in u and u.endswith(".md")})
         if groups:
             groups[-1]["items"] += 1
