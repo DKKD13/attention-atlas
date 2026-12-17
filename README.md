@@ -62,6 +62,7 @@ web/index.html            外壳：页头、导航、状态栏、搜索
 web/app.js                五个页面、持有人走势图、形成过程条带图、Canvas 图谱和回放
 web/style.css             明暗两套主题；900px 以下单栏
 docs/GRAPH.md             Obsidian、Augur 和 Atlas 的图谱排法
+docs/FIELDS.md            和研究 agent 图谱的字段对照（v1，暂定），下一版按它改
 docs/DESIGN.md            v0.3 的设计原则 + 40 个同类产品
 ```
 
