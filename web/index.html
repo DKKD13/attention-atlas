@@ -4,38 +4,42 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Atlas · AI 研究者注意力</title>
-<meta name="claude:search" content="A triage desk for AI researchers' shifting attention: a signal inbox with true / false-alarm verdicts and links back to the original posts and papers, an attention-holdings table per researcher (new, adding, trimming, exited), a topic radar with growth labels, and a topic-ring map with timeline replay. Light and dark themes; works in a narrow side pane.">
+<meta name="claude:search" content="A research terminal for AI researchers' attention, styled like a finance research plugin: an overview with family indices, a topic heatmap and the latest signals; topic pages that hold several signals, a holders chart and a 13F-style holder table; a signal desk with the attention object, stance, five gates, formation timeline and highlighted evidence; researcher holdings; and a semantic map where content nodes cluster by topic and replay day by day as they form signals. Light and dark themes; works in a narrow side pane.">
 <script>try{var t=localStorage.getItem("atlas-theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header class="topbar">
-  <a class="brand" href="#v=signals"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12.5" cy="8.5" r="2.6" style="fill:var(--accent)"/></svg>Atlas<span>观</span></a>
-  <nav class="tabs" aria-label="主导航">
+<header class="hd">
+  <div class="hd-row">
+    <a class="brand" href="#v=overview" aria-label="Atlas 概览"><b>Atlas</b><span>研究者注意力</span></a>
+    <button type="button" class="search" id="searchBtn" aria-label="搜索主题、研究者或信号">
+      <svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M11 11l3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      <span class="ph">搜索主题、研究者、信号</span><kbd>⌘K</kbd>
+    </button>
+    <div class="hd-right">
+      <button type="button" class="icon-btn" id="themeBtn" aria-label="切换明暗主题"><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 2a6 6 0 0 1 0 12z" fill="currentColor"/></svg></button>
+    </div>
+  </div>
+  <nav class="nav" aria-label="主导航">
+    <a href="#v=overview" data-tab="overview">概览</a>
+    <a href="#v=topics" data-tab="topics">主题</a>
     <a href="#v=signals" data-tab="signals">信号<span class="badge" id="openCount"></span></a>
     <a href="#v=people" data-tab="people">研究者</a>
-    <a href="#v=topics" data-tab="topics">主题</a>
     <a href="#v=map" data-tab="map">图谱</a>
   </nav>
-  <div class="spacer"></div>
-  <span class="stats-text muted" id="stats"></span>
-  <div class="when" role="group" aria-label="回放日期">
-    <button class="icon-btn" id="prevDay" aria-label="前一个快照"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-    <span class="label num" id="dateLabel" aria-live="polite"></span>
-    <button class="icon-btn" id="nextDay" aria-label="后一个快照"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-  </div>
-  <button class="icon-btn" id="searchBtn" aria-label="搜索研究者、主题或信号"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M11 11l3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span class="label">搜索</span><kbd>⌘K</kbd></button>
-  <button class="icon-btn" id="themeBtn" aria-label="切换明暗主题"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 2a6 6 0 0 1 0 12z" fill="currentColor"/></svg></button>
+  <p class="status" id="status"></p>
 </header>
 <main id="view" tabindex="-1"><p class="empty">正在载入…</p></main>
+<div class="tip" id="tip" role="tooltip" hidden></div>
 <div class="switcher" id="switcher" hidden>
   <div class="sw-box" role="dialog" aria-modal="true" aria-label="搜索">
-    <label class="sr" for="q">搜索研究者、主题或信号</label>
-    <input id="q" type="search" autocomplete="off" placeholder="搜索研究者、主题或信号">
+    <label class="sr" for="q">搜索主题、研究者或信号</label>
+    <input id="q" type="search" autocomplete="off" placeholder="搜索主题、研究者或信号">
     <ul class="sw-list" id="results"></ul>
   </div>
 </div>
 <script src="data/core.js"></script>
+<script src="data/notes.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
