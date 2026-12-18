@@ -310,8 +310,9 @@ def parse_signal(stem, md):
             "ids": ids(f.get("证据", "")), "raw": md}
 
 
-# a whole ## section that is one active item: "## 新增活跃观察 #40：EXPO2（中优先，2026-12-27）" (a range, "#35–#37", is a group)
-SOLO = re.compile(r"^新增活跃观察\s*#(\d+)[：:]\s*(.+?)\s*(?:（[^（）]*）)?$")
+# a whole ## section that is one active item: "## 新增活跃观察 #40：EXPO2（中优先，2026-12-27）", from 12-07 also
+# "## 唯一新增活跃 #41：Dex-DAgger（中优先，2026-12-28）" (a range, "#35–#37", is a group)
+SOLO = re.compile(r"^(?:唯一)?新增活跃(?:观察)?\s*#(\d+)[：:]\s*(.+?)\s*(?:（[^（）]*）)?$")
 ITEM_FIELDS = ["加入", "当前", "本日更新", "还差", "下一触发"]
 
 

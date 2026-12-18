@@ -32,7 +32,8 @@ def day_rows(md, groups, label):
     is not told so writes it as the date the item was last checked. The table's heading changes between days ("旧 #1–#31 的 2026-12-02
     逐项复核", "旧 #1–#39 逐项期限锁定（另加新 #40）"): without a dated 逐项复核 heading it is the per-item table
     inside the day's own block of the watchlist ("# 2026-12-06 当前控制层 …")."""
-    numbered = lambda g: [c for c in table_rows(g["body"]) if len(c) >= 3 and c[0].strip().isdigit()]
+    num = lambda c: c[0].strip().strip("*").strip()  # the day's new item can be a bold row: "| **41** | **Dex-DAgger …** |"
+    numbered = lambda g: [c for c in table_rows(g["body"]) if len(c) >= 3 and num(c).isdigit()]
     g = next((g for g in reversed(groups) if "逐项复核" in g["title"] and label in g["title"] and "基线" not in g["title"]), None)
     if not g:
         heads = [m.start() for m in re.finditer(r"(?m)^# .*$", md) if label in m.group()]
@@ -41,7 +42,7 @@ def day_rows(md, groups, label):
     if not g:
         return None, ""
     head = [c.strip() for c in next(l for l in g["body"].splitlines() if l.strip().startswith("|")).strip().strip("|").split("|")]
-    return {c[0].strip(): c[2] for c in numbered(g)}, head[2] if len(head) > 2 else ""
+    return {num(c): c[2] for c in numbered(g)}, head[2] if len(head) > 2 else ""
 
 
 def section(md, name):

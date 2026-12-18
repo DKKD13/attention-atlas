@@ -1,0 +1,58 @@
+{
+ "title": "同样算力下，多智能体通信协作能否超过独立多次采样",
+ "summary": "追踪同样算力下多智能体通信能否超过独立多次采样；最新提出等算力逐级对照的论文仅见摘要，尚无全文、代码或独立复现。",
+ "terms": [
+  {
+   "term": "测试时计算（test-time compute）",
+   "explain": "模型在回答问题和执行任务时临时投入更多算力，通过多次尝试、筛选或协作来提高结果质量。"
+  },
+  {
+   "term": "多数投票（majority vote）与 pass@n",
+   "explain": "两种独立多次采样基线：前者选多个独立答案中票数最多的一个，后者只要 n 次独立生成里有一次正确就算通过。"
+  },
+  {
+   "term": "等预算阶梯（equal-budget ladder）",
+   "explain": "在总 token 或总算力相同的前提下，把单智能体、多数投票、pass@n 与通信团队放在一起逐级对照的评估方法。"
+  },
+  {
+   "term": "Recursive Collective Intelligence（RCI）",
+   "explain": "Lixuan He 等人 2026 年 11 月同名论文研究的方向，关注等算力下的多智能体通信协作，以及无外部标签的多代训练能否让下一代更强。"
+  }
+ ],
+ "background": "研究者正尝试让多个大模型智能体共享目录、互发消息或分工协作，以此扩展测试时计算（test-time compute，在作答阶段临时投入更多算力）。但团队成绩变好，可能混入了更多采样次数、更多 token 或更强主导模型的影响，需要把真正的通信协作收益单独拆出来。2026 年 9 月 Jongho Park 团队给出共享目录团队的适用条件，10 月 Cohere 在 ProgramBench 受控实验中拆解了规划、实现与验证阶段的成本和收益。11 月 Lixuan He 等 12 人发表 Recursive Collective Intelligence（RCI）论文，提出等预算阶梯（equal-budget ladder），在相同算力下把通信团队与多数投票、pass@n 这两种独立多次采样基线逐级对照。",
+ "why": "多智能体协作往往更贵，Cohere 的受控实验显示团队增益通常伴随 3 到 7 倍成本，因此收益到底来自哪里，直接关系到算力预算该怎么花。如果相同算力下的通信增益能被独立复现，多智能体通信就可能成为独立多次采样之外的有效扩展方式，也能帮助判断预算该投向规划、实现还是验证阶段。如果增益在严格对齐算力后消失，或者仅靠强基础模型和单智能体优化就能达到同样效果，多智能体协作的价值就可能被高估。",
+ "evidence": [
+  {
+   "text": "Jongho Park 等人（含 Dimitris Papailiopoulos）发表论文称，不设预定义角色、共享目录的 k 智能体团队（team@k）在 ARC-AGI-3 基准上可匹配 4k 个独立智能体，且优势随 k 增长；但在算力不足或缺少清晰进度反馈时，独立智能体可能更好。",
+   "source": "Jongho Park 等人的 arXiv 论文 Scaling Discovery through Test-Time Communication（arXiv:2609.21032）",
+   "date": "2026-09-17"
+  },
+  {
+   "text": "OpenAI 的 Noam Brown 在访谈中称，多智能体是并行扩展测试时计算的方式，4 个和 16 个智能体呈现亚线性加速（增加智能体能提速，但幅度低于数量增长）。他同时指出，10,000 个智能体的单次成果未设对照，他不会把超过 10% 的功劳归给多智能体协作，关键仍是强模型。",
+   "source": "Dwarkesh 对 OpenAI 的 Noam Brown 的访谈",
+   "date": "2026-09-17"
+  },
+  {
+   "text": "Cohere 的 Keenan Samway、Daniel D’souza 和 Nouha Dziri 在 ProgramBench 受控实验中拆分规划、实现与验证阶段：只委派规划就能匹配全阶段委派，且成本减半；强主导模型搭配 16 个低成本规划子智能体（worker）达到 61.8%，接近全 Sol 方案的 63.2%，成本从 510 美元降至 155 美元。团队增益通常伴随 3 到 7 倍成本，自由发消息并不总能提高奖励。",
+   "source": "Cohere 官方博客的受控实验文章",
+   "date": "2026-10-14"
+  },
+  {
+   "text": "Francois Chollet 在评论 MyClaw 发布时表示，顺畅协调多个智能体是当前的大问题，并提到一种已获采用的做法是模仿人类组织，让研究员、产品经理、测试员（researcher/PM/tester）各自维护角色上下文并常驻云端；他本人未做实测。",
+   "source": "Francois Chollet 11 月 20 日的 X 帖子",
+   "date": "2026-11-20"
+  },
+  {
+   "text": "Lixuan He 等 12 位作者（含 Fei-Fei Li）发表论文，提出在相同算力下对照单智能体、多数投票与 pass@n 的等预算阶梯。摘要称，针对分散事实进行信息转发在三种规模上超过 pass@n，27B 规模的相同智能体自发形成信息中转节点（hubs）并提升 18 个百分点，无标签多代训练在若干未见任务上继续改善；但目前仅见摘要，尚无全文、配置、代码、token 与算力口径或独立复现。",
+   "source": "Lixuan He 等人的 arXiv 论文 Recursive Collective Intelligence（arXiv:2611.32606）",
+   "date": "2026-11-24"
+  }
+ ],
+ "could_be_wrong": [
+  "多智能体团队的更好表现可能来自更多采样、更多 token、更强的主导模型或更适配的智能体运行框架（harness），严格对齐算力后通信本身未必有额外增益。",
+  "Recursive Collective Intelligence 目前只有论文摘要，缺少全文、模型配置、token 与算力口径和独立复现，其在若干任务上的描述性对比未必能推广成通用规律。",
+  "Anthropic 归集的论文 Worse Together（arXiv:2610.00583）从题名看关注多用户多智能体团队表现变差的问题，但目前只有题名，具体失败机制尚未核实。"
+ ],
+ "next": "接下来要看 Recursive Collective Intelligence 是否公开论文全文、代码、模型配置、token 与算力统计口径，以及无标签多代训练细节。如果有其他团队在同等算力的多数投票和 pass@n 对照下复现通信团队增益，并报告通信 token 占比、实际运行耗时（wall-clock）和跨任务迁移结果，将支持通信协作具备独立价值；若等算力复跑未能超过独立多次采样，则说明现有增益可能主要来自算力投入本身。",
+ "written_for": "2026-12-02"
+}

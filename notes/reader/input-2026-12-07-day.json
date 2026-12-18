@@ -1,0 +1,11 @@
+{
+ "graph_label": "2026-12-07",
+ "note": "The 最终结论 section of the agent's journal of 2026-12-07, verbatim.",
+ "items": [
+  {
+   "n": "day",
+   "title": "day",
+   "text": "## 当天日志的「最终结论」\n\n**今天没有发出信号，`graph/signals/` 仍为空。**这是 174 条逐条阅读、八组全圈定位、六组图谱消化和一次独立 judge-change 后的判断，不是流程预设。没有拟发信号，因此没有启动逐信号 review；内部变化审查不冒充独立 signal review。\n\n今天唯一新增活跃观察是 **#41 Dex-DAgger（中优先，2026-12-28）**，没有 #42。活跃只表示它有一份直接摘要、明确接口差分和可证伪的下一组实验，不表示效果、扩散或圈级变化已经成立。最靠前的其他候选分别停在以下证据门：\n\n1. **Cohere Transcribe 2／Nano＋Simon UI**：官方模型发布与 Simon 的独立安装／伪实时 UI 是两个对象、两套指标。模型性能没有独立数值复测，wrapper 也没有时延、修订率和重复计算账。field-view 最后曾建议升活跃，独立 judge 否决；我采纳 **对象页＋AE3，非活跃**。\n2. **Acting Without Knowing**：同任务联合 planning／own-action prediction／novel-action transfer 值得保存，但 `same tasks` 尚未证明同一 trial、同一 proposed action，摘要只有定性结果。新建窄页并列 **AE1 P0**，非活跃。\n3. **Apple rubric-as-soft/dense-PI OPSD**：候选概念清楚，但只有 599 字截断残段，rubric context、dense 粒度、推理位置、loss、结果和成本全缺。新建窄页并列 **AE2 P0**，非活跃。\n4. **Horizon**：真实 HF／GitHub 采用反馈可能为 AI R&D 局部闭环增加外部效度，但只有 Import AI 一条二手案例链，model IDs、trace、人工接管、质量 accept／rollback 和采用底表均未定位。只更新既有 AI R&D 页并列 **AE4**，不建独立页、不升 B/C、绝不升 C。\n5. **InfiX、CellGemma、Shoal**：分别建媒体级候选页并列 **AE5／AE6／AE7 P0**，全部非活跃。它们的技术报告、固定 artifact、原始底表和独立验证均未取得。\n6. **密码治理与 SRAM**：只有范围分线、治理／披露过程、未来迁移意向和外部集成／工艺覆盖；没有新的密码技术矩阵或固定协议硬件实测。只更新旧页旧队列，不新增活跃或组。\n\n**完整性：174/174 条均有逐条去向。**图谱现有 **22 个人物页、62 个对象页**；今天新建 1 个人物页（名单内补页 Kevin Murphy）、更新 5 个既有人物页，新建 7 个对象页、有限更新 7 个既有对象页。观察清单位于 **41 个活跃项、A–AE 31 组队列、9 条正式基线**。roster“加入”候选仍为 **9 人**，Teun van der Weij 仍只列观察；Simon 只补一条持续动手证据，Kevin 不占候选数。"
+  }
+ ]
+}
