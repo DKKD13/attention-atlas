@@ -80,17 +80,25 @@
   // reader.js carries Atlas's reading of the agent's stage sentences for this graph; without it, the fixed word that
   // starts the linked direction's stage fields is used and everything else stays unplaced.
   const STAGE = RD && RD.stage ? RD.stage : null;
+  const CMP_DAY = ((STAGE && STAGE.compared_with) || "").slice(5);  // the older graph the placements were compared with, as "12-02"
   ACTIVE.forEach((w) => {
     const s = STAGE && STAGE.items[w.num];
     const o = w.objects.map((id) => O[OI[id]]).find((x) => x && (x.state || x.outside));
-    w.st = s ? { in: s.inside || null, out: s.outside || null, inq: str(s.inside_quote), outq: str(s.outside_quote), read: s.how === "read", why: str(s.why) }
+    w.st = s ? { in: s.inside || null, out: s.outside || null, inq: str(s.inside_quote), outq: str(s.outside_quote), read: s.how === "read", why: str(s.why), fromItem: s.from === "item", was: s.was || null }
       : o ? { in: o.state || null, out: o.outside || null, inq: o.state_text || "", outq: o.outside_text || "", read: false, why: "" }
         : { in: null, out: null, inq: "", outq: "", read: false, why: w.objects.length ? "方向页里还没写阶段" : "没有对应的技术方向页" };
   });
-  // priority comes from the group the agent filed the item under; Atlas does not re-rank
-  const PRI = [["high", "高优先", /高优先/], ["mid", "中优先", /中优先/], ["other", "其他", /./]];
-  WL.forEach((w) => { w.pri = (PRI.find(([, , rx]) => rx.test(w.group || "")) || PRI[2])[0]; });
+  // priority is the agent's own word, and Atlas does not re-rank. The agent wrote it in the heading of the group it filed the
+  // item under ("高优先：…", "…（中优先，2026-12-27）"), or in the bracket that ends the item's title ("…（低优先）"), or as a
+  // clause of the item's 加入 line ("…；高优先。"). An item without such a word stays in 其他.
+  const PRI = [["high", "高优先"], ["mid", "中优先"], ["other", "其他"]];
+  const PRI_AT = [[(w) => w.group, /(?:^|（)((?:中高|高|中|低)优先)/], [(w) => w.title, /（((?:中高|高|中|低)优先)）\s*$/], [(w) => w.fields["加入"], /[；;]\s*((?:中高|高|中|低)优先)\s*[。；;]/]];
+  WL.forEach((w) => {
+    w.priText = PRI_AT.reduce((got, [from, rx]) => got || ((from(w) || "").match(rx) || [])[1] || "", "");
+    w.pri = w.priText === "高优先" ? "high" : /^中/.test(w.priText) ? "mid" : "other";
+  });
   const priName = (k) => (PRI.find((x) => x[0] === k) || PRI[2])[1];
+  const priOf = (w) => w.priText || priName(w.pri);  // the chip shows the agent's word where it wrote one ("中高优先", "低优先")
   O.forEach((o, i) => {
     o.i = i; o.fam = FAM_OF[i];
     o.last = maxDate(o.timeline.map((t) => t.date));
@@ -315,28 +323,41 @@
   // The window worth watching is where the circle is already moving and the outside has said little.
   const IN_NAME = { 刚出现: "圈内刚出现", 扩散中: "圈内在扩散", 已成默认: "圈内已成默认", 退潮: "圈内在退潮" };
   const OUT_NAME = { 未见: "外部没人讲", 刚开始: "外部刚开始讲", 已广泛: "外部已讲开" };
-  const sMark = (w) => `<a class="smark p-${w.pri}" href="${hW(w)}" aria-label="信号 ${esc(w.num)}：${esc(wTitle(w))}"${tipAttr(`${w.num} · ${wTitle(w)}${wSum(w) ? " — " + wSum(w) : ""}`)}>${esc(w.num)}</a>`;
-  const stChips = (w) => (w.st && (w.st.in || w.st.out) ? `<span class="stc">${w.st.in ? `<span${tipAttr(w.st.inq)}>${pie(w.st.in)}${esc(IN_NAME[w.st.in] || w.st.in)}</span>` : ""}${w.st.out ? `<span${tipAttr(w.st.outq)}>${pie(w.st.out)}${esc(OUT_NAME[w.st.out] || w.st.out)}</span>` : ""}</span>` : "");
+  // a signal whose place differs from the older graph's carries an arrow: the direction it moved on the board
+  const BOARD_ROWS = ["已成默认", "扩散中", "刚出现", "退潮"];
+  const wasDay = (w) => (w.st.was.label || "").slice(5);
+  const wasText = (w) => `${wasDay(w)} 那次：${IN_NAME[w.st.was.inside] || w.st.was.inside}、${OUT_NAME[w.st.was.outside] || w.st.was.outside}`;
+  const moveDeg = (w) => {
+    if (!w.st.was || !w.st.in || !w.st.out) return null;
+    const dx = OUTSIDE.indexOf(w.st.out) - OUTSIDE.indexOf(w.st.was.outside), dy = BOARD_ROWS.indexOf(w.st.in) - BOARD_ROWS.indexOf(w.st.was.inside);
+    return dx || dy ? Math.round(Math.atan2(dy, dx) * 180 / Math.PI) : null;
+  };
+  const sMark = (w) => {
+    const deg = moveDeg(w), was = deg === null ? "" : `（${wasText(w)}）`;
+    return `<a class="smark p-${w.pri}${deg === null ? "" : " mv"}"${deg === null ? "" : ` style="--mv:${deg}deg"`} href="${hW(w)}" aria-label="信号 ${esc(w.num)}：${esc(wTitle(w))}${esc(was)}"${tipAttr(`${w.num} · ${wTitle(w)}${wSum(w) ? " — " + wSum(w) : ""}${was}`)}>${esc(w.num)}</a>`;
+  };
+  const stChips = (w) => (w.st && (w.st.in || w.st.out) ? `<span class="stg">${w.st.in ? `<span${tipAttr(w.st.inq)}>${pie(w.st.in)}${esc(IN_NAME[w.st.in] || w.st.in)}</span>` : ""}${w.st.out ? `<span${tipAttr(w.st.outq)}>${pie(w.st.out)}${esc(OUT_NAME[w.st.out] || w.st.out)}</span>` : ""}</span>` : "");
   function stageBoard() {
     const placed = ACTIVE.filter((w) => w.st.in && w.st.out), half = ACTIVE.filter((w) => !!w.st.in !== !!w.st.out), none = ACTIVE.filter((w) => !w.st.in && !w.st.out);
     if (!placed.length) return "";
     const rows = ["已成默认", "扩散中", "刚出现", "退潮"].filter((r) => r === "扩散中" || r === "刚出现" || placed.some((w) => w.st.in === r));
     const cellOf = (r, c) => { const list = placed.filter((w) => w.st.in === r && w.st.out === c); return `<div class="b-cell${hot(r, c) ? " win" : ""}${c === "已广泛" ? " done" : ""}" role="cell">${list.map(sMark).join("")}</div>`; };
     const whys = uniq(none.map((w) => w.st.why || "还没有阶段判断"));
+    const moved = placed.filter((w) => moveDeg(w) !== null);
     const tray = [...whys.map((y) => [y, none.filter((w) => (w.st.why || "还没有阶段判断") === y)]), ...(half.length ? [["只写了圈内或外部其中一边", half]] : [])];
-    return `<section class="sec board-sec"><div class="sec-head"><h2 class="sec-h">消化到哪一步 <small>每个圆圈是一条信号，数字是 agent 给它的编号</small></h2><span class="b-key"><span class="pri p-high">高优先</span><span class="pri p-mid">中优先</span><span class="pri p-other">其他</span></span></div>
+    return `<section class="sec board-sec"><div class="sec-head"><h2 class="sec-h">消化到哪一步 <small>每个圆圈是一条信号，数字是 agent 给它的编号</small></h2><span class="b-key"><span class="pri p-high">高优先</span><span class="pri p-mid">中优先</span><span class="pri p-other">其他</span>${moved.length ? `<span class="mv-key">位置比 ${esc(CMP_DAY || wasDay(moved[0]))} 那次变了</span>` : ""}</span></div>
       <div class="board" role="table" aria-label="信号在圈内和外部各走到哪一步" style="--cols:${OUTSIDE.length}">
         <div class="b-corner" role="columnheader">圈内 ↓ 外部 →</div>${OUTSIDE.map((c) => `<div class="b-col" role="columnheader"${tipAttr(GLOSS.外部世界)}>${pie(c)}${esc(OUT_NAME[c])}</div>`).join("")}
         ${rows.map((r) => `<div class="b-row" role="rowheader"${tipAttr(GLOSS.圈内状态)}>${pie(r)}${esc(IN_NAME[r])}</div>${OUTSIDE.map((c) => cellOf(r, c)).join("")}`).join("")}
       </div>
-      <p class="note">橙色底是前瞻窗口：研究圈已经在动，外面还很少讲。最右一列外面已经讲开，不算领先。位置按 agent 写的阶段放，原句在每条信号里。</p>
+      <p class="note">橙色底是前瞻窗口：研究圈已经在动，外面还很少讲。最右一列外面已经讲开，不算领先。位置按 agent 写的阶段放，原句在每条信号里。${CMP_DAY ? `和 ${esc(CMP_DAY)} 那次比，${moved.length ? `带箭头的 ${moved.length} 条换了位置，箭头指它移动的方向` : "没有信号换位置"}。` : ""}</p>
       ${tray.length ? `<dl class="b-tray">${tray.map(([y, list]) => `<div><dt>${esc(y)} · ${list.length} 条</dt><dd>${list.map(sMark).join("")}</dd></div>`).join("")}</dl>` : ""}</section>`;
   }
   function vOverview() {
     const idx = G.index || "";
     const high = ACTIVE.filter((w) => /高优先/.test(w.group));
     const fresh = ACTIVE.filter((w) => w.added && w.added === RUN_DATE);
-    const wRow = (w) => `<li><a href="${hW(w)}" class="t">${esc(wTitle(w))}</a><p class="x"><span class="pri p-${w.pri}">${priName(w.pri)}</span>${esc(wSum(w))}</p>${stChips(w)}</li>`;
+    const wRow = (w) => `<li><a href="${hW(w)}" class="t">${esc(wTitle(w))}</a><p class="x"><span class="pri p-${w.pri}">${esc(priOf(w))}</span>${esc(wSum(w))}</p>${stChips(w)}</li>`;
     const day = RD ? RD.day[shownWriters()[0]] || Object.values(RD.day)[0] : null;
     const mineO = MINE.o.filter((id) => OI[id] !== undefined).map((id) => O[OI[id]]), mineP = MINE.p.filter((id) => PI[id] !== undefined).map((id) => P[PI[id]]);
     // the people the agent suggests adding; a review note on someone already on the list is not a candidate
@@ -518,7 +539,7 @@
       </div>
       <aside class="aside">
         <div class="mini-map" data-p="${esc(p.id)}"><p class="map-title"><b>${esc(p.name)}</b> 出现在哪些技术方向上</p></div>
-        <section class="card"><h3>出现在这些方向的时间线上</h3>${onObjs.length ? `<ul class="plain">${onObjs.map((o) => `<li>${objLink(o)} <span class="muted small num">${p.onTimeline.filter(([oi]) => oi === o.i).length} 条</span></li>`).join("")}</ul>` : `<p class="note">对象页的时间线上没有写到这个名字。</p>`}</section>
+        <section class="card"><h3>出现在这些方向的时间线上</h3>${onObjs.length ? `<ul class="plain">${onObjs.map((o) => `<li>${objLink(o)} <span class="muted small num">${p.onTimeline.filter(([oi]) => oi === o.i).length} 条</span></li>`).join("")}</ul>` : `<p class="note">技术方向页的时间线上没有写到这个名字。</p>`}</section>
       </aside></div>`;
   }
 
@@ -541,10 +562,11 @@
   }
   function watchDetail(w) {
     const objs = w.objects.filter((id) => OI[id] !== undefined).map((id) => objLink(O[OI[id]])).join(" ");
-    const meta = `<div class="meta"><span class="pri p-${w.pri}">${priName(w.pri)}</span>${w.added ? `<span class="muted small">${w.added === RUN_DATE ? "这次新加" : "加入于 " + esc(w.added)}</span>` : ""}${objs}</div>`;
+    const meta = `<div class="meta"><span class="pri p-${w.pri}">${esc(priOf(w))}</span>${w.added ? `<span class="muted small">${w.added === RUN_DATE ? "这次新加" : "加入于 " + esc(w.added)}</span>` : ""}${objs}</div>`;
     const stage = w.st.in || w.st.out
       ? `<section class="stage-box"><h3 class="rd-h">消化到哪一步</h3><dl class="kv1">${w.st.in ? `<div><dt>${pie(w.st.in)}${esc(IN_NAME[w.st.in] || w.st.in)}</dt><dd>${inline(w.st.inq, "objects")}</dd></div>` : ""}${w.st.out ? `<div><dt>${pie(w.st.out)}${esc(OUT_NAME[w.st.out] || w.st.out)}</dt><dd>${inline(w.st.outq, "objects")}</dd></div>` : ""}</dl>
-        <p class="note">右边是 agent 在技术方向页里写的阶段判断原句${w.st.read ? "。它同时讲了上位方向和这条本身，Atlas 按讲这条本身的那半句归档" : ""}。</p></section>`
+        ${w.st.was ? `<p class="was">${esc(wasText(w))}。</p>` : ""}
+        <p class="note">${w.st.fromItem ? "右边是 agent 在这条观察项里写的原句，它的技术方向页没有单独写阶段" : `右边是 agent 在技术方向页里写的阶段判断原句${w.st.read ? "。它同时讲了上位方向和这条本身，Atlas 按讲这条本身的那半句归档" : ""}`}。</p></section>`
       : `<p class="note">这条还没放进「消化到哪一步」：${esc(w.st.why || "还没有阶段判断")}。</p>`;
     const bar = itemBar(`<span class="smark p-${w.pri}">${esc(w.num)}</span>信号 ${esc(w.num)}`, citeBtn("signal", w.num, wTitle(w), hW(w)));
     if (!w.rd) return `<article class="detail">${bar}<p class="rd-by">agent 原文 · 这一项还没改写</p><h2 class="h-title">${inline(w.title)}</h2>${meta}${stage}${md(w.raw, "")}</article>`;
@@ -574,7 +596,7 @@
     const sel = ACTIVE.find((w) => w.num === hq.get("n")) || (q !== null && WL[+q] && WL[+q].active ? WL[+q] : null);  // w=<index> is the old address
     const cur = sel || ACTIVE[0];
     const pf = hq.get("pr") || "all";
-    const row = (w) => `<li><a class="row" href="${hW(w, pf !== "all" ? { pr: pf } : {})}" aria-current="${w === cur}"><span class="t">${esc(wTitle(w))}</span>${wSum(w) ? `<span class="m">${esc(wSum(w))}</span>` : ""}<span class="m2"><span class="pri p-${w.pri}">${priName(w.pri)}</span>${stChips(w)}${w.added === RUN_DATE ? `<span class="chip new">这次新加</span>` : ""}</span></a></li>`;
+    const row = (w) => `<li><a class="row" href="${hW(w, pf !== "all" ? { pr: pf } : {})}" aria-current="${w === cur}"><span class="t">${esc(wTitle(w))}</span>${wSum(w) ? `<span class="m">${esc(wSum(w))}</span>` : ""}<span class="m2"><span class="pri p-${w.pri}">${esc(priOf(w))}</span>${stChips(w)}${w.added === RUN_DATE ? `<span class="chip new">这次新加</span>` : ""}</span></a></li>`;
     const shown = ACTIVE.filter((w) => pf === "all" || w.pri === pf);
     const list = PRI.filter(([k]) => shown.some((w) => w.pri === k)).map(([k, l]) => `<li class="grp">${l}</li>${shown.filter((w) => w.pri === k).map(row).join("")}`).join("");
     const sigs = SG.length && pf === "all" ? `<li class="grp">agent 正式发出的信号</li>${[...SG].sort((a, b) => String(b.date).localeCompare(String(a.date))).map((x) => `<li><a class="row" href="${hashFor("watch", x.id)}"><span class="t">${esc(x.title)}</span><span class="m">${esc(x.date || "")}${VERD[x.id] ? " · " + esc(VL[VERD[x.id].v]) : ""}</span></a></li>`).join("")}` : "";
@@ -584,7 +606,7 @@
         <div class="seg" role="group" aria-label="按优先级筛选">${filt}</div>
         <p class="note">${SG.length ? `agent 正式发出 ${SG.length} 条，其余按它写的优先级排。` : "这次运行 agent 没有正式发出信号，下面按它写的优先级排。"}</p></div>
         <ul class="rows">${sigs}${list}</ul>
-        <p class="note pad">agent 的完整清单（阅读队列、已放下的项、它的规则）在<a href="${hashFor("log", "watchlist")}">日志</a>里。</p></div>
+        <p class="note pad">agent 的完整清单（阅读队列、已放下的项、它的规则）在<a href="${hashFor("log", "watchlist")}">运行</a>页里。</p></div>
       <div class="desk-detail"><a class="back" href="${hashFor("watch")}">‹ 全部</a>${cur ? watchDetail(cur) : empty("还没有信号", "")}</div></div>`;
   }
 
@@ -611,15 +633,16 @@
     return `<div class="page single help"><div class="main">
       <section class="sec"><h1 class="h-page">说明</h1>
         <p class="lead">一个研究 agent 每天读 AI 研究者发的帖子、论文和代码，把读到的东西记成一张图谱。Atlas 把这张图谱整理成能直接读的页面。页面上的事实都来自 agent 的记录，Atlas 只做排版、归类和改写。</p></section>
-      ${sec("信号", `<p>agent 认为值得继续跟的变化。每条都写了在看什么、有哪些证据、还差什么。优先级取自 agent 自己的分组，Atlas 不重新排。</p>${dl([
+      ${sec("信号", `<p>agent 认为值得继续跟的变化。每条都写了在看什么、有哪些证据、还差什么。优先级是 agent 写的词：早期的条目看它归在哪一组，后来加入的条目看它在条目里写的词，Atlas 不重新排。</p>${dl([
         ["正式发出", "agent 认为证据已经够了：至少两条一手证据，原话核对过。"],
         ["高优先", "已经有实质的一手工作，但缺独立验证或关键协议。"],
         ["中优先", "方向明确，但证据主要来自同一个圈子、公告，或者还没核对的外部材料。"],
-        ["其他", "人员和机构事件，以及近几天刚加入的观察。"]])}`)}
+        ["其他", "人员和机构事件，以及 agent 没有写优先级或者写了低优先的观察。"]])}`)}
       ${sec("消化到哪一步", `<p>同一条信息通常先在研究者之间出现，再在研究圈里扩散，最后被圈外的人讲开。看到得越早越有用。</p>${dl([
         ["圈内", `${STATES.map((x) => pie(x) + esc(x)).join(" → ")}。刚出现通常只有一个团队，扩散中是多个团队在做。`],
         ["外部", `${OUTSIDE.map((x) => pie(x) + esc(x)).join(" → ")}。只看 agent 当前覆盖的来源，「未见」是说这些来源里没有。`],
-        ["前瞻窗口", "研究圈已经在动，外面还很少讲。概览的格子里用橙色底标出。"]])}`)}
+        ["前瞻窗口", "研究圈已经在动，外面还很少讲。概览的格子里用橙色底标出。"],
+        ["位置变了", `圆圈右上角带箭头的信号，位置和${CMP_DAY ? " " + esc(CMP_DAY) + " " : "之前"}那次不一样，箭头指它在格子里移动的方向。点进去能看到之前在哪。`]])}`)}
       ${sec("技术方向", `<p>具体到工程做法的一个技术点，比如一种训练方法或一类评测。每个方向有自己的页面：它是什么、谁在做、各方立场、时间线。一条信号通常挂在一个技术方向上。</p>`)}
       ${sec("资料库和三层来源", `<p>agent 读过并引用的材料。来源按谁在说话分三层：</p>${dl(LAYERS.map(([, l, t]) => [l, esc(t) + "。"]))}`)}
       ${sec("深度和立场", dl([["深度", esc(GLOSS.深度)], ["立场", esc(GLOSS.立场)]]))}
@@ -891,7 +914,7 @@
           <p class="note" id="legNote">按主题分组上色。</p></section>
         <section class="sec"><h2 class="sec-h">信号 <small>点一下看它挂在哪个方向上</small></h2><ul class="rail-sigs">${watch}</ul></section>
         <section class="sec"><h2 class="sec-h">只看一个人</h2><select id="mapPerson" class="btn" style="width:100%"><option value="">全部研究者</option>${people}</select></section>
-        <details class="sec-d"><summary>这张图怎么画的</summary><p class="note">每个圆盘是研究 agent 的一个技术方向页。圆盘里的每个点是这个方向时间线上的一条：大小是深度，空心是只有题名。灰线是 agent 在对象页里写的上位 / 相关链接。虚线圈是值得关注的一项，实心圈是信号。研究者不是节点。</p>
+        <details class="sec-d"><summary>这张图怎么画的</summary><p class="note">每个圆盘是研究 agent 的一个技术方向页。圆盘里的每个点是这个方向时间线上的一条：大小是深度，空心是只有题名。灰线是 agent 在技术方向页里写的上位 / 相关链接。虚线圈是 agent 还在观察的信号，实心圈是它正式发出的信号。研究者不是节点。</p>
           <p class="note">位置由 agent 写的链接、同一批研究者、共同证据、名称和定义的用词决定，再加同一颜色分组的轻微吸引，用 SMACOF 排一次，回放时不动。颜色分组是 Atlas 定的，不是 agent 的判断。</p></details>
       </aside></div>`;
   }
@@ -981,7 +1004,7 @@
     } else if (h.an) {
       const w = h.an.kind === "watch" ? WL[+h.an.key] : null, s = h.an.kind === "signal" ? SG.find((x) => x.id === h.an.key) : null;
       const c = w && rdOf(w);
-      body = w ? `<p class="rd-by">信号 ${esc(w.num)} · ${priName(w.pri)}</p><h3 class="pick-t">${esc(wTitle(w))}</h3>${c ? `<p class="x">${esc(str(c.summary))}</p>${str(c.why) ? `<h4 class="rd-h">为什么值得关注</h4><p class="x">${esc(c.why)}</p>` : ""}` : w.fields["当前"] ? md(w.fields["当前"], "") : ""}<p><a class="btn primary" href="${hW(w)}">看全文</a></p>`
+      body = w ? `<p class="rd-by">信号 ${esc(w.num)} · ${esc(priOf(w))}</p><h3 class="pick-t">${esc(wTitle(w))}</h3>${c ? `<p class="x">${esc(str(c.summary))}</p>${str(c.why) ? `<h4 class="rd-h">为什么值得关注</h4><p class="x">${esc(c.why)}</p>` : ""}` : w.fields["当前"] ? md(w.fields["当前"], "") : ""}<p><a class="btn primary" href="${hW(w)}">看全文</a></p>`
         : `<p class="rd-by">信号</p><h3 class="pick-t">${esc(s.title)}</h3><p><a class="btn primary" href="${hashFor("watch", s.id)}">看信号</a></p>`;
     } else {
       const o = O[h.h.oi];
@@ -1164,7 +1187,7 @@
   const ALL = [
     ...O.map((o) => ({ label: short(o), kind: "技术方向" + (o.state ? " · " + o.state : ""), h: hO(o), k: (short(o) + " " + o.title + " " + o.id + " " + (o.index ? o.index.line : "")).toLowerCase() })),
     ...P.map((p) => ({ label: p.name, kind: "研究者 · " + p.roles.join(" / "), h: hP(p), k: (p.name + " " + p.handle + " " + p.id + " " + (p.aka || []).join(" ")).toLowerCase() })),
-    ...ACTIVE.map((w) => ({ label: wTitle(w), kind: "信号 · " + priName(w.pri), h: hW(w), k: (wTitle(w) + " " + w.title + " " + wSum(w) + " " + w.objects.join(" ")).toLowerCase() })),
+    ...ACTIVE.map((w) => ({ label: wTitle(w), kind: "信号 · " + priOf(w), h: hW(w), k: (wTitle(w) + " " + w.title + " " + wSum(w) + " " + w.objects.join(" ")).toLowerCase() })),
     ...SG.map((s) => ({ label: s.title, kind: "信号 · " + (s.date || ""), h: hashFor("watch", s.id), k: (s.title + " " + (s.objects || []).join(" ")).toLowerCase() })),
   ];
   function renderResults() {

@@ -28,7 +28,7 @@ NOTE = ("Where each active watch item stands: inside = how far the research circ
         "half about this item was taken (outside: 未见 = the item itself not found outside, 刚开始 = its name or "
         "headline claim reported but not its mechanism, 已广泛 = the item itself widely covered); the quoted "
         "sentence is the agent's. from=item: the direction page states no level and the sentences come from the "
-        "watch item's own text. was: the levels in an older stage file, where they differ.")
+        "watch item's own text. was: the levels in an older stage file (compared_with), where they differ.")
 
 
 def arg(name, default=None):
@@ -88,7 +88,8 @@ def main():
                 s["was"] = {"inside": p["inside"], "outside": p["outside"], "label": prev["label"]}
     path = os.path.join(ROOT, "notes/reader/stage-%s.json" % g["label"])
     with open(path, "w", encoding="utf-8") as f:
-        json.dump({"label": g["label"], "by": "Claude", "note": NOTE, "items": items}, f, ensure_ascii=False, indent=1)
+        json.dump({"label": g["label"], "by": "Claude", "note": NOTE, **({"compared_with": prev["label"]} if arg("--prev") else {}), "items": items},
+                  f, ensure_ascii=False, indent=1)
         f.write("\n")
     tally = {}
     for n, s in items.items():

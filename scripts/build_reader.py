@@ -63,7 +63,7 @@ def main(label):
     stage = os.path.join(ROOT, "notes/reader/stage-%s.json" % label)  # where each item stands inside and outside the research circle
     if os.path.exists(stage):
         st = json.load(open(stage, encoding="utf-8"))
-        out["stage"] = {"by": st.get("by", ""), "items": {n: v for n, v in st["items"].items() if n in titles}}
+        out["stage"] = {"by": st.get("by", ""), "compared_with": st.get("compared_with", ""), "items": {n: v for n, v in st["items"].items() if n in titles}}
     js = "window.ATLAS_READER=" + json.dumps(out, ensure_ascii=False, separators=(",", ":")) + ";\n"
     path = os.path.join(ROOT, "web/data/reader.js")
     open(path, "w", encoding="utf-8").write(js)

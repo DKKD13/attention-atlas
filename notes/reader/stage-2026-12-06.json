@@ -1,7 +1,8 @@
 {
  "label": "2026-12-06",
  "by": "Claude",
- "note": "Where each active watch item stands: inside = how far the research circle has taken it, outside = how much the outside has covered it. Levels are the agent's own words. how=rule: the direction page's stage field starts with that word. how=read: the field speaks of both the parent direction and this item, and the half about this item was taken (outside: 未见 = the item itself not found outside, 刚开始 = its name or headline claim reported but not its mechanism, 已广泛 = the item itself widely covered); the quoted sentence is the agent's. from=item: the direction page states no level and the sentences come from the watch item's own text. was: the levels in an older stage file, where they differ.",
+ "note": "Where each active watch item stands: inside = how far the research circle has taken it, outside = how much the outside has covered it. Levels are the agent's own words. how=rule: the direction page's stage field starts with that word. how=read: the field speaks of both the parent direction and this item, and the half about this item was taken (outside: 未见 = the item itself not found outside, 刚开始 = its name or headline claim reported but not its mechanism, 已广泛 = the item itself widely covered); the quoted sentence is the agent's. from=item: the direction page states no level and the sentences come from the watch item's own text. was: the levels in an older stage file (compared_with), where they differ.",
+ "compared_with": "2026-12-02",
  "items": {
   "1": {
    "inside": "刚出现",
