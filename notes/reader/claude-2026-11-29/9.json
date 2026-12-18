@@ -1,0 +1,52 @@
+{
+ "title": "给价值模型看几条试跑结果，估出每个 token 的贡献",
+ "summary": "Levine 团队提出把多条试跑和得分放进价值模型的上下文，估出每个 token 的优势。目前只有摘要。",
+ "terms": [
+  {
+   "term": "价值模型（value model / critic）",
+   "explain": "估计“从这一步往后大概能拿多少奖励”的模型。"
+  },
+  {
+   "term": "优势（advantage）",
+   "explain": "某一步比平均水平好多少。逐 token 的优势和逐 token 的奖励是两回事。"
+  },
+  {
+   "term": "信用分配（credit assignment）",
+   "explain": "长任务最后只有一个总分时，判断是哪些步骤带来了这个结果。"
+  },
+  {
+   "term": "特权信息（privileged information）",
+   "explain": "只在训练时给价值模型看、部署时没有的额外信息。这里指多条辅助试跑和它们的得分。"
+  }
+ ],
+ "background": "训练做长任务的大模型 agent 时，常常只有任务结束时的一个总分，很难判断中间哪一步做得好。11-26，Rohin Manvi、Joey Hong、Kevin Frans、Sergey Levine 发布摘要 Token-Level Credit Assignment via In-Context Value Learning：让价值模型在上下文里读多条辅助试跑及其奖励，作者称估值准确度随试跑条数提高，足够准时就能得到逐 token 的优势，再交给现成的策略优化方法；还探索了先离线预训练价值模型、再用少量在线样本适配。这和 Levine 团队过去的工作一脉相承，例如 2025-03 的 SWEET-RL 已经让 critic 读训练期的额外信息，但给的是逐步骤的奖励。",
+ "why": "如果成立，长任务的训练信号会比只看最终结果密得多（作者说信用密度高出几个数量级），agent 训练可能更省样本。它也给“训练时要不要 critic”的讨论添了一个新选项。不过额外的试跑和长上下文的 critic 都要花算力，最后总账省不省还不知道。",
+ "evidence": [
+  {
+   "text": "论文摘要：多条辅助试跑及其奖励作为价值模型的上下文特权信息；估值准确度随试跑条数上升；得到逐 token 的优势；价值模型可先离线预训练、再少量在线适配。",
+   "source": "arXiv 2611.35388（Manvi、Hong、Frans、Levine）",
+   "date": "2026-11-26"
+  },
+  {
+   "text": "SWEET-RL 让 critic 读取训练期的额外信息，给策略提供逐步骤的奖励，是最直接的前身之一。",
+   "source": "arXiv 2503.15478（Levine 等）",
+   "date": "2025-03-19"
+  },
+  {
+   "text": "Mistral 名下的论文 Le Critique: Privileged Value Functions for LLM Reinforcement Learning 说明另一家机构也在做特权价值函数，但只有题名，不知道机制是否相同。",
+   "source": "arXiv 2608.16739",
+   "date": "2026-08-17"
+  },
+  {
+   "text": "Levine 等人 2024 年发现，离线强化学习里策略提取和策略泛化常常比价值学习更是瓶颈。",
+   "source": "arXiv 2406.09329",
+   "date": "2024-06-13"
+  }
+ ],
+ "could_be_wrong": [
+  "只有摘要：没有任务、模型、试跑条数、准确度定义、优势公式、基线、数值、成本或代码。“高出几个数量级”说的是信用信号的密度，不等于训练快几个数量级。",
+  "效果可能只来自更多的采样；要在同样的试跑数和算力下，和普通 critic、VinePPO、PRIME 等方法比较才能确认。",
+  "Levine 是作者列表最后一位，推不出他亲自做了哪些实验；几篇前作共享合作者，不能算成独立团队。"
+ ],
+ "next": "看全文是否给出输入模板、试跑条数和估值准确度的关系曲线，以及同等预算下的对照；或者另一个团队复现。如果效果只来自更多采样，或者额外试跑和 critic 的成本抵消了样本上的节省，这条就站不住。"
+}

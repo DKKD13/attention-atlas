@@ -51,6 +51,15 @@
   "production-harness-grader-auditing": "eval",
   "model-specs-as-behavior-contracts": "eval",
   "hidden-cot-policy-distillation": "train",
-  "synthetic-pre-pretraining-scaling": "train"
+  "synthetic-pre-pretraining-scaling": "train",
+  "atlas-human-video-agentic-whole-body": "world",
+  "code-generated-editable-visual-artifacts": "app",
+  "contrastive-direction-steering-flow-policies": "world",
+  "embodied-spatial-theory-of-mind-eval": "eval",
+  "in-context-value-learning-token-credit": "train",
+  "string-physical-schema-multiphysics": "world",
+  "trainium3-topology-aware-inference": "arch",
+  "vla-single-layer-online-rl": "world",
+  "vrp-value-action-visual-pretraining": "world"
  }
 }

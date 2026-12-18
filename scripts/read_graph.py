@@ -316,12 +316,13 @@ def parse_watchlist(md):
         if m.group(1) == "##":
             groups.append({"title": m.group(2).strip(), "body": body, "items": 0})
             continue
-        f = fields(body, ["当前", "本日更新", "还差", "下一触发"])
+        f = fields(body, ["加入", "当前", "本日更新", "还差", "下一触发"])
         objs = sorted({os.path.basename(u)[:-3] for _, u in LINK.findall(body) if "objects/" in u and u.endswith(".md")})
         if groups:
             groups[-1]["items"] += 1
-        items.append({"title": re.sub(r"^\d+\.\s*", "", m.group(2)).strip(), "group": groups[-1]["title"] if groups else "",
-                      "fields": f, "objects": objs, "raw": body})
+        num = re.match(r"^(\d+|[A-Z])\.\s", m.group(2))  # 1. 2. … = active items; A. B. … = the agent's reading queue
+        items.append({"title": re.sub(r"^\d+\.\s*", "", m.group(2)).strip(), "num": num.group(1) if num else "",
+                      "group": groups[-1]["title"] if groups else "", "fields": f, "objects": objs, "raw": body})
     return items, groups, intro
 
 

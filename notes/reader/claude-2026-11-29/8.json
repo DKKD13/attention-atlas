@@ -1,0 +1,52 @@
+{
+ "title": "前沿模型隐藏推理过程时，怎样把它的长程能力蒸馏出来",
+ "summary": "有团队提出 CoT-Proxy：给 API 返回的推理摘要单独打标签，再用来蒸馏。只有方法描述，没有实验数字。",
+ "terms": [
+  {
+   "term": "思维链（CoT）",
+   "explain": "模型给出答案前写下的推理过程。一些前沿模型的 API 不公开原始思维链，只返回一段简短摘要。"
+  },
+  {
+   "term": "蒸馏（distillation）",
+   "explain": "用强模型（老师）的输出训练另一个模型（学生），把能力迁移过去。"
+  },
+  {
+   "term": "长程策略",
+   "explain": "要走很多步才能完成任务的 agent 行为方式。"
+  },
+  {
+   "term": "replay buffer（回放缓冲）",
+   "explain": "训练时留住一部分旧数据反复混进去，减轻“学了新的、忘了旧的”。"
+  }
+ ],
+ "background": "用强模型的推理过程训练别的模型是常见做法，但一些前沿模型的 API 只返回推理摘要，不给原始推理。Simon Willison 2024-09 拆解 o1 时就指出，界面上看到的是另一套机制生成的摘要，不是原始推理。11-25，@yuki_m_asano 以“我们的工作”介绍 CoT-Proxy（Lucas Beyer 转发了原帖）：给 API 返回的粗摘要一个新的 CoT-proxy 标签，和真正放在 <think> 里的推理分开；真正 <think> 里的推理不计算损失；另外加一个 replay buffer。同一天，Hugging Face 上出现了同名论文的题名。",
+ "why": "如果这个方法有效，拿不到原始推理时，也可能从隐藏推理的前沿 API 模型学到长程任务的做法，同时不损坏学生模型原有的推理能力。这和外界关于“从闭源模型蒸馏”的讨论直接相关。目前它只是一个团队的方法主张。",
+ "evidence": [
+  {
+   "text": "作者介绍 CoT-Proxy 的做法：摘要单独打 proxy 标签，<think> 段不计算损失，加 replay buffer；作者称这样不会破坏已有推理能力，并说从隐藏推理的前沿模型做长程蒸馏是可行的。",
+   "source": "@yuki_m_asano 的 X 帖子（Lucas Beyer 转发）",
+   "date": "2026-11-25"
+  },
+  {
+   "text": "同名论文题名《CoT-Proxy: Cross-Format Transfer for Distilling Long-Horizon Policies》上榜，只有题名。",
+   "source": "Hugging Face 每日论文（arXiv 2611.33148）",
+   "date": "2026-11-25"
+  },
+  {
+   "text": "Simon Willison 拆解 o1：API 不暴露原始推理 token，界面展示的是另一套机制生成的步骤摘要。",
+   "source": "Simon Willison 的博客",
+   "date": "2024-09-12"
+  },
+  {
+   "text": "Sebastian Raschka 指出 <think> 标签对推理能力来说只是格式，主要用来分隔推理和答案。",
+   "source": "Sebastian Raschka",
+   "date": "2026-07-18"
+  }
+ ],
+ "could_be_wrong": [
+  "“可行”和“不破坏已有推理能力”都是作者的说法，帖子里没有任何指标。",
+  "提升也可能只来自 replay、额外数据或更多的老师调用；要有去掉 proxy、去掉 replay 的对照实验，才能说明标签本身有用。",
+  "摘要片段是输入还是训练目标、哪些 token 计算损失，现在都不清楚。Lucas Beyer 只是转发，不代表他测试过或支持。"
+ ],
+ "next": "看论文或代码是否公开完整的序列模板、各段的损失设置、replay 的内容和比例，以及去掉 proxy 或 replay 的对照；或者另一个团队真的用上并复现。"
+}

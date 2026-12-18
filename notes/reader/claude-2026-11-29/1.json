@@ -1,0 +1,57 @@
+{
+ "title": "各家实验室能否用同一套困惑度测量比较基础模型",
+ "summary": "OpenAI 提议各家共同用困惑度衡量基础模型。目前只有代理实验和质疑，还没有共同数据集或独立复现。",
+ "terms": [
+  {
+   "term": "基础模型（base model）",
+   "explain": "只做过预训练、还没经过对齐训练和工具包装的模型。"
+  },
+  {
+   "term": "困惑度（perplexity）",
+   "explain": "模型预测一段没见过的文本时有多“意外”，越低说明预测越准。训练时常用的内部指标。"
+  },
+  {
+   "term": "held-out 测试集",
+   "explain": "专门留出来、确认没进过训练数据的测试材料。"
+  },
+  {
+   "term": "代理指标（proxy）",
+   "explain": "用容易测的分数（比如选择题平均分）去近似难测的量。"
+  }
+ ],
+ "background": "2026-11-22，OpenAI 的 Jakub Pachocki 发表《Perplexity and Intelligence》，提出用基础模型的困惑度跟踪能力进展，并可能帮助各家形成共同的评测方法。困惑度本身早就是训练中的常规指标，新的是“跨公司共同测量”这个提议。之后 Mercor 的 Jason Wei 团队用公开选择题做了代理实验，Lucas Beyer 质疑各家的代码测试集不可比，Sebastian Raschka 提醒困惑度不等于完成任务的能力。",
+ "why": "如果各家能在同一份干净的数据上测困惑度，外界就能直接比较各家基础模型的进展，而不只看包装后的产品分数。据 Noam Brown 和 Lucas Beyer 引用的原话，OpenAI 的倡议还涉及各家共同的安全门槛。协议真落地的话，它可能成为判断预训练还在不在进步的公共标尺。",
+ "evidence": [
+  {
+   "text": "Jakub Pachocki 发布《Perplexity and Intelligence》，官方摘要说它解释困惑度如何衡量进展，并可能帮助形成共同评测方法。",
+   "source": "OpenAI 官方摘要",
+   "date": "2026-11-22"
+  },
+  {
+   "text": "Jason Wei 用 MMLU-Pro、GPQA-diamond 等六项公开选择题的平均分去拟合 OpenAI 报告的困惑度排序。他也承认各家训练数据和这些题目的重合程度会影响结果，部分题目已接近饱和。",
+   "source": "Jason Wei 的 X 帖子",
+   "date": "2026-11-24"
+  },
+  {
+   "text": "Lucas Beyer 指出不同测试代码库里 agent 写的代码和人写的代码比例不同，可能造成混杂，并给出私有代码评测的三种做法：手写复杂代码、旧 GitHub 提交加严格去重、购买独占授权。他说明代码来源的影响是推测，没有实测。",
+   "source": "Lucas Beyer 的 X 帖子",
+   "date": "2026-11-23"
+  },
+  {
+   "text": "Sebastian Raschka 认为预训练没有停滞，但强调 log-perplexity 不是任务成功率，主张按训练算力（training FLOPs）作横轴来比较。",
+   "source": "Raschka 的博客文章",
+   "date": "2026-11-22"
+  },
+  {
+   "text": "Zvi 转引 Wildeford，列出 OpenAI 内部代码数据集上约 0.8、0.76、0.68–0.70 三个能力阈值。这是二手转述，没有原始图表或数据协议。",
+   "source": "Zvi 的 Substack 周报",
+   "date": "2026-11-26"
+  }
+ ],
+ "could_be_wrong": [
+  "目前“困惑度和能力高度相关”的数字都来自 OpenAI 自报曲线或作者自报（有人称 HLE-Diamond 准确率与之相关 r=-0.99，Jason Wei 只是转发），没有模型点、代码或第三方复算。",
+  "Jason Wei 的六项选择题是代理指标，拟合的对象是 OpenAI 自报的曲线，不能算在基础模型上复现了直接困惑度。",
+  "参与者之间有关联（Jason Wei 过去与 OpenAI 有关，现属 Mercor），几方的表态不能算成几次独立验证。"
+ ],
+ "next": "看有没有人公开原始曲线、数据卡和可下载的测试集（包括去污染和归一化方法），或者另一家实验室按同一协议同时报告直接困惑度、选择题代理分和独立任务排序。"
+}

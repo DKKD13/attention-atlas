@@ -1,5 +1,5 @@
-/* Atlas v0.5: a research terminal in the style of finance research plugins (DSH Finance, AlphaSense, Perplexity Finance),
-   now over the research agent's own graph. Black brand, white surface, hairline rules, 13px tables.
+/* Atlas v0.6: a research terminal in the style of finance research plugins (DSH Finance, AlphaSense, Perplexity Finance),
+   over the research agent's own graph; v0.6 adds reader cards and hides the agent's plumbing. Black brand, white surface, hairline rules, 13px tables.
    Colour carries meaning only: six colour groups on the map (Atlas's provisional grouping); the agent's stance words
    (support blue, doubt amber, deny burnt orange, explore / inform grey, validated for colour-vision deficiency);
    amber marks the "in the field but not yet outside" cells and the next trigger of a watchlist item.
@@ -48,7 +48,7 @@ p { margin: 0; }
 .pie { flex: none; color: var(--ink-2); vertical-align: -1px; }
 .clamp { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 
-/* ---------- header (DSH: wordmark, centred search, tabs with a 2px underline, 11px status line) ---------- */
+/* ---------- header (DSH: wordmark, centred search, tabs with a 2px underline; the data date sits on the right) ---------- */
 .hd { flex: none; background: var(--bg); border-bottom: 1px solid var(--line); }
 .hd-row { display: grid; grid-template-columns: 1fr minmax(0, 420px) 1fr; align-items: center; gap: 16px; padding: 14px 24px 8px; }
 .brand { display: inline-flex; align-items: baseline; gap: 8px; text-decoration: none; color: var(--ink); white-space: nowrap; }
@@ -58,7 +58,8 @@ p { margin: 0; }
 .search:hover { border-color: var(--line-3); }
 .search .ph { flex: 1; min-width: 0; font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .search kbd { font: 12px var(--font); color: var(--ink-3); border: 1px solid var(--line-2); border-radius: 5px; padding: 0 5px; background: var(--bg); }
-.hd-right { display: flex; justify-content: flex-end; gap: 8px; }
+.hd-right { display: flex; justify-content: flex-end; align-items: center; gap: 12px; }
+.asof { font-size: 12px; color: var(--ink-3); white-space: nowrap; }
 .icon-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 32px; min-width: 32px; padding: 0 8px; border: 1px solid var(--line-2); border-radius: 8px; background: var(--bg); color: var(--ink-2); cursor: pointer; font-size: 13px; }
 .icon-btn:hover { border-color: var(--line-3); color: var(--ink); }
 .nav { display: flex; gap: 28px; padding: 0 24px; overflow-x: auto; scrollbar-width: none; }
@@ -69,7 +70,6 @@ p { margin: 0; }
 .nav a[aria-current="page"]::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--brand); border-radius: 2px; }
 .badge { min-width: 18px; padding: 0 5px; border-radius: 999px; background: var(--bg-3); font-size: 11px; font-weight: 500; color: var(--ink-2); text-align: center; }
 .badge:empty { display: none; }
-.status { padding: 5px 24px 6px; border-top: 1px solid var(--line); font-size: 11px; color: var(--ink-3); background: var(--bg-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
 /* ---------- page grid: main + 300px aside ---------- */
 #view { flex: 1 1 auto; min-height: 0; overflow: auto; }
@@ -127,8 +127,9 @@ p { margin: 0; }
 .ladder .steps { display: inline-flex; gap: 2px; }
 .ladder .steps i { width: 5px; height: 11px; border-radius: 1.5px; background: var(--bg-3); box-shadow: inset 0 0 0 1px var(--line-2); }
 .ladder .steps i.on { background: var(--ink-2); box-shadow: none; }
-.cite, code.id { display: inline-flex; align-items: center; height: 18px; padding: 0 6px; margin: 0 1px; border-radius: 5px; background: var(--bg-3); color: var(--ink-2); font: 500 11px var(--mono); text-decoration: none; vertical-align: 1px; white-space: nowrap; }
-a.cite:hover { background: var(--line-2); color: var(--ink); }
+.srcmark { display: inline-flex; align-items: center; height: 17px; padding: 0 5px; margin: 0 2px; border-radius: 4px; background: var(--bg-3); color: var(--ink-2); font-size: 11px; font-weight: 500; line-height: 1; text-decoration: none; vertical-align: 1px; white-space: nowrap; cursor: default; }
+a.srcmark { cursor: pointer; }
+a.srcmark:hover { background: var(--line-2); color: var(--ink); }
 
 /* stance distribution bar (Ground News style), 2px surface gaps between segments */
 .sbar { display: flex; gap: 2px; height: 10px; border-radius: 3px; overflow: hidden; }
@@ -199,20 +200,6 @@ dd .md { font-size: 13.5px; }
 .gloss dd { margin: 2px 0 0; font-size: 12px; color: var(--ink-2); line-height: 1.6; }
 
 /* watchlist cards (DSH prediction card: the next trigger is the settlement line) */
-.wgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 12px; }
-.wcard { border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; scroll-margin-top: 16px; }
-.wcard h3 { font-size: 14px; font-weight: 600; line-height: 1.5; margin: 0; }
-.wcard h3 a { text-decoration: none; }
-.wcard h3 a:hover { text-decoration: underline; }
-.wcard .m { display: flex; flex-wrap: wrap; gap: 6px 12px; font-size: 12px; }
-.wcard .wf .lab { display: block; color: var(--ink-3); margin-bottom: 2px; }
-.wcard .wf .md { font-size: 13px; line-height: 1.65; }
-.wcard .wf.trig { border-left: 2px solid var(--trigger); padding-left: 10px; }
-.wcard .wf.trig .lab { color: var(--trigger); }
-.wcard.flash { animation: flash 1.8s ease-out; }
-@keyframes flash { from { box-shadow: 0 0 0 3px var(--trigger); } to { box-shadow: 0 0 0 0 transparent; } }
-.card .wcard { border: 0; padding: 0; }
-.card .wcard + .wcard { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line); border-radius: 0; }
 .sig-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
 .sig-row { display: grid; grid-template-columns: 52px minmax(0, 1fr) auto; gap: 4px 14px; padding: 12px 0; border-top: 1px solid var(--line); text-decoration: none; color: var(--ink); align-items: start; }
 .sig-list li:first-child .sig-row { border-top: 0; }
@@ -326,7 +313,6 @@ dd .md { font-size: 13.5px; }
   .brand span { display: none; }
   .search kbd { display: none; }
   .nav { gap: 20px; padding: 0 14px; }
-  .status { padding: 4px 14px; }
   .page { grid-template-columns: minmax(0, 1fr); padding: 16px 14px 48px; gap: 24px; }
   .desk { grid-template-columns: minmax(0, 1fr); height: auto; }
   .desk-list, .desk-detail { overflow: visible; }
@@ -345,11 +331,56 @@ dd .md { font-size: 13.5px; }
 }
 @media (max-width: 640px) {
   .hide-n { display: none; }
-  .wgrid { grid-template-columns: minmax(0, 1fr); }
+  .asof { display: none; }
   .matrix td { min-width: 96px; }
 }
 @media (max-width: 480px) {
   .search .ph { font-size: 12px; }
+  .figs div { flex-basis: 40%; }
   .sig-row { grid-template-columns: 44px minmax(0, 1fr); }
   .sig-row .r { grid-column: 2; }
+}
+
+/* v0.6: Atlas rewrites above the agent's text, list + detail for 值得关注, a reading panel on the map */
+.rd-by { margin: 0; font-size: 11.5px; color: var(--ink-3); letter-spacing: .02em; }
+.rd { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.rd .h-title { margin: 0; }
+.rd .lead { margin: 0; }
+.rd-h { margin: 10px 0 0; font-size: 13px; font-weight: 600; color: var(--ink-2); }
+.rd p { margin: 0; font-size: 14px; line-height: 1.75; }
+.terms { display: flex; flex-direction: column; gap: 8px; margin: 0; }
+.terms div { display: grid; grid-template-columns: minmax(96px, 30%) minmax(0, 1fr); gap: 12px; }
+.terms dt { font-size: 13px; font-weight: 600; line-height: 1.6; }
+.terms dd { margin: 0; font-size: 13.5px; line-height: 1.65; color: var(--ink-2); }
+.ev, .cbw { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 8px; font-size: 14px; line-height: 1.7; }
+.ev .src { display: block; font-size: 12px; color: var(--ink-3); }
+.rd-cols { display: grid; gap: 28px; }
+.rd-cols.n2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.rd-cols.n2 .rd + .rd { border-left: 1px solid var(--line); padding-left: 28px; }
+details.orig { border-top: 1px solid var(--line); padding-top: 12px; }
+details.orig > summary { cursor: pointer; font-size: 13px; color: var(--ink-2); }
+details.orig > .md { margin-top: 10px; font-size: 13px; }
+.chip.new { background: transparent; border: 1px solid var(--line-3); color: var(--ink-2); }
+.rows .grp { padding: 14px 20px 6px; border-bottom: 1px solid var(--line); background: var(--bg-2); font-size: 12px; font-weight: 600; color: var(--ink-3); }
+.row .m { line-height: 1.55; }
+.row .m2 { margin-top: 2px; }
+.desk-list .note.pad { padding: 14px 20px 28px; }
+.h-count { margin-left: 4px; font-size: 15px; font-weight: 500; }
+.lead-card .x { margin-top: 4px; font-size: 13.5px; line-height: 1.7; }
+.lead-card .x .lab { margin-right: 8px; font-size: 12.5px; color: var(--ink-3); }
+.lead-card .lead { margin: 0; }
+.card.pick { position: relative; display: flex; flex-direction: column; gap: 8px; }
+.card.pick .close { position: absolute; top: 8px; right: 8px; }
+.card.pick p { margin: 0; }
+.pick-t { margin: 0; padding-right: 34px; font-size: 15px; font-weight: 650; line-height: 1.45; }
+.kv1 { margin: 0; display: flex; flex-direction: column; gap: 6px; }
+.kv1 div { display: grid; grid-template-columns: 4.5em minmax(0, 1fr); gap: 8px; font-size: 12.5px; line-height: 1.6; }
+.kv1 dt { color: var(--ink-3); white-space: nowrap; }
+.kv1 dd { margin: 0; }
+.recent li { font-size: 12.5px; line-height: 1.55; }
+.wl-mini { gap: 10px; }
+.wl-mini .note { margin-top: 2px; }
+@media (max-width: 900px) {
+  .rd-cols.n2 { grid-template-columns: minmax(0, 1fr); }
+  .rd-cols.n2 .rd + .rd { border-left: 0; padding-left: 0; border-top: 1px solid var(--line); padding-top: 20px; }
 }

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Atlas · AI 研究者注意力</title>
-<meta name="claude:search" content="Atlas v0.5 is a research terminal over a research agent's knowledge graph of AI technical objects and researchers. It opens on the agent's conclusions, a matrix of each object's in-field state against outside coverage, and the watchlist; object and researcher pages show depth, stance and dated timelines, and a journal tab holds the agent's run notes. A semantic map draws each object as a disc whose timeline entries replay by year, month and day, in light or dark, and fits a narrow side pane.">
+<meta name="claude:search" content="Atlas v0.6 is a research terminal over a research agent's knowledge graph of AI technical objects and researchers. It opens on the run's outcome and the items worth watching, each rewritten as a reader card (plain title, key terms, background, why it matters, evidence, where the reading could be wrong) with an optional second writer side by side; object and researcher pages show dated timelines, and a journal tab holds the agent's own notes. A semantic map draws each object as a disc; clicking one opens its summary at the top of the side rail. Light or dark; fits a narrow side pane.">
 <script>try{var t=localStorage.getItem("atlas-theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="stylesheet" href="style.css">
 </head>
@@ -12,35 +12,36 @@
 <header class="hd">
   <div class="hd-row">
     <a class="brand" href="#v=overview" aria-label="Atlas 概览"><b>Atlas</b><span>研究者注意力</span></a>
-    <button type="button" class="search" id="searchBtn" aria-label="搜索对象、研究者或观察项">
+    <button type="button" class="search" id="searchBtn" aria-label="搜索对象、研究者或值得关注的事">
       <svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M11 11l3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-      <span class="ph">搜索对象、研究者、观察项</span><kbd>⌘K</kbd>
+      <span class="ph">搜索对象、研究者、值得关注</span><kbd>⌘K</kbd>
     </button>
     <div class="hd-right">
+      <span class="asof" id="asOf"></span>
       <button type="button" class="icon-btn" id="themeBtn" aria-label="切换明暗主题"><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 2a6 6 0 0 1 0 12z" fill="currentColor"/></svg></button>
     </div>
   </div>
   <nav class="nav" aria-label="主导航">
     <a href="#v=overview" data-tab="overview">概览</a>
     <a href="#v=objects" data-tab="objects">对象</a>
-    <a href="#v=watch" data-tab="watch">观察与信号<span class="badge" id="sigCount"></span></a>
+    <a href="#v=watch" data-tab="watch">值得关注<span class="badge" id="sigCount"></span></a>
     <a href="#v=people" data-tab="people">研究者</a>
     <a href="#v=map" data-tab="map">图谱</a>
     <a href="#v=log" data-tab="log">日志</a>
   </nav>
-  <p class="status" id="status"></p>
 </header>
 <main id="view" tabindex="-1"><p class="empty">正在载入…</p></main>
 <div class="tip" id="tip" role="tooltip" hidden></div>
 <div class="switcher" id="switcher" hidden>
   <div class="sw-box" role="dialog" aria-modal="true" aria-label="搜索">
-    <label class="sr" for="q">搜索对象、研究者或观察项</label>
-    <input id="q" type="search" autocomplete="off" placeholder="搜索对象、研究者或观察项">
+    <label class="sr" for="q">搜索对象、研究者或值得关注的事</label>
+    <input id="q" type="search" autocomplete="off" placeholder="搜索对象、研究者或值得关注的事">
     <ul class="sw-list" id="results"></ul>
   </div>
 </div>
 <script src="data/graph.js"></script>
 <script src="data/gmap.js"></script>
+<script src="data/reader.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
