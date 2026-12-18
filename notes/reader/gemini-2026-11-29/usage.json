@@ -70,5 +70,14 @@
   "output_tokens": 1267,
   "thinking_tokens": 7462,
   "model_version": "gemini-4-neon"
+ },
+ "9": {
+  "ok": true,
+  "seconds": 119.2,
+  "location": "global",
+  "prompt_tokens": 6012,
+  "output_tokens": 1340,
+  "thinking_tokens": 9384,
+  "model_version": "gemini-4-neon"
  }
 }
