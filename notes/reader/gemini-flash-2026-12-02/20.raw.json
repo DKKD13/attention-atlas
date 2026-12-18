@@ -1,0 +1,37 @@
+{
+ "candidates": [
+  {
+   "content": {
+    "role": "model",
+    "parts": [
+     {
+      "text": "{\n  \"title\": \"具身多智能体空间心智理论评测基准 SpatialToM\",\n  \"summary\": \"新基准测 AI 推断他人空间视角与信念的能力，目前仅见摘要，缺少协议与复测\",\n  \"terms\": [\n    {\"term\": \"心智理论（Theory of Mind）\", \"explain\": \"推测他人拥有不同于自己的知识、信念、视角或意图的能力。\"},\n    {\"term\": \"具身（Embodied）\", \"explain\": \"智能体处在虚拟或真实的物理环境中，有自己的感知视角和物理位置。\"},\n    {\"term\": \"Oracle 记录\", \"explain\": \"由系统直接提供的无误差、完全客观的环境物理状态数据。\"}\n  ],\n  \"background\": \"过去的心智理论评测多为纯文本故事问答，而具身评测多关注空间导航或单机器人操作。Han Yin 等 11 位研究者在虚拟家居环境 VirtualHome 中建立了 SpatialToM 评测集，包含 1,172 个问题和 14 类任务。该基准将能力拆成三层：感知视角可见性（L0）、推断他人知识与信念（L1）、以及利用这些推断协助或指引多智能体协作（L2）。\",\n  \"why\": \"如果多智能体要在物理空间协作，机器人必须理解同伴看到了什么、误解了什么。如果该基准的测试设置严谨，它可能厘清单纯给模型堆叠观察记忆与真正理解他者意图之间的性能差距。不过目前它只是一个团队提出的窄基准，还不是行业通用标准。\",\n  \"evidence\": [\n    {\"text\": \"论文摘要报告，在引入完美的客观物理记录后，测试准确率从 61.1% 提升到 87.1%，但模型在处理信念不确定性、时空推理和多智能体协作动作上依然困难。\", \"source\": \"arXiv 2611.36849 论文摘要\", \"date\": \"2026-11-27\"},\n    {\"text\": \"论文摘要指出，给模型增加显式记忆模块或提高环境观察频率，仅在空间定位和部分知识推断任务中有选择性收益，并不能普遍提升表现。\", \"source\": \"arXiv 2611.36849 论文摘要\", \"date\": \"2026-11-27\"}\n  ],\n  \"could_be_wrong\": [\n    \"完美物理记录可能意外泄漏了他人信念标签，导致准确率提升并非来自更好的心智推理。\",\n    \"最上层的协作指引任务可能只是文本打分，而非模拟器中真实的智能体协作成功率。\",\n    \"增加记忆带来的性能收益在对齐计算成本和输入长度后可能完全消失。\"\n  ],\n  \"next\": \"看研究团队是否开源完整数据集、代码与各层任务详细得分，以及是否有第二个独立团队在未见场景中复测这些指标。\"\n}",
+      "thoughtSignature": "AY89a18xRqUJzmWtizpHb/4retQ869ZngMtyg9tVEvhkC+wB6lH5qIn/X9TQ4q6vOQYP3NiwH+v6xKMqlQ/RVqchUNSrACzOdkxcmE0oAAL6BFTcLFToDAYikWio1j59OJkl5rDDOUlab961oKJdUYgAFF4cOcQIAiXXuG8u2waFECWPhoAyWU04LiztDD/2ek/+3PGRLKsE"
+     }
+    ]
+   },
+   "finishReason": "STOP"
+  }
+ ],
+ "usageMetadata": {
+  "promptTokenCount": 5719,
+  "candidatesTokenCount": 671,
+  "totalTokenCount": 6390,
+  "trafficType": "ON_DEMAND",
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 5719
+   }
+  ],
+  "candidatesTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 671
+   }
+  ]
+ },
+ "modelVersion": "gemini-3.8-flash",
+ "createTime": "2026-12-18T16:29:14.055058Z",
+ "responseId": "Wl8la5KuA4DCktwPncWNyAw"
+}

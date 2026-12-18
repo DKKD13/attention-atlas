@@ -1,0 +1,37 @@
+{
+ "candidates": [
+  {
+   "content": {
+    "role": "model",
+    "parts": [
+     {
+      "text": "{\n  \"title\": \"少配对数据下给科学模态接入语言模型推理的新方法\",\n  \"summary\": \"研究团队提出结合纯文本JEPA与视图搜索给科学模态做语言推理，目前仅见摘要，无独立复现。\",\n  \"terms\": [\n    {\n      \"term\": \"JEPA\",\n      \"explain\": \"联合嵌入预测架构，一种不直接预测每个像素或词、而是在抽象特征空间里做预测的模型结构。\"\n    },\n    {\n      \"term\": \"PRH\",\n      \"explain\": \"柏拉图表征假说，认为不同架构和模态的模型在规模变大后会自发收敛到共享的现实表示。\"\n    },\n    {\n      \"term\": \"Platonic View Search（PVS）\",\n      \"explain\": \"作者提出的自动寻找特定模态下文本视图的搜索方法，用来让纯文本模型匹配科学编码器。\"\n    }\n  ],\n  \"background\": \"脑电（EEG）、物理仿真等科学领域极度缺乏成对的“数据—文本描述”标注。Randall Balestriero 与 Yann LeCun 在 2026 年 10 月曾提出用 109M 纯文本 JEPA 对齐图像特征。2026 年 11 月 30 日，同一两人团队在 arXiv 发布续篇，提出结合 PVS 自动搜索视图，尝试仅用少量成对样本让通用语言模型完成科学模态推理。\",\n  \"why\": \"如果这套方法成立，可能大幅降低脑电、仿真等专业数据接入语言模型的标注成本。但如果视图搜索本身的计算成本过高，或者模态关键信息在冻结编码器中损失，实际收益就会受限。\",\n  \"evidence\": [\n    {\n      \"text\": \"Randall Balestriero 与 Yann LeCun 在 arXiv 提交摘要，声称系统在仅有 10 对成对数据下，在物理仿真问答上优于用同批数据微调的 Qwen3.8 和 Gemma 4。\",\n      \"source\": \"arXiv 2611.41696 论文摘要\",\n      \"date\": \"2026-11-30\"\n    },\n    {\n      \"text\": \"同团队在前作中报告 109M 参数纯文本 JEPA 与 DINOv2 的特征对齐优于对比的语言模型，并展示了无配对检索与图像标注。\",\n      \"source\": \"arXiv 2610.39302 论文摘要\",\n      \"date\": \"2026-10-29\"\n    },\n    {\n      \"text\": \"截至 2026 年 12 月，外部只有早期 PRH 假说和 vec2vec 的讨论，未检索到第二家团队使用 PVS 或复现该科学模态结果。\",\n      \"source\": \"对象页与外部检索记录\",\n      \"date\": \"2026-12-21\"\n    }\n  ],\n  \"could_be_wrong\": [\n    \"当前只有两页摘要和作者自报数据，没有公开论文全文、代码、表格细节或评测方差，指标可能存在选择性报告。\",\n    \"论文一方面称不使用配对数据训练任何网络，另一方面又使用了 10 对数据，这 10 对数据具体用于何处尚未在正文中核实。\",\n    \"PVS 自动搜索视图所需的计算算力和失败率未披露，可能抵消标注节省的成本。\"\n  ],\n  \"next\": \"获取论文 PDF、附录与开源代码，核实 10 对数据的确切流向及评测基线；观察是否有独立团队在其他科学模态编码器上成功复现。\"\n}",
+      "thoughtSignature": "AY89a1+fjTS9JetgRTOvOhV4YnfuvpqJzF45l51XmwRlxGUKf400IzKLVqVmZ8XxlekHh4h17ygLumx9P1WmX3BfqZm82FKgCdEUqhSw7hBOIcMKp51CFUnMUAPLQw/MokV15chXjXH0/Y28yntB2vBZ3/PIvF1fgLuOoZDrXIxyHKJM96N9qqXl8OWjMxZnn7QTWkBqZYjL"
+     }
+    ]
+   },
+   "finishReason": "STOP"
+  }
+ ],
+ "usageMetadata": {
+  "promptTokenCount": 7632,
+  "candidatesTokenCount": 857,
+  "totalTokenCount": 8489,
+  "trafficType": "ON_DEMAND",
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 7632
+   }
+  ],
+  "candidatesTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 857
+   }
+  ]
+ },
+ "modelVersion": "gemini-3.8-flash",
+ "createTime": "2026-12-18T16:28:15.112654Z",
+ "responseId": "H18la47wBo6AncoP2e2G6As"
+}

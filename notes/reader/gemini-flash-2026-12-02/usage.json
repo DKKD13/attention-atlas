@@ -1,0 +1,317 @@
+{
+ "1": {
+  "ok": true,
+  "seconds": null,
+  "location": "global",
+  "prompt_tokens": 7281,
+  "output_tokens": 825,
+  "thinking_tokens": 1942,
+  "model_version": "gemini-3.8-flash"
+ },
+ "2": {
+  "ok": true,
+  "seconds": null,
+  "location": "global",
+  "prompt_tokens": 4533,
+  "output_tokens": 797,
+  "thinking_tokens": 1390,
+  "model_version": "gemini-3.8-flash"
+ },
+ "3": {
+  "ok": true,
+  "seconds": null,
+  "location": "global",
+  "prompt_tokens": 3246,
+  "output_tokens": 802,
+  "thinking_tokens": 2014,
+  "model_version": "gemini-3.8-flash"
+ },
+ "4": {
+  "ok": true,
+  "seconds": null,
+  "location": "global",
+  "prompt_tokens": 2561,
+  "output_tokens": 621,
+  "thinking_tokens": null,
+  "model_version": "gemini-3.8-flash"
+ },
+ "5": {
+  "ok": true,
+  "seconds": null,
+  "location": "global",
+  "prompt_tokens": 5791,
+  "output_tokens": 904,
+  "thinking_tokens": null,
+  "model_version": "gemini-3.8-flash"
+ },
+ "6": {
+  "ok": true,
+  "seconds": null,
+  "location": "global",
+  "prompt_tokens": 4279,
+  "output_tokens": 736,
+  "thinking_tokens": 1908,
+  "model_version": "gemini-3.8-flash"
+ },
+ "7": {
+  "ok": true,
+  "seconds": null,
+  "location": "global",
+  "prompt_tokens": 3576,
+  "output_tokens": 783,
+  "thinking_tokens": 1507,
+  "model_version": "gemini-3.8-flash"
+ },
+ "8": {
+  "ok": true,
+  "seconds": null,
+  "location": "global",
+  "prompt_tokens": 4126,
+  "output_tokens": 670,
+  "thinking_tokens": 1252,
+  "model_version": "gemini-3.8-flash"
+ },
+ "9": {
+  "ok": true,
+  "seconds": null,
+  "location": "global",
+  "prompt_tokens": 6042,
+  "output_tokens": 894,
+  "thinking_tokens": null,
+  "model_version": "gemini-3.8-flash"
+ },
+ "10": {
+  "ok": true,
+  "seconds": null,
+  "location": "global",
+  "prompt_tokens": 6895,
+  "output_tokens": 853,
+  "thinking_tokens": 1413,
+  "model_version": "gemini-3.8-flash"
+ },
+ "11": {
+  "ok": true,
+  "seconds": null,
+  "location": "global",
+  "prompt_tokens": 7542,
+  "output_tokens": 664,
+  "thinking_tokens": null,
+  "model_version": "gemini-3.8-flash"
+ },
+ "12": {
+  "ok": true,
+  "seconds": null,
+  "location": "global",
+  "prompt_tokens": 1296,
+  "output_tokens": 629,
+  "thinking_tokens": 1634,
+  "model_version": "gemini-3.8-flash"
+ },
+ "13": {
+  "ok": true,
+  "seconds": null,
+  "location": "global",
+  "prompt_tokens": 3878,
+  "output_tokens": 719,
+  "thinking_tokens": 937,
+  "model_version": "gemini-3.8-flash"
+ },
+ "14": {
+  "ok": true,
+  "seconds": null,
+  "location": "global",
+  "prompt_tokens": 5252,
+  "output_tokens": 761,
+  "thinking_tokens": 456,
+  "model_version": "gemini-3.8-flash"
+ },
+ "15": {
+  "ok": true,
+  "seconds": null,
+  "location": "global",
+  "prompt_tokens": 1115,
+  "output_tokens": 608,
+  "thinking_tokens": 296,
+  "model_version": "gemini-3.8-flash"
+ },
+ "16": {
+  "ok": true,
+  "seconds": null,
+  "location": "global",
+  "prompt_tokens": 2519,
+  "output_tokens": 783,
+  "thinking_tokens": null,
+  "model_version": "gemini-3.8-flash"
+ },
+ "17": {
+  "ok": true,
+  "seconds": null,
+  "location": "global",
+  "prompt_tokens": 1223,
+  "output_tokens": 584,
+  "thinking_tokens": 1108,
+  "model_version": "gemini-3.8-flash"
+ },
+ "18": {
+  "ok": true,
+  "seconds": null,
+  "location": "global",
+  "prompt_tokens": 1267,
+  "output_tokens": 715,
+  "thinking_tokens": 1676,
+  "model_version": "gemini-3.8-flash"
+ },
+ "19": {
+  "ok": true,
+  "seconds": null,
+  "location": "global",
+  "prompt_tokens": 5973,
+  "output_tokens": 799,
+  "thinking_tokens": 1013,
+  "model_version": "gemini-3.8-flash"
+ },
+ "20": {
+  "ok": true,
+  "seconds": null,
+  "location": "global",
+  "prompt_tokens": 5719,
+  "output_tokens": 671,
+  "thinking_tokens": null,
+  "model_version": "gemini-3.8-flash"
+ },
+ "21": {
+  "ok": true,
+  "seconds": null,
+  "location": "global",
+  "prompt_tokens": 8085,
+  "output_tokens": 855,
+  "thinking_tokens": 2121,
+  "model_version": "gemini-3.8-flash"
+ },
+ "22": {
+  "ok": true,
+  "seconds": null,
+  "location": "global",
+  "prompt_tokens": 5616,
+  "output_tokens": 841,
+  "thinking_tokens": 2189,
+  "model_version": "gemini-3.8-flash"
+ },
+ "23": {
+  "ok": true,
+  "seconds": null,
+  "location": "global",
+  "prompt_tokens": 2503,
+  "output_tokens": 761,
+  "thinking_tokens": null,
+  "model_version": "gemini-3.8-flash"
+ },
+ "24": {
+  "ok": true,
+  "seconds": null,
+  "location": "global",
+  "prompt_tokens": 6877,
+  "output_tokens": 882,
+  "thinking_tokens": 1891,
+  "model_version": "gemini-3.8-flash"
+ },
+ "25": {
+  "ok": true,
+  "seconds": null,
+  "location": "global",
+  "prompt_tokens": 6366,
+  "output_tokens": 710,
+  "thinking_tokens": 1032,
+  "model_version": "gemini-3.8-flash"
+ },
+ "26": {
+  "ok": true,
+  "seconds": null,
+  "location": "global",
+  "prompt_tokens": 6637,
+  "output_tokens": 749,
+  "thinking_tokens": null,
+  "model_version": "gemini-3.8-flash"
+ },
+ "27": {
+  "ok": true,
+  "seconds": null,
+  "location": "global",
+  "prompt_tokens": 8109,
+  "output_tokens": 797,
+  "thinking_tokens": null,
+  "model_version": "gemini-3.8-flash"
+ },
+ "28": {
+  "ok": true,
+  "seconds": null,
+  "location": "global",
+  "prompt_tokens": 7632,
+  "output_tokens": 857,
+  "thinking_tokens": null,
+  "model_version": "gemini-3.8-flash"
+ },
+ "29": {
+  "ok": true,
+  "seconds": null,
+  "location": "global",
+  "prompt_tokens": 5685,
+  "output_tokens": 970,
+  "thinking_tokens": 1452,
+  "model_version": "gemini-3.8-flash"
+ },
+ "30": {
+  "ok": true,
+  "seconds": null,
+  "location": "global",
+  "prompt_tokens": 5491,
+  "output_tokens": 890,
+  "thinking_tokens": null,
+  "model_version": "gemini-3.8-flash"
+ },
+ "31": {
+  "ok": true,
+  "seconds": null,
+  "location": "global",
+  "prompt_tokens": 5281,
+  "output_tokens": 783,
+  "thinking_tokens": 1612,
+  "model_version": "gemini-3.8-flash"
+ },
+ "32": {
+  "ok": true,
+  "seconds": null,
+  "location": "global",
+  "prompt_tokens": 7200,
+  "output_tokens": 696,
+  "thinking_tokens": null,
+  "model_version": "gemini-3.8-flash"
+ },
+ "33": {
+  "ok": true,
+  "seconds": null,
+  "location": "global",
+  "prompt_tokens": 7302,
+  "output_tokens": 752,
+  "thinking_tokens": null,
+  "model_version": "gemini-3.8-flash"
+ },
+ "34": {
+  "ok": true,
+  "seconds": null,
+  "location": "global",
+  "prompt_tokens": 8627,
+  "output_tokens": 805,
+  "thinking_tokens": null,
+  "model_version": "gemini-3.8-flash"
+ },
+ "day": {
+  "ok": true,
+  "seconds": 17.5,
+  "location": "global",
+  "prompt_tokens": 1074,
+  "output_tokens": 184,
+  "thinking_tokens": 1390,
+  "model_version": "gemini-3.8-flash"
+ }
+}

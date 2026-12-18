@@ -1,0 +1,37 @@
+{
+ "candidates": [
+  {
+   "content": {
+    "role": "model",
+    "parts": [
+     {
+      "text": "{\n  \"title\": \"用大模型同时抽取并过滤网页源码能否降低预训练数据总成本\",\n  \"summary\": \"一项研究尝试用大语言模型直接处理网页源码并蒸馏成轻量级联，目前仅见单团队摘要，缺少完整成本账与独立复现。\",\n  \"terms\": [\n    {\"term\": \"预训练数据策展\", \"explain\": \"在大模型正式训练前，对收集来的原始网页数据进行清洗、剔除垃圾内容和提取正文的处理流程。\"},\n    {\"term\": \"模型蒸馏\", \"explain\": \"让参数量较小、计算便宜的模型去模仿大模型的输出，从而降低实际运行时的算力成本。\"},\n    {\"term\": \"bpb\", \"explain\": \"即每个字节的比特数，用来衡量语言模型预测文本的压缩能力，数值越低代表模型对语言的预测能力越好。\"}\n  ],\n  \"background\": \"传统网页清洗通常分步进行：先用规则抽取正文，再用小分类器剔除低质量页面。2026年12月，Percy Liang等六人团队提出GC-LLM，用一个大模型根据自然语言规则同时决定正文提取与丢弃，再将能力蒸馏为包含FastText和两个小模型组合的GC-Cascade，并据此构建了17.1T个token的Atlantic-CC数据集。此前行业已有用大模型打标签再训小分类器的做法，但将网页源码抽取与过滤合为一步并做轻量级联的做法刚进入视野。\",\n  \"why\": \"如果该方法在算上抽取、过滤和后续训练的全流程后依然更便宜，预训练的数据清洗可能从纯规则转向生成式处理。但如果大模型提取文本的计算开销过大，或者清洗收益在更大模型上被多轮训练抹平，这种联合处理在经济上可能并不划算。\",\n  \"evidence\": [\n    {\"text\": \"六人团队发布论文摘要，称GC-LLM在固定网页池上的token产出量是DCLM的13.5倍、Nemotron-CC的1.3倍，并在157M到2.9B参数模型测试中让bpb最高降低12.9%。\", \"source\": \"arXiv 2612.02061 论文摘要\", \"date\": \"2026-12-01\"},\n    {\"text\": \"作者摘要称学生模型GC-Cascade与教师模型的过滤决策一致率为94.6%，在1B和2.9B模型上使最佳观测bpb进一步下降5.3%至9.1%，并称将发布代码和模型。\", \"source\": \"arXiv 2612.02061 论文摘要\", \"date\": \"2026-12-01\"},\n    {\"text\": \"目前只有论文摘要，论文完整正文、提示词、教师模型具体名称、级联结构运行顺序、详细算力成本表以及实际数据集文件均未公开取得，也未见第二家团队复现。\", \"source\": \"Atlas 运行当天复核记录\", \"date\": \"2026-12-01\"}\n  ],\n  \"could_be_wrong\": [\n    \"产出13.5倍的token数可能混入了网页样板代码、文本重复或模型自发扩写，并不代表真实有效信息密度提升。\",\n    \"蒸馏级联94.6%的决策一致率仅针对丢弃与否的判断，不代表小模型抽取出来的正文与大模型一样准确。\",\n    \"实验最大仅测试到2.9B参数模型，其带来的质量提升可能无法直接推导到更大规模的主流前沿模型上。\"\n  ],\n  \"next\": \"观察论文完整版本公开后，在相同评测标准下其包含清洗与训练的总美元和GPU耗时是否真优于现有公开管线，以及是否有外部团队在7B以上模型上成功复现。\"\n}",
+      "thoughtSignature": "AY89a1+vHEjKizzihLn+i5JP4Hn8TiSBJFG6GQYIExSQh8oA3NMDj8UlnsVVl0g9m1pzROGIzgM2bk3Saw4ASDxGDiIQDO83GNBpT2uC/tvSefiVBTgH42HFgip3QbpKyyh43JdfuHIlNU25i9bM5QfPKu5g5idUDcRACPI3qam2jQNlppKSHOnI1mjC7WQ+VuXOt6Z6IF6U"
+     }
+    ]
+   },
+   "finishReason": "STOP"
+  }
+ ],
+ "usageMetadata": {
+  "promptTokenCount": 5491,
+  "candidatesTokenCount": 890,
+  "totalTokenCount": 6381,
+  "trafficType": "ON_DEMAND",
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 5491
+   }
+  ],
+  "candidatesTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 890
+   }
+  ]
+ },
+ "modelVersion": "gemini-3.8-flash",
+ "createTime": "2026-12-18T16:28:48.986197Z",
+ "responseId": "QF8la9WYPIDCktwPncWNyAw"
+}

@@ -1,0 +1,38 @@
+{
+ "candidates": [
+  {
+   "content": {
+    "role": "model",
+    "parts": [
+     {
+      "text": "{\n  \"title\": \"外围脚手架优化能否沉淀为自动化工具仍缺实际代码验证\",\n  \"summary\": \"业界关注不改模型权重优化外围系统的工具化进展，但两篇代表性新文目前仍仅有题名而无正文。\",\n  \"terms\": [\n    {\n      \"term\": \"Agent harness\",\n      \"explain\": \"模型权重之外包围大模型的软件系统，包括提示词、工具调用、控制循环、上下文压缩和权限管理等脚手架。\"\n    },\n    {\n      \"term\": \"Held-out 验证\",\n      \"explain\": \"在模型优化过程中完全不参与调整的独立测试任务集，用来检验改动是否真正具备通用泛化能力。\"\n    },\n    {\n      \"term\": \"只读验证器\",\n      \"explain\": \"在自动化改进过程中自身逻辑不允许被外部修改的判分程序，防止系统通过篡改评分标准作弊。\"\n    }\n  ],\n  \"background\": \"在保持大模型参数不变的前提下，通过调整外围的控制循环、工具接口和上下文设计来提升任务表现，已成为行业共识。研究者此前曾验证过固定模型并自动编辑外部技能文件的做法，但这类优化通常需要定制。近期业界出现试图将脚手架适配或优化工具化的新题名，但核心技术细节尚未公开。\",\n  \"why\": \"如果脚手架优化能变成通用的即插即用工具，工程团队可能不需要为每个新模型或新场景从零手写外围控制逻辑。这可能会降低复杂智能体系统的搭建成本，但若优化计算开销过大，或者新版本模型很快内化了这些外围技巧，其商业实用性就会受限。\",\n  \"evidence\": [\n    {\n      \"text\": \"Hugging Face 博客发布了名为 Harness adapters 的标题，声称让所选模型适配所选脚手架以改善性能和成本，但正文内容为空。\",\n      \"source\": \"Hugging Face 官方博客\",\n      \"date\": \"2026-11-20\"\n    },\n    {\n      \"text\": \"微软研究院归集了一篇题为 AGL-SKILL: Coding Harnesses as Agentic Optimizers 的论文条目，但目前只有题名，没有摘要、代码或实验设置。\",\n      \"source\": \"arXiv 论文预印本\",\n      \"date\": \"2026-11-24\"\n    },\n    {\n      \"text\": \"独立研究者梳理了 12 项智能体评测，指出同一模型在不同评测脚手架上的准确率存在明显差异，强调评测分数属于模型与脚手架的组合而非裸模型。\",\n      \"source\": \"Eugene Yan 的个人博客\",\n      \"date\": \"2026-11-22\"\n    }\n  ],\n  \"could_be_wrong\": [\n    \"所谓适配器可能只是针对特定基准测试的人工工程模板，无法在不同模型和业务场景间迁移。\",\n    \"下一代基础模型的能力提升可能会直接取代现有的外围上下文压缩与工具调度技巧，让脚手架优化失去价值。\"\n  ],\n  \"next\": \"观察相关团队是否公开完整的论文正文与代码实现，重点看其是否给出在未见任务上的泛化表现以及跨模型的实际迁移成本。\"\n}",
+      "thoughtSignature": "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"
+     }
+    ]
+   },
+   "finishReason": "STOP"
+  }
+ ],
+ "usageMetadata": {
+  "promptTokenCount": 5252,
+  "candidatesTokenCount": 761,
+  "totalTokenCount": 6469,
+  "trafficType": "ON_DEMAND",
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 5252
+   }
+  ],
+  "candidatesTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 761
+   }
+  ],
+  "thoughtsTokenCount": 456
+ },
+ "modelVersion": "gemini-3.8-flash",
+ "createTime": "2026-12-18T16:27:31.525819Z",
+ "responseId": "814la_uLIOeRktwPquemiA0"
+}

@@ -1,0 +1,38 @@
+{
+ "candidates": [
+  {
+   "content": {
+    "role": "model",
+    "parts": [
+     {
+      "text": "{\n  \"title\": \"异步强化学习中修正训练与推理不一致的方法是否成熟\",\n  \"summary\": \"关注异步强化学习中解决训练与采样差异的算法，相关推导已写入教材，但最新改进仍缺少全文与实验验证。\",\n  \"terms\": [\n    {\n      \"term\": \"异步强化学习\",\n      \"explain\": \"把生成样本的推理过程和更新参数的训练过程分开部署在不同硬件上同时运行的训练方式。\"\n    },\n    {\n      \"term\": \"训练与推理不一致（TIM）\",\n      \"explain\": \"在异步训练中，推理采样用的模型版本与训练时正在更新的模型版本不一致，导致计算概率产生偏差并引发梯度漂移。\"\n    },\n    {\n      \"term\": \"分数中心化（Score Centering）\",\n      \"explain\": \"一种通过减去采样器期望分数来修正梯度漂移的数学方法，用来稳定异步训练过程。\"\n    }\n  ],\n  \"background\": \"为了提高计算资源利用率，大模型强化学习通常把推理生成与参数训练拆开异步执行。这种做法会带来采样策略与训练策略的滞后脱节，导致梯度漂移或高方差。部分研究者提出了分数中心化等修正方式，目前相关推导已被整理进公开教学材料，但最新后续工作仍未公开正文与实验数据。\",\n  \"why\": \"如果异步分离架构成为大模型训练的通用基础，解决训练与推理不一致的算法可能会决定长期训练的收敛稳定性。如果分数中心化及其正则化改进被证实有效，可能会降低异步训练的工程门槛并减少梯度方差。\",\n  \"evidence\": [\n    {\n      \"text\": \"Nathan Lambert 发布开源教材 RLHF Book 的 v0.13 版本，在第六章加入了分数中心化公式、策略偏移解释以及重要性采样修正对比表。\",\n      \"source\": \"Nathan Lambert 的 GitHub 发版说明\",\n      \"date\": \"2026-11-29\"\n    },\n    {\n      \"text\": \"论文榜单上出现名为 Regularized Score Centering 的题名，但目前未见摘要或全文，无法核实正则化位置与效果。\",\n      \"source\": \"HuggingFace 论文题名榜\",\n      \"date\": \"2026-11-18\"\n    },\n    {\n      \"text\": \"Cameron Wolfe 发文系统分析训练与推理不一致问题，指出分数中心化通过加法式修正保留有效信号，能避免乘性重要性采样的高方差问题。\",\n      \"source\": \"Cameron Wolfe 的技术专栏文章\",\n      \"date\": \"2026-11-09\"\n    }\n  ],\n  \"could_be_wrong\": [\n    \"新出现的正则化论文可能只是一套新的命名包装，并未带来实质性的算法改进。\",\n    \"关于头部闭源实验室在生产中采用分数中心化的说法目前仍属传闻，缺乏公开可审计的证据。\"\n  ],\n  \"next\": \"接下来观察新论文是否公开全文与具体实验，以及是否有团队披露关于概率差、梯度方差和最终模型质量的独立复现结果。\"\n}",
+      "thoughtSignature": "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"
+     }
+    ]
+   },
+   "finishReason": "STOP"
+  }
+ ],
+ "usageMetadata": {
+  "promptTokenCount": 3878,
+  "candidatesTokenCount": 719,
+  "totalTokenCount": 5534,
+  "trafficType": "ON_DEMAND",
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 3878
+   }
+  ],
+  "candidatesTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 719
+   }
+  ],
+  "thoughtsTokenCount": 937
+ },
+ "modelVersion": "gemini-3.8-flash",
+ "createTime": "2026-12-18T16:27:13.813602Z",
+ "responseId": "4V4la6LUMZ-tktwP4em5uAg"
+}

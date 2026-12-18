@@ -1,0 +1,37 @@
+{
+ "candidates": [
+  {
+   "content": {
+    "role": "model",
+    "parts": [
+     {
+      "text": "{\n  \"title\": \"OpenAI让第三方机构入驻做安全评估的权限与披露约束\",\n  \"summary\": \"在看OpenAI首阶段嵌入式外部安全评估的权限与发表限制，目前只有条款级转述，尚无合同原件和实际交付报告。\",\n  \"terms\": [\n    {\"term\": \"嵌入式外部评估\", \"explain\": \"让外部独立研究机构进入AI公司内部系统，像员工一样获取权限来测试和监督模型安全。\"},\n    {\"term\": \"对齐评估\", \"explain\": \"检查AI模型的行为和目标是否符合人类意图、是否存在欺骗或失控风险的测试。\"},\n    {\"term\": \"强化学习运行\", \"explain\": \"使用强化学习算法大规模训练前沿模型的一次完整计算过程。\"}\n  ],\n  \"background\": \"OpenAI在2026年11月16日公布了第一阶段嵌入式评估试点，由Apollo Research、METR、Transluce和Goodfire四家机构参与，分别负责对齐评估、训练激励分析、监控和训练过程排错等任务。业界在讨论这种试点能否像内部员工一样具备足够的访问权限来发现真实风险。目前外部对权限范围的具体了解主要来自分析者对条款的汇编和转述，各家机构的完整协议和实际评估结果均未公开。\",\n  \"why\": \"如果外部机构在有限权限下仍能独立发现关键安全缺陷并公开发表，这种嵌入模式可能成为AI前沿治理的实用参考。反之，如果访问范围被严格窄化、关键发现受保密条款限制无法披露，此类合作可能仅停留在背书层面，难以提供真正可复核的安全保证。\",\n  \"evidence\": [\n    {\"text\": \"OpenAI宣布启动第一阶段嵌入式评估试点，由Apollo Research、METR、Transluce和Goodfire四家机构参与，分别承担不同的评估范围。\", \"source\": \"OpenAI官方公告\", \"date\": \"2026-11-16\"},\n    {\"text\": \"Zvi汇编转引了四家机构的试点范围与限制条款，提到评测人员无法随意访问公司内部即时通讯工具、只能与公司批准的员工交谈，且公开发表可能受保密删减限制；但各家完整合同原件未公开。\", \"source\": \"Zvi发布的Substack文章\", \"date\": \"2026-11-28\"},\n    {\"text\": \"后续讨论中出现二手转述，称目前仅有其他机构提供过类员工权限，并对低权限试点的有效性提出质疑，但当天未见新增的合同文本、权限清单或评估交付物。\", \"source\": \"Zvi月报及相关二手转述\", \"date\": \"2026-11-29\"}\n  ],\n  \"could_be_wrong\": [\n    \"目前关于限制条款的讨论多来自第三方文章转述，若后续公开的合同原文显示评估机构拥有更充分的调查与披露自主权，现有担忧可能被推翻。\",\n    \"即便权限受到一定限制，若评估机构依然能通过局部技术手段找到实质性缺陷并推动修复，该试点依然具有实际监督价值。\"\n  ],\n  \"next\": \"接下来观察Apollo是否发布包含研究方法、局限与删节说明的两份评估报告，以及METR是否落实对大规模强化学习训练的实际对齐评估并公开具体结果。\"\n}",
+      "thoughtSignature": "AY89a1/5MNACgR1wXi3BKGi6k9MY2rwS7yiO/87DhYIBSOsE3aS2PfZbjWXst48DiD4K+w13KU/1yQicYloeWSf1MeHY2h/sdJRrzowb2aNkPmgLY4TxIB+bE/Oht3Y4gjriQ1gO1HrYYCS1WpPi7LUBDf3jXu2LWEqUE/Tw+0LJ10nO6ROxx13MetjBq+eQZVntdxI2xq1TZg=="
+     }
+    ]
+   },
+   "finishReason": "STOP"
+  }
+ ],
+ "usageMetadata": {
+  "promptTokenCount": 2503,
+  "candidatesTokenCount": 761,
+  "totalTokenCount": 3264,
+  "trafficType": "ON_DEMAND",
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 2503
+   }
+  ],
+  "candidatesTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 761
+   }
+  ]
+ },
+ "modelVersion": "gemini-3.8-flash",
+ "createTime": "2026-12-18T16:30:18.303048Z",
+ "responseId": "ml8la8i_EueRktwPquemiA0"
+}

@@ -1,0 +1,37 @@
+{
+ "candidates": [
+  {
+   "content": {
+    "role": "model",
+    "parts": [
+     {
+      "text": "{\n  \"title\": \"深度循环架构是否会导致大模型思维链消失\",\n  \"summary\": \"业界在讨论循环架构是否会让推理内化并隐藏思维链，目前新论文多停留在题名，未见实测证实。\",\n  \"terms\": [\n    {\"term\": \"Looped Transformer\", \"explain\": \"一种让模型的中间计算层重复使用同一组参数的结构，用循环代替增加层数来加深计算。\"},\n    {\"term\": \"思维链（CoT）\", \"explain\": \"大模型在给出最终答案前，用自然语言一步步写出推导过程的做法。\"},\n    {\"term\": \"潜在推理（Latent Reasoning）\", \"explain\": \"模型直接在内部向量空间里完成计算与思考，不输出人类可读的文字推导。\"}\n  ],\n  \"background\": \"学界长期研究让模型层循环计算来节省独立参数，2025 年先后有 Huginn 和 MoR 等模型加入测试，2026 年也有开放模型采用。近期研究者开始讨论这种架构与推理隐藏的关系。多篇相关论文目前仅有题名，正文、代码和机构归属尚未公开。\",\n  \"why\": \"如果循环计算在优化后普遍导致人类可读的思维链缩短或消失，大模型安全审计和对齐的难度可能上升。如果它能在不牺牲质量的情况下减少模型参数，也可能改变终端部署的内存与算力分配方式。\",\n  \"evidence\": [\n    {\"text\": \"研究者 Nathan Lambert 发帖判断，出于优化压力，可读的思维链最终会消失，而循环架构是这一路径的第一步。\", \"source\": \"Nathan Lambert 的 Bluesky 帖子\", \"date\": \"2026-11-23\"},\n    {\"text\": \"OpenAI 研究员 Jakub Pachocki 公开表示，前沿模型深度与 GPT-4 相差不超约两倍，思维链监测变弱的现象存在非架构原因。\", \"source\": \"Jakub Pachocki 的 X 讨论及相关转述\", \"date\": \"2026-09-02\"},\n    {\"text\": \"Hugging Face 论文列表出现 Mixture-of-Loops Transformer 与 DyLoMo-DiT 两篇新条目，但仅有题名，缺少作者、摘要与代码。\", \"source\": \"Hugging Face 论文页面\", \"date\": \"2026-11-26\"}\n  ],\n  \"could_be_wrong\": [\n    \"模型在潜在空间多轮循环后，依然可能输出完整且忠实的文字推导，二者并不互斥。\",\n    \"共享权重只是省去了多套参数存储，同样的计算量仍要发生，不一定会降低端到端计算开销或延迟。\"\n  ],\n  \"next\": \"看后续是否有论文公开完整正文与代码，实测在相同任务质量下，循环架构对显式思维链长度、计算开销和监测性的具体影响。\"\n}",
+      "thoughtSignature": "AY89a1+tCFvm+Z7NWZnMpc/XfudHMuyyZuX2ThxRFGz2Q7QFuMXP/oXsPIMfbyw5AznAoRBlaccsnuj6ohr+P4ZeKCUf7aEbxe4c6WjaUAS7wFKSYoQNkO6DJ6c+99BV1ujSUEaMJw0/HywoTFaD165e5+a2nIOH7r43H7AByXln5vuadkqSYqXC1qS+cp9Teio2jJE0TuK6JA=="
+     }
+    ]
+   },
+   "finishReason": "STOP"
+  }
+ ],
+ "usageMetadata": {
+  "promptTokenCount": 7542,
+  "candidatesTokenCount": 664,
+  "totalTokenCount": 8206,
+  "trafficType": "ON_DEMAND",
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 7542
+   }
+  ],
+  "candidatesTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 664
+   }
+  ]
+ },
+ "modelVersion": "gemini-3.8-flash",
+ "createTime": "2026-12-18T16:30:13.339397Z",
+ "responseId": "lV8la8XbFIDCktwPncWNyAw"
+}

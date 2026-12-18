@@ -1,0 +1,38 @@
+{
+ "candidates": [
+  {
+   "content": {
+    "role": "model",
+    "parts": [
+     {
+      "text": "{\n  \"title\": \"在机器人动作去噪过程中逐步微调表征以提高成功率\",\n  \"summary\": \"评估一种在机器人策略去噪每一步微调动作表征的方法，目前该成果仅处于单团队论文摘要阶段。\",\n  \"terms\": [\n    {\n      \"term\": \"流匹配策略（flow-matching policy）\",\n      \"explain\": \"一种通过连续向量场把随机噪声逐步还原成动作指令的生成模型。\"\n    },\n    {\n      \"term\": \"动作表征（action representation）\",\n      \"explain\": \"机器人模型内部在输出具体关节动作前所使用的特征向量。\"\n    },\n    {\n      \"term\": \"去噪步骤（denoising step）\",\n      \"explain\": \"扩散或流模型在生成动作时，从纯噪声迭代演化出具体数值的单次计算过程。\"\n    }\n  ],\n  \"background\": \"机器人测试时引导技术在近两年持续有人探索，常见做法是调整初始噪声分布或对生成候选进行重新打分。2026年11月，Ahmet Berke Gokmen 和 Sergey Levine 等人公开了名为 CDS 的方法摘要。该方法主张从已有离线数据中无监督学习方向向量，并在流匹配去噪的每一个步骤直接对动作表征施加小偏移，无需更新模型权重或收集额外任务标签。\",\n  \"why\": \"如果该机制成立，可能说明许多通用机器人策略本身已具备正确动作能力，失败只是因为正确路径在采样时概率过低。如果每步小幅度引导能够低成本激发这些隐藏动作，可能会减少机器人系统针对新任务重新微调权重的需求。\",\n  \"evidence\": [\n    {\n      \"text\": \"Ahmet Berke Gokmen 等六位研究者在论文摘要中提出 CDS 方法，由人类或视觉语言模型给定目标位置，在去噪每一步调整动作表征。\",\n      \"source\": \"arXiv 2611.39249 论文摘要\",\n      \"date\": \"2026-11-29\"\n    },\n    {\n      \"text\": \"论文摘要自报在测试任务 LIBERO 上相比基座策略取得 3.7 到 7.8 倍的相对成功率，在 RoboLab-120 上相对提升 25%，在真实 Franka 机械臂上得分从 32% 提高到 79%。\",\n      \"source\": \"arXiv 2611.39249 论文摘要\",\n      \"date\": \"2026-11-29\"\n    }\n  ],\n  \"could_be_wrong\": [\n    \"摘要中的倍数提升可能来自基座模型接近零的极低成功率基数，绝对收益可能有限。\",\n    \"如果在消耗同等计算耗时的情况下，只对初始噪声进行多次随机采样也能取得类似效果，每步逐步引导的实证优势就会被削弱。\"\n  ],\n  \"next\": \"接下来观察该论文正文公开后在对齐计算成本下的绝对成功率数据，以及是否有其他团队在未见过的任务中成功复现该算法。\"\n}",
+      "thoughtSignature": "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"
+     }
+    ]
+   },
+   "finishReason": "STOP"
+  }
+ ],
+ "usageMetadata": {
+  "promptTokenCount": 6366,
+  "candidatesTokenCount": 710,
+  "totalTokenCount": 8108,
+  "trafficType": "ON_DEMAND",
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 6366
+   }
+  ],
+  "candidatesTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 710
+   }
+  ],
+  "thoughtsTokenCount": 1032
+ },
+ "modelVersion": "gemini-3.8-flash",
+ "createTime": "2026-12-18T16:27:37.962367Z",
+ "responseId": "-V4la7_eOoDCktwPncWNyAw"
+}

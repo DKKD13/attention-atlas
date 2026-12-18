@@ -1,0 +1,38 @@
+{
+ "candidates": [
+  {
+   "content": {
+    "role": "model",
+    "parts": [
+     {
+      "text": "{\n  \"title\": \"微调视觉语言动作模型时是否只需在线更新一个既有网络层\",\n  \"summary\": \"观察预训练模型在线强化学习是否只需更新单层即可媲美全层微调，目前仅有单团队论文摘要报告。\",\n  \"terms\": [\n    {\n      \"term\": \"视觉语言动作模型（VLA）\",\n      \"explain\": \"把视觉画面、语言指令直接映射成机械臂等机器人动作输出的多模态大模型。\"\n    },\n    {\n      \"term\": \"在线强化学习（Online RL）\",\n      \"explain\": \"模型在与环境持续互动、试错的过程中，根据即时反馈奖励来优化自身策略的训练方式。\"\n    },\n    {\n      \"term\": \"动作专家（Action Expert）\",\n      \"explain\": \"模型内部专门负责预测和生成具体动作控制参数的网络模块。\"\n    },\n    {\n      \"term\": \"注意力重分配（Attention Redistribution）\",\n      \"explain\": \"局部网络参数更新后，下游未参与训练的冻结网络层在处理信息时自发改变关注重点的现象。\"\n    }\n  ],\n  \"background\": \"预训练视觉语言动作模型在与环境持续交互的在线强化学习中，通常需要较大的微调开销。行业此前已有低秩适配或在模型外挂残差策略的做法，但针对模型内部需要解冻多少层仍缺乏精确验证。2026年11月，一篇论文摘要提出只需更新基座模型内部单一已有层，就能匹配完整微调效果。\",\n  \"why\": \"如果在持续在线试错中只需更新内部单层，可能会大幅压缩策略更新时需要调整的参数规模。如果局部更新确实能带动下游冻结层的注意力自发重分配，可能为机器人在线适应提供更轻量的模型微调路径。\",\n  \"evidence\": [\n    {\n      \"text\": \"arXiv 2611.37735 论文摘要报告，在 π₀.₅ 模型的动作专家中仅解冻相对深度较高的一层，在五个 LIBERO 仿真任务上的效果可比完整微调，在三项真实精密任务中各自取得 30 次测试全成功的表现。\",\n      \"source\": \"arXiv 2611.37735 论文摘要\",\n      \"date\": \"2026-11-27\"\n    },\n    {\n      \"text\": \"该摘要提及在 MolmoAct2 与 GR00T-N1.6 另外两组架构上也观察到了相似趋势，并指出单层更新会引发下游已冻结层的注意力重新分配。\",\n      \"source\": \"arXiv 2611.37735 论文摘要\",\n      \"date\": \"2026-11-27\"\n    }\n  ],\n  \"could_be_wrong\": [\n    \"该结论目前仅来自单一研究团队的论文摘要，论文全文、代码、具体层号及任务方差尚未公开，缺少外部独立团队复现。\",\n    \"单层更新虽然减少了微调参数量，但环境采样、辅助策略以及评价网络带来的算力与时间开销可能抵消掉参数层面的节省。\",\n    \"当前测试主要在特定任务中完成，同一个特定层是否能在开放环境和不同任务中稳定通用仍未被证实。\"\n  ],\n  \"next\": \"关注该论文是否公开完整正文、实验配置与代码，以及是否有第二家团队在同等交互步数和算力预算下复现该单层更新表现。\"\n}",
+      "thoughtSignature": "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"
+     }
+    ]
+   },
+   "finishReason": "STOP"
+  }
+ ],
+ "usageMetadata": {
+  "promptTokenCount": 5973,
+  "candidatesTokenCount": 799,
+  "totalTokenCount": 7785,
+  "trafficType": "ON_DEMAND",
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 5973
+   }
+  ],
+  "candidatesTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 799
+   }
+  ],
+  "thoughtsTokenCount": 1013
+ },
+ "modelVersion": "gemini-3.8-flash",
+ "createTime": "2026-12-18T16:28:53.314059Z",
+ "responseId": "RV8la8uVE-eRktwPquemiA0"
+}
