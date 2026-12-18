@@ -11,7 +11,8 @@ Reads prompt.md and the input file next to this file and writes, under the out f
 <n>.json (the parsed card), <n>.raw.json (the whole response), all.json (every card), usage.json.
 Vertex AI auth is `gcloud auth print-access-token`; the project is GOOGLE_CLOUD_PROJECT or
 `gcloud config get-value project`. With --key-env the key is read from the environment and never printed.
-A 403 at the last location stops the run (exit code 3).
+A 403 at the last location is retried (--retry403 N, default 8, waiting 15 s longer each time; the
+billing check behind it refuses some calls and passes others), then stops the run (exit code 3).
 """
 import json
 import os
@@ -73,6 +74,7 @@ def main():
     only = {int(x) for x in arg("--only").split(",")} if "--only" in sys.argv else None
     model = arg("--model", MODEL)
     key_env = arg("--key-env")
+    retry403 = int(arg("--retry403", "8"))
     input_name = arg("--input", "input-2026-11-29.json")
     out = os.path.join(HERE, arg("--out", "out"))
     prompt = open(os.path.join(HERE, "prompt.md"), encoding="utf-8").read()
@@ -102,7 +104,7 @@ def main():
             "contents": [{"role": "user", "parts": [{"text": user_text(item)}]}],
             "generationConfig": {"responseMimeType": "application/json"},
         }
-        attempt = 0
+        attempt = denied = 0
         while True:
             attempt += 1
             name, url, headers = routes[r]
@@ -114,6 +116,11 @@ def main():
                 if e.code in (403, 404) and r + 1 < len(routes):
                     print("item %d: %s answered %d, trying %s" % (n, name, e.code, routes[r + 1][0]))
                     r += 1
+                    continue
+                if e.code == 403 and denied < retry403:
+                    denied += 1
+                    print("item %d: HTTP 403 at %s, retry %d/%d in %ds" % (n, name, denied, retry403, 15 * denied))
+                    time.sleep(15 * denied)
                     continue
                 if e.code in (429, 500, 502, 503, 504) and attempt < 4:
                     print("item %d: HTTP %d, retry in %ds" % (n, e.code, 20 * attempt))

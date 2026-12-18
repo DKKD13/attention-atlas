@@ -1,0 +1,86 @@
+#!/usr/bin/env python3
+"""Build notes/reader/input-<label>.json: what each card writer reads for one graph.
+
+    python3 -I scripts/build_reader_input.py <index.json | graph folder> [--items 1-9,12] [--prev <older input.json>]
+
+One entry per active watch item (the numbered "### N." items outside the baseline sections): the
+item's own text, its row in the per-item review table of the graph's own day, and the full text of
+the object and person pages the item links. An item that links no page keeps the pages an older
+input gave the item of the same title (--prev). All of it is the agent's text, verbatim.
+"""
+import argparse
+import json
+import os
+import re
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from read_graph import LINK, load, parse_watchlist, table_rows  # noqa: E402
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+PAGE = re.compile(r"((?:objects|people)/[\w.-]+\.md)$")
+MAX_PAGES = 3
+NO_ROW = "这一条是当天新加入的，当天的逐项复核表里没有它的行；当天的情况见观察项原文。"
+
+
+def day_rows(groups, label):
+    """Item number -> status cell of the review table written on the graph's own day."""
+    g = next((g for g in reversed(groups) if "逐项复核" in g["title"] and label in g["title"]), None)
+    rows = {}
+    for cells in table_rows(g["body"]) if g else []:
+        if len(cells) >= 3 and cells[0].strip().isdigit():
+            rows[cells[0].strip()] = cells[2]
+    return rows
+
+
+def wanted(spec):
+    out = set()
+    for part in (spec or "").split(","):
+        if "-" in part:
+            a, b = part.split("-")
+            out |= set(range(int(a), int(b) + 1))
+        elif part.strip():
+            out.add(int(part))
+    return out
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("src")
+    ap.add_argument("--items")
+    ap.add_argument("--prev")
+    o = ap.parse_args()
+    files, label, _ = load(o.src)
+    items, groups, _ = parse_watchlist(files.get("watchlist.md", ""))
+    rows, only = day_rows(groups, label), wanted(o.items)
+    prev = {i["title"]: [s["path"] for s in i["sources"]]
+            for i in (json.load(open(o.prev, encoding="utf-8"))["items"] if o.prev else [])}
+    out = []
+    for it in items:
+        if not it["num"].isdigit() or "基线" in it["group"]:
+            continue
+        n = int(it["num"])
+        if only and n not in only:
+            continue
+        paths = []
+        for _, url in LINK.findall(it["raw"]):
+            m = PAGE.search(url.split("#")[0])
+            if m and m.group(1) not in paths and m.group(1) in files:
+                paths.append(m.group(1))
+        paths = paths or [p for p in prev.get(it["title"], []) if p in files]
+        out.append({"n": n, "group": it["group"], "title": it["title"],
+                    "watch_text": "### %d. %s\n%s" % (n, it["title"], it["raw"]),
+                    "status_run_day": rows.get(str(n)) or NO_ROW,
+                    "sources": [{"path": p, "text": files[p]} for p in paths[:MAX_PAGES]]})
+    out.sort(key=lambda i: i["n"])
+    note = ("Active watch items of the research agent's watchlist (graph %s), each with its row in that day's "
+            "per-item review table and up to %d linked object or person pages, verbatim." % (label, MAX_PAGES))
+    path = os.path.join(ROOT, "notes/reader/input-%s.json" % label)
+    json.dump({"graph_label": label, "note": note, "items": out}, open(path, "w", encoding="utf-8"),
+              ensure_ascii=False, indent=1)
+    print("wrote %s: %d items, %d without a review row, %d without a linked page" % (
+        path, len(out), sum(1 for i in out if i["status_run_day"] == NO_ROW), sum(1 for i in out if not i["sources"])))
+
+
+if __name__ == "__main__":
+    main()
