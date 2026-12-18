@@ -16,13 +16,21 @@
  *
  * Progress is read only through `status`. About a minute after a start the
  * runner checks start_graph_ok: false → stop at once, the run is void; still
- * null after five minutes → tell the owner. When a run reaches `done` the
- * optional `refreshCommand` runs, then the panels reload. Run results are
- * never written here.
+ * null after five minutes → tell the owner.
+ *
+ * When a run reaches `done` and `appendCwd` (the Atlas repo root) is set, the
+ * run is merged into the Atlas data: launcher `export --label L`, then
+ * `python3 -I scripts/atlas_data.py append <folder of files[0]>` in that repo,
+ * whose last stdout line is JSON with `ok` first. The append script builds in
+ * a copy and swaps web/data only when everything passed. The result is kept
+ * as `lastMerge` and passed to `onMerge`; the panels reload after a merge.
+ * `merge(label)` does the same by hand for a done run. Run results are never
+ * written here.
  */
 
 import { execFile } from 'node:child_process'
 import { randomBytes } from 'node:crypto'
+import { dirname } from 'node:path'
 
 /** Models the agent may pass; whose quota each uses comes from the launcher. */
 export const MODELS = ['kimi-k3.1-pro-highspeed', 'coding-model-pro-1216', 'deepseek-v4.1-flash-1214', 'kimi-for-coding-highspeed']
@@ -31,6 +39,8 @@ export const MAIN_LINE = '主线'
 export const SCALE = '一天约 20–60 分钟，约 1700 万–6400 万 prompt tokens'
 export const LAYER_NAMES = { researchers: '研究者', field: '研究圈', outside: '外部' }
 const PLAN_TTL = 15 * 60_000
+/** The merge script, run from the Atlas repo root with the system Python (3.9+). The export folder is appended. */
+export const APPEND_COMMAND = ['/usr/bin/python3', '-I', 'scripts/atlas_data.py', 'append']
 
 export function commandArgv(cmd) {
   if (Array.isArray(cmd) && cmd.length) return cmd.map(String)
@@ -73,23 +83,24 @@ const sleep = ms => new Promise(r => setTimeout(r, ms))
 
 export class Runner {
   constructor({
-    command, cwd, env = {}, allowStart = false, refreshCommand, refreshCwd,
-    onStatus = () => {}, onFinish = () => {}, onNotice = () => {}, onPlan = () => {},
+    command, cwd, env = {}, allowStart = false, appendCwd, appendCommand = APPEND_COMMAND, appendTimeoutMs = 20 * 60_000,
+    onStatus = () => {}, onFinish = () => {}, onNotice = () => {}, onPlan = () => {}, onMerge = () => {},
     pollMs = 3000, timeoutMs = 30_000, graphCheckMs = 60_000, graphGiveUpMs = 5 * 60_000, busyRetryMs = 3000,
   }) {
     this.argv = commandArgv(command)
     this.cwd = cwd
     this.env = env
     this.allowStart = allowStart
-    this.refresh = commandArgv(refreshCommand)
-    this.refreshCwd = refreshCwd ?? cwd
-    Object.assign(this, { onStatus, onFinish, onNotice, onPlan, pollMs, timeoutMs, graphCheckMs, graphGiveUpMs, busyRetryMs })
+    this.appendCwd = appendCwd
+    this.appendArgv = commandArgv(appendCommand)
+    Object.assign(this, { onStatus, onFinish, onNotice, onPlan, onMerge, pollMs, timeoutMs, graphCheckMs, graphGiveUpMs, busyRetryMs, appendTimeoutMs })
+    this.lastMerge = null
+    this.merging = null
     this.timer = null
     this.watch = null      // { label, startedAt, warnedNull, voided }
     this.last = null
     this.plan = null       // { id, args, dry, at }
     this.quota = {}
-    this.lastRefresh = null
   }
 
   /** Call one launcher subcommand; resolves with its JSON, or {ok:false, error, detail}. */
@@ -227,7 +238,7 @@ export class Runner {
     }
   }
 
-  /** Poll status until the current run leaves `running`; on `done`, refresh and reload. */
+  /** Poll status until the current run leaves `running`; on `done`, merge it into Atlas (when configured) and reload. */
   poll() {
     clearTimeout(this.timer)
     const tick = async () => {
@@ -240,14 +251,42 @@ export class Runner {
         return
       }
       if (s?.ok && before?.phase === 'running' && run && run.label === before.label) {
-        if (run.phase === 'done' && this.refresh) {
-          const { error, stderr } = await exec(this.refresh, { cwd: this.refreshCwd, env: this.env, timeoutMs: 10 * 60_000 })
-          this.lastRefresh = { at: Date.now(), ok: !error, detail: error ? `${error.message.split('\n')[0]} ${stderr.trim().slice(0, 300)}` : null }
-        }
+        if (run.phase === 'done' && this.appendCwd) await this.merge(run.label, { auto: true })
         this.onFinish(run)
       }
     }
     void tick()
+  }
+
+  /**
+   * Merge a done run into the Atlas data: export, then append. Resolves with the merge record:
+   * {label, ok, again, day, runs, noCard, unread, error, detail, at, auto}. Only one merge at a time.
+   */
+  async merge(label, { auto = false } = {}) {
+    if (!label) return this.noteMerge({ label: null, ok: false, error: 'bad_arguments', detail: '要给 label', auto })
+    if (!this.appendCwd) return this.noteMerge({ label, ok: false, error: 'not_configured', detail: '没有配置 appendCwd（Atlas 仓库的位置），不能并入', auto })
+    if (this.merging) return { label, ok: false, error: 'merging', detail: `正在并入 ${this.merging}，等它做完` }
+    this.merging = label
+    try {
+      const ex = await this.call(['export', '--label', String(label)], { timeoutMs: 120_000 })
+      if (!ex?.ok) return this.noteMerge({ label, ok: false, step: 'export', error: ex?.error ?? 'export_failed', detail: ex?.detail ?? '导出失败', auto })
+      const first = ex.files?.[0]?.path
+      if (!first) return this.noteMerge({ label, ok: false, step: 'export', error: 'export_empty', detail: '启动器的导出里没有文件', auto })
+      const folder = dirname(first)
+      const { error, stdout, stderr } = await exec([...this.appendArgv, folder], { cwd: this.appendCwd, env: {}, timeoutMs: this.appendTimeoutMs })
+      const r = parseLauncherOutput(stdout)
+      if (!r) return this.noteMerge({ label, ok: false, step: 'append', error: 'append_failed', detail: `并入脚本没有输出 JSON${error ? `（${error.message.split('\n')[0]}）` : ''}${stderr ? `：${stderr.trim().split('\n').slice(-3).join(' ').slice(0, 300)}` : ''}`, auto })
+      if (!r.ok) return this.noteMerge({ label, ok: false, step: 'append', error: r.error, detail: r.detail ?? r.error, atlas: r.atlas ?? null, run: r.run ?? null, auto })
+      return this.noteMerge({ label, ok: true, again: !!r.again, day: r.label, runs: r.runs, noCard: r.no_card ?? [], unread: r.unread ?? [], auto })
+    } finally {
+      this.merging = null
+    }
+  }
+
+  noteMerge(m) {
+    this.lastMerge = { ...m, at: Date.now() }
+    this.onMerge(this.lastMerge)
+    return this.lastMerge
   }
 
   dispose() { clearTimeout(this.timer) }

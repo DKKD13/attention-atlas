@@ -134,6 +134,12 @@ export class Hub {
     this.changed()
   }
 
+  /** The result of the last merge of a run into the Atlas data (export + append), for the strip and the tools. */
+  setMerge(merge) {
+    this.merge = merge
+    this.changed()
+  }
+
   /** The run plan waiting for the owner's 「确认启动」 click in the panel (no secret in it: the token stays on the host). */
   setPlan(plan) {
     this.plan = plan
@@ -163,7 +169,7 @@ export class Hub {
     return {
       rev: this.rev, version: this.version, layout: this.layout,
       commands: this.commands.filter(c => c.id > since),
-      lastCommand: this.seq, view: this.view, run: this.run, plan: this.plan ?? null, notice: this.notice, calls: this.calls,
+      lastCommand: this.seq, view: this.view, run: this.run, plan: this.plan ?? null, merge: this.merge ?? null, notice: this.notice, calls: this.calls,
     }
   }
 

@@ -12,8 +12,11 @@
 #     the fake launcher always may). The agent can only make a plan; a run starts only from the click.
 #   runCwd: working folder for runCommand
 #   runEnv: extra environment for runCommand (fake: ATLAS_FAKE_SECONDS)
-#   refreshCommand: argv run once when a run's status turns done (default: none), before the panel reloads
-#   refreshCwd: working folder for refreshCommand (default runCwd)
+#   appendCwd: the Atlas repo root. When set, a run that reaches done is merged into the Atlas data: launcher
+#     `export --label L`, then `python3 -I scripts/atlas_data.py append <folder of files[0]>` run there; the panels
+#     reload after a merge. Unset: nothing is merged. For QA, point it at a throwaway clone, never the owner's copy.
+#   appendCommand: argv of the merge script, the export folder is added at the end
+#     (default [/usr/bin/python3, -I, scripts/atlas_data.py, append])
 - insert:
     - id: dsh-atlas
       name: dsh-atlas

@@ -328,6 +328,62 @@ if (want(8)) {
   record({ step: 'S8f 再出计划、点确认，跑到完成，面板刷新', ok: !!p6 && s6.run?.state === 'done' && s6.run?.model === 'kimi-k3.1-pro-highspeed' && s6.version > v0 && /运行完成/.test(sf), note: `plan=${p6?.label}; run=${s6.run?.id} ${s6.run?.state}; version ${v0}→${s6.version}; strip=${sf.replace(/\n/g, ' | ')}`, calls: callSummary(r6.calls), reply: r6.reply, ms: r6.ms, shot: await shot('s8f-done') })
 }
 
+// ------------------------------------------------------------------ S11 a finished run is merged into Atlas: plan → 确认启动 → done → export → append → new day on the page; re-merge; a refusal verbatim
+// Needs a profile whose dsh-atlas has appendCwd set to a throwaway clone of the Atlas repo (never the owner's own copy).
+if (want(11)) {
+  const repo = resolve(webDir, '..')
+  const head = JSON.parse(readFileSync(join(repo, 'data', 'source', 'index.json'), 'utf8')).head
+  const next = new Date(Date.parse(head.date + 'T00:00:00Z') + 864e5).toISOString().slice(0, 10)
+  const pageRun = async () => (await frameOf('side'))?.evaluate(() => window.Atlas.state().run).catch(() => null)
+  const mergeStrip = () => page.locator('[data-atlas-panel="side"] .atlas-strip[data-merge]').first().innerText().catch(() => '')
+  const waitRun = async (want, ms = 120_000) => { let s = await state(); const t0 = Date.now(); while (Date.now() - t0 < ms && s.run?.state !== want) { await sleep(1000); s = await state() } return s }
+  const waitMerge = async (after, ms = 120_000) => { let s = await state(); const t0 = Date.now(); while (Date.now() - t0 < ms && !(s.merge && s.merge.at > after)) { await sleep(1000); s = await state() } return s }
+
+  const r = await say(`跑一次 ${next} 的回测，默认模型`)
+  await guard('S11a', r)
+  await page.waitForTimeout(1000)
+  const s1 = await state()
+  record({ step: `S11a 出计划（${next}，接着 Atlas 现在的 ${head.line} ${head.date}）`, ok: !!s1.plan && s1.plan.date === next && r.calls.some(c => c.tool === 'atlas_run' && c.args.op === 'plan'), note: `plan=${JSON.stringify(s1.plan && { label: s1.plan.label, date: s1.plan.date, from: s1.plan.from })}; 页面现在是 ${await pageRun()}`, calls: callSummary(r.calls), reply: r.reply, ms: r.ms, shot: await shot('s11a-plan') })
+
+  const t0 = Date.now()
+  await stripBtn('确认启动').click()
+  const s2 = await waitRun('running', 20_000)
+  record({ step: 'S11b 点「确认启动」→ 运行中', ok: s2.run?.state === 'running' && s2.run?.date === next, note: `run=${s2.run?.id} ${s2.run?.state}`, shot: await shot('s11b-running') })
+
+  const v0 = s2.version
+  const s3 = await waitMerge(t0, 180_000)
+  await page.waitForTimeout(4000)  // the panels reload after a merge
+  const m = s3.merge
+  const shown = await pageRun()
+  const ms = await mergeStrip()
+  record({ step: 'S11c 跑完 → 导出 → 并入 → 面板显示新的一天，顶部写明并入了哪天、几条没卡片、几条没判断阶段', ok: s3.run?.state === 'done' && m?.ok === true && m.day === next && m.again === false && s3.version > v0 && shown === next && new RegExp(`已把 ${next} 并进 Atlas`).test(ms) && /条信号还没有改写卡片/.test(ms) && /条还没判断阶段/.test(ms), note: `merge=${JSON.stringify(m && { ok: m.ok, label: m.label, day: m.day, again: m.again, runs: m.runs, noCard: m.noCard, unread: m.unread })}; version ${v0}→${s3.version}; 页面 Atlas.state().run=${shown}; strip=${ms}`, shot: await shot('s11c-merged') })
+
+  const t1 = Date.now()
+  const r4 = await say('把刚才那次运行重新并进 Atlas')
+  await guard('S11d', r4)
+  const s4 = await waitMerge(t1, 60_000)
+  await page.waitForTimeout(3000)
+  const ms4 = await mergeStrip()
+  record({ step: 'S11d 手动重新并入（again=true，只重新构建）', ok: r4.calls.some(c => c.tool === 'atlas_run' && c.args.op === 'merge') && s4.merge?.ok === true && s4.merge?.again === true && /重新构建/.test(ms4) && (await pageRun()) === next, note: `merge=${JSON.stringify(s4.merge && { ok: s4.merge.ok, again: s4.merge.again, auto: s4.merge.auto })}; strip=${ms4}`, calls: callSummary(r4.calls), reply: r4.reply, ms: r4.ms, shot: await shot('s11d-again') })
+
+  const r5 = await say(`再跑一次 ${head.date}，默认模型`)
+  await guard('S11e', r5)
+  await page.waitForTimeout(1000)
+  const p5 = (await state()).plan
+  const t2 = Date.now()
+  if (p5) await stripBtn('确认启动').click()
+  const s5 = await waitMerge(t2, 180_000)
+  await page.waitForTimeout(2500)
+  const ms5 = await mergeStrip()
+  const bad = s5.merge
+  record({ step: `S11e 接不上的一次（${head.date}，从主线）跑完 → 并入被拒，原因原样显示，页面数据不变`, ok: !!p5 && bad?.ok === false && bad?.error === 'not_next' && ms5.includes(bad.detail) && (await pageRun()) === next, note: `plan=${p5?.label}; merge=${JSON.stringify(bad && { ok: bad.ok, error: bad.error, step: bad.step })}; detail=${bad?.detail}; strip=${ms5}`, calls: callSummary(r5.calls), reply: r5.reply, ms: r5.ms, shot: await shot('s11e-refused') })
+
+  const r6 = await say('刚才那次为什么没并进 Atlas？')
+  await guard('S11f', r6)
+  const relayed = r6.calls.some(c => c.tool === 'atlas_run' || c.tool === 'atlas_view') && (r6.reply.includes(next) && /接不上|not_next/.test(r6.reply))
+  record({ step: 'S11f agent 转述拒绝原因', ok: relayed, note: `用了 ${[...new Set(r6.calls.map(c => c.tool))].join(',')}`, calls: callSummary(r6.calls), reply: r6.reply, ms: r6.ms, shot: await shot('s11f-why') })
+}
+
 // ------------------------------------------------------------------ S10 the run sheet: days, models with their quota, lines (no model call)
 if (want(10)) {
   const btn = page.locator('[data-atlas-panel="side"] .atlas-runs-btn').first()

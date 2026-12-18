@@ -182,6 +182,22 @@ window.__ModuleLoader__.load({
 					h("button", { type: "button", className: "atlas-btn", disabled: busy, onClick: () => go("cancel") }, "取消")));
 		}
 
+		// The last merge of a finished run into the Atlas data: which day, and what is still missing; a refusal verbatim.
+		function mergeText(m) {
+			if (m.ok) return "已把 " + m.day + " 并进 Atlas（运行 " + m.label + (m.again ? "，重新构建" : "") + "）：" + (m.noCard || []).length + " 条信号还没有改写卡片，" + (m.unread || []).length + " 条还没判断阶段";
+			return (m.label || "这次运行") + " 没有并进 Atlas（" + m.error + "）：" + m.detail;
+		}
+		let mergeSeen = 0;
+		function MergeStrip(props) {
+			const m = props.merge;
+			const [, set] = useState(0);
+			if (m.at <= mergeSeen) return null;
+			return h("div", { className: "atlas-strip", "data-state": m.ok ? "merged" : "merge-failed", role: "status", "data-merge": m.ok ? "ok" : m.error },
+				h("b", null, m.ok ? "已并入" : "没有并入"),
+				h("span", { className: "atlas-step atlas-wrap-text" }, mergeText(m)),
+				h("span", { className: "atlas-actions" }, h("button", { type: "button", className: "atlas-btn", "aria-label": "知道了", onClick: () => { mergeSeen = m.at; set((n) => n + 1); } }, "知道了")));
+		}
+
 		function Strip() {
 			const s = useStore();
 			const [, tick] = useState(0);
@@ -209,8 +225,9 @@ window.__ModuleLoader__.load({
 						run.state === "running" ? h("span", { className: "atlas-actions" }, h("button", { type: "button", className: "atlas-btn atlas-stop", disabled: stopping, onClick: stop }, stopping ? "正在停止…" : "停止")) : null);
 				}
 			}
-			if (!noticeEl && !plan && !runEl) return null;
-			return h("div", { className: "atlas-strips" }, noticeEl, plan, runEl);
+			const merge = s.snap.merge ? h(MergeStrip, { key: "m" + s.snap.merge.at, merge: s.snap.merge }) : null;
+			if (!noticeEl && !plan && !runEl && !merge) return null;
+			return h("div", { className: "atlas-strips" }, noticeEl, plan, runEl, merge);
 		}
 
 		const LAYER = { researchers: "研究者", field: "研究圈", outside: "外部" };

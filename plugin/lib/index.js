@@ -26,7 +26,7 @@ const PLUGIN_DIR = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 
 /**
  * @param {import('@deepseek-ai/cordis').Context} ctx
- * @param {{ webDir?: string, dataDir?: string, overlayFile?: string, runCommand?: string[] | 'fake', runCwd?: string, runEnv?: Record<string,string>, allowStart?: boolean, refreshCommand?: string[], refreshCwd?: string }} [config]
+ * @param {{ webDir?: string, dataDir?: string, overlayFile?: string, runCommand?: string[] | 'fake', runCwd?: string, runEnv?: Record<string,string>, allowStart?: boolean, appendCwd?: string, appendCommand?: string[] }} [config]
  */
 export function apply(ctx, config = {}) {
   const home = process.env.DSH_HOME?.trim() || join(homedir(), '.dsh')
@@ -47,13 +47,20 @@ export function apply(ctx, config = {}) {
     cwd: config.runCwd ? resolve(config.runCwd) : undefined,
     // starting and stopping: always for the fake launcher; for a real one only when the profile says allowStart: true
     allowStart: fake || config.allowStart === true,
-    refreshCommand: config.refreshCommand,
-    refreshCwd: config.refreshCwd ? resolve(config.refreshCwd) : undefined,
-    env: fake ? { ATLAS_WEB_DIR: webDir, ATLAS_RUN_DIR: join(dataDir, 'runs'), ...(config.runEnv ?? {}) } : (config.runEnv ?? {}),
+    // merging a finished run into Atlas: the repo root the append script runs in (off when unset)
+    appendCwd: config.appendCwd ? resolve(config.appendCwd) : undefined,
+    ...(config.appendCommand ? { appendCommand: config.appendCommand } : {}),
+    env: fake
+      ? { ATLAS_WEB_DIR: webDir, ATLAS_RUN_DIR: join(dataDir, 'runs'), ATLAS_REPO_DIR: config.appendCwd ? resolve(config.appendCwd) : dirname(webDir), ...(config.runEnv ?? {}) }
+      : (config.runEnv ?? {}),
     onStatus: s => hub.setRun(publicRun(s, runner.quota)),
     onFinish: () => hub.bumpVersion('run'),
     onNotice: text => hub.say(text),
     onPlan: plan => hub.setPlan(plan),
+    onMerge: m => {
+      hub.setMerge(m)
+      if (m.ok) hub.bumpVersion('merge')  // web/data changed: the panels reload
+    },
   })
   mkdirSync(join(dataDir, 'runs'), { recursive: true })
   // pick up a run that was already going when the host started (a real launcher is only asked for status)

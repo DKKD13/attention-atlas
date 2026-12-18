@@ -45,7 +45,7 @@ dsh plugin --profile <你的 profile> add <本目录的绝对路径>
 ```yaml
     runCommand: [python3, bench/goal_agent/launch.py]
     runCwd: /Users/<你>/Documents/ai-researcher-tracker
-    refreshCommand: [...]   # 可选：运行完成后跑一次，再让面板重载
+    appendCwd: /绝对路径/Atlas 仓库    # 可选：运行跑完后自动并进这个仓库的 Atlas 数据
 ```
 
 接真启动器时，真正的启动和停止还要再加一行 `allowStart: true`，不加就会回复“还没有开放”。目前这一行没有打开，也没有在这台机器上执行过真启动器。
@@ -60,7 +60,7 @@ dsh plugin --profile <你的 profile> add <本目录的绝对路径>
 | `atlas_open` | 让面板翻到某个地址或设好筛选，比如 `signal-13`、`v=library&layer=outside&role=投资分析`、`v=signals&priority=high`。每次都带一句 note，面板上会显示它和「回到之前」按钮 |
 | `atlas_view` | 用户现在在面板的哪一页、哪一条、设了哪些筛选 |
 | `atlas_ui` | 看/写/清空覆盖样式，切换布局（side 在对话旁 / full 占满主区）。样式只用 `[data-block="…"]` 和 `:root` 变量写，不依赖页面的 class 名 |
-| `atlas_run` | list / status / plan / stop / export / audit。agent 只能出计划，不能启动：计划出现在面板顶部，写着日期、模型、用谁的额度、规模（一天约 20–60 分钟、1700 万–6400 万 prompt tokens）和启动器的提醒，只有你点「确认启动」才会开始。跑着的时候面板顶部有「停止」。不自己换模型；一次只跑一个，再要就提示「已有运行在跑」；遇到 429 停下不重试 |
+| `atlas_run` | list / status / plan / stop / export / audit / merge。agent 只能出计划，不能启动：计划出现在面板顶部，写着日期、模型、用谁的额度、规模（一天约 20–60 分钟、1700 万–6400 万 prompt tokens）和启动器的提醒，只有你点「确认启动」才会开始。跑着的时候面板顶部有「停止」。不自己换模型；一次只跑一个，再要就提示「已有运行在跑」；遇到 429 停下不重试 |
 
 agent 也可以直接用自己的文件工具改 `ui/overlay.css` 或 `ui/panel.css`，面板会自动重载。
 
@@ -81,12 +81,12 @@ audit [--line L]            （只读）
 - 进度只从 status 读，不解析日志；跑着时显示开始时间、已跑几分钟、看到几个 agent、最近一步，不显示百分比。时间按北京时间显示。
 - 启动约一分钟后看 `start_graph_ok`：是 false 就立刻停掉并告诉你这次作废；5 分钟还是 null 也会告诉你。
 - `busy` 会隔几秒重试一次；`label_exists` 时 agent 会告诉你可以重跑成哪个名字，你同意才带 `--rerun`。
-- 运行完成后，如果配置了 `refreshCommand` 就先跑它，再让面板重新载入。运行结果文件只读不写。
+- 运行跑完后，如果配置了 `appendCwd`（Atlas 仓库的位置），就把这次运行并进 Atlas：先 `export --label`，再在那个仓库里跑 `python3 -I scripts/atlas_data.py append <导出目录>`，成功后面板重新载入。面板顶部写明并入了哪一天、几条信号还没有改写卡片、几条还没判断阶段；被拒绝时把原因原样写出来（最常见的是 `not_next`：只能并入接着页面现在那一天跑的下一天）。agent 用 `atlas_run` 的 `merge` 可以手动重新并入一次跑完的运行，用 `status` 或 `atlas_view` 能看到最近一次并入的结果。插件自己不写运行结果，并入由 Atlas 的脚本完成。
 
 ## 测试
 
 ```sh
-npm test                      # 即 node --test test/*.test.mjs，22 个用例，只用假启动器
+npm test                      # 即 node --test test/*.test.mjs，24 个用例，只用假启动器；并入的用例在临时拷贝上跑真的 scripts/atlas_data.py
 ```
 
 真模型验收（需要一个跑着的 DSH，日志里有带 token 的登录地址）：
@@ -96,7 +96,7 @@ node qa/journey.mjs --web-log ~/.dsh/profiles/atlas-qa/dsh-atlas-data/dsh.log --
   [--playwright <含 node_modules/playwright 的目录>] [--only 1,2,3]
 ```
 
-每步写一行 `steps.jsonl`、一张截图；结果汇总见 `qa/run-02/SUMMARY.md`（上一版界面的结果在 `qa/run-01/`）。跑之前清空假启动器状态（`<dataDir>/runs/`），否则同一天的运行线会提示已存在。
+每步写一行 `steps.jsonl`、一张截图；结果汇总见 `qa/run-02/SUMMARY.md`（上一版界面的结果在 `qa/run-01/`），并入运行的验收见 `qa/run-03/SUMMARY.md`（`--only 11`，要求 profile 的 `appendCwd` 指向一份临时克隆）。跑之前清空假启动器状态（`<dataDir>/runs/`），否则同一天的运行线会提示已存在。
 
 ## 删除测试 profile
 

@@ -142,6 +142,7 @@ export function createTools({ defineTool, data, hub, runner, webDir, overlayFile
         Object.keys(v.state.filters ?? {}).length ? `页面上的筛选：${Object.entries(v.state.filters).map(([k, x]) => `${k}=${Array.isArray(x) ? x.join(',') : x}`).join('；')}` : '页面上没有筛选。',
         v.state.hash ? `完整地址：${v.state.hash}` : null,
         v.state.run ? `数据是 ${v.state.run} 这次运行的。` : null,
+        hub.merge ? `最近一次把运行并进 Atlas：${mergeText(hub.merge)}` : null,
       ].filter(Boolean).join('\n')
     },
   })
@@ -205,24 +206,26 @@ export function createTools({ defineTool, data, hub, runner, webDir, overlayFile
     name: 'atlas_run',
     description: [
       '回测运行（研究 agent 按某一天的材料跑一轮）。op：list=可跑的日期（标出缺哪层材料的日子）、运行线、允许的模型和各用谁的额度；status=运行到哪；',
-      'plan=出启动计划（启动器的 dry run，不启动），计划会出现在面板顶部，旁边有「确认启动」按钮；stop=停止一次运行；export=导出一次跑完的运行；audit=检查运行线（只读）。',
+      'plan=出启动计划（启动器的 dry run，不启动），计划会出现在面板顶部，旁边有「确认启动」按钮；stop=停止一次运行；export=导出一次跑完的运行；audit=检查运行线（只读）；',
+      'merge=把一次跑完的运行（label）并进 Atlas 的数据（先导出，再交给 Atlas 的并入脚本），面板随后重新载入。运行跑完时会自动并入一次，结果在 status 里；主人要求重新并入时才用 merge。并入被拒绝时把原因原样告诉主人。',
       '你不能启动运行：只有主人在面板上点「确认启动」才会启动。规则：只有主人在对话里明确要求时才出计划；出计划后把日期、模型、用谁的额度、规模（一天约 20–60 分钟、约 1700 万–6400 万 prompt tokens）和计划里的每条 warnings 原样告诉主人，请主人在面板顶部点「确认启动」。',
       '模型只能用主人说的；主人没说就用默认 kimi-k3.1-pro-highspeed，不要自己换模型。from 默认「主线」。一次只能有一个运行。',
       '启动器拒绝时把 detail 原样告诉主人；label_exists 时告诉主人可以重跑成 rerun_label，主人同意才带 rerun=true 再出计划；遇到 429 或限流，停下来告诉主人，不要重试。stop 只在主人要求时用。',
     ].join(''),
     parameters: {
-      op: { type: 'string', enum: ['list', 'status', 'plan', 'stop', 'export', 'audit'], required: true, description: '做什么。' },
+      op: { type: 'string', enum: ['list', 'status', 'plan', 'stop', 'export', 'audit', 'merge'], required: true, description: '做什么。' },
       date: { type: 'string', description: 'op=plan：要跑的日期，例如 2026-12-08。' },
       model: { type: 'string', enum: MODELS, description: 'op=plan：模型，只能是主人指定的；不填用默认 kimi-k3.1-pro-highspeed。' },
       from: { type: 'string', description: `op=plan：从哪条运行线的日终快照接着跑，默认「${MAIN_LINE}」。` },
       rerun: { type: 'boolean', description: 'op=plan：同一天同一模型已经跑过、主人同意重跑时才传 true。' },
-      label: { type: 'string', description: 'op=status / stop / export：哪一次运行。' },
+      label: { type: 'string', description: 'op=status / stop / export / merge：哪一次运行。' },
       line: { type: 'string', description: 'op=audit：哪条运行线，不填查全部。' },
     },
     async execute(args) {
       switch (args.op) {
         case 'list': return describeList(await runner.list())
-        case 'status': return describeStatus(await runner.status(args.label))
+        case 'status': return [describeStatus(await runner.status(args.label)), runner.lastMerge ? `最近一次并入：${mergeText(runner.lastMerge)}` : null].filter(Boolean).join('\n\n')
+        case 'merge': return mergeText(await runner.merge(args.label))
         case 'plan': return describePlan(await runner.makePlan({ date: args.date, model: args.model, from: args.from, rerun: args.rerun === true }), runner.quota)
         case 'stop': return describeStop(await runner.stop(args.label))
         case 'export': return describeExport(await runner.export(args.label), await runner.status(args.label))
@@ -308,6 +311,15 @@ export function describeExport(r, st) {
     ...(r.files ?? []).map(f => `- ${f.path}（${f.bytes} 字节）`),
     r.page_untouched ? '面板的数据没有被改动。' : null,
   ].filter(Boolean).join('\n')
+}
+
+/** One line about a merge of a run into the Atlas data; a refusal's detail is passed on verbatim. */
+export function mergeText(m) {
+  if (!m) return '还没有并入过运行。'
+  if (m.ok) {
+    return `已把 ${m.day} 并进 Atlas（运行 ${m.label}${m.again ? '，这次是重新构建' : ''}），面板已重新载入。${(m.noCard ?? []).length} 条信号还没有改写卡片，${(m.unread ?? []).length} 条还没判断阶段。`
+  }
+  return `${m.label ?? '这次运行'} 没有并进 Atlas（${m.error}${m.step ? `，在${m.step === 'export' ? '导出' : '并入'}这一步` : ''}）：${m.detail}`
 }
 
 export function describeAudit(r) {

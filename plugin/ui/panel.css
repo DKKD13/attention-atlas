@@ -30,3 +30,6 @@
 .atlas-muted { color: #6a6e75; }
 .atlas-flag { color: #b23b00; font-weight: 600; margin-left: auto; }
 .atlas-days li[data-missing] { background: #fff4ec; }
+.atlas-strip[data-state="merged"] { background: #eef7ee; border-bottom-color: #cfe6cf; }
+.atlas-strip[data-state="merge-failed"] { background: #fdeeee; border-bottom-color: #f0c9c9; }
+.atlas-strip .atlas-step.atlas-wrap-text { white-space: normal; }

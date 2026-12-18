@@ -1,14 +1,15 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { execFileSync } from 'node:child_process'
-import { existsSync, readFileSync } from 'node:fs'
-import { resolve } from 'node:path'
+import { cpSync, existsSync, readFileSync } from 'node:fs'
+import { join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { Runner, beijing, missingLayers, parseLauncherOutput } from '../lib/runner.js'
-import { describeExport, describeList, describePlan, describeStatus, describeStop } from '../lib/tools.js'
+import { describeExport, describeList, describePlan, describeStatus, describeStop, mergeText } from '../lib/tools.js'
 import { fixtureWeb, tmp } from './helpers.mjs'
 
 const FAKE = resolve(fileURLToPath(new URL('.', import.meta.url)), '../dev/fake-run.mjs')
+const REPO = resolve(fileURLToPath(new URL('.', import.meta.url)), '../..')
 const sleep = ms => new Promise(r => setTimeout(r, ms))
 const STATUS_KEYS = ['label', 'phase', 'date', 'model', 'started', 'ended', 'agents_done', 'agents_seen', 'calls', 'prompt_tokens', 'minutes', 'last_event', 'signals', 'start_graph_ok', 'error', 'reason', 'stop_file', 'last_log_line', 'result']
 
@@ -125,19 +126,95 @@ test('Runner: plan then confirm is the only way to start; whitelist; not enabled
   r.dispose(); off.dispose()
 })
 
-test('Runner: progress via status, refresh hook on done, finish', async () => {
-  const { env, dir } = fake('2')
+test('Runner: progress via status, finish', async () => {
+  const { env } = fake('2')
   const statuses = []
   let finished = null
-  const marker = `${dir}/refreshed`
-  const r = new Runner({ command: [process.execPath, FAKE], env, allowStart: true, pollMs: 150, refreshCommand: ['/bin/sh', '-c', `touch ${marker}`], onStatus: s => statuses.push(s), onFinish: s => { finished = s } })
+  const r = new Runner({ command: [process.execPath, FAKE], env, allowStart: true, pollMs: 150, onStatus: s => statuses.push(s), onFinish: s => { finished = s } })
   const plan = await r.makePlan({ date: '2026-12-07' })
   assert.equal((await r.confirm(plan.plan_id)).ok, true)
   for (let i = 0; i < 80 && !finished; i++) await sleep(100)
   assert.equal(finished?.phase, 'done')
-  assert.ok(existsSync(marker), 'refreshCommand ran on done')
+  assert.equal(r.lastMerge, null, 'no appendCwd: nothing is merged')
   assert.ok(statuses.some(s => s.phase === 'running' && s.agents_seen > 0))
   r.dispose()
+})
+
+/** A throwaway copy of this repo's Atlas data and build scripts, as scripts/test_atlas_data.py makes one. */
+function atlasCopy() {
+  const box = tmp('atlas-repo-')
+  for (const d of ['scripts', 'notes', 'data/source', 'web/data']) cpSync(join(REPO, d), join(box, d), { recursive: true, filter: p => !p.includes('__pycache__') })
+  return box
+}
+const headOf = box => JSON.parse(readFileSync(join(box, 'data', 'source', 'index.json'), 'utf8')).head
+const graphLabel = box => { const t = readFileSync(join(box, 'web', 'data', 'graph.js'), 'utf8'); return JSON.parse(t.slice(t.indexOf('=') + 1).trim().replace(/;\s*$/, '')).label }
+
+test('merge: a done run is exported and appended to Atlas; re-merge only rebuilds; a run that does not continue is refused verbatim', { skip: !existsSync(join(REPO, 'scripts', 'atlas_data.py')) && 'no scripts/atlas_data.py in this repo', timeout: 240_000 }, async () => {
+  const box = atlasCopy()
+  const head = headOf(box)
+  const next = new Date(Date.parse(head.date + 'T00:00:00Z') + 864e5).toISOString().slice(0, 10)
+  const dir = tmp('atlas-runs-')
+  const env = { ATLAS_WEB_DIR: join(box, 'web'), ATLAS_RUN_DIR: dir, ATLAS_FAKE_SECONDS: '2', ATLAS_REPO_DIR: box }
+  const merges = []
+  let finished = null
+  const r = new Runner({ command: [process.execPath, FAKE], env, allowStart: true, pollMs: 150, appendCwd: box, onMerge: m => merges.push(m), onFinish: s => { finished = s } })
+  // the fake offers the day after the one Atlas shows, from the line it stands on
+  const l = await r.list()
+  assert.equal(l.days.at(-1).date, next)
+  const plan = await r.makePlan({ date: next, from: head.line })
+  assert.equal(plan.ok, true, JSON.stringify(plan))
+  await r.confirm(plan.plan_id)
+  for (let i = 0; i < 300 && !finished; i++) await sleep(100)
+  assert.equal(finished?.phase, 'done')
+  const m = merges.at(-1)
+  assert.equal(m.ok, true, JSON.stringify(m))
+  assert.deepEqual([m.label, m.day, m.again, m.auto], [plan.label, next, false, true])
+  assert.ok(Array.isArray(m.noCard) && Array.isArray(m.unread))
+  assert.deepEqual(headOf(box), { line: plan.label, date: next })
+  assert.equal(graphLabel(box), next, 'web/data now shows the new day')
+  assert.match(mergeText(m), new RegExp(`已把 ${next} 并进 Atlas.*条信号还没有改写卡片.*条还没判断阶段`))
+
+  // the export has the launcher's shape
+  const ex = await r.export(plan.label)
+  const exp = JSON.parse(readFileSync(ex.files[0].path, 'utf8'))
+  assert.deepEqual(Object.keys(exp), ['generated', 'graph_label', 'graph_final', 'runs', 'launch'])
+  assert.deepEqual([exp.launch.from_line, exp.launch.date, exp.launch.start_graph_ok, exp.runs.length], [head.line, next, true, 1])
+
+  // by hand, again: only builds again
+  const again = await r.merge(plan.label)
+  assert.deepEqual([again.ok, again.again, again.auto], [true, true, false], JSON.stringify(again))
+
+  // a run of a day that does not follow the one Atlas now shows: refused, page data untouched, detail verbatim
+  finished = null
+  const p2 = await r.makePlan({ date: head.date })
+  assert.equal(p2.ok, true, JSON.stringify(p2))
+  await r.confirm(p2.plan_id)
+  for (let i = 0; i < 300 && !finished; i++) await sleep(100)
+  const bad = merges.at(-1)
+  assert.deepEqual([bad.ok, bad.error, bad.step], [false, 'not_next', 'append'], JSON.stringify(bad))
+  assert.match(bad.detail, new RegExp(`Atlas 现在显示到「${plan.label}」的 ${next}`))
+  assert.equal(mergeText(bad), `${p2.label} 没有并进 Atlas（not_next，在并入这一步）：${bad.detail}`)
+  assert.equal(graphLabel(box), next, 'a refusal leaves web/data as it was')
+  r.dispose()
+})
+
+test('merge: not configured, an unknown run, a script that prints no JSON', async () => {
+  const { env } = fake('2')
+  assert.equal((await new Runner({ command: [process.execPath, FAKE], env }).merge('x')).error, 'not_configured')
+  const box = tmp('atlas-none-')
+  const r = new Runner({ command: [process.execPath, FAKE], env, appendCwd: box, appendCommand: ['/bin/sh', '-c', 'echo oops; echo boom >&2; exit 1', 'sh'] })
+  const unknown = await r.merge('nope')
+  assert.deepEqual([unknown.ok, unknown.step, unknown.error], [false, 'export', 'no_such_run'])
+  assert.match(mergeText(unknown), /nope 没有并进 Atlas（no_such_run，在导出这一步）：没有 nope 这次运行/)
+  // a done run whose append prints no JSON
+  const go = new Runner({ command: [process.execPath, FAKE], env, allowStart: true, pollMs: 100 })
+  const plan = await go.makePlan({ date: '2026-12-07' })
+  await go.confirm(plan.plan_id)
+  for (let i = 0; i < 60 && (await go.status(plan.label)).runs[0].phase === 'running'; i++) await sleep(100)
+  go.dispose()
+  const noJson = await r.merge(plan.label)
+  assert.deepEqual([noJson.ok, noJson.error], [false, 'append_failed'])
+  assert.match(noJson.detail, /没有输出 JSON.*boom/)
 })
 
 test('Runner: start_graph_ok false → stopped at once and the owner told the run is void; null too long → told', async () => {
