@@ -131,7 +131,8 @@ def main():
     idx = {o["id"]: i for i, o in enumerate(objs)}
     anchors, used = [], Counter()
     marks = [("signal", s["id"], s.get("objects") or []) for s in g["signals"]]
-    marks += [("watch", str(k), w["objects"]) for k, w in enumerate(g["watchlist"])]
+    marks += [("watch", str(k), w["objects"]) for k, w in enumerate(g["watchlist"])
+              if w["num"].isdigit() and "基线" not in w["group"]]  # active items only, as in app.js
     for kind, key, oids in marks:
         oi = next((idx[x] for x in oids if x in idx), None)
         if oi is None:

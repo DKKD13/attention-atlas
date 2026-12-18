@@ -7,6 +7,7 @@ One entry per active watch item (the numbered "### N." items outside the baselin
 item's own text, its row in the per-item review table of the graph's own day, and the full text of
 the object and person pages the item links. An item that links no page keeps the pages an older
 input gave the item of the same title (--prev). All of it is the agent's text, verbatim.
+Also writes input-<label>-day.json: the 最终结论 section of that day's journal, for the overview's lead card.
 """
 import argparse
 import json
@@ -31,6 +32,12 @@ def day_rows(groups, label):
         if len(cells) >= 3 and cells[0].strip().isdigit():
             rows[cells[0].strip()] = cells[2]
     return rows
+
+
+def section(md, name):
+    """The text under '## <name>' up to the next '## ' heading."""
+    m = re.search(r"^## %s[^\n]*\n(.*?)(?=^## |\Z)" % re.escape(name), md, re.M | re.S)
+    return m.group(1).strip() if m else ""
 
 
 def wanted(spec):
@@ -80,6 +87,13 @@ def main():
               ensure_ascii=False, indent=1)
     print("wrote %s: %d items, %d without a review row, %d without a linked page" % (
         path, len(out), sum(1 for i in out if i["status_run_day"] == NO_ROW), sum(1 for i in out if not i["sources"])))
+    day = section(files.get("journal/%s.md" % label, ""), "最终结论")
+    if day:
+        path = os.path.join(ROOT, "notes/reader/input-%s-day.json" % label)
+        json.dump({"graph_label": label, "note": "The 最终结论 section of the agent's journal of %s, verbatim." % label,
+                   "items": [{"n": "day", "title": "day", "text": "## 当天日志的「最终结论」\n\n" + day}]},
+                  open(path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+        print("wrote %s: %d characters" % (path, len(day)))
 
 
 if __name__ == "__main__":

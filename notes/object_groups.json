@@ -60,6 +60,20 @@
   "string-physical-schema-multiphysics": "world",
   "trainium3-topology-aware-inference": "arch",
   "vla-single-layer-online-rl": "world",
-  "vrp-value-action-visual-pretraining": "world"
+  "vrp-value-action-visual-pretraining": "world",
+  "agent-execution-authorization-monitoring": "eval",
+  "aws-p7-vera-rubin-supply-inference-economics": "eco",
+  "embodiverse-open-world-embodiment-evaluation": "eval",
+  "ergo-hyperscaler-open-weight-path": "eco",
+  "fantasticml-expert-verified-ml-research-evaluation": "eval",
+  "gc-llm-generative-html-extraction-filtering": "train",
+  "holosoma-open-whole-body-tracker": "world",
+  "longcontext-vla-visual-history-reasoning": "world",
+  "machine-unlearning-adversarial-recovery": "eval",
+  "platonic-jepa-view-search-reasoning": "world",
+  "pretrained-generator-visual-demonstration-probe": "world",
+  "public-deployment-gated-frontier-pacing": "eval",
+  "safety-framing-covert-underperformance-eval": "eval",
+  "sealkv-sealed-block-trellis-kv-quantization": "arch"
  }
 }

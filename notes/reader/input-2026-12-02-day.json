@@ -1,0 +1,11 @@
+{
+ "graph_label": "2026-12-02",
+ "note": "The 最终结论 section of the agent's journal of 2026-12-02, verbatim.",
+ "items": [
+  {
+   "n": "day",
+   "title": "day",
+   "text": "## 当天日志的「最终结论」\n\n**今天没有发出信号，`graph/signals/` 仍为空。**这是读完 155 条、完成九组全圈定位、更新图谱并经独立 judge-change 后的判断，不是流程预设，也不是因为缺少高成本材料。\n\n最靠前的三个候选分别是：\n\n1. **FantasticML**：48 个活跃研究问题、逐题重建 SOTA、深专家参与和新机制审查，可能改善经验 ML 研究评价；但只有单篇 75 人摘要，且 TasteVal 等前史否定了“专家＋超人类”的首创感。列 **#32 活跃观察**，非信号。\n2. **LongContextVLA**：把密集视觉历史、回顾 reasoning supervision 与 cache／parallel／grouped decode 联合，真机与 H100 数字值得全文复核；但三套口径不能共轴，且没有 baseline 底表、完整成本或第二团队。列 **#33**，非信号。\n3. **Ergo／hyperscaler 开放权重路径**：AWS 自有强模型给旧商业论纲一个具体实例，Nathan 也条件性上调；但条件所需的独立 vibe／downstream 尚未出现，完整许可和经营数据也缺，外部已高覆盖。列 **#34**，非信号。\n\n其余候选分别卡在：EmbodiVerse 没有结果表，视觉 probe 的 modulator 来源未知；pacing 是单倡议治理变体；Neel 只有 artifact 扩量；DiscoLoop 是机构融资与组队；3SR／CPTC／OCS-DSP 缺直接原件或实验；MediaStorm／Ora／Groktimus 仍需基本协议或输入因果审计。跨材料的“专家／真实生产评价”“推理经济相变”“RSI 阶段移动”都因对象、分母和证据等级不同而被否决。\n\n独立 `judge-change` 给出 **拟发信号 0、新增活跃观察 3、新增正式基线 2、Y／Z 两个队列批次**。没有拟发信号，因此没有需要交给 review 的信号草稿；没有把内部讨论冒充实际信号复核。\n\n**完整性：155/155 条均有去向。**图谱现有 **18 个人物页、42 个对象页**；今天更新 9 个人物页，新建 7 个对象页，有限更新 12 个既有共享对象页。观察清单位于 **34 个活跃项、A–Z 26 组队列、9 条正式基线**。队列分组数不是对象数，也不增加独立证据数。"
+  }
+ ]
+}

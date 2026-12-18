@@ -6,8 +6,9 @@
     python3 run_gemini.py --location us-central1  # Vertex AI locations to try, in order
     python3 run_gemini.py --key-env NAME          # Gemini API with the key held in env var NAME
     python3 run_gemini.py --input input-<label>.json --out out-<label>
+    python3 run_gemini.py --prompt prompt-day.md --input input-<label>-day.json --out out-day  # the day's lead card
 
-Reads prompt.md and the input file next to this file and writes, under the out folder:
+Reads prompt.md (or --prompt) and the input file next to this file and writes, under the out folder:
 <n>.json (the parsed card), <n>.raw.json (the whole response), all.json (every card), usage.json.
 Vertex AI auth is `gcloud auth print-access-token`; the project is GOOGLE_CLOUD_PROJECT or
 `gcloud config get-value project`. With --key-env the key is read from the environment and never printed.
@@ -41,6 +42,8 @@ def vertex_url(project, location, model):
 
 
 def user_text(item):
+    if "text" in item:  # one block of the agent's text, e.g. the day's conclusion for prompt-day.md
+        return item["text"]
     parts = ["## 观察项原文\n\n" + item["watch_text"], "## 运行当天的状态\n\n" + item["status_run_day"]]
     for s in item["sources"]:
         parts.append("## 相关页面：%s\n\n%s" % (s["path"], s["text"]))
@@ -71,13 +74,13 @@ def parse_card(text):
 
 
 def main():
-    only = {int(x) for x in arg("--only").split(",")} if "--only" in sys.argv else None
+    only = set(arg("--only").split(",")) if "--only" in sys.argv else None
     model = arg("--model", MODEL)
     key_env = arg("--key-env")
     retry403 = int(arg("--retry403", "8"))
     input_name = arg("--input", "input-2026-11-29.json")
     out = os.path.join(HERE, arg("--out", "out"))
-    prompt = open(os.path.join(HERE, "prompt.md"), encoding="utf-8").read()
+    prompt = open(os.path.join(HERE, arg("--prompt", "prompt.md")), encoding="utf-8").read()
     data = json.load(open(os.path.join(HERE, input_name), encoding="utf-8"))
     if key_env:
         key = os.environ.get(key_env)
@@ -97,7 +100,7 @@ def main():
     r = 0
     for item in data["items"]:
         n = item["n"]
-        if only and n not in only:
+        if only and str(n) not in only:
             continue
         body = {
             "systemInstruction": {"parts": [{"text": prompt}]},
@@ -114,46 +117,46 @@ def main():
             except urllib.error.HTTPError as e:
                 detail = e.read().decode("utf-8", "replace")[:600]
                 if e.code in (403, 404) and r + 1 < len(routes):
-                    print("item %d: %s answered %d, trying %s" % (n, name, e.code, routes[r + 1][0]))
+                    print("item %s: %s answered %d, trying %s" % (n, name, e.code, routes[r + 1][0]))
                     r += 1
                     continue
                 if e.code == 403 and denied < retry403:
                     denied += 1
-                    print("item %d: HTTP 403 at %s, retry %d/%d in %ds" % (n, name, denied, retry403, 15 * denied))
+                    print("item %s: HTTP 403 at %s, retry %d/%d in %ds" % (n, name, denied, retry403, 15 * denied))
                     time.sleep(15 * denied)
                     continue
                 if e.code in (429, 500, 502, 503, 504) and attempt < 4:
-                    print("item %d: HTTP %d, retry in %ds" % (n, e.code, 20 * attempt))
+                    print("item %s: HTTP %d, retry in %ds" % (n, e.code, 20 * attempt))
                     time.sleep(20 * attempt)
                     continue
                 json.dump(usage, open(usage_path, "w"), indent=1)
-                print("item %d: HTTP %d at %s: %s" % (n, e.code, name, detail))
+                print("item %s: HTTP %d at %s: %s" % (n, e.code, name, detail))
                 sys.exit(3 if e.code == 403 else 1)
             except OSError as e:  # URLError, socket timeouts
                 if attempt < 4:
-                    print("item %d: %s, retry" % (n, e))
+                    print("item %s: %s, retry" % (n, e))
                     time.sleep(10)
                     continue
                 json.dump(usage, open(usage_path, "w"), indent=1)
-                sys.exit("item %d: %s" % (n, e))
+                sys.exit("item %s: %s" % (n, e))
             secs = round(time.time() - t0, 1)
-            json.dump(resp, open(os.path.join(out, "%d.raw.json" % n), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+            json.dump(resp, open(os.path.join(out, "%s.raw.json" % n), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
             meta = resp.get("usageMetadata") or {}
             try:
                 card = parse_card(answer_text(resp))
                 ok = True
             except ValueError as e:
                 card, ok = {"error": str(e)}, False
-            json.dump(card, open(os.path.join(out, "%d.json" % n), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+            json.dump(card, open(os.path.join(out, "%s.json" % n), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
             usage[str(n)] = {"ok": ok, "seconds": secs, "location": name,
                              "prompt_tokens": meta.get("promptTokenCount"), "output_tokens": meta.get("candidatesTokenCount"),
                              "thinking_tokens": meta.get("thoughtsTokenCount"), "model_version": resp.get("modelVersion")}
-            print("item %d: %s, %.1fs, %s" % (n, "ok" if ok else "NOT PARSED", secs, usage[str(n)]))
+            print("item %s: %s, %.1fs, %s" % (n, "ok" if ok else "NOT PARSED", secs, usage[str(n)]))
             json.dump(usage, open(usage_path, "w"), indent=1)
             break
     cards = {}
     for item in data["items"]:
-        p = os.path.join(out, "%d.json" % item["n"])
+        p = os.path.join(out, "%s.json" % item["n"])
         if os.path.exists(p):
             cards[str(item["n"])] = json.load(open(p, encoding="utf-8"))
     json.dump({"model": model, "graph_label": data["graph_label"], "cards": cards, "usage": usage},

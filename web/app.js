@@ -69,7 +69,7 @@
   const arr = (x) => (Array.isArray(x) ? x : []), str = (x) => (typeof x === "string" ? x : "");
   WL.forEach((w, k) => {
     w.k = k;
-    w.active = /^\d+$/.test(w.num || "");  // 1. 2. … are the agent's active items; A. B. … its reading queue
+    w.active = /^\d+$/.test(w.num || "") && !/基线/.test(w.group);  // 1. 2. … are the agent's active items; A. B. … its reading queue; its baselines (基线) are numbered apart
     const c = RD && RD.cards[w.num];
     w.rd = c && c.src_title === w.title ? c : null;  // a rewrite made for another title is never shown
     if (w.rd) w.objects = uniq([...w.objects, ...arr(w.rd.objects).filter((id) => OI[id] !== undefined)]);
