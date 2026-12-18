@@ -1,0 +1,65 @@
+{
+ "id": "cHMla6D0HsafodAPzffKsAw",
+ "choices": [
+  {
+   "finish_reason": "stop",
+   "index": 0,
+   "logprobs": {
+    "content": null,
+    "refusal": null
+   },
+   "message": {
+    "content": "{\n \"title\": \"用视频和想象训练机器人，Embo 技术与融资仍待核实\",\n \"summary\": \"Danijar Hafner 宣布 Embo 用网络视频和想象训练机器人，自报融资 1.1 亿美元。目前尚无独立核实。\",\n \"terms\": [\n  {\n   \"term\": \"世界模型\",\n   \"explain\": \"让 AI 在内部模拟环境如何随动作变化的模型。它可以用来在想象场景里预演后果，再规划动作。\"\n  },\n  {\n   \"term\": \"互联网视频预训练\",\n   \"explain\": \"先用海量公开网络视频训练模型。在控制真实机器人之前，先让它学到视觉和物理世界的一般规律。\"\n  },\n  {\n   \"term\": \"跨本体\",\n   \"explain\": \"指同一套模型能否迁移到多种机器人硬件上，即使它们的外形、关节结构和传感器都不同。\"\n  },\n  {\n   \"term\": \"消融实验\",\n   \"explain\": \"在训练中去掉某一个环节再做对比测试，用来验证这个环节是不是真的提升了性能。\"\n  }\n ],\n \"background\": \"世界模型让 AI 在内部模拟环境变化，可在想象场景里预演动作、规划下一步。2026 年 11 月 23 日，Danijar Hafner 发帖宣布 Embo 的机器人世界模型路线。按他的描述，Embo 会先做互联网视频预训练（用海量网络视频让模型学习通用规律），再在想象场景里练习运动技能（控制身体完成动作的能力）。他同时自报 1.1 亿美元种子轮融资，Yann 只转发了原帖。目前技术和融资信息都只有这一单方自述，还没有第二来源佐证。\",\n \"why\": \"如果视频预训练加上想象练习，真能在陌生环境和跨本体（不同结构的机器人）上提高成功率，机器人训练就可能减少对真实数据采集的依赖。这条路线能不能实用，还要看规划延迟（算出下一步动作的时间）够不够低。同时，也要看消融实验能不能证明想象训练比只用真实数据更有效。他自述种子轮达到 1.1 亿美元，后续要有独立来源或一手技术产物，才能判断它已有实质进展，还是仍停留在早期公告。\",\n \"evidence\": [\n  {\n   \"text\": \"Danijar Hafner 发帖宣布了 Embo 的机器人世界模型路线。他提出先做互联网视频预训练，再在想象场景里练习运动技能，同时自报完成 1.1 亿美元种子轮融资。这份公告和融资金额目前都按自述记录。\",\n   \"source\": \"Danijar Hafner 2026-11-23 的原帖\",\n   \"date\": \"2026-11-23\"\n  },\n  {\n   \"text\": \"Yann 只转发了 Danijar Hafner 的原帖，没有补充技术说明或独立佐证。目前这条转发不能算作第二来源。\",\n   \"source\": \"Yann 对原帖的转发记录\",\n   \"date\": \"\"\n  },\n  {\n   \"text\": \"11 月 26 日至 29 日多次跟踪检索，都没有实质进展。检索中未出现第二独立出处，Danijar Hafner 的直接渠道也没有发布模型架构、数据、论文、代码或真实机器人测试结果。\",\n   \"source\": \"截至 2026-11-29 对 Danijar Hafner 直接渠道及公开信息的检索\",\n   \"date\": \"2026-11-29\"\n  },\n  {\n   \"text\": \"检索 Embo 时，容易误命中英文词 embodied 的片段，这些并非 Embo 公司本身。LongContextVLA、EmbodiVerse 和 NVIDIA physical AI 等外部项目也与 Embo 无关，不能归为它的进展。\",\n   \"source\": \"2026-11-29 对 Embo 及相关项目的公开检索排查\",\n   \"date\": \"2026-11-29\"\n  }\n ],\n \"could_be_wrong\": [\n  \"目前“无第二来源、无技术实证”的判断基于公开渠道检索。如果公司或投资方在未被覆盖的渠道发布过信息，这一状态可能并不完整。\",\n  \"缺少公开论文和真机数据，只能说明团队还没对外披露细节。这不能直接证明团队内部没有做出原型，或没有取得实验进展。\"\n ],\n \"next\": \"接下来看有没有公司、投资方或技术论文等第二来源出现，也看团队能不能直接发布论文、代码或真实机器人结果。真正会改变判断的材料，包括陌生环境与跨本体成功率、规划延迟数据，以及想象训练对比真实数据的消融实验。单纯重申融资或愿景，则不会改变判断。\"\n}",
+    "refusal": "",
+    "role": "assistant",
+    "annotations": null,
+    "audio": {
+     "id": "",
+     "data": "",
+     "expires_at": 0,
+     "transcript": ""
+    },
+    "function_call": {
+     "arguments": "",
+     "name": ""
+    },
+    "tool_calls": null
+   }
+  }
+ ],
+ "created": 1797616496,
+ "model": "gemini-4-neon",
+ "object": "chat.completion",
+ "metadata": null,
+ "moderation": {
+  "input": {
+   "model": "",
+   "results": null,
+   "type": "",
+   "code": "",
+   "message": ""
+  },
+  "output": {
+   "model": "",
+   "results": null,
+   "type": "",
+   "code": "",
+   "message": ""
+  }
+ },
+ "service_tier": "",
+ "system_fingerprint": "",
+ "usage": {
+  "completion_tokens": 1072,
+  "completion_tokens_details": {
+   "reasoning_tokens": 7127
+  },
+  "extra_properties": {
+   "google": {
+    "traffic_type": "ON_DEMAND"
+   }
+  },
+  "prompt_tokens": 1517,
+  "total_tokens": 9716
+ }
+}
