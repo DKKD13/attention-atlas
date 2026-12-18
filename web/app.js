@@ -710,14 +710,18 @@
   // The hub (researcher-hub/server/hub.py, on the reader's own machine) serves this page at / and its store at /api.
   // The page asks /api/meta once: `atlas: true` there means the library shows the hub's whole store, every post and
   // report it holds, in place of the rows of library-items.js. Hub content is fetched as it is read: none of it is in
-  // this repo or in the published artifact, and the page asks no host but one on this machine.
+  // this repo or in the published artifact. The page asks only the server it came from, and only when it is opened on
+  // its own: inside a host's frame (the published artifact, the DSH panel) it asks nothing unless the host says so
+  // with ?hub=1 (the page's own server) or ?hub=<the address of a hub on this machine>.
   const LOOPBACK = /^(127\.0\.0\.1|localhost|\[::1\])$/;
   const HUB = { on: false, wait: false, base: null, meta: null, people: [], sources: [], personBy: new Map(), sourceBy: new Map() };
   HUB.base = (() => {
-    const q = new URLSearchParams(location.search), want = q.get("hub");
+    const q = new URLSearchParams(location.search), want = q.get("hub"), web = /^https?:$/.test(location.protocol);
+    if (want === "1") return web ? "" : null;
     if (want) { try { const u = new URL(want); return /^https?:$/.test(u.protocol) && LOOPBACK.test(u.hostname) ? u.origin : null; } catch (e) { return null; } }
-    // the page's own origin is asked only where a hub can be: opened from this machine, and not inside a host's frame
-    return /^https?:$/.test(location.protocol) && LOOPBACK.test(location.hostname) && q.get("embed") !== "1" ? "" : null;
+    let framed = true;
+    try { framed = window.parent !== window; } catch (e) { /* a frame that cannot see its parent is still a frame */ }
+    return web && !framed && q.get("embed") !== "1" ? "" : null;
   })();
   HUB.wait = HUB.base !== null;
   const normName = (s) => String(s || "").toLowerCase().replace(/[\s\-_.]/g, "");  // the hub matches names the same way
@@ -827,25 +831,34 @@
   const hubQuery = (st) => Object.assign(Object.fromEntries(HFACETS.map((f) => [f.api, st.sel[f.k].join(",")])), { about: st.about.join(","), since: st.since, until: st.until, q: st.text });
   const hubKey = (st) => JSON.stringify(hubQuery(st));
 
-  let HV = null;                 // what the list shows now: { key, facets, total, items, error }
+  let HV = null;                 // what is on screen: the list { key, total, items }, the counts beside it { fkey, facets }, error
+                                 // (key or fkey null: that answer has not come in yet)
   let hubSeq = 0;                // a newer request makes an older answer stale
+  let hubAsk = null;             // the filters that were asked for last
   const hubOpen = new Set();     // folded groups of filters the reader opened
   const hubFull = new Map();     // uid → the whole item, for the rows the reader opened
   const hubWho = new Map();      // person id → the hub's page of that person
   const PAGE = 60;
+  // The list comes back at once; counting every group of filters takes the hub about a second on a large store. Each
+  // is put on screen as it arrives, and until then what was there stays, dimmed.
   function hubLoad(st, key) {
     const seq = ++hubSeq, q = hubQuery(st), page = (limit, offset) => hubGet("items", Object.assign({ limit, offset: offset || "", snippet: 600 }, q));
-    Promise.all([hubGet("facets", q), page(Math.min(st.shown, 200))]).then(async ([facets, first]) => {
+    const have = () => (HV && !HV.error ? HV : { key: null, total: 0, items: [], fkey: null, facets: null, error: false });
+    let dead = false;
+    const fail = () => { if (seq !== hubSeq || dead) return; dead = true; HV = { key, total: 0, items: [], fkey: key, facets: null, error: true }; hubPaint(); };
+    hubAsk = key;
+    page(Math.min(st.shown, 200)).then(async (first) => {
       const items = first.items.slice();
       while (items.length < Math.min(st.shown, first.total)) {  // a reader who comes back to a long list gets all of it back
         const more = await page(Math.min(200, st.shown - items.length), items.length);
         if (!more.items.length) break;
         items.push(...more.items);
       }
-      if (seq !== hubSeq) return;
-      HV = { key, facets, total: first.total, items, error: false };
-      hubPaint();
-    }).catch(() => { if (seq === hubSeq) { HV = { key, facets: null, total: 0, items: [], error: true }; hubPaint(); } });
+      if (seq !== hubSeq || dead) return;
+      HV = Object.assign({}, have(), { key, total: first.total, items });
+      hubPaint("list");
+    }).catch(fail);
+    hubGet("facets", q).then((facets) => { if (seq !== hubSeq || dead) return; HV = Object.assign({}, have(), { fkey: key, facets }); hubPaint("facets"); }, fail);
   }
   // text as the hub holds it: links made clickable, the words of a search marked, line breaks kept
   const safeUrl = (u) => (/^https?:\/\//i.test(u || "") ? u : "");
@@ -899,7 +912,7 @@
     const hp = HUB.personBy.get(normName(id));
     if (!hp) return "";
     const m = HUB.meta, ap = atlasPerson(hp.id, hp.name), d = hubWho.get(hp.id);
-    if (!d) hubGet("person", { id: hp.id }).then((x) => { hubWho.set(hp.id, x); hubPaint(); }, () => {});
+    if (!d) hubGet("person", { id: hp.id }).then((x) => { hubWho.set(hp.id, x); hubPaint("list"); }, () => {});
     const chans = d ? d.channels.map((c) => {
       const n = (d.by_channel[c.channel] || {}).n, cov = d.coverage[c.channel], to = cov && cov.to ? `抓到 ${cov.to.slice(0, 10)}` : "";
       const bits = [n ? `${fmt(n)} 条` : "", cov && COVER[cov.status] ? COVER[cov.status] : to, CHECKED[c.verified] || ""].filter(Boolean).join("，");
@@ -925,12 +938,13 @@
       <p class="note">${facts}${s.access ? `获取方式：${esc(s.access)}。` : ""}</p></section>`;
   }
   function hubParts(st, v) {
-    if (v.error) return { facets: "", facets2: "", head: "", n: "读不到", nPicked: 0, list: `<div class="empty"><b>读不到本机资料库</b>资料库服务没有回应。确认它还在运行，再刷新页面。<p class="acts"><button type="button" class="btn" data-act="hub-off">先看 agent 读过的 ${fmt(LIB_TOTAL)} 条</button></p></div>` };
+    if (v.error) return { facets: "", facets2: "", head: "", chips: "", n: "读不到", nPicked: 0, list: `<div class="empty"><b>读不到本机资料库</b>资料库服务没有回应。确认它还在运行，再刷新页面。<p class="acts"><button type="button" class="btn" data-act="hub-off">先看 agent 读过的 ${fmt(LIB_TOTAL)} 条</button></p></div>` };
     const words = st.text.toLowerCase().split(/\s+/).filter(Boolean);
     const toggle = (k, val) => { const cur = st.sel[k]; return hubHref({ [k]: (cur.includes(val) ? cur.filter((x) => x !== val) : [...cur, val]).join(",") }); };
+    const FA = v.facets || {};
     const nameOf = (f, val, by) => { const l = by && by[val] ? by[val].label : hubLabel(f, val); return f.name ? f.name(val, l) : f.k === "person" ? personLabel(val) : l; };
     const facet = (f) => {
-      const got = (v.facets[f.api] || []).filter((x) => !(f.hide || []).includes(x.value)), by = Object.fromEntries(got.map((x) => [x.value, x]));
+      const got = (FA[f.api] || []).filter((x) => !(f.hide || []).includes(x.value)), by = Object.fromEntries(got.map((x) => [x.value, x]));
       const picked = st.sel[f.k], open = st.more.includes(f.k);
       // a group's counts ignore its own picks (the hub counts them that way), so several values can be picked in turn
       let vals = f.order ? f.order.filter((val) => (by[val] && by[val].n) || picked.includes(val)) : got.filter((x) => x.n).map((x) => x.value);
@@ -947,55 +961,61 @@
         : `<section class="fct" data-facet="${f.k}"><h3 class="fct-h"><span${tipAttr(f.note)}>${f.label}</span>${clear}</h3>${body}</section>`;
     };
     const chip = (href, text) => `<a class="chip-x" href="${href}" aria-label="取消筛选：${esc(text)}">${esc(text)}${ICON.x}</a>`;
-    const chips = [...HFACETS.flatMap((f) => st.sel[f.k].map((val) => chip(toggle(f.k, val), nameOf(f, val, Object.fromEntries((v.facets[f.api] || []).map((x) => [x.value, x])))))),
+    const chips = [...HFACETS.flatMap((f) => st.sel[f.k].map((val) => chip(toggle(f.k, val), nameOf(f, val, Object.fromEntries((FA[f.api] || []).map((x) => [x.value, x])))))),
       ...st.about.map((id) => chip(hubHref({ about: st.about.filter((x) => x !== id).join(",") }), `写的是 ${personLabel(id)}`)),
       ...(st.since ? [chip(hubHref({ since: "" }), `${st.since} 起`)] : []), ...(st.until ? [chip(hubHref({ until: "" }), `到 ${st.until}`)] : [])];
     const one = (a) => (a.length === 1 && !["none", "any"].includes(a[0]) ? a[0] : "");
     const head = one(st.about) && !st.sel.person.length ? hubPersonHead(one(st.about), "about") : one(st.sel.person) && !st.about.length ? hubPersonHead(one(st.sel.person), "own")
       : one(st.sel.so) && !st.sel.person.length && !st.about.length ? hubSourceHead(one(st.sel.so)) : "";
-    const list = v.items.length ? `<ul class="its">${v.items.map((it) => hubRow(it, words)).join("")}</ul>${v.items.length < v.total ? `<button type="button" class="grp-more" data-act="hub-more" data-fk="more-rows">已显示 ${fmt(v.items.length)} 条，再显示 ${PAGE} 条</button>` : ""}`
+    const list = v.key === null ? "" : v.items.length ? `<ul class="its">${v.items.map((it) => hubRow(it, words)).join("")}</ul>${v.items.length < v.total ? `<button type="button" class="grp-more" data-act="hub-more" data-fk="more-rows">已显示 ${fmt(v.items.length)} 条，再显示 ${PAGE} 条</button>` : ""}`
       : empty("没有符合的条目", "去掉一个筛选条件，或者换个搜索词。");
-    return { head, facets: HFACETS.slice(0, 7).map(facet).join(""), facets2: HFACETS.slice(7).map(facet).join(""), nPicked: chips.length,
-      n: `${fmt(v.total)} 条<small>${v.total < HUB.meta.n_items ? `共 ${fmt(HUB.meta.n_items)} 条` : "本机资料库的全部"}</small>`,
-      list: `${chips.length ? `<p class="chips">${chips.join("")}<a class="more" href="${hubHref(Object.assign(Object.fromEntries(HFACETS.map((f) => [f.k, ""])), { about: "", since: "", until: "" }))}">全部清除</a></p>` : ""}${list}` };
+    return { head, facets: v.facets ? HFACETS.slice(0, 7).map(facet).join("") : HUB_COUNTING, facets2: v.facets ? HFACETS.slice(7).map(facet).join("") : "", nPicked: chips.length,
+      n: v.key === null ? "正在读取" : `${fmt(v.total)} 条<small>${v.total < HUB.meta.n_items ? `共 ${fmt(HUB.meta.n_items)} 条` : "本机资料库的全部"}</small>`,
+      chips: chips.length ? `<p class="chips">${chips.join("")}<a class="more" href="${hubHref(Object.assign(Object.fromEntries(HFACETS.map((f) => [f.k, ""])), { about: "", since: "", until: "" }))}">全部清除</a></p>` : "", list };
   }
+  const HUB_COUNTING = `<p class="note">正在数每一组有多少条</p>`;
   const facetsLabel = (n) => `筛选${n ? `，已选 ${n} 项` : ""}`;
   function hubItemsView(st) {
-    const key = hubKey(st), fresh = !!HV && HV.key === key;
-    if (!fresh) hubLoad(st, key);
+    const key = hubKey(st), listOk = !!HV && HV.key === key, facOk = !!HV && HV.fkey === key;
+    if (!(listOk && facOk) && hubAsk !== key) hubLoad(st, key);
     const p = HV ? hubParts(st, HV) : null;  // what was on screen stays, dimmed, until the answer is in
     // the two dates are drawn here and left alone when an answer is painted, so a date being typed is never replaced
     const dates = `<section class="fct" data-facet="time"><h3 class="fct-h"><span>发布时间</span><a id="libDatesClear" href="${hubHref({ since: "", until: "" })}"${st.since || st.until ? "" : " hidden"}>清除</a></h3>
       <div class="dates"><label><span>从</span><input class="field" type="date" data-date="since" value="${esc(st.since)}"></label><label><span>到</span><input class="field" type="date" data-date="until" value="${esc(st.until)}"></label></div></section>`;
     return `<div class="lib${facetsOpen ? " f-open" : ""}">
       <div class="lib-side"><button type="button" class="btn facets-toggle" data-act="facets" aria-expanded="${facetsOpen}">${facetsLabel(p ? p.nPicked : 0)}</button>
-        <div class="facets" data-block="library.facets" aria-label="筛选"><div id="libFacets">${p ? p.facets : ""}</div>${dates}<div id="libFacets2">${p ? p.facets2 : ""}</div></div></div>
-      <div class="res" id="libRes" data-block="library.results" aria-busy="${!fresh}">
+        <div class="facets" id="libSide" data-block="library.facets" aria-label="筛选" aria-busy="${!facOk}"><div id="libFacets">${p ? p.facets : HUB_COUNTING}</div>${dates}<div id="libFacets2">${p ? p.facets2 : ""}</div></div></div>
+      <div class="res" id="libRes" data-block="library.results" aria-busy="${!listOk}">
         <div id="libHead">${p ? p.head : ""}</div>
         <div class="res-head"><span class="res-n num" id="libN">${p ? p.n : "正在读取"}</span><span class="res-tools"><input class="field" type="search" id="libq" value="${esc(st.text)}" placeholder="搜全文" aria-label="在资料库里搜全文"></span></div>
+        <div id="libChips">${p ? p.chips : ""}</div>
         <div id="libList">${p ? p.list : ""}</div>
       </div></div>`;
   }
-  // the answer is in: put it where the list is, and leave the search box and the reader's place alone
-  function hubPaint() {
+  // an answer is in: put it where it belongs, and leave the search box, the dates and the reader's place alone.
+  // `part` says which answer ("list" or "facets"); without it everything that is current is drawn again.
+  function hubPaint(part) {
     if (!HUB.on || S.v !== "people" || S.id || !HV) return;
-    const st = hubState();
-    if (st.view !== "items" || HV.key !== hubKey(st)) return;
+    const st = hubState(), key = hubKey(st), listOk = HV.key === key, facOk = HV.fkey === key;
+    if (st.view !== "items" || !(listOk || facOk)) return;
     const p = hubParts(st, HV), put = (id, html) => { const el = $(id); if (el) el.innerHTML = html; };
     const act = document.activeElement, fk = act && view.contains(act) ? act.dataset.fk || "" : "";
-    put("#libFacets", p.facets); put("#libFacets2", p.facets2); put("#libHead", p.head); put("#libN", p.n); put("#libList", p.list);
-    const res = $("#libRes"), tg = $(".facets-toggle"), dc = $("#libDatesClear");
-    if (res) res.setAttribute("aria-busy", "false");
+    if (facOk && part !== "list") { put("#libFacets", p.facets); put("#libFacets2", p.facets2); }
+    if (listOk && part !== "facets") { put("#libHead", p.head); put("#libN", p.n); put("#libList", p.list); }
+    put("#libChips", p.chips);
+    const side = $("#libSide"), res = $("#libRes"), tg = $(".facets-toggle"), dc = $("#libDatesClear");
+    if (side) side.setAttribute("aria-busy", String(!facOk));
+    if (res) res.setAttribute("aria-busy", String(!listOk));
     if (dc) dc.hidden = !(st.since || st.until);
     if (tg) tg.textContent = facetsLabel(p.nPicked);
-    if (fk) { const el = [...view.querySelectorAll("[data-fk]")].find((x) => x.dataset.fk === fk); if (el) el.focus({ preventScroll: true }); }
+    if (fk) { const el = [...view.querySelectorAll("[data-fk]")].find((x) => x.dataset.fk === fk); if (el && el !== document.activeElement) el.focus({ preventScroll: true }); }
   }
   // the reader typed in the search box or a date: ask again, and keep the box as it is
   function hubApply(change) {
     history.replaceState(null, "", hubHref(change));
     readHash();
-    const st = hubState(), res = $("#libRes");
-    if (res) res.setAttribute("aria-busy", "true");
+    const st = hubState();
+    ["#libRes", "#libSide"].forEach((id) => { const el = $(id); if (el) el.setAttribute("aria-busy", "true"); });
     hubLoad(st, hubKey(st));
     tell();
   }
@@ -1015,7 +1035,7 @@
       HV.items.push(...more.items);
       history.replaceState(null, "", withQ("people", { n: String(HV.items.length) }, [...HKEEP, "n"]));
       readHash();
-      hubPaint();
+      hubPaint("list");
     }, () => { btn.disabled = false; btn.textContent = "没读到，再试一次"; });
   }
   function hubOpenRow(li, open) {

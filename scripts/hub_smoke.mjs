@@ -39,7 +39,8 @@ const shapes = { published_at: [...new Set(items.map((x) => String(x.published_a
 ok('items have the shapes the page reads', shapes.published_at.every((s) => /^9999-99-99T99:99:99Z$/.test(s)) && shapes.parent.every((s) => ['null', 'object'].includes(s)) && shapes.agent_runs.every((s) => ['null', 'list'].includes(s)) && shapes.agent_cites.every((s) => ['null', 'list'].includes(s)), shapes)
 
 // ---- the page
-const browser = await chromium.launch()
+// Playwright's own browser where it is installed, this machine's Chrome otherwise
+const browser = await chromium.launch().catch(() => chromium.launch({ channel: 'chrome' }))
 const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } })
 const p = await ctx.newPage()
 const errs = [], bad = []
