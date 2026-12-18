@@ -272,7 +272,7 @@
     const high = ACTIVE.filter((w) => /高优先/.test(w.group));
     const fresh = ACTIVE.filter((w) => w.added && w.added === RUN_DATE);
     const wRow = (w) => `<li><a href="${hashFor("watch", null, { w: w.k })}" class="t">${esc(wTitle(w))}</a>${wSum(w) ? `<p class="x">${esc(wSum(w))}</p>` : ""}</li>`;
-    const day = RD ? RD.day[shownWriters()[0]] || Object.values(RD.day)[0] : null;
+    const dayBy = RD ? (RD.day[shownWriters()[0]] ? shownWriters()[0] : Object.keys(RD.day)[0]) : null, day = dayBy ? RD.day[dayBy] : null;
     const agentDay = sectionOf((G.journal || {})[RUN_DATE], "最终结论") || sectionOf(idx, /审查结论/);
     const mineO = MINE.o.filter((id) => OI[id] !== undefined).map((id) => O[OI[id]]), mineP = MINE.p.filter((id) => PI[id] !== undefined).map((id) => P[PI[id]]);
     // the people the agent suggests adding; a review note on someone already on the list is not a candidate
@@ -284,7 +284,7 @@
           <dl class="figs"><div><dt${tipAttr(GLOSS.信号)}>信号</dt><dd>${SG.length}</dd></div><div><dt${tipAttr(GLOSS.观察清单)}>值得关注</dt><dd>${ACTIVE.length}</dd></div><div><dt>对象</dt><dd>${O.length}</dd></div><div><dt>研究者</dt><dd>${P.length}</dd></div></dl>
         </section>
         <section class="sec card lead-card">${day
-          ? `<p class="rd-by">Atlas 改写 · 只用 agent 原文里的事实</p><h2 class="sec-h">${esc(str(day.title))}</h2><p class="lead">${esc(str(day.summary))}</p>${str(day.next) ? `<p class="x"><span class="lab">接下来看</span>${esc(day.next)}</p>` : ""}<details class="orig"><summary>agent 原话</summary>${md(agentDay, "")}</details>`
+          ? `<p class="rd-by">Atlas 改写 · ${esc((WRITERS.find((x) => x.id === dayBy) || {}).name || dayBy)} · 只用 agent 原文里的事实</p><h2 class="sec-h">${esc(str(day.title))}</h2><p class="lead">${esc(str(day.summary))}</p>${str(day.next) ? `<p class="x"><span class="lab">接下来看</span>${esc(day.next)}</p>` : ""}<details class="orig"><summary>agent 原话</summary>${md(agentDay, "")}</details>`
           : `<h2 class="sec-h">这一次运行的结论</h2>${md(agentDay, "")}`}</section>
         <section class="sec"><div class="sec-head"><h2 class="sec-h">值得关注 · 高优先</h2><a class="more" href="${hashFor("watch")}">全部 ${ACTIVE.length} 件</a></div>
           <ul class="wlist">${(high.length ? high : ACTIVE.slice(0, 6)).map(wRow).join("")}</ul>

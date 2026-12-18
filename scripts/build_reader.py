@@ -10,7 +10,7 @@ page can link them. A card with a missing or mistyped field is skipped and named
 import glob, json, os, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-WRITERS = {"gemini": "Gemini 4 Neon", "claude": "Claude Opus 5.5"}  # first one is shown by default (user, 12-18: Gemini reads better)
+WRITERS = {"gemini": "Gemini 4 Neon", "kimi-coding": "Kimi Coding Model Pro 1216", "claude": "Claude Opus 5.5"}  # first one present is shown by default (user, 12-18: Gemini reads better; 12-19: write cards with the free Kimi coding model)
 KEYS = ["title", "summary", "terms", "background", "why", "evidence", "could_be_wrong", "next"]
 TEXT = ["title", "summary", "background", "why", "next"]
 
