@@ -87,6 +87,13 @@
   "anthropic-structured-lattice-quantum-cryptanalysis": "app",
   "ai-disclosure-accelerated-pqc-webpki-migration": "eval",
   "expo2-cross-critic-action-selection": "world",
-  "freehand-native-transcript-minimal-harness": "app"
+  "freehand-native-transcript-minimal-harness": "app",
+  "acting-without-knowing-joint-planning-prediction-transfer": "eval",
+  "cellgemma-perturbation-response-virtual-screening": "app",
+  "cohere-transcribe-2-open-weight-asr": "eco",
+  "dex-dagger-compliant-active-leader-glove": "world",
+  "infigrow-progressive-moe-width-depth-growth": "arch",
+  "rubrics-soft-pi-on-policy-self-distillation": "train",
+  "shoal-distributed-async-lean-collaboration": "app"
  }
 }

@@ -311,6 +311,15 @@
    "inside": "刚出现",
    "outside": "未见",
    "read_on": "2026-12-06"
+  },
+  {
+   "num": "41",
+   "object": "dex-dagger-compliant-active-leader-glove",
+   "inside_sha": "e31a1ef1b401",
+   "outside_sha": "3fd6793721bf",
+   "inside": "刚出现",
+   "outside": "未见",
+   "read_on": "2026-12-07"
   }
  ]
 }
