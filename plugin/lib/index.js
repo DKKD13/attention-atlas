@@ -1,0 +1,96 @@
+/**
+ * dsh-atlas: the Atlas research panel inside DeepSeek Harness.
+ *
+ * Host half. It serves the Atlas `web/` folder on exact routes, keeps a small
+ * hub the browser panels long-poll (reload version, queued commands, the last
+ * view a panel reported, run progress), and gives every conversation five
+ * tools: atlas_read, atlas_open, atlas_view, atlas_ui, atlas_run. The browser
+ * half lives in `./client.js`.
+ */
+
+import { watch, mkdirSync, existsSync, writeFileSync } from 'node:fs'
+import { homedir } from 'node:os'
+import { dirname, join, resolve } from 'node:path'
+import { fileURLToPath } from 'node:url'
+import { defineTool } from '@deepseek-ai/dsh-tools'
+import { AtlasData } from './data.js'
+import { Hub } from './hub.js'
+import { registerRoutes } from './http.js'
+import { Runner, progressOf } from './runner.js'
+import { createTools } from './tools.js'
+
+export const name = 'dsh-atlas'
+export const inject = ['tools', 'connection']
+
+const PLUGIN_DIR = resolve(dirname(fileURLToPath(import.meta.url)), '..')
+
+/**
+ * @param {import('@deepseek-ai/cordis').Context} ctx
+ * @param {{ webDir?: string, dataDir?: string, overlayFile?: string, runCommand?: string[] | 'fake', runCwd?: string, runEnv?: Record<string,string>, refreshCommand?: string[], refreshCwd?: string }} [config]
+ */
+export function apply(ctx, config = {}) {
+  const home = process.env.DSH_HOME?.trim() || join(homedir(), '.dsh')
+  const webDir = resolve(PLUGIN_DIR, config.webDir || '../web')
+  const dataDir = resolve(config.dataDir || join(home, 'dsh-atlas'))
+  const overlayFile = resolve(PLUGIN_DIR, config.overlayFile || 'ui/overlay.css')
+  const panelCssFile = resolve(PLUGIN_DIR, 'ui/panel.css')
+  mkdirSync(dataDir, { recursive: true })
+  mkdirSync(dirname(overlayFile), { recursive: true })
+  if (!existsSync(overlayFile)) writeFileSync(overlayFile, '')
+
+  const hub = new Hub()
+  const data = new AtlasData(join(webDir, 'data'))
+  const fake = config.runCommand === 'fake'
+  const runCommand = fake ? [process.execPath, join(PLUGIN_DIR, 'dev/fake-run.mjs')] : config.runCommand
+  const runner = new Runner({
+    command: runCommand,
+    cwd: config.runCwd ? resolve(config.runCwd) : undefined,
+    allowStart: fake,  // a real launcher's start and stop are not enabled yet
+    refreshCommand: config.refreshCommand,
+    refreshCwd: config.refreshCwd ? resolve(config.refreshCwd) : undefined,
+    env: fake ? { ATLAS_WEB_DIR: webDir, ATLAS_RUN_DIR: join(dataDir, 'runs'), ...(config.runEnv ?? {}) } : (config.runEnv ?? {}),
+    onStatus: s => hub.setRun(publicRun(s, runner.quota)),
+    onFinish: () => hub.bumpVersion('run'),
+    onNotice: text => hub.say(text),
+  })
+  mkdirSync(join(dataDir, 'runs'), { recursive: true })
+  // pick up a run that was already going when the host started (a real launcher is only asked for status)
+  if (runCommand) runner.poll()
+
+  for (const definition of createTools({ defineTool, data, hub, runner, webDir, overlayFile, panelCssFile })) {
+    ctx.effect(() => ctx.tools.register(definition), `dsh-atlas: tool ${definition.name}`)
+  }
+
+  ctx.effect(() => {
+    const routes = registerRoutes(ctx, { hub, runner, webDir, overlayFile, panelCssFile, logger: console })
+    // Any change under webDir, the overlay or the panel chrome reloads the panels.
+    let timer
+    const changed = (why) => {
+      clearTimeout(timer)
+      timer = setTimeout(() => { routes.sync(); hub.bumpVersion(why) }, 250)
+    }
+    const watchers = []
+    const watchDir = (dir, why) => {
+      try { watchers.push(watch(dir, { recursive: true }, () => changed(why))) } catch (error) { console.warn(`dsh-atlas: cannot watch ${dir}: ${error?.message ?? error}`) }
+    }
+    watchDir(webDir, 'web')
+    watchDir(dirname(overlayFile), 'ui')
+    return async () => {
+      clearTimeout(timer)
+      for (const w of watchers) w.close()
+      runner.dispose()
+      await routes.dispose()
+    }
+  }, 'dsh-atlas: routes')
+}
+
+/** What the panel strip needs, from the launcher's status. */
+function publicRun(s, quota = {}) {
+  if (!s?.label) return null
+  return {
+    id: s.label, state: s.phase, pct: progressOf(s), step: s.last_event ?? null,
+    agents: s.agents_seen ? `${s.agents_done ?? 0}/${s.agents_seen}` : null,
+    model: s.model ?? null, quota: quota[s.model] ?? null, date: s.date ?? null,
+    startedAt: Date.parse(s.started) || null, endedAt: Date.parse(s.ended) || null, error: s.error ?? null,
+  }
+}
