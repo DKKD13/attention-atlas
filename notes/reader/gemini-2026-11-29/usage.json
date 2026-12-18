@@ -1,0 +1,29 @@
+{
+ "1": {
+  "ok": true,
+  "seconds": 129.3,
+  "location": "global",
+  "prompt_tokens": 4456,
+  "output_tokens": 1581,
+  "thinking_tokens": 10252,
+  "model_version": "gemini-4-neon"
+ },
+ "2": {
+  "ok": true,
+  "seconds": 127.2,
+  "location": "global",
+  "prompt_tokens": 4481,
+  "output_tokens": 1507,
+  "thinking_tokens": 9959,
+  "model_version": "gemini-4-neon"
+ },
+ "3": {
+  "ok": true,
+  "seconds": 90.9,
+  "location": "global",
+  "prompt_tokens": 3296,
+  "output_tokens": 1455,
+  "thinking_tokens": 6471,
+  "model_version": "gemini-4-neon"
+ }
+}
