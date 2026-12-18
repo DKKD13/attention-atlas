@@ -84,6 +84,7 @@ HUB_ATLAS_WEB=<这个仓库>/web python3 server/hub.py     # 在 researcher-hub 
 - 切换之后：逐条看正文、搜全文、按研究者、来源、类型、发在哪里、发布时间、agent 读过或引用过筛选；每位研究者有「agent 的记录 / 本人发的 / 报道与访谈」三个页签；「按来源看」列出名单上所有人和所有来源。
 - 地址多出这些筛选：`person` `about`（写的是谁）`channel` `agent`（`read` `unread` `cited`）`group` `region` `status` `since` `until` `q`，例如 `#v=library&person=<id>&agent=read`。人可以写资料库的 id、这里人物页的 id 或名字，来源可以写名字。
 - 资料库的内容按需读取，不进这个仓库，也不进发布出去的页面。
+- 检查：`node scripts/hub_smoke.mjs --base http://127.0.0.1:8765`（要有 Playwright；只发读取请求，页面上的每个数都和资料库自己的回答对一遍）。
 
 ## 结构
 
