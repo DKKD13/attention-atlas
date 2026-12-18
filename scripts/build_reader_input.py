@@ -26,8 +26,10 @@ NO_TABLE = "当天 agent 没有写逐项的表；当天的情况见观察项原�
 
 
 def day_rows(md, groups, label):
-    """Item number -> the item's cell in the per-item table the agent wrote on the graph's own day, or None
-    when that day has no such table. The table's heading changes between days ("旧 #1–#31 的 2026-12-02
+    """(item number -> the item's cell in the per-item table the agent wrote on the graph's own day, that column's
+    heading), or (None, "") when that day has no such table. The heading goes to the model with the cell: a cell
+    such as "无新正文。**12-24**" under 「今日边界与锁定复查日」 ends with the next review date, and a model that
+    is not told so writes it as the date the item was last checked. The table's heading changes between days ("旧 #1–#31 的 2026-12-02
     逐项复核", "旧 #1–#39 逐项期限锁定（另加新 #40）"): without a dated 逐项复核 heading it is the per-item table
     inside the day's own block of the watchlist ("# 2026-12-06 当前控制层 …")."""
     numbered = lambda g: [c for c in table_rows(g["body"]) if len(c) >= 3 and c[0].strip().isdigit()]
@@ -36,7 +38,10 @@ def day_rows(md, groups, label):
         heads = [m.start() for m in re.finditer(r"(?m)^# .*$", md) if label in m.group()]
         day_groups = parse_watchlist(md[heads[-1]:])[1] if heads else []
         g = next((x for x in day_groups if "逐项" in x["title"] and "基线" not in x["title"] and numbered(x)), None)
-    return {c[0].strip(): c[2] for c in numbered(g)} if g else None
+    if not g:
+        return None, ""
+    head = [c.strip() for c in next(l for l in g["body"].splitlines() if l.strip().startswith("|")).strip().strip("|").split("|")]
+    return {c[0].strip(): c[2] for c in numbered(g)}, head[2] if len(head) > 2 else ""
 
 
 def section(md, name):
@@ -64,7 +69,9 @@ def main():
     o = ap.parse_args()
     files, label, _ = load(o.src)
     items, groups, _ = parse_watchlist(files.get("watchlist.md", ""))
-    rows, only = day_rows(files.get("watchlist.md", ""), groups, label), wanted(o.items)
+    (rows, head), only = day_rows(files.get("watchlist.md", ""), groups, label), wanted(o.items)
+    run_day = "运行日期：%s。" % label  # what "today" and "so far" mean in the card
+    row_text = lambda cell: "%s当天逐项表里这一栏的表头：%s。这一条的原文：%s" % (run_day, head, cell)
     prev = {i["title"]: [s["path"] for s in i["sources"]]
             for i in (json.load(open(o.prev, encoding="utf-8"))["items"] if o.prev else [])}
     out = []
@@ -82,7 +89,7 @@ def main():
         paths = paths or [p for p in prev.get(it["title"], []) if p in files]
         out.append({"n": n, "group": it["group"], "title": it["title"],
                     "watch_text": "### %d. %s\n%s" % (n, it["title"], it["raw"]),
-                    "status_run_day": NO_TABLE if rows is None else rows.get(str(n)) or NO_ROW,
+                    "status_run_day": run_day + NO_TABLE if rows is None else row_text(rows[str(n)]) if rows.get(str(n)) else run_day + NO_ROW,
                     "sources": [{"path": p, "text": files[p]} for p in paths[:MAX_PAGES]]})
     out.sort(key=lambda i: i["n"])
     note = ("Active watch items of the research agent's watchlist (graph %s), each with its row in that day's "
@@ -91,7 +98,7 @@ def main():
     json.dump({"graph_label": label, "note": note, "items": out}, open(path, "w", encoding="utf-8"),
               ensure_ascii=False, indent=1)
     print("wrote %s: %d items, %d without a row in the day's table, %d without a linked page" % (
-        path, len(out), sum(1 for i in out if i["status_run_day"] in (NO_ROW, NO_TABLE)), sum(1 for i in out if not i["sources"])))
+        path, len(out), sum(1 for i in out if i["status_run_day"].endswith((NO_ROW, NO_TABLE))), sum(1 for i in out if not i["sources"])))
     day = section(files.get("journal/%s.md" % label, ""), "最终结论")
     if day:
         path = os.path.join(ROOT, "notes/reader/input-%s-day.json" % label)

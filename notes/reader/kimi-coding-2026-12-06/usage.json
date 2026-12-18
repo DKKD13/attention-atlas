@@ -1,0 +1,50 @@
+{
+ "35": {
+  "ok": true,
+  "seconds": 245.9,
+  "prompt_tokens": 7858,
+  "output_tokens": 17634,
+  "thinking_tokens": 16037,
+  "model_version": "coding-model-pro-1216"
+ },
+ "36": {
+  "ok": true,
+  "seconds": 186.9,
+  "prompt_tokens": 6018,
+  "output_tokens": 13994,
+  "thinking_tokens": 12602,
+  "model_version": "coding-model-pro-1216"
+ },
+ "37": {
+  "ok": true,
+  "seconds": 293.0,
+  "prompt_tokens": 6429,
+  "output_tokens": 21796,
+  "thinking_tokens": 20227,
+  "model_version": "coding-model-pro-1216"
+ },
+ "38": {
+  "ok": true,
+  "seconds": 166.6,
+  "prompt_tokens": 11871,
+  "output_tokens": 12696,
+  "thinking_tokens": 11103,
+  "model_version": "coding-model-pro-1216"
+ },
+ "39": {
+  "ok": true,
+  "seconds": 200.2,
+  "prompt_tokens": 6286,
+  "output_tokens": 15557,
+  "thinking_tokens": 13987,
+  "model_version": "coding-model-pro-1216"
+ },
+ "40": {
+  "ok": true,
+  "seconds": 197.9,
+  "prompt_tokens": 8319,
+  "output_tokens": 15891,
+  "thinking_tokens": 14333,
+  "model_version": "coding-model-pro-1216"
+ }
+}
