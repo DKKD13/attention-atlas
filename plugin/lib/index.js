@@ -16,7 +16,7 @@ import { defineTool } from '@deepseek-ai/dsh-tools'
 import { AtlasData } from './data.js'
 import { Hub } from './hub.js'
 import { registerRoutes } from './http.js'
-import { Runner, progressOf } from './runner.js'
+import { Runner } from './runner.js'
 import { createTools } from './tools.js'
 
 export const name = 'dsh-atlas'
@@ -26,7 +26,7 @@ const PLUGIN_DIR = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 
 /**
  * @param {import('@deepseek-ai/cordis').Context} ctx
- * @param {{ webDir?: string, dataDir?: string, overlayFile?: string, runCommand?: string[] | 'fake', runCwd?: string, runEnv?: Record<string,string>, refreshCommand?: string[], refreshCwd?: string }} [config]
+ * @param {{ webDir?: string, dataDir?: string, overlayFile?: string, runCommand?: string[] | 'fake', runCwd?: string, runEnv?: Record<string,string>, allowStart?: boolean, refreshCommand?: string[], refreshCwd?: string }} [config]
  */
 export function apply(ctx, config = {}) {
   const home = process.env.DSH_HOME?.trim() || join(homedir(), '.dsh')
@@ -45,13 +45,15 @@ export function apply(ctx, config = {}) {
   const runner = new Runner({
     command: runCommand,
     cwd: config.runCwd ? resolve(config.runCwd) : undefined,
-    allowStart: fake,  // a real launcher's start and stop are not enabled yet
+    // starting and stopping: always for the fake launcher; for a real one only when the profile says allowStart: true
+    allowStart: fake || config.allowStart === true,
     refreshCommand: config.refreshCommand,
     refreshCwd: config.refreshCwd ? resolve(config.refreshCwd) : undefined,
     env: fake ? { ATLAS_WEB_DIR: webDir, ATLAS_RUN_DIR: join(dataDir, 'runs'), ...(config.runEnv ?? {}) } : (config.runEnv ?? {}),
     onStatus: s => hub.setRun(publicRun(s, runner.quota)),
     onFinish: () => hub.bumpVersion('run'),
     onNotice: text => hub.say(text),
+    onPlan: plan => hub.setPlan(plan),
   })
   mkdirSync(join(dataDir, 'runs'), { recursive: true })
   // pick up a run that was already going when the host started (a real launcher is only asked for status)
@@ -84,13 +86,13 @@ export function apply(ctx, config = {}) {
   }, 'dsh-atlas: routes')
 }
 
-/** What the panel strip needs, from the launcher's status. */
+/** What the panel strip needs, from one run of the launcher's status. */
 function publicRun(s, quota = {}) {
   if (!s?.label) return null
   return {
-    id: s.label, state: s.phase, pct: progressOf(s), step: s.last_event ?? null,
-    agents: s.agents_seen ? `${s.agents_done ?? 0}/${s.agents_seen}` : null,
-    model: s.model ?? null, quota: quota[s.model] ?? null, date: s.date ?? null,
-    startedAt: Date.parse(s.started) || null, endedAt: Date.parse(s.ended) || null, error: s.error ?? null,
+    id: s.label, state: s.phase, step: s.last_event ?? null,
+    agentsSeen: s.agents_seen ?? null, agentsDone: s.agents_done ?? null,
+    model: s.model ?? null, quota: quota[s.model] ?? null, date: s.date ?? null, graphOk: s.start_graph_ok ?? null,
+    startedAt: Date.parse(s.started) || null, endedAt: Date.parse(s.ended) || null, error: s.error ?? null, reason: s.reason ?? null,
   }
 }

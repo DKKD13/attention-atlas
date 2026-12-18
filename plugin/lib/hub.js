@@ -8,20 +8,31 @@
 const ADDRESS = /^[A-Za-z0-9][A-Za-z0-9_-]*$/
 const HASH_QUERY = /^v=[a-z]+(&[A-Za-z0-9_-]+=[^&#\s]*)*$/
 
-/** Normalise what an agent passes as an address: `#signal-13`, `signal-13`, `v=people&f=outside`. */
+/** Normalise what an agent passes as an address: `#signal-13`, `signal-13`, `v=library&layer=outside&role=投资分析`. */
 export function normalizeAddress(raw) {
   const a = String(raw ?? '').trim().replace(/^#/, '')
   if (ADDRESS.test(a)) return a
   if (HASH_QUERY.test(a)) {
     try { decodeURIComponent(a) } catch { return undefined }
-    // the page's own view names are internal; accept the plain names agents see in addresses
-    return a.replace(/^v=([a-z]+)/, (m, v) => `v=${VIEW_NAMES[v] ?? v}`)
+    return a
   }
   return undefined
 }
 
-/** Plain address names → the page's internal view names (web/app.js PLAIN, reversed). */
-const VIEW_NAMES = { signals: 'watch', signal: 'watch', topics: 'objects', topic: 'objects', library: 'people', runs: 'log' }
+const VIEW = /^[a-z]+$/
+const FILTER_KEY = /^[A-Za-z]+$/
+/** Filters for Atlas.filter: {key: value | [values]}; values are strings without & # or line breaks. */
+export function normalizeFilters(raw) {
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return undefined
+  const out = {}
+  for (const [k, v] of Object.entries(raw)) {
+    if (!FILTER_KEY.test(k)) return undefined
+    const vals = (Array.isArray(v) ? v : String(v ?? '').split(',')).map(x => String(x).trim()).filter(Boolean)
+    if (vals.some(x => /[&#\n]/.test(x))) return undefined
+    if (vals.length) out[k] = vals
+  }
+  return out
+}
 
 export const LAYOUTS = ['side', 'full']
 
@@ -66,10 +77,19 @@ export class Hub {
     return c
   }
 
-  open(address) {
+  /** Move the reader's page; `note` is shown on the page with 「回到之前」. */
+  open(address, note) {
     const a = normalizeAddress(address)
-    if (a === undefined) throw new Error(`地址不对：${address}。用 signal-13、topic-jepa、library-outside、overview 这样的名字，或 v=people&f=outside 这样的写法`)
-    return this.command({ kind: 'open', address: a })
+    if (a === undefined) throw new Error(`地址不对：${address}。用 signal-13、topic-jepa、library、overview 这样的名字，或 v=library&layer=outside&role=投资分析 这样的写法`)
+    return this.command({ kind: 'open', address: a, note: note ? String(note).slice(0, 120) : null })
+  }
+
+  /** Set a view's filters on the page (Atlas.filter). */
+  filter(view, filters, note) {
+    if (!VIEW.test(String(view ?? ''))) throw new Error(`页面名不对：${view}`)
+    const f = normalizeFilters(filters)
+    if (f === undefined) throw new Error('筛选条件要写成 {键: 值或值的列表}，值里不能有 & 或 #')
+    return this.command({ kind: 'filter', view, filters: f, note: note ? String(note).slice(0, 120) : null })
   }
 
   setLayout(layout) {
@@ -103,12 +123,20 @@ export class Hub {
 
   setView(state, panel) {
     if (!state || typeof state !== 'object') return
-    this.view = { state: { view: state.view ?? null, item: state.item ?? null, run: state.run ?? null, hash: state.hash ?? null }, panel: panel ?? null, at: this.now() }
+    const filters = state.filters && typeof state.filters === 'object' ? JSON.parse(JSON.stringify(state.filters)) : {}
+    const blocks = Array.isArray(state.blocks) ? state.blocks.map(String).slice(0, 200) : (this.view?.state.blocks ?? null)
+    this.view = { state: { view: state.view ?? null, item: state.item ?? null, run: state.run ?? null, hash: state.hash ?? null, filters, blocks }, panel: panel ?? null, at: this.now() }
     this.changed()
   }
 
   setRun(run) {
     this.run = run
+    this.changed()
+  }
+
+  /** The run plan waiting for the owner's 「确认启动」 click in the panel (no secret in it: the token stays on the host). */
+  setPlan(plan) {
+    this.plan = plan
     this.changed()
   }
 
@@ -135,7 +163,7 @@ export class Hub {
     return {
       rev: this.rev, version: this.version, layout: this.layout,
       commands: this.commands.filter(c => c.id > since),
-      lastCommand: this.seq, view: this.view, run: this.run, notice: this.notice, calls: this.calls,
+      lastCommand: this.seq, view: this.view, run: this.run, plan: this.plan ?? null, notice: this.notice, calls: this.calls,
     }
   }
 

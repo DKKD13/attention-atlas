@@ -3,19 +3,25 @@
 // team's launcher, for testing the run flow without a model.
 //
 //   list
-//   start --date D --model M --from <line> [--dry-run]
+//   start --date D [--model M] [--from <line>] [--dry-run] [--rerun]
 //   status [--label L]
 //   stop --label L
+//   export --label L
+//   audit [--line L]
 //
-// Each call prints exactly one line of JSON whose first field is `ok`. A refusal
-// is {ok:false, error, detail}. Days come from web/data/runs.js; the main line
-// 「主线」 holds an end-of-day snapshot for every day there. A started run
-// replays that day's numbers from runs.js over ATLAS_FAKE_SECONDS (default 40 s)
-// and, when done, adds that day's snapshot to its own line. It calls no model,
-// reads only web/data/runs.js, and never touches a research-agent folder.
+// Each call prints exactly one line of JSON whose first field is `ok`; a
+// refusal is {ok:false, error, detail, ...}. Days come from web/data/runs.js;
+// the line 「主线」 has an end-of-day snapshot for every day there. A started
+// run replays that day's numbers from runs.js over ATLAS_FAKE_SECONDS (default
+// 40 s) and, when done, adds that day's snapshot to its own line. It calls no
+// model, reads only web/data/runs.js, and never touches a research-agent folder.
 // State: $ATLAS_RUN_DIR/fake-launcher.json.
+//
+// Test switches: ATLAS_FAKE_BAD_GRAPH=1 makes a run report start_graph_ok:false;
+// ATLAS_FAKE_GRAPH_NULL=1 leaves it null; ATLAS_FAKE_FAIL=<error> refuses every start with that error.
 
 import { spawn } from 'node:child_process'
+import { createHash } from 'node:crypto'
 import { mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -35,17 +41,20 @@ const MODELS = [
   { model: 'deepseek-v4.1-flash-1214', quota: '公司免费端点', default: false },
   { model: 'kimi-for-coding-highspeed', quota: '主人套餐额度，5 小时上限', default: false },
 ]
+const DEFAULT = MODELS.find(m => m.default).model
 
 const out = o => { process.stdout.write(JSON.stringify(o) + '\n') }
 const refuse = (error, detail, extra = {}) => { out({ ok: false, error, detail, ...extra }); process.exit(0) }
-const iso = () => new Date().toISOString()
+const iso = () => new Date().toISOString().replace(/\.\d+Z$/, 'Z')
 const prevDay = d => new Date(Date.parse(d + 'T00:00:00Z') - 864e5).toISOString().slice(0, 10)
+const digest = s => createHash('sha256').update(s).digest('hex').slice(0, 12)
 
 function args(argv) {
   const a = { _: [] }
   for (let i = 0; i < argv.length; i++) {
     const x = argv[i]
     if (x === '--dry-run') a.dryRun = true
+    else if (x === '--rerun') a.rerun = true
     else if (x.startsWith('--')) a[x.slice(2)] = argv[++i]
     else a._.push(x)
   }
@@ -71,7 +80,7 @@ function settle(s) {
   let changed = false
   for (const r of s.runs) {
     const young = Date.now() - Date.parse(r.started) < 5000  // the worker may not have written its pid yet
-    if (r.phase === 'running' && !young && !(r.pid && alive(r.pid))) { Object.assign(r, { phase: 'failed', ended: iso(), error: '后台进程不在了' }); changed = true }
+    if (r.phase === 'running' && !young && !(r.pid && alive(r.pid))) { Object.assign(r, { phase: 'failed', ended: iso(), error: 'worker_gone', reason: '后台进程不在了' }); changed = true }
   }
   if (changed) save(s)
   return s
@@ -86,12 +95,8 @@ function lines(s, all) {
   return [main, ...launched]
 }
 
-const status = r => ({
-  ok: true, label: r.label, phase: r.phase, date: r.date, model: r.model, started: r.started, ended: r.ended ?? null,
-  agents_done: r.agents_done ?? 0, agents_seen: r.agents_seen ?? 0, calls: r.calls ?? 0, prompt_tokens: r.prompt_tokens ?? 0,
-  minutes: r.minutes ?? 0, last_event: r.last_event ?? null, signals: r.signals ?? 0, error: r.error ?? null,
-  stop_file: r.stop_file, last_log_line: r.last_log_line ?? null, result: r.result ?? null,
-})
+const KEYS = ['label', 'phase', 'date', 'model', 'started', 'ended', 'agents_done', 'agents_seen', 'calls', 'prompt_tokens', 'minutes', 'last_event', 'signals', 'start_graph_ok', 'error', 'reason', 'stop_file', 'last_log_line', 'result']
+const statusOf = r => Object.fromEntries(KEYS.map(k => [k, r[k] ?? null]))
 
 const a = args(process.argv.slice(2))
 const cmd = a._[0]
@@ -105,25 +110,32 @@ if (cmd === 'list') {
     launch_runs: s.runs.map(r => ({ label: r.label, date: r.date, model: r.model, running: r.phase === 'running' })),
   })
 } else if (cmd === 'start') {
+  if (!a.date) refuse('bad_arguments', '缺 --date')
+  if (process.env.ATLAS_FAKE_FAIL) refuse(process.env.ATLAS_FAKE_FAIL, `（假启动器模拟）${process.env.ATLAS_FAKE_FAIL}`)
   const all = days(), s = settle(load())
   const day = all.find(d => d.date === a.date)
-  if (!day) refuse('no_inbox', `${a.date ?? '（没给 --date）'} 没有收件箱`, { latest_day: all.at(-1)?.date ?? null })
-  const m = MODELS.find(x => x.model === a.model)
-  if (!m) refuse('model_not_allowed', `模型 ${a.model ?? '（没给 --model）'} 不在允许名单里`)
-  const from = lines(s, all).find(l => l.label === a.from)
-  if (!from) refuse('no_such_line', `没有 ${a.from ?? '（没给 --from）'} 这条线`)
+  if (!day) refuse('no_inbox', `${a.date} 没有收件箱`, { latest_day: all.at(-1)?.date ?? null })
+  const model = a.model || DEFAULT
+  const m = MODELS.find(x => x.model === model)
+  if (!m) refuse('model_not_allowed', `模型 ${model} 不在允许名单里`)
+  const fromLabel = a.from || MAIN
+  const from = lines(s, all).find(l => l.label === fromLabel)
+  if (!from) refuse('no_such_line', `没有 ${fromLabel} 这条线`)
   const need = prevDay(a.date)
   if (!from.snapshots.includes(need)) refuse('no_start_graph', `${from.label} 没有 ${need} 的日终快照，不能从它开始跑 ${a.date}`)
-  const label = `launch-${a.date}-${m.model}`
-  if (s.runs.some(r => r.label === label)) refuse('label_exists', `${label} 已经存在`)
+  const base = `launch-${a.date}-${m.model}`
+  const taken = s.runs.filter(r => r.label === base || r.label.startsWith(base + '-r')).length
+  if (taken && !a.rerun) refuse('label_exists', `${base} 已经存在`, { rerun_label: `${base}-r${taken + 1}` })
+  const label = taken ? `${base}-r${taken + 1}` : base
   const busy = s.runs.find(r => r.phase === 'running')
-  if (busy) refuse('already_running', `已有运行在跑：${busy.label}`)
-  const plan = { ok: true, label, date: a.date, model: m.model, quota: m.quota, from: { line: from.label, snapshot: need, files: 3 }, workspace: `(fake)/${label}`, would_run: `fake replay of ${a.date} from ${from.label}@${need}` }
-  if (a.dryRun) { out(plan); process.exit(0) }
-  const run = {
-    label, date: a.date, model: m.model, phase: 'running', started: iso(), agents_seen: AGENTS, agents_done: 0, calls: 0, prompt_tokens: 0, minutes: 0,
-    stop_file: join(DIR, `${label}.stop`), last_event: '排队', signals: 0,
+  if (busy) refuse('already_running', `已有运行在跑：${busy.label}`, { label: busy.label })
+  const warnings = m.model === 'deepseek-v4.1-flash-1214' ? ['同一个免费端点上的其他运行线会变慢'] : []
+  const snap = { line: from.label, snapshot: need, digest: digest(`${from.label}@${need}`) }
+  if (a.dryRun) {
+    out({ ok: true, dry_run: true, label, date: a.date, model: m.model, quota: m.quota, rerun: !!a.rerun, from: { ...snap, files: 3 }, workspace: `(fake)/${label}`, would_run: `fake replay of ${a.date} from ${from.label}@${need}`, warnings })
+    process.exit(0)
   }
+  const run = { label, phase: 'running', date: a.date, model: m.model, started: iso(), agents_seen: 0, calls: 0, prompt_tokens: 0, last_event: '排队', start_graph_ok: null, stop_file: join(DIR, `${label}.stop`) }
   s.runs.push(run)
   save(s)
   const child = spawn(process.execPath, [SELF, '_work', '--label', label], { detached: true, stdio: 'ignore', env: process.env })
@@ -131,24 +143,38 @@ if (cmd === 'list') {
   run.pid = child.pid
   save(s)
   out({
-    ...plan, graph_files: 3, state_file: STATE, lock: join(DIR, 'fake.lock'), stop_file: run.stop_file,
+    ok: true, label, date: a.date, model: m.model, quota: m.quota, parallel: 2, rerun: !!a.rerun, from: { ...snap, graph_files: 3 },
+    workspace: `(fake)/${label}`, state_file: STATE, lock: join(DIR, 'fake.lock'), stop_file: run.stop_file,
     logs: { line: join(DIR, `${label}.line.log`), day: join(DIR, `${label}.day.log`), graph_check: join(DIR, `${label}.check.log`) },
-    result: join(DIR, `${label}.record.json`), pid: child.pid, parallel: 2,
+    result: join(DIR, `${label}.record.json`), pid: child.pid, warnings,
   })
 } else if (cmd === 'status') {
   const s = settle(load())
-  const r = a.label ? s.runs.find(x => x.label === a.label) : (s.runs.find(x => x.phase === 'running') ?? s.runs.at(-1))
-  if (!r) a.label ? refuse('no_such_line', `没有 ${a.label} 这次运行`) : out({ ok: true, label: null, phase: null })
-  else out(status(r))
+  const runs = (a.label ? s.runs.filter(x => x.label === a.label) : s.runs).map(statusOf)
+  out({ ok: true, runs })
 } else if (cmd === 'stop') {
+  if (!a.label) refuse('bad_arguments', '缺 --label')
   const s = load()
   const r = s.runs.find(x => x.label === a.label)
-  if (!r) refuse('no_such_line', `没有 ${a.label ?? '（没给 --label）'} 这次运行`)
-  const killed = r.phase === 'running' && !!r.pid && alive(r.pid)
+  if (!r) refuse('no_such_label', `没有 ${a.label} 这次运行`)
+  if (r.phase !== 'running') { out({ ok: true, killed: false, already: r.phase, status: statusOf(r) }); process.exit(0) }
+  const killed = !!r.pid && alive(r.pid)
   if (killed) { try { process.kill(r.pid) } catch { /* gone */ } }
-  if (r.phase === 'running') Object.assign(r, { phase: 'stopped', ended: iso(), last_event: '主人停止' })
+  Object.assign(r, { phase: 'stopped', ended: iso(), last_event: '主人停止', reason: 'stopped_by_owner' })
   save(s)
-  out({ ok: true, killed, kept: [r.label], status: status(r) })
+  out({ ok: true, label: r.label, killed, exited: true, kept: [r.stop_file], status: statusOf(r) })
+} else if (cmd === 'export') {
+  if (!a.label) refuse('bad_arguments', '缺 --label')
+  const r = load().runs.find(x => x.label === a.label)
+  if (!r) refuse('no_such_run', `没有 ${a.label} 这次运行`)
+  if (r.phase !== 'done') refuse('not_done', `${a.label} 还没跑完（${r.phase}）`)
+  if (r.start_graph_ok === false) refuse('invalid_start', `${a.label} 的起始图谱不对，这次运行作废`)
+  out({ ok: true, label: r.label, date: r.date, files: [{ path: join(DIR, `${r.label}.export.json`), bytes: 0 }], page_untouched: true })
+} else if (cmd === 'audit') {
+  const s = settle(load()), all = days()
+  const ls = lines(s, all).filter(l => !a.line || l.label === a.line)
+  if (a.line && !ls.length) refuse('no_such_line', `没有 ${a.line} 这条线`)
+  out({ ok: true, lines: ls.map(l => ({ label: l.label, snapshots: l.snapshots.length, last_day: l.last_day, problems: [] })) })
 } else if (cmd === '_work') {
   const s0 = load()
   const run = s0.runs.find(r => r.label === a.label)
@@ -166,14 +192,15 @@ if (cmd === 'list') {
     Object.assign(x, patch, { pid: process.pid })  // the worker owns its pid; the launcher's own write may race this one
     save(s)
   }
+  const graphOk = process.env.ATLAS_FAKE_BAD_GRAPH ? false : process.env.ATLAS_FAKE_GRAPH_NULL ? null : true
   const t0 = Date.now()
   for (let i = 0; i < events.length; i++) {
     await new Promise(res => setTimeout(res, (SECONDS * 1000) / events.length))
-    update({ agents_done: i + 1, last_event: events[i], last_log_line: `[fake] ${events[i]}`, calls: (i + 1) * 40, prompt_tokens: (i + 1) * 2_500_000, minutes: Math.round((Date.now() - t0) / 600) / 100 })
+    update({ agents_seen: Math.min(AGENTS, i + 2), last_event: events[i], last_log_line: `[fake] ${events[i]}`, calls: (i + 1) * 40, prompt_tokens: (i + 1) * 2_500_000, start_graph_ok: graphOk })
   }
   const result = join(DIR, `${a.label}.record.json`)
   writeFileSync(result, JSON.stringify({ label: a.label, fake: true, replay_of: day.date, model: run.model, read: r.read, layers: ly, signals: r.signals ?? 0, finished: iso() }, null, 2))
-  update({ phase: 'done', ended: iso(), signals: r.signals ?? 0, result, last_event: `完成：读入 ${r.read} 条` })
+  update({ phase: 'done', ended: iso(), agents_done: AGENTS, agents_seen: AGENTS, minutes: Math.round((Date.now() - t0) / 600) / 100, signals: r.signals ?? 0, result, last_event: `完成：读入 ${r.read} 条` })
 } else {
-  refuse('bad_args', '用法：list | start --date D --model M --from <line> [--dry-run] | status [--label L] | stop --label L')
+  refuse('bad_arguments', '用法：list | start --date D [--model M] [--from <line>] [--dry-run] [--rerun] | status [--label L] | stop --label L | export --label L | audit [--line L]')
 }

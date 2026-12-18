@@ -44,15 +44,24 @@ export function fixtureWeb() {
       { layer: 'outside', name: 'Stratechery', role: '投资分析', rank: 'A', n: 13, cur: 1, last: '2026-12-07', recent: [{ t: 'AI capex' }] },
       { layer: 'outside', name: '量子位', role: '传话层', rank: 'B', n: 30, cur: 2, last: '2026-12-07', recent: [] },
     ],
-    items: [[0, '2026-12-07T10:00', 2, 'Stratechery', '', '投资分析', 'A', 'article', 'AI capex is rising', 'a:1']],
+  }
+  const libraryItems = {
+    graph_label: '2026-12-07', runs: ['2026-12-06', '2026-12-07'],
+    rows: [
+      [1, '2026-12-07T10:00', 2, 'Stratechery', 'Ben Thompson', '投资分析', 'A', 'article', 'AI capex is rising', 'a:1', 4200],
+      [1, '2026-12-07T11:00', 2, '量子位', '量子位', '传话层', 'B', 'article', 'NVIDIA 新卡', 'a:2', 900],
+      [0, '2026-12-06T09:00', 2, 'Stratechery', 'Ben Thompson', '投资分析', 'S', 'article', 'Nvidia and the moat', 'a:3', 30000],
+      [1, '2026-12-07T08:00', 0, 'x', 'Lucas Beyer', '一手研究', '按人定', 'tweet', 'JEPA thoughts', 'x:1', 120],
+    ],
   }
   writeFileSync(join(web, 'data', 'graph.js'), js('ATLAS_GRAPH', graph))
   writeFileSync(join(web, 'data', 'reader.js'), js('ATLAS_READER', reader))
   writeFileSync(join(web, 'data', 'runs.js'), js('ATLAS_RUNS', runs))
   writeFileSync(join(web, 'data', 'library.js'), js('ATLAS_LIBRARY', library))
+  writeFileSync(join(web, 'data', 'library-items.js'), js('ATLAS_LIBRARY_ITEMS', libraryItems))
   writeFileSync(join(web, 'index.html'), '<!doctype html><html><head><link rel="stylesheet" href="style.css"></head><body></body></html>')
-  writeFileSync(join(web, 'style.css'), ':root {\n  --p-high: #ff4f00; --ink: #0e0f11;\n}\n')
-  writeFileSync(join(web, 'app.js'), '/* app */')
+  writeFileSync(join(web, 'style.css'), ':root {\n  --mark: #ff4f00; --mark-ink: #d94300; --ink: #0e0f11;\n}\n[data-theme="dark"] { --mark: #ff6a26; }\n')
+  writeFileSync(join(web, 'app.js'), '/* app */ const a = `<div data-block="overview.lead">`; const b = `<section data-block="library.sources.${k}">`;')
   return web
 }
 

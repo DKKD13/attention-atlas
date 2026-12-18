@@ -13,7 +13,7 @@
 import { readFileSync, statSync } from 'node:fs'
 import { join } from 'node:path'
 
-export const FILES = { graph: 'graph.js', reader: 'reader.js', runs: 'runs.js', library: 'library.js' }
+export const FILES = { graph: 'graph.js', reader: 'reader.js', runs: 'runs.js', library: 'library.js', libraryItems: 'library-items.js' }
 export const LAYERS = [['researchers', '研究者'], ['field', '研究圈'], ['outside', '外部']]
 export const PRIORITIES = [['high', '高优先'], ['mid', '中优先'], ['other', '其他']]
 const INSIDE = ['刚出现', '扩散中', '已成默认', '退潮']
@@ -39,7 +39,7 @@ const PRI_AT = [
 ]
 
 /** Build the panel's view of the data: the same signals, priorities and stages it shows. */
-export function deriveModel({ graph, reader, runs, library }) {
+export function deriveModel({ graph, reader, runs, library, libraryItems }) {
   if (!graph) throw new Error('graph.js 没有载入')
   const O = graph.objects ?? [], WL = graph.watchlist ?? [], SG = graph.signals ?? []
   const OI = Object.fromEntries(O.map((o, i) => [o.id, i]))
@@ -73,7 +73,8 @@ export function deriveModel({ graph, reader, runs, library }) {
   const dayAll = RD?.day ?? null
   const day = dayAll ? writers.map(id => dayAll[id]).find(Boolean) ?? Object.values(dayAll)[0] ?? null : null
   const lib = library && library.graph_label === graph.label ? library : null
-  return { label: graph.label, objects: O, OI, signals, formal, run, runs: runList, day, library: lib, people: graph.people ?? [] }
+  const items = libraryItems && libraryItems.graph_label === graph.label ? libraryRows(libraryItems, lib) : null
+  return { label: graph.label, objects: O, OI, signals, formal, run, runs: runList, day, library: lib, items, people: graph.people ?? [] }
 }
 
 /** Atlas data from one folder, cached by file mtime and size. */
@@ -200,26 +201,63 @@ export function topic(m, id) {
   ].filter(Boolean).join('\n')
 }
 
-export function library(m, { layer, role, rank, text, limit = 20 } = {}) {
-  const L = m.library
-  if (!L) return 'library.js 不是这次运行的（或没有载入），资料库查不到。'
-  const want = layer ? (LAYERS.find(([k, n]) => k === layer || n === layer) ?? [])[0] : undefined
-  if (layer && !want) return `不认识的层 ${layer}，可用 researchers / field / outside（研究者 / 研究圈 / 外部）`
-  const q = String(text ?? '').trim().toLowerCase()
-  const src = L.sources.filter(s => (!want || s.layer === want) && (!role || s.role === role) && (!rank || s.rank === rank)
-    && (!q || (s.name + ' ' + (s.recent ?? []).map(r => r.t).join(' ')).toLowerCase().includes(q)))
+// ------------------------------------------------------------------ library items (web/data/library-items.js), filtered the way the page filters them
+
+const LEN = [['s', 200], ['m', 2000], ['l', 20000], ['xl', Infinity]]
+const cleanSrc = n => String(n || '').replace(/[，,]\s*仅标题）/, '）').replace(/（仅标题）/, '')
+/** The page's facet keys (full names) and what each row has for them. `cited` needs the graph's links and is page-only. */
+export const LIBRARY_FACETS = ['layer', 'role', 'rank', 'kind', 'source', 'run', 'length']
+
+/** Rows as the page builds them: [run, time, layer, via, author, role, rank, kind, title, id, chars]. */
+function libraryRows(L, lib) {
+  const shown = new Map()
+  if (lib) for (const s of lib.sources ?? []) if (s.layer !== 'researchers') shown.set(s.name.toLowerCase(), cleanSrc(s.name))
+  return (L.rows ?? []).map(r => {
+    const layer = LAYERS[r[2]]?.[0] ?? ''
+    const author = r[4] || ''
+    const source = layer === 'researchers' ? author : shown.get(String(r[3] || '').toLowerCase()) || cleanSrc(r[3])
+    const chars = r[10]
+    return {
+      run: L.runs?.[r[0]] ?? '', time: r[1] || '', layer, source, author, role: r[5] || '', rank: r[6] || '', kind: r[7] || '', title: r[8] || '', id: r[9] || '', chars,
+      length: typeof chars === 'number' ? LEN.find(([, top]) => chars <= top)[0] : '',
+      hay: `${r[8] || ''} ${author} ${source}`.toLowerCase(),
+    }
+  })
+}
+
+const list = v => (Array.isArray(v) ? v : String(v ?? '').split(',')).map(x => String(x).trim()).filter(Boolean)
+
+/** Filter library items like the page does: values in one facet are OR, facets are AND, q is every word in title/author/source. */
+export function filterItems(items, f = {}) {
+  const sel = Object.fromEntries(LIBRARY_FACETS.map(k => [k, list(f[k])]))
+  sel.layer = sel.layer.map(v => (LAYERS.find(([k, n]) => k === v || n === v) ?? [v])[0])
+  const words = String(f.q ?? f.text ?? '').toLowerCase().split(/\s+/).filter(Boolean)
+  return items.filter(it => words.every(w => it.hay.includes(w)) && LIBRARY_FACETS.every(k => !sel[k].length || sel[k].includes(it[k])))
+}
+
+export function library(m, args = {}) {
+  const items = m.items
+  if (!items) return 'library-items.js 不是这次运行的（或没有载入），资料库查不到。'
+  const { limit = 15 } = args
+  const rows = filterItems(items, args)
+  const sort = args.sort === 'old' ? (a, b) => a.time.localeCompare(b.time) : args.sort === 'long' ? (a, b) => (b.chars || 0) - (a.chars || 0) : (a, b) => b.time.localeCompare(a.time)
+  rows.sort(sort)
   const layerName = k => (LAYERS.find(l => l[0] === k) ?? [k, k])[1]
-  const lines = [`资料库（${L.runs.length} 次运行）：符合条件的信息源 ${src.length} 个${[want && layerName(want), role, rank && `地位 ${rank}`, q && `含「${text}」`].filter(Boolean).map(x => ' · ' + x).join('')}`]
-  for (const s of src.slice(0, limit)) lines.push(`- ${s.name} · ${layerName(s.layer)} · ${s.role}/${s.rank} · 累计 ${s.n} 条，这次 ${s.cur} 条，最近 ${s.last}`)
-  if (src.length > limit) lines.push(`……还有 ${src.length - limit} 个`)
-  if (q) {
-    const li = LAYERS.findIndex(l => l[0] === want)
-    const items = L.items.filter(it => (li < 0 || it[2] === li) && (!role || it[5] === role) && (!rank || it[6] === rank)
-      && (`${it[3]} ${it[4]} ${it[8]}`).toLowerCase().includes(q)).slice(0, 10)
-    if (items.length) lines.push(`含「${text}」的读入条目（最近 ${items.length} 条）：`, ...items.map(it => `- ${String(it[1]).slice(0, 10)} ${it[4] || it[3]}：${cut(it[8], 100)}（${it[9]}）`))
+  const picked = LIBRARY_FACETS.filter(k => list(args[k]).length).map(k => `${k}=${list(args[k]).join(',')}`)
+  const q = String(args.q ?? args.text ?? '').trim()
+  const count = (k, n = 8) => {
+    const c = {}
+    for (const r of rows) if (r[k]) c[r[k]] = (c[r[k]] || 0) + 1
+    return Object.entries(c).sort((a, b) => b[1] - a[1]).slice(0, n).map(([v, x]) => `${k === 'layer' ? layerName(v) : v} ${x}`).join('，')
   }
-  lines.push(`可用的角色：${uniq(L.sources.map(s => s.role)).join(' / ')}；地位：${uniq(L.sources.map(s => s.rank)).join(' / ')}`)
-  return lines.join('\n')
+  const lines = [
+    `资料库（运行 ${m.label}，共 ${items.length} 条）：符合条件的读入条目 ${rows.length} 条${picked.length || q ? `（${[...picked, q && `q=${q}`].filter(Boolean).join('；')}）` : ''}`,
+    rows.length ? `按层：${count('layer')}；按角色：${count('role')}；按地位：${count('rank')}；来源最多：${count('source', 6)}` : null,
+    ...rows.slice(0, limit).map(r => `- ${r.time.slice(0, 10)} ${r.source}${r.author && r.author !== r.source ? `（${r.author}）` : ''} · ${r.role}/${r.rank} · ${r.kind}：${cut(r.title, 90)}`),
+    rows.length > limit ? `……还有 ${rows.length - limit} 条` : null,
+    '筛选键：layer（researchers/field/outside）、role（一手研究/深度拆解/投资分析/传话层）、rank（S/A/B/C/按人定）、kind、source、run、length（s/m/l/xl）、q；多个值用逗号连。在面板里看同样的结果：atlas_open 地址 v=library&layer=…&role=…',
+  ]
+  return lines.filter(Boolean).join('\n')
 }
 
 /** Title of whatever an address points at, for atlas_view. */

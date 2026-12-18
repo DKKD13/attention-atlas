@@ -7,7 +7,7 @@
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { describeAddress, library, listSignals, overview, signal, topic } from './data.js'
 import { LAYOUTS } from './hub.js'
-import { DEFAULT_MODEL, LAYER_NAMES, MAIN_LINE, MODELS, SCALE, missingLayers, progressOf } from './runner.js'
+import { DEFAULT_MODEL, LAYER_NAMES, MAIN_LINE, MODELS, SCALE, beijing, minutesSince, missingLayers } from './runner.js'
 
 const STRING_OUT = {
   schema: { type: 'string' },
@@ -15,17 +15,23 @@ const STRING_OUT = {
 }
 
 const ADDRESS_HELP = [
-  '地址写法：overview（概览）、signals（全部信号）、signal-13（编号 13 的信号）、topics、topic-jepa（某个技术方向）、',
-  'library（资料库·研究者）、library-field（研究圈来源）、library-outside（外部来源）、library-cited（引用过的材料）、person-lucas-beyer、map（图谱）、runs（运行记录）、help。',
-  '页面内筛选用查询写法，例如 v=signals&pr=high（信号只看高优先）、v=library&f=outside（资料库外部来源）。资料库页现在只能按栏切换，不能按角色筛；要按角色（如投资分析）筛，用 atlas_read 的 library 查询把结果告诉用户。',
+  '地址写法：overview（概览）、signals（信号）、signal-13（编号 13 的信号）、topics、topic-jepa（某个技术方向）、person-lucas-beyer、library（资料库）、map（图谱）、runs（运行记录）、help。',
+  '带筛选的地址写成 v=页面&键=值，多个值用英文逗号连，键用全名：',
+  '资料库 v=library&layer=outside&role=投资分析,传话层&rank=S，键有 layer（researchers 研究者 / field 研究圈 / outside 外部）、role（一手研究 / 深度拆解 / 投资分析 / 传话层）、rank（S/A/B/C/按人定）、kind（tweet reply quote retweet paper repo blog release paper-title article）、source（来源名）、run（boot-2026-11-24、2026-11-25 … 2026-12-07）、length（s/m/l/xl）、cited（y/n）、q（搜索词）、sort（new/old/long）、view（sources 按来源看 / cited 引用过的链接；不写是逐条看）；',
+  '信号 v=signals&priority=high（high/mid/other）；概览 v=overview&priority=high&cell=刚出现|未见（cell 是 圈内阶段|外部阶段，圈内：刚出现/扩散中/已成默认/退潮，外部：未见/刚开始/已广泛；另有 cell=none、cell=moved）。',
 ].join('')
 
 const MAX_CSS = 100_000
 const ago = ms => (ms < 60_000 ? `${Math.round(ms / 1000)} 秒前` : `${Math.round(ms / 60_000)} 分钟前`)
 
-/** `data-block` names the page marks its regions with (index.html and app.js), so selectors never depend on class names. */
+/**
+ * `data-block` names in the page's source (index.html and app.js), for when no panel has reported its live
+ * `Atlas.blocks()`. A name built in a template string (`library.sources.${layer}`) is listed as `library.sources.*`.
+ */
 export function dataBlocks(text) {
-  return [...new Set([...String(text).matchAll(/data-block=\\?["']([A-Za-z0-9_.-]+)\\?["']/g)].map(m => m[1]))].sort()
+  const names = [...String(text).matchAll(/data-block=\\?["']([A-Za-z0-9_.-]*)(\$\{[^}]*\})?[A-Za-z0-9_.-]*\\?["']/g)]
+    .map(m => (m[2] ? `${m[1]}*` : m[1])).filter(n => n && n !== '*')
+  return [...new Set(names)].sort()
 }
 
 /** `:root` custom properties of style.css, so a model knows what it can recolour. */
@@ -63,7 +69,7 @@ export function createTools({ defineTool, data, hub, runner, webDir, overlayFile
       '用户问这次运行、信号、技术方向、资料库里的来源时用它，回答前先查，不要凭记忆。',
       'op：overview=运行概览（日期、各层读入条数、各级信号条数、这一天的结论）；signal=按编号看一条信号（num）；',
       'signals=列信号，可按 priority（high 高优先 / mid 中优先 / other 其他 / formal 正式发出）或 stage（刚出现、扩散中、已成默认、退潮、未见、刚开始、已广泛、window=前瞻窗口）筛；',
-      'topic=看一个技术方向（id，如 jepa，也可以写关键词）；library=查资料库的信息源，可按 layer（researchers 研究者 / field 研究圈 / outside 外部）、role（一手研究、深度拆解、投资分析、传话层）、rank（S/A/B/C）、text 关键词筛。',
+      'topic=看一个技术方向（id，如 jepa，也可以写关键词）；library=查资料库里逐条读入的材料（2,595 条），和面板一样按 layer、role、rank、kind、source、run、length、q 筛，回答条数和最近的条目；多个值用逗号连。',
     ].join(''),
     parameters: {
       op: { type: 'string', enum: ['overview', 'signal', 'signals', 'topic', 'library'], required: true, description: '查什么。' },
@@ -71,10 +77,15 @@ export function createTools({ defineTool, data, hub, runner, webDir, overlayFile
       priority: { type: 'string', enum: ['high', 'mid', 'other', 'formal'], description: 'op=signals 时按级别筛。' },
       stage: { type: 'string', description: 'op=signals 时按阶段筛。' },
       id: { type: 'string', description: 'op=topic 时的技术方向 id 或关键词。' },
-      layer: { type: 'string', description: 'op=library：researchers / field / outside。' },
-      role: { type: 'string', description: 'op=library：一手研究 / 深度拆解 / 投资分析 / 传话层。' },
-      rank: { type: 'string', description: 'op=library：S / A / B / C。' },
-      text: { type: 'string', description: 'op=library：名字或内容里的关键词。' },
+      layer: { type: 'string', description: 'op=library：researchers / field / outside，可逗号连多个。' },
+      role: { type: 'string', description: 'op=library：一手研究 / 深度拆解 / 投资分析 / 传话层，可逗号连多个。' },
+      rank: { type: 'string', description: 'op=library：S / A / B / C / 按人定。' },
+      kind: { type: 'string', description: 'op=library：tweet reply quote retweet paper repo blog release paper-title article。' },
+      source: { type: 'string', description: 'op=library：来源名（研究者层是人名）。' },
+      run: { type: 'string', description: 'op=library：哪次运行读入的，例如 2026-12-07。' },
+      length: { type: 'string', description: 'op=library：篇幅 s / m / l / xl。' },
+      q: { type: 'string', description: 'op=library：标题、作者、来源里的搜索词。' },
+      sort: { type: 'string', enum: ['new', 'old', 'long'], description: 'op=library：排序。' },
     },
     isConcurrencySafe: () => true,
     async execute(args) {
@@ -92,23 +103,33 @@ export function createTools({ defineTool, data, hub, runner, webDir, overlayFile
 
   add({
     name: 'atlas_open',
-    description: `让用户打开着的 Atlas 面板跳到一个地址（打开某条信号、某个技术方向、资料库的某一栏、带筛选的页面）。用户说"打开/切到/给我看/跳到 Atlas 里的……"时用。${ADDRESS_HELP}没有面板开着时，会在当前对话旁边打开一个。`,
+    description: `让用户打开着的 Atlas 面板跳到一个地址或设好筛选（打开某条信号、某个技术方向、资料库按层和角色筛……）。用户说"打开/切到/给我看/只看/筛出 Atlas 里的……"时用。${ADDRESS_HELP}每次都写 note：一句话告诉用户你把页面换成了什么，面板会显示它，旁边有「回到之前」。没有面板开着时，会在当前对话旁边打开一个。`,
     parameters: {
-      address: { type: 'string', required: true, description: '要打开的地址，例如 signal-13、topic-jepa、library-outside、v=watch&pr=high。' },
+      address: { type: 'string', description: '要打开的地址，例如 signal-13、topic-jepa、library、v=library&layer=outside&role=投资分析。和 view+filters 二选一。' },
+      view: { type: 'string', enum: ['overview', 'signals', 'topics', 'library', 'map', 'runs'], description: '只改筛选时：哪个页面。' },
+      filters: { type: 'string', description: '只改筛选时：JSON，例如 {"layer":"outside","role":["投资分析"]}。会替换这个页面原来的筛选。' },
+      note: { type: 'string', required: true, description: '给用户看的一句话，说你把页面换成了什么，例如「按你说的只看外部来源里的投资分析」。' },
     },
     async execute(args) {
-      const cmd = hub.open(args.address)
+      let cmd
+      if (args.address) cmd = hub.open(args.address, args.note)
+      else if (args.view) {
+        let f
+        try { f = args.filters ? JSON.parse(args.filters) : {} } catch { return 'filters 不是合法的 JSON。' }
+        cmd = hub.filter(args.view, f, args.note)
+      } else return '要给 address，或者给 view 和 filters。'
+      const what = cmd.kind === 'open' ? `#${cmd.address}` : `${cmd.view} 页的筛选 ${JSON.stringify(cmd.filters)}`
       const panels = await hub.waitAck(cmd.id, 6000)
-      if (panels > 0) return `已在 ${panels} 个 Atlas 面板里打开 #${cmd.address}。`
+      if (panels > 0) return `已在 ${panels} 个 Atlas 面板里打开 ${what}，并给用户留了提示。用 atlas_view 可以看页面实际的筛选和地址。`
       return hub.online()
-        ? `已发出打开 #${cmd.address} 的命令，但 6 秒内没有面板确认（面板可能还在载入）。可以过一会儿用 atlas_view 看用户实际在看什么。`
-        : `现在没有浏览器连着 Atlas，命令已排队：用户下次打开 DSH 时 Atlas 会跳到 #${cmd.address}。`
+        ? `已发出打开 ${what} 的命令，但 6 秒内没有面板确认（面板可能还在载入）。可以过一会儿用 atlas_view 看用户实际在看什么。`
+        : `现在没有浏览器连着 Atlas，命令已排队：用户下次打开 DSH 时 Atlas 会跳到 ${what}。`
     },
   })
 
   add({
     name: 'atlas_view',
-    description: '看用户此刻在 Atlas 面板上看的是什么（哪个页面、哪一条信号或技术方向）。用户说"我现在在看什么""这条""这个方向"之类指代面板内容时，先用它弄清指的是哪一条，再用 atlas_read 查细节。',
+    description: '看用户此刻在 Atlas 面板上看的是什么（哪个页面、哪一条信号或技术方向、设了哪些筛选）。用户说"我现在在看什么""这条""这个方向"之类指代面板内容时，先用它弄清指的是哪一条，再用 atlas_read 查细节。',
     parameters: {},
     isConcurrencySafe: () => true,
     async execute() {
@@ -118,6 +139,7 @@ export function createTools({ defineTool, data, hub, runner, webDir, overlayFile
       return [
         `用户${ago(Date.now() - v.at)}在 Atlas 的「${v.state.view ?? '未知'}」页${v.panel ? `（${v.panel === 'side' ? '对话旁边的面板' : '主面板'}）` : ''}。`,
         v.state.item ? `正在看：${what ?? v.state.item}（地址 ${v.state.item}）` : '没有选中具体的一条。',
+        Object.keys(v.state.filters ?? {}).length ? `页面上的筛选：${Object.entries(v.state.filters).map(([k, x]) => `${k}=${Array.isArray(x) ? x.join(',') : x}`).join('；')}` : '页面上没有筛选。',
         v.state.hash ? `完整地址：${v.state.hash}` : null,
         v.state.run ? `数据是 ${v.state.run} 这次运行的。` : null,
       ].filter(Boolean).join('\n')
@@ -130,7 +152,7 @@ export function createTools({ defineTool, data, hub, runner, webDir, overlayFile
       '试着改 Atlas 面板的样子，安全、可撤销。op：get_css=看当前的覆盖样式、页面上的区块名和可改的颜色变量（改之前先看）；',
       'set_css=写一份覆盖样式（整份替换，叠在面板原样式之上，面板会自动重新载入）；reset=清空覆盖样式，恢复原样；',
       'layout=切换布局：side（把 Atlas 放在当前对话旁边，边聊边看）、full（Atlas 占满主区域）。',
-      '写 CSS 只用两种选择器：区块 [data-block="区块名"]（例如 overview.lead、signals.list、library.results），和 :root 上的变量（例如 --paper 纸色、--ink 文字色、--mark 强调色）。不要用页面的 class 名，面板改版时 class 会变。',
+      '写 CSS 只用两种选择器：区块 [data-block="区块名"]（例如 overview.lead、signals.list、library.results），和 :root 上的变量（例如 --paper 纸色、--ink 文字色、--mark 唯一的强调色、--mark-ink 强调色写成文字时的颜色；改强调色要两个一起改）。浅色值在 :root，深色值在 [data-theme="dark"]。不要用页面的 class 名，面板改版时 class 会变。',
       '想直接改面板或插件的文件时，结果里有 web 目录和覆盖样式文件的路径，可以用文件工具改，面板会自动重新载入。',
     ].join(''),
     parameters: {
@@ -145,12 +167,13 @@ export function createTools({ defineTool, data, hub, runner, webDir, overlayFile
           const overlay = existsSync(overlayFile) ? readFileSync(overlayFile, 'utf8') : ''
           const read = f => { try { return readFileSync(`${webDir}/${f}`, 'utf8') } catch { return '' } }
           const vars = cssVariables(read('style.css'))
-          const blocks = dataBlocks(read('index.html') + read('app.js'))
+          const live = hub.view?.state.blocks
+          const blocks = live?.length ? live : dataBlocks(read('index.html') + read('app.js'))
           return [
             `当前覆盖样式：${overlay.trim() ? `\n${overlay.trim()}` : '（空，面板是原样）'}`,
-            blocks.length ? `页面上的区块（用 [data-block="名字"] 选）：${blocks.join('、')}` : '这一版页面还没有标 data-block 区块，只能改 :root 变量。',
+            blocks.length ? `页面上的区块（用 [data-block="名字"] 选${live?.length ? '，这是面板此刻页面上的' : '，从源码里读的，带 * 的是一组'}）：${blocks.join('、')}` : '这一版页面还没有标 data-block 区块，只能改 :root 变量。',
             vars.length ? `:root 上的变量（浅色主题；深色主题在 [data-theme="dark"] 里另有一份，两处一起改）：\n${vars.join('\n')}` : null,
-            '例子：:root, [data-theme="dark"] { --mark: #1f3a93; }，或 [data-block="signals.list"] { font-size: 15px; }',
+            '例子：:root, [data-theme="dark"] { --mark: #1f3a93; --mark-ink: #1f3a93; }，或 [data-block="signals.list"] { font-size: 15px; }',
             paths,
           ].filter(Boolean).join('\n\n')
         }
@@ -181,28 +204,29 @@ export function createTools({ defineTool, data, hub, runner, webDir, overlayFile
   add({
     name: 'atlas_run',
     description: [
-      '查看 Atlas 的回测运行（研究 agent 按某一天的材料跑一轮）。op：list=可跑的日期（会标出缺了哪一层材料的日子）、已有的运行线、允许的模型和各自用哪份额度；',
-      'status=当前或某次运行跑到哪；plan=出一份启动计划（不启动，等于启动器的 --dry-run）；start=真正启动；stop=停止。',
-      '规则，必须遵守：只有主人在对话里明确要求启动时才出计划或启动；先用 plan 得到计划，把日期、模型和它用的额度、规模（一天约 20–60 分钟、约 1700 万–6400 万 prompt tokens）告诉主人，主人明确同意后才用 start 加 confirmed=true。',
-      '模型只能用主人说的；主人没说就用默认 kimi-k3.1-pro-highspeed，不要自己换模型。from 是从哪条运行线的日终快照接着跑，默认「主线」。一次只能有一个运行。',
-      '启动器拒绝时，把它给的原因原样告诉主人；遇到 429 或限流，停下来告诉主人，不要重试。真正的 start / stop 目前可能还没开放，会直接告诉你。',
+      '回测运行（研究 agent 按某一天的材料跑一轮）。op：list=可跑的日期（标出缺哪层材料的日子）、运行线、允许的模型和各用谁的额度；status=运行到哪；',
+      'plan=出启动计划（启动器的 dry run，不启动），计划会出现在面板顶部，旁边有「确认启动」按钮；stop=停止一次运行；export=导出一次跑完的运行；audit=检查运行线（只读）。',
+      '你不能启动运行：只有主人在面板上点「确认启动」才会启动。规则：只有主人在对话里明确要求时才出计划；出计划后把日期、模型、用谁的额度、规模（一天约 20–60 分钟、约 1700 万–6400 万 prompt tokens）和计划里的每条 warnings 原样告诉主人，请主人在面板顶部点「确认启动」。',
+      '模型只能用主人说的；主人没说就用默认 kimi-k3.1-pro-highspeed，不要自己换模型。from 默认「主线」。一次只能有一个运行。',
+      '启动器拒绝时把 detail 原样告诉主人；label_exists 时告诉主人可以重跑成 rerun_label，主人同意才带 rerun=true 再出计划；遇到 429 或限流，停下来告诉主人，不要重试。stop 只在主人要求时用。',
     ].join(''),
     parameters: {
-      op: { type: 'string', enum: ['list', 'status', 'plan', 'start', 'stop'], required: true, description: '做什么。' },
-      date: { type: 'string', description: 'op=plan / start：要跑的日期，例如 2026-12-08，从 op=list 的日期里选。' },
-      model: { type: 'string', enum: MODELS, description: 'op=plan / start：模型，只能是主人指定的；不填用默认 kimi-k3.1-pro-highspeed。' },
-      from: { type: 'string', description: `op=plan / start：从哪条运行线接着跑，默认「${MAIN_LINE}」。` },
-      confirmed: { type: 'boolean', description: 'op=start：主人已在对话里明确同意了日期、模型和规模。没有主人同意不要传 true。' },
-      label: { type: 'string', description: 'op=status / stop：哪一次运行。' },
+      op: { type: 'string', enum: ['list', 'status', 'plan', 'stop', 'export', 'audit'], required: true, description: '做什么。' },
+      date: { type: 'string', description: 'op=plan：要跑的日期，例如 2026-12-08。' },
+      model: { type: 'string', enum: MODELS, description: 'op=plan：模型，只能是主人指定的；不填用默认 kimi-k3.1-pro-highspeed。' },
+      from: { type: 'string', description: `op=plan：从哪条运行线的日终快照接着跑，默认「${MAIN_LINE}」。` },
+      rerun: { type: 'boolean', description: 'op=plan：同一天同一模型已经跑过、主人同意重跑时才传 true。' },
+      label: { type: 'string', description: 'op=status / stop / export：哪一次运行。' },
+      line: { type: 'string', description: 'op=audit：哪条运行线，不填查全部。' },
     },
     async execute(args) {
-      const o = { date: args.date, model: args.model, from: args.from }
       switch (args.op) {
         case 'list': return describeList(await runner.list())
         case 'status': return describeStatus(await runner.status(args.label))
-        case 'plan': return describePlan(await runner.dryRun(o), runner.quota)
-        case 'start': return describeStart(await runner.start({ ...o, confirmed: args.confirmed === true }), runner.quota)
-        case 'stop': return args.label ? describeStatus((r => (r.ok ? r.status : r))(await runner.stop(args.label))) : 'stop 要给 label。'
+        case 'plan': return describePlan(await runner.makePlan({ date: args.date, model: args.model, from: args.from, rerun: args.rerun === true }), runner.quota)
+        case 'stop': return describeStop(await runner.stop(args.label))
+        case 'export': return describeExport(await runner.export(args.label), await runner.status(args.label))
+        case 'audit': return describeAudit(await runner.audit(args.line))
         default: return `不认识的 op：${args.op}`
       }
     },
@@ -215,7 +239,12 @@ const PHASE = { running: '进行中', done: '已完成', failed: '失败', stopp
 
 function refusal(r) {
   const limited = /429|rate.?limit|限流/i.test(`${r?.error ?? ''} ${r?.detail ?? ''}`)
-  return `启动器拒绝（${r?.error ?? '未知'}）：${r?.detail ?? ''}${r?.latest_day ? `（最近有材料的一天：${r.latest_day}）` : ''}${limited ? '\n限流：停下来告诉主人，不要重试。' : ''}`
+  const extra = [
+    r?.latest_day ? `最近有材料的一天：${r.latest_day}` : null,
+    r?.rerun_label ? `可以重跑成 ${r.rerun_label}（要主人同意，再带 rerun=true 出计划）` : null,
+    r?.error === 'already_running' && r?.label ? `在跑的是 ${r.label}` : null,
+  ].filter(Boolean)
+  return `启动器拒绝（${r?.error ?? '未知'}）：${r?.detail ?? ''}${extra.length ? `\n${extra.join('；')}` : ''}${limited ? '\n限流：停下来告诉主人，不要重试。' : ''}`
 }
 
 export function describeList(r) {
@@ -232,25 +261,56 @@ export function describeList(r) {
   ].filter(Boolean).join('\n')
 }
 
+function oneRun(x) {
+  const running = x.phase === 'running'
+  return [
+    `运行 ${x.label}：${PHASE[x.phase] ?? x.phase}；日期 ${x.date}，模型 ${x.model}`,
+    `开始 ${beijing(x.started) ?? '?'}（北京时间）${x.ended ? `，结束 ${beijing(x.ended)}` : ''}；` +
+      (running ? `已跑 ${minutesSince(x.started) ?? '?'} 分钟，看到 ${x.agents_seen ?? 0} 个 agent` : `${x.agents_done ?? '?'}/${x.agents_seen ?? '?'} 个 agent 完成，用时 ${x.minutes ?? '?'} 分钟`) +
+      `，${x.calls ?? 0} 次调用、${x.prompt_tokens ?? 0} prompt tokens`,
+    x.last_event ? `最近：${x.last_event}` : null,
+    x.start_graph_ok === false ? '起始图谱不对：这次运行作废。' : x.start_graph_ok === null && running ? '起始图谱还没确认。' : null,
+    x.phase === 'done' ? `正式信号 ${x.signals ?? '?'} 条` : null,
+    x.error || x.reason ? `原因：${[x.error, x.reason].filter(Boolean).join('，')}` : null,
+  ].filter(Boolean).join('\n')
+}
+
 export function describeStatus(r) {
   if (!r?.ok) return refusal(r)
-  if (!r.label) return '现在没有运行记录。'
-  const pct = progressOf(r)
-  return [
-    `运行 ${r.label}：${PHASE[r.phase] ?? r.phase}${pct !== null ? `，${r.agents_done}/${r.agents_seen} 个 agent 完成（${pct}%）` : ''}`,
-    `日期 ${r.date}，模型 ${r.model}；已用 ${r.minutes ?? 0} 分钟、${r.calls ?? 0} 次调用、${r.prompt_tokens ?? 0} prompt tokens`,
-    r.last_event ? `最近：${r.last_event}` : null,
-    r.phase === 'done' ? `正式信号 ${r.signals ?? 0} 条` : null,
-    r.error ? `出错：${r.error}` : null,
-  ].filter(Boolean).join('\n')
+  const runs = r.runs ?? []
+  if (!runs.length) return '现在没有运行记录。'
+  const sorted = [...runs].sort((a, b) => String(b.started).localeCompare(String(a.started)))
+  return sorted.slice(0, 5).map(oneRun).join('\n\n') + (sorted.length > 5 ? `\n……还有 ${sorted.length - 5} 次更早的运行` : '')
 }
 
 export function describePlan(r, quota = {}) {
   if (!r?.ok) return refusal(r)
-  return `计划（没有启动）：日期 ${r.date}，模型 ${r.model}（额度：${r.quota ?? quota[r.model] ?? '未知'}），从「${r.from?.line}」${r.from?.snapshot ?? ''} 的日终快照接着跑，运行线 ${r.label}。规模：${SCALE}。\n请把这些告诉主人，主人明确同意后才能启动。`
+  const w = r.warnings ?? []
+  return [
+    `计划（没有启动）：日期 ${r.date}，模型 ${r.model}（额度：${r.quota ?? quota[r.model] ?? '未知'}），从「${r.from?.line}」${r.from?.snapshot ?? ''} 的日终快照接着跑，运行线 ${r.label}${r.rerun ? '（重跑）' : ''}。`,
+    `规模：${SCALE}。`,
+    w.length ? `启动器的提醒：${w.join('；')}` : '启动器没有提醒。',
+    '计划已经放在面板顶部。请把以上内容告诉主人，并请主人在面板顶部点「确认启动」；你自己不能启动。',
+  ].join('\n')
 }
 
-export function describeStart(r, quota = {}) {
-  if (!r?.ok) return r?.error === 'not_enabled' || r?.error === 'needs_confirmation' ? r.detail : refusal(r)
-  return `已启动运行 ${r.label}（日期 ${r.date}，模型 ${r.model}，额度：${r.quota ?? quota[r.model] ?? '未知'}）。面板顶部会显示进度；之后用 op=status 查看。`
+export function describeStop(r) {
+  if (!r?.ok) return r?.error === 'not_enabled' ? r.detail : refusal(r)
+  if (r.already) return `这次运行已经是「${PHASE[r.already] ?? r.already}」，不用停。`
+  return `已停止 ${r.label}${r.killed ? '（进程已结束）' : ''}。`
+}
+
+export function describeExport(r, st) {
+  if (!r?.ok) return refusal(r)
+  const run = (st?.runs ?? []).find(x => x.label === r.label)
+  return [
+    `已导出 ${r.label}（${r.date}${run ? `，模型 ${run.model}，${beijing(run.started)}–${beijing(run.ended)} 北京时间` : ''}）：`,
+    ...(r.files ?? []).map(f => `- ${f.path}（${f.bytes} 字节）`),
+    r.page_untouched ? '面板的数据没有被改动。' : null,
+  ].filter(Boolean).join('\n')
+}
+
+export function describeAudit(r) {
+  if (!r?.ok) return refusal(r)
+  return JSON.stringify(r).slice(0, 3000)
 }

@@ -1,14 +1,14 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { Hub, normalizeAddress } from '../lib/hub.js'
+import { Hub, normalizeAddress, normalizeFilters } from '../lib/hub.js'
 
 test('addresses: plain names and hash queries, nothing else', () => {
   assert.equal(normalizeAddress('#signal-13'), 'signal-13')
   assert.equal(normalizeAddress('library-outside'), 'library-outside')
   assert.equal(normalizeAddress('v=people&f=outside'), 'v=people&f=outside')
   assert.equal(normalizeAddress('v=watch&pr=high'), 'v=watch&pr=high')
-  assert.equal(normalizeAddress('v=library&f=outside'), 'v=people&f=outside')
-  assert.equal(normalizeAddress('v=signals&pr=high'), 'v=watch&pr=high')
+  assert.equal(normalizeAddress('v=library&layer=outside&role=投资分析,传话层'), 'v=library&layer=outside&role=投资分析,传话层')
+  assert.equal(normalizeAddress('v=overview&priority=high&cell=刚出现|未见'), 'v=overview&priority=high&cell=刚出现|未见')
   for (const bad of ['', 'javascript:alert(1)', 'https://x.test', '../x', 'a b', 'signal-13"><script>']) assert.equal(normalizeAddress(bad), undefined, bad)
 })
 
@@ -40,11 +40,32 @@ test('long-poll wakes on change; view, notice and version are recorded', async (
   const woke = hub.waitForChange(hub.rev, undefined, 2000)
   hub.setView({ view: 'signals', item: 'signal-13', run: '2026-12-07', hash: '#signal-13', junk: 1 }, 'side')
   await woke
-  assert.deepEqual(hub.view.state, { view: 'signals', item: 'signal-13', run: '2026-12-07', hash: '#signal-13' })
+  assert.deepEqual(hub.view.state, { view: 'signals', item: 'signal-13', run: '2026-12-07', hash: '#signal-13', filters: {}, blocks: null })
   const v = hub.version
   hub.bumpVersion('overlay')
   assert.equal(hub.version, v + 1)
   hub.say('已有运行在跑')
   assert.equal(hub.snapshot().notice.text, '已有运行在跑')
   assert.equal(hub.online(), true)
+})
+
+test('filters: open with a note, filter commands, filters and blocks kept in the view', () => {
+  const hub = new Hub()
+  const o = hub.open('v=library&layer=outside', '只看外部')
+  assert.deepEqual([o.kind, o.address, o.note], ['open', 'v=library&layer=outside', '只看外部'])
+  const f = hub.filter('library', { layer: 'outside', role: ['投资分析', '传话层'], q: '' }, '外部的投资分析和传话层')
+  assert.deepEqual(f.filters, { layer: ['outside'], role: ['投资分析', '传话层'] })
+  assert.deepEqual(normalizeFilters({ role: '投资分析,传话层' }), { role: ['投资分析', '传话层'] })
+  assert.equal(normalizeFilters({ role: 'a&b' }), undefined)
+  assert.equal(normalizeFilters({ 'bad key': 'x' }), undefined)
+  assert.equal(normalizeFilters([1]), undefined)
+  assert.throws(() => hub.filter('Library!', {}), /页面名不对/)
+  hub.setView({ view: 'library', item: null, run: '2026-12-07', hash: '#v=library&layer=outside', filters: { layer: ['outside'] }, blocks: ['library', 'library.facets'] }, 'side')
+  assert.deepEqual(hub.view.state.filters, { layer: ['outside'] })
+  assert.deepEqual(hub.view.state.blocks, ['library', 'library.facets'])
+  hub.setView({ view: 'overview' }, 'side')
+  assert.deepEqual(hub.view.state.filters, {})
+  assert.deepEqual(hub.view.state.blocks, ['library', 'library.facets'], 'blocks kept until the panel reports new ones')
+  hub.setPlan({ id: 'p1' })
+  assert.equal(hub.snapshot().plan.id, 'p1')
 })

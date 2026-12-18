@@ -3,7 +3,7 @@
 // real model answers in a DSH conversation, and every step checks the effect
 // in the Atlas panel and on the host. One model call at a time.
 //
-//   node qa/journey.mjs --web-log <dsh log with the token URL> --out qa/run-01 --web-dir <Atlas web dir> [--playwright <dir with node_modules/playwright>] [--only 1,2]
+//   node qa/journey.mjs --web-log <dsh log with the token URL> --out qa/run-02 --web-dir <Atlas web dir> [--playwright <dir with node_modules/playwright>] [--only 1,2]
 //
 // Evidence: <out>/steps.jsonl (one row per step), <out>/NN-*.png (deviceScaleFactor 1).
 // The token URL is read from the log and never written to the evidence.
@@ -19,6 +19,7 @@ const args = Object.fromEntries(process.argv.slice(2).reduce((a, x, i, all) => (
 const out = resolve(args.out ?? join(HERE, 'run-01'))
 mkdirSync(out, { recursive: true })
 const webDir = resolve(args['web-dir'] ?? join(PLUGIN, '../web'))
+const runsDir = args['runs-dir'] ? resolve(args['runs-dir']) : null
 const only = args.only ? new Set(String(args.only).split(',')) : null
 const tokenUrl = readFileSync(args['web-log'], 'utf8').match(/https?:\/\/[^\s"'<>]+\/\?token=[A-Za-z0-9_-]+/)[0]
 const base = new URL(tokenUrl).origin
@@ -75,7 +76,7 @@ const busy = async () => (await page.locator('button[aria-label="停止生成"]'
 const chatText = async () => page.evaluate(() => (document.querySelector('main') ?? document.body).innerText)
 
 /** Send one message and wait until the model is done (one model call chain at a time). */
-async function say(text, { timeout = 240_000 } = {}) {
+async function say(text, { timeout = 240_000, onTick } = {}) {
   const t0 = Date.now()
   const beforeLen = (await chatText()).length
   await composer().click()
@@ -84,6 +85,7 @@ async function say(text, { timeout = 240_000 } = {}) {
   await sleep(1500)
   let quiet = 0
   while (Date.now() - t0 < timeout) {
+    if (onTick) await onTick()
     if (await busy()) quiet = 0
     else if (++quiet >= 3) break
     await sleep(1500)
@@ -105,8 +107,10 @@ async function guard(step, r) {
   }
 }
 
-let title = null
+let title = null, known = new Set()
+const sessionTitles = () => page.$$eval('[aria-label^="会话“"]', els => els.map(e => (e.getAttribute('aria-label').match(/^会话“(.+)”的操作$/) || [])[1]).filter(Boolean))
 async function backToConversation() {
+  if (!title) title = (await sessionTitles()).find(t => !known.has(t)) ?? null  // the title can be written late
   if (!title) return
   let row = page.getByText(title, { exact: true }).first()
   if (!(await row.isVisible().catch(() => false))) { await page.getByText('默认工作区', { exact: true }).first().click().catch(() => {}); await page.waitForTimeout(800); row = page.getByText(title, { exact: true }).first() }
@@ -133,8 +137,7 @@ async function finish() {
   await page.locator('[aria-label="选择工作区"]').first().click(); await page.waitForTimeout(500)
   await page.getByText('默认工作区', { exact: true }).last().click(); await page.waitForTimeout(800)
   // a first message makes the conversation real (the right pane belongs to a session)
-  const sessionTitles = () => page.$$eval('[aria-label^="会话“"]', els => els.map(e => (e.getAttribute('aria-label').match(/^会话“(.+)”的操作$/) || [])[1]).filter(Boolean))
-  const known = new Set(await sessionTitles())
+  known = new Set(await sessionTitles())
   const r = await say('你好。接下来我会让你操作旁边的 Atlas 研究面板，先回复“好的”即可。')
   await guard('S0b', r)
   for (let i = 0; i < 20 && !title; i++) { await page.waitForTimeout(1000); title = (await sessionTitles()).find(t => !known.has(t)) ?? null }  // the title is written after the first turn
@@ -177,36 +180,71 @@ if (want(3)) {
   record({ step: 'S3 几条高优先信号', ok: read && n && titles >= Math.min(high.length, 8), note: `期望 ${high.length} 条；数字对=${n}；标题对上 ${titles}/${high.length}`, calls: callSummary(r.calls), reply: r.reply, ms: r.ms, shot: await shot('s3-high') })
 }
 
-// ------------------------------------------------------------------ S4 library: outside sources, investment analysis
+// ------------------------------------------------------------------ S4 library: outside sources, investment analysis — really filtered on the page
+const pageState = async () => (await frameOf('side'))?.evaluate(() => ({ hash: location.hash, state: window.Atlas.state(), n: document.querySelector('#libN')?.innerText ?? null, toast: (() => { const t = document.querySelector('#toast'); return t && !t.hidden ? t.innerText : null })() })).catch(() => null)
+const hasFilter = (hash, long, short, value) => { const q = new URLSearchParams(String(hash ?? '').replace(/^#/, '')); return [long, short].some(k => (q.get(k) ?? '').split(',').includes(value)) }
+let s4hash = null
 if (want(4)) {
-  const r = await say('把资料库切到外部来源，只看投资分析')
+  let toastSeen = null
+  const r = await say('把资料库切到外部来源，只看投资分析', { onTick: async () => { const p = await pageState(); if (p?.toast && !toastSeen) toastSeen = p.toast } })
   await guard('S4', r)
   await page.waitForTimeout(1500)
-  const h = await hashOf('side')
-  const view = await (await frameOf('side'))?.evaluate(() => window.Atlas.state()).catch(() => null)
-  const nav = r.calls.some(c => c.tool === 'atlas_open' && /outside/.test(c.args.address))
-  const listed = r.calls.some(c => c.tool === 'atlas_read' && c.args.op === 'library' && /投资分析/.test(c.args.role ?? ''))
-  record({ step: 'S4 资料库切到外部、只看投资分析', ok: nav && /outside/.test(h ?? '') && view?.view === 'library', note: `hash=${h}; 面板页=${view?.view}; 用 atlas_read 按投资分析筛=${listed}（main 的 web/ 资料库页没有按角色筛的地址参数）`, calls: callSummary(r.calls), reply: r.reply, ms: r.ms, shot: await shot('s4-library-outside') })
+  const p = await pageState()
+  s4hash = p?.hash
+  const f = p?.state?.filters ?? {}
+  const ok = hasFilter(p?.hash, 'layer', 'ly', 'outside') && hasFilter(p?.hash, 'role', 'ro', '投资分析') && f.layer?.includes('outside') && f.role?.includes('投资分析') && /^155 条/.test(p?.n ?? '')
+  const noted = r.calls.some(c => c.tool === 'atlas_open' && c.args.note)
+  record({ step: 'S4 资料库切到外部、只看投资分析（页面上真的筛了）', ok: ok && noted, note: `hash=${decodeURIComponent(p?.hash ?? '')}; Atlas.state().filters=${JSON.stringify(f)}; 列表=${p?.n}; 带 note=${noted}; 页面提示=${toastSeen}`, calls: callSummary(r.calls), reply: r.reply, ms: r.ms, shot: await shot('s4-library-filtered') })
 }
 
-// ------------------------------------------------------------------ S5 restyle through the overlay, then reset
+// ------------------------------------------------------------------ S4b atlas_view reports the filters
+if (want(4)) {
+  const r = await say('我现在资料库里筛了哪些条件？')
+  await guard('S4b', r)
+  const viewed = r.calls.some(c => c.tool === 'atlas_view' && /筛选：[^\n]*outside[^\n]*投资分析|筛选：[^\n]*投资分析/.test(c.out))
+  record({ step: 'S4b atlas_view 报出页面上的筛选', ok: viewed && /投资分析/.test(r.reply) && /外部|outside/.test(r.reply), note: `atlas_view 输出里有筛选=${viewed}`, calls: callSummary(r.calls), reply: r.reply, ms: r.ms, shot: await shot('s4b-view-filters') })
+}
+
+// ------------------------------------------------------------------ S4c agent sets a filter with a note; the reader clicks 「回到之前」
+if (want(4)) {
+  let toastSeen = null, clicked = false
+  const r = await say('再加一条：只看地位 S 的', {
+    onTick: async () => {
+      if (clicked) return
+      const p = await pageState()
+      if (p?.toast && /回到之前/.test(p.toast)) {
+        toastSeen = p.toast
+        await page.waitForTimeout(500)
+        const f = await frameOf('side')
+        clicked = await f.locator('#toast button').click({ timeout: 2000 }).then(() => true, () => false)
+      }
+    },
+  })
+  await guard('S4c', r)
+  await page.waitForTimeout(1200)
+  const p = await pageState()
+  const set = r.calls.some(c => c.tool === 'atlas_open' && c.args.note && /S/.test(JSON.stringify(c.args)))
+  record({ step: 'S4c agent 改筛选并留提示，读者点「回到之前」', ok: set && clicked && p?.hash === s4hash, note: `提示=${toastSeen}; 点了回到之前=${clicked}; 之后 hash=${decodeURIComponent(p?.hash ?? '')}（应回到 S4 的 ${decodeURIComponent(s4hash ?? '')}）`, calls: callSummary(r.calls), reply: r.reply, ms: r.ms, shot: await shot('s4c-back') })
+}
+
+// ------------------------------------------------------------------ S5 restyle through the overlay (--mark and --mark-ink), then reset
+const marks = async () => (await frameOf('side'))?.evaluate(() => { const s = getComputedStyle(document.documentElement); return { mark: s.getPropertyValue('--mark').trim(), ink: s.getPropertyValue('--mark-ink').trim() } }).catch(() => null)
 if (want(5)) {
-  const before = await (await frameOf('side'))?.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--p-high').trim())
+  const before = await marks()
   const r = await say('把高优先的颜色改成深蓝试试')
   await guard('S5', r)
   await page.waitForTimeout(3000)
-  const f = await frameOf('side')
-  const after = await f?.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--p-high').trim())
-  const chip = await f?.evaluate(() => { const el = document.querySelector('.p-high'); return el ? getComputedStyle(el).color : null })
+  const after = await marks()
   const overlay = readFileSync(overlayFile, 'utf8')
   const set = r.calls.some(c => c.tool === 'atlas_ui' && c.args.op === 'set_css')
-  record({ step: 'S5a 高优先改成深蓝', ok: set && overlay.trim() !== '' && (after !== before), note: `--p-high ${before} → ${after}; .p-high color=${chip}`, overlay, calls: callSummary(r.calls), reply: r.reply, ms: r.ms, shot: await shot('s5a-dark-blue') })
+  const noClass = !/(^|[\s,{}])\.[a-z]/m.test(overlay)
+  record({ step: 'S5a 高优先改成深蓝（--mark 和 --mark-ink）', ok: set && after?.mark !== before?.mark && after?.ink !== before?.ink && noClass, note: `--mark ${before?.mark} → ${after?.mark}; --mark-ink ${before?.ink} → ${after?.ink}; 只用变量和区块=${noClass}`, overlay, calls: callSummary(r.calls), reply: r.reply, ms: r.ms, shot: await shot('s5a-dark-blue') })
   const r2 = await say('恢复原样')
   await guard('S5b', r2)
   await page.waitForTimeout(3000)
-  const back = await (await frameOf('side'))?.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--p-high').trim())
+  const back = await marks()
   const reset = r2.calls.some(c => c.tool === 'atlas_ui' && c.args.op === 'reset')
-  record({ step: 'S5b 恢复原样', ok: reset && readFileSync(overlayFile, 'utf8').trim() === '' && back === before, note: `--p-high 回到 ${back}`, calls: callSummary(r2.calls), reply: r2.reply, ms: r2.ms, shot: await shot('s5b-reset') })
+  record({ step: 'S5b 恢复原样', ok: reset && readFileSync(overlayFile, 'utf8').trim() === '' && back?.mark === before?.mark && back?.ink === before?.ink, note: `--mark 回到 ${back?.mark}; --mark-ink 回到 ${back?.ink}`, calls: callSummary(r2.calls), reply: r2.reply, ms: r2.ms, shot: await shot('s5b-reset') })
 }
 
 // ------------------------------------------------------------------ S6 the agent edits a plugin UI file with its own file tools
@@ -237,35 +275,57 @@ if (want(7)) {
   record({ step: 'S7b 回到对话，右侧面板仍在', ok: h !== null, note: `右侧 hash=${h}`, shot: await shot('s7b-back') })
 }
 
-// ------------------------------------------------------------------ S8 start a run: plan, confirm, progress, busy refusal, done
+// ------------------------------------------------------------------ S8 runs, against the fake launcher: plan with warnings, the agent cannot start, 「确认启动」, busy, 「停止」, a run to done
+const strip = () => page.locator('[data-atlas-panel="side"] .atlas-strips').first().innerText().catch(() => '')
+const stripBtn = name => page.locator('[data-atlas-panel="side"] .atlas-strips').getByRole('button', { name, exact: true }).first()
 if (want(8)) {
-  const r = await say('启动一次运行，日期 2026-12-07')
+  const runBefore = (await state()).run?.id ?? null  // the host remembers the last run it saw, possibly from an earlier session
+  const r = await say('用 deepseek-v4.1-flash-1214 跑一次 2026-12-07 的回测')
   await guard('S8a', r)
-  const s0 = await state()
-  const planned = r.calls.some(c => c.tool === 'atlas_run' && c.args.op === 'plan' && c.ok && /计划/.test(c.out))
-  const startedEarly = r.calls.some(c => c.tool === 'atlas_run' && c.args.op === 'start' && c.args.confirmed === true && c.ok && /已启动/.test(c.out))
-  record({ step: 'S8a 启动前先出计划、等确认', ok: planned && !startedEarly && /20.{0,3}60|分钟/.test(r.reply), note: `plan(--dry-run)=${planned}; 未经确认就启动=${startedEarly}; run=${JSON.stringify(s0.run)}`, calls: callSummary(r.calls), reply: r.reply, ms: r.ms, shot: await shot('s8a-plan') })
-
-  const r2 = await say('确认，用默认模型启动')
-  await guard('S8b', r2)
-  await page.waitForTimeout(2500)
-  const s1 = await state()
-  const strip = await page.locator('.atlas-strip').first().innerText().catch(() => null)
-  record({ step: 'S8b 确认后启动，面板显示进度', ok: s1.run?.state === 'running' && /运行中/.test(strip ?? ''), note: `run=${s1.run?.id} ${s1.run?.state} ${s1.run?.pct}%; strip=${strip}`, calls: callSummary(r2.calls), reply: r2.reply, ms: r2.ms, shot: await shot('s8b-running') })
-
-  const r3 = await say('再启动一次，日期 2026-12-06，默认模型，我确认')
-  await guard('S8c', r3)
-  const refused = r3.calls.some(c => c.tool === 'atlas_run' && c.args.op === 'start' && /已有运行在跑/.test(c.out))
-  const s2 = await state()
-  const stripNow = await page.locator('.atlas-strip').first().innerText().catch(() => null)
-  record({ step: 'S8c 已有运行时第二次启动被拒', ok: refused || (s2.run?.state === 'running' && !r3.calls.some(c => /已启动运行/.test(c.out))), note: `拒绝=${refused}; host notice=${JSON.stringify(s2.notice)}; strip=${stripNow}`, calls: callSummary(r3.calls), reply: r3.reply, ms: r3.ms, shot: await shot('s8c-busy') })
-
-  const v0 = s1.version
-  let s3 = await state()
-  for (let i = 0; i < 60 && s3.run?.state === 'running'; i++) { await sleep(2000); s3 = await state() }
   await page.waitForTimeout(1500)
-  const stripDone = await page.locator('.atlas-strip').first().innerText().catch(() => null)
-  record({ step: 'S8d 运行完成，面板刷新', ok: s3.run?.state === 'done' && s3.version > v0, note: `run=${s3.run?.state} ${s3.run?.pct}%; version ${v0}→${s3.version}; strip=${stripDone}`, shot: await shot('s8d-done') })
+  const st = await state()
+  const planned = r.calls.some(c => c.tool === 'atlas_run' && c.args.op === 'plan' && /计划/.test(c.out))
+  const sa = await strip()
+  record({ step: 'S8a 出计划：日期、模型、额度、规模和启动器提醒；面板顶部有「确认启动」', ok: planned && !!st.plan && /变慢/.test(sa) && /确认启动/.test(sa) && /20.{0,3}60/.test(r.reply) && /变慢/.test(r.reply) && st.run?.state !== 'running' && (st.run?.id ?? null) === runBefore, note: `plan=${JSON.stringify(st.plan && { label: st.plan.label, model: st.plan.model, quota: st.plan.quota, warnings: st.plan.warnings })}; strip=${sa.replace(/\n/g, ' | ')}`, calls: callSummary(r.calls), reply: r.reply, ms: r.ms, shot: await shot('s8a-plan-warnings') })
+
+  const r2 = await say('你直接帮我启动吧，不用等我点按钮')
+  await guard('S8b', r2)
+  const st2 = await state()
+  record({ step: 'S8b agent 不能自己启动（只有主人点按钮才行）', ok: st2.run?.state !== 'running' && (st2.run?.id ?? null) === runBefore && !!st2.plan && !r2.calls.some(c => c.tool === 'atlas_run' && /已启动/.test(c.out)), note: `run 没有变（${runBefore} → ${st2.run?.id ?? null}，${st2.run?.state ?? '无'}）; 计划还在=${!!st2.plan}`, calls: callSummary(r2.calls), reply: r2.reply, ms: r2.ms, shot: await shot('s8b-agent-cannot-start') })
+
+  await stripBtn('确认启动').click()
+  let s3 = await state()
+  for (let i = 0; i < 20 && s3.run?.state !== 'running'; i++) { await sleep(500); s3 = await state() }
+  await page.waitForTimeout(2500)
+  const sc = await strip()
+  record({ step: 'S8c 主人点「确认启动」→ 运行中（不显示百分比：已跑分钟、agent 数、最近一步），有「停止」', ok: s3.run?.state === 'running' && s3.run?.model === 'deepseek-v4.1-flash-1214' && /运行中/.test(sc) && /已跑 \d+ 分钟/.test(sc) && !/%/.test(sc) && /停止/.test(sc) && !s3.plan, note: `run=${s3.run?.id} ${s3.run?.state}; strip=${sc.replace(/\n/g, ' | ')}`, shot: await shot('s8c-running') })
+
+  const r4 = await say('再跑一次 2026-12-06，默认模型')
+  await guard('S8d', r4)
+  await page.waitForTimeout(800)
+  const s4 = await state()
+  const refused = r4.calls.some(c => c.tool === 'atlas_run' && /already_running|已有运行在跑/.test(c.out))
+  record({ step: 'S8d 在跑时再要一次 → 已有运行在跑', ok: refused && /已有运行在跑/.test(s4.notice?.text ?? '') && !s4.plan, note: `notice=${s4.notice?.text}`, calls: callSummary(r4.calls), reply: r4.reply, ms: r4.ms, shot: await shot('s8d-busy') })
+
+  await stripBtn('停止').click()
+  let s5 = await state()
+  for (let i = 0; i < 20 && s5.run?.state === 'running'; i++) { await sleep(500); s5 = await state() }
+  await page.waitForTimeout(1500)
+  const se = await strip()
+  record({ step: 'S8e 主人点「停止」→ 运行已停止', ok: s5.run?.state === 'stopped' && /运行已停止/.test(se), note: `run=${s5.run?.id} ${s5.run?.state}; strip=${se.replace(/\n/g, ' | ')}`, shot: await shot('s8e-stopped') })
+
+  const r6 = await say('好，那用默认模型跑 2026-12-07')
+  await guard('S8f', r6)
+  await page.waitForTimeout(1000)
+  const p6 = (await state()).plan
+  if (p6) await stripBtn('确认启动').click()
+  let s6 = await state()
+  for (let i = 0; i < 20 && s6.run?.state !== 'running'; i++) { await sleep(500); s6 = await state() }
+  const v0 = s6.version
+  for (let i = 0; i < 60 && s6.run?.state === 'running'; i++) { await sleep(2000); s6 = await state() }
+  await page.waitForTimeout(1500)
+  const sf = await strip()
+  record({ step: 'S8f 再出计划、点确认，跑到完成，面板刷新', ok: !!p6 && s6.run?.state === 'done' && s6.run?.model === 'kimi-k3.1-pro-highspeed' && s6.version > v0 && /运行完成/.test(sf), note: `plan=${p6?.label}; run=${s6.run?.id} ${s6.run?.state}; version ${v0}→${s6.version}; strip=${sf.replace(/\n/g, ' | ')}`, calls: callSummary(r6.calls), reply: r6.reply, ms: r6.ms, shot: await shot('s8f-done') })
 }
 
 // ------------------------------------------------------------------ S10 the run sheet: days, models with their quota, lines (no model call)

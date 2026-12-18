@@ -29,7 +29,7 @@ window.__ModuleLoader__.load({
 		const store = {
 			snap: { rev: -1, version: 0, run: null, view: null, layout: null, lastCommand: 0 },
 			frames: new Set(),       // { el, panel, sessionId }
-			pending: null,           // { address, cmdId } waiting for a frame to mount
+			pending: null,           // a command waiting for a frame to mount
 			notice: null,            // { text, at }
 			listeners: new Set(),
 			emit() { for (const l of [...this.listeners]) l(); },
@@ -62,15 +62,26 @@ window.__ModuleLoader__.load({
 		// ------------------------------------------------------------------ commands from the host
 		let ui = null; // { openSide(), openFull() } set in apply
 
+		// what the page understands: atlas.open {v, note} and atlas.filter {v, filters, note}; a note shows with 「回到之前」
+		function pageMessage(cmd) {
+			if (cmd.kind === "open") return { type: "atlas.open", v: cmd.address, note: cmd.note || undefined };
+			if (cmd.kind === "filter") return { type: "atlas.filter", v: cmd.view, filters: cmd.filters, note: cmd.note || undefined };
+			return null;
+		}
+		function sendTo(f, cmd) {
+			try { f.el.contentWindow.postMessage(pageMessage(cmd), "*"); return true; } catch (e) { return false; }
+		}
+
 		function applyCommand(cmd) {
-			if (cmd.kind === "open") {
+			if (cmd.kind === "open" || cmd.kind === "filter") {
 				if (store.frames.size === 0) {
-					store.pending = { address: cmd.address, cmdId: cmd.id };
+					store.pending = cmd;
 					if (ui) ui.openSide();
 					return;
 				}
-				for (const f of store.frames) { try { f.el.contentWindow.postMessage({ type: "atlas.open", v: cmd.address }, "*"); } catch (e) { /* frame gone */ } }
-				post({ op: "ack", id: cmd.id, panels: store.frames.size });
+				let n = 0;
+				for (const f of store.frames) if (sendTo(f, cmd)) n++;
+				post({ op: "ack", id: cmd.id, panels: n });
 			} else if (cmd.kind === "layout") {
 				if (ui) { if (cmd.layout === "full") ui.openFull(); else ui.openSide(); }
 				setTimeout(() => post({ op: "ack", id: cmd.id, panels: Math.max(1, store.frames.size) }), 800);
@@ -99,7 +110,7 @@ window.__ModuleLoader__.load({
 					store.snap = s;
 					if (first) {
 						// a command queued while no browser was here, recently enough to still mean something
-						const recent = s.commands.filter((c) => c.kind === "open" && Date.now() - c.at < 120000).pop();
+						const recent = s.commands.filter((c) => (c.kind === "open" || c.kind === "filter") && Date.now() - c.at < 120000).pop();
 						if (recent) applyCommand(recent);
 					} else {
 						for (const c of s.commands) if (c.id > cmdSeen) applyCommand(c);
@@ -130,8 +141,13 @@ window.__ModuleLoader__.load({
 				// (same origin) and report what it says then.
 				setTimeout(() => {
 					let st = d.state;
-					try { const live = frame.el.contentWindow.Atlas && frame.el.contentWindow.Atlas.state(); if (live) st = live; } catch (err) { /* keep the message's state */ }
-					post({ op: "view", panel: frame.panel, state: Object.assign({}, st, { hash: frameHash(frame) }) });
+					let blocks = null;
+					try {
+						const A = frame.el.contentWindow.Atlas;
+						const live = A && A.state(); if (live) st = live;
+						if (A && typeof A.blocks === "function") blocks = A.blocks();
+					} catch (err) { /* keep the message's state */ }
+					post({ op: "view", panel: frame.panel, state: Object.assign({}, st, { hash: frameHash(frame), blocks }) });
 				}, 300);
 			} else if (d.type === "atlas.cite" && typeof d.text === "string" && cite) {
 				cite(d.text, frame.sessionId).then(
@@ -148,26 +164,53 @@ window.__ModuleLoader__.load({
 			return store;
 		}
 
+		const click = (body) => fetch(ACTION_URL, { method: "POST", credentials: "same-origin", headers: { "content-type": "application/json", "x-atlas-click": "1" }, body: JSON.stringify(body) })
+			.then((r) => r.json()).catch((e) => ({ ok: false, detail: String(e) }));
+		const bj = (ms) => ms ? new Date(ms + 8 * 3600000).toISOString().slice(11, 16) : "";
+
+		// The plan waiting for the owner: what will run, whose quota, the launcher's warnings, and the only way to start it.
+		function PlanStrip(props) {
+			const p = props.plan;
+			const [busy, setBusy] = useState(false);
+			const go = (op) => { setBusy(true); click({ op, plan: p.id }).then((r) => { setBusy(false); if (r && r.ok === false) say(r.detail || r.error || "没有启动"); }); };
+			return h("div", { className: "atlas-strip atlas-plan", "data-state": "plan", role: "group", "aria-label": "启动计划" },
+				h("b", null, "待确认"),
+				h("span", { className: "atlas-step" }, [p.date, p.model + (p.quota ? "（" + p.quota + "）" : ""), "从 " + ((p.from && p.from.line) || "主线") + " " + ((p.from && p.from.snapshot) || ""), p.scale].filter(Boolean).join(" · ")),
+				(p.warnings || []).length ? h("span", { className: "atlas-warn" }, "提醒：" + p.warnings.join("；")) : null,
+				h("span", { className: "atlas-actions" },
+					h("button", { type: "button", className: "atlas-btn atlas-go", disabled: busy || !p.enabled, title: p.enabled ? undefined : "真正启动还没有开放", onClick: () => go("confirm") }, busy ? "正在启动…" : "确认启动"),
+					h("button", { type: "button", className: "atlas-btn", disabled: busy, onClick: () => go("cancel") }, "取消")));
+		}
+
 		function Strip() {
 			const s = useStore();
 			const [, tick] = useState(0);
+			const [stopping, setStopping] = useState(false);
 			useEffect(() => { const t = setInterval(() => tick((n) => n + 1), 2000); return () => clearInterval(t); }, []);
 			const run = s.snap.run;
 			const now = Date.now();
 			const hostNotice = s.snap.notice && now - s.snap.notice.at < 8000 ? s.snap.notice.text : null;
 			const notice = s.notice ? s.notice.text : hostNotice;
-			if (notice) return h("div", { className: "atlas-strip", "data-state": "notice", role: "status" }, h("span", { className: "atlas-step" }, notice));
-			if (!run) return null;
-			const fresh = run.state !== "running" && run.endedAt && now - run.endedAt < 20000;
-			if (run.state !== "running" && !fresh) return null;
-			const label = run.state === "running" ? "运行中" : run.state === "done" ? "运行完成，面板已刷新" : run.state === "stopped" ? "运行已停止" : "运行失败";
-			const detail = run.state === "failed" ? (run.error || "") : [run.id, run.agents ? run.agents + " 个 agent" : null, run.step].filter(Boolean).join(" · ");
-			const pct = run.pct == null ? 0 : run.pct;
-			return h("div", { className: "atlas-strip", "data-state": run.state, role: "status", "data-run": run.id, title: run.model ? "模型：" + run.model + (run.quota ? "（" + run.quota + "）" : "") : undefined },
-				h("b", null, label),
-				h("span", { className: "atlas-step" }, detail),
-				h("span", { className: "atlas-bar", "aria-hidden": true }, h("i", { style: { width: pct + "%" } })),
-				h("span", { className: "atlas-pct" }, run.pct == null ? "" : pct + "%"));
+			const noticeEl = notice ? h("div", { className: "atlas-strip", "data-state": "notice", role: "status" }, h("span", { className: "atlas-step" }, notice)) : null;
+			const plan = s.snap.plan && s.snap.plan.expiresAt > now ? h(PlanStrip, { key: s.snap.plan.id, plan: s.snap.plan }) : null;
+			let runEl = null;
+			if (run) {
+				const fresh = run.state !== "running" && run.endedAt && now - run.endedAt < 20000;
+				if (run.state === "running" || fresh) {
+					const label = run.state === "running" ? "运行中" : run.state === "done" ? "运行完成，面板已刷新" : run.state === "stopped" ? "运行已停止" : "运行失败";
+					const mins = run.startedAt ? Math.max(0, Math.round((now - run.startedAt) / 60000)) : null;
+					const detail = run.state === "running"
+						? [run.id, "开始 " + bj(run.startedAt), mins === null ? null : "已跑 " + mins + " 分钟", run.agentsSeen ? "看到 " + run.agentsSeen + " 个 agent" : null, run.step].filter(Boolean).join(" · ")
+						: [run.id, run.state === "done" && run.agentsDone != null ? run.agentsDone + "/" + run.agentsSeen + " 个 agent" : null, run.step, run.reason].filter(Boolean).join(" · ");
+					const stop = () => { setStopping(true); click({ op: "stop", label: run.id }).then((r) => { setStopping(false); if (r && r.ok === false) say(r.detail || r.error); }); };
+					runEl = h("div", { className: "atlas-strip", "data-state": run.state, role: "status", "data-run": run.id, title: run.model ? "模型：" + run.model + (run.quota ? "（" + run.quota + "）" : "") : undefined },
+						h("b", null, label),
+						h("span", { className: "atlas-step" }, detail),
+						run.state === "running" ? h("span", { className: "atlas-actions" }, h("button", { type: "button", className: "atlas-btn atlas-stop", disabled: stopping, onClick: stop }, stopping ? "正在停止…" : "停止")) : null);
+				}
+			}
+			if (!noticeEl && !plan && !runEl) return null;
+			return h("div", { className: "atlas-strips" }, noticeEl, plan, runEl);
 		}
 
 		const LAYER = { researchers: "研究者", field: "研究圈", outside: "外部" };
@@ -205,14 +248,15 @@ window.__ModuleLoader__.load({
 			const ref = useRef(null);
 			const [src] = useState(() => {
 				const p = store.pending;
-				return srcFor(p ? p.address : lastAddress(), store.snap.version || 0);
+				return srcFor(p && p.kind === "open" ? p.address : lastAddress(), store.snap.version || 0);
 			});
 			useEffect(() => {
 				const f = { el: ref.current, panel: props.panel, sessionId: props.sessionId || null };
 				store.frames.add(f);
 				const p = store.pending;
 				const onLoad = () => {
-					if (store.pending && store.pending === p) { post({ op: "ack", id: p.cmdId, panels: 1 }); store.pending = null; }
+					// the page reads its own hash on load; a filter or a note still has to be sent
+					if (store.pending && store.pending === p) { setTimeout(() => { sendTo(f, p); post({ op: "ack", id: p.id, panels: 1 }); }, 400); store.pending = null; }
 				};
 				f.el.addEventListener("load", onLoad, { once: true });
 				return () => { store.frames.delete(f); f.el.removeEventListener("load", onLoad); };

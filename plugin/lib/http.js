@@ -3,7 +3,8 @@
  * the DSH browser cookie and lets only the owner through.
  *
  *   GET  /api/atlas/state         long-poll: version, layout, queued commands, last view, run status
- *   POST /api/atlas/action        {op:'view'|'ack'} from the panel client
+ *   POST /api/atlas/action        {op:'view'|'ack'} from the panel client; {op:'confirm'|'cancel', plan} and {op:'stop', label}
+ *                                 come only from the owner's clicks on the panel strip (owner cookie + same-origin header)
  *   GET  /api/atlas/app/<file>    the Atlas web folder, one exact route per file
  *   GET  /api/atlas/app/overlay.css   the CSS overlay (agent-editable)
  *   GET  /api/atlas/ui/panel.css  the plugin's own panel chrome (agent-editable)
@@ -61,6 +62,14 @@ export function registerRoutes(ctx, { hub, runner, webDir, overlayFile, panelCss
       switch (body?.op) {
         case 'view': hub.setView(body.state, body.panel); return json({ ok: true })
         case 'ack': hub.ack(Number(body.id), body.panels); return json({ ok: true })
+        case 'confirm': case 'cancel': case 'stop': {
+          // a click in the panel: the browser sends this header only from the plugin's own buttons (same origin, owner cookie)
+          if (request.headers.get('x-atlas-click') !== '1') return json({ ok: false, error: 'not_a_click', detail: '只有面板上的按钮能做这个' }, 403)
+          if (!runner) return json({ ok: false, error: 'not_configured', detail: '没有配置启动器' })
+          if (body.op === 'cancel') return json({ ok: runner.cancelPlan(String(body.plan ?? '')) })
+          if (body.op === 'stop') return json(await runner.stop(String(body.label ?? '')))
+          return json(await runner.confirm(String(body.plan ?? '')))
+        }
         default: return json({ error: `未知操作：${String(body?.op)}` }, 400)
       }
     },

@@ -36,8 +36,15 @@ test('queries answer in Chinese with the numbers on disk', () => {
   assert.match(topic(m, 'jepa'), /技术方向：JEPA/)
   assert.match(topic(m, 'JEP'), /相近的/)
   const lib = library(m, { layer: 'outside', role: '投资分析' })
-  assert.match(lib, /信息源 1 个/); assert.match(lib, /Stratechery/); assert.doesNotMatch(lib, /量子位/)
-  assert.match(library(m, { text: 'capex' }), /AI capex is rising/)
+  assert.match(lib, /读入条目 2 条/); assert.match(lib, /Stratechery/); assert.doesNotMatch(lib, /NVIDIA 新卡/)
+  assert.match(library(m, { layer: 'outside', role: '投资分析,传话层' }), /读入条目 3 条/)
+  assert.match(library(m, { layer: 'outside', role: ['投资分析', '传话层'], rank: 'S' }), /读入条目 1 条/)
+  assert.match(library(m, { source: '量子位' }), /读入条目 1 条/)
+  assert.match(library(m, { q: 'nvidia' }), /读入条目 2 条/)  // title, any case
+  assert.match(library(m, { layer: '外部', run: '2026-12-06' }), /读入条目 1 条/)
+  assert.match(library(m, { length: 'xl' }), /Nvidia and the moat/)
+  assert.match(library(m, { q: 'capex' }), /AI capex is rising/)
+  assert.match(library(m, { source: 'Lucas Beyer' }), /读入条目 1 条/)  // researchers: the source is the person
   assert.equal(describeAddress(m, 'signal-13'), '信号 13：得分中心化能否修正异步 RL')
   assert.equal(describeAddress(m, 'person-lucas-beyer'), '研究者：Lucas Beyer')
 })

@@ -4,123 +4,180 @@ import { execFileSync } from 'node:child_process'
 import { existsSync, readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { Runner, missingLayers, parseLauncherOutput, progressOf } from '../lib/runner.js'
-import { describeList, describePlan, describeStart, describeStatus } from '../lib/tools.js'
+import { Runner, beijing, missingLayers, parseLauncherOutput } from '../lib/runner.js'
+import { describeExport, describeList, describePlan, describeStatus, describeStop } from '../lib/tools.js'
 import { fixtureWeb, tmp } from './helpers.mjs'
 
 const FAKE = resolve(fileURLToPath(new URL('.', import.meta.url)), '../dev/fake-run.mjs')
 const sleep = ms => new Promise(r => setTimeout(r, ms))
+const STATUS_KEYS = ['label', 'phase', 'date', 'model', 'started', 'ended', 'agents_done', 'agents_seen', 'calls', 'prompt_tokens', 'minutes', 'last_event', 'signals', 'start_graph_ok', 'error', 'reason', 'stop_file', 'last_log_line', 'result']
 
-function fake(seconds = '2') {
+function fake(seconds = '2', extra = {}) {
   const web = fixtureWeb(), dir = tmp('atlas-runs-')
-  const env = { ATLAS_WEB_DIR: web, ATLAS_RUN_DIR: dir, ATLAS_FAKE_SECONDS: seconds }
+  const env = { ATLAS_WEB_DIR: web, ATLAS_RUN_DIR: dir, ATLAS_FAKE_SECONDS: seconds, ...extra }
   const raw = (...args) => execFileSync(process.execPath, [FAKE, ...args], { env: { ...process.env, ...env } }).toString()
   const sh = (...args) => JSON.parse(raw(...args).trim())
   return { web, dir, env, sh, raw }
 }
+const refusal = (r, error) => { assert.deepEqual(Object.keys(r).slice(0, 3), ['ok', 'error', 'detail']); assert.equal(r.ok, false); assert.equal(r.error, error) }
 
-test('fake launcher list: the contract shape, one JSON line, ok first, missing layers visible', () => {
+test('fake list: one JSON line, ok first, the contract shape, missing layers visible', () => {
   const { sh, raw } = fake()
   const text = raw('list')
   assert.equal(text.trim().split('\n').length, 1)
   assert.ok(text.startsWith('{"ok":'))
   const l = sh('list')
-  for (const k of ['ok', 'days', 'lines', 'models', 'parallel', 'launch_runs']) assert.ok(k in l, k)
-  assert.deepEqual(l.days.map(d => d.date), ['2026-12-05', '2026-12-06', '2026-12-07'])  // boot runs are not days
-  assert.deepEqual(Object.keys(l.days[0]), ['date', 'layers', 'total'])
+  assert.deepEqual(Object.keys(l), ['ok', 'days', 'lines', 'models', 'parallel', 'launch_runs'])
+  assert.deepEqual(l.days.map(d => d.date), ['2026-12-05', '2026-12-06', '2026-12-07'])
   assert.deepEqual(missingLayers(l.days[1]), ['researchers'])
-  assert.deepEqual(missingLayers(l.days[0]), [])
   assert.deepEqual(Object.keys(l.lines[0]), ['label', 'model', 'days_done', 'last_day', 'running', 'stopped', 'workspace', 'snapshots'])
   assert.deepEqual(Object.keys(l.models[0]), ['model', 'quota', 'default'])
   assert.equal(l.models.find(m => m.default).model, 'kimi-k3.1-pro-highspeed')
-  assert.match(l.models.find(m => m.model === 'kimi-for-coding-highspeed').quota, /主人套餐额度，5 小时上限/)
-  assert.ok(!l.models.some(m => /k2\.7|gemini/.test(m.model)))
+  assert.match(l.models.find(m => m.model === 'kimi-for-coding-highspeed').quota, /主人套餐额度/)
+  assert.ok(!l.models.some(m => /gemini|k2\.7/.test(m.model)))
   assert.match(describeList(l), /2026-12-06（100 条，缺研究者层）/)
 })
 
-test('fake launcher start --dry-run and every refusal shape', () => {
+test('fake start --dry-run shape, default model, warnings; every refusal shape; status/stop/export/audit when empty', () => {
   const { sh } = fake()
-  const plan = sh('start', '--date', '2026-12-07', '--model', 'deepseek-v4.1-flash-1214', '--from', '主线', '--dry-run')
-  assert.deepEqual(Object.keys(plan), ['ok', 'label', 'date', 'model', 'quota', 'from', 'workspace', 'would_run'])
-  assert.equal(plan.label, 'launch-2026-12-07-deepseek-v4.1-flash-1214')
-  assert.deepEqual(plan.from, { line: '主线', snapshot: '2026-12-06', files: 3 })
-  assert.equal(sh('list').launch_runs.length, 0, 'a dry run starts nothing')
-  const refusal = (r, error) => { assert.deepEqual(Object.keys(r).slice(0, 3), ['ok', 'error', 'detail']); assert.equal(r.ok, false); assert.equal(r.error, error) }
-  const noInbox = sh('start', '--date', '2026-12-20', '--model', 'kimi-k3.1-pro-highspeed', '--from', '主线', '--dry-run')
-  refusal(noInbox, 'no_inbox'); assert.equal(noInbox.latest_day, '2026-12-07')
-  refusal(sh('start', '--date', '2026-12-07', '--model', 'gemini-4-neon', '--from', '主线', '--dry-run'), 'model_not_allowed')
-  refusal(sh('start', '--date', '2026-12-07', '--model', 'kimi-k3.1-pro-highspeed', '--from', '支线', '--dry-run'), 'no_such_line')
-  refusal(sh('start', '--date', '2026-12-05', '--model', 'kimi-k3.1-pro-highspeed', '--from', '主线', '--dry-run'), 'no_start_graph')
-  assert.deepEqual(sh('status'), { ok: true, label: null, phase: null })
-  refusal(sh('stop', '--label', 'nope'), 'no_such_line')
+  const plan = sh('start', '--date', '2026-12-07', '--dry-run')
+  assert.deepEqual(Object.keys(plan), ['ok', 'dry_run', 'label', 'date', 'model', 'quota', 'rerun', 'from', 'workspace', 'would_run', 'warnings'])
+  assert.equal(plan.model, 'kimi-k3.1-pro-highspeed'); assert.equal(plan.label, 'launch-2026-12-07-kimi-k3.1-pro-highspeed')
+  assert.deepEqual(Object.keys(plan.from), ['line', 'snapshot', 'digest', 'files'])
+  assert.equal(plan.from.line, '主线'); assert.equal(plan.from.snapshot, '2026-12-06')
+  assert.deepEqual(plan.warnings, [])
+  assert.match(sh('start', '--date', '2026-12-07', '--model', 'deepseek-v4.1-flash-1214', '--dry-run').warnings[0], /变慢/)
+  assert.deepEqual(sh('status'), { ok: true, runs: [] }, 'a dry run starts nothing')
+  const noInbox = sh('start', '--date', '2026-12-20', '--dry-run'); refusal(noInbox, 'no_inbox'); assert.equal(noInbox.latest_day, '2026-12-07')
+  refusal(sh('start', '--date', '2026-12-07', '--model', 'gemini-4-neon', '--dry-run'), 'model_not_allowed')
+  refusal(sh('start', '--date', '2026-12-07', '--from', '支线', '--dry-run'), 'no_such_line')
+  refusal(sh('start', '--date', '2026-12-05', '--dry-run'), 'no_start_graph')
+  refusal(sh('start', '--dry-run'), 'bad_arguments')
+  refusal(sh('stop', '--label', 'nope'), 'no_such_label')
+  refusal(sh('export', '--label', 'nope'), 'no_such_run')
+  assert.equal(sh('audit').ok, true); refusal(sh('audit', '--line', 'nope'), 'no_such_line')
 })
 
-test('fake launcher real start: progress via status, already_running, label_exists, done, next day needs the snapshot, stop', async () => {
+test('fake real start: shapes, already_running, progress through status, done, label_exists → rerun, stop, export', async () => {
   const { sh, dir } = fake()
-  const started = sh('start', '--date', '2026-12-06', '--model', 'kimi-k3.1-pro-highspeed', '--from', '主线')
-  for (const k of ['graph_files', 'state_file', 'lock', 'stop_file', 'logs', 'result', 'pid', 'parallel']) assert.ok(k in started, k)
+  const started = sh('start', '--date', '2026-12-06')
+  for (const k of ['ok', 'label', 'date', 'model', 'quota', 'parallel', 'rerun', 'from', 'pid', 'warnings', 'stop_file', 'result']) assert.ok(k in started, k)
+  assert.deepEqual(Object.keys(started.from), ['line', 'snapshot', 'digest', 'graph_files'])
   assert.equal(started.parallel, 2)
-  const busy = sh('start', '--date', '2026-12-07', '--model', 'kimi-k3.1-pro-highspeed', '--from', '主线', '--dry-run')
-  assert.equal(busy.error, 'already_running'); assert.match(busy.detail, /已有运行在跑/)
-  await sleep(1200)
-  const mid = sh('status', '--label', started.label)
-  assert.deepEqual(Object.keys(mid), ['ok', 'label', 'phase', 'date', 'model', 'started', 'ended', 'agents_done', 'agents_seen', 'calls', 'prompt_tokens', 'minutes', 'last_event', 'signals', 'error', 'stop_file', 'last_log_line', 'result'])
-  assert.equal(mid.phase, 'running'); assert.ok(progressOf(mid) > 0 && progressOf(mid) < 100, `progress ${progressOf(mid)}`)
-  for (let i = 0; i < 40 && sh('status', '--label', started.label).phase === 'running'; i++) await sleep(150)
-  const end = sh('status', '--label', started.label)
-  assert.equal(end.phase, 'done'); assert.equal(progressOf(end), 100)
+  const busy = sh('start', '--date', '2026-12-07', '--dry-run'); refusal(busy, 'already_running'); assert.equal(busy.label, started.label)
+  const early = sh('status', '--label', started.label)
+  assert.deepEqual(Object.keys(early), ['ok', 'runs']); assert.deepEqual(Object.keys(early.runs[0]), STATUS_KEYS)
+  assert.equal(early.runs[0].agents_done, null); assert.equal(early.runs[0].minutes, null); assert.equal(early.runs[0].signals, null)
+  await sleep(900)
+  const mid = sh('status').runs[0]
+  assert.equal(mid.phase, 'running'); assert.ok(mid.agents_seen > 0); assert.equal(mid.start_graph_ok, true)
+  assert.match(describeStatus({ ok: true, runs: [mid] }), /已跑 \d+ 分钟，看到 \d 个 agent/)
+  for (let i = 0; i < 40 && sh('status').runs[0].phase === 'running'; i++) await sleep(150)
+  const end = sh('status').runs[0]
+  assert.equal(end.phase, 'done'); assert.equal(end.agents_done, 7); assert.equal(typeof end.minutes, 'number'); assert.equal(end.signals, 0)
   assert.ok(existsSync(end.result) && end.result.startsWith(dir))
   assert.equal(JSON.parse(readFileSync(end.result, 'utf8')).read, 100)
-  assert.equal(sh('start', '--date', '2026-12-06', '--model', 'kimi-k3.1-pro-highspeed', '--from', '主线', '--dry-run').error, 'label_exists')
+  const again = sh('start', '--date', '2026-12-06', '--dry-run'); refusal(again, 'label_exists'); assert.equal(again.rerun_label, `${started.label}-r2`)
+  assert.equal(sh('start', '--date', '2026-12-06', '--rerun', '--dry-run').label, `${started.label}-r2`)
+  const ex = sh('export', '--label', started.label)
+  assert.deepEqual(Object.keys(ex), ['ok', 'label', 'date', 'files', 'page_untouched'])
+  assert.match(describeExport(ex, sh('status')), /模型 kimi-k3\.1-pro-highspeed/)
   // 12-07 from the new line needs its 12-06 end snapshot, which it now has
-  assert.equal(sh('start', '--date', '2026-12-07', '--model', 'coding-model-pro-1216', '--from', started.label, '--dry-run').ok, true)
-  const again = sh('start', '--date', '2026-12-07', '--model', 'coding-model-pro-1216', '--from', started.label)
-  const stopped = sh('stop', '--label', again.label)
-  assert.deepEqual(Object.keys(stopped), ['ok', 'killed', 'kept', 'status'])
+  const next = sh('start', '--date', '2026-12-07', '--model', 'coding-model-pro-1216', '--from', started.label)
+  refusal(sh('export', '--label', next.label), 'not_done')
+  const stopped = sh('stop', '--label', next.label)
+  assert.deepEqual(Object.keys(stopped), ['ok', 'label', 'killed', 'exited', 'kept', 'status'])
   assert.equal(stopped.status.phase, 'stopped')
+  const twice = sh('stop', '--label', next.label)
+  assert.deepEqual(Object.keys(twice), ['ok', 'killed', 'already', 'status']); assert.equal(twice.already, 'stopped')
+  assert.match(describeStop(twice), /不用停/)
 })
 
-test('Runner against a real-looking launcher: only list, status and dry-run; start and stop not enabled', async () => {
-  const { env } = fake()
-  const r = new Runner({ command: [process.execPath, FAKE], env })  // allowStart defaults to false
-  assert.equal((await r.list()).ok, true)
-  assert.equal(r.quota['deepseek-v4.1-flash-1214'], '公司免费端点')
-  const plan = await r.dryRun({ date: '2026-12-07' })
-  assert.equal(plan.ok, true); assert.equal(plan.model, 'kimi-k3.1-pro-highspeed')
-  assert.match(describePlan(plan), /规模：一天约 20–60 分钟/)
-  const st = await r.start({ date: '2026-12-07', confirmed: true })
-  assert.equal(st.error, 'not_enabled'); assert.match(describeStart(st), /还没有开放/)
-  assert.equal((await r.stop('x')).error, 'not_enabled')
-  assert.deepEqual((await r.status()), { ok: true, label: null, phase: null })
+test('Runner: plan then confirm is the only way to start; whitelist; not enabled without allowStart', async () => {
+  const { env } = fake('3')
+  const off = new Runner({ command: [process.execPath, FAKE], env })
+  const p0 = await off.makePlan({ date: '2026-12-07' })
+  assert.equal(p0.ok, true); assert.ok(p0.plan_id)
+  assert.equal(off.publicPlan().enabled, false)
+  assert.equal((await off.confirm(p0.plan_id)).error, 'not_enabled')
+  assert.equal((await off.stop('x')).error, 'not_enabled')
+  assert.deepEqual(await off.status(), { ok: true, runs: [] })
+
+  const plans = [], notices = []
+  const r = new Runner({ command: [process.execPath, FAKE], env, allowStart: true, pollMs: 150, onPlan: p => plans.push(p), onNotice: t => notices.push(t) })
+  assert.equal((await r.makePlan({ date: '2026-12-07', model: 'gemini-4-neon' })).error, 'model_not_allowed')
+  const plan = await r.makePlan({ date: '2026-12-07', model: 'deepseek-v4.1-flash-1214' })
+  const pub = plans.at(-1)
+  assert.equal(pub.id, plan.plan_id); assert.equal(pub.quota, '公司免费端点'); assert.match(pub.warnings[0], /变慢/); assert.match(pub.scale, /20–60 分钟/)
+  assert.ok(!JSON.stringify(pub).includes('args'), 'the public plan carries no launcher arguments')
+  assert.match(describePlan(plan), /确认启动/); assert.match(describePlan(plan), /提醒：同一个免费端点/)
+  assert.equal((await r.confirm('forged')).error, 'no_plan')
+  const go = await r.confirm(plan.plan_id)
+  assert.equal(go.ok, true); assert.equal(go.model, 'deepseek-v4.1-flash-1214'); assert.equal(plans.at(-1), null)
+  assert.equal((await r.confirm(plan.plan_id)).error, 'no_plan', 'a plan starts once')
+  const busy = await r.makePlan({ date: '2026-12-06' })
+  assert.equal(busy.error, 'already_running'); assert.match(notices.at(-1), /^已有运行在跑/)
+  const p2 = await r.makePlan({ date: '2026-12-05' })
+  assert.equal(p2.error, 'no_start_graph')
+  assert.equal(r.cancelPlan('nope'), false)
+  const st = await r.stop(go.label)
+  assert.equal(st.ok, true); assert.equal(st.status.phase, 'stopped')
+  r.dispose(); off.dispose()
 })
 
-test('Runner with the fake launcher: whitelist, confirmation, busy notice, progress, refresh hook, finish', async () => {
-  const { env, dir } = fake()
-  const statuses = [], notices = []
+test('Runner: progress via status, refresh hook on done, finish', async () => {
+  const { env, dir } = fake('2')
+  const statuses = []
   let finished = null
   const marker = `${dir}/refreshed`
-  const r = new Runner({ command: [process.execPath, FAKE], env, allowStart: true, pollMs: 150, refreshCommand: ['/bin/sh', '-c', `touch ${marker}`], onStatus: s => statuses.push(s), onFinish: s => { finished = s }, onNotice: t => notices.push(t) })
-  assert.equal((await r.start({ date: '2026-12-07', model: 'gemini-4-neon', confirmed: true })).error, 'model_not_allowed')
-  const unconfirmed = await r.start({ date: '2026-12-07' })
-  assert.equal(unconfirmed.error, 'needs_confirmation'); assert.match(unconfirmed.detail, /20–60 分钟/)
-  const go = await r.start({ date: '2026-12-07', confirmed: true })
-  assert.equal(go.ok, true)
-  const busy = await r.start({ date: '2026-12-06', confirmed: true })
-  assert.equal(busy.error, 'already_running'); assert.match(notices.at(-1), /^已有运行在跑/)
-  const bad = await r.dryRun({ date: '2026-12-06', model: 'coding-model-pro-1216' })
-  assert.equal(bad.error, 'already_running')
-  for (let i = 0; i < 60 && !finished; i++) await sleep(150)
+  const r = new Runner({ command: [process.execPath, FAKE], env, allowStart: true, pollMs: 150, refreshCommand: ['/bin/sh', '-c', `touch ${marker}`], onStatus: s => statuses.push(s), onFinish: s => { finished = s } })
+  const plan = await r.makePlan({ date: '2026-12-07' })
+  assert.equal((await r.confirm(plan.plan_id)).ok, true)
+  for (let i = 0; i < 80 && !finished; i++) await sleep(100)
   assert.equal(finished?.phase, 'done')
   assert.ok(existsSync(marker), 'refreshCommand ran on done')
-  assert.ok(statuses.some(s => s.phase === 'running' && progressOf(s) > 0 && progressOf(s) < 100), 'saw progress')
-  assert.match(describeStatus(finished), /已完成/)
+  assert.ok(statuses.some(s => s.phase === 'running' && s.agents_seen > 0))
   r.dispose()
 })
 
-test('Runner without runCommand refuses; output parsing; 429 says stop', async () => {
-  const r = new Runner({})
-  assert.equal((await r.list()).error, 'not_configured')
+test('Runner: start_graph_ok false → stopped at once and the owner told the run is void; null too long → told', async () => {
+  {
+    const { env } = fake('4', { ATLAS_FAKE_BAD_GRAPH: '1' })
+    const notices = []
+    const r = new Runner({ command: [process.execPath, FAKE], env, allowStart: true, pollMs: 150, graphCheckMs: 200, onNotice: t => notices.push(t) })
+    const plan = await r.makePlan({ date: '2026-12-07' })
+    const go = await r.confirm(plan.plan_id)
+    for (let i = 0; i < 40 && !notices.some(n => /作废/.test(n)); i++) await sleep(100)
+    assert.ok(notices.some(n => /起始图谱不对，已停止，这次运行作废/.test(n)), notices.join('|'))
+    await sleep(300)
+    const s = await r.status(go.label)
+    assert.equal(s.runs[0].phase, 'stopped')
+    r.dispose()
+  }
+  {
+    const { env } = fake('4', { ATLAS_FAKE_GRAPH_NULL: '1' })
+    const notices = []
+    const r = new Runner({ command: [process.execPath, FAKE], env, allowStart: true, pollMs: 150, graphCheckMs: 100, graphGiveUpMs: 300, onNotice: t => notices.push(t) })
+    const plan = await r.makePlan({ date: '2026-12-07' })
+    const go = await r.confirm(plan.plan_id)
+    for (let i = 0; i < 40 && !notices.length; i++) await sleep(100)
+    assert.match(notices[0] ?? '', /还没确认起始图谱/)
+    await r.stop(go.label)
+    r.dispose()
+  }
+})
+
+test('Runner: busy is retried once; refusals pass detail through; no runCommand; output parsing; Beijing time', async () => {
+  const { env } = fake('2', { ATLAS_FAKE_FAIL: 'busy' })
+  const r = new Runner({ command: [process.execPath, FAKE], env, busyRetryMs: 50 })
+  const t0 = Date.now()
+  const b = await r.makePlan({ date: '2026-12-07' })
+  assert.equal(b.error, 'busy'); assert.ok(Date.now() - t0 >= 50, 'retried after a pause')
+  assert.match(describePlan({ ok: false, error: 'on_battery', detail: '电脑在用电池，不启动' }), /启动器拒绝（on_battery）：电脑在用电池，不启动/)
+  assert.match(describePlan({ ok: false, error: 'label_exists', detail: 'x 已经存在', rerun_label: 'x-r2' }), /可以重跑成 x-r2/)
+  assert.equal((await new Runner({}).list()).error, 'not_configured')
   assert.deepEqual(parseLauncherOutput('noise\n{"ok":true,"x":1}\n'), { ok: true, x: 1 })
   assert.equal(parseLauncherOutput('nothing'), undefined)
   assert.match(describeStatus({ ok: false, error: 'launcher_failed', detail: '429 Too Many Requests' }), /不要重试/)
+  assert.equal(beijing('2026-12-18T21:21:00Z'), '12-19 05:21')
 })

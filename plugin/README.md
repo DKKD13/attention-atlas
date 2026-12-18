@@ -7,6 +7,20 @@
 
 面板本身就是 Atlas 的 `web/` 目录（只读，插件不改它），嵌在 iframe 里。
 
+## 在这台 Mac 上试一下
+
+1. 打开“终端”，运行（路径换成这个插件所在的位置）：
+   ```sh
+   <插件目录>/dev/start-mac.sh
+   ```
+   它会用 `atlas-qa` 这个 DSH 配置在 18190 端口启动 DSH，最后打印一行 `http://127.0.0.1:18190/?token=…`。模型的 key 只放进 DSH 进程的环境变量，不会打印出来。
+2. 把那行地址复制到浏览器打开，就登录进 DSH 了。这个地址相当于登录凭证，只给自己用。
+3. 左侧导航点「Atlas」看整页；或者点「新会话」，发一句话，再点右上角“打开右侧边栏”，选「Atlas 研究面板」，就能边聊边看。
+4. 试着对 agent 说：「打开 Atlas 里编号 13 的信号」「把资料库切到外部来源，只看投资分析」「把高优先的颜色改成深蓝试试」「恢复原样」。
+5. 用完关掉：`<插件目录>/dev/start-mac.sh stop`（只停这个脚本启动的那一个）。
+
+再次运行 `start-mac.sh` 时如果 DSH 已经在跑，它只会重新打印登录地址。
+
 ## 安装
 
 需要 Node 24（DSH 0.2.x 的要求）。
@@ -34,7 +48,7 @@ dsh plugin --profile <你的 profile> add <本目录的绝对路径>
     refreshCommand: [...]   # 可选：运行完成后跑一次，再让面板重载
 ```
 
-接真启动器时只开放 list、status 和出计划（--dry-run）；真正的启动和停止会回复“还没有开放”。
+接真启动器时，真正的启动和停止还要再加一行 `allowStart: true`，不加就会回复“还没有开放”。目前这一行没有打开，也没有在这台机器上执行过真启动器。
 
 插件目录挪了位置后，profile 里的链接会失效，要重新执行一次 `dsh plugin add`。
 
@@ -42,41 +56,47 @@ dsh plugin --profile <你的 profile> add <本目录的绝对路径>
 
 | 工具 | 做什么 |
 |---|---|
-| `atlas_read` | 读数据：概览、某条信号、按优先级/阶段列信号、技术方向、资料库（按层、角色、地位、关键词筛）。数据文件变了会自动重读 |
-| `atlas_open` | 让面板翻到某个地址，比如 `signal-13`、`library-outside`、`v=signals&pr=high`；回复里会说有没有面板收到 |
-| `atlas_view` | 用户现在在面板的哪一页、哪一条 |
+| `atlas_read` | 读数据：概览、某条信号、按优先级/阶段列信号、技术方向、资料库的逐条材料（和页面一样按层、角色、地位、类型、来源、哪次运行、篇幅、关键词筛）。数据文件变了会自动重读 |
+| `atlas_open` | 让面板翻到某个地址或设好筛选，比如 `signal-13`、`v=library&layer=outside&role=投资分析`、`v=signals&priority=high`。每次都带一句 note，面板上会显示它和「回到之前」按钮 |
+| `atlas_view` | 用户现在在面板的哪一页、哪一条、设了哪些筛选 |
 | `atlas_ui` | 看/写/清空覆盖样式，切换布局（side 在对话旁 / full 占满主区）。样式只用 `[data-block="…"]` 和 `:root` 变量写，不依赖页面的 class 名 |
-| `atlas_run` | list / status / plan / start / stop。只有主人明确要求才出计划；先说清日期、模型和额度、规模（一天约 20–60 分钟、1700 万–6400 万 prompt tokens），主人同意后才启动；不自己换模型；一次只跑一个，再要就提示「已有运行在跑」；遇到 429 停下不重试 |
+| `atlas_run` | list / status / plan / stop / export / audit。agent 只能出计划，不能启动：计划出现在面板顶部，写着日期、模型、用谁的额度、规模（一天约 20–60 分钟、1700 万–6400 万 prompt tokens）和启动器的提醒，只有你点「确认启动」才会开始。跑着的时候面板顶部有「停止」。不自己换模型；一次只跑一个，再要就提示「已有运行在跑」；遇到 429 停下不重试 |
 
 agent 也可以直接用自己的文件工具改 `ui/overlay.css` 或 `ui/panel.css`，面板会自动重载。
 
 ## 启动器约定
 
-启动器是一个外部命令，有四个子命令，每次只打印一行 JSON，第一个字段是 `ok`；拒绝时是 `{ok:false, error, detail}`，面板原样显示 detail：
+启动器是一个外部命令，每个子命令只打印一行 JSON，第一个字段是 `ok`；拒绝时是 `{ok:false, error, detail}`，面板和 agent 都把 detail 原样转给你：
 
 ```
 list
-start --date D --model M --from <运行线> [--dry-run]
-status [--label L]
+start --date D [--model M] [--from <运行线>] [--dry-run] [--rerun]
+status [--label L]          → {ok, runs:[…]}
 stop --label L
+export --label L
+audit [--line L]            （只读）
 ```
 
-各字段见 `dev/fake-run.mjs` 和 `test/runner.test.mjs`。进度只从 status 读，不解析日志；运行结果文件只读不写。
+各字段见 `dev/fake-run.mjs` 和 `test/runner.test.mjs`。插件的做法：
+- 进度只从 status 读，不解析日志；跑着时显示开始时间、已跑几分钟、看到几个 agent、最近一步，不显示百分比。时间按北京时间显示。
+- 启动约一分钟后看 `start_graph_ok`：是 false 就立刻停掉并告诉你这次作废；5 分钟还是 null 也会告诉你。
+- `busy` 会隔几秒重试一次；`label_exists` 时 agent 会告诉你可以重跑成哪个名字，你同意才带 `--rerun`。
+- 运行完成后，如果配置了 `refreshCommand` 就先跑它，再让面板重新载入。运行结果文件只读不写。
 
 ## 测试
 
 ```sh
-npm test                      # 即 node --test test/*.test.mjs，20 个用例，只用假启动器
+npm test                      # 即 node --test test/*.test.mjs，22 个用例，只用假启动器
 ```
 
 真模型验收（需要一个跑着的 DSH，日志里有带 token 的登录地址）：
 
 ```sh
-node qa/journey.mjs --web-log <dsh 日志> --web-dir <Atlas web 目录> --out qa/run-01 \
+node qa/journey.mjs --web-log ~/.dsh/profiles/atlas-qa/dsh-atlas-data/dsh.log --web-dir <Atlas web 目录> --out qa/run-02 \
   [--playwright <含 node_modules/playwright 的目录>] [--only 1,2,3]
 ```
 
-每步写一行 `steps.jsonl`、一张截图；结果汇总见 `qa/run-01/SUMMARY.md`。跑之前清空假启动器状态（`<dataDir>/runs/`），否则同一天的运行线会提示已存在。
+每步写一行 `steps.jsonl`、一张截图；结果汇总见 `qa/run-02/SUMMARY.md`（上一版界面的结果在 `qa/run-01/`）。跑之前清空假启动器状态（`<dataDir>/runs/`），否则同一天的运行线会提示已存在。
 
 ## 删除测试 profile
 

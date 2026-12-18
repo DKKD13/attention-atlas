@@ -7,7 +7,9 @@
 #     The real launcher (documented, not run by this plugin's tests):
 #       runCommand: [python3, bench/goal_agent/launch.py]
 #       runCwd: ~/Documents/ai-researcher-tracker   (write the absolute path)
-#     With a real launcher only list, status and start --dry-run are wired; start and stop answer "not enabled yet".
+#     A real start or stop needs allowStart: true as well; without it they answer "not enabled yet".
+#   allowStart: true lets the owner's 「确认启动」 click and the 「停止」 button reach a real launcher (default false;
+#     the fake launcher always may). The agent can only make a plan; a run starts only from the click.
 #   runCwd: working folder for runCommand
 #   runEnv: extra environment for runCommand (fake: ATLAS_FAKE_SECONDS)
 #   refreshCommand: argv run once when a run's status turns done (default: none), before the panel reloads
