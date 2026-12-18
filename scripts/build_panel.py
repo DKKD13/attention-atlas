@@ -158,9 +158,15 @@ def norm(s):
     return re.sub(r"\s+", "", s or "")
 
 
-def agent_stats(agent, events, run_date, notes_text, failed_names):
+def qnorm(s):
+    """Quote text for matching: lower case, no spaces or punctuation (so `vision--language`,
+    `Gemma~4` and curly quotes match their plain forms)."""
+    return re.sub(r"[\W_]+", "", (s or "").lower())
+
+
+def agent_stats(agent, events, run_date, failed_names):
     rows, unpaired = flatten(events)
-    tools, quotes_bad, errors, cutoff, writes = {}, [], [], [], []
+    tools, quotes_bad, quotes_ok, errors, cutoff, writes = {}, [], [], [], [], []
     turns = reasoning_turns = content_turns = reasoning_chars = results = 0
     first_brief, delegated, n_quote = None, [], 0
     for r in rows:
@@ -190,16 +196,18 @@ def agent_stats(agent, events, run_date, notes_text, failed_names):
             writes.append(args["path"])
         if name == "delegate":
             delegated.append(args.get("name"))
+        found = None
         if name == "check_quote":
             n_quote += 1
             found = resj.get("found") if isinstance(resj, dict) else ('"found": false' not in (res or ""))
             if found is False:
                 q = str(args.get("quote") or args.get("text") or "")
-                short = len(norm(q)) < 12  # a bare number or a word: no way to tell where it went
+                short = len(qnorm(q)) < 12  # a bare number or a word: no way to tell where it went
                 quotes_bad.append({
                     "E": r["E"], "doc": args.get("doc_id") or args.get("doc") or args.get("id"),
-                    "quote": q[:200], "short": short,
-                    "in_notes": (not short) and norm(q)[:24] in notes_text})
+                    "quote": q[:200], "short": short, "q": qnorm(q), "in_notes": False})
+            elif found:
+                quotes_ok.append(qnorm(str(args.get("quote") or args.get("text") or "")))
         if name in ("search_archive", "read_doc") and res and run_date:
             late = sorted({d for d in DAY.findall(res) if d > run_date})
             if late:
@@ -210,7 +218,7 @@ def agent_stats(agent, events, run_date, notes_text, failed_names):
         "reasoning_chars": reasoning_chars,
         "finished": tools.get("finish", 0) > 0,
         "failed": agent["name"] in failed_names,
-        "quotes": n_quote, "quotes_bad": quotes_bad,
+        "quotes": n_quote, "quotes_bad": quotes_bad, "quotes_ok": quotes_ok,
         "errors": errors, "cutoff": cutoff, "writes": writes,
         "delegated": delegated, "first_brief": first_brief,
     }, rows
@@ -322,6 +330,16 @@ def lead_nodes(rows, agents_by_name, stage_of):
     return out
 
 
+# Item-by-item reviews done after a run (by Claude in this project, not by the user). Shown beside the
+# rule's own result, never in its place: run label -> {check key, or "why" for the stop reason: text}
+_K27_1130 = ("笔记里打 ✓ 的 22 条都有核对通过的记录；唯一的问题是 graph/people/natolambert.md 里有一句"
+             "把 5 个没核过的演讲标题也说成了已核。")
+REVIEWS = {
+    "2026-11-30@kimi-k2.7-code-highspeed": {"quotes_notes": "Claude 12-18 逐条复核：" + _K27_1130},
+    "2026-12-01@kimi-k2.7-code-highspeed": {
+        "why": "Claude 12-18 逐条复核了 11-30：「8 条仍被写进笔记并标 ✓」不成立。" + _K27_1130},
+}
+
 OPENER = re.compile(r"^(?:\S+ )?(?:运行完成|冷启动第一周已完成)。\s*")
 NAMED = re.compile(r"(?:runs/[^\s`'\"]+?/)?notes/[\w.-]+\.md|graph/[\w./-]+?\.md")
 
@@ -365,6 +383,9 @@ def build_run(raw, run, states):
         base["state"] = (st or {}).get("state", "unfinished")
         if st and st.get("why"):
             base["why"] = st["why"]
+    review = REVIEWS.get(lab, {})
+    if base.get("why") and review.get("why"):
+        base["why_review"] = review["why"]
     if not base["has_record"]:
         return base, None
     d = jload(path)
@@ -376,8 +397,9 @@ def build_run(raw, run, states):
     base["completion_tokens"] = usage.get("completion_tokens")
     base["headline"] = headline_of(s.get("conclusion"), s.get("lead_report"))
     run_date = base["date"]
-    notes_text = norm("\n".join(v for k, v in (d.get("files") or {}).items()
-                                if k.startswith("notes/") and isinstance(v, str)))
+    notes_raw = "\n".join(v for k, v in (d.get("files") or {}).items()
+                          if k.startswith("notes/") and isinstance(v, str))
+    notes_text = norm(notes_raw)
     failed_names = {f.get("name") for f in s.get("failures") or []}
     agents, rows_by = [], {}
     t_start = min((a["at"] for a in d.get("agents", []) if a.get("at")), default=None)
@@ -391,7 +413,7 @@ def build_run(raw, run, states):
         tr = a.get("trace")
         tpath = os.path.join(raw, tr[len("data/"):]) if tr else None
         events = jload(tpath) if tpath and os.path.exists(tpath) else []
-        stats, rows = agent_stats(a, events, run_date, notes_text, failed_names)
+        stats, rows = agent_stats(a, events, run_date, failed_names)
         rows_by[a["name"]] = rows
         agents.append({
             "i": i, "name": a["name"], "skill": a.get("skill"),
@@ -449,6 +471,12 @@ def build_run(raw, run, states):
     in_progress = base["state"] in ("running", "unfinished", "stopped")
     checks = []
     nq = sum(a["quotes"] for a in agents)
+    notes_q = qnorm(notes_raw)
+    ok = [p for a in agents for p in a.pop("quotes_ok")]
+    for a in agents:
+        for q in a["quotes_bad"]:
+            t = q.pop("q")  # in the notes, and not verified anywhere in the run in this or a fuller form
+            q["in_notes"] = not q["short"] and t in notes_q and not any(t in p for p in ok)
     bad = [dict(q, agent=a["i"]) for a in agents for q in a["quotes_bad"]]
     bad_notes = [q for q in bad if q["in_notes"]]
     n_short = sum(1 for q in bad if q["short"])
@@ -456,10 +484,11 @@ def build_run(raw, run, states):
                    "value": (f"{nq} 次，没核上 {len(bad)} 次" + (f"（其中 {n_short} 次只是一个数字或词）" if n_short else "")) if nq else "没有核对过原话",
                    "items": bad[:40]})
     if len(bad) > n_short:
-        checks.append({"key": "quotes_notes", "label": "没核上的原话有没有写进笔记",
-                       "status": "warn" if bad_notes else "ok",
-                       "value": f"{len(bad_notes)} 条在笔记里原样出现" if bad_notes else "都没有写进笔记",
-                       "note": "按原话前 24 个字在当天笔记里查；只是一个数字或词的不查。",
+        checks.append({"key": "quotes_notes", "label": "没核上的原话在笔记里有没有出现",
+                       "status": "info" if bad_notes else "ok",
+                       "value": f"{len(bad_notes)} 条出现了" if bad_notes else "都没有出现",
+                       "note": "去掉空格和标点后拿整句在当天笔记里找；在别处核对通过的同一句不算，只是一个数字或词的不查。"
+                               "这条只看文字在不在：出现的可能是从另一份原文读到的同一句，也看不出笔记有没有把它说成已核，所以不算问题，要看上下文。",
                        "items": bad_notes[:40]})
     late = [dict(c, agent=a["i"]) for a in agents for c in a["cutoff"]]
     checks.append({"key": "cutoff", "label": f"有没有看到 {run_date} 之后的材料",
@@ -525,6 +554,9 @@ def build_run(raw, run, states):
         "failures": fails, "agents": agents, "process": process, "checks": checks,
         "graph": graph, "files": files, "raw": f"raw/run-{lab}.json",
     })
+    for c in checks:
+        if c["key"] in review:
+            c["review"] = review[c["key"]]
     base["warn"] = [c["label"] + "：" + c["value"] for c in checks if c["status"] == "warn"]
     base["quotes"] = nq
     base["quotes_bad"] = len(bad)

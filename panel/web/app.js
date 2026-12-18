@@ -322,6 +322,7 @@
       out.push(el('li', null,
         el('a', { class: 't', href: runHref(r.label) }, runName(r)),
         stop ? el('div', { class: 'why' }, '停了：' + whyText(r)) : null,
+        stop && r.why_review ? el('div', { class: 'review' }, r.why_review) : null,
         r.warn && r.warn.length ? el('ul', null, r.warn.map(w => el('li', null, w))) : null));
     }
     return out;
@@ -376,7 +377,8 @@
     const t = trackOf(r.track);
     col.append(crumb(el('a', { href: '#/' }, '‹ 总览'), '·', t.name));
     col.append(el('h1', null, runName(r)), stateLine(r));
-    if (r.state === 'stopped' || r.state === 'unfinished') col.append(el('div', { class: 'warnbox' }, el('b', null, '停了：'), whyText(r)));
+    if (r.state === 'stopped' || r.state === 'unfinished') col.append(el('div', { class: 'warnbox' }, el('b', null, '停了：'), whyText(r),
+      r.why_review ? el('div', { class: 'review' }, r.why_review) : null));
     if (r.state === 'running') col.append(el('p', { class: 'meta' }, '还在跑。这里的数据截至 ' + (IDX.generated || '—') + '，跑完后刷新这一页才会有记录。'));
     if (!r.has_record) {
       col.append(el('p', { class: 'empty' }, '这次运行还没有记录文件。'), pager(r));
@@ -507,6 +509,7 @@
           el('span', { class: 'mk' }, mk),
           el('div', null, c.label + '：', el('span', { class: 'val' }, c.value),
             c.note ? el('div', { class: 'note' }, c.note) : null,
+            c.review ? el('div', { class: 'review' }, c.review) : null,
             items.length ? lazy('tw', '看 ' + items.length + ' 条' + (items.length >= 40 && c.key !== 'inbox' ? '（最多列 40 条）' : ''), () => checkItems(c, d, label)) : null)));
     }));
   }
@@ -519,7 +522,7 @@
           return el('li', null, agentLink(d, label, x.agent, x.E), ' · ', el('span', { class: 'mono' }, x.doc || ''),
             el('div', null, '“' + x.quote + '”'),
             x.short ? el('span', { class: 'chip' }, '只是一个数字或词') : null,
-            x.in_notes ? el('span', { class: 'chip warn' }, '笔记里原样出现') : null);
+            c.key === 'quotes' && x.in_notes ? el('span', { class: 'chip' }, '笔记里出现了') : null);
         case 'cutoff':
           return el('li', null, agentLink(d, label, x.agent, x.E), ' · ', IDX.tool_label[x.tool] || x.tool, ' · 碰到 ', (x.days || []).join('、'));
         case 'failures': {

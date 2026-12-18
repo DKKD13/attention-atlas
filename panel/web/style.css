@@ -134,6 +134,7 @@ a.chip:hover { border-color: var(--blue); color: var(--blue); text-decoration: n
 .att .t { font-weight: 550; }
 .att ul { margin: 2px 0 0; padding-left: 18px; color: var(--ink); }
 .att .why { color: var(--warn); }
+.review { margin-top: 6px; padding-left: 10px; border-left: 2px solid var(--line-strong); color: var(--ink); font-size: 13px; }
 
 /* track board */
 .board-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; }
