@@ -1,0 +1,307 @@
+window.__ModuleLoader__.load({
+	id: "dsh-atlas",
+	factory: (require) => {
+		var module = { exports: {} };
+		var exports = module.exports;
+		Object.defineProperty(exports, Symbol.toStringTag, { value: "Module" });
+		const React = require("react");
+		const h = React.createElement;
+		const { useState, useEffect, useRef } = React;
+
+		// Browser half of dsh-atlas: the Atlas iframe as a left-nav page and as a
+		// right-pane tab beside the conversation, one long-poll to the host that
+		// carries reload versions, agent commands and run progress, and the
+		// iframe's messages back: atlas.view to the host, atlas.cite into the
+		// conversation input as a draft (never sent).
+
+		const NS = "dshAtlas";
+		const PANEL_ID = "atlas";
+		const TAB_ID = "dsh-atlas";
+		const TAB_KIND = "atlas";
+		const STATE_URL = "/api/atlas/state";
+		const ACTION_URL = "/api/atlas/action";
+		const APP_URL = "/api/atlas/app/index.html";
+		const PANEL_CSS_URL = "/api/atlas/ui/panel.css";
+		const zh = { panel: "Atlas", tab: "Atlas", guide: "Atlas 研究面板", guideDesc: "信号、技术方向、资料库，边聊边看" };
+		const en = { panel: "Atlas", tab: "Atlas", guide: "Atlas research panel", guideDesc: "Signals, directions and sources beside the chat" };
+
+		// ------------------------------------------------------------------ shared store
+		const store = {
+			snap: { rev: -1, version: 0, run: null, view: null, layout: null, lastCommand: 0 },
+			frames: new Set(),       // { el, panel, sessionId }
+			pending: null,           // { address, cmdId } waiting for a frame to mount
+			notice: null,            // { text, at }
+			listeners: new Set(),
+			emit() { for (const l of [...this.listeners]) l(); },
+			subscribe(l) { this.listeners.add(l); return () => this.listeners.delete(l); },
+		};
+		const post = (body) => fetch(ACTION_URL, { method: "POST", credentials: "same-origin", headers: { "content-type": "application/json" }, body: JSON.stringify(body) }).catch(() => {});
+		const say = (text) => { store.notice = { text, at: Date.now() }; store.emit(); setTimeout(() => { if (store.notice && Date.now() - store.notice.at >= 5900) { store.notice = null; store.emit(); } }, 6000); };
+
+		function frameHash(f) {
+			try { return f.el.contentWindow.location.hash || ""; } catch (e) { return ""; }
+		}
+		function srcFor(address, version) {
+			const hash = address ? "#" + String(address).replace(/^#/, "") : "";
+			return APP_URL + "?embed=1&v=" + version + hash;
+		}
+		function lastAddress() {
+			const v = store.snap.view;
+			if (v && v.state && v.state.hash) return v.state.hash.replace(/^#/, "");
+			return "overview";
+		}
+
+		function ensurePanelCss(version) {
+			let link = document.querySelector("link[data-dsh-atlas-panel]");
+			if (!link) { link = document.createElement("link"); link.rel = "stylesheet"; link.setAttribute("data-dsh-atlas-panel", ""); document.head.appendChild(link); }
+			const href = PANEL_CSS_URL + "?v=" + version;
+			if (link.getAttribute("href") !== href) link.setAttribute("href", href);
+			return () => link.remove();
+		}
+
+		// ------------------------------------------------------------------ commands from the host
+		let ui = null; // { openSide(), openFull() } set in apply
+
+		function applyCommand(cmd) {
+			if (cmd.kind === "open") {
+				if (store.frames.size === 0) {
+					store.pending = { address: cmd.address, cmdId: cmd.id };
+					if (ui) ui.openSide();
+					return;
+				}
+				for (const f of store.frames) { try { f.el.contentWindow.postMessage({ type: "atlas.open", v: cmd.address }, "*"); } catch (e) { /* frame gone */ } }
+				post({ op: "ack", id: cmd.id, panels: store.frames.size });
+			} else if (cmd.kind === "layout") {
+				if (ui) { if (cmd.layout === "full") ui.openFull(); else ui.openSide(); }
+				setTimeout(() => post({ op: "ack", id: cmd.id, panels: Math.max(1, store.frames.size) }), 800);
+			}
+		}
+
+		function reloadFrames(version) {
+			for (const f of store.frames) {
+				const hash = frameHash(f).replace(/^#/, "");
+				try { f.el.src = srcFor(hash || lastAddress(), version); } catch (e) { /* ignore */ }
+			}
+		}
+
+		let polling = false;
+		async function pollLoop(signal) {
+			if (polling) return;
+			polling = true;
+			let first = true, cmdSeen = 0;
+			while (!signal.aborted) {
+				try {
+					const q = first ? "since=-1&cmd=0" : "since=" + store.snap.rev + "&wait=1&cmd=" + cmdSeen;
+					const res = await fetch(STATE_URL + "?" + q, { credentials: "same-origin", cache: "no-store", signal });
+					if (!res.ok) throw new Error("state " + res.status);
+					const s = await res.json();
+					const prev = store.snap;
+					store.snap = s;
+					if (first) {
+						// a command queued while no browser was here, recently enough to still mean something
+						const recent = s.commands.filter((c) => c.kind === "open" && Date.now() - c.at < 120000).pop();
+						if (recent) applyCommand(recent);
+					} else {
+						for (const c of s.commands) if (c.id > cmdSeen) applyCommand(c);
+						if (s.version !== prev.version) reloadFrames(s.version);
+					}
+					cmdSeen = Math.max(cmdSeen, s.lastCommand || 0);
+					ensurePanelCss(s.version);
+					first = false;
+					store.emit();
+				} catch (e) {
+					if (signal.aborted) break;
+					await new Promise((r) => setTimeout(r, 3000));
+				}
+			}
+			polling = false;
+		}
+
+		// ------------------------------------------------------------------ messages from the iframe
+		let cite = null; // (text, sessionId) => Promise, set in apply
+		function onMessage(e) {
+			const d = e.data || {};
+			if (typeof d.type !== "string" || !d.type.startsWith("atlas.")) return;
+			let frame = null;
+			for (const f of store.frames) if (f.el.contentWindow === e.source) frame = f;
+			if (!frame) return;
+			if (d.type === "atlas.view") {
+				// The page's first atlas.view can be sent before it has read its own hash; ask the page again a moment later
+				// (same origin) and report what it says then.
+				setTimeout(() => {
+					let st = d.state;
+					try { const live = frame.el.contentWindow.Atlas && frame.el.contentWindow.Atlas.state(); if (live) st = live; } catch (err) { /* keep the message's state */ }
+					post({ op: "view", panel: frame.panel, state: Object.assign({}, st, { hash: frameHash(frame) }) });
+				}, 300);
+			} else if (d.type === "atlas.cite" && typeof d.text === "string" && cite) {
+				cite(d.text, frame.sessionId).then(
+					(status) => say(status === "blocked" ? "对话正在发送，引用没有放进输入框" : "已放进对话输入框，改好后再发"),
+					(err) => say("没能放进输入框：" + (err && err.message ? err.message : err)),
+				);
+			}
+		}
+
+		// ------------------------------------------------------------------ components
+		function useStore() {
+			const [, set] = useState(0);
+			useEffect(() => store.subscribe(() => set((n) => n + 1)), []);
+			return store;
+		}
+
+		function Strip() {
+			const s = useStore();
+			const [, tick] = useState(0);
+			useEffect(() => { const t = setInterval(() => tick((n) => n + 1), 2000); return () => clearInterval(t); }, []);
+			const run = s.snap.run;
+			const now = Date.now();
+			const hostNotice = s.snap.notice && now - s.snap.notice.at < 8000 ? s.snap.notice.text : null;
+			const notice = s.notice ? s.notice.text : hostNotice;
+			if (notice) return h("div", { className: "atlas-strip", "data-state": "notice", role: "status" }, h("span", { className: "atlas-step" }, notice));
+			if (!run) return null;
+			const fresh = run.state !== "running" && run.endedAt && now - run.endedAt < 20000;
+			if (run.state !== "running" && !fresh) return null;
+			const label = run.state === "running" ? "运行中" : run.state === "done" ? "运行完成，面板已刷新" : run.state === "stopped" ? "运行已停止" : "运行失败";
+			const detail = run.state === "failed" ? (run.error || "") : [run.id, run.agents ? run.agents + " 个 agent" : null, run.step].filter(Boolean).join(" · ");
+			const pct = run.pct == null ? 0 : run.pct;
+			return h("div", { className: "atlas-strip", "data-state": run.state, role: "status", "data-run": run.id, title: run.model ? "模型：" + run.model + (run.quota ? "（" + run.quota + "）" : "") : undefined },
+				h("b", null, label),
+				h("span", { className: "atlas-step" }, detail),
+				h("span", { className: "atlas-bar", "aria-hidden": true }, h("i", { style: { width: pct + "%" } })),
+				h("span", { className: "atlas-pct" }, run.pct == null ? "" : pct + "%"));
+		}
+
+		const LAYER = { researchers: "研究者", field: "研究圈", outside: "外部" };
+		const PHASE = { running: "在跑", done: "已完成", failed: "失败", stopped: "已停止" };
+		// The run sheet: what the launcher says it can run (days, flagged when a layer of material is missing), which models
+		// on which quota, and the lines. Read-only: starting a run goes through the agent, with the owner's confirmation.
+		function RunSheet(props) {
+			const [data, setData] = useState(null);
+			useEffect(() => {
+				let live = true;
+				fetch("/api/atlas/runs", { credentials: "same-origin", cache: "no-store" }).then((r) => r.json()).then((j) => { if (live) setData(j); }, (e) => { if (live) setData({ ok: false, detail: String(e) }); });
+				return () => { live = false; };
+			}, []);
+			const body = !data ? h("p", { className: "atlas-muted" }, "正在读取…")
+				: !data.ok ? h("p", { className: "atlas-muted", "data-error": data.error }, data.detail || data.error)
+				: h(React.Fragment, null,
+					h("h4", null, "可跑的日期 " + (data.days || []).length + " 天"),
+					h("ul", { className: "atlas-days" }, (data.days || []).map((d) => {
+						const miss = Object.keys(LAYER).filter((k) => d.layers == null || d.layers[k] == null);
+						return h("li", { key: d.date, "data-missing": miss.length ? miss.join(" ") : undefined },
+							h("span", null, d.date.slice(5)), h("span", { className: "atlas-muted" }, (d.total == null ? "?" : d.total) + " 条"),
+							miss.length ? h("b", { className: "atlas-flag" }, "缺" + miss.map((k) => LAYER[k]).join("、")) : null);
+					})),
+					h("h4", null, "模型和额度"),
+					h("ul", { className: "atlas-models" }, (data.models || []).map((m) => h("li", { key: m.model }, h("span", null, m.model + (m.default ? "（默认）" : "")), h("span", { className: "atlas-muted" }, m.quota)))),
+					h("h4", null, "运行线"),
+					h("ul", { className: "atlas-lines" }, (data.lines || []).map((l) => h("li", { key: l.label }, h("span", null, l.label), h("span", { className: "atlas-muted" }, l.running ? "在跑" : l.stopped ? "已停止" : (l.last_day ? "快照到 " + l.last_day : "还没有快照"))))),
+					h("p", { className: "atlas-muted" }, "要启动一次运行，在对话里告诉 agent 日期和模型；它会先给出计划，等你确认。"));
+			return h("div", { className: "atlas-sheet", role: "dialog", "aria-label": "运行" },
+				h("div", { className: "atlas-sheet-head" }, h("b", null, "运行"), h("button", { type: "button", onClick: props.onClose, "aria-label": "关闭" }, "×")),
+				body);
+		}
+
+		function AtlasFrame(props) {
+			const ref = useRef(null);
+			const [src] = useState(() => {
+				const p = store.pending;
+				return srcFor(p ? p.address : lastAddress(), store.snap.version || 0);
+			});
+			useEffect(() => {
+				const f = { el: ref.current, panel: props.panel, sessionId: props.sessionId || null };
+				store.frames.add(f);
+				const p = store.pending;
+				const onLoad = () => {
+					if (store.pending && store.pending === p) { post({ op: "ack", id: p.cmdId, panels: 1 }); store.pending = null; }
+				};
+				f.el.addEventListener("load", onLoad, { once: true });
+				return () => { store.frames.delete(f); f.el.removeEventListener("load", onLoad); };
+			}, [props.panel, props.sessionId]);
+			const [sheet, setSheet] = useState(false);
+			return h("div", { className: "atlas-wrap", "data-atlas-panel": props.panel },
+				h(Strip),
+				h("button", { type: "button", className: "atlas-runs-btn", onClick: () => setSheet(!sheet), "aria-expanded": sheet }, "运行"),
+				sheet ? h(RunSheet, { onClose: () => setSheet(false) }) : null,
+				h("iframe", { ref, className: "atlas-frame", src, title: "Atlas", "data-atlas-frame": props.panel }));
+		}
+
+		function AtlasPage() { return h(AtlasFrame, { panel: "full" }); }
+		function AtlasTab(props) { return h(AtlasFrame, { panel: "side", sessionId: props.sessionId }); }
+
+		function AtlasIcon({ size }) {
+			const s = size || 20;
+			return h("svg", { width: s, height: s, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 1.6, strokeLinecap: "round", strokeLinejoin: "round", "aria-hidden": true },
+				h("circle", { cx: 12, cy: 12, r: 8.5 }),
+				h("path", { d: "M3.5 12h17M12 3.5c2.4 2.3 3.6 5.1 3.6 8.5s-1.2 6.2-3.6 8.5M12 3.5C9.6 5.8 8.4 8.6 8.4 12s1.2 6.2 3.6 8.5" }));
+		}
+
+		// ------------------------------------------------------------------ plugin
+		const inject = ["slots", "locale"];
+
+		function currentSessionId(sessions) {
+			const snap = sessions.list.getSnapshot();
+			const all = Object.values(snap.byId || {});
+			const main = all.find((x) => x && x.retainedBy && (x.retainedBy.mainView || 0) > 0 && x.origin !== "subagent");
+			if (main) return main.id;
+			const list = all.filter((x) => x && !x.blank && x.origin !== "subagent").sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+			return list.length ? list[0].id : null;
+		}
+
+		function apply(ctx) {
+			ctx.effect(() => ctx.locale.register(NS, { zh, en }), "dsh-atlas: dictionaries");
+			const t = ctx.locale.bind(NS);
+			ctx.effect(() => { window.addEventListener("message", onMessage); return () => window.removeEventListener("message", onMessage); }, "dsh-atlas: iframe messages");
+			ctx.effect(() => { const c = new AbortController(); pollLoop(c.signal); return () => c.abort(); }, "dsh-atlas: state poll");
+			ctx.effect(() => ensurePanelCss(0), "dsh-atlas: panel css");
+
+			ctx.effect(() => ctx.slots.inject("main", () => ctx.slots.register({ name: "main", key: PANEL_ID, locale: NS }, AtlasPage)), "dsh-atlas: page");
+			ctx.effect(() => ctx.slots.inject("sidebar.panellist", () => ctx.slots.register({
+				name: "sidebar.panellist", id: PANEL_ID, order: 30, locale: NS, label: () => t("panel"),
+			}, AtlasIcon)), "dsh-atlas: panel entry");
+
+			const layout = { openSide: () => {}, openFull: () => {} };
+			ui = layout;
+			ctx.inject(["layout"], (lctx) => {
+				layout.openFull = () => { try { lctx.layout.selectPanel(PANEL_ID); } catch (e) { console.warn("dsh-atlas: selectPanel", e); } };
+				lctx.effect(() => () => { layout.openFull = () => {}; }, "dsh-atlas: layout");
+			});
+
+			// Right-pane tab beside the conversation.
+			ctx.inject(["sidebarRightTabs", "sidebarRight"], (rctx) => {
+				rctx.effect(() => rctx.sidebarRightTabs.register({
+					id: TAB_ID, kind: TAB_KIND, keepMounted: true, title: () => t("tab"),
+					guide: [{ id: "open", order: 70, title: () => t("guide"), description: () => t("guideDesc"), icon: AtlasIcon }],
+				}), "dsh-atlas: right tab type");
+				rctx.effect(() => rctx.slots.inject("sidebar.right.pane.tab", () => rctx.slots.register({
+					name: "sidebar.right.pane.tab", key: TAB_ID, locale: NS,
+					inject: (sessionId) => ({ sessionId }),
+				}, AtlasTab)), "dsh-atlas: right tab body");
+				layout.openSide = () => {
+					try { rctx.sidebarRight.openTab(TAB_KIND); }
+					catch (e) { console.warn("dsh-atlas: openTab", e); layout.openFull(); }
+				};
+				rctx.effect(() => () => { layout.openSide = () => layout.openFull(); }, "dsh-atlas: right tab opener");
+			});
+
+			// 交给 agent: the cite text goes into the conversation input as a draft, never sent.
+			cite = () => Promise.reject(new Error("这个 DSH 没有对话输入接口"));
+			ctx.inject(["sessions", "conversation", "uiWorkspace"], (cctx) => {
+				cite = async (text, sessionId) => {
+					const id = sessionId || currentSessionId(cctx.sessions);
+					if (!id) throw new Error("没有可用的对话，先开一个对话");
+					return cctx.sessions.using(id, { source: "workspaceOperation" }, async (reference) => {
+						const binding = await reference.ready;
+						const status = cctx.conversation.input.requestDraftInitialization(binding, { prompt: text, whenDraftExists: "append" });
+						if (status !== "blocked" && !sessionId) cctx.uiWorkspace.openSession(id);
+						return status;
+					});
+				};
+				cctx.effect(() => () => { cite = () => Promise.reject(new Error("对话接口已卸载")); }, "dsh-atlas: cite");
+			});
+		}
+
+		exports.apply = apply;
+		exports.inject = inject;
+		return module.exports;
+	}
+});

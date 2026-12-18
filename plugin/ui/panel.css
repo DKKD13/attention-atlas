@@ -1,0 +1,27 @@
+/* dsh-atlas: the plugin's own panel chrome around the Atlas iframe.
+   Served at /api/atlas/ui/panel.css and hot-reloaded: edit this file and open panels restyle themselves. */
+.atlas-wrap { position: relative; display: flex; flex-direction: column; height: 100%; min-height: 0; width: 100%; background: var(--canvas, #fff); }
+.atlas-frame { flex: 1; min-height: 0; width: 100%; border: 0; display: block; background: transparent; }
+.atlas-strip { display: flex; align-items: center; gap: 10px; padding: 6px 12px; font-size: 12px; line-height: 18px; color: #3b3f46; background: #fff4ec; border-bottom: 1px solid #f3d6c3; }
+.atlas-strip[data-state="done"] { background: #eef7ee; border-bottom-color: #cfe6cf; }
+.atlas-strip[data-state="failed"] { background: #fdeeee; border-bottom-color: #f0c9c9; }
+.atlas-strip[data-state="notice"] { background: #eef2f8; border-bottom-color: #d3dceb; }
+.atlas-strip b { font-weight: 600; }
+.atlas-strip .atlas-step { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.atlas-bar { width: 120px; height: 4px; border-radius: 2px; background: rgba(0,0,0,.08); overflow: hidden; flex: none; }
+.atlas-bar i { display: block; height: 100%; background: #ff4f00; transition: width .4s ease; }
+.atlas-strip[data-state="done"] .atlas-bar i { background: #2e8b3d; }
+.atlas-pct { font-variant-numeric: tabular-nums; color: #6a6e75; flex: none; }
+.atlas-runs-btn { position: absolute; right: 10px; bottom: 10px; z-index: 3; font: inherit; font-size: 12px; padding: 5px 10px; border-radius: 14px; border: 1px solid rgba(0,0,0,.14); background: #fff; color: #3b3f46; cursor: pointer; box-shadow: 0 2px 8px -4px rgba(0,0,0,.25); }
+.atlas-runs-btn[aria-expanded="true"] { background: #0e0f11; color: #fff; }
+.atlas-sheet { position: absolute; right: 10px; bottom: 44px; z-index: 3; width: min(360px, calc(100% - 20px)); max-height: 70%; overflow: auto; padding: 10px 14px 12px; border-radius: 10px; background: #fff; color: #0e0f11; font-size: 12px; line-height: 18px; box-shadow: 0 8px 28px -8px rgba(0,0,0,.3); border: 1px solid rgba(0,0,0,.1); }
+.atlas-sheet-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
+.atlas-sheet-head button { all: unset; cursor: pointer; font-size: 16px; padding: 0 4px; color: #6a6e75; }
+.atlas-sheet h4 { margin: 10px 0 4px; font-size: 12px; color: #6a6e75; font-weight: 600; }
+.atlas-sheet ul { list-style: none; margin: 0; padding: 0; }
+.atlas-sheet li { display: flex; gap: 8px; align-items: baseline; padding: 2px 0; border-top: 1px solid rgba(0,0,0,.06); }
+.atlas-sheet li:first-child { border-top: 0; }
+.atlas-sheet li > span:first-child { min-width: 44px; font-variant-numeric: tabular-nums; }
+.atlas-muted { color: #6a6e75; }
+.atlas-flag { color: #b23b00; font-weight: 600; margin-left: auto; }
+.atlas-days li[data-missing] { background: #fff4ec; }
