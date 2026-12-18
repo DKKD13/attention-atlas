@@ -8,6 +8,10 @@ source, role/rank, author, kind, title or opening). This script counts those row
 main-line runs up to the graph's day. Researcher-layer rows are grouped by author, the other two
 layers by source name (names that differ only in letter case are one source). Nothing is estimated:
 every number is a row count, and role and rank are the values written in the manifest.
+
+It also writes every row itself to a second file (--items, default web/data/library-items.js), which the
+library page loads when it is opened, so the rows can be searched and filtered one by one:
+[run index, time, layer index, source, author, role, rank, kind, title, id, characters].
 """
 import json
 import re
@@ -56,6 +60,7 @@ def main():
             and r["label"][-10:] <= label]
     found = {}
     totals = Counter()
+    every = []
     for run in runs:
         n = 0
         manifest = json.loads((src / f"run-{run}.json").read_text(encoding="utf-8")).get("manifest") or ""
@@ -70,6 +75,9 @@ def main():
             e["cur"] += run == label
             e["via"][row["来源"]] += 1
             e["items"].append((row["时间"], row["类型"], row["标题或开头"]))
+            role, _, rank = row["角色/地位"].partition("/")
+            every.append([runs.index(run), row["时间"], LAYERS.index(layer), row["来源"], row["作者"], role, rank,
+                          row["类型"], row["标题或开头"], row["编号"], int(row["字数"]) if row["字数"].isdigit() else None])
         want = next(r for r in idx["runs"] if r["label"] == run).get("inbox", {}).get("n")
         if want != n:
             sys.exit(f"{run}: the manifest has {n} rows, the run record says {want}")
@@ -90,6 +98,13 @@ def main():
     out.write_text("window.ATLAS_LIBRARY = " + json.dumps(data, ensure_ascii=False, separators=(",", ":")) + ";\n", encoding="utf-8")
     print(f"{out}: {len(runs)} runs to {label}, {sum(totals.values())} rows, "
           + ", ".join(f"{k} {sum(1 for s in sources if s['layer'] == k)} sources / {totals[k]} rows" for k in LAYERS))
+    if len({r[9] for r in every}) != len(every):
+        sys.exit("the same id is in two manifests: decide which run keeps it before writing the items")
+    items = Path(arg("--items", str(out.with_name("library-items.js"))))
+    every.sort(key=lambda r: r[1], reverse=True)
+    rows_out = {"graph_label": label, "runs": runs, "rows": every}
+    items.write_text("window.ATLAS_LIBRARY_ITEMS = " + json.dumps(rows_out, ensure_ascii=False, separators=(",", ":")) + ";\n", encoding="utf-8")
+    print(f"{items}: {len(every)} rows")
 
 
 if __name__ == "__main__":
