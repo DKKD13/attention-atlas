@@ -378,7 +378,7 @@ details.orig > .md, .sec-d > .md, .sec-d > .note { margin-top: 4px; }
 .lib-side { position: sticky; top: 16px; max-height: calc(100vh - 32px); max-height: calc(100dvh - 32px); padding-right: 8px; overflow-y: auto; scrollbar-width: thin; }
 .bar .lib-side { max-height: calc(100vh - 80px); max-height: calc(100dvh - 80px); }
 .fct { padding: 12px 0; border-top: 1px solid var(--rule); }
-.fct:first-child { border-top: 0; padding-top: 0; }
+.facets > .fct:first-child, #libFacets > .fct:first-child { border-top: 0; padding-top: 0; }
 .fct-h { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; font-size: 12px; font-weight: 600; }
 .fct-h a { position: relative; font-weight: 400; color: var(--graphite); }
 .fct-h a::before { content: ""; position: absolute; inset: -11px -6px; }
@@ -405,6 +405,8 @@ details.orig > .md, .sec-d > .md, .sec-d > .note { margin-top: 4px; }
 .it { padding: 12px 0; border-bottom: 1px solid var(--rule); }
 .it-top { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 8px; font-size: 12px; color: var(--graphite); }
 .it-src { font-weight: 600; color: var(--ink); }
+a.it-src { text-decoration: none; }
+a.it-src:hover { text-decoration: underline; }
 .it-top time { margin-left: auto; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .it-t { display: block; margin-top: 2px; overflow-wrap: anywhere; }
 a.it-t { text-decoration: none; }
@@ -413,6 +415,33 @@ a.it-t:hover { text-decoration: underline; text-underline-offset: 3px; }
 .it-m > * + *::before { content: "·"; margin-right: 8px; color: var(--faint); }
 .it mark { background: none; color: inherit; font-weight: 600; box-shadow: inset 0 -2px 0 var(--rule-firm); }
 .lib-secs { margin-top: 24px; }
+/* the whole store on this machine: the text of a post under its row, the head of one person's or one source's list */
+details.fct { padding: 0; }
+details.fct[open] { padding-bottom: 12px; }
+details.fct > summary.fct-h { display: list-item; padding: 12px 0; cursor: pointer; }
+details.fct > summary.fct-h a { float: right; }
+details.fct > summary.fct-h::marker { color: var(--graphite); }
+details.fct > ul { margin-top: -8px; }
+.dates { display: grid; gap: 8px; margin-top: 8px; }
+.dates label { display: grid; grid-template-columns: 14px minmax(0, 1fr); align-items: center; gap: 8px; font-size: 12px; color: var(--graphite); }
+.dates .field { margin-top: 0; }
+#libRes[aria-busy="true"] #libList { opacity: .5; transition: opacity .15s var(--ease) .2s; }
+.hub-head { display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px; }
+.hub-id { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; }
+.hub-ch { list-style: none; display: flex; flex-wrap: wrap; gap: 4px 20px; font-size: 12px; color: var(--ink-soft); }
+.it-x { margin-top: 4px; overflow-wrap: anywhere; }
+.it-x.clip { display: -webkit-box; -webkit-line-clamp: 6; -webkit-box-orient: vertical; overflow: hidden; }
+.it-x.pre { color: var(--ink-soft); }
+.it-x.full { max-width: 72ch; padding: 8px 0; line-height: 1.75; }
+.it-par { margin-top: 4px; font-size: 12px; color: var(--graphite); overflow-wrap: anywhere; }
+button.more, button.grp-more { padding: 0; border: 0; background: none; text-decoration: underline; text-decoration-color: var(--rule-firm); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+button.more:hover, button.grp-more:hover { text-decoration-color: currentColor; }
+button.more { position: relative; }
+button.more::before { content: ""; position: absolute; inset: -11px -4px; }
+.h-sub { margin-top: 20px; font-size: 12px; font-weight: 600; }
+.h-sub small { margin-left: 8px; font-weight: 400; color: var(--graphite); }
+.find-rows { width: 240px; max-width: 100%; }
+.empty .acts { display: flex; justify-content: center; margin-top: 16px; }
 .lib-sec + .lib-sec { margin-top: 40px; }
 .lib-sec .note { max-width: 52em; }
 
@@ -567,5 +596,6 @@ a.it-t:hover { text-decoration: underline; text-underline-offset: 3px; }
   .tabs a, .tabs button { min-height: 44px; }
   .chip-x { height: 36px; }
   .pl { min-height: 36px; }
+  details.fct > ul { margin-top: 0; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
