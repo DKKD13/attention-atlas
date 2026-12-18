@@ -9,7 +9,9 @@ of the agent's per-item table is not compared: the agent writes a new one every 
 item text and the pages. Carried cards are copied to notes/reader/<writer>-<newer>/<n>.json with "written_for"
 naming the graph they were written for. Items that are new, or whose text or pages changed, are printed: they
 need a new draft, and a new polish of that draft. A card already in the newer folder is never overwritten,
-unless it is itself a carried copy. The day card is never carried.
+unless it is itself a carried copy. A carried copy is removed when it no longer holds: the item's text or pages
+have changed since (the agent edited the graph, or another run took the label), or the card it was copied from
+is gone. The day card is never carried.
 """
 import glob
 import json
@@ -24,11 +26,21 @@ def read(what, label):
     return {i["n"]: (i["title"], i["watch_text"], [(s["path"], s["text"]) for s in i["sources"]]) for i in items}
 
 
+def carried(path):
+    """Is this file a copy that an earlier carry put here?"""
+    return os.path.exists(path) and "written_for" in json.load(open(path, encoding="utf-8"))
+
+
 def main(older, newer):
     a, b = read("input", older), read("input", newer)
     same = sorted(n for n in b if a.get(n) == b[n])
     new = sorted(n for n in b if n not in a)
     changed = sorted(n for n in b if n in a and a[n] != b[n])
+    for f in sorted(glob.glob(os.path.join(ROOT, "notes/reader/*-%s/*.json" % newer))):
+        n = os.path.basename(f)[:-5]
+        if n.isdigit() and int(n) not in same and carried(f):
+            os.remove(f)
+            print("removed %s: what it was written from has changed" % os.path.relpath(f, ROOT))
     for src in sorted(glob.glob(os.path.join(ROOT, "notes/reader/*-%s" % older))):
         if not os.path.isdir(src):
             continue
@@ -38,11 +50,13 @@ def main(older, newer):
         for n in same:
             f = os.path.join(src, "%d.json" % n)
             card = json.load(open(f, encoding="utf-8")) if os.path.exists(f) else None
+            t = os.path.join(dst, "%d.json" % n)
             if not card or "error" in card:
                 missing.append(n)
+                if carried(t):
+                    os.remove(t)
                 continue
-            t = os.path.join(dst, "%d.json" % n)
-            if os.path.exists(t) and "written_for" not in json.load(open(t, encoding="utf-8")):
+            if os.path.exists(t) and not carried(t):
                 continue  # a card written for the newer graph stays
             os.makedirs(dst, exist_ok=True)
             card.setdefault("written_for", older)

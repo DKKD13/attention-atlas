@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Where each active watch item stands, for the 「消化到哪一步」 board: notes/reader/stage-<label>.json.
 
-    python3 -I scripts/build_stage.py [--graph web/data/graph.js] [--prev notes/reader/stage-<older label>.json]
+    python3 -I scripts/build_stage.py [--graph web/data/graph.js] [--prev notes/reader/stage-<older label>.json] [--unread-ok]
 
 inside = how far the research circle has taken the item, outside = how much the outside has covered it.
 The levels are the agent's own words (圈内: 刚出现 扩散中 已成默认 退潮; 外部: 未见 刚开始 已广泛). Which of the
@@ -9,6 +9,8 @@ agent's sentences speaks about the item itself is a reading. Readings are kept i
 each with a hash of the text it was made from: the 圈内状态 and 外部世界 fields of the item's direction page, or
 the item's own text where the page states no level. A reading is used only while that text is unchanged. When
 the agent has rewritten it, or an item is new, this script writes nothing and prints what has to be read.
+With --unread-ok it prints the same list and writes those items as not placed (unread: true), so a new day can
+be shown before anyone has read it.
 --prev marks the items whose level differs from an older stage file (was: the older levels).
 """
 import hashlib
@@ -29,6 +31,7 @@ NOTE = ("Where each active watch item stands: inside = how far the research circ
         "headline claim reported but not its mechanism, 已广泛 = the item itself widely covered); the quoted "
         "sentence is the agent's. from=item: the direction page states no level and the sentences come from the "
         "watch item's own text. was: the levels in an older stage file (compared_with), where they differ.")
+UNREAD = "agent 新写或改写了这一条的阶段描述，要重新读过才能放进表里"
 
 
 def arg(name, default=None):
@@ -64,6 +67,7 @@ def main():
             items[n] = {"inside": None, "outside": None, "why": "没有对应的技术方向页"}
         elif not r:
             todo.append((n, w, o, fi, fo))
+            items[n] = {"inside": None, "outside": None, "object": o["id"], "why": UNREAD, "unread": True}
         elif not r["inside"] and not r["outside"]:
             items[n] = {"inside": None, "outside": None, "object": o["id"], "why": r["why"]}
         else:
@@ -79,7 +83,9 @@ def main():
                   % (n, o["id"], sha(fi), sha(fo), sha(w["raw"])))
             print("   圈内状态: %s" % (fi or "(the page has no such field)")[:600].replace("\n", " "))
             print("   外部世界: %s" % (fo or "(the page has no such field)")[:600].replace("\n", " "))
-        sys.exit("%d item(s) need a reading in %s; nothing written" % (len(todo), os.path.relpath(READINGS, ROOT)))
+        if "--unread-ok" not in sys.argv:
+            sys.exit("%d item(s) need a reading in %s; nothing written" % (len(todo), os.path.relpath(READINGS, ROOT)))
+        print("%d item(s) need a reading in %s; written as not placed" % (len(todo), os.path.relpath(READINGS, ROOT)))
     if arg("--prev"):
         prev = json.load(open(arg("--prev"), encoding="utf-8"))
         for n, s in items.items():

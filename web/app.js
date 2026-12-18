@@ -185,7 +185,10 @@
     if (!keys.length && id && ITEM[v] && plainId(id)) return "#" + ITEM[v] + id;
     if (v === "watch" && !id && keys.length === 1 && keys[0] === "n" && plainId(extra.n)) return "#signal-" + extra.n;
     if (v === "people" && !id && keys.length === 1) { const hit = Object.entries(LIB_PLAIN).find(([, o]) => o[keys[0]] === extra[keys[0]]); if (hit) return "#library-" + hit[0]; }
-    return "#" + new URLSearchParams(Object.assign({ v }, id ? { id } : {}, extra)).toString();
+    // written out with the plain view name and the full filter names, the way a host or a person would write it
+    const out = new URLSearchParams(Object.assign({ v: PLAIN[v] || v }, id ? { id } : {}));
+    keys.forEach((k) => out.set(SHORT[k] || k, extra[k]));
+    return "#" + out.toString();
   };
   const hO = (o) => hashFor("objects", o.id), hP = (p) => hashFor("people", p.id);
   // a signal is addressed by the number the agent gave it, which stays the same from run to run; the list index does not
@@ -786,15 +789,16 @@
   function runsDoc() {
     if (!RUNS.length) return `<article class="detail">${empty("还没有运行记录", "这一版数据没有带上运行记录。")}</article>`;
     const n = (v) => (typeof v === "number" ? fmt(v) : `<span class="none">没记</span>`);
-    const rows = [...RUNS].reverse().map((r) => `<tr${r === RUN ? ' class="cur"' : ""}><th scope="row"><span class="num">${esc(r.date)}</span>${r.boot ? `<span class="t2 nowrap">冷启动，读前一周</span>` : r === RUN ? `<span class="t2 nowrap">页面现在显示的这次</span>` : ""}</th>
+    const launched = RUNS.filter((r) => r.launch).length;  // started one by one through the launcher, after the main line
+    const rows = [...RUNS].reverse().map((r) => `<tr${r === RUN ? ' class="cur"' : ""}><th scope="row"><span class="num">${esc(r.date)}</span>${r.boot ? `<span class="t2 nowrap">冷启动，读前一周</span>` : ""}${r.launch ? `<span class="t2 nowrap">主线之外单独发起</span>` : ""}${!r.boot && r === RUN ? `<span class="t2 nowrap">页面现在显示的这次</span>` : ""}</th>
       <td class="r num">${fmt(r.read)}</td><td class="hide-n barc"${tipAttr(layerText(r))}>${layerBar(r)}</td>
       <td class="r num hide-n">${n(r.search)}</td><td class="r num hide-n">${n(r.read_doc)}</td><td class="r num hide-n">${n(r.quote)}</td>
       <td class="r num">${n(r.signals)}</td><td class="r num nowrap">${mins(r.minutes) || `<span class="none">没记</span>`}</td><td class="hide-n small muted nowrap">${esc(r.model || "")}</td></tr>`).join("");
     return `<article class="detail wide" data-block="runs.records"><h2 class="h-page">运行记录</h2>
-      <p class="lead">主线一共跑完 ${RUNS.length} 次，最近一次读的是 ${esc(RUNS[RUNS.length - 1].date)} 的内容。</p>
+      <p class="lead">主线一共跑完 ${RUNS.length - launched} 次${launched ? `，之后单独发起了 ${launched} 次` : ""}，最近一次读的是 ${esc(RUNS[RUNS.length - 1].date)} 的内容。</p>
       <div class="scroll-x"><table class="tbl"><thead><tr><th scope="col">读的哪天</th><th scope="col" class="r">读入</th><th scope="col" class="hide-n barc"${tipAttr(LAYERS.map(([, l, t]) => l + "：" + t).join("；"))}>三层各占多少</th><th scope="col" class="r hide-n"${tipAttr("agent 在档案里检索了多少次")}>检索</th><th scope="col" class="r hide-n"${tipAttr("打开全文读了多少次")}>读原文</th><th scope="col" class="r hide-n"${tipAttr("把引用的原话拿回原文核对了多少次")}>核对引文</th><th scope="col" class="r"${tipAttr(GLOSS.信号)}>正式信号</th><th scope="col" class="r">用时</th><th scope="col" class="hide-n">模型</th></tr></thead><tbody>${rows}</tbody></table></div>
       ${layerKey()}
-      <p class="note">数字照抄 agent 的运行记录。每一步的思考过程和原文在<a href="${PANEL_URL}" target="_blank" rel="noopener noreferrer">运行后台</a>里看。</p></article>`;
+      <p class="note">数字照抄 agent 的运行记录。每一步的思考过程和原文在<a href="${PANEL_URL}" target="_blank" rel="noopener noreferrer">运行后台</a>里看${launched ? "；单独发起的运行不在运行后台里，它的记录留在跑它的那台机器上" : ""}。</p></article>`;
   }
   function vLog() {
     const days = Object.keys(G.journal || {}).sort().reverse();

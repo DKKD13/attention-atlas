@@ -30,25 +30,53 @@ Atlas 自己不判断：阶段、深度、立场和优先级都是 agent 写下�
 ```bash
 # 1. 取研究 agent 展示页的 data/index.json 和各次运行的 data/run-<label>.json，放进同一个文件夹
 #    （试跑期间只从展示页读，不碰 Mac 上的工作区）
-# 2. 图谱、位置、运行记录、资料库
-python3 -I scripts/read_graph.py <文件夹>/index.json --out web/data/graph.js
-python3 -I scripts/build_graph_map.py --groups notes/object_groups.json
-python3 -I scripts/build_runs.py <文件夹>/index.json
-python3 -I scripts/build_library.py <文件夹>
-# 3. 改写卡片：生成输入，让模型写，核对事实，再打包（步骤见 notes/reader/ 里的提示词和 run_*.py）
-python3 -I scripts/build_reader_input.py <文件夹>/index.json --prev notes/reader/input-<上一次>.json
-python3 -I scripts/build_stage.py --prev notes/reader/stage-<对比的那一版>.json   # 每条信号消化到哪一步；缺读法时会列出要读的句子
-python3 -I scripts/carry_cards.py <上一次> <label>                             # 输入没变的卡片直接沿用，其余重写
-python3 -I scripts/build_reader.py <label>
-# 4. 直接打开 web/index.html，或起一个静态服务
+# 2. 存下构建要读的那部分（图谱、主线的运行记录、每次运行的收件箱清单），再构建
+python3 -I scripts/atlas_data.py take <文件夹>
+python3 -I scripts/atlas_data.py build --strict
+# 3. 直接打开 web/index.html，或起一个静态服务
 python3 -I -m http.server 8766 --bind 127.0.0.1 --directory web
 ```
 
-无构建步骤，无第三方依赖。每跑完一天，重复 1 到 3。
+`build` 按顺序跑下面「结构」里的各个脚本：图谱、运行记录、资料库、卡片输入、沿用卡片、阶段、图上的位置、卡片打包。
+它在一份副本里做，每一步都通过才把结果换进 `web/data`、`notes/reader` 和 `data/source`，中途失败时这三处不动。
+最后一行输出是 JSON：`no_card` 是还没有改写卡片的信号，`unread` 是阶段还没读过的信号。
+
+- 卡片：条目原文和它引用的方向页都没变的，从上一版沿用；其余的让模型重写、核对事实，再 `build` 一次（步骤见 `notes/reader/` 里的提示词和 `run_*.py`）。
+- 阶段：`--strict` 遇到没读过的信号会停下并列出要读的句子，读法写进 `notes/reader/stage-readings.json`；不加 `--strict` 时这些信号先显示成「还没判断」。
+
+无第三方依赖，Python 3.9 以上。检查：`python3 -I scripts/test_atlas_data.py`（在仓库数据的临时副本上跑，不动仓库）。
+
+### 并入一次从 DSH 发起的运行
+
+启动器导出一次跑完的运行（`bench/goal_agent/launch.py export --label <标签>`）之后：
+
+```bash
+python3 -I scripts/atlas_data.py append <导出目录>
+```
+
+Atlas 只显示一条连续的运行线，所以能并入的只有接着页面现在显示的那一天跑的下一天：从主线的最后一天起跑，或者从上一次并入的那次运行起跑。
+同一次运行再并一遍只是重新构建。输出一行 JSON，`ok` 在最前；拒绝时是 `{ok:false, error, detail}`：
+
+| error | 意思 |
+|---|---|
+| `export_unreadable` / `export_incomplete` | 导出目录读不了，或缺运行记录、收件箱清单、图谱、启动信息 |
+| `invalid_start` | 这次运行不是从预定的起点图谱开始的，或起点没有核对过 |
+| `not_next` | 这次运行接不上页面现在显示的那一天（`atlas` 和 `run` 两项写明各自在哪） |
+| `no_source` | 仓库里没有 `data/source/`，先 `take` |
+| `build_failed` | 某一步出错，页面数据保持原样，`detail` 里是那一步最后几行输出 |
+
+并入的运行在「运行」页标「主线之外单独发起」。要回到主线，再按顺序并入想看的那条线：
+
+```bash
+git checkout -- web/data data/source notes/reader && git clean -fd data/source notes/reader   # 会删掉这几处没提交的文件
+```
 
 ## 结构
 
 ```
+scripts/atlas_data.py          data/source/ 的存取、按顺序构建、并入一次启动器导出的运行（上一节）
+scripts/test_atlas_data.py     atlas_data.py 的检查
+data/source/                   构建读的源数据：图谱、这条运行线的运行记录、每次运行的收件箱清单
 scripts/read_graph.py          agent 的 markdown 页 -> graph.js：宽松解析人物、对象、时间线、观察清单、信号、日志
 scripts/build_graph_map.py     对象之间的相似度 -> SMACOF 定位置 -> gmap.js
 scripts/build_runs.py          每次运行读了多少、查了多少 -> runs.js
@@ -64,6 +92,7 @@ notes/object_groups.json       图上的颜色分组（Atlas 暂定，不是 age
 web/index.html, app.js, style.css
                                面板：七个页面、安全的 markdown 渲染、Canvas 图谱和回放；900px 以下单栏
 docs/PLUGIN.md                 插件形态：固定地址、宿主和 agent 能调的接口、「问 agent」
+plugin/                        DSH 插件 dsh-atlas：把面板放进 DeepSeek Harness，agent 能读它、打开某一页、改样式、出运行计划（见 plugin/README.md）
 docs/FIELDS.md                 和研究 agent 图谱的字段对照（v1，暂定）
 docs/GRAPH.md                  Obsidian、Augur 和 Atlas 的图谱排法
 docs/DESIGN.md                 v0.3 的设计原则 + 40 个同类产品

@@ -5,7 +5,8 @@
 
 Reads the goal-agent page's index.json and keeps the main line only (side tracks compare
 models and are shown on the run panel, not here). Every number is copied from the run
-record; nothing is derived except the minutes rounded to one decimal.
+record; nothing is derived except the minutes rounded to one decimal. A record that
+atlas_data.py appended from a launcher export carries `launch`, the launcher's label.
 """
 import json
 import re
@@ -41,6 +42,7 @@ def main():
             "minutes": round(r["minutes"], 1) if isinstance(r.get("minutes"), (int, float)) else None,
             "search": ev.get("search"), "read_doc": ev.get("read_doc"),
             "quote": ev.get("quote"), "quote_bad": ev.get("quote_bad"),
+            **({"launch": r["launch"].get("label") or True} if r.get("launch") else {}),  # started through the launcher, outside the main line
         })
     data = {"generated": idx.get("generated", ""), "graph_label": idx.get("graph_label", ""), "runs": runs}
     out.write_text("window.ATLAS_RUNS = " + json.dumps(data, ensure_ascii=False, separators=(",", ":")) + ";\n", encoding="utf-8")
