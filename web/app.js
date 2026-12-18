@@ -97,6 +97,10 @@
   P.forEach((p) => uniq([...p.objs, ...p.onTimeline.map(([oi]) => O[oi].id)]).forEach((id) => O[OI[id]].people.push(p.id)));
   O.forEach((o) => { o.people = uniq(o.people); });
   const AS_OF = RUN_DATE || maxDate(O.map((o) => o.last));
+  // run records from the goal-agent page (data/runs.js): how much each finished run read, split by who is speaking
+  const RUNS = ((window.ATLAS_RUNS || {}).runs || []).filter((r) => r.done && typeof r.read === "number");
+  const RUN = RUNS.find((r) => r.label === G.label) || null;
+  const LAYERS = [["researchers", "研究者", "名单内研究者自己发的帖子、论文和代码"], ["field", "研究圈", "名单外的一手和深度材料：实验室博客、技术拆解、各实验室的论文和榜单"], ["outside", "外部", "研究圈以外的人怎么说：分析师、投资机构、科技媒体"]];
 
   // what the user marks in this browser: my picks (我的自选) and verdicts on the agent's signals
   const store = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* private mode: keep in memory */ } };
@@ -284,16 +288,27 @@
     const cands = (G.candidates || "").split(/^##\s+/m).slice(1).filter((sec) => /^- 建议[:：]\s*加入/m.test(sec)).map((sec) => sec.split("\n")[0].trim());
     const sigRow = (x) => `<li><a href="${hashFor("watch", x.id)}" class="t">${esc(x.title)}</a><p class="x"><span class="pri p-sig">信号</span>${esc(x.date || "")}</p></li>`;
     const top = [...SG.map(sigRow), ...(high.length ? high : ACTIVE.slice(0, 6)).map(wRow)];
-    const run = [["读了", G.files ? G.files + " 份材料" : "—"], ["发出信号", SG.length + " 条"], ["在跟", ACTIVE.length + " 件"], ["今天新加", fresh.length + " 件"], ["技术方向", O.length + " 个"], ["研究者", P.length + " 位"]];
+    const nPri = (k) => ACTIVE.filter((w) => w.pri === k).length;
+    const layerBar = (r) => (r.layers ? `<span class="lbar" aria-hidden="true">${LAYERS.map(([k], i) => (r.layers[k] ? `<i class="l${i}" style="flex:${r.layers[k]}"></i>` : "")).join("")}</span>` : "");
+    const layerText = (r) => (r.layers ? LAYERS.map(([k, l]) => `${l} ${r.layers[k] || 0}`).join(" · ") : "");
+    const daily = RUNS.filter((r) => !r.boot).slice(-8), top1 = Math.max(1, ...daily.map((r) => r.read));
+    const runCells = [
+      RUN ? `<div><dt>读了</dt><dd class="num">${RUN.read}<small> 条</small></dd><p class="run-sub">${layerBar(RUN)}<span>${esc(layerText(RUN))}</span></p></div>` : "",
+      `<div><dt>信号</dt><dd class="num">${SG.length + ACTIVE.length}<small> 条</small></dd><p class="run-sub"><span>${PRI.filter(([k]) => nPri(k)).map(([k, l]) => `${l} ${nPri(k)}`).join(" · ")}</span></p></div>`,
+      `<div><dt${tipAttr(GLOSS.信号)}>其中正式发出</dt><dd class="num${SG.length ? " on" : ""}">${SG.length}<small> 条</small></dd><p class="run-sub"><span>${SG.length ? "agent 认为证据够了" : "证据还不够，都在观察"}</span></p></div>`,
+      `<div><dt>这次新加</dt><dd class="num">${fresh.length}<small> 条</small></dd>${fresh.length ? `<p class="run-sub"><span>${fresh.map((w) => `<a href="${hashFor("watch", null, { w: w.k })}">${esc(cut(w.rd ? wTitle(w) : w.title.split(/[：:]/)[0], 14))}</a>`).join("、")}</span></p>` : ""}</div>`,
+    ].join("");
+    const recent = daily.length > 1 ? `<div class="run-recent"><span class="lab">近 ${daily.length} 次读入</span><ol class="rbars">${daily.map((r) => `<li${r === RUN ? ' class="cur"' : ""}${tipAttr(`${r.date} · 读了 ${r.read} 条（${layerText(r)}）· 用时 ${r.minutes} 分钟`)}><span class="col" style="height:${Math.max(6, Math.round(44 * r.read / top1))}px">${LAYERS.map(([k], i) => (r.layers && r.layers[k] ? `<i class="l${i}" style="flex:${r.layers[k]}"></i>` : "")).join("")}</span><b class="num">${r.read}</b><em class="num">${esc(r.date.slice(5))}</em></li>`).join("")}</ol><span class="lkey">${LAYERS.map(([, l, t], i) => `<span${tipAttr(t)}><i class="l${i}"></i>${l}</span>`).join("")}</span></div>` : "";
     return `<div class="page${mineO.length || mineP.length ? "" : " single"}">
       <div class="main">
         <section class="sec run">
-          <div class="run-head"><h1 class="h-page">${esc(RUN_DATE || AS_OF)} 这次运行</h1><a class="more" href="${hashFor("log")}">运行日志</a></div>
-          <dl class="run-strip">${run.map(([k, v]) => `<div><dt>${k}</dt><dd class="num">${esc(v)}</dd></div>`).join("")}</dl>
+          <div class="run-head"><h1 class="h-page">${esc(RUN_DATE || AS_OF)} 这次运行</h1><a class="more" href="${hashFor("log")}">运行记录</a></div>
+          <dl class="run-strip">${runCells}</dl>
+          ${recent}
         </section>
         <section class="sec"><div class="sec-head"><h2 class="sec-h">信号 · 高优先</h2><a class="more" href="${hashFor("watch")}">全部 ${SG.length + ACTIVE.length} 条</a></div>
           <ul class="wlist">${top.join("")}</ul>
-          ${fresh.length ? `<p class="note">今天新加：${fresh.map((w) => `<a href="${hashFor("watch", null, { w: w.k })}">${esc(w.rd ? wTitle(w) : w.title.split(/[：:]/)[0])}</a>`).join("、")}</p>` : ""}</section>
+</section>
         ${day ? `<section class="sec card lead-card"><p class="rd-by">这次运行的结论</p><h2 class="sec-h">${esc(str(day.title))}</h2><p class="lead">${esc(str(day.summary))}</p>${str(day.next) ? `<p class="x"><span class="lab">接下来看</span>${esc(day.next)}</p>` : ""}</section>` : ""}
         <section class="sec"><div class="sec-head"><h2 class="sec-h">前瞻窗口 <small>每个技术方向在圈内和外部各走到哪一步</small></h2></div>
           ${matrix}
