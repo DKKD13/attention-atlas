@@ -8,6 +8,10 @@ source, role/rank, author, kind, title or opening). This script counts those row
 main-line runs up to the graph's day. Researcher-layer rows are grouped by author, the other two
 layers by source name (names that differ only in letter case are one source). Nothing is estimated:
 every number is a row count, and role and rank are the values written in the manifest.
+
+It also writes every row itself (items), so the library can be searched and filtered item by item:
+[run index, time, layer index, source, author, role, rank, kind, title, id]. A row whose id was already
+seen in an earlier run is kept once, under the run that first read it.
 """
 import json
 import re
@@ -56,6 +60,7 @@ def main():
             and r["label"][-10:] <= label]
     found = {}
     totals = Counter()
+    every, seen = [], set()
     for run in runs:
         n = 0
         manifest = json.loads((src / f"run-{run}.json").read_text(encoding="utf-8")).get("manifest") or ""
@@ -70,6 +75,11 @@ def main():
             e["cur"] += run == label
             e["via"][row["来源"]] += 1
             e["items"].append((row["时间"], row["类型"], row["标题或开头"]))
+            if row["编号"] not in seen:
+                seen.add(row["编号"])
+                role, _, rank = row["角色/地位"].partition("/")
+                every.append([runs.index(run), row["时间"], LAYERS.index(layer), row["来源"], row["作者"], role, rank,
+                              row["类型"], row["标题或开头"], row["编号"]])
         want = next(r for r in idx["runs"] if r["label"] == run).get("inbox", {}).get("n")
         if want != n:
             sys.exit(f"{run}: the manifest has {n} rows, the run record says {want}")
@@ -86,10 +96,12 @@ def main():
         sources.append(s)
     sources.sort(key=lambda s: (LAYERS.index(s["layer"]), -s["n"], s["name"]))
     data = {"generated": idx.get("generated", ""), "graph_label": label, "runs": runs,
-            "totals": {k: totals[k] for k in LAYERS}, "sources": sources}
+            "totals": {k: totals[k] for k in LAYERS}, "sources": sources,
+            "items": sorted(every, key=lambda x: x[1], reverse=True)}
     out.write_text("window.ATLAS_LIBRARY = " + json.dumps(data, ensure_ascii=False, separators=(",", ":")) + ";\n", encoding="utf-8")
     print(f"{out}: {len(runs)} runs to {label}, {sum(totals.values())} rows, "
-          + ", ".join(f"{k} {sum(1 for s in sources if s['layer'] == k)} sources / {totals[k]} rows" for k in LAYERS))
+          + ", ".join(f"{k} {sum(1 for s in sources if s['layer'] == k)} sources / {totals[k]} rows" for k in LAYERS)
+          + f"; {len(every)} distinct items")
 
 
 if __name__ == "__main__":
