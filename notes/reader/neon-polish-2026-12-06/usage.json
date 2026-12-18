@@ -86,5 +86,45 @@
   "output_tokens": 1675,
   "thinking_tokens": 5463,
   "model_version": "gemini-4-neon"
+ },
+ "21": {
+  "ok": true,
+  "seconds": 74.4,
+  "prompt_tokens": 2275,
+  "output_tokens": 1858,
+  "thinking_tokens": 9675,
+  "model_version": "gemini-4-neon"
+ },
+ "22": {
+  "ok": true,
+  "seconds": 83.6,
+  "prompt_tokens": 2142,
+  "output_tokens": 1700,
+  "thinking_tokens": 8436,
+  "model_version": "gemini-4-neon"
+ },
+ "29": {
+  "ok": true,
+  "seconds": 68.0,
+  "prompt_tokens": 2033,
+  "output_tokens": 1628,
+  "thinking_tokens": 7137,
+  "model_version": "gemini-4-neon"
+ },
+ "30": {
+  "ok": true,
+  "seconds": 110.0,
+  "prompt_tokens": 2128,
+  "output_tokens": 1714,
+  "thinking_tokens": 10674,
+  "model_version": "gemini-4-neon"
+ },
+ "34": {
+  "ok": true,
+  "seconds": 77.5,
+  "prompt_tokens": 1893,
+  "output_tokens": 1480,
+  "thinking_tokens": 7136,
+  "model_version": "gemini-4-neon"
  }
 }
