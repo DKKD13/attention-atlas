@@ -1,0 +1,247 @@
+{
+ "label": "2026-12-02",
+ "by": "Claude",
+ "note": "Where each active watch item stands: inside = how far the research circle has taken it, outside = how much the outside has covered it. Levels are the agent's own words. how=rule: the direction page's stage field starts with that word. how=read: the field speaks of both the parent direction and this item, and the half about this item was taken; the quoted sentence is the agent's.",
+ "items": {
+  "1": {
+   "inside": "刚出现",
+   "outside": "刚开始",
+   "object": "base-model-perplexity-evaluation",
+   "inside_quote": "双边同集、同 tokenizer 的自报点刚出现；公共共同协议仍是提案，perplexity 作为内部训练指标则早已是常规做法。",
+   "outside_quote": "11-30 Zvi 专文则显著加深到机制与治理层……这个“加深”只限一篇 outside 深拆及其转引，不能冒充各家原件均已入档或主流媒体已广泛覆盖。",
+   "how": "read"
+  },
+  "2": {
+   "inside": "刚出现",
+   "outside": "刚开始",
+   "object": "llm-weight-space-programming",
+   "inside_quote": "刚出现，术语和后续题名快速增加，但独立扩散与有效性尚未坐实（截至 2026-11-24）。",
+   "outside_quote": "刚开始，且已经明显两极化。",
+   "how": "rule"
+  },
+  "3": {
+   "inside": "刚出现",
+   "outside": "未见",
+   "object": "multi-agent-communication-equal-compute",
+   "inside_quote": "通信作为 test-time scaling 轴在扩散中；等预算评估与 RCI 刚出现。",
+   "outside_quote": "多智能体大方向已广泛；新 equal-budget ladder 未见。",
+   "how": "read"
+  },
+  "4": {
+   "inside": "刚出现",
+   "outside": "未见",
+   "object": "rl-critic-compute-tradeoffs",
+   "inside_quote": "条件化比较刚出现；PPO/GRPO 本身已是常用备选。",
+   "outside_quote": "GRPO 的一般概念已广泛报道；这篇条件化结论未见。",
+   "how": "read"
+  },
+  "5": {
+   "inside": "刚出现",
+   "outside": "未见",
+   "object": "long-horizon-coding-time-budget-evaluation",
+   "inside_quote": "OWE 本身刚出现（单一 Mercor 团队的新 benchmark）；长程 agent 评测和 test-time/inference scaling 上位问题则早已扩散。",
+   "outside_quote": "OWE 项目专文未见（本次 outside 精确检索过 OWE-Bench、OpenWorldEngineer；宽泛 OWE 的 however 等误命中已排除）。",
+   "how": "rule"
+  },
+  "6": {
+   "inside": null,
+   "outside": null,
+   "why": "没有对应的技术方向页"
+  },
+  "7": {
+   "inside": null,
+   "outside": null,
+   "why": "没有对应的技术方向页"
+  },
+  "8": {
+   "inside": "刚出现",
+   "outside": "未见",
+   "object": "hidden-cot-policy-distillation",
+   "inside_quote": "上位问题不新，CoT-Proxy 刚出现；当前只有单团队线索，未见扩散。",
+   "outside_quote": "未见对 CoT-Proxy 或 cross-format transfer 的报道。",
+   "how": "read"
+  },
+  "9": {
+   "inside": "刚出现",
+   "outside": "未见",
+   "object": "in-context-value-learning-token-credit",
+   "inside_quote": "窄机制单团队刚出现；上位问题已有多机构、异质路线。",
+   "outside_quote": "具体论文与精确机制未见；上位问题已有机制级报道。",
+   "how": "rule"
+  },
+  "10": {
+   "inside": "扩散中",
+   "outside": "已广泛",
+   "object": "jepa",
+   "inside_quote": "扩散中，但远非默认做法",
+   "outside_quote": "已被反复讲，且在现有中文外部档案中已讲到机制层；英文主流媒体覆盖无法据此判断",
+   "how": "read"
+  },
+  "11": {
+   "inside": "扩散中",
+   "outside": "已广泛",
+   "object": "looped-transformers-recurrent-depth",
+   "inside_quote": "扩散中（截至 2026-11-26），不是本周新出现，也未成为默认。",
+   "outside_quote": "已广泛。",
+   "how": "rule"
+  },
+  "12": {
+   "inside": null,
+   "outside": null,
+   "why": "没有对应的技术方向页"
+  },
+  "13": {
+   "inside": "扩散中",
+   "outside": "未见",
+   "object": "disaggregated-rl-rollout-training",
+   "inside_quote": "扩散中；大型异步/分离架构已接近开放 RL 的默认工程，score centering 仍在扩散早期。",
+   "outside_quote": "异步基础设施已有机制级报道；score centering 在外部层未见。",
+   "how": "read"
+  },
+  "14": {
+   "inside": "扩散中",
+   "outside": "已广泛",
+   "object": "agent-harness-specialization-optimization",
+   "inside_quote": "扩散中。",
+   "outside_quote": "已广泛，且不止报名字。",
+   "how": "rule"
+  },
+  "15": {
+   "inside": null,
+   "outside": null,
+   "why": "没有对应的技术方向页"
+  },
+  "16": {
+   "inside": null,
+   "outside": null,
+   "why": "没有对应的技术方向页"
+  },
+  "17": {
+   "inside": null,
+   "outside": null,
+   "why": "没有对应的技术方向页"
+  },
+  "18": {
+   "inside": null,
+   "outside": null,
+   "why": "没有对应的技术方向页"
+  },
+  "19": {
+   "inside": "刚出现",
+   "outside": "未见",
+   "object": "vla-single-layer-online-rl",
+   "inside_quote": "窄组合单团队刚出现；上位 VLA online RL 已扩散，PEFT 更是成熟背景。",
+   "outside_quote": "精确论文与单层结论在当前 outside 档案未见；上位 online RL 已被讲到机制层。",
+   "how": "rule"
+  },
+  "20": {
+   "inside": "刚出现",
+   "outside": "未见",
+   "object": "embodied-spatial-theory-of-mind-eval",
+   "inside_quote": "“具身空间 + 多智能体他者心智 + L0/L1/L2 协调”这一精确组合单团队刚出现；ToM 评测和空间/具身评测均已有长期、多机构前史。",
+   "outside_quote": "SpatialToM 及其精确机制在当前 outside 档案未见；两个相邻侧面已分别被详细报道。",
+   "how": "rule"
+  },
+  "21": {
+   "inside": "刚出现",
+   "outside": "未见",
+   "object": "trainium3-topology-aware-inference",
+   "inside_quote": "窄对象的实测证据链刚出现；设计逻辑有同团队前史，尚是单团队深拆，不是研究圈共识或默认配置。",
+   "outside_quote": "Trainium3 的发布、3nm/供应链、价格性能与 TCO 叙事早已存在；本次新增的微架构、拓扑映射和实测口径尚未在当前 outside 层得到同等细致的覆盖。",
+   "how": "read"
+  },
+  "22": {
+   "inside": "刚出现",
+   "outside": "未见",
+   "object": "vrp-value-action-visual-pretraining",
+   "inside_quote": "精确 VRP 是单团队窄组合刚出现；“为控制而学表征”是旧问题，action-driven contrastive 也已有前史。",
+   "outside_quote": "精确 VRP 在当前 outside 档案未见；上位问题早已被讲到机制层。",
+   "how": "rule"
+  },
+  "23": {
+   "inside": null,
+   "outside": null,
+   "why": "没有对应的技术方向页"
+  },
+  "24": {
+   "inside": "刚出现",
+   "outside": "未见",
+   "object": "atlas-human-video-agentic-whole-body",
+   "inside_quote": "精确组合为单团队刚出现、摘要级证据；若按部件看，则多为既有路线的延伸。",
+   "outside_quote": "ATLAS 精确题名、机制和结果在当前 outside 档案未见；上位部件已有机制级覆盖。",
+   "how": "rule"
+  },
+  "25": {
+   "inside": "刚出现",
+   "outside": "未见",
+   "object": "contrastive-direction-steering-flow-policies",
+   "inside_quote": "CDS 精确组合为单团队、摘要级刚出现；上位 test-time robot steering 已是多团队异质探索，非默认。",
+   "outside_quote": "CDS 精确论文、数字和逐步方向机制在当前 outside 档案未见；上位 test-time compute / residual adaptation / candidate selection 已有机制级报道。",
+   "how": "rule"
+  },
+  "26": {
+   "inside": "刚出现",
+   "outside": "未见",
+   "object": "string-physical-schema-multiphysics",
+   "inside_quote": "精确 STRING 组合为单团队刚出现、摘要级证据；上位“仿真排练 → 可复用技能/程序”已扩散；显式多物理求解本身是成熟且多路线并存的工程对象。",
+   "outside_quote": "STRING 精确题名、机制和两组数字在当前 outside 档案未见；相邻概念已有机制级覆盖。",
+   "how": "rule"
+  },
+  "27": {
+   "inside": "刚出现",
+   "outside": "未见",
+   "object": "holosoma-open-whole-body-tracker",
+   "inside_quote": "Holosoma 的精确组合是单团队、摘要级刚出现；general human-motion tracker 与全身遥操作已是多团队持续投入的扩散中对象，开放 artifact 也不是今天才出现。",
+   "outside_quote": "Holosoma 精确题名、850 小时、九 baseline 固定协议及 Global root-drift 结果，在当前 outside 档案未见报道；上位机制早已有机制级覆盖。",
+   "how": "read"
+  },
+  "28": {
+   "inside": null,
+   "outside": null,
+   "object": "platonic-jepa-view-search-reasoning",
+   "why": "方向页里还没写阶段"
+  },
+  "29": {
+   "inside": null,
+   "outside": null,
+   "object": "sealkv-sealed-block-trellis-kv-quantization",
+   "why": "方向页里还没写阶段"
+  },
+  "30": {
+   "inside": null,
+   "outside": null,
+   "object": "gc-llm-generative-html-extraction-filtering",
+   "why": "方向页里还没写阶段"
+  },
+  "31": {
+   "inside": null,
+   "outside": null,
+   "object": "aws-p7-vera-rubin-supply-inference-economics",
+   "why": "方向页里还没写阶段"
+  },
+  "32": {
+   "inside": "刚出现",
+   "outside": "未见",
+   "object": "fantasticml-expert-verified-ml-research-evaluation",
+   "inside_quote": "精确组合为单篇大型合作、摘要级刚出现；上位“专家参与＋可执行验证＋人类 comparator 的 AI 研究评价”已在多个独立项目扩散，但没有共同默认协议。",
+   "outside_quote": "FantasticML 本身未见覆盖",
+   "how": "rule"
+  },
+  "33": {
+   "inside": "刚出现",
+   "outside": "未见",
+   "object": "longcontext-vla-visual-history-reasoning",
+   "inside_quote": "精确组合为单团队、摘要级刚出现；上位“机器人如何保留并利用长视觉历史”已是多团队、异质方案活跃扩散，远未形成默认路线。",
+   "outside_quote": "精确 LongContextVLA、其完整机制和三组数字在当前 outside 档案未见；但“机器人长上下文／记忆是新 scaling 轴”已经外部化，不能写成圈外尚未发现。",
+   "how": "rule"
+  },
+  "34": {
+   "inside": "刚出现",
+   "outside": "已广泛",
+   "object": "ergo-hyperscaler-open-weight-path",
+   "inside_quote": "Ergo 单模型刚发布、待独立复核；美国开放模型供应方数量在增加，但能力转折未成立；hyperscaler 商业路径是旧 playbook 的 AWS 自有模型新实例，不是 12-02 才形成的统一默认。",
+   "outside_quote": "发布与上位商业机制均已高覆盖，独立验证仍缺。",
+   "how": "read"
+  }
+ }
+}

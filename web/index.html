@@ -4,30 +4,31 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Atlas · AI 研究者注意力图谱</title>
-<meta name="claude:search" content="Atlas is a research console for an AI research agent, built to sit inside an agent harness as a plugin panel. It opens on the latest run: how much was read, then signals ranked high, medium or other, the run's conclusion, and a look-ahead grid of technical directions by how far they have moved inside the research field versus outside. Tabs hold all signals with a priority filter, technical directions, a source library of every cited paper, repo and post, a semantic map and the run journal; any signal or direction can be handed to the agent as a reference. Aluminium grey with an orange pointer, light or dark.">
+<meta name="claude:search" content="Atlas is a research console for an AI research agent, built to sit inside an agent harness as a plugin panel. It opens on the latest run: how much the agent read, split by who is speaking, then a board that places each signal by how far it has moved inside the research field against how much the outside has covered it, and the high-priority signals. Tabs hold all signals with a priority filter, technical directions, a library of the sources the agent reads and the links it cited, a semantic map with progress lanes over time, and the run records. Every signal and direction has its own address and a button to ask the agent about it. Aluminium grey with an orange pointer, light or dark.">
 <script>if(window.self!==window.top||/[?&]embed=1/.test(location.search))document.documentElement.classList.add("embed");try{var t=localStorage.getItem("atlas-theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header class="hd">
   <div class="hd-row">
-    <a class="brand" href="#v=overview" aria-label="Atlas 概览"><b>Atlas</b><span>研究者注意力</span></a>
+    <a class="brand" href="#overview" aria-label="Atlas 概览"><b>Atlas</b><span>研究者注意力</span></a>
     <button type="button" class="search" id="searchBtn" aria-label="搜索信号、技术方向或研究者">
       <svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M11 11l3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
       <span class="ph">搜索信号、技术方向、研究者</span><kbd>⌘K</kbd>
     </button>
     <div class="hd-right">
       <span class="asof" id="asOf"></span>
+      <a class="hd-help" href="#help">说明</a>
       <button type="button" class="icon-btn" id="themeBtn" aria-label="切换明暗主题"><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 2a6 6 0 0 1 0 12z" fill="currentColor"/></svg></button>
     </div>
   </div>
   <nav class="nav" aria-label="主导航">
-    <a href="#v=overview" data-tab="overview">概览</a>
-    <a href="#v=watch" data-tab="watch">信号<span class="badge" id="sigCount"></span></a>
-    <a href="#v=objects" data-tab="objects">技术方向</a>
-    <a href="#v=people" data-tab="people">资料库</a>
-    <a href="#v=map" data-tab="map">图谱</a>
-    <a href="#v=log" data-tab="log">日志</a>
+    <a href="#overview" data-tab="overview">概览</a>
+    <a href="#signals" data-tab="watch">信号<span class="badge" id="sigCount"></span></a>
+    <a href="#topics" data-tab="objects">技术方向</a>
+    <a href="#library" data-tab="people">资料库</a>
+    <a href="#map" data-tab="map">图谱</a>
+    <a href="#runs" data-tab="log">运行</a>
   </nav>
 </header>
 <main id="view" tabindex="-1"><p class="empty">正在载入…</p></main>
@@ -43,6 +44,7 @@
 <script src="data/gmap.js"></script>
 <script src="data/reader.js"></script>
 <script src="data/runs.js"></script>
+<script src="data/library.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
