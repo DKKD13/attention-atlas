@@ -127,6 +127,14 @@
   "thinking_tokens": 10467,
   "model_version": "coding-model-pro-1216"
  },
+ "17": {
+  "ok": true,
+  "seconds": 174.2,
+  "prompt_tokens": 1171,
+  "output_tokens": 12639,
+  "thinking_tokens": 11704,
+  "model_version": "coding-model-pro-1216"
+ },
  "18": {
   "ok": true,
   "seconds": 172.0,
@@ -245,6 +253,22 @@
   "prompt_tokens": 6650,
   "output_tokens": 15119,
   "thinking_tokens": 13716,
+  "model_version": "coding-model-pro-1216"
+ },
+ "33": {
+  "ok": true,
+  "seconds": 189.3,
+  "prompt_tokens": 6698,
+  "output_tokens": 14698,
+  "thinking_tokens": 13197,
+  "model_version": "coding-model-pro-1216"
+ },
+ "34": {
+  "ok": true,
+  "seconds": 311.4,
+  "prompt_tokens": 7890,
+  "output_tokens": 22619,
+  "thinking_tokens": 21113,
   "model_version": "coding-model-pro-1216"
  }
 }
