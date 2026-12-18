@@ -74,6 +74,19 @@
   "pretrained-generator-visual-demonstration-probe": "world",
   "public-deployment-gated-frontier-pacing": "eval",
   "safety-framing-covert-underperformance-eval": "eval",
-  "sealkv-sealed-block-trellis-kv-quantization": "arch"
+  "sealkv-sealed-block-trellis-kv-quantization": "arch",
+  "trait-selection-decomposition-rl-dynamics": "train",
+  "agentic-data-curation-privileged-code-loop": "world",
+  "ark-token-routed-softmax-recurrent-memory": "arch",
+  "trainium3sr-local-ddr5-sram-decode": "arch",
+  "irma-observation-forecast-request-tokens": "arch",
+  "dola-delta-observation-latent-actions": "world",
+  "apexio-event-triggered-system2-router": "world",
+  "cleo-development-time-robot-dev-fast-policy": "world",
+  "core-contextual-representations-understanding-generation": "world",
+  "anthropic-structured-lattice-quantum-cryptanalysis": "app",
+  "ai-disclosure-accelerated-pqc-webpki-migration": "eval",
+  "expo2-cross-critic-action-selection": "world",
+  "freehand-native-transcript-minimal-harness": "app"
  }
 }

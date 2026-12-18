@@ -589,7 +589,7 @@
   }
 
   // ---------- 日志 ----------
-  const watchlistDoc = () => [G.watch_intro || "", ...(G.watch_groups || []).map((g) => `## ${g.title}\n\n${g.body}\n\n${WL.filter((w) => w.group === g.title).map((w) => `### ${w.num ? w.num + ". " : ""}${w.title}\n\n${w.raw}`).join("\n\n")}`)].join("\n\n");
+  const watchlistDoc = () => [G.watch_intro || "", ...(G.watch_groups || []).map((g) => `## ${g.title}\n\n${g.body}\n\n${WL.filter((w) => w.group === g.title).map((w) => `${w.solo ? "" : `### ${w.num ? w.num + ". " : ""}${w.title}\n\n`}${w.raw}`).join("\n\n")}`)].join("\n\n");  // solo: the agent wrote the item as a whole ## section
   const PANEL_URL = "https://claude.ai/artifact/LNkbCzofhkttmgMVyXyVWs";  // the run back-office: every step and thinking trace of a run
   function runsDoc() {
     if (!RUNS.length) return `<article class="detail">${empty("还没有运行记录", "data/runs.js 没有带上")}</article>`;

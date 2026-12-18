@@ -1,7 +1,7 @@
 {
  "label": "2026-12-02",
  "by": "Claude",
- "note": "Where each active watch item stands: inside = how far the research circle has taken it, outside = how much the outside has covered it. Levels are the agent's own words. how=rule: the direction page's stage field starts with that word. how=read: the field speaks of both the parent direction and this item, and the half about this item was taken; the quoted sentence is the agent's.",
+ "note": "Where each active watch item stands: inside = how far the research circle has taken it, outside = how much the outside has covered it. Levels are the agent's own words. how=rule: the direction page's stage field starts with that word. how=read: the field speaks of both the parent direction and this item, and the half about this item was taken (outside: 未见 = the item itself not found outside, 刚开始 = its name or headline claim reported but not its mechanism, 已广泛 = the item itself widely covered); the quoted sentence is the agent's. from=item: the direction page states no level and the sentences come from the watch item's own text. was: the levels in an older stage file, where they differ.",
  "items": {
   "1": {
    "inside": "刚出现",
@@ -196,28 +196,37 @@
    "how": "read"
   },
   "28": {
-   "inside": null,
-   "outside": null,
+   "inside": "刚出现",
+   "outside": "未见",
    "object": "platonic-jepa-view-search-reasoning",
-   "why": "方向页里还没写阶段"
+   "inside_quote": "当前与前作作者完全相同，独立 PRH／vec2vec 团队只提供背景与限制，精确组合仍是**单团队、摘要级刚出现**。",
+   "outside_quote": "PRH、共享表征和 vec2vec 早已有机制级外部覆盖；当前精确 PVS／科学模态 recipe 在 outside 检索未见。",
+   "how": "read",
+   "from": "item"
   },
   "29": {
-   "inside": null,
-   "outside": null,
+   "inside": "刚出现",
+   "outside": "未见",
    "object": "sealkv-sealed-block-trellis-kv-quantization",
-   "why": "方向页里还没写阶段"
+   "inside_quote": "精确组合刚出现、单团队、摘要级；上位活跃扩散且局部生产化。",
+   "outside_quote": "精确 SealKV 未见；KV 量化及内存／推理经济已讲到机制、市场和反方。",
+   "how": "rule"
   },
   "30": {
-   "inside": null,
-   "outside": null,
+   "inside": "刚出现",
+   "outside": "未见",
    "object": "gc-llm-generative-html-extraction-filtering",
-   "why": "方向页里还没写阶段"
+   "inside_quote": "精确组合刚出现、单团队、摘要级；组件已跨团队扩散。",
+   "outside_quote": "精确 GC 未见；上位效率叙事已到机制和投资含义层。",
+   "how": "rule"
   },
   "31": {
-   "inside": null,
-   "outside": null,
+   "inside": "刚出现",
+   "outside": "未见",
    "object": "aws-p7-vera-rubin-supply-inference-economics",
-   "why": "方向页里还没写阶段"
+   "inside_quote": "官方 GA 声明刚出现；实际可购买范围与 P7 生产经济未验证。",
+   "outside_quote": "Rubin 架构、HBM、供给和推理经济已广泛且深入；具体 P7 GA 尚缺外部核验。……今日具体 P7 GA 在 outside 层未见独立覆盖，不能因此说市场尚不理解 Rubin 或推理经济。",
+   "how": "read"
   },
   "32": {
    "inside": "刚出现",

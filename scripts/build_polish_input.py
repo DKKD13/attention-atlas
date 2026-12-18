@@ -4,8 +4,8 @@
     python3 -I scripts/build_polish_input.py <label> <draft folder> [<draft folder> ...] [--out <name>.json]
 
 Each draft folder is a writer's output folder under notes/reader/ (kimi-coding-<label>, or the lanes of a
-batch that is still running). Every <n>.json found (and day.json) becomes one item whose text is the draft
-card itself: the polisher sees no other material, so anything in its answer that is not in the draft is its
+batch that is still running). Every <n>.json found (and day.json) that was written for this graph becomes
+one item whose text is the draft card itself: the polisher sees no other material, so anything in its answer that is not in the draft is its
 own addition and easy to find. Writes notes/reader/input-<label>-polish.json for run_kimi.py --prompt
 prompt-polish.md.
 """
@@ -38,6 +38,8 @@ def main():
             card = json.load(open(f, encoding="utf-8"))
             if not isinstance(card, dict) or "error" in card or "title" not in card:
                 continue
+            if "written_for" in card:
+                continue  # carried from an older graph (carry_cards.py): it is polished under that graph's label
             seen.add(n)
             text = "## 卡片初稿（%s）\n\n```json\n%s\n```" % (LIMITS["day" if n == "day" else "card"], json.dumps(card, ensure_ascii=False, indent=1))
             items.append({"n": n, "title": titles.get(n, "day"), "from": folder, "text": text})

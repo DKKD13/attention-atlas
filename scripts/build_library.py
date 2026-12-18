@@ -23,21 +23,25 @@ def arg(name, default=None):
 
 
 def rows(manifest):
-    """(layer, row dict) for every table row of a manifest."""
-    layer, head = None, None
+    """(layer, row dict) for every table row of a manifest. A row whose author or title holds a line break
+    runs over several lines; they are joined until the row has all its cells."""
+    layer, head, part = None, None, ""
     for line in manifest.split("\n"):
         m = re.match(r"^## (\w+)（\d+ 条）", line)
         if m:
-            layer, head = m.group(1), None
+            layer, head, part = m.group(1), None, ""
         elif line.startswith("| 编号"):
             head = [c.strip() for c in line.strip().strip("|").split("|")]
-        elif layer and head and line.startswith("|") and not line.startswith("|---"):
-            cells = [c.strip() for c in line.strip().strip("|").split("|")]
+        elif layer and head and line.strip() and (part or line.startswith("|")) and not line.startswith("|---"):
+            part = (part + " " + line.strip()).strip()
+            cells = [c.strip() for c in part.strip("|").split("|")]
+            if len(cells) < len(head) or not part.endswith("|"):
+                continue
+            part = ""
             if len(cells) > len(head):  # a title with a pipe in it: the title is the next-to-last column
                 k = len(head) - 2
                 cells = cells[:k] + ["|".join(cells[k:len(cells) - 1])] + cells[-1:]
-            if len(cells) == len(head):
-                yield layer, dict(zip(head, cells))
+            yield layer, dict(zip(head, cells))
 
 
 def main():

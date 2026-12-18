@@ -32,6 +32,8 @@ SEP = re.compile(r"\s*·\s*")
 TITLE_ONLY = re.compile(r"仅标题|仅题名|题名级|只有题名|仅出现题名|正文为\s*0|正文为空")
 # "标签：值", "**标签**：值" and "**标签：**值" (the colon inside the bold); a bold value after the label is kept
 LABEL = re.compile(r"^(\*\*)?([^:：*]{1,24}?)(\*\*)?\s*[:：]\s*(?(1)(?(3)|\*\*))\s*(.*)$")
+# the label inside the bold headline: "**圈内状态：精确组合刚出现、单团队。**当前档案只见…" (value keeps the headline bold)
+LABEL_IN_BOLD = re.compile(r"^\*\*([^:：*]{1,24}?)[:：]\s*(?!\*\*)(.+?)\*\*(.*)$")
 
 
 def plain(text):
@@ -127,15 +129,20 @@ def bullets(body):
 
 
 def fields(head, names):
-    """Labelled bullets ('- 标签: 值', '- **标签**：值', '- **标签：**值'), lenient about bold and colons.
+    """Labelled bullets ('- 标签: 值', '- **标签**：值', '- **标签：**值', '- **标签：值的头一句。**余下'), lenient about bold and colons.
     A label that only starts with a wanted name ('当前／为什么在看' for '当前') counts when nothing matched exactly."""
     found = {}
     for b in bullets(head):
         m = LABEL.match(b["text"])
-        if not m:
-            continue
-        label = re.sub(r"\s*/\s*", " / ", m.group(2).strip())
-        value = "\n".join([m.group(4)] + b["more"]).strip()
+        if m:
+            label, first = m.group(2), m.group(4)
+        else:
+            m = LABEL_IN_BOLD.match(b["text"])
+            if not m:
+                continue
+            label, first = m.group(1), "**%s**%s" % (m.group(2), m.group(3))
+        label = re.sub(r"\s*/\s*", " / ", label.strip())
+        value = "\n".join([first] + b["more"]).strip()
         if label in names:
             found[label] = value
         else:
@@ -303,26 +310,44 @@ def parse_signal(stem, md):
             "ids": ids(f.get("证据", "")), "raw": md}
 
 
+# a whole ## section that is one active item: "## 新增活跃观察 #40：EXPO2（中优先，2026-12-27）" (a range, "#35–#37", is a group)
+SOLO = re.compile(r"^新增活跃观察\s*#(\d+)[：:]\s*(.+?)\s*(?:（[^（）]*）)?$")
+ITEM_FIELDS = ["加入", "当前", "本日更新", "还差", "下一触发"]
+
+
 def parse_watchlist(md):
-    """### items under ## priority groups, plus each group's own text (tables, bullets) and the intro."""
-    items, groups, intro = [], [], ""
-    for block in re.split(r"(?m)^(?=##)", md):
+    """### items under ## priority groups, plus each group's own text (tables, bullets) and the intro.
+    Deeper headings (####) stay inside the item or group they belong to."""
+    items, groups, intro, solo = [], [], "", None
+    for block in re.split(r"(?m)^(?=#{2,3}\s)", md):
         lines = block.strip().splitlines()
         m = re.match(r"^(#{2,3})\s+(.+)$", lines[0]) if lines else None
         if not m:
             intro = "\n".join(l for l in lines if not l.startswith("# ")).strip()
             continue
         body = "\n".join(lines[1:]).strip()
+        num = re.match(r"^(\d+|[A-Z])\.\s", m.group(2))  # 1. 2. … = active items; A. B. … = the agent's reading queue
         if m.group(1) == "##":
             groups.append({"title": m.group(2).strip(), "body": body, "items": 0})
-            continue
-        f = fields(body, ["加入", "当前", "本日更新", "还差", "下一触发"])
-        objs = sorted({os.path.basename(u)[:-3] for _, u in LINK.findall(body) if "objects/" in u and u.endswith(".md")})
-        if groups:
-            groups[-1]["items"] += 1
-        num = re.match(r"^(\d+|[A-Z])\.\s", m.group(2))  # 1. 2. … = active items; A. B. … = the agent's reading queue
-        items.append({"title": re.sub(r"^\d+\.\s*", "", m.group(2)).strip(), "num": num.group(1) if num else "",
-                      "group": groups[-1]["title"] if groups else "", "fields": f, "objects": objs, "raw": body})
+            s = SOLO.match(m.group(2).strip())
+            solo = {"title": s.group(2), "num": s.group(1), "group": groups[-1]["title"], "fields": {}, "objects": [],
+                    "raw": body, "solo": True} if s else None
+            if not solo:
+                continue
+            groups[-1].update(body="", items=1)  # the section's text is the item's, not the group's
+            items.append(solo)
+        elif solo and not num:
+            solo["raw"] = "%s\n\n### %s\n\n%s" % (solo["raw"], m.group(2).strip(), body)  # its own sub-headings
+        else:
+            solo = None
+            if groups:
+                groups[-1]["items"] += 1
+            items.append({"title": re.sub(r"^\d+\.\s*", "", m.group(2)).strip(), "num": num.group(1) if num else "",
+                          "group": groups[-1]["title"] if groups else "", "fields": {}, "objects": [], "raw": body})
+        it = items[-1]
+        it["raw"] = it["raw"].strip()
+        it["fields"] = fields(it["raw"], ITEM_FIELDS)
+        it["objects"] = sorted({os.path.basename(u)[:-3] for _, u in LINK.findall(it["raw"]) if "objects/" in u and u.endswith(".md")})
     return items, groups, intro
 
 
