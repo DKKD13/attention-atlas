@@ -1,33 +1,36 @@
-/* Atlas v0.6: a research terminal in the style of finance research plugins (DSH Finance, AlphaSense, Perplexity Finance),
+/* Atlas v0.7: a plugin console for a research agent, meant to sit in an agent harness. Aluminium shell, white panels, one orange pointer for the look-ahead window and high-priority signals.
+   Earlier: Atlas v0.6, a research terminal in the style of finance research plugins (DSH Finance, AlphaSense, Perplexity Finance),
    over the research agent's own graph; v0.6 adds reader cards and hides the agent's plumbing. Black brand, white surface, hairline rules, 13px tables.
    Colour carries meaning only: six colour groups on the map (Atlas's provisional grouping); the agent's stance words
    (support blue, doubt amber, deny burnt orange, explore / inform grey, validated for colour-vision deficiency);
    amber marks the "in the field but not yet outside" cells and the next trigger of a watchlist item.
    Light by default, dark follows the system or the toggle. */
 :root {
-  --bg: #ffffff; --bg-2: #f6f6f7; --bg-3: #eeeef0; --hover: #f7f7f8;
-  --line: #ececec; --line-2: #e1e1e1; --line-3: #cfcfd2;
-  --ink: #121212; --ink-2: #5c5c5c; --ink-3: #6e6e6e;
-  --brand: #121212; --on-brand: #ffffff;
-  --trigger: #b45309; --trigger-bg: #fdf3e7;
-  --sel: #f1f1f3;
+  --bg: #ffffff; --bg-2: #f2f3f5; --bg-3: #e9eaec; --hover: #f6f7f8; --shell: #e9eaec;
+  --line: #e4e5e8; --line-2: #d6d8dc; --line-3: #c2c5ca;
+  --ink: #0e0f11; --ink-2: #4f535a; --ink-3: #6a6e75;
+  --brand: #0e0f11; --on-brand: #ffffff; --accent: #ff4f00;
+  --trigger: #d94300; --trigger-bg: #fff0e8;
+  --sel: #eef0f2;
+  --p-high: #ff4f00; --p-mid: #0e0f11; --p-other: #8b9098;
   --f0: #257de0; --f1: #f47230; --f2: #00b894; --f3: #f2a600; --f4: #008a17; --f5: #ee7fac; --fam-none: #9a9ca1;
   --st-sup: #2f6fd6; --st-neu: #8a8f98; --st-dbt: #c47d14; --st-neg: #9c3d10; --st-off: #d9dbdf; --st-none: #d3d5d9;
-  --map-bg: #ffffff; --map-ink: #121212; --map-halo: rgba(255,255,255,.92); --map-dim: .16; --map-edge: #cdcdd2;
-  --font: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif;
+  --map-bg: #ffffff; --map-ink: #0e0f11; --map-halo: rgba(255,255,255,.92); --map-dim: .16; --map-edge: #cdcdd2;
+  --font: Geist, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif;
   --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   color-scheme: light;
 }
 [data-theme="dark"] {
-  --bg: #141416; --bg-2: #1c1c1f; --bg-3: #26262a; --hover: #1f1f22;
-  --line: #2a2a2e; --line-2: #34343a; --line-3: #45454c;
-  --ink: #ececee; --ink-2: #aeaeb3; --ink-3: #94949a;
-  --brand: #ececee; --on-brand: #141416;
-  --trigger: #f0a35c; --trigger-bg: #2d2116;
-  --sel: #232327;
+  --bg: #1b1c1f; --bg-2: #222327; --bg-3: #2b2c31; --hover: #24252a; --shell: #141517;
+  --line: #2d2e33; --line-2: #383a40; --line-3: #4a4c53;
+  --ink: #ededef; --ink-2: #b0b2b8; --ink-3: #93969d;
+  --brand: #ededef; --on-brand: #141517; --accent: #ff6a26;
+  --trigger: #ff8a50; --trigger-bg: #2e1d14;
+  --sel: #26272c;
+  --p-high: #ff6a26; --p-mid: #ededef; --p-other: #7c8088;
   --f0: #338ced; --f1: #e76624; --f2: #00a888; --f3: #d28e05; --f4: #0aac23; --f5: #e24d8b; --fam-none: #6d6f75;
   --st-sup: #5b93f5; --st-neu: #8f949c; --st-dbt: #c98a2c; --st-neg: #b9472b; --st-off: #3a3c41; --st-none: #46494f;
-  --map-bg: #141416; --map-ink: #ececee; --map-halo: rgba(20,20,22,.9); --map-dim: .2; --map-edge: #3d3d44;
+  --map-bg: #1b1c1f; --map-ink: #ededef; --map-halo: rgba(27,28,31,.9); --map-dim: .2; --map-edge: #3d3d44;
   color-scheme: dark;
 }
 * { box-sizing: border-box; }
@@ -384,3 +387,75 @@ details.orig > .md { margin-top: 10px; font-size: 13px; }
   .rd-cols.n2 { grid-template-columns: minmax(0, 1fr); }
   .rd-cols.n2 .rd + .rd { border-left: 0; padding-left: 0; border-top: 1px solid var(--line); padding-top: 20px; }
 }
+
+/* ---------- v0.7: console shell, run strip, priorities, library, hand-to-agent ---------- */
+body { background: var(--shell); }
+.hd { background: var(--shell); border-bottom: 0; }
+.brand b::before { content: ""; display: inline-block; width: 9px; height: 9px; margin-right: 8px; border-radius: 2px; background: var(--accent); vertical-align: 1px; }
+.nav a[aria-current="page"]::after { background: var(--accent); }
+#view { background: var(--bg); border-top: 1px solid var(--line-2); }
+.h-page { font-size: 22px; letter-spacing: -.025em; }
+.run { gap: 12px; }
+.run-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px; }
+.run-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(104px, 1fr)); margin: 0; border-top: 2px solid var(--ink); }
+.run-strip div { padding: 10px 12px 0 0; border-right: 1px solid var(--line); }
+.run-strip div + div { padding-left: 12px; }
+.run-strip div:last-child { border-right: 0; }
+.run-strip dt { font-size: 12px; color: var(--ink-3); }
+.run-strip dd { margin: 2px 0 0; font-size: 26px; font-weight: 600; letter-spacing: -.03em; line-height: 1.15; }
+.run-strip div:nth-child(2) dd { color: var(--accent); }
+.pri { display: inline-flex; align-items: center; gap: 5px; margin-right: 8px; font-size: 12px; font-weight: 600; color: var(--ink-2); white-space: nowrap; vertical-align: 1px; }
+.pri::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--c, var(--p-other)); }
+.pri.p-high { --c: var(--p-high); color: var(--trigger); }
+.pri.p-mid { --c: var(--p-mid); }
+.pri.p-other { --c: var(--p-other); }
+.pri.p-sig { --c: var(--accent); color: var(--trigger); }
+.rows .m2 { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.segl { display: inline-flex; align-items: center; gap: 5px; min-height: 30px; padding: 0 11px; border-radius: 6px; font-size: 12.5px; color: var(--ink-2); text-decoration: none; white-space: nowrap; }
+.segl span { color: var(--ink-3); }
+.segl[aria-current="true"] { background: var(--bg); color: var(--ink); font-weight: 600; box-shadow: 0 0 0 1px var(--line-2); }
+.desk-head .seg { margin-top: 8px; }
+.cite { all: unset; float: right; display: inline-flex; align-items: center; gap: 6px; min-height: 32px; margin: 0 0 8px 12px; padding: 0 12px; border-radius: 7px; border: 1px solid var(--line-2); background: var(--bg); font-size: 12.5px; font-weight: 500; color: var(--ink); cursor: pointer; }
+.cite::before { content: "↗"; color: var(--accent); font-weight: 700; }
+.cite:hover { border-color: var(--ink-3); }
+.cite:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.lib { margin-top: 12px; }
+.lib th a { font-weight: 500; overflow-wrap: anywhere; }
+.lib td.num { white-space: nowrap; }
+.lib td .olink { margin: 0 6px 4px 0; }
+.matrix td.hot { box-shadow: inset 0 0 0 1.5px var(--accent); }
+.gloss-foot { border-top: 1px solid var(--line); padding-top: 14px; }
+.gloss-foot summary { cursor: pointer; width: max-content; }
+.gloss-foot .gloss { margin-top: 12px; }
+/* embedded in a harness panel: tighter chrome, no wordmark subtitle */
+.embed .hd-row { padding: 8px 14px 4px; grid-template-columns: auto minmax(0, 1fr) auto; }
+.embed .brand span { display: none; }
+.embed .nav { padding: 0 14px; gap: 20px; }
+.embed .page { padding: 16px 14px 48px; }
+@media (max-width: 640px) { .run-strip dd { font-size: 21px; } .cite { float: none; margin: 0 0 10px; } }
+
+/* ---------- 图谱: progress lanes under the map ---------- */
+.map-col { display: grid; grid-template-rows: minmax(0, 1fr) auto; min-width: 0; min-height: 0; }
+.prog { max-height: 42vh; overflow: auto; border-top: 1px solid var(--line-2); background: var(--bg); padding: 12px 16px 16px; }
+.prog-head { margin-bottom: 6px; }
+.prog-axis, .prog-rows li { display: grid; grid-template-columns: minmax(120px, 210px) minmax(0, 1fr) 52px; align-items: center; gap: 12px; }
+.prog-axis { position: sticky; top: -12px; z-index: 2; background: var(--bg); padding: 4px 0 6px; border-bottom: 1px solid var(--line); font-size: 12px; color: var(--ink-3); }
+.prog-axis .pt { height: 18px; }
+.prog-axis .pn { text-align: right; }
+.pt { position: relative; height: 22px; background: linear-gradient(to right, transparent 0 6%, var(--line) 6% calc(6% + 1px), transparent 0 58%, var(--line) 58% calc(58% + 1px), transparent 0) ; }
+.prog-rows .pt::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; border-top: 1px dashed var(--line); }
+.tk { position: absolute; top: 0; transform: translateX(-50%); white-space: nowrap; }
+.tk.old { transform: none; }
+.pnow { position: absolute; top: 0; bottom: -2000px; width: 0; border-left: 1.5px solid var(--accent); left: 100%; pointer-events: none; }
+.prog-rows { list-style: none; margin: 0; padding: 0; position: relative; }
+.prog-rows li { padding: 3px 0; border-bottom: 1px solid var(--line); }
+.prog-rows li:hover { background: var(--hover); }
+.pl { display: flex; align-items: center; gap: 6px; font-size: 12.5px; text-decoration: none; overflow: hidden; }
+.pl span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pw { position: absolute; top: 2px; bottom: 2px; right: 0; background: var(--trigger-bg); border-radius: 4px; }
+.pd { position: absolute; top: 50%; transform: translate(-50%, -50%); border-radius: 50%; background: var(--c); box-shadow: 0 0 0 1.5px var(--bg); z-index: 1; }
+.pd.hollow { background: var(--bg); box-shadow: inset 0 0 0 1.5px var(--c); }
+.pd:hover, .pd:focus-visible { box-shadow: 0 0 0 2px var(--ink); z-index: 3; }
+.pn { font-size: 12px; color: var(--ink-2); text-align: right; }
+@media (max-width: 900px) { .map-page { grid-template-rows: auto auto; } .map-col { grid-template-rows: minmax(420px, 64vh) auto; } .prog { max-height: none; overflow: visible; } .prog-axis { top: 0; } }
+@media (max-width: 520px) { .prog-axis, .prog-rows li { grid-template-columns: minmax(0, 1fr) 40px; } .prog-axis > span:first-child { display: none; } .pl { grid-column: 1 / -1; } .prog-rows li .pt { grid-column: 1; } }
