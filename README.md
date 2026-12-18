@@ -16,8 +16,8 @@ Atlas 自己不判断：阶段、深度、立场和优先级都是 agent 写下�
 
 ## 页面
 
-- **概览**：这次运行读了多少条（按研究者、研究圈、外部三层分），近几次运行的读入量；「消化到哪一步」把每条信号按圈内阶段和外部覆盖放进格子，橙色底是前瞻窗口（研究圈已经在动，外面还很少讲）；下面是高优先信号。
-- **信号**：一个概念，分级别：agent 正式发出的，和按它自己的分组排的高优先、中优先、其他。每条有 Atlas 改写的卡片（关键名词、背景、为什么值得关注、依据、可能看错的地方、接下来看什么），下面能展开 agent 原文；有两版改写时可以并排比较。
+- **概览**：这次运行读了多少条（按研究者、研究圈、外部三层分），近几次运行的读入量；「消化到哪一步」把每条信号按圈内阶段和外部覆盖放进格子，橙色底是前瞻窗口（研究圈已经在动，外面还很少讲），位置和对比的那一版不一样的信号带箭头；下面是高优先信号。
+- **信号**：一个概念，分级别：agent 正式发出的，和它自己写了高优先、中优先的，以及其他。优先级的词取自 agent 的分组标题或条目原文。每条有 Atlas 改写的卡片（关键名词、背景、为什么值得关注、依据、可能看错的地方、接下来看什么），下面能展开 agent 原文；有两版改写时可以并排比较。
 - **技术方向**：agent 的对象页。圈内状态和外部世界两个判断、立场分布、工程上是什么、时间线、挂在这个方向上的信号。
 - **资料库**：agent 在读的信息源，按谁在说话分四栏：名单内研究者、研究圈来源、外部来源、引用过的材料。每个来源有角色、地位、累计读入和这次读入的条数。
 - **图谱**：上面是语义图，每个圆盘一个技术方向，圈里的点是时间线上的一条；下面是进展，每行一个方向、横轴是时间。两张图互相联动，▶ 回放时还没发生的点会变淡。
@@ -37,6 +37,8 @@ python3 -I scripts/build_runs.py <文件夹>/index.json
 python3 -I scripts/build_library.py <文件夹>
 # 3. 改写卡片：生成输入，让模型写，核对事实，再打包（步骤见 notes/reader/ 里的提示词和 run_*.py）
 python3 -I scripts/build_reader_input.py <文件夹>/index.json --prev notes/reader/input-<上一次>.json
+python3 -I scripts/build_stage.py --prev notes/reader/stage-<对比的那一版>.json   # 每条信号消化到哪一步；缺读法时会列出要读的句子
+python3 -I scripts/carry_cards.py <上一次> <label>                             # 输入没变的卡片直接沿用，其余重写
 python3 -I scripts/build_reader.py <label>
 # 4. 直接打开 web/index.html，或起一个静态服务
 python3 -I -m http.server 8766 --bind 127.0.0.1 --directory web
@@ -52,6 +54,8 @@ scripts/build_graph_map.py     对象之间的相似度 -> SMACOF 定位置 -> g
 scripts/build_runs.py          每次运行读了多少、查了多少 -> runs.js
 scripts/build_library.py       每次运行的收件箱清单 -> library.js：每个信息源读入了多少条
 scripts/build_reader_input.py  给改写模型的输入：agent 的观察项原文和它引用的对象页
+scripts/build_stage.py         每条信号在圈内和外部走到哪一步 -> notes/reader/stage-<label>.json（agent 的原句 + notes/reader/stage-readings.json 里的读法）
+scripts/carry_cards.py         标题、条目原文和引用的方向页都没变的卡片，从上一版沿用到新一版
 scripts/build_reader.py        各模型写的卡片 + 每条信号的阶段 -> reader.js
 scripts/build_polish_input.py, scripts/check_polish.py
                                润色：只把初稿交给润色模型，再按规则核对有没有加减事实
