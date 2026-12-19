@@ -6,51 +6,67 @@
    The tokens are Atlas's own, repeated here because this chrome lives outside the frame; the panel's background
    still defers to the host's canvas so the plugin sits in DSH without copying its form. */
 .atlas-wrap {
-  --paper: #ffffff; --ink: #17160f; --ink-soft: #45433b; --graphite: #68665e;
-  --rule: rgba(23, 22, 15, .1); --rule-firm: rgba(23, 22, 15, .24); --rule-ctl: rgba(23, 22, 15, .5);
-  --float: 0 12px 32px rgba(23, 22, 15, .16);
+  --atlas-paper: #ffffff; --atlas-ink: #17160f; --atlas-ink-soft: #45433b; --atlas-graphite: #68665e;
+  --atlas-rule: rgba(23, 22, 15, .1); --atlas-rule-firm: rgba(23, 22, 15, .24); --atlas-rule-ctl: rgba(23, 22, 15, .5);
+  --atlas-float: 0 12px 32px rgba(23, 22, 15, .16);
   position: relative; display: flex; flex-direction: column; height: 100%; min-height: 0; width: 100%;
-  background: var(--canvas, var(--paper)); color: var(--ink);
+  background: var(--canvas, var(--atlas-paper)); color: var(--atlas-ink);
+}
+/* Dark follows the host the way DSH's own stylesheet does: the attribute or the class first, the system setting
+   only when the host has not said. Following the system alone put dark ink on a dark canvas whenever the two
+   disagreed, which is exactly when someone has switched the theme by hand. */
+html[data-theme="dark"] .atlas-wrap, html.dark .atlas-wrap {
+  --atlas-paper: #171613; --atlas-ink: #edece6; --atlas-ink-soft: #c5c3ba; --atlas-graphite: #9b998f;
+  --atlas-rule: rgba(237, 236, 230, .11); --atlas-rule-firm: rgba(237, 236, 230, .26); --atlas-rule-ctl: rgba(237, 236, 230, .4);
+  --atlas-float: 0 12px 32px rgba(0, 0, 0, .5);
 }
 @media (prefers-color-scheme: dark) {
-  .atlas-wrap {
-    --paper: #171613; --ink: #edece6; --ink-soft: #c5c3ba; --graphite: #9b998f;
-    --rule: rgba(237, 236, 230, .11); --rule-firm: rgba(237, 236, 230, .26); --rule-ctl: rgba(237, 236, 230, .4);
-    --float: 0 12px 32px rgba(0, 0, 0, .5);
+  html:not([data-theme]) .atlas-wrap {
+    --atlas-paper: #171613; --atlas-ink: #edece6; --atlas-ink-soft: #c5c3ba; --atlas-graphite: #9b998f;
+    --atlas-rule: rgba(237, 236, 230, .11); --atlas-rule-firm: rgba(237, 236, 230, .26); --atlas-rule-ctl: rgba(237, 236, 230, .4);
+    --atlas-float: 0 12px 32px rgba(0, 0, 0, .5);
   }
 }
+.atlas-wrap, .atlas-wrap * { box-sizing: border-box; }
 .atlas-frame { flex: 1; min-height: 0; width: 100%; border: 0; display: block; background: transparent; }
-.atlas-strips { display: flex; flex-direction: column; flex: none; }
+/* several strips can wrap to three lines each; past half the panel they scroll instead of pushing the frame
+   towards zero height, because the frame is what the person came for */
+.atlas-strips { display: flex; flex-direction: column; flex: none; max-height: 50%; overflow-y: auto; overscroll-behavior: contain; }
 
 /* One strip: the state in words, then what it is about, then what can be done. Everything wraps; nothing is cut off. */
-.atlas-strip { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; padding: 8px 12px; font-size: 12px; line-height: 18px; color: var(--ink-soft); border-bottom: 1px solid var(--rule); }
-.atlas-strip b { flex: none; font-weight: 600; color: var(--ink); }
+.atlas-strip { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; padding: 8px 12px; font-size: 12px; line-height: 18px; color: var(--atlas-ink-soft); border-bottom: 1px solid var(--atlas-rule); }
+.atlas-strip b { flex: none; font-weight: 600; color: var(--atlas-ink); }
 /* 16em: in a narrow panel the buttons drop to a line of their own instead of squeezing the words into a column */
 .atlas-strip .atlas-step { flex: 1 1 16em; min-width: 0; overflow-wrap: anywhere; }
-.atlas-warn { flex-basis: 100%; order: 3; color: var(--graphite); overflow-wrap: anywhere; }
+.atlas-warn { flex-basis: 100%; color: var(--atlas-graphite); overflow-wrap: anywhere; }
 .atlas-actions { display: flex; align-items: center; gap: 8px; flex: none; margin-left: auto; }
 
-.atlas-btn { font: inherit; font-size: 12px; line-height: 18px; display: inline-flex; align-items: center; height: 28px; padding: 0 12px; border: 1px solid var(--rule-firm); border-radius: 6px; background: none; color: var(--ink); cursor: pointer; transition: border-color .15s cubic-bezier(.23, 1, .32, 1); }
-.atlas-btn:hover:not(:disabled) { border-color: var(--graphite); }
-.atlas-btn:disabled { opacity: .5; cursor: default; }
-.atlas-btn.atlas-go { background: var(--ink); border-color: var(--ink); color: var(--paper); }
-.atlas-btn.atlas-go:hover:not(:disabled) { opacity: .88; }
-.atlas-btn:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.atlas-btn { position: relative; font: inherit; font-size: 12px; line-height: 18px; display: inline-flex; align-items: center; height: 32px; padding: 0 12px; border: 1px solid var(--atlas-rule-firm); border-radius: 6px; background: none; color: var(--atlas-ink); cursor: pointer; transition: border-color .15s cubic-bezier(.23, 1, .32, 1); }
+.atlas-btn:hover:not([aria-disabled="true"]) { border-color: var(--atlas-graphite); }
+.atlas-btn[aria-disabled="true"] { opacity: .5; cursor: default; }
+.atlas-btn.atlas-go { background: var(--atlas-ink); border-color: var(--atlas-ink); color: var(--atlas-paper); }
+.atlas-btn.atlas-go:hover:not([aria-disabled="true"]) { opacity: .88; }
+.atlas-btn:focus-visible { outline: 2px solid var(--atlas-ink); outline-offset: 2px; }
+.atlas-btn::before { content: ""; position: absolute; inset: -4px 0; }
 
 /* The run sheet floats over the page, so it is the one thing here with a shadow. */
-.atlas-runs-btn { position: absolute; right: 12px; bottom: 12px; z-index: 3; font: inherit; font-size: 12px; line-height: 18px; display: inline-flex; align-items: center; height: 28px; padding: 0 12px; border: 1px solid var(--rule-firm); border-radius: 6px; background: var(--paper); color: var(--ink-soft); cursor: pointer; }
-.atlas-runs-btn:hover { border-color: var(--graphite); }
-.atlas-runs-btn[aria-expanded="true"] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
-.atlas-sheet { position: absolute; right: 12px; bottom: 48px; z-index: 3; width: min(360px, calc(100% - 24px)); max-height: 70%; overflow: auto; padding: 12px 16px 16px; border-radius: 8px; border: 1px solid var(--rule-firm); background: var(--paper); color: var(--ink); font-size: 12px; line-height: 18px; box-shadow: var(--float); }
+.atlas-runs-btn { position: absolute; right: 12px; bottom: 12px; z-index: 3; font: inherit; font-size: 12px; line-height: 18px; display: inline-flex; align-items: center; height: 32px; padding: 0 12px; border: 1px solid var(--atlas-rule-firm); border-radius: 6px; background: var(--atlas-paper); color: var(--atlas-ink-soft); cursor: pointer; }
+.atlas-runs-btn::before { content: ""; position: absolute; inset: -4px 0; }
+.atlas-runs-btn:hover { border-color: var(--atlas-graphite); }
+.atlas-runs-btn[aria-expanded="true"] { background: var(--atlas-ink); border-color: var(--atlas-ink); color: var(--atlas-paper); }
+.atlas-sheet { position: absolute; right: 12px; bottom: 52px; z-index: 3; width: min(360px, calc(100% - 24px)); max-height: 70%; overflow: auto; padding: 12px 16px 16px; border-radius: 8px; border: 1px solid var(--atlas-rule-firm); background: var(--atlas-paper); color: var(--atlas-ink); font-size: 12px; line-height: 18px; box-shadow: var(--atlas-float); }
 .atlas-sheet-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
-.atlas-sheet-head button { all: unset; cursor: pointer; font-size: 16px; padding: 0 4px; color: var(--graphite); }
-.atlas-sheet-head button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
-.atlas-sheet h4 { margin: 12px 0 4px; font-size: 12px; color: var(--graphite); font-weight: 600; }
+.atlas-sheet-head h2 { margin: 0; font-size: 12px; line-height: 18px; font-weight: 600; color: var(--atlas-ink); }
+.atlas-sheet-head button { all: unset; position: relative; display: inline-flex; align-items: center; justify-content: center; min-width: 32px; min-height: 32px; cursor: pointer; font-size: 16px; color: var(--atlas-graphite); }
+.atlas-sheet-head button::before { content: ""; position: absolute; inset: -4px; }
+.atlas-sheet-head button:focus-visible { outline: 2px solid var(--atlas-ink); outline-offset: 2px; }
+.atlas-sheet h3 { margin: 12px 0 4px; font-size: 12px; color: var(--atlas-graphite); font-weight: 600; }
 .atlas-sheet ul { list-style: none; margin: 0; padding: 0; }
-.atlas-sheet li { display: flex; gap: 8px; align-items: baseline; padding: 4px 0; border-top: 1px solid var(--rule); }
+.atlas-sheet li { display: flex; flex-wrap: wrap; gap: 0 8px; align-items: baseline; padding: 4px 0; border-top: 1px solid var(--atlas-rule); }
 .atlas-sheet li:first-child { border-top: 0; }
+.atlas-sheet li > span { min-width: 0; overflow-wrap: anywhere; }
 .atlas-sheet li > span:first-child { min-width: 44px; font-variant-numeric: tabular-nums; }
-.atlas-muted { color: var(--graphite); }
+.atlas-muted { color: var(--atlas-graphite); }
 /* a day the material is short of a layer: said in ink, not in a colour of its own */
-.atlas-flag { color: var(--ink); font-weight: 600; margin-left: auto; }
-.atlas-days li[data-missing] .atlas-day { text-decoration: underline; text-decoration-color: var(--rule-firm); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.atlas-flag { color: var(--atlas-ink); font-weight: 600; margin-left: auto; }
+.atlas-days li[data-missing] .atlas-day { text-decoration: underline; text-decoration-color: var(--atlas-rule-firm); text-decoration-thickness: 1px; text-underline-offset: 4px; }

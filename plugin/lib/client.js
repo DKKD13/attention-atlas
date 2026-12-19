@@ -36,7 +36,17 @@ window.__ModuleLoader__.load({
 			subscribe(l) { this.listeners.add(l); return () => this.listeners.delete(l); },
 		};
 		const post = (body) => fetch(ACTION_URL, { method: "POST", credentials: "same-origin", headers: { "content-type": "application/json" }, body: JSON.stringify(body) }).catch(() => {});
-		const say = (text) => { store.notice = { text, at: Date.now() }; store.emit(); setTimeout(() => { if (store.notice && Date.now() - store.notice.at >= 5900) { store.notice = null; store.emit(); } }, 6000); };
+		// A failure stays until the person closes it: it says why something did not happen, and six seconds is not
+		// long enough to read it. A plain confirmation still goes away by itself.
+		let noticeSeq = 0;
+		const say = (text, bad) => {
+			const id = ++noticeSeq;
+			store.notice = { text, at: Date.now(), id, bad: !!bad };
+			store.emit();
+			if (bad) return;
+			setTimeout(() => { if (store.notice && store.notice.id === id) { store.notice = null; store.emit(); } }, 6000);
+		};
+		const hushNotice = () => { store.notice = null; store.emit(); };
 
 		function frameHash(f) {
 			try { return f.el.contentWindow.location.hash || ""; } catch (e) { return ""; }
@@ -72,7 +82,9 @@ window.__ModuleLoader__.load({
 			return null;
 		}
 		function sendTo(f, cmd) {
-			try { f.el.contentWindow.postMessage(pageMessage(cmd), "*"); return true; } catch (e) { return false; }
+			// named origin, not "*": the page is served by this host, so a frame that has been navigated somewhere
+			// else is not sent the command at all instead of being sent it anyway
+			try { f.el.contentWindow.postMessage(pageMessage(cmd), window.location.origin); return true; } catch (e) { return false; }
 		}
 
 		function applyCommand(cmd) {
@@ -133,7 +145,17 @@ window.__ModuleLoader__.load({
 
 		// ------------------------------------------------------------------ messages from the iframe
 		let cite = null; // (text, sessionId) => Promise, set in apply
+		// the panel blocks that are in the document right now, around this frame
+		function panelBlocks(el) {
+			const wrap = el && el.closest ? el.closest(".atlas-wrap") : null;
+			if (!wrap) return [];
+			return [...wrap.querySelectorAll("[data-block^='panel.']")].map((n) => n.dataset.block);
+		}
 		function onMessage(e) {
+			// A frame's window object survives navigation, so e.source alone does not say that the page in it is
+			// still ours: without this check a document navigated into the frame could pass itself off as the page
+			// and write a draft into the conversation input through atlas.cite.
+			if (e.origin !== window.location.origin) return;
 			const d = e.data || {};
 			if (typeof d.type !== "string" || !d.type.startsWith("atlas.")) return;
 			let frame = null;
@@ -150,12 +172,15 @@ window.__ModuleLoader__.load({
 						const live = A && A.state(); if (live) st = live;
 						if (A && typeof A.blocks === "function") blocks = A.blocks();
 					} catch (err) { /* keep the message's state */ }
+					// the panel's own strips and sheet are blocks too, so the agent can point at them by the same handle
+					const mine = panelBlocks(frame.el);
+					if (mine.length) blocks = [...new Set([...(blocks || []), ...mine])];
 					post({ op: "view", panel: frame.panel, state: Object.assign({}, st, { hash: frameHash(frame), blocks }) });
 				}, 300);
 			} else if (d.type === "atlas.cite" && typeof d.text === "string" && cite) {
 				cite(d.text, frame.sessionId).then(
-					(status) => say(status === "blocked" ? "对话正在发送，引用没有放进输入框" : "已放进对话输入框，改好后再发"),
-					(err) => say("没能放进输入框：" + (err && err.message ? err.message : err)),
+					(status) => (status === "blocked" ? say("对话正在发送，引用没有放进输入框", true) : say("已放进对话输入框，改好后再发")),
+					(err) => say("没能放进输入框：" + (err && err.message ? err.message : err), true),
 				);
 			}
 		}
@@ -175,14 +200,20 @@ window.__ModuleLoader__.load({
 		function PlanStrip(props) {
 			const p = props.plan;
 			const [busy, setBusy] = useState(false);
-			const go = (op) => { setBusy(true); click({ op, plan: p.id }).then((r) => { setBusy(false); if (r && r.ok === false) say(r.detail || r.error || "没有启动"); }); };
-			return h("div", { className: "atlas-strip atlas-plan", "data-state": "plan", role: "group", "aria-label": "启动计划" },
+			const go = (op) => { if (busy) return; setBusy(true); click({ op, plan: p.id }).then((r) => { setBusy(false); if (r && r.ok === false) say(r.detail || r.error || "没有启动", true); }); };
+			// the plan arrives on its own while the person is elsewhere in DSH, so it is a live region: a group is not
+			// announced when its content appears
+			const notes = (p.warnings || []).slice();
+			if (!p.enabled) notes.push("真正启动还没有开放，先在对话里说一声");
+			return h("div", { className: "atlas-strip atlas-plan", "data-state": "plan", "data-block": "panel.plan", role: "region", "aria-live": "polite", "aria-label": "启动计划" },
 				h("b", null, "待确认"),
 				h("span", { className: "atlas-step" }, [p.date, p.model + (p.quota ? "（" + p.quota + "）" : ""), "从 " + ((p.from && p.from.line) || "主线") + ((p.from && p.from.day) ? " " + p.from.day + " 的日终快照" : ""), p.scale].filter(Boolean).join(" · ")),
-				(p.warnings || []).length ? h("span", { className: "atlas-warn" }, "提醒：" + p.warnings.join("；")) : null,
 				h("span", { className: "atlas-actions" },
-					h("button", { type: "button", className: "atlas-btn atlas-go", disabled: busy || !p.enabled, title: p.enabled ? undefined : "真正启动还没有开放", onClick: () => go("confirm") }, busy ? "正在启动…" : "确认启动"),
-					h("button", { type: "button", className: "atlas-btn", disabled: busy, onClick: () => go("cancel") }, "取消")));
+					// aria-disabled, not disabled: a button that is busy keeps the focus that is on it, and the reason
+					// a start is not open is in the strip's own words above instead of in a title nobody can reach
+					h("button", { type: "button", className: "atlas-btn atlas-go", "aria-disabled": busy || !p.enabled ? "true" : undefined, "aria-busy": busy ? "true" : undefined, onClick: () => { if (!p.enabled) { say("真正启动还没有开放", true); return; } go("confirm"); } }, busy ? "正在启动…" : "确认启动"),
+					h("button", { type: "button", className: "atlas-btn", "aria-disabled": busy ? "true" : undefined, "aria-label": "取消启动计划", onClick: () => go("cancel") }, "取消")),
+				notes.length ? h("span", { className: "atlas-warn" }, "提醒：" + notes.join("；")) : null);
 		}
 
 		// The last merge of a finished run into the Atlas data: which day, and what is still missing; a refusal verbatim.
@@ -195,12 +226,13 @@ window.__ModuleLoader__.load({
 			const m = props.merge;
 			const [, set] = useState(0);
 			if (m.at <= mergeSeen) return null;
-			return h("div", { className: "atlas-strip", "data-state": m.ok ? "merged" : "merge-failed", role: "status", "data-merge": m.ok ? "ok" : m.error },
+			return h("div", { className: "atlas-strip", "data-state": m.ok ? "merged" : "merge-failed", "data-block": "panel.merge", role: "status", "data-merge": m.ok ? "ok" : m.error },
 				h("b", null, m.ok ? "已并入" : "没有并入"),
 				h("span", { className: "atlas-step" }, mergeText(m)),
-				h("span", { className: "atlas-actions" }, h("button", { type: "button", className: "atlas-btn", "aria-label": "知道了", onClick: () => { mergeSeen = m.at; set((n) => n + 1); } }, "知道了")));
+				h("span", { className: "atlas-actions" }, h("button", { type: "button", className: "atlas-btn", "aria-label": "知道了，关闭并入结果", onClick: () => { mergeSeen = m.at; set((n) => n + 1); } }, "知道了")));
 		}
 
+		let runSeen = 0;
 		function Strip() {
 			const s = useStore();
 			const [, tick] = useState(0);
@@ -209,28 +241,41 @@ window.__ModuleLoader__.load({
 			const run = s.snap.run;
 			const now = Date.now();
 			const hostNotice = s.snap.notice && now - s.snap.notice.at < 8000 ? s.snap.notice.text : null;
-			const notice = s.notice ? s.notice.text : hostNotice;
-			const noticeEl = notice ? h("div", { className: "atlas-strip", "data-state": "notice", role: "status" }, h("span", { className: "atlas-step" }, notice)) : null;
+			const mine = s.notice;
+			const notice = mine ? mine.text : hostNotice;
+			const noticeEl = notice ? h("div", { className: "atlas-strip", "data-state": "notice", "data-block": "panel.notice", role: "status" },
+				h("span", { className: "atlas-step" }, notice),
+				mine && mine.bad ? h("span", { className: "atlas-actions" }, h("button", { type: "button", className: "atlas-btn", "aria-label": "知道了，关闭这条提示", onClick: hushNotice }, "知道了")) : null) : null;
 			const plan = s.snap.plan && s.snap.plan.expiresAt > now ? h(PlanStrip, { key: s.snap.plan.id, plan: s.snap.plan }) : null;
 			let runEl = null;
 			if (run) {
-				const fresh = run.state !== "running" && run.endedAt && now - run.endedAt < 20000;
+				// a run that failed says why, so it stays until the person closes it; a run that finished or was
+				// stopped goes away by itself after twenty seconds
+				const held = run.state === "failed" && run.endedAt && run.endedAt > runSeen;
+				const fresh = run.state !== "running" && run.endedAt && (held || now - run.endedAt < 20000);
 				if (run.state === "running" || fresh) {
 					const label = run.state === "running" ? "运行中" : run.state === "done" ? "运行完成，面板已刷新" : run.state === "stopped" ? "运行已停止" : "运行失败";
 					const mins = run.startedAt ? Math.max(0, Math.round((now - run.startedAt) / 60000)) : null;
+					const model = run.model ? run.model + (run.quota ? "（" + run.quota + "）" : "") : null;
 					const detail = run.state === "running"
-						? [run.id, "开始 " + bj(run.startedAt), mins === null ? null : "已跑 " + mins + " 分钟", run.agentsSeen ? "看到 " + run.agentsSeen + " 个 agent" : null, run.step].filter(Boolean).join(" · ")
-						: [run.id, run.state === "done" && run.agentsDone != null ? run.agentsDone + "/" + run.agentsSeen + " 个 agent" : null, run.step, run.reason].filter(Boolean).join(" · ");
-					const stop = () => { setStopping(true); click({ op: "stop", label: run.id }).then((r) => { setStopping(false); if (r && r.ok === false) say(r.detail || r.error); }); };
-					runEl = h("div", { className: "atlas-strip", "data-state": run.state, role: "status", "data-run": run.id, title: run.model ? "模型：" + run.model + (run.quota ? "（" + run.quota + "）" : "") : undefined },
-						h("b", null, label),
-						h("span", { className: "atlas-step" }, detail),
-						run.state === "running" ? h("span", { className: "atlas-actions" }, h("button", { type: "button", className: "atlas-btn atlas-stop", disabled: stopping, onClick: stop }, stopping ? "正在停止…" : "停止")) : null);
+						? [run.id, model, "开始 " + bj(run.startedAt), mins === null ? null : "已跑 " + mins + " 分钟", run.agentsSeen ? "看到 " + run.agentsSeen + " 个 agent" : null, run.step].filter(Boolean).join(" · ")
+						: [run.id, model, run.state === "done" && run.agentsDone != null ? run.agentsDone + "/" + run.agentsSeen + " 个 agent" : null, run.step, run.reason].filter(Boolean).join(" · ");
+					const stop = () => { if (stopping) return; setStopping(true); click({ op: "stop", label: run.id }).then((r) => { setStopping(false); if (r && r.ok === false) say(r.detail || r.error, true); }); };
+					// only the state word is live: the detail carries a minute counter, and a whole strip that
+					// re-announced itself every minute would read the run and its buttons out again each time
+					runEl = h("div", { className: "atlas-strip", "data-state": run.state, "data-block": "panel.run", role: "region", "aria-label": "运行状态", "data-run": run.id },
+						h("b", { role: "status" }, label),
+						h("span", { className: "atlas-step", "aria-live": "off" }, detail),
+						run.state === "running"
+							? h("span", { className: "atlas-actions" }, h("button", { type: "button", className: "atlas-btn atlas-stop", "aria-disabled": stopping ? "true" : undefined, "aria-busy": stopping ? "true" : undefined, "aria-label": "停止运行 " + run.id, onClick: stop }, stopping ? "正在停止…" : "停止"))
+							: held ? h("span", { className: "atlas-actions" }, h("button", { type: "button", className: "atlas-btn", "aria-label": "知道了，关闭这次失败的提示", onClick: () => { runSeen = run.endedAt; tick((n) => n + 1); } }, "知道了")) : null);
 				}
 			}
 			const merge = s.snap.merge ? h(MergeStrip, { key: "m" + s.snap.merge.at, merge: s.snap.merge }) : null;
 			if (!noticeEl && !plan && !runEl && !merge) return null;
-			return h("div", { className: "atlas-strips" }, noticeEl, plan, runEl, merge);
+			// the plan is the only strip that asks for something, so it goes on top: once the strips are tall enough
+			// to scroll, the one that needs an answer must not be the one below the fold
+			return h("div", { className: "atlas-strips", "data-block": "panel.strips" }, plan, noticeEl, runEl, merge);
 		}
 
 		const LAYER = { researchers: "研究者", field: "研究圈", outside: "外部" };
@@ -239,28 +284,42 @@ window.__ModuleLoader__.load({
 		// on which quota, and the lines. Read-only: starting a run goes through the agent, with the owner's confirmation.
 		function RunSheet(props) {
 			const [data, setData] = useState(null);
+			const box = useRef(null);
 			useEffect(() => {
 				let live = true;
 				fetch("/api/atlas/runs", { credentials: "same-origin", cache: "no-store" }).then((r) => r.json()).then((j) => { if (live) setData(j); }, (e) => { if (live) setData({ ok: false, detail: String(e) }); });
 				return () => { live = false; };
 			}, []);
+			// a layer that floats over the page behaves like one: the focus moves in, Escape closes it, the page
+			// under it is inert so Tab cannot walk into the frame it covers, and the focus goes back to the button
+			useEffect(() => {
+				const el = box.current;
+				if (el) el.focus();
+				const frame = el && el.closest(".atlas-wrap") ? el.closest(".atlas-wrap").querySelector(".atlas-frame") : null;
+				if (frame) frame.inert = true;
+				const onKey = (e) => { if (e.key === "Escape") { e.stopPropagation(); props.onClose(); } };
+				if (el) el.addEventListener("keydown", onKey);
+				return () => { if (frame) frame.inert = false; if (el) el.removeEventListener("keydown", onKey); if (props.back && props.back.current) props.back.current.focus(); };
+			}, []);
 			const body = !data ? h("p", { className: "atlas-muted" }, "正在读取…")
 				: !data.ok ? h("p", { className: "atlas-muted", "data-error": data.error }, data.detail || data.error)
 				: h(React.Fragment, null,
-					h("h4", null, "可跑的日期 " + (data.days || []).length + " 天"),
+					h("h3", null, "可跑的日期 " + (data.days || []).length + " 天"),
 					h("ul", { className: "atlas-days" }, (data.days || []).map((d) => {
 						const miss = Object.keys(LAYER).filter((k) => d.layers == null || d.layers[k] == null);
 						return h("li", { key: d.date, "data-missing": miss.length ? miss.join(" ") : undefined },
 							h("span", { className: "atlas-day" }, d.date.slice(5)), h("span", { className: "atlas-muted" }, (d.total == null ? "?" : d.total) + " 条"),
 							miss.length ? h("b", { className: "atlas-flag" }, "缺" + miss.map((k) => LAYER[k]).join("、")) : null);
 					})),
-					h("h4", null, "模型和额度"),
+					h("h3", null, "模型和额度"),
 					h("ul", { className: "atlas-models" }, (data.models || []).map((m) => h("li", { key: m.model }, h("span", null, m.model + (m.default ? "（默认）" : "")), h("span", { className: "atlas-muted" }, m.quota)))),
-					h("h4", null, "运行线"),
+					h("h3", null, "运行线"),
 					h("ul", { className: "atlas-lines" }, (data.lines || []).map((l) => h("li", { key: l.label }, h("span", null, l.label), h("span", { className: "atlas-muted" }, l.running ? "在跑" : l.stopped ? "已停止" : (l.last_day ? "快照到 " + l.last_day : "还没有快照"))))),
 					h("p", { className: "atlas-muted" }, "要启动一次运行，在对话里告诉 agent 日期和模型；它会先给出计划，等你确认。"));
-			return h("div", { className: "atlas-sheet", role: "dialog", "aria-label": "运行" },
-				h("div", { className: "atlas-sheet-head" }, h("b", null, "运行"), h("button", { type: "button", onClick: props.onClose, "aria-label": "关闭" }, "×")),
+			return h("div", { className: "atlas-sheet", id: props.id, "data-block": "panel.runs", role: "dialog", "aria-modal": "true", "aria-labelledby": props.id + "-t", tabIndex: -1, ref: box },
+				h("div", { className: "atlas-sheet-head" },
+					h("h2", { id: props.id + "-t" }, "运行"),
+					h("button", { type: "button", onClick: props.onClose, "aria-label": "关闭运行面板" }, "×")),
 				body);
 		}
 
@@ -288,11 +347,21 @@ window.__ModuleLoader__.load({
 				return () => { catchUp(); store.frames.delete(f); f.el.removeEventListener("load", onLoad); };
 			}, [props.panel, props.sessionId]);
 			const [sheet, setSheet] = useState(false);
+			const runsBtn = useRef(null);
+			const sheetId = "atlas-runs-" + props.panel;
 			return h("div", { className: "atlas-wrap", "data-atlas-panel": props.panel },
 				h(Strip),
-				h("button", { type: "button", className: "atlas-runs-btn", onClick: () => setSheet(!sheet), "aria-expanded": sheet }, "运行"),
-				sheet ? h(RunSheet, { onClose: () => setSheet(false) }) : null,
-				h("iframe", { ref, className: "atlas-frame", src, title: "Atlas", "data-atlas-frame": props.panel }));
+				h("button", { type: "button", className: "atlas-runs-btn", ref: runsBtn, onClick: () => setSheet(!sheet), "aria-expanded": sheet, "aria-haspopup": "dialog", "aria-controls": sheetId }, "运行"),
+				sheet ? h(RunSheet, { id: sheetId, back: runsBtn, onClose: () => setSheet(false) }) : null,
+				// The frame is same-origin on purpose (the panel reads the page's own address and Atlas object), so the
+				// sandbox is not an origin boundary; what it does take away is everything the page has no use for:
+				// navigating the whole DSH window away, forms, downloads and alert-style dialogs. Links to a source
+				// open in a new tab, so popups stay, and that tab is not sandboxed with them.
+				h("iframe", {
+					ref, className: "atlas-frame", src, "data-atlas-frame": props.panel,
+					sandbox: "allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox",
+					title: props.panel === "side" ? "Atlas 研究面板（对话侧栏）" : "Atlas 研究面板",
+				}));
 		}
 
 		function AtlasPage() { return h(AtlasFrame, { panel: "full" }); }
