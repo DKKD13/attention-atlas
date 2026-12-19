@@ -195,8 +195,9 @@ a.srcmark:hover { color: var(--ink); background: var(--touch); }
 
 /* ---------- tables ---------- */
 .tbl { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
-.tbl :is(td, th) > a { position: relative; }
-.tbl :is(td, th) > a::before { content: ""; position: absolute; inset: -12px 0; }
+/* 表格里的链接经常换行。绝对定位的 ::before 一换行就塌成几像素宽的一条缝（inset 的左右是按
+   最后一段算的），所以这里用行内元素的上下内边距：每一段文字都有自己的点按区，透明，不影响排版 */
+.tbl :is(td, th) > a { padding: 12px 0; }
 .tbl th, .tbl td { padding: 12px; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top; }
 .tbl thead th { padding-top: 0; padding-bottom: 8px; border-bottom-color: var(--rule-firm); font-size: 12px; font-weight: 500; color: var(--graphite); white-space: nowrap; vertical-align: bottom; }
 .tbl th:first-child, .tbl td:first-child { padding-left: 0; }
