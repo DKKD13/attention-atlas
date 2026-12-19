@@ -573,11 +573,14 @@
     SRC.forEach((x) => { byKey.set(citeKey(x.url), x); if (ID_RX.test(x.text)) byId.set(x.text, x); });
     if (LIB) LIB.sources.forEach((s) => { if (s.layer !== "researchers") shown.set(s.name.toLowerCase(), cleanSrc(s.name)); });  // names that differ only in letter case are one source
     const person = Object.fromEntries(P.map((p) => [p.name, p]));
+    // agent 把「标题或开头」砍在一个固定长度上，不留记号：很多条正好停在同一个长度，就是砍过的，补一个省略号
+    const tlen = (t) => [...String(t || "")].length;  // 按字符数，不按 UTF-16 单元：带 emoji 的标题会多算
+    const TCUT = (() => { const n = {}; let top = 0; L.rows.forEach((r) => { const k = tlen(r[8]); n[k] = (n[k] || 0) + 1; if (k > top) top = k; }); return n[top] > 5 ? top : Infinity; })();
     ITEMS = L.rows.map((r, i) => {
       const layer = LAYER_KEYS[r[2]], id = r[9] || "", url = itemUrl(id), author = r[4] || "";
       const cite = byId.get(id) || (url ? byKey.get(citeKey(url)) : null) || null;
       const src = layer === "researchers" ? author : shown.get(String(r[3] || "").toLowerCase()) || cleanSrc(r[3]);
-      return { i, run: L.runs[r[0]] || "", t: r[1] || "", layer, via: r[3] || "", src, author, role: r[5] || "", rank: r[6] || "", kind: r[7] || "", title: r[8] || "", id, chars: r[10], len: lenOf(r[10]),
+      return { i, run: L.runs[r[0]] || "", t: r[1] || "", layer, via: r[3] || "", src, author, role: r[5] || "", rank: r[6] || "", kind: r[7] || "", title: (r[8] || "") + (tlen(r[8]) >= TCUT ? "…" : ""), id, chars: r[10], len: lenOf(r[10]),
         url: url || (cite ? cite.url : ""), cite, person: layer === "researchers" ? person[author] || null : null, hay: `${r[8] || ""} ${author} ${src}`.toLowerCase() };
     });
     return ITEMS;
