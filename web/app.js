@@ -693,8 +693,9 @@
     const n = (k) => SRC.filter((x) => k === "all" || x.type === k).length;
     const seg = tabs("按材料类型筛选", [["all", "全部"], ...SRC_TYPES.map(([k, l]) => [k, l])].filter(([k]) => n(k)).map(([k, l]) => [hashFor("people", null, k === "all" ? { view: "cited" } : { view: "cited", t: k }), l, n(k), f === k]), "sub");
     const list = SRC.filter((x) => f === "all" || x.type === f);
-    const host = (u) => { try { return new URL(u).hostname.replace(/^www\./, ""); } catch (e) { return ""; } };
-    const row = (x) => `<tr><th scope="row"><a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">${esc(ID_RX.test(x.text) ? host(x.url) + " 上的原文" : x.text)}</a>${ID_RX.test(x.text) ? "" : ` <span class="muted small">${esc(host(x.url))}</span>`}${x.ctx ? `<span class="t2 clamp">${esc(cut(plain(x.ctx).replace(/^\s*\d{4}(-\d{2}){0,2}\s*[·:：]?\s*/, ""), 120))}</span>` : ""}</th>
+    // 「论文」「HF」这样的标注被几十条链接共用，光看标注分不出是哪一条：把地址也写出来
+    const where = (u) => { try { const p = new URL(u), s = p.hostname.replace(/^www\./, "") + decodeURIComponent(p.pathname).replace(/\/+$/, ""); return s.length > 46 ? s.slice(0, 20) + "…" + s.slice(-24) : s; } catch (e) { return ""; } };
+    const row = (x) => `<tr><th scope="row"><a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">${esc(ID_RX.test(x.text) ? where(x.url) : x.text)}</a>${ID_RX.test(x.text) ? "" : ` <span class="muted small">${esc(where(x.url))}</span>`}${x.ctx ? `<span class="t2 clamp">${esc(cut(noIt(plain(x.ctx)).replace(/^\s*\d{4}(-\d{2}){0,2}\s*[·:：]?\s*/, ""), 120))}</span>` : ""}</th>
       <td class="num nowrap hide-n">${esc(x.date || "")}</td><td>${[...x.o].map((oi) => objLink(O[oi])).join(" ")} ${[...x.p].filter((id) => PI[id] !== undefined).map((id) => `<a class="small" href="${hP(P[PI[id]])}">${esc(P[PI[id]].name)}</a>`).join("、")}</td></tr>`;
     return `<section class="sec lib-sec" data-block="library.cited"><h2 class="h-sec">agent 引用过的链接</h2><p class="note">agent 在技术方向和人物页里引用过的原始链接，每行下面是引用它的那句话。</p>${seg}
       <div class="scroll-x"><table class="tbl"><caption class="sr">agent 引用过的原始链接</caption><thead><tr><th scope="col">材料</th><th scope="col" class="hide-n">日期</th><th scope="col">用在哪个方向，或者谁的页面</th></tr></thead><tbody>${list.slice(0, citedShown).map(row).join("")}</tbody></table></div>
