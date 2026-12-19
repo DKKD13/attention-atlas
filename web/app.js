@@ -2008,8 +2008,8 @@
       <div class="pt" style="--c:${o.fam >= 0 ? `var(--f${o.fam})` : "var(--fam-none)"}">${hot(o.state, o.outside) ? `<span class="pw" style="left:60%"></span>` : ""}${o.timeline.map((t, ti) => (t.date ? dot(o, t, ti) : "")).join("")}</div>
       <span class="pn num">${recent(o) || ""}</span></li>`;
     return `<section class="prog" aria-labelledby="progH" data-block="map.progress">
-      <div class="prog-head"><h2 class="h-sec" id="progH">进展<small>每行一个技术方向，每个点是它时间线上的一条，点越大投入越深；方框是前瞻窗口，研究圈已经在动、外部还很少讲；按近 90 天的动静排</small></h2></div>
-      <div class="prog-axis"><span></span><div class="pt">${ticks.map(([l, d]) => `<span class="tk${l === "2024" ? " old" : ""}" style="left:${PX(d).toFixed(2)}%">${l}</span>`).join("")}<span class="tk old" style="left:0">更早</span><i class="pnow" id="progNow"></i></div><span class="pn">近 90 天</span></div>
+      <div class="prog-head"><h2 class="h-sec" id="progH">进展<small>每行一个技术方向，每个点是它时间线上的一条，点越大投入越深，方框是前瞻窗口；按近 90 天的动静排</small></h2></div>
+      <div class="prog-axis"><span></span><div class="pt">${ticks.map(([l, d], i) => `<span class="tk${/^\d{4}$/.test(l) ? " yr" : ""}${l === "2024" ? " old" : ""}${i === ticks.length - 1 ? " end" : i === ticks.length - 2 ? " pen" : ""}" style="left:${PX(d).toFixed(2)}%">${l}</span>`).join("")}<span class="tk old" style="left:0">更早</span><i class="pnow" id="progNow"></i></div><span class="pn">近 90 天</span></div>
       <ul class="prog-rows">${rows.map(row).join("")}</ul>
       <p class="note">点一行，上面的图会转到这个方向；点那一行上离鼠标最近的点，右边显示这一条写了什么。带框的那一段表示这个方向在前瞻窗口里：研究圈已经在动，外部还很少讲。竖线跟着上面的回放走。</p></section>`;
   }
