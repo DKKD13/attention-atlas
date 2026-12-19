@@ -34,7 +34,7 @@
 ## 终审补充（2026-12-19，Claude，本轮打开）
 
 - 2026-11-17 · https://apps.bea.gov/scb/issues/2026/11-november/1126-experimental-super-intelligence.htm · 官方实验性 SI 统计，推翻「官方没有 AI 口径」 · 「production of SI goods and services contributed 0.5 percent to U.S. GDP, equating to $141.1 billion」；「Current-dollar SI GDP grew 27.6 percent between 2023 and 2024, from $110.6 billion to $141.1 billion」；作者 Highfill、Scott、Georgi；只给现价、无实际值
-- 2026-11 · https://www.bea.gov/sites/default/files/methodologies/si-methodology.pdf · 方法补充：六类构成、自有账户按成本估值 · 「Own-account production is not captured as a market transaction」（§2.3；复核称印刷与物理页均为第 4 页，我的取文按页脚推断为第 5 页，不一致，以 §2.3 定位）；六类：研发、云服务、软件、数据中心建设、咨询与工程服务、服务器与存储制造
+- 2026-11 · https://www.bea.gov/sites/default/files/methodologies/si-methodology.pdf · 方法补充：六类构成、自有账户按成本估值 · 「Own-account production is not captured as a market transaction」（§2.3，第 4 页；Mac 本机文件 reviews/evidence/ai-capex-share-of-gdp-growth-r2-20261220/si-method.pdf，746,737 字节，sha256 04dae45f…85782，12 页，印刷页与物理页均为 4，原文跨行；我按页脚推断的第 5 页有误，第 5 页是 Margins / Current-dollar estimates）；六类：研发、云服务、软件、数据中心建设、咨询与工程服务、服务器与存储制造
 - 2026-02 · https://www.bea.gov/sites/default/files/papers/BEA-WP2026-3.pdf · 摘要原句 · 「Currently, there is not a line item in the U.S. national accounts」
 - 更新至 2026-08-26（年度修订前） · https://alfred.stlouisfed.org/series?seid=Y034RY2Q224SBEA · 第三次估计口径下信息处理设备的 2026 一季度贡献 · 2026Q1 = 0.77（不是 0.81）
 - 最后更新 2026-11-25 · https://fred.stlouisfed.org/data/Y033RY2Q224SBEA · 设备母项贡献 · 2026Q1 = 0.82；2025Q3 0.47、Q4 0.37、2026Q2 0.74、Q3 1.21
