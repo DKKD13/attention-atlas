@@ -1,0 +1,20 @@
+# 选题 backlog
+
+状态：待做 / 进行中 <谁> <时间> / 已完成 / 降级存档 / 拆成新题。优先级：高 / 中 / 低。
+一题同时只能一个人做。取题时先把状态改成「进行中」。
+
+| slug | 一句话变化 | 起点材料 | 为什么可能是信号 | 优先级 | 状态 |
+|---|---|---|---|---|---|
+| reasoning-leaves-cot | 推理正在离开写出来的文字 | 样例报告第一节；Anthropic 12-10 风险报告 | 已有：研究层确认，投资层信号 | 高 | 已完成（Claude，从样例移植并拆细） |
+| kv-cache-to-ssd | 推理时 KV 缓存从 HBM 搬到 SSD | 样例第二节；MiniMax MFlashKV 12-09 | 已有：线索 | 高 | 已完成（Claude，从样例移植并拆细） |
+| verifier-domains-first | 有自动检验器的领域，AI 先拿下前沿成果 | 样例第三节；Lean FRO 11-21、OpenAI 12-12 | 已有：事件确认，推论线索 | 高 | 已完成（Claude，从样例移植并拆细） |
+| sim-to-real-lab-gap | 没有便宜检验器的地方，AI 卡在真实仪器上 | AISLE arXiv 2612.09490；Google VERID 10-16 | 和 verifier-domains-first 互为反面；87%→7% 带成体系的真机数据 | 高 | 已完成（Claude 2026-12-19） |
+| agent-kernels-chip-switching | agent 自动写算子，压低换芯片的软件成本 | Amazon CompoundingKernel arXiv 2611.19230；量子位 12-17 | 第三方防作弊基准上的硬证据；和 verifier-domains-first 接口（检验器要够强） | 高 | 已完成（Claude 2026-12-19，待复核） |
+| grid-queue-first-audit | 第一次要求数据中心拿出证据的并网审计，九成多通过 | ERCOT 12-10 审计；WoodMac 8-25 768 GW 幽灵负荷 | 估算变实测；限制项从容量变日期 | 高 | 已完成（Claude 2026-12-19，待复核） |
+| disclosure-windows-shrink | 两家机构同一周改掉漏洞披露的 90 天规矩 | Project Zero 11-13 Full X；Anthropic 11-16 高危 30 天 | 机构改自己要守的规则＝带代价；维护者侧没数据 | 高 | 已完成（Claude 2026-12-19，待复核） |
+| ai-finds-cves | AI 找漏洞这条线一年后可以验收（部分已并入 disclosure-windows-shrink，剩「严口径追踪表与各家自报差得极远」这个矛盾待查）：成果变多，bounty 制度被淹没 | LessWrong「AI found 12 of 12 OpenSSL zero-days」（AISLE，OpenSSL 3.6.1，2026-01-27）；Stenberg 2026-01-26「The end of the curl bug-bounty」（2019 年起付出逾 9 万美元、81 个真实漏洞）；stingrai 的 verified-credit CVE 追踪（口径严，截至 2026-07 只收录 5 条记录）；thehackernews 2026-06 FFmpeg 21 个零日 | 正好检验 verifier-domains-first 的推论：安全有便宜检验器（漏洞能不能复现）。两个方向的代价都在：维护者关掉 bounty 是真实损失，AISLE 的补丁被官方采纳是硬成果。关键矛盾：LessWrong 说 AISLE 一家在 OpenSSL 就有 15 个 CVE，严口径追踪表到 7 月只收 5 条记录——先把口径对齐 | 高 | 待做 |
+| hbm-stacks-per-package | 每颗封装的 HBM 叠数从 12 涨到 24，和「每 token 用的 HBM 变少」方向相反 | MT 新闻 12-02 https://www.mt.co.kr/industry/2026/12/02/2026120113161977649 ；VLSI Korea 12-03 | 和 kv-cache-to-ssd 互相检验：单位用量和总量是两回事；TSV 产能 +42% 是花钱的证据 | 高 | 待做 |
+| asic-overtakes-gpu-2027 | 2027 年 ASIC 出货翻倍、超过 GPU | TrendForce 11-16（经 Crypto Briefing 11-30 转述） | 合同和产能是代价；要回到一手，查 Google TPU、Trainium3、Meta MTIA 的独立证据 | 中 | 待做 |
+| nvidia-supply-commitments | 英伟达供应承诺一个季度从约 2,790 亿到约 3,900 亿美元，基板签五年 | Kress 在 UBS 会议 12-01（经 BigGo 转述） | 花真钱锁长期产能；要回到 10-Q 原文核对口径；和 12 月「延迟提交季报」一起看 | 高 | 待做 |
+| agent-code-shrink | agent 重写代码库后体积变小（Nvidia Nanolize，arXiv 2612.10354） | 样例「看过但没采用」 | 单篇论文；查有没有第二家复现或采用 | 低 | 待做 |
+| memory-share-of-semis | 存储可能占 2027 年半导体收入 62% | Crypto Briefing 11-30 | 来源不清，先查是谁的情景；和存储股 11 月大跌对照找共识差距 | 中 | 待做 |

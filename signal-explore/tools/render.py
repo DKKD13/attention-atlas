@@ -1,0 +1,429 @@
+#!/usr/bin/env python3
+"""Render signal-explore reports (reports/<slug>/report.md) into a static site.
+
+Usage: python3 tools/render.py [root] [outdir]
+  root   defaults to the folder above tools/
+  outdir defaults to <root>/site
+Output: <outdir>/index.html and <outdir>/r/<slug>.html
+"""
+import datetime as dt
+import html
+import pathlib
+import re
+import sys
+
+import markdown
+import yaml
+
+ROOT = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else pathlib.Path(__file__).resolve().parent.parent
+OUT = pathlib.Path(sys.argv[2]) if len(sys.argv) > 2 else ROOT / "site"
+
+E = html.escape
+
+CSS = r"""
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#10191e);--ink:light-dark(#121212,#e9eef0);--mute:light-dark(#4d5559,#a9b6bc);
+--red:light-dark(#e3120b,#ff5a4e);--slate:light-dark(#2e6f8e,#7fb6d0);--panel:light-dark(#e3ecf0,#18262d);
+--rule:light-dark(#d2d9dc,#2b3b43);--hi:light-dark(#fde3e1,#3a1d1c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.75 Inter,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Source Serif 4","Noto Serif SC","Songti SC",serif;line-height:1.2;margin:0}
+h1{font-size:clamp(30px,4.6vw,46px)}
+h2{font-size:clamp(24px,3.2vw,34px);margin-bottom:12px}
+h3{font-size:20px;margin:30px 0 10px}
+a{color:var(--slate);text-underline-offset:2px;overflow-wrap:anywhere}
+p{margin:0 0 14px}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding-block:clamp(26px,4vw,56px);padding-inline:max(5vw,16px)}
+.top{border-bottom:1px solid var(--rule)}
+.tab{display:inline-block;background:var(--red);color:#fff;font-weight:600;font-size:14px;padding:3px 10px;margin-bottom:18px;text-decoration:none}
+.lede{font-size:19px;max-width:780px;margin-top:16px}
+.small{font-size:14px;color:var(--mute)}
+.tiers{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 4px}
+.tier{display:inline-block;font-size:14px;font-weight:600;padding:2px 10px;border:1.5px solid var(--red);color:var(--red)}
+.tier.l1{border-color:var(--mute);color:var(--mute)}
+.tier.l3{background:var(--red);color:#fff}
+.meta{font-size:14px;color:var(--mute);margin-top:8px}
+nav.scroll{display:flex;gap:18px;white-space:nowrap;overflow-x:auto;padding:12px max(5vw,16px);border-bottom:1px solid var(--rule);font-size:15px;background:var(--bg)}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
+nav a{color:var(--ink);text-decoration:none;border-bottom:2px solid transparent;padding-bottom:2px;flex:none}
+nav a:hover{border-color:var(--red)}
+.track{position:relative;height:104px;margin-top:22px}
+.track .base{position:absolute;left:0;right:0;top:48px;height:2px;background:var(--rule)}
+.track .span{position:absolute;top:47px;height:4px;background:var(--slate)}
+.dot{position:absolute;top:42px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--bg);border:3px solid var(--slate)}
+.dot.sig{background:var(--red);border-color:var(--red)}
+.dot.ok{background:var(--slate)}
+.dot.us{border-color:var(--mute);border-style:dashed}
+.lab{position:absolute;font-size:13px;line-height:1.25;white-space:nowrap;color:var(--mute)}
+.lab.r{transform:translateX(-100%)}
+.lab.sig{color:var(--red);font-weight:600}
+.axis{display:flex;justify-content:space-between;font-size:12.5px;color:var(--mute)}
+.evs{display:none;font-size:13.5px;color:var(--mute);line-height:1.6;margin:6px 0 0;padding-left:18px}
+@media(max-width:700px){.lab{display:none}.track{height:44px}.track .base,.track .span{top:20px}.dot{top:14px}.evs{display:block}}
+.key{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-top:22px;border-top:2px solid var(--ink)}
+.key div{padding:14px 16px 14px 0;border-bottom:1px solid var(--rule)}
+.key strong{display:block;font-size:28px;font-family:"Source Serif 4","Noto Serif SC",serif;line-height:1.15}
+.key div:first-child strong{color:var(--red)}
+.sec{border-top:6px solid var(--ink)}
+.cols{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+.cols2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+@media(max-width:860px){.cols,.cols2{grid-template-columns:1fr}}
+.panel{background:var(--panel);padding:18px 20px}
+ol.route{list-style:none;padding:0;margin:0;border-left:2px solid var(--rule)}
+ol.route>li{position:relative;padding:0 0 24px 22px}
+ol.route>li::before{content:"";position:absolute;left:-7px;top:9px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--mute)}
+ol.route>li.up::before{background:var(--red);border-color:var(--red)}
+ol.route>li.down::before{background:var(--bg);border-color:var(--red)}
+ol.route>li.fix::before{background:var(--mute);border-color:var(--mute)}
+ol.route>li.end::before{background:var(--ink);border-color:var(--ink)}
+.mv{display:inline-block;font-size:13px;font-weight:600;padding:0 8px;margin-right:8px;border-radius:2px;background:var(--panel);color:var(--ink);vertical-align:2px}
+li.up .mv{background:var(--red);color:#fff}
+li.down .mv{background:var(--hi);color:var(--red)}
+li.end .mv{background:var(--ink);color:var(--bg)}
+.st{font-weight:600}
+.src{font-size:14px;color:var(--mute)}
+blockquote{margin:8px 0 14px;padding:6px 14px;border-left:3px solid var(--slate);font-size:15.5px;background:var(--panel)}
+blockquote p{margin:4px 0}
+ul,ol{padding-left:20px;margin:0 0 14px}li{margin-bottom:6px}
+.tw{overflow-x:auto;margin:0 0 18px}
+table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.55}
+th,td{text-align:left;vertical-align:top;padding:8px 10px 8px 0;border-bottom:1px solid var(--rule)}
+th{border-bottom:2px solid var(--ink);font-weight:600}
+.fig{margin:6px 0 18px;background:var(--panel);padding:16px 18px}
+.fig .cap{font-size:14px;color:var(--mute);margin-top:10px}
+.lane{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:8px 0}
+.lane .tag{width:100%;font-size:14px;font-weight:600}
+.box{border:1.5px solid var(--ink);padding:3px 8px;font-size:13.5px;background:var(--bg)}
+.box.t{border-color:var(--slate);color:var(--slate)}
+.box.loop{border-color:var(--red);color:var(--red);font-weight:600}
+.arr{color:var(--mute);font-size:14px}
+.grid100{display:grid;grid-template-columns:repeat(20,1fr);gap:3px;max-width:420px}
+.grid100 i{display:block;aspect-ratio:1;background:var(--rule)}
+.grid100 i.on{background:var(--red)}
+.bars div{display:grid;grid-template-columns:6.5em minmax(0,1fr) 6em;gap:8px;align-items:center;font-size:14px;margin:6px 0}
+.bars span.b{display:block;height:16px;background:var(--slate);min-width:2px}
+.bars span.b.h{background:var(--red)}
+.gate{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:4px;font-size:13.5px}
+.gate div{padding:10px;background:var(--bg);border-top:3px solid var(--slate)}
+.gate div.open{border-top:3px dashed var(--red)}
+.gate b{display:block;font-size:14px;margin-bottom:4px}
+.foot{border-top:1px solid var(--rule)}
+.cards{display:grid;gap:0;border-top:2px solid var(--ink)}
+.card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,260px);gap:24px;padding:22px 0;border-bottom:1px solid var(--rule);color:var(--ink);text-decoration:none}
+.card:hover h3{color:var(--red)}
+.card h3{margin:0 0 8px}
+@media(max-width:760px){.card{grid-template-columns:1fr;gap:6px}}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0 18px}
+"""
+
+SEARCH = "中文信号判断路线报告集：每份报告讲一个正在发生的 AI 或半导体变化，按判断顺序写先看到什么、核对了什么、为什么升级或降级，附原理示意图、数字核对表、独立来源表和原文链接。版式像周刊社论页，白底黑字配红色强调。"
+
+KIND_LABEL = {"start": "起点", "sig": "信号日", "ok": "确认", "us": "我们的 agent 记下", "ev": ""}
+UP = {"升级", "定信号日"}
+DOWN = {"降级", "压住层级", "分开层级"}
+FIX = {"修正", "往回追", "核对", "找共识"}
+END = {"结论"}
+
+LEVEL_CLASS = {"线索": "l1", "信号": "l2", "确认": "l3"}
+
+
+def parse(path):
+    text = path.read_text(encoding="utf-8")
+    m = re.match(r"^---\n(.*?)\n---\n(.*)$", text, re.S)
+    if not m:
+        raise SystemExit(f"{path}: missing front matter")
+    _check_flow(str(path), m.group(1))
+    meta = yaml.safe_load(m.group(1)) or {}
+    body = m.group(2)
+    sections = []
+    cur = None
+    for line in body.split("\n"):
+        if line.startswith("## "):
+            cur = [line[3:].strip(), []]
+            sections.append(cur)
+        elif cur is not None:
+            cur[1].append(line)
+    return meta, [(t, "\n".join(b).strip()) for t, b in sections]
+
+
+def fig(kind, src):
+    lines = [l for l in src.strip().split("\n") if l.strip()]
+    cap = ""
+    rest = []
+    for l in lines:
+        if l.startswith("cap:"):
+            cap = l[4:].strip()
+        else:
+            rest.append(l)
+    out = []
+    if kind == "lane":
+        i = 0
+        while i < len(rest):
+            tag = rest[i]
+            steps = rest[i + 1] if i + 1 < len(rest) else ""
+            i += 2
+            parts = []
+            for s in [x.strip() for x in steps.split(">")]:
+                cls = ""
+                mm = re.match(r"\[(t|loop)\](.*)", s)
+                if mm:
+                    cls, s = mm.group(1), mm.group(2)
+                parts.append(f'<span class="box {cls}">{E(s)}</span>')
+            out.append(f'<div class="lane"><span class="tag">{E(tag)}</span>' + '<span class="arr">→</span>'.join(parts) + "</div>")
+    elif kind == "bars":
+        rows = [[c.strip() for c in l.split("|")] for l in rest]
+        mx = max(float(r[1]) for r in rows) or 1
+        out.append('<div class="bars">')
+        for r in rows:
+            w = max(float(r[1]) / mx * 100, 0.8)
+            hi = " h" if len(r) > 3 and r[3] == "hi" else ""
+            out.append(f'<div><span>{E(r[0])}</span><span class="b{hi}" style="width:{w:.1f}%"></span><span>{E(r[2] if len(r) > 2 else r[1])}</span></div>')
+        out.append("</div>")
+    elif kind == "gate":
+        out.append('<div class="gate">')
+        for l in rest:
+            c = [x.strip() for x in l.split("|")]
+            op = " open" if len(c) > 2 and c[2] == "open" else ""
+            out.append(f'<div class="{op.strip()}"><b>{E(c[0])}</b>{E(c[1] if len(c) > 1 else "")}</div>')
+        out.append("</div>")
+    elif kind == "grid":
+        mm = re.match(r"\s*(\d+)\s*/\s*100", rest[0] if rest else "0/100")
+        n = int(mm.group(1)) if mm else 0
+        on = set(round(k * 100 / max(n, 1) + 100 / max(n, 1) / 2) % 100 for k in range(n))
+        out.append('<div class="grid100">' + "".join('<i class="on"></i>' if i in on else "<i></i>" for i in range(100)) + "</div>")
+    else:
+        out.append(f"<pre>{E(src)}</pre>")
+    if cap:
+        out.append(f'<p class="cap">{E(cap)}</p>')
+    return '<div class="fig">' + "".join(out) + "</div>"
+
+
+def md(text):
+    figs = []
+
+    def keep(m):
+        figs.append(fig(m.group(1), m.group(2)))
+        return f"\n\nFIGPLACEHOLDER{len(figs) - 1}X\n\n"
+
+    text = re.sub(r"```fig-(\w+)\n(.*?)```", keep, text, flags=re.S)
+    h = markdown.markdown(text, extensions=["tables", "sane_lists"])
+    h = re.sub(r"<script.*?</script>", "", h, flags=re.S | re.I)
+    h = re.sub(r"\son\w+=\"[^\"]*\"", "", h)
+    h = re.sub(r"<table>", '<div class="tw"><table>', h).replace("</table>", "</table></div>")
+    h = re.sub(r'<a href="(https?://[^"]+)"', r'<a href="\1" target="_blank" rel="noopener"', h)
+    for i, f in enumerate(figs):
+        h = h.replace(f"<p>FIGPLACEHOLDER{i}X</p>", f)
+    h = re.sub(r"<p>(来源：.*?)</p>", r'<p class="src">\1</p>', h, flags=re.S)
+    return h
+
+
+def route(text):
+    items = re.split(r"^### ", text, flags=re.M)
+    out = ['<ol class="route">']
+    for it in items:
+        it = it.strip()
+        if not it:
+            continue
+        head, _, body = it.partition("\n")
+        if "|" in head:
+            tag, title = [x.strip() for x in head.split("|", 1)]
+        else:
+            tag, title = "", head.strip()
+        cls = "up" if tag in UP else "down" if tag in DOWN else "fix" if tag in FIX else "end" if tag in END else ""
+        b = md(body.strip())
+        lead = f'<span class="mv">{E(tag)}</span>' if tag else ""
+        if title and title[-1] not in "。：:！？.?!）)":
+            title += "。"
+        lead += f'<span class="st">{E(title)}</span>'
+        if b.startswith("<p>"):
+            b = "<p>" + lead + b[3:]
+        else:
+            b = f"<p>{lead}</p>" + b
+        out.append(f'<li class="{cls}">{b}</li>')
+    out.append("</ol>")
+    return "\n".join(out)
+
+
+def d(s):
+    if isinstance(s, dt.date):
+        return s
+    return dt.date.fromisoformat(str(s)[:10])
+
+
+def timeline(meta):
+    pts = meta.get("timeline") or []
+    if not pts:
+        return ""
+    dates = [d(p["date"]) for p in pts]
+    lo = min(dates)
+    hi = max(max(dates), d(meta.get("asof", max(dates))))
+    lo = lo - dt.timedelta(days=3)
+    span = max((hi - lo).days, 1)
+
+    def x(day):
+        return (d(day) - lo).days / span * 100
+
+    xs = sorted(x(p["date"]) for p in pts)
+    h = ['<div class="track"><div class="base"></div>']
+    h.append(f'<div class="span" style="left:{xs[0]:.1f}%;width:{xs[-1] - xs[0]:.1f}%"></div>')
+    lis = []
+    lanes = {0: [], 1: [], 2: [], 3: []}
+    tops = {0: 0, 1: 19, 2: 64, 3: 83}
+    order = [0, 2, 1, 3]
+    ordered = sorted(pts, key=lambda p: d(p["date"]))
+    for p in ordered:
+        px = x(p["date"])
+        h.append(f'<div class="dot {E(p.get("kind", "ev"))}" style="left:{px:.1f}%" title="{E(str(p["date"]))}"></div>')
+    # 标签按重要性先占车道，再按日期，免得末尾的关键点被挤掉
+    PRIO = {"sig": 0, "ok": 1, "start": 1, "us": 2, "ev": 3}
+    for p in sorted(pts, key=lambda p: (PRIO.get(p.get("kind", "ev"), 3), d(p["date"]))):
+        k = p.get("kind", "ev")
+        px = x(p["date"])
+        lab = f'{d(p["date"]).strftime("%m-%d")} {p.get("label", "")}'
+        w = sum(1.15 if ord(c) > 255 else 0.62 for c in lab) + 0.8
+        iv = (px, px + w) if px + w <= 100 else (px - w, px)
+        r = "" if px + w <= 100 else " r"
+        lane = None
+        prefer = order if k in ("sig", "ok", "start") else order
+        for ln in prefer:
+            if all(iv[1] < a or iv[0] > b for a, b in lanes[ln]):
+                lane = ln
+                break
+        sig = " sig" if k == "sig" else ""
+        if lane is not None:
+            lanes[lane].append(iv)
+            h.append(f'<span class="lab{r}{sig}" style="left:{px:.1f}%;top:{tops[lane]}px">{E(lab)}</span>')
+    for p in ordered:
+        k = p.get("kind", "ev")
+        lab = f'{d(p["date"]).strftime("%m-%d")} {p.get("label", "")}'
+        link = f' · <a href="{E(p["url"])}" target="_blank" rel="noopener">原文</a>' if p.get("url") else ""
+        kl = KIND_LABEL.get(k, "")
+        lis.append(f'<li>{"<b>" if k == "sig" else ""}{E(lab)}{"（" + kl + "）" if kl else ""}{"</b>" if k == "sig" else ""}{link}</li>')
+    h.append("</div>")
+    h.append(f'<div class="axis"><span>{lo.isoformat()}</span><span>{hi.isoformat()}</span></div>')
+    h.append('<ul class="evs">' + "".join(lis) + "</ul>")
+    h.append('<p class="small">红点是信号日（第二个独立方测出），实心蓝点是确认，虚线圈是我们自己的 agent 记下的日子。窄屏下看列表。</p>')
+    return "".join(h)
+
+
+def tiers(meta):
+    out = []
+    for lv in meta.get("levels") or []:
+        lvl = str(lv.get("level", ""))
+        c = LEVEL_CLASS.get(lvl, "l1")
+        out.append(f'<span class="tier {c}">{E(str(lv.get("layer", "")))}：{E(lvl)}</span>')
+    return '<div class="tiers">' + "".join(out) + "</div>"
+
+
+LEFT = ["为什么大家可能没注意到", "可学的规律", "对 Skills 的启示"]
+RIGHT = ["影响", "可能看错的地方", "接下来看什么"]
+WIDE = ["数字核对表", "独立来源"]
+FOOT = ["用到的信息源", "没用到的", "看过但没采用", "修订记录"]
+
+
+def report_page(meta, secs):
+    sd = dict(secs)
+    nav = []
+    body = []
+    title = str(meta.get("title", ""))
+    head = f"""<header class="band top"><div class="wrap">
+<a class="tab" href="../index.html">信息探索报告 · 截至 {E(str(meta.get('asof', '')))}</a>
+<h1>{E(title)}</h1>
+{tiers(meta)}
+<p class="lede">{E(str(meta.get('one_line', '')))}</p>
+<p class="meta">信号日 {E(str(meta.get('signal_day', '未定')))} · 窗口 {E(str(meta.get('window', '')))} · 作者 {E(str(meta.get('author', '')))} · 复核 {E(str(meta.get('reviewer', '')))}</p>
+{timeline(meta)}
+<div class="key">{''.join(f'<div><strong>{E(str(k.get("big", "")))}</strong>{E(str(k.get("text", "")))}</div>' for k in meta.get('key_numbers') or [])}</div>
+</div></header>"""
+    if "判断路线" in sd:
+        nav.append(("route", "判断路线"))
+        right = ""
+        if "原理" in sd:
+            nav.append(("route", "原理"))
+            right = f"<div><h2>原理</h2>{md(sd['原理'])}</div>"
+        body.append(f'<section class="band sec" id="route"><div class="wrap cols"><div><h2>判断路线</h2>{route(sd["判断路线"])}</div>{right}</div></section>')
+    wide = [t for t in WIDE if t in sd]
+    if wide:
+        nav.append(("check", "核对"))
+        body.append('<section class="band sec" id="check"><div class="wrap">' + "".join(f"<h2>{E(t)}</h2>{md(sd[t])}" for t in wide) + "</div></section>")
+    l = [t for t in LEFT if t in sd]
+    r = [t for t in RIGHT if t in sd]
+    if l or r:
+        nav.append(("read", "影响与规律"))
+        body.append('<section class="band sec" id="read"><div class="wrap cols2"><div>' + "".join(f"<h2>{E(t)}</h2>{md(sd[t])}" for t in l) + "</div><div>" + "".join(f"<h2>{E(t)}</h2>{md(sd[t])}" for t in r) + "</div></div></section>")
+    known = set(["判断路线", "原理"] + WIDE + LEFT + RIGHT + FOOT)
+    other = [t for t, _ in secs if t not in known]
+    for t in other:
+        body.append(f'<section class="band sec"><div class="wrap"><h2>{E(t)}</h2>{md(sd[t])}</div></section>')
+    f = [t for t in FOOT if t in sd]
+    if f:
+        nav.append(("notes", "来源与修订"))
+        half = (len(f) + 1) // 2
+        body.append('<footer class="band foot" id="notes"><div class="wrap cols2"><div>' + "".join(f"<h3>{E(t)}</h3>{md(sd[t])}" for t in f[:half]) + "</div><div>" + "".join(f"<h3>{E(t)}</h3>{md(sd[t])}" for t in f[half:]) + "</div></div></footer>")
+    seen = set()
+    navh = "".join(f'<a href="#{a}">{E(b)}</a>' for a, b in nav if not (b in seen or seen.add(b)))
+    navh = '<a href="../index.html">← 全部报告</a>' + navh
+    return page(title, head + f'<nav class="scroll">{navh}</nav>' + "".join(body), str(meta.get("one_line", "")))
+
+
+def page(title, inner, desc):
+    return f"""<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{E(title)}</title>
+<meta name="claude:search" content="{E(SEARCH)}">
+<meta name="description" content="{E(desc)}">
+<style>{CSS}</style></head><body>
+{inner}
+</body></html>"""
+
+
+def index_page(reports):
+    cards = []
+    for meta, secs in reports:
+        slug = meta["slug"]
+        sig = meta.get("signal_day", "未定")
+        cards.append(f"""<a class="card" href="r/{E(slug)}.html"><div><h3>{E(str(meta.get('title', '')))}</h3>{tiers(meta)}<p>{E(str(meta.get('one_line', '')))}</p></div>
+<div class="small">截至 {E(str(meta.get('asof', '')))}<br>信号日 {E(str(sig))}<br>窗口 {E(str(meta.get('window', '')))}<br>作者 {E(str(meta.get('author', '')))} · 复核 {E(str(meta.get('reviewer', '')))}</div></a>""")
+    steps = ["选题", "起点", "往回追", "数独立来源", "找共识", "讲原理", "写报告", "独立复核", "修订", "收尾学习"]
+    flow = '<div class="flow">' + '<span class="arr">→</span>'.join(f'<span class="box">{s}</span>' for s in steps) + "</div>"
+    inner = f"""<header class="band top"><div class="wrap">
+<span class="tab">信息探索报告</span>
+<h1>信号判断路线，一题一份</h1>
+<p class="lede">每份报告只讲一个正在发生的变化，按判断的真实顺序写：先看到哪条材料，去核对了什么，哪一步升级或降级，最后为什么定这个层级。世界层、投资层分开定级，价格单独记。</p>
+<p class="small">共 {len(reports)} 份。层级：线索（一条腿站稳或只有一家）/ 信号（三条腿都有证据，至少两个独立来源）/ 确认（第二家独立证实或已成公开事实）。信号日 = 第二个独立方用自己的方法测出的那天。</p>
+</div></header>
+<section class="band"><div class="wrap"><div class="cards">{''.join(cards)}</div></div></section>
+<section class="band sec"><div class="wrap cols"><div><h2>每一份是怎么做出来的</h2>{flow}
+<p>每一步是一个 Skill，写的是原则和已知的坑，不是死流程。一份报告由一个模型写，另一个模型逐条打开链接复核，作者按复核意见修订。每轮结束把踩到的坑写进 LESSONS，再合并回 Skill，下一轮更少犯同样的错。</p></div>
+<div class="panel small" style="color:var(--ink)"><b>判断规则</b><ul><li>每个数字、日期、引语都有能打开的原文链接。</li><li>二手转述回到一手；同一条新闻被转述十次只算一个来源。</li><li>原因和能力分开判断；推断标明「我的推断」。</li><li>截至日之后的事不能用来证明当时的判断。</li></ul></div></div></section>"""
+    return page("信息探索报告", inner, "信号判断路线报告集")
+
+
+def _check_flow(path, text):  # FLOWCOMMA
+    import re as _re
+    for i, line in enumerate(text.splitlines(), 1):
+        if line.lstrip().startswith("- {") and _re.search(r"(?<=\d),(?=\d)", line):
+            for part in _re.findall(r"(?:big|text|label): (?!\")([^,}]*\d,\d[^,}]*)", line):
+                print(f"  ! {path}:{i} 流式映射里有未加引号的英文逗号，会被截断：{part.strip()}")
+
+
+def main():
+    reports = []
+    for p in sorted((ROOT / "reports").glob("*/report.md")):
+        meta, secs = parse(p)
+        meta.setdefault("slug", p.parent.name)
+        reports.append((meta, secs))
+    order = {"确认": 3, "信号": 2, "线索": 1}
+    reports.sort(key=lambda r: (-max([order.get(str(l.get("level")), 0) for l in r[0].get("levels") or [{}]] or [0]), str(r[0].get("asof"))), reverse=False)
+    (OUT / "r").mkdir(parents=True, exist_ok=True)
+    for meta, secs in reports:
+        (OUT / "r" / f"{meta['slug']}.html").write_text(report_page(meta, secs), encoding="utf-8")
+    (OUT / "index.html").write_text(index_page(reports), encoding="utf-8")
+    print(f"rendered {len(reports)} reports -> {OUT}")
+
+
+if __name__ == "__main__":
+    main()
