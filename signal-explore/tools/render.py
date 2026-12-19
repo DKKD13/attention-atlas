@@ -57,6 +57,11 @@ p{margin:0 0 14px}
 .tierkey{margin:6px 0 0;font-size:13px;color:var(--mute)}
 .foot .cols2>div>h3:first-child{margin-top:0}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+.ver{display:inline-flex;border:1.5px solid var(--ink);margin:0 0 18px 10px;vertical-align:top;font-size:14px}
+.ver a{display:inline-flex;align-items:center;min-height:44px;padding:3px 12px;color:var(--ink);text-decoration:none}
+.ver a[aria-current=page]{background:var(--ink);color:var(--bg);font-weight:600}
+.ver a:focus-visible{outline:3px solid var(--slate);outline-offset:2px}
+.vernote{font-size:13px;color:var(--mute);margin:-8px 0 12px}
 nav.scroll{display:flex;gap:18px;white-space:nowrap;overflow-x:auto;padding:4px max(5vw,16px);border-bottom:1px solid var(--rule);font-size:15px;background:var(--bg)}
 @media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
 nav a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;color:var(--ink);text-decoration:none;border-bottom:2px solid transparent;flex:none}
@@ -467,14 +472,35 @@ def sources_section(path):
     return h
 
 
-def report_page(meta, secs, path=None):
+VER_JS = """<script>(function(){var K='se-ver';document.querySelectorAll('.ver a').forEach(function(a){a.addEventListener('click',function(){try{localStorage.setItem(K,a.dataset.v);var h=document.documentElement;sessionStorage.setItem('se-y',String(window.scrollY/Math.max(1,h.scrollHeight-h.clientHeight)))}catch(e){}})});try{var y=sessionStorage.getItem('se-y');if(y!==null){sessionStorage.removeItem('se-y');addEventListener('load',function(){var h=document.documentElement;scrollTo(0,parseFloat(y)*(h.scrollHeight-h.clientHeight))})}}catch(e){}})();</script>"""
+
+
+def switch(meta, variant):
+    """原文／Neon 润色 切换。variant None = 没有润色版；'orig' 或 'neon' = 当前这一页是哪一版。"""
+    if not variant:
+        return ""
+    slug = E(str(meta["slug"]))
+    on = lambda v: ' aria-current="page"' if v == variant else ""
+    note = ""
+    if variant == "neon":
+        pol = meta.get("_polish") or {}
+        st = pol.get("status") or {}
+        kept = st.get("kept_original", 0)
+        done = st.get("polished", 0) + st.get("polished_on_retry", 0)
+        note = (f'<p class="vernote">这一版由 {E(str(pol.get("model", "Gemini 4 Neon")))} 只改了文字：{done} 段改写，'
+                f'{kept} 段没通过数字和名称核对、保留原文。标题、摘要句、表格、时间线、数字卡片、链接和引文都与原文逐字相同。</p>')
+    return (f'<span class="ver" role="group" aria-label="版本"><a href="{slug}.html" data-v="orig"{on("orig")}>原文</a>'
+            f'<a href="{slug}.neon.html" data-v="neon"{on("neon")}>Neon 润色</a></span>{note}{VER_JS}')
+
+
+def report_page(meta, secs, path=None, variant=None):
     sd = dict(secs)
     srch = sources_section(path) if path else ""
     nav = []
     body = []
     title = str(meta.get("title", ""))
     head = f"""<header class="band top"><div class="wrap">
-<a class="tab" href="../index.html">信息探索报告 · 截至 {E(str(meta.get('asof', '')))}</a>
+<a class="tab" href="../index.html">信息探索报告 · 截至 {E(str(meta.get('asof', '')))}</a>{switch(meta, variant)}
 <h1>{E(title)}</h1>
 {tiers(meta)}
 <p class="tierkey">灰色虚框＝非定级或另记类收尾（不成立／空白／未证实／不定级／另记），不是禁用，也不是没加载完。</p>
@@ -535,12 +561,21 @@ def page(title, inner, desc):
 </body></html>"""
 
 
+def index_switch(reports):
+    n = sum(1 for m, _ in reports if m.get("_has_neon"))
+    if not n:
+        return ""
+    return f"""<section class="band" style="padding-bottom:0"><div class="wrap"><span class="ver" role="group" aria-label="打开报告时默认看哪一版" style="margin-left:0"><a href="#" data-v="orig">看原文</a><a href="#" data-v="neon">看 Neon 润色版</a></span>
+<p class="small">{n} 份有 Neon 润色版：只改文字，数字、日期、人名、链接和引文逐段核对过，没通过的段落保留原文。进了报告页，顶上也能随时切换。</p></div></section>
+<script>(function(){{var K='se-ver';function apply(v){{document.querySelectorAll('a.card').forEach(function(a){{var b=a.getAttribute('href').replace(/\\.neon\\.html$/,'.html');a.setAttribute('href',v==='neon'&&a.dataset.neon?b.replace(/\\.html$/,'.neon.html'):b)}});document.querySelectorAll('.ver a').forEach(function(a){{if(a.dataset.v===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}})}}var v='orig';try{{v=localStorage.getItem(K)||'orig'}}catch(e){{}}apply(v);document.querySelectorAll('.ver a').forEach(function(a){{a.addEventListener('click',function(ev){{ev.preventDefault();try{{localStorage.setItem(K,a.dataset.v)}}catch(e){{}}apply(a.dataset.v)}})}})}})();</script>"""
+
+
 def index_page(reports):
     cards = []
     for meta, secs in reports:
         slug = meta["slug"]
         sig = meta.get("signal_day", "未定")
-        cards.append(f"""<a class="card" href="r/{E(slug)}.html"><div><h3>{E(str(meta.get('title', '')))}</h3>{tiers(meta)}<p>{EB(meta.get('one_line', ''))}</p></div>
+        cards.append(f"""<a class="card" href="r/{E(slug)}.html"{' data-neon="1"' if meta.get('_has_neon') else ''}><div><h3>{E(str(meta.get('title', '')))}</h3>{tiers(meta)}<p>{EB(meta.get('one_line', ''))}</p></div>
 <div class="small">截至 {E(str(meta.get('asof', '')))}<br>信号日 {E(str(sig))}<br>窗口 {E(str(meta.get('window', '')))}<br>作者 {E(str(meta.get('author', '')))} · 复核 {E(str(meta.get('reviewer', '')))}</div></a>""")
     steps = ["选题", "起点", "往回追", "数独立来源", "找共识", "讲原理", "写报告", "独立复核", "修订", "收尾学习"]
     flow = '<div class="flow">' + '<span class="arr">→</span>'.join(f'<span class="box">{s}</span>' for s in steps) + "</div>"
@@ -550,7 +585,7 @@ def index_page(reports):
 <p class="lede">每份报告只讲一个正在发生的变化，按判断的真实顺序写：先看到哪条材料，去核对了什么，哪一步升级或降级，最后为什么定这个层级。世界层、投资层分开定级，价格单独记。</p>
 <p class="small">共 {len(reports)} 份。层级：线索（一条腿站稳或只有一家）/ 信号（三条腿都有证据，至少两个独立来源）/ 确认（第二家独立证实或已成公开事实）。灰色虚框 = 非定级或另记类收尾：不成立（这条腿拿不出被误读的原句）/ 空白（这件事确定还没有发生，比如零判例、零复现）/ 未证实 / 不定级 / 另记；它不是禁用，也不是没加载完。信号日 = 第二个独立方用自己的方法测出的那天。</p>
 </div></header>
-<section class="band"><div class="wrap"><h2 class="sr-only">全部报告</h2><div class="cards">{''.join(cards)}</div></div></section>
+{index_switch(reports)}<section class="band"><div class="wrap"><h2 class="sr-only">全部报告</h2><div class="cards">{''.join(cards)}</div></div></section>
 <section class="band sec"><div class="wrap cols"><div><h2>每一份是怎么做出来的</h2>{flow}
 <p>每一步是一个 Skill，写的是原则和已知的坑，不是死流程。一份报告由一个模型写，另一个模型逐条打开链接复核，作者按复核意见修订。每轮结束把踩到的坑写进 LESSONS，再合并回 Skill，下一轮更少犯同样的错。</p></div>
 <div class="panel small" style="color:var(--ink)"><b>判断规则</b><ul><li>每个数字、日期、引语都有能打开的原文链接。</li><li>二手转述回到一手；同一条新闻被转述十次只算一个来源。</li><li>原因和能力分开判断；推断标明「我的推断」。</li><li>截至日之后的事不能用来证明当时的判断。</li></ul></div></div></section>"""
@@ -563,6 +598,20 @@ def _check_flow(path, text):  # FLOWCOMMA
         if line.lstrip().startswith("- {") and _re.search(r"(?<=\d),(?=\d)", line):
             for part in _re.findall(r"(?:big|text|label): (?!\")([^,}]*\d,\d[^,}]*)", line):
                 print(f"  ! {path}:{i} 流式映射里有未加引号的英文逗号，会被截断：{part.strip()}")
+
+
+def neon_variant(p):
+    """reports/<slug>/report.neon.md，只有当 polish.json 记下的原文摘要等于现在的 report.md 时才用（原文改过就不显示旧润色）。"""
+    import json
+    n, rec = p.parent / "report.neon.md", p.parent / "polish.json"
+    if not (n.exists() and rec.exists()):
+        return None
+    pol = json.loads(rec.read_text(encoding="utf-8"))
+    if pol.get("source_sha") != hashlib.sha256(p.read_bytes()).hexdigest()[:16]:
+        print(f"  ! {p.parent.name}: 润色版落后于原文，本次不显示")
+        return None
+    meta, secs = parse(n)
+    return meta, secs, pol
 
 
 def main():
@@ -579,7 +628,18 @@ def main():
     reports.sort(key=lambda r: -order.get(str((r[0].get("levels") or [{}])[0].get("level")), 0))
     (OUT / "r").mkdir(parents=True, exist_ok=True)
     for meta, secs, p in reports:
-        (OUT / "r" / f"{meta['slug']}.html").write_text(report_page(meta, secs, p), encoding="utf-8")
+        neon = neon_variant(p)
+        meta["_has_neon"] = bool(neon)
+        (OUT / "r" / f"{meta['slug']}.html").write_text(report_page(meta, secs, p, "orig" if neon else None), encoding="utf-8")
+        stale = OUT / "r" / f"{meta['slug']}.neon.html"
+        if neon:
+            nmeta, nsecs, pol = neon
+            nmeta.setdefault("slug", meta["slug"])
+            nmeta["_polish"] = pol
+            stale.write_text(report_page(nmeta, nsecs, p, "neon"), encoding="utf-8")
+        elif stale.exists():
+            stale.unlink()
+    print(f"neon variants: {sum(1 for m, _, _ in reports if m.get('_has_neon'))}")
     (OUT / "index.html").write_text(index_page([(m, s) for m, s, _ in reports]), encoding="utf-8")
     print(f"rendered {len(reports)} reports -> {OUT}")
 
