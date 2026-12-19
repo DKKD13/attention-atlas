@@ -417,7 +417,11 @@ def main():
         meta.setdefault("slug", p.parent.name)
         reports.append((meta, secs))
     order = {"确认": 3, "信号": 2, "线索": 1}
-    reports.sort(key=lambda r: (-max([order.get(str(l.get("level")), 0) for l in r[0].get("levels") or [{}]] or [0]), str(r[0].get("asof"))), reverse=False)
+    # 先按截至日倒序，再按最高层级稳定排序：同一档里新的在前
+    reports.sort(key=lambda r: str(r[0].get("asof")), reverse=True)
+    # 用 levels 的第一条（世界层）排，不用最高的那条：
+    # 否则「论文内部结果：确认、世界层：线索」这种会被排到最前面，看起来像强结论
+    reports.sort(key=lambda r: -order.get(str((r[0].get("levels") or [{}])[0].get("level")), 0))
     (OUT / "r").mkdir(parents=True, exist_ok=True)
     for meta, secs in reports:
         (OUT / "r" / f"{meta['slug']}.html").write_text(report_page(meta, secs), encoding="utf-8")

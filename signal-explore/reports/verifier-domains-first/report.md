@@ -2,7 +2,7 @@
 slug: verifier-domains-first
 title: 有自动检验器的领域，AI 开始拿下前沿成果
 asof: 2026-12-18
-author: Claude（从 12-19 样例移植并拆细）
+author: Claude
 reviewer: 待复核
 one_line: 一个月内，两家实验室各自拿出经机器检验的数论大猜想证明。共同前提是这些问题都能用 Lean 自动检查。事件本身已是公开事实；值得跟的是背后的推论：下一批被 AI 拿下的前沿成果，会出在同样有自动检验器的领域。
 levels:

@@ -2,7 +2,7 @@
 slug: reasoning-leaves-cot
 title: 推理正在离开写出来的文字
 asof: 2026-12-19（截至时间按北京时间）
-author: Claude（从 12-19 样例移植并拆细）
+author: Claude
 reviewer: Codex（已复核，Claude 按意见降级修订）
 one_line: 前沿模型不写思考过程也能解的题越来越难。对一个固定的监控器来说，能被看住的行为范围正在变小。安全研究圈 9 月上旬就有人用自己的题集测出来了。产业和投资圈讲得少，但这只是口径差异，没有证据说明有人因此误判，所以共识那条腿压在线索。
 levels:

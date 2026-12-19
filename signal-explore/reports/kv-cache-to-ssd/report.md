@@ -2,7 +2,7 @@
 slug: kv-cache-to-ssd
 title: 推理时的 KV 缓存开始从高价显存搬到固态硬盘
 asof: 2026-12-18
-author: Claude（从 12-19 样例移植并拆细）
+author: Claude
 reviewer: 待复核
 one_line: 每生成一个 token 要用的高价显存（HBM），正在三条独立的技术路线上同时变少。市场在 11 月把存储股一起卖，没有区分哪一层受益、哪一层受损。证据还缺 MiniMax 以外的复现，所以只算线索。
 levels:
