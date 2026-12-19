@@ -983,7 +983,8 @@
       runs.length ? `<span>agent 在${runs.length > 1 ? ` ${runs.length} 次运行里` : ` ${esc(runDay(runs[0]).slice(5))} 那次`}读过</span>` : "",
       cites.length ? `<span>agent 引用过，用在 ${cites.slice(0, 3).join("、")}${cites.length > 3 ? ` 等 ${cites.length} 处` : ""}</span>` : "",
       full ? `<span><button type="button" class="more" data-act="hub-close" data-fk="row:${esc(it.uid)}" aria-expanded="true">收起</button></span>` : (it.title ? lead && (it.truncated || lead.length > 120) : long) ? `<span><button type="button" class="more" data-act="hub-open" data-fk="row:${esc(it.uid)}" aria-expanded="false">展开全文</button></span>` : "",
-      AS.ok ? `<span><button type="button" class="more" data-act="as-attach" data-fk="ask:${esc(it.uid)}"${tipAttr("把这一条附给研究助理，就着它提问")}>问助理</button></span>` : ""];
+      DSH_AGENT ? `<span><button type="button" class="more" data-act="ask-dsh" data-fk="ask:${esc(it.uid)}"${tipAttr("把这一条放进对话输入框，问 DSH 里的 agent")}>问 agent</button></span>`
+        : AS.ok ? `<span><button type="button" class="more" data-act="as-attach" data-fk="ask:${esc(it.uid)}"${tipAttr("把这一条附给研究助理，就着它提问")}>问助理</button></span>` : ""];
     return `<li class="it" data-uid="${esc(it.uid)}"><div class="it-top">${who}<span>${esc(tags.filter(Boolean).join(" · "))}</span><time datetime="${esc(it.published_at || "")}">${esc(hubTime(it.published_at))}</time></div>
       ${it.title ? (url ? `<a class="it-t" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${hl(it.title, words)}</a>` : `<span class="it-t">${hl(it.title, words)}</span>`) : ""}
       ${par}${body}${hubLabels(it, !!full, st)}<div class="it-m">${meta.filter(Boolean).join("")}</div></li>`;
@@ -1254,7 +1255,7 @@
   function hubLibrary() {
     const st = hubSync(), m = HUB.meta;
     return `<div class="page" data-block="library"><header class="pg-head"><div class="pg-row"><h1 class="h-page">资料库</h1>
-      ${AS.ok ? `<button type="button" class="btn" data-act="assist" aria-expanded="${AS.open}" aria-controls="assist"${tipAttr("就着现在筛出来的内容提问，助理只读这个资料库")}>问助理</button>` : ""}</div>
+      ${DSH_AGENT ? `<button type="button" class="btn" data-act="ask-dsh"${tipAttr("把现在的筛选放进对话输入框，问 DSH 里的 agent，它能查整个资料库")}>问 agent</button>` : AS.ok ? `<button type="button" class="btn" data-act="assist" aria-expanded="${AS.open}" aria-controls="assist"${tipAttr("就着现在筛出来的内容提问，助理只读这个资料库")}>问助理</button>` : ""}</div>
       <p class="sub">这台电脑上资料库的全部内容：${fmt(m.n_items)} 条，来自 ${fmt(HUB.people.length)} 位研究者和 ${fmt(HUB.sources.length)} 个来源。研究 agent 在运行里读到过的，条目下面写着「agent 读过」。</p></header>
       ${tabs("资料库的三种查看方式", [[hashFor("people"), "逐条看", m.n_items, st.view === "items"], [hashFor("people", null, { view: "sources" }), "按来源看", HUB.people.length + HUB.sources.length, st.view === "sources"], [hashFor("people", null, { view: "cited" }), "agent 引用过的链接", SRC.length, st.view === "cited"]])}
       ${st.view === "sources" ? `<div class="lib-secs">${hubSourcesView()}</div>` : st.view === "cited" ? `<div class="lib-secs">${libCited()}</div>` : st.view === "portrait" ? hubPortrait(st) : hubItemsView(st)}</div>`;
@@ -1265,13 +1266,16 @@
   // the address never takes away what is being typed or an answer on its way. What it knows is what the reader has on
   // screen: the same filters, in the hub's own words. It may pin one item or switch the page to a view; every such
   // move keeps the address it came from, so the reader can go back.
+  // Inside DeepSeek Harness (the dsh-atlas panel adds agent=dsh): questions go to the DSH agent of the conversation,
+  // which has the library as tools; the hub's own assistant is not started there
+  const DSH_AGENT = new URLSearchParams(location.search).get("agent") === "dsh" && window.parent !== window;
   const AS = { ok: false, open: false, busy: false, msgs: [], attach: [], seq: 0, waitFrom: 0, tick: 0, abort: null };
   const asEl = document.getElementById("assist");
   const AS_DOCK = matchMedia("(min-width: 1240px)");
   const AS_MAX = 5;  // items the reader can hand over at once, as the hub's contract allows
 
   function asStart() {
-    if (AS.ok || !asEl || !HUB.on || !(HUB.base === "" || HUB.base.startsWith("/")) || !HUB.meta.assistant_ready) return;
+    if (DSH_AGENT || AS.ok || !asEl || !HUB.on || !(HUB.base === "" || HUB.base.startsWith("/")) || !HUB.meta.assistant_ready) return;
     AS.ok = true;
     AS.msgs = (load("atlas-assist", []) || []).slice(-40);
     AS.open = load("atlas-assist-open", false) === true;
@@ -1388,6 +1392,23 @@
     if (!el) return;
     el.hidden = !AS.attach.length;
     el.innerHTML = AS.attach.map((a) => `<span class="as-chip"><button type="button" data-as="att" data-uid="${esc(a.uid)}"${tipAttr("在页面上打开这一条")}>附：${esc(a.label)}</button><button type="button" class="x" data-as="drop" data-uid="${esc(a.uid)}" aria-label="去掉这一条">${ICON.x}</button></span>`).join("");
+  }
+  // 「问 agent」 inside DSH: a reference the DSH agent can resolve with its library tools goes into the conversation
+  // input as a draft (the plugin's atlas.cite path), never sent
+  function askDsh(b) {
+    const uid = (b.dataset.fk || "").startsWith("ask:") ? b.dataset.fk.slice(4) : "";
+    let text;
+    if (uid) {
+      const it = (hubPinned && hubPinned.uid === uid ? hubPinned.it : null) || (HV ? HV.items.find((x) => x.uid === uid) : null) || {};
+      const who = it.person_name || it.source_name || it.source || "";
+      text = `[Atlas 资料库 · uid ${uid}] ${[who, hubTime(it.published_at)].filter(Boolean).join(" · ")}${it.title ? "：" + cut(it.title, 80) : ""} `;
+    } else {
+      const f = location.hash.replace(/^#/, "");
+      text = `[Atlas 资料库 · 当前筛选 ${f || "v=library"}${HV && typeof HV.total === "number" ? `，${fmt(HV.total)} 条` : ""}] `;
+    }
+    window.parent.postMessage({ type: "atlas.cite", ref: { kind: "library", id: uid || "view", title: text, hash: location.hash }, text }, "*");
+    const label = b.querySelector("span") || b, was = label.textContent;
+    label.textContent = "已放进对话输入框"; setTimeout(() => { label.textContent = was; }, 2200);
   }
   // 「问助理」 on a row: hand that item over and open the panel
   function asAttach(uid) {
@@ -2256,6 +2277,7 @@
       else if (act === "hub-who") { hubWho.delete(b.dataset.id); render(true); }
       else if (act === "assist") asOpen(!AS.open);
       else if (act === "as-attach") asAttach(b.dataset.fk.slice(4));
+      else if (act === "ask-dsh") askDsh(b);
       else if (act === "facets") { facetsOpen = !facetsOpen; b.setAttribute("aria-expanded", String(facetsOpen)); const lib = b.closest(".lib"); if (lib) lib.classList.toggle("f-open", facetsOpen); }
       else if (act === "mclose" && st) { st.sel = null; st.pick = null; st.anchor = null; pickCard(null); mapApi.home(); mapApi.draw(); updateMapChrome(); }
       else if (act === "mrow" && st) { const oi = +b.dataset.oi; st.sel = st.sel === oi ? null : oi; st.pick = null; st.anchor = null; pickCard(st.sel !== null ? { h: { oi } } : null, true); mapApi.home(); mapApi.draw(); updateMapChrome(); }

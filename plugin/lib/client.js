@@ -56,7 +56,7 @@ window.__ModuleLoader__.load({
 			// in a frame the page asks nothing of its own accord; with a library address configured it reads the whole
 			// store on this machine instead of the rows the agent read (the host checked that it is a loopback address)
 			const lib = store.snap && (store.snap.libraryPath || store.snap.libraryHub);
-			return APP_URL + "?embed=1&v=" + version + (lib ? "&hub=" + encodeURIComponent(lib) : "") + hash;
+			return APP_URL + "?embed=1&agent=dsh&v=" + version + (lib ? "&hub=" + encodeURIComponent(lib) : "") + hash;
 		}
 		function lastAddress() {
 			const v = store.snap.view;

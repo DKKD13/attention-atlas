@@ -7,6 +7,7 @@
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { describeAddress, library, listSignals, overview, signal, topic } from './data.js'
 import { LAYOUTS } from './hub.js'
+import { libraryTools } from './library.js'
 import { DEFAULT_MODEL, LAYER_NAMES, MAIN_LINE, MODELS, SCALE, beijing, minutesSince, missingLayers, snapshotDay } from './runner.js'
 
 const STRING_OUT = {
@@ -42,7 +43,7 @@ export function cssVariables(css) {
   return out
 }
 
-export function createTools({ defineTool, data, hub, runner, webDir, overlayFile, panelCssFile }) {
+export function createTools({ defineTool, data, hub, runner, webDir, overlayFile, panelCssFile, fetchImpl }) {
   const model = () => data.get()
   const tools = []
   // every call is noted in the hub, so the panel's state route can show what the agent did (QA reads it as evidence)
@@ -239,6 +240,9 @@ export function createTools({ defineTool, data, hub, runner, webDir, overlayFile
       }
     },
   })
+
+  // the whole researcher hub, only when this machine has one (libraryHub)
+  if (hub.libraryHub) for (const def of libraryTools({ hub, fetchImpl })) add(def)
 
   return tools
 }
