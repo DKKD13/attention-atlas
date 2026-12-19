@@ -29,3 +29,14 @@
 | FDA 上级总览页 | https://www.fda.gov/medical-devices/digital-health-center-excellence/super-intelligence-enabled-medical-devices | 引自同日 si-renaming-federal-counts 终审时的打开记录 | 已授权逾 1,700 个、截至 2026 年 9 月；内容现行 2026-12-09 |
 | FDA 术语表 | https://www.fda.gov/science-research/artificial-intelligence-and-medical-products/fda-digital-health-and-artificial-intelligence-glossary-educational-resource | 同上 | 内容现行 2024-09-26；词条 Artificial Intelligence (AI)／AI System／Generative AI 等，无 SI 词条 |
 | FDA 执行页 | https://www.fda.gov/science-research/fda-and-super-intelligence/fdas-use-super-intelligence-and-si-under-executive-order-14434 | 首版已开 | 「creates no new requirements for sponsors, applicants, manufacturers, or others who submit information to FDA」 |
+
+## 第二轮终审（2026-12-20，Claude）
+
+| 来源 | 地址 | 本轮怎么核的 | 取到什么 |
+|---|---|---|---|
+| FDA SSED 模板（Doc ID 04379.02.04） | https://fda.gov/media/113810/download | 我打开（存档副本，无修订日期） | SSED 自称「an FDA document intended to present a reasoned, objective, and balanced summary」；该文件里没有「The FDA develops the publicly-releasable SSED」那句 |
+| FDA PMA Application Contents 页 §814.44 Where is it Located 末段 | — | 复核核到，我未自开 | 「The FDA develops the publicly-releasable SSED. The PMA applicant is not responsible for completing or submitting this document.」 |
+| 清单页「not a comprehensive resource」与「This list will continue…」段 | — | 前一句我上一轮已核；后一段复核核到 | 摘要未公开的器械会在以后更新补入 |
+| Loganathan 等期刊版（2026-02-27 上线） | — | 复核核到，我未自开 | 「six trained reviewers independently abstracted and verified entries」；Methods 截止 2025-05-31 vs Results December 2024 |
+| Mehta 等，npj Digital Medicine 8（2025-11-17） | https://www.gsb.stanford.edu/index%2Ephp/faculty-research/publications/evaluating-transparency-ai/ml-model-characteristics-fda-reviewed | 我打开（摘要页） | 1,012 份 SSED（1970 至 2024-12）；ACTR 17 类，平均 3.3；2021 GMLP 后 +0.88（0.54–1.23）；过半未报性能指标；页面未列 17 类名目 |
+| CMS CY2027 OPPS 最终规则 2026-22739 印刷 70632 页 0220U 段 | Mac 本机文件（见 medicare-pays-for-algorithms 的证据目录，sha256 59c73753…） | 已在 fb831d9 核过 | 「The descriptor cites 'image analysis with artificial intelligence,'…」 |
