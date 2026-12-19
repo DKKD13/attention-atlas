@@ -13,6 +13,8 @@
 - 2026（表内裁决 2026-02-05 至 2026-07-28） · https://legaldesire.com/ai-hallucination-sanctions-2026-table/ · 「13 件」是另一种单位 · "13 notable rulings we verified against court orders or major legal press" / 入选三条标准：2026 年的决定、具名法院与案号、结果写在命令里；排除 "warnings with no penalty" / "It is a selection, not a complete list." / 该库记录决定 "whether or not it imposed a penalty"，并称其当时为 2,262 条
 - 标注更新于 2026 年 10 月 · https://www.aiforlawyersacademy.com/ai-hallucination-cases/ · 标题与正文主体不一致 · 问答称该库 "tracked roughly 1,490 decisions worldwide by May 2026"，描述为 "a party relied on AI-hallucinated content and the court responded"（用「一方」），而标题与表头写的是律师；全页未提自诉当事人
 
+- 该库官方 CSV（本轮在另一台机器上只读解析，未在本机打开） · https://www.damiencharlotin.com/hallucinations/hallucinations/download.csv · Party 字段是多标签 · 列名为复数「Party(ies)」；2,441 行中 12 行带两个标签（如 "Lawyer; Pro Se Litigant"、"Judge; Lawyer"），12 行为空；原样取值频数 Pro Se Litigant 1,374、Lawyer 980、Judge 35、Expert 19、"Judge; Lawyer" 3、"Governement Lawyer" 3、Prosecutor 3、"Lawyer; Pro Se Litigant" 2、"Lawyer; Judge" 2、"Paralegal; Lawyer" 2、"Judge; Prosecutor" 1
+
 ## 打不开或未打开
 
 - 该库页面的原始 HTML 与图表背后的数据层：这台机器连不上 www.damiencharlotin.com（curl 被网络策略拒绝，HTTP 403），只能通过抓取服务读到渲染后的文本，所以「带金钱处罚的记录有多少」本轮未检验。
