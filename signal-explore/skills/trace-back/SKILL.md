@@ -84,3 +84,6 @@ ai-act-postponement 那一题：附件三 2027-12-02 和附件一 2028-08-02 这
 
 ### 法定披露要记物理页码和印刷页码两个，并从表头原文确认主体
 china-compute-occupancy 终审那一轮：3.33% 在华升股份问询回复的物理第 90 页、印刷页码 6-1-89；4.39% 在首都在线回复的物理第 68 页、印刷 1-67。更重要的是主体——表头原文写的是「标的司发自建智算中心的基本情况」，这批机柜属于**拟收购标的**，不是上市公司自有的在营项目。我上一版把它写成了「某上市公司一个已建成项目」。做法：引法定披露时固定记三样：物理页码、印刷页码、表头原文里的主体名；资产归属错了，整段推论的对象就换了人。
+
+### 费率与合同条款要从费率表／命令原文读，不从裁决报道读
+large-load-tariffs 终审那一轮：我从报道里读来的「按订购容量至少 85% 付费、最长 12 年」，三处都不准。费率表原文是 "85% of the customer's highest previously established monthly billing demand during the past 11 months"，再以合同容量的 85% 封顶，而且是**需量（千瓦）不是电量**；年限是 "The initial term of the contract will equal the load ramp period (no greater than four years) plus eight years."，四年爬坡对应十二年总期，我却又加了四年；还有报道完全没有的一条——"the contract term will begin on the actual date of energization."。另一州的最低收费也不是一个数，而是配电 85%／输电 85%／发电 60% 三档。做法：条款类事实的优先顺序固定为**费率表／命令原文 > 监管机构公告 > 本地报道**；报道几乎必然把分档压成一个百分比、把年限相加、丢掉起算日。
