@@ -15,13 +15,18 @@
 | 2026-11-06 | 2026-12-19 | https://www.reedsmith.com/our-insights/blogs/health-industry-washington-watch/102o8ks/cms-finalizes-interim-payment-policy-for-software-as-a-medical-service-in-hospita/ | CMS 对分类取舍的理由；表格编号；O1 | 转述：定义为通过算法分析支持临床决策的软件技术（不含 AI 字样）；独立算法分析属第 1861(s)(3) 条「其他诊断检测」；SaMS 名称用于区分临床算法与一般云工具；非实验室类须有 FDA 上市许可；清单在门诊规则 Table 85 与医师费用表 Table A-D8；O1 "provides separate payment for SaMS without multiple procedure discounting" |
 | 2026-01-27 | 2026-12-19 | https://www.bcbstx.com/provider/education/education/news/2026/1-15-2026--see-updates-to-our-fee-schedules | 只作路线：BCBSTX 费率更新公告 | 转述：2026-05-01 起调整专业与辅助服务最高允许费率；页面不直接链到费率变更表 |
 
+## Mac 本机文件（reviews/evidence/medicare-pays-for-algorithms-20261220/，Mac 自己打开核过；取得时间只留到日期 2026-12-20，HTTP 状态未留）
+
+| 文件 | 字节 / sha256 | 用来证明什么 | 原文关键一句（逐字；转述另标） |
+|---|---|---|---|
+| govinfo FR-2026-11-06/2026-22739.pdf（门诊规则正文） | sha256 59c73753… | 刊宪日 11-06；14 个代码的法定清单与 APC 归属 | Table 85 表题 "TABLE 85: FINAL NEW TECHNOLOGY APC AND SI ASSIGNMENTS FOR SAMS ANALYSES PERFORMED ON LABORATORY TESTS FOR CY 2027"；转述：14 行，9 个进 APC 1509（$701–$800），0510U→1506，81417→1505，81427→1522，全部 SI 为 O1；物理页＝印刷页−70283；图片表格，按渲染图逐行读 |
+| BCBSTX 专业服务费率变更表 v22 | 266,933 字节，sha256 819e8434… | 商业支付方同码费率只到「2024 年、14 个里 4 个」 | 封面 "2024 Reimbursement Changes/Updates"；"This schedule is not a guaranty of payment."；页脚 "Page 40 of 44"；转述：Post Date 全为 5/16/2024；0376U、0220U、0414U、0418U 出现，其后均为 $706.25；其余 10 个码未出现 |
+
 ## 复核核到、我未自开
 
 - 两份规则正文写了 AI（规则正文与代码说明）。
-- 门诊规则 Table 85 印刷 70634–70635（物理 351–352）、14 个代码在印刷 70636（物理 353）。
 - 门诊规则首面表头 2026-11-06、医师费用表 2026-11-09；两份 DATES 均为 2027-01-01。
 - 协会医师费用表摘要第 8 页 SaMS Laboratory Analyses 小标题下 CMS 的逐项取舍。
-- BCBSTX 专业服务费率变更表 v22 印刷第 40 页、PDF 第 44 页的同码费率。
 
 ## 终审撤回
 
@@ -35,4 +40,4 @@
 ## 打不开
 
 - federalregister.gov（本会话网络策略拒绝），两份规则正文与表格。
-- BCBSTX 费率变更表 v22（检索结果里只有门诊与 ASC 的变更表，没有该文件的直接链接）。
+- BCBSTX 费率变更表 v22（检索结果里没有该文件的直接链接；改由 Mac 取回）。
