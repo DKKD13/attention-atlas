@@ -1,23 +1,24 @@
 # 来源台账
 
-分三段：本轮打开过、未重开、打不开。
+分三段：本轮打开过、复核核到我未自开、打不开。带英文引号的是逐字，其余是转述。打开日按北京时间记；括号里是取到的存档副本日期（UTC）。
 
 ## 本轮打开过
 
-| 日期 | 链接 | 用来证明什么 | 原文关键一句（逐字） |
-|---|---|---|---|
-| 报送 2026-11-12（期间至 2026-09-30） | https://www.sec.gov/Archives/edgar/data/1769628/000176962826000465/crwv-20260930.htm | 集中度只有字母且字母会换人；RPO 结构；可取消重分类 | 字母客户 "may represent different customers than those reported in a previous period."；本季 A 24%（上年同期 67%）、B 30%；前九个月 A 33%（上年 70%）、B 26%；应收账款 A 18% / B 33% / C 12% / D 14%；未履约 RPO 1,323 亿美元，36% 落在 "initial 24 months ending September 30, 2028"，38% 在第 25–48 个月，余额在第 49–86 个月；递延收入 100 亿美元；约 19 亿美元期初递延收入重分类为客户负债 "as contracts became cancellable during the quarter"；43% 权益的合资企业，前九个月权益法亏损 7,700 万美元，担保至多 9,500 万美元、租赁预付 4,800 万美元；单季收入 36.61 亿美元、前九个月 83.14 亿美元 |
-| 报送 2026-12-09（期间至 2026-10-25） | https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/nvda-20261025.htm | 卖方同时是投资人与担保人；只给应收账款集中度 | 非上市股权证券 616.5 亿美元，"primarily in privately held companies"；"non-marketable securities in infrastructure financiers" 39 亿美元按权益法；某笔 "had an estimated unrealized gain of $12.7 billion"；"We provide credit support guarantees of certain third parties' payment obligations"；担保覆盖 "land, power, shell, and data center infrastructure financing arrangements"，部分 "include fees payable to us"；"neocloud partners' data center leases"；某上市公司认股权证衍生资产 5.01 亿美元（未点名发行方）；与 Poolside, Inc. 和 Groq, Inc. 的非独家许可协议分别计提 29 亿与 10 亿美元；"Two direct customers accounted for 18% and 17% of our accounts receivable balance as of October 25, 2026." |
-| 2026-12-14 | https://investor.oracle.com/investor-news/news-details/2026/Oracle-announces-Strong-Q2-Results-beating-revenue-guidance-by-nearly-1-billion | RPO 总额；不给任何客户占比 | 收入 221 亿美元（+38%）；RPO 6,380 亿美元，同比增加 1,150 亿美元；点名谷歌与 Meta 合计 420 亿美元新云基础设施合同，另有 "several other customers"；**无任何客户在 RPO 中的占比** |
-| 现行版本 | https://www.ecfr.gov/current/title-17/chapter-II/part-210/subject-group-ECFR4bd1dca2e2d0f5e/section-210.4-08 | 归属层是结构性空白的直接依据 | (k)(1) 关联方交易金额 **"should be shown on the face"** of 资产负债表／综合收益表／现金流量表——用的是 should 不是 must；**该条本身不给「关联方」的定义**；(k)(2) 另要求分别列报时披露关联方交易产生的公司间损益及其影响 |
+| 文件日期 | 打开日 | 链接 | 用来证明什么 | 原句与定位 |
+|---|---|---|---|---|
+| 报送 2026-11-12，期间至 2026-09-30 | 初稿 12-19、终审 12-20（存档 2026-11-13） | https://www.sec.gov/Archives/edgar/data/1769628/000176962826000465/crwv-20260930.htm | 集中度字母、RPO、可取消改列 | 附注 2 Significant Customers："The customer references of A through D may represent different customers than those reported in a previous period."；附注 2 合同余额：约 19 亿美元期初递延收入改列为其他流动负债中的客户负债，因合同本季变为可取消（转述），未给对 RPO 的影响；附注 2 RPO 1,323 亿美元，36%／38%／其余至第 86 个月（转述）；附注 3 持股 43% 合资企业（转述）；资产负债表其他流动负债 20.15 亿美元 |
+| 报送 2026-12-09，期间至 2026-10-25 | 初稿 12-19、终审 12-20（存档 2026-12-18） | https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/nvda-20261025.htm | 投资、担保、许可安排余额 | 附注 6：非上市股权期末余额 61,650 百万美元，资产负债表 65,528 百万；39 亿美元 infrastructure financiers 权益法（转述）；"In November 2026" 开头的一句，"had an estimated unrealized gain of $12.7 billion"；附注 7 脚注 (1) "Balances of $1.0 billion and $2.9 billion related to the non-exclusive license agreements"（Groq、Poolside），列应计购买对价，另有 10 亿 Poolside 长期对价；附注 7 应收账款两家直接客户 18% 与 17%；附注 8 担保 "to support land, power, shell, and data center infrastructure financing arrangements"，信用衍生资产 4.5 亿美元。WebFetch 文本到附注 10 开头截断 |
+| 2026-12-14 | 初稿 12-19、终审 12-20（存档 2026-12-19） | https://investor.oracle.com/investor-news/news-details/2026/Oracle-announces-Strong-Q2-Results-beating-revenue-guidance-by-nearly-1-billion | RPO 总额；420 亿美元的对方 | "Remaining Performance Obligations, or RPO, ended the quarter at $638 billion, up $115 billion year-over-year."；"new Cloud Infrastructure contracts totaling $42 billion were signed with Google, Meta and several other customers" |
+| 期间至 2026-11-30 | 终审 12-20（存档 2026-12-16） | https://www.sec.gov/Archives/edgar/data/0001341439/000119312526497485/orcl-20261130.htm | 10-Q 附注口径 | "Remaining performance obligations were $ 638 billion as of November 30, 2026."；约 15% 未来 12 个月、39% 第 13–36 个月（转述）；非上市投资大部分为对 TikTok USDS Joint Venture LLC 的投资，权益法，持股 15%（转述）；读到部分无客户集中度、无 420 亿美元对方；后段截断 |
+| 现行 | 初稿 12-19、终审 12-20 | https://www.ecfr.gov/current/title-17/chapter-II/part-210/subject-group-ECFR4bd1dca2e2d0f5e/section-210.4-08 | should 管列报位置 | 总括句 "If applicable to the person for which the financial statements are filed, the following shall be set forth"（后文：报表正面或附注）；(k)(1) "Amounts of related party transactions should be stated on the face of the balance sheet, statement of comprehensive income"（后文含现金流量表）。初稿误引为 "should be shown on the face" |
+| 现行 | 终审 12-20 | https://viewpoint.pwc.com/dt/us/en/pwc/accounting_guides/financial_statement_/financial_statement___18_US/chapter_26_related_p_US/262_scope_and_releva_US.html | 权益法被投资方属关联方 | ASC 850-10-20 关联方定义第二项起首 "Entities for which investments in their equity securities would be required, absent the election of the fair value option"（后文：按权益法核算） |
 
-## 未重开
+## 复核核到、我未自开
 
-- NVIDIA 10-Q 的收入集中度：本轮分三段（0–10 万、6 万–12 万、10 万–12 万字符）读过全文，只找到应收账款集中度，未找到收入集中度与 "related party" 披露段落；每段都有截断提示，故正文写「本轮未找到」而非「不存在」。
-- 关联方的定义条款（Rule 1-02(u) 等）：本轮未打开，所以「少数股权通常不构成关联方」是推理不是引证。
-- Oracle 的 10-Q 附注（本轮用的是业绩新闻稿）。
-- 三家的年报与审计报告、SEC 问询函档案（UPLOAD / CORRESP）。
+- NVIDIA 10-Q 附注 10（印刷第 19–20 页）担保分项中的 SB Energy：WebFetch 文本在附注 10 开头截断。
+- NVIDIA 10-Q 附注 13（印刷第 25 页）收入集中度与关联方段落：同上。
+- FASB 2025-12-01 备忘录对现行指引的综述 "meet the definition of a related party"：本轮检索 storage.fasb.org 未找到该份。
 
 ## 打不开
 
-- data.sec.gov 与 sec.gov/cgi-bin/browse-edgar（容器策略 403 / robots_disallowed）；改用 efts.sec.gov 全文检索与 www.sec.gov/Archives 直链，两者均可读。
+- www.sec.gov 用 curl 直连被容器策略拒（403）；WebFetch 可读存档副本，但只到约 12 万字符。data.sec.gov 与 cgi-bin/browse-edgar 同样不可用。
