@@ -48,3 +48,10 @@ for slug in sorted(os.listdir(REP)):
             seen.add(x)
             print("   - " + x)
 print("\n%d / %d 份有待看的地方" % (bad, len(os.listdir(REP))))
+
+missing = [d for d in sorted(os.listdir(REP))
+           if os.path.isdir(os.path.join(REP, d))
+           and not os.path.exists(os.path.join(REP, d, "sources.md"))]
+if missing:
+    print("%d / %d 份缺 sources.md（GOAL 要求每份报告都有）：%s"
+          % (len(missing), len(os.listdir(REP)), ", ".join(missing)))
