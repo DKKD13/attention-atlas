@@ -731,7 +731,12 @@
     Object.entries(params || {}).forEach(([k, v]) => { if (v !== "" && v !== null && v !== undefined) q.set(k, String(v)); });
     const qs = q.toString(), url = `${HUB.base}/api/${path}${qs ? "?" + qs : ""}`, hit = hubMemo.get(url);
     if (hit && Date.now() - hit.at < 60000) return hit.p;  // the hub takes in new material every few minutes
-    const p = fetch(url).then((r) => { if (!r.ok) throw new Error("hub " + r.status); return r.json(); });
+    // 400 means the address carries a value the store does not know; it answers with a sentence worth showing
+    const p = fetch(url).then(async (r) => {
+      if (r.ok) return r.json();
+      const said = r.status === 400 ? await r.json().then((x) => x && x.error, () => "") : "";
+      const e = new Error("hub " + r.status); e.said = said || ""; throw e;
+    });
     hubMemo.set(url, { at: Date.now(), p });
     p.catch(() => hubMemo.delete(url));
     if (hubMemo.size > 80) hubMemo.delete(hubMemo.keys().next().value);
@@ -904,7 +909,7 @@
     const seq = ++hubSeq, fkey = hubFKey(st), lq = hubListQuery(st), page = (limit, offset) => hubGet("items", Object.assign({ limit, offset: offset || "", snippet: 600 }, lq));
     const have = () => (HV && !HV.error ? HV : { key: null, total: 0, items: [], fkey: null, facets: null, error: false });
     let dead = false;
-    const fail = () => { if (seq !== hubSeq || dead) return; dead = true; HV = { key, total: 0, items: [], fkey, facets: null, error: true }; hubPaint(); };
+    const fail = (e) => { if (seq !== hubSeq || dead) return; dead = true; HV = { key, total: 0, items: [], fkey, facets: null, error: true, said: (e && e.said) || "" }; hubPaint(); };
     hubAsk = key;
     page(Math.min(st.shown, 200)).then(async (first) => {
       const items = first.items.slice();
@@ -1014,7 +1019,10 @@
       <p class="note">${facts}${s.access ? `获取方式：${esc(s.access)}。` : ""}</p></section>`;
   }
   function hubParts(st, v) {
-    if (v.error) return { facets: "", facets2: "", head: "", chips: "", pin: "", n: "读不到", nPicked: 0, list: `<div class="empty"><b>读不到本机资料库</b>资料库服务没有回应。确认它还在运行，再刷新页面。<p class="acts"><button type="button" class="btn" data-act="hub-off">先看 agent 读过的 ${fmt(LIB_TOTAL)} 条</button></p></div>` };
+    if (v.error) return { facets: "", facets2: "", head: "", chips: "", pin: "", n: "读不到", nPicked: 0,
+      list: v.said
+        ? `<div class="empty"><b>这个地址里有资料库不认识的值</b>${esc(v.said)}<p class="acts"><a class="btn" href="${hashFor("people", null, {})}">回到资料库</a></p></div>`
+        : `<div class="empty"><b>读不到本机资料库</b>资料库服务没有回应。确认它还在运行，再刷新页面。<p class="acts"><button type="button" class="btn" data-act="hub-off">先看 agent 读过的 ${fmt(LIB_TOTAL)} 条</button></p></div>` };
     const words = st.text.toLowerCase().split(/\s+/).filter(Boolean);
     const toggle = (k, val) => { const cur = st.sel[k]; return hubHref({ [k]: (cur.includes(val) ? cur.filter((x) => x !== val) : [...cur, val]).join(",") }); };
     const FA = v.facets || {};
