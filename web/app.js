@@ -739,21 +739,29 @@
   }
   function hubStart() {
     if (HUB.base === null) return;
-    let over = false;
-    const done = () => { if (over) return; over = true; HUB.wait = false; if (HUB.on) hubSwitcher(); renderChrome(); if (S.v === "people") render(true); };
-    setTimeout(done, 6000);  // a hub that does not answer leaves the page as it is without one
+    // The page waits 6 s, then goes on with the agent's rows. A hub that answers after that (one that has just been
+    // started is busy importing) still switches the library over, and the page says so.
+    let shown = false;
+    const show = (on) => {
+      if (shown && !on) return;
+      const late = shown;
+      shown = true; HUB.wait = false;
+      if (on) { HUB.on = true; hubSwitcher(); }
+      renderChrome();
+      if (S.v === "people") render(true);
+      if (on && late) toast("读到这台电脑上的资料库了，资料库改为显示它的全部内容。");
+    };
+    setTimeout(() => show(false), 6000);
     fetch(`${HUB.base}/api/meta`).then((r) => (r.ok ? r.json() : null)).then((m) => {
-      if (!m || m.atlas !== true) return done();
+      if (!m || m.atlas !== true) return show(false);
       // the names behind the ids: people and sources are few, and every page of the library needs them
       return Promise.all([hubGet("people", { sort: "items" }), hubGet("sources", { sort: "layer" })]).then(([people, sources]) => {
-        if (over) return;
         HUB.meta = m; HUB.people = people; HUB.sources = sources;
         people.forEach((p) => [p.id, p.name, p.name_zh].filter(Boolean).forEach((n) => HUB.personBy.set(normName(n), p)));
         sources.forEach((s) => [s.id, s.name, ...(s.aliases || [])].filter(Boolean).forEach((n) => HUB.sourceBy.set(String(n).toLowerCase(), s)));
-        HUB.on = true;
-        done();
+        show(true);
       });
-    }).catch(done);
+    }).catch(() => show(false));
   }
   // the search panel (⌘K) also finds the people and the sources that only the hub knows
   function hubSwitcher() {
