@@ -103,3 +103,6 @@ china-compute-occupancy 终审那一轮：华升股份披露拟收购标的海�
 
 ### 第二家用的词不一样，就不是同一件事的第二次测量
 ai-licensing-revenue-rolloff 那一题：Informa 半年报写的是 "a significant non-recurring data contract" 和 "the absence of any new, non-recurring data contracts in the period"，**从头到尾没有把它称作 AI 合同**。把它算成「第二家 AI 授权收入回落」，那个 AI 标签是我加的，不是它给的。做法：核第二家时，先把它自己用的名词抄下来和第一家对照；名词不同就只能给线索，并在报告里写明标签是谁加的。
+
+### 两份材料里出现同一个具体条文数值，默认判为扩散
+companion-chatbot-crisis-duty 那一题：纽约和加州的陪伴类 AI 法条里，提醒间隔都是「每三小时」。两套立法程序各自算出同一个整数间隔，比后一部参照前一部要不简约得多。做法：看到两份材料里有同一个具体数值（间隔、门槛、比例、年限），默认判为条文扩散，除非其中一方说明了它是怎么选出这个数的；扩散不能当作第二次独立确认，信号日要换观测对象。
