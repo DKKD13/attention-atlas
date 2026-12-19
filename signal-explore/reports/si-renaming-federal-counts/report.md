@@ -29,12 +29,12 @@ key_numbers:
 ## 判断路线
 
 ### 起点 | 一个改名，和一个靠名字建起来的清单
-2026-09-29 的第 14434 号行政令（联邦公报第 91 卷第 190 期第 63129 页）要求行政分支改用 Super Intelligence 和 SI。单看是一次措辞调整，不值得写一份报告。
+2026-09-29 的[第 14434 号行政令](https://www.govinfo.gov/content/pkg/DCPD-202600656/pdf/DCPD-202600656.pdf)（联邦公报第 91 卷第 190 期第 63129 页）要求行政分支改用 Super Intelligence 和 SI。单看是一次措辞调整，不值得写一份报告。
 
-值得写的是它碰上了什么：**食药局那份被反复引用的「AI 医疗器械清单」，筛选方式本身就是关键词匹配。**
+值得写的是它碰上了什么：**食药局那份被反复引用的[「AI 医疗器械清单」](https://www.fda.gov/medical-devices/software-medical-device-samd/artificial-intelligence-enabled-medical-devices)，筛选方式本身就是关键词匹配。**
 
 ### 核对一 | 行政令到底要求了什么
-一手取自总统文件汇编（govinfo），逐字核到的片段：
+一手取自[总统文件汇编（govinfo）](https://www.govinfo.gov/content/pkg/DCPD-202600656/pdf/DCPD-202600656.pdf)，逐字核到的片段：
 
 - 第 1 节：「the executive branch shall use the terms "Super Intelligence" and "SI" in place of "Artificial Intelligence" and "AI"」；
 - 第 2(a) 节把范围列为各机构的公文往来、公开沟通、网站、报告、政策文件；
@@ -45,14 +45,14 @@ key_numbers:
 > 所以结论很清楚：**这是改名，范围没动。** 真正可能动定义的是第 3(b) 节那份修法建议，而那还没有产出。
 
 ### 核对二 | 两个机构已经在执行，而且方式不同
-**食药局**有一页专门讲这件事（内容现行日期 2026-11-16）：行政令「creates no new requirements for sponsors, applicants, manufacturers, or others who submit information to FDA」，包括既有名称、商品名和标签；既有指南、规章、联邦公报通告「stay in effect as written」，只在各自下一次实质修订时统一术语，网页按常规维护周期更新，表单、提交模板和数据库也按正常维护周期更新；凡法律法规用了 artificial intelligence 或 AI 的，照引不改。自 **2026-11-16** 起，新发布的公开材料使用新术语。
+**食药局**有[一页专门讲这件事](https://www.fda.gov/science-research/fda-and-super-intelligence/fdas-use-super-intelligence-and-si-under-executive-order-14434)（内容现行日期 2026-11-16）：行政令「creates no new requirements for sponsors, applicants, manufacturers, or others who submit information to FDA」，包括既有名称、商品名和标签；既有指南、规章、联邦公报通告「stay in effect as written」，只在各自下一次实质修订时统一术语，网页按常规维护周期更新，表单、提交模板和数据库也按正常维护周期更新；凡法律法规用了 artificial intelligence 或 AI 的，照引不改。自 **2026-11-16** 起，新发布的公开材料使用新术语。
 
-**国家标准与技术研究院**的做法更直接：2026-12-17 的联邦公报文件（第 91 卷第 241 期第 83234 页起，一份关于深度伪造取证的征求意见稿）在摘要里写「(NOTE: See executive order 14434)」，脚注引原文「shall use the terms 'Super Intelligence' and 'SI' in place of 'Artificial Intelligence' and 'AI'」。
+**国家标准与技术研究院**的做法更直接：2026-12-17 的[联邦公报文件](https://www.govinfo.gov/content/pkg/FR-2026-12-17/pdf/2026-25733.pdf)（第 91 卷第 241 期第 83234 页起，一份关于深度伪造取证的征求意见稿）在摘要里写「(NOTE: See executive order 14434)」，脚注引原文「shall use the terms 'Super Intelligence' and 'SI' in place of 'Artificial Intelligence' and 'AI'」。
 
 这是两种不同的落地方式：一家出解释页加维护周期，一家在每份文件里加脚注。
 
 ### 要害 | 清单的筛选标准和被检索的文本来自两个口径
-食药局那份器械清单页（最近修改 2026-12-09）自述的筛选方式是：主要依据授权摘要文件和/或器械分类中出现的 **SI 相关术语**，术语取自食药局自己的数字健康与人工智能术语表。页面同时写明：
+[食药局那份器械清单页](https://www.fda.gov/medical-devices/software-medical-device-samd/artificial-intelligence-enabled-medical-devices)（最近修改 2026-12-09）自述的筛选方式是：主要依据授权摘要文件和/或器械分类中出现的 **SI 相关术语**，术语取自食药局自己的数字健康与人工智能术语表。页面同时写明：
 
 > 「The list is not a comprehensive resource of SI-enabled medical devices.」
 > 「The devices in this list have met the FDA's applicable premarket requirements.」
@@ -70,7 +70,7 @@ key_numbers:
 但要说清楚：**本轮没有任何证据表明这已经造成漏收。** 食药局那页写的是「SI-related terms」而不是「the term SI」，术语表里很可能仍保留 AI 这个词；而且页面也说过渡期两种说法都会出现。所以这一层写**待检验**，并给出可观察的检验方法（见「接下来看什么」）。
 
 ### 核对三 | 官方不给总数
-这一题最容易被略过的一点：**食药局自己的清单页上没有总数。** 流传的器械数有好几个版本，彼此相差数倍——但本轮我没有打开其中任何一页，只在检索结果标题层面见到，所以这里不引具体数值，只写「相差数倍」这个事实状态。
+这一题最容易被略过的一点：**[食药局自己的清单页](https://www.fda.gov/medical-devices/software-medical-device-samd/artificial-intelligence-enabled-medical-devices)上没有总数。** 流传的器械数有好几个版本，彼此相差数倍——但本轮我没有打开其中任何一页，只在检索结果标题层面见到，所以这里不引具体数值，只写「相差数倍」这个事实状态。
 
 页面自述不是穷尽清单，又没有总数，那么任何「美国已批准 X 个 AI 医疗器械」的说法，都是第三方自己数出来的，口径各不相同。这一层写**空白**，而且是结构性的：发布方明确拒绝把它当成一个计数。
 
@@ -84,7 +84,7 @@ cap: 前两道已确定，后三道分别是「还没发生」「有机制无证
 ```
 
 ### 定信号日 | 2026-12-17
-第一次公开执行是食药局的 2026-11-16。**第二个独立机构按自己的方式把它落进正式出版物，是国家标准与技术研究院 2026-12-17 的那份联邦公报文件。** 两家属于不同部门、落地方式不同，这构成第二次独立确认，所以信号日取 12-17，而不是行政令的签署日。
+第一次公开执行是食药局的 2026-11-16。**第二个独立机构按自己的方式把它落进正式出版物，是国家标准与技术研究院 2026-12-17 的[那份联邦公报文件](https://www.govinfo.gov/content/pkg/FR-2026-12-17/pdf/2026-25733.pdf)。** 两家属于不同部门、落地方式不同，这构成第二次独立确认，所以信号日取 12-17，而不是行政令的签署日。
 
 ### 共识 | 本轮不指认任何人
 按 consensus-gap 的规矩，要说这条腿成立，必须指名一个群体和一句被误读的原句。**本轮我没有打开任何一篇被指认的材料**（第三方的器械计数页都只在标题层面见过），所以不指认。替代解释也很直白：这次改名 11-16 才开始执行，12-09 才落到那份清单页上，时间太短。
@@ -126,11 +126,11 @@ cap: 三类材料的改名时点不同，而靠关键词把第三类筛进清单
 
 | 来源 | 方法 | 利益关系 | 日期 | 证明了什么 | 分量 |
 |---|---|---|---|---|---|
-| 总统文件汇编（govinfo，本轮开过 PDF） | 官方出版 | — | 2026-09-29 | 行政令条文 | 高 |
-| 食药局专页（本轮开过原文） | 机构自述执行方式 | 执行机关 | 2026-11-16 | 第一个机构的落地方式与例外 | 高 |
-| 食药局器械清单页（本轮开过原文） | 机构自述筛选方式 | 同上（**与上一行同源**） | 2026-12-09 | 清单是关键词建的、不给总数、不是穷尽清单 | 高，但与上一行同源 |
-| 联邦公报 2026-25733（govinfo，本轮开过 PDF） | 官方出版 | 另一个部门 | 2026-12-17 | 第二个机构的落地 | 高 |
-| 总统文献档案站 | 第三方转录 | 学术档案 | — | 条文（与官方版本交叉核对用） | 中（本轮用它交叉核对，有一句在官方节选里没取到） |
+| [总统文件汇编（govinfo，本轮开过 PDF）](https://www.govinfo.gov/content/pkg/DCPD-202600656/pdf/DCPD-202600656.pdf) | 官方出版 | — | 2026-09-29 | 行政令条文 | 高 |
+| [食药局专页（本轮开过原文）](https://www.fda.gov/science-research/fda-and-super-intelligence/fdas-use-super-intelligence-and-si-under-executive-order-14434) | 机构自述执行方式 | 执行机关 | 2026-11-16 | 第一个机构的落地方式与例外 | 高 |
+| [食药局器械清单页（本轮开过原文）](https://www.fda.gov/medical-devices/software-medical-device-samd/artificial-intelligence-enabled-medical-devices) | 机构自述筛选方式 | 同上（**与上一行同源**） | 2026-12-09 | 清单是关键词建的、不给总数、不是穷尽清单 | 高，但与上一行同源 |
+| [联邦公报 2026-25733（govinfo，本轮开过 PDF）](https://www.govinfo.gov/content/pkg/FR-2026-12-17/pdf/2026-25733.pdf) | 官方出版 | 另一个部门 | 2026-12-17 | 第二个机构的落地 | 高 |
+| [总统文献档案站](https://www.presidency.ucsb.edu/documents/executive-order-14434-inaugurating-the-era-super-intelligence) | 第三方转录 | 学术档案 | — | 条文（与官方版本交叉核对用） | 中（本轮用它交叉核对，有一句在官方节选里没取到） |
 
 缺口：第 3(b) 节那份 60 天修法建议的下落（应在 2026-11-28 前后提交，本轮没有找到）；食药局数字健康与人工智能术语表的当前版本；器械清单页的完整表格（本轮两次取页都在表格结束前被截断）。
 
@@ -179,9 +179,9 @@ cap: 三类材料的改名时点不同，而靠关键词把第三类筛进清单
 
 ## 用到的信息源
 
-- 官方出版：总统文件汇编里的第 14434 号行政令；联邦公报 2026-25733。
-- 机构材料：食药局关于新术语使用的专页；食药局器械清单页。
-- 交叉核对：一家总统文献档案站的条文转录。
+- 官方出版：[总统文件汇编里的第 14434 号行政令](https://www.govinfo.gov/content/pkg/DCPD-202600656/pdf/DCPD-202600656.pdf)；[联邦公报 2026-25733](https://www.govinfo.gov/content/pkg/FR-2026-12-17/pdf/2026-25733.pdf)。
+- 机构材料：[食药局关于新术语使用的专页](https://www.fda.gov/science-research/fda-and-super-intelligence/fdas-use-super-intelligence-and-si-under-executive-order-14434)；[食药局器械清单页](https://www.fda.gov/medical-devices/software-medical-device-samd/artificial-intelligence-enabled-medical-devices)。
+- 交叉核对：[一家总统文献档案站的条文转录](https://www.presidency.ucsb.edu/documents/executive-order-14434-inaugurating-the-era-super-intelligence)。
 
 ## 没用到的
 

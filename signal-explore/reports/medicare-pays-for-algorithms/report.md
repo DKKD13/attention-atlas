@@ -28,19 +28,19 @@ key_numbers:
 ## 判断路线
 
 ### 起点 | 支付方动了，但它说的不是「AI」
-2026-11-04 同日发布的门诊支付系统与医师费用表两份最终规则里，有一组政策是关于「在已有检验数据上做的独立算法分析」的。支付方自己的事实清单写得很克制：
+2026-11-04 同日发布的[门诊支付系统](https://www.cms.gov/newsroom/fact-sheets/calendar-year-2027-hospital-outpatient-prospective-payment-system-opps-ambulatory-surgical-center-0)与[医师费用表](https://www.cms.gov/newsroom/fact-sheets/calendar-year-cy-2027-medicare-physician-fee-schedule-final-rule)两份最终规则里，有一组政策是关于「在已有检验数据上做的独立算法分析」的。支付方[自己的事实清单](https://www.cms.gov/newsroom/fact-sheets/calendar-year-2027-hospital-outpatient-prospective-payment-system-opps-ambulatory-surgical-center-0)写得很克制：
 
 - 把术语从 "Software as a Service (SaaS)" 改为 **"Software as a Medical Service"（SaMS）**；
 - 这类服务过去按临床实验室费用表、作为「临床诊断实验室检测」支付；**自 2027 日历年起改按门诊支付系统支付**，并归类为《社会保障法》第 1861(s)(3) 条下的「其他诊断检测」；
 - 只有「少量」这类代码从实验室费用表转入门诊系统，分配到**与 2026 年实验室费用表费率相对应的新技术 APC**；
 - 这被称为「迈向更广泛支付政策的过渡步骤」。
 
-> 最值得记的一条是否定性的：**这份事实清单里没有出现「artificial intelligence」。** 支付方给这件事起的名字是「软件」和「算法分析」，归的类是「其他诊断检测」。
+> 最值得记的一条是否定性的：**[这份事实清单](https://www.cms.gov/newsroom/fact-sheets/calendar-year-2027-hospital-outpatient-prospective-payment-system-opps-ambulatory-surgical-center-0)里没有出现「artificial intelligence」。** 支付方给这件事起的名字是「软件」和「算法分析」，归的类是「其他诊断检测」。
 >
 > 这和我们之前那一题（联邦把 AI 改叫 SI）是同一类问题的另一面：**按名字去数，数不到；按名字去搜，搜不着。** 要找「医保为 AI 付了多少钱」，入口词从一开始就不是 AI。
 
 ### 核对 | 医师费用表那一侧，定价办法在最终稿被改掉了
-医师协会的摘要写得比事实清单细：
+[医师协会的摘要](https://www.ama-assn.org/system/files/ama-2027-mpfs-final-rule-summary.pdf)写得比事实清单细：
 
 > "In a significant change from the proposed rule, CMS will nationally price these services rather than contractor price them."
 > 做法是用 2027 年门诊系统的费率（由 2026 年实验室费用表费率交叉比对得出）除以医师费用表的转换系数，结果作为该服务的实践费用相对值。
@@ -50,14 +50,14 @@ key_numbers:
 承包商定价和全国定价的差别不是技术细节：前者各地区自己谈，后者一个价格全国生效，并且要计入医师费用表的预算中性——也就是说这笔钱要从同一个池子里挤出来。
 
 ### 核对 | 分类方法本身被当事方反对
-同一份摘要记录了反对意见，而且反对的是**分类依据**：
+[同一份摘要](https://www.ama-assn.org/system/files/ama-2027-mpfs-final-rule-summary.pdf)记录了反对意见，而且反对的是**分类依据**：
 
 > 医师协会 "urged CMS to withdraw the list pending a code-by-code technical review"
 > 理由是 "descriptor-based classification is not reliable"——即按代码说明文字来判断哪些服务属于这一类不可靠；
 > 并认为医师费用表不适合作为这些服务的支付体系。
 > 支付方没有直接回应这一点，"citing instead payment predictability and site-neutral pricing with the OPPS."
 
-> 所以「哪些代码算在内」这一层只能给**待检验**：清单在最终稿里从 10 条改到 14 条，改动的理由是评论意见；而当事方说分类依据本身不可靠，支付方没有正面回应。规则正文的表格（据一家律所的转述分别是门诊规则表 85 与医师费用表附表）本轮我没有打开。
+> 所以「哪些代码算在内」这一层只能给**待检验**：清单在最终稿里从 10 条改到 14 条，改动的理由是评论意见；而当事方说分类依据本身不可靠，支付方没有正面回应。规则正文的表格（据[一家律所的转述](https://www.reedsmith.com/our-insights/blogs/health-industry-washington-watch/102o8ks/cms-finalizes-interim-payment-policy-for-software-as-a-medical-service-in-hospita/)分别是门诊规则表 85 与医师费用表附表）本轮我没有打开。
 
 ### 判独立性 | 这件事只有支付方能记录
 算法分析被支付多少钱、按什么分类支付，只有支付方自己的规则和费率表能产生这个记录。医师协会是评论方，不是第二次测量；律所的提要是转述。
@@ -113,10 +113,10 @@ cap: 实线是本轮核到成立的。注意最后两道都不是技术问题：
 
 | 来源 | 方法 | 利益关系 | 日期 | 证明了什么 | 分量 |
 |---|---|---|---|---|---|
-| 支付方的门诊规则事实清单（**原件**） | 官方说明 | 支付方自己 | 2026-11-04 | 改名、改归类、改支付体系；以及文件里没有「人工智能」 | 高 |
-| 支付方的医师费用表事实清单（**原件**） | 官方说明 | 同上 | 2026-11-04 | 该页没有涉及算法分析的段落 | 高（否定性证据，范围仅限该页） |
-| 医师协会的最终规则摘要（**原件**） | 专业协会逐项摘要 | **反对该政策**，立场明确 | 2026 年 11 月 | 代码数、相对值、全国定价、以及对分类依据的反对 | 高（对自己不利的细节也写了，但它是当事方） |
-| 一家律所的提要 | 二手整理 | 服务于被监管方 | 2026-11-06 | 表格编号与状态指示符这两条补证路线 | 中低（本轮只作路线用） |
+| [支付方的门诊规则事实清单](https://www.cms.gov/newsroom/fact-sheets/calendar-year-2027-hospital-outpatient-prospective-payment-system-opps-ambulatory-surgical-center-0)（**原件**） | 官方说明 | 支付方自己 | 2026-11-04 | 改名、改归类、改支付体系；以及文件里没有「人工智能」 | 高 |
+| [支付方的医师费用表事实清单](https://www.cms.gov/newsroom/fact-sheets/calendar-year-cy-2027-medicare-physician-fee-schedule-final-rule)（**原件**） | 官方说明 | 同上 | 2026-11-04 | 该页没有涉及算法分析的段落 | 高（否定性证据，范围仅限该页） |
+| [医师协会的最终规则摘要](https://www.ama-assn.org/system/files/ama-2027-mpfs-final-rule-summary.pdf)（**原件**） | 专业协会逐项摘要 | **反对该政策**，立场明确 | 2026 年 11 月 | 代码数、相对值、全国定价、以及对分类依据的反对 | 高（对自己不利的细节也写了，但它是当事方） |
+| [一家律所的提要](https://www.reedsmith.com/our-insights/blogs/health-industry-washington-watch/102o8ks/cms-finalizes-interim-payment-policy-for-software-as-a-medical-service-in-hospita/) | 二手整理 | 服务于被监管方 | 2026-11-06 | 表格编号与状态指示符这两条补证路线 | 中低（本轮只作路线用） |
 
 缺口：规则正文里那 14 个代码的清单与说明文字；状态指示符的原文；任何商业支付方的同类政策；逐个代码的技术复核（支付方尚未做）。
 
@@ -160,9 +160,9 @@ cap: 实线是本轮核到成立的。注意最后两道都不是技术问题：
 - `independent-count`：第四次遇到「只有一个机构能产生这个记录」的结构（版权登记、联邦改名、联邦证据规则、医保定价）。这类题可以定到确认，但信号日要靠换观测对象，等第二家是等不到的。
 
 ## 用到的信息源
-- 支付方 2026-11-04 的两份事实清单（原件）。
-- 医师协会的 2027 年医师费用表最终规则摘要（原件）。
-- 一家律所 2026-11-06 的提要（只作补证路线）。
+- 支付方 2026-11-04 的两份事实清单（原件）：[门诊支付系统](https://www.cms.gov/newsroom/fact-sheets/calendar-year-2027-hospital-outpatient-prospective-payment-system-opps-ambulatory-surgical-center-0)、[医师费用表](https://www.cms.gov/newsroom/fact-sheets/calendar-year-cy-2027-medicare-physician-fee-schedule-final-rule)。
+- [医师协会的 2027 年医师费用表最终规则摘要](https://www.ama-assn.org/system/files/ama-2027-mpfs-final-rule-summary.pdf)（原件）。
+- [一家律所 2026-11-06 的提要](https://www.reedsmith.com/our-insights/blogs/health-industry-washington-watch/102o8ks/cms-finalizes-interim-payment-policy-for-software-as-a-medical-service-in-hospita/)（只作补证路线）。
 
 ## 没用到的
 - 两份规则的正文与表格。

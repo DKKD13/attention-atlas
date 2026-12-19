@@ -101,7 +101,7 @@ li.end .mv{background:var(--ink);color:var(--bg)}
 sup.led{font-size:11px;line-height:1;margin-left:2px;white-space:nowrap}
 sup.led a{color:var(--mute);text-decoration:none;border-bottom:1px dotted var(--mute)}
 sup.led a:hover,sup.led a:focus{color:var(--ink);border-bottom-color:var(--ink)}
-tr:target{outline:2px solid var(--red);outline-offset:-2px}
+tr:target,li:target{outline:2px solid var(--red);outline-offset:-2px}
 blockquote{margin:8px 0 14px;padding:6px 14px;border-left:3px solid var(--slate);font-size:15.5px;background:var(--panel)}
 blockquote p{margin:4px 0}
 ul,ol{padding-left:20px;margin:0 0 14px}li{margin-bottom:6px}
@@ -451,6 +451,18 @@ def sources_section(path):
         return f'<tr id="{a}">{inner}</tr>'
 
     h = re.sub(r"<tr>(.*?)</tr>", row, h, flags=re.S)
+
+    def item(m):
+        inner = m.group(1)
+        u = re.search(r'href="(https?://[^"]+)"', inner)
+        if not u:
+            return m.group(0)
+        a = anch(u.group(1))
+        LEDGER.setdefault(u.group(1), a)
+        return f'<li id="{a}">{inner}</li>'
+
+    # 台账也常写成列表（「- 日期 · URL · 证明什么」），同样给锚点
+    h = re.sub(r"<li>(.*?)</li>", item, h, flags=re.S)
     h = re.sub(r"<table>", '<p class="twhint">左右滑动看完整表格</p><div class="tw" tabindex="0" role="region" aria-label="来源台账，可横向滚动"><table>', h).replace("</table>", "</table></div>")
     return h
 

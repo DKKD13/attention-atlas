@@ -30,7 +30,7 @@ key_numbers:
 ## 判断路线
 
 ### 起点 | 一个数字在转述里被改了三样
-流传的说法是「版权局已经登记了 **6,000 件人机协作作品**」。回到一手：局长 2026-05-12 在参议院司法委员会知识产权小组委员会的书面证词里写的是
+流传的说法是「版权局已经登记了 **6,000 件人机协作作品**」。回到一手：局长 2026-05-12 在参议院司法委员会知识产权小组委员会的[书面证词](https://www.judiciary.senate.gov/download/2026-05-12_testimony_perlmutterpdf?download=1)里写的是
 
 > 「the Office has to date registered more than 7,000 claims that include AI-generated materials」
 
@@ -47,7 +47,7 @@ key_numbers:
 第三样最要紧：**这 7,000 件恰恰是把 AI 生成的部分从主张里拿掉之后才获准登记的。** 把它说成「人机协作作品获得了版权」，等于把一个否定性的程序事实读成了肯定性的实体结论。
 
 ### 核对 | 分母让这个数变小
-7,000 听上去不少，但要和登记总量比。版权局 FY2025 年报（财年 10 月 1 日至 9 月 30 日）：
+7,000 听上去不少，但要和登记总量比。版权局 [FY2025 年报](https://copyright.gov/reports/annual/2025/ar2025.pdf)（财年 10 月 1 日至 9 月 30 日）：
 
 > 「Grand total all registrations 415,780」
 > 「The Office received 510,003 claims to copyright in FY 2025」
@@ -57,13 +57,13 @@ key_numbers:
 > 这一步的结论：这个数回答的是「有多少申请人主动披露了 AI 材料并把它排除」，**不是**「有多少 AI 内容获得了保护」，更不是「AI 创作已经成为登记主流」。
 
 ### 核对 | 规则本身是确定的，而且已经过了司法这一关
-2025 年 1 月版权局报告第二部分的结论写得很硬：
+2025 年 1 月[版权局报告第二部分](https://www.copyright.gov/ai/Copyright-and-Artificial-Intelligence-Part-2-Copyrightability-Report.pdf)的结论写得很硬：
 
 > 「prompts alone do not provide sufficient human control to make users of an AI system the authors of the output」
 
 保护覆盖人类作者的表达，「does not extend to purely AI-generated material」；把 AI 当辅助工具本身不会使作品失去保护；人对 AI 输出的选择、编排或创造性修改可以受保护，但逐案判断。报告还明说现行法足以处理这些问题，不需要立法。
 
-司法侧也有了结果：FY2025 年报记的是，哥伦比亚特区巡回上诉法院在 Thaler 一案里「affirmed the human authorship requirement in the case of an image created wholly by generative AI」，最高法院已拒绝调卷。
+司法侧也有了结果：[FY2025 年报](https://copyright.gov/reports/annual/2025/ar2025.pdf)记的是，哥伦比亚特区巡回上诉法院在 Thaler 一案里「affirmed the human authorship requirement in the case of an image created wholly by generative AI」，最高法院已拒绝调卷。
 
 ### 分层 | 登记记录为什么答不了「AI 那部分受不受保护」
 这里要特别小心，因为我在上一份报告里刚犯过反向的错误（从「没人填」推出「表格记不下」）。所以这次先去看表格本身：
@@ -75,7 +75,7 @@ key_numbers:
 **结论因此是结构性的，不是数据缺失**：只要一件作品获准登记，它的 AI 部分就按定义不在保护范围内。登记数据能告诉你有多少人披露并排除，永远不能告诉你 AI 生成的内容本身是否受保护。这一层写**空白**，并且写明它为什么在现行登记制度下不会出现。
 
 ### 待检验 | 真正没测过的是「不做声明」
-FY2025 年报还记了另一件事：Allen v. Perlmutter，科罗拉多联邦地区法院待审，涉及的作品
+[FY2025 年报](https://copyright.gov/reports/annual/2025/ar2025.pdf)还记了另一件事：Allen v. Perlmutter，科罗拉多联邦地区法院待审，涉及的作品
 
 > 「incorporates AI-generated material, without a disclaimer of the AI-generated portions」
 
@@ -91,7 +91,7 @@ cap: 前三道都已经有确定答案，第四道是唯一真正待检验的，
 ```
 
 ### 共识 | 能指名三处改动，但没有样本说明影响范围
-按 consensus-gap 的规矩，我核了最可能写错的那条转述链：一家法律事务所的页面（2026-05-21 发布、2026-12-15 修改）写「By April 2026, news outlets reported that the Office had already registered more than 6,000 human-AI collaborative works」，它唯一链接的来源是一个新闻聚合页（2026-04-21）。**这条链上没有任何一环引到版权局自己的话。**
+按 consensus-gap 的规矩，我核了最可能写错的那条转述链：[一家法律事务所的页面](https://ludwigiplaw.com/copyright-office-touts-registration-of-6000-humanai-works-what-it-means-for-ip-owners/)（2026-05-21 发布、2026-12-15 修改）写「By April 2026, news outlets reported that the Office had already registered more than 6,000 human-AI collaborative works」，它唯一链接的来源是一个新闻聚合页（2026-04-21）。**这条链上没有任何一环引到版权局自己的话。**
 
 三处改动（数字、单位、方向）都是可指名的。但：
 
@@ -123,10 +123,10 @@ cap: 登记记录和法院判决回答的是两个不同的问题，而中间那
 
 | 数字 | 数值类型 | 谁说的 | 原文怎么写 | 快照日 | 条件 | 我们怎么用 |
 |---|---|---|---|---|---|---|
-| 逾 7,000 | 计数（**申请**） | 版权局局长，参议院书面证词（本轮开过原文） | 「the Office has to date registered more than 7,000 claims that include AI-generated materials」 | 2026-05-12 | 累计自 2023-03 指引；**AI 材料已被声明排除**；证词未给起止期间，只写 to date | 采用，并写明单位是申请、方向是排除 |
-| 数百件 | 计数 | 版权局报告第二部分（本轮开过原文） | 「registered hundreds of works that incorporate AI-generated material」 | 2025 年 1 月 | 自 2023-03 指引起 | 采用，作为同一序列的更早快照 |
-| 6,000 | 计数（被写成「作品」） | 二手页面引新闻聚合页 | 「more than 6,000 human-AI collaborative works」 | 报道 2026-04-21；页面 2026-05-21 发布、12-15 修改 | **链上没有一环引到版权局自己的话** | 不采用，作为转述改动的例子 |
-| 415,780 / 510,003 | 计数（登记 / 收到申请） | 版权局 FY2025 年报（本轮开过原文） | 「Grand total all registrations 415,780」「The Office received 510,003 claims to copyright in FY 2025」 | 财年截至 2025-09-30 | 一年的量 | 采用作分母 |
+| 逾 7,000 | 计数（**申请**） | [版权局局长，参议院书面证词（本轮开过原文）](https://www.judiciary.senate.gov/download/2026-05-12_testimony_perlmutterpdf?download=1) | 「the Office has to date registered more than 7,000 claims that include AI-generated materials」 | 2026-05-12 | 累计自 2023-03 指引；**AI 材料已被声明排除**；证词未给起止期间，只写 to date | 采用，并写明单位是申请、方向是排除 |
+| 数百件 | 计数 | [版权局报告第二部分（本轮开过原文）](https://www.copyright.gov/ai/Copyright-and-Artificial-Intelligence-Part-2-Copyrightability-Report.pdf) | 「registered hundreds of works that incorporate AI-generated material」 | 2025 年 1 月 | 自 2023-03 指引起 | 采用，作为同一序列的更早快照 |
+| 6,000 | 计数（被写成「作品」） | [二手页面](https://ludwigiplaw.com/copyright-office-touts-registration-of-6000-humanai-works-what-it-means-for-ip-owners/)引新闻聚合页 | 「more than 6,000 human-AI collaborative works」 | 报道 2026-04-21；页面 2026-05-21 发布、12-15 修改 | **链上没有一环引到版权局自己的话** | 不采用，作为转述改动的例子 |
+| 415,780 / 510,003 | 计数（登记 / 收到申请） | [版权局 FY2025 年报（本轮开过原文）](https://copyright.gov/reports/annual/2025/ar2025.pdf) | 「Grand total all registrations 415,780」「The Office received 510,003 claims to copyright in FY 2025」 | 财年截至 2025-09-30 | 一年的量 | 采用作分母 |
 | 占比不足 1% | 比例 | **我的计算** | 7,000 累计 ÷ 三个财年以上的登记量 | — | 我只打开了 FY2025 一年的数字，另两年未取 | 采用，标明是我的计算且分母不完整 |
 | 1 件待审 | 计数（案件） | FY2025 年报 | 「incorporates AI-generated material, without a disclaimer of the AI-generated portions」，科罗拉多联邦地区法院待审 | 同上 | 年报编制时的状态，本轮没有查该案后续 | 采用，作为唯一的待检验点 |
 
@@ -134,10 +134,10 @@ cap: 登记记录和法院判决回答的是两个不同的问题，而中间那
 
 | 来源 | 方法 | 利益关系 | 日期 | 证明了什么 | 分量 |
 |---|---|---|---|---|---|
-| 局长书面证词（本轮开过原文） | 一手，向国会提交 | 当事机关 | 2026-05-12 | 7,000 这个数及其口径 | 高 |
-| 版权局报告第二部分（本轮开过 PDF） | 一手政策文件 | 同上（**与上一行同源**） | 2025 年 1 月 | 规则层的结论与早期快照 | 高，但与上一行同源 |
-| FY2025 年报（本轮开过 PDF） | 一手统计 | 同上（**三份同源**） | 财年截至 2025-09-30 | 分母、Thaler 的结果、待审案件 | 高，但同源 |
-| 二手法律页面 | 转述新闻聚合页 | 律所获客内容 | 2026-05-21 发布 | 转述链上的三处改动 | 低（只用来指认改动） |
+| [局长书面证词（本轮开过原文）](https://www.judiciary.senate.gov/download/2026-05-12_testimony_perlmutterpdf?download=1) | 一手，向国会提交 | 当事机关 | 2026-05-12 | 7,000 这个数及其口径 | 高 |
+| [版权局报告第二部分（本轮开过 PDF）](https://www.copyright.gov/ai/Copyright-and-Artificial-Intelligence-Part-2-Copyrightability-Report.pdf) | 一手政策文件 | 同上（**与上一行同源**） | 2025 年 1 月 | 规则层的结论与早期快照 | 高，但与上一行同源 |
+| [FY2025 年报（本轮开过 PDF）](https://copyright.gov/reports/annual/2025/ar2025.pdf) | 一手统计 | 同上（**三份同源**） | 财年截至 2025-09-30 | 分母、Thaler 的结果、待审案件 | 高，但同源 |
+| [二手法律页面](https://ludwigiplaw.com/copyright-office-touts-registration-of-6000-humanai-works-what-it-means-for-ip-owners/) | 转述新闻聚合页 | 律所获客内容 | 2026-05-21 发布 | 转述链上的三处改动 | 低（只用来指认改动） |
 
 **同源提示**：前三行全是版权局自己的材料，按规矩算**一个来源**。这一题的来源数就是 1，而且这不是找得不够——登记统计只有登记机关能产生。
 
@@ -187,8 +187,8 @@ cap: 登记记录和法院判决回答的是两个不同的问题，而中间那
 
 ## 用到的信息源
 
-- 一手：版权局局长 2026-05-12 参议院书面证词；版权局报告第二部分（2025 年 1 月）；版权局 FY2025 年报。
-- 转述：一家律所页面与它链接的新闻聚合页（只用来指认改动）。
+- 一手：[版权局局长 2026-05-12 参议院书面证词](https://www.judiciary.senate.gov/download/2026-05-12_testimony_perlmutterpdf?download=1)；[版权局报告第二部分（2025 年 1 月）](https://www.copyright.gov/ai/Copyright-and-Artificial-Intelligence-Part-2-Copyrightability-Report.pdf)；[版权局 FY2025 年报](https://copyright.gov/reports/annual/2025/ar2025.pdf)。
+- 转述：[一家律所页面](https://ludwigiplaw.com/copyright-office-touts-registration-of-6000-humanai-works-what-it-means-for-ip-owners/)与它链接的新闻聚合页（只用来指认改动）。
 
 ## 没用到的
 
