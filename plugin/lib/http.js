@@ -3,7 +3,7 @@
  * the DSH browser cookie and lets only the owner through.
  *
  *   GET  /api/atlas/state         long-poll: version, layout, queued commands, last view, run status
- *   POST /api/atlas/action        {op:'view'|'ack'} from the panel client; {op:'confirm'|'cancel', plan} and {op:'stop', label}
+ *   POST /api/atlas/action        {op:'view'|'ack'|'openChat'} from the panel client; {op:'confirm'|'cancel', plan} and {op:'stop', label}
  *                                 come only from the owner's clicks on the panel strip (owner cookie + same-origin header)
  *   GET  /api/atlas/app/<file>    the Atlas web folder, one exact route per file
  *   GET  /api/atlas/app/overlay.css   the CSS overlay (agent-editable)
@@ -71,7 +71,7 @@ export function serveApp({ webDir, rel, version }) {
   return new Response(readFileSync(full), { headers: { 'content-type': type, ...NO_STORE } })
 }
 
-export function registerRoutes(ctx, { hub, runner, webDir, overlayFile, panelCssFile, logger, fetchImpl }) {
+export function registerRoutes(ctx, { hub, runner, chat, webDir, overlayFile, panelCssFile, logger, fetchImpl }) {
   const disposers = []
   const reg = route => ctx.connection.fetch.register({ requestBody: 'buffered', ...route })
 
@@ -94,6 +94,11 @@ export function registerRoutes(ctx, { hub, runner, webDir, overlayFile, panelCss
       switch (body?.op) {
         case 'view': hub.setView(body.state, body.panel); return json({ ok: true })
         case 'ack': hub.ack(Number(body.id), body.panels); return json({ ok: true })
+        case 'openChat': {
+          // the Atlas conversation: find it again or create it (owner cookie; the client then opens it)
+          if (!chat) return json({ ok: false, error: 'not_configured', detail: '这个 DSH 没有会话服务' })
+          try { return json({ ok: true, sessionId: await chat.ensure() }) } catch (error) { return json({ ok: false, error: 'chat_failed', detail: String(error?.message ?? error) }) }
+        }
         case 'confirm': case 'cancel': case 'stop': {
           // a click in the panel: the browser sends this header only from the plugin's own buttons (same origin, owner cookie)
           if (request.headers.get('x-atlas-click') !== '1') return json({ ok: false, error: 'not_a_click', detail: '只有面板上的按钮能做这个' }, 403)

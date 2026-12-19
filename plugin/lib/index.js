@@ -18,6 +18,7 @@ import { Hub, normalizeLibraryHub } from './hub.js'
 import { registerRoutes } from './http.js'
 import { Runner } from './runner.js'
 import { createTools } from './tools.js'
+import { AtlasChat } from './chat.js'
 
 export const name = 'dsh-atlas'
 export const inject = ['tools', 'connection']
@@ -26,7 +27,7 @@ const PLUGIN_DIR = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 
 /**
  * @param {import('@deepseek-ai/cordis').Context} ctx
- * @param {{ webDir?: string, dataDir?: string, overlayFile?: string, runCommand?: string[] | 'fake', runCwd?: string, runEnv?: Record<string,string>, allowStart?: boolean, appendCwd?: string, appendCommand?: string[], libraryHub?: string }} [config]
+ * @param {{ webDir?: string, dataDir?: string, overlayFile?: string, runCommand?: string[] | 'fake', runCwd?: string, runEnv?: Record<string,string>, allowStart?: boolean, appendCwd?: string, appendCommand?: string[], libraryHub?: string, chatCwd?: string }} [config]
  */
 export function apply(ctx, config = {}) {
   const home = process.env.DSH_HOME?.trim() || join(homedir(), '.dsh')
@@ -46,6 +47,16 @@ export function apply(ctx, config = {}) {
     if (!hub.libraryHub) console.warn(`dsh-atlas: libraryHub ${JSON.stringify(config.libraryHub)} 不是本机地址（只接受 http://127.0.0.1:<端口> 或 http://localhost:<端口>），已忽略`)
   }
   const data = new AtlasData(join(webDir, 'data'))
+  // the Atlas conversation (a real DSH session, created once); the web profile provides sessionController
+  const chat = new AtlasChat({
+    dataDir,
+    cwd: config.chatCwd ? resolve(config.chatCwd) : join(dataDir, 'workspace'),
+    rename: (session, title) => ctx.get?.('sessionTitle')?.rename(session, title),
+  })
+  ctx.inject?.(['sessionController'], (webCtx) => {
+    chat.setController(webCtx.sessionController)
+    webCtx.effect?.(() => () => chat.setController(undefined), 'dsh-atlas: session controller')
+  })
   const fake = config.runCommand === 'fake'
   const runCommand = fake ? [process.execPath, join(PLUGIN_DIR, 'dev/fake-run.mjs')] : config.runCommand
   const runner = new Runner({
@@ -77,7 +88,7 @@ export function apply(ctx, config = {}) {
   }
 
   ctx.effect(() => {
-    const routes = registerRoutes(ctx, { hub, runner, webDir, overlayFile, panelCssFile, logger: console })
+    const routes = registerRoutes(ctx, { hub, runner, chat, webDir, overlayFile, panelCssFile, logger: console })
     // Any change under webDir, the overlay or the panel chrome reloads the panels.
     let timer
     const changed = (why) => {

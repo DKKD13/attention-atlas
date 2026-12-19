@@ -22,8 +22,9 @@ window.__ModuleLoader__.load({
 		const ACTION_URL = "/api/atlas/action";
 		const APP_URL = "/api/atlas/app/index.html";
 		const PANEL_CSS_URL = "/api/atlas/ui/panel.css";
-		const zh = { panel: "Atlas", tab: "Atlas", guide: "Atlas 研究面板", guideDesc: "信号、技术方向、资料库，边聊边看" };
-		const en = { panel: "Atlas", tab: "Atlas", guide: "Atlas research panel", guideDesc: "Signals, directions and sources beside the chat" };
+		const ASK_ID = "atlas-ask";
+		const zh = { panel: "Atlas", ask: "问 Atlas", tab: "Atlas", guide: "Atlas 研究面板", guideDesc: "信号、技术方向、资料库，边聊边看", opening: "正在打开 Atlas 对话…" };
+		const en = { panel: "Atlas", ask: "Ask Atlas", tab: "Atlas", guide: "Atlas research panel", guideDesc: "Signals, directions and sources beside the chat", opening: "Opening the Atlas conversation…" };
 
 		// ------------------------------------------------------------------ shared store
 		const store = {
@@ -365,6 +366,12 @@ window.__ModuleLoader__.load({
 		}
 
 		function AtlasPage() { return h(AtlasFrame, { panel: "full" }); }
+		// 「问 Atlas」: no page of its own; it opens the Atlas conversation (a real DSH session) with the panel beside it
+		function AskPage() {
+			const [err, setErr] = useState("");
+			useEffect(() => { askAtlas("").catch((e) => setErr(String((e && e.message) || e))); }, []);
+			return h("div", { className: "atlas-wrap", style: { padding: 24 } }, err ? "没能打开 Atlas 对话：" + err : (chat.t ? chat.t("opening") : ""));
+		}
 		function AtlasTab(props) { return h(AtlasFrame, { panel: "side", sessionId: props.sessionId }); }
 
 		function AtlasIcon({ size }) {
@@ -374,17 +381,23 @@ window.__ModuleLoader__.load({
 				h("path", { d: "M3.5 12h17M12 3.5c2.4 2.3 3.6 5.1 3.6 8.5s-1.2 6.2-3.6 8.5M12 3.5C9.6 5.8 8.4 8.6 8.4 12s1.2 6.2 3.6 8.5" }));
 		}
 
+		// ------------------------------------------------------------------ the Atlas conversation
+		// Like DSH Projects: the server finds or creates one real DSH session for Atlas, the client opens it in the
+		// main area (DSH's own conversation UI, on phones too) and puts the Atlas tab beside it.
+		const chat = { open: null, reveal: null, draft: null, t: null };
+		async function askAtlas(text) {
+			if (!chat.open) throw new Error("这个 DSH 没有会话界面");
+			const r = await fetch(ACTION_URL, { method: "POST", credentials: "same-origin", headers: { "content-type": "application/json" }, body: JSON.stringify({ op: "openChat" }) }).then((x) => x.json());
+			if (!r || !r.ok) throw new Error((r && (r.detail || r.error)) || "没有拿到 Atlas 对话");
+			chat.open(r.sessionId);
+			if (chat.reveal) chat.reveal(r.sessionId);
+			if (text && chat.draft) return chat.draft(r.sessionId, text);
+			return "opened";
+		}
+
 		// ------------------------------------------------------------------ plugin
 		const inject = ["slots", "locale"];
 
-		function currentSessionId(sessions) {
-			const snap = sessions.list.getSnapshot();
-			const all = Object.values(snap.byId || {});
-			const main = all.find((x) => x && x.retainedBy && (x.retainedBy.mainView || 0) > 0 && x.origin !== "subagent");
-			if (main) return main.id;
-			const list = all.filter((x) => x && !x.blank && x.origin !== "subagent").sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
-			return list.length ? list[0].id : null;
-		}
 
 		function apply(ctx) {
 			ctx.effect(() => ctx.locale.register(NS, { zh, en }), "dsh-atlas: dictionaries");
@@ -397,6 +410,11 @@ window.__ModuleLoader__.load({
 			ctx.effect(() => ctx.slots.inject("sidebar.panellist", () => ctx.slots.register({
 				name: "sidebar.panellist", id: PANEL_ID, order: 30, locale: NS, label: () => t("panel"),
 			}, AtlasIcon)), "dsh-atlas: panel entry");
+			chat.t = t;
+			ctx.effect(() => ctx.slots.inject("main", () => ctx.slots.register({ name: "main", key: ASK_ID, locale: NS }, AskPage)), "dsh-atlas: ask page");
+			ctx.effect(() => ctx.slots.inject("sidebar.panellist", () => ctx.slots.register({
+				name: "sidebar.panellist", id: ASK_ID, order: 29, locale: NS, label: () => t("ask"),
+			}, AtlasIcon)), "dsh-atlas: ask entry");
 
 			const layout = { openSide: () => {}, openFull: () => {} };
 			ui = layout;
@@ -415,6 +433,24 @@ window.__ModuleLoader__.load({
 					name: "sidebar.right.pane.tab", key: TAB_ID, locale: NS,
 					inject: (sessionId) => ({ sessionId }),
 				}, AtlasTab)), "dsh-atlas: right tab body");
+				// after openSession the right pane belongs to that session only once it is on screen: try for ~4.5 s
+				chat.reveal = (sessionId) => {
+					const right = rctx.sidebarRight, mounted = right && right.mounted;
+					let tries = 0;
+					const attempt = () => {
+						tries += 1;
+						try {
+							if (!mounted || mounted.getSnapshot() === sessionId) {
+								right.openTab(TAB_KIND, { revealIfOpened: true });
+								if (typeof right.isExpanded === "function" && !right.isExpanded()) right.toggleExpanded();
+								return;
+							}
+						} catch (e) { /* not ready yet */ }
+						if (tries < 30) setTimeout(attempt, 150);
+					};
+					attempt();
+				};
+				rctx.effect(() => () => { chat.reveal = null; }, "dsh-atlas: reveal");
 				layout.openSide = () => {
 					try { rctx.sidebarRight.openTab(TAB_KIND); }
 					catch (e) { console.warn("dsh-atlas: openTab", e); layout.openFull(); }
@@ -425,15 +461,17 @@ window.__ModuleLoader__.load({
 			// 交给 agent: the cite text goes into the conversation input as a draft, never sent.
 			cite = () => Promise.reject(new Error("这个 DSH 没有对话输入接口"));
 			ctx.inject(["sessions", "conversation", "uiWorkspace"], (cctx) => {
+				chat.open = (id) => cctx.uiWorkspace.openSession(id);
+				chat.draft = (id, text) => cctx.sessions.using(id, { source: "workspaceOperation" }, async (reference) => {
+					const binding = await reference.ready;
+					return cctx.conversation.input.requestDraftInitialization(binding, { prompt: text, whenDraftExists: "append" });
+				});
+				cctx.effect(() => () => { chat.open = null; chat.draft = null; }, "dsh-atlas: chat");
 				cite = async (text, sessionId) => {
-					const id = sessionId || currentSessionId(cctx.sessions);
-					if (!id) throw new Error("没有可用的对话，先开一个对话");
-					return cctx.sessions.using(id, { source: "workspaceOperation" }, async (reference) => {
-						const binding = await reference.ready;
-						const status = cctx.conversation.input.requestDraftInitialization(binding, { prompt: text, whenDraftExists: "append" });
-						if (status !== "blocked" && !sessionId) cctx.uiWorkspace.openSession(id);
-						return status;
-					});
+					// from the full Atlas page (no conversation beside it): the Atlas conversation, opened with the panel
+					if (!sessionId) return askAtlas(text);
+					// from the Atlas tab beside a conversation: that conversation
+					return chat.draft(sessionId, text);
 				};
 				cctx.effect(() => () => { cite = () => Promise.reject(new Error("对话接口已卸载")); }, "dsh-atlas: cite");
 			});
