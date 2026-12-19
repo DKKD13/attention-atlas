@@ -9,6 +9,7 @@ levels:
   - {layer: 世界层（法院在判决书里处理编造引注的案件量）, level: 确认}
   - {layer: 比率层（这类事在全部诉讼里的发生率）, level: 空白}
   - {layer: 主体层（谁在做这件事：律师还是自诉当事人）, level: 确认}
+  - {layer: 共识差距这条腿, level: 已确认存在口径差异，尚未证实有人因此误判}
 window: 6 到 12 个月
 signal_day: 2025-10-15
 timeline:

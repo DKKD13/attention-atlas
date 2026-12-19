@@ -9,6 +9,7 @@ levels:
   - {layer: 研究层（搜索 + 集中检验器能写出跑过基线的算子）, level: 确认}
   - {layer: 产业层（换芯片的软件移植成本）, level: 线索}
   - {layer: 投资层（CUDA 算子生态护城河）, level: 线索}
+  - {layer: 共识差距这条腿, level: 不成立}
 window: 6 到 12 个月
 signal_day: 2026-07-03
 timeline:
