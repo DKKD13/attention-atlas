@@ -184,7 +184,8 @@ export class Runner {
     if (r.model && r.quota) this.quota[r.model] = r.quota
     this.plan = { id: randomBytes(9).toString('base64url'), args: { date: o.date, model: o.model || DEFAULT_MODEL, from: o.from || null, rerun: !!o.rerun }, dry: r, at: Date.now() }
     this.onPlan(this.publicPlan())
-    return { ...r, plan_id: this.plan.id }
+    // the agent is told whether a start is open at all, so it does not send the owner to a button that refuses
+    return { ...r, plan_id: this.plan.id, enabled: !!this.allowStart }
   }
 
   publicPlan() {

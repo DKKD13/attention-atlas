@@ -100,6 +100,10 @@ test('Runner: plan then confirm is the only way to start; whitelist; not enabled
   const p0 = await off.makePlan({ date: '2026-12-07' })
   assert.equal(p0.ok, true); assert.ok(p0.plan_id)
   assert.equal(off.publicPlan().enabled, false)
+  // the agent must not send the owner to a button that refuses: with allowStart off the plan says so itself
+  assert.equal(p0.enabled, false)
+  assert.doesNotMatch(describePlan(p0), /请主人在面板顶部点「确认启动」/)
+  assert.match(describePlan(p0), /还没有开放/)
   assert.equal((await off.confirm(p0.plan_id)).error, 'not_enabled')
   assert.equal((await off.stop('x')).error, 'not_enabled')
   assert.deepEqual(await off.status(), { ok: true, runs: [] })
