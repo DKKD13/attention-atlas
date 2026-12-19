@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { Hub, normalizeAddress, normalizeFilters } from '../lib/hub.js'
+import { Hub, normalizeAddress, normalizeFilters, normalizeLibraryHub } from '../lib/hub.js'
 
 test('addresses: plain names and hash queries, nothing else', () => {
   assert.equal(normalizeAddress('#signal-13'), 'signal-13')
@@ -68,4 +68,17 @@ test('filters: open with a note, filter commands, filters and blocks kept in the
   assert.deepEqual(hub.view.state.blocks, ['library', 'library.facets'], 'blocks kept until the panel reports new ones')
   hub.setPlan({ id: 'p1' })
   assert.equal(hub.snapshot().plan.id, 'p1')
+})
+
+test('the library address: only a loopback http origin, and the panels are told', () => {
+  for (const good of ['http://127.0.0.1:8765', 'http://localhost:8765/', 'http://127.0.0.1:8765 ', 'http://[::1]:8765'])
+    assert.equal(normalizeLibraryHub(good), new URL(good.trim()).origin, good)
+  for (const bad of ['', null, undefined, '1', 'true', '8765', 'https://127.0.0.1:8765', 'http://192.168.1.4:8765',
+    'http://example.com', 'http://127.0.0.1:8765/api', 'http://127.0.0.1:8765/?x=1', 'http://127.0.0.1:8765/#a',
+    'http://user:pw@127.0.0.1:8765', 'file:///etc/passwd', 'javascript:alert(1)'])
+    assert.equal(normalizeLibraryHub(bad), undefined, String(bad))
+  const hub = new Hub()
+  assert.equal(hub.snapshot().libraryHub, null, 'nothing configured: the panel asks the store nothing')
+  hub.libraryHub = normalizeLibraryHub('http://127.0.0.1:8765')
+  assert.equal(hub.snapshot().libraryHub, 'http://127.0.0.1:8765')
 })

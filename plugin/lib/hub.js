@@ -36,6 +36,22 @@ export function normalizeFilters(raw) {
 
 export const LAYOUTS = ['side', 'full']
 
+/**
+ * The address of the researcher hub on this machine, so the page in the panel can read the whole store instead of
+ * the rows the agent read. Only a loopback http origin is allowed: the store holds material gathered with the
+ * owner's own logins, and it must never be asked for over the network.
+ */
+export function normalizeLibraryHub(raw) {
+  const s = String(raw ?? '').trim()
+  if (!s) return undefined
+  let u
+  try { u = new URL(s) } catch { return undefined }
+  if (u.protocol !== 'http:') return undefined
+  if (!['127.0.0.1', 'localhost', '::1'].includes(u.hostname.replace(/^\[|\]$/g, ''))) return undefined
+  if ((u.pathname && u.pathname !== '/') || u.search || u.hash || u.username || u.password) return undefined
+  return u.origin
+}
+
 export class Hub {
   constructor({ now = () => Date.now(), keep = 50 } = {}) {
     this.now = now
@@ -53,6 +69,7 @@ export class Hub {
     this.notice = null
     this.calls = []
     this.noticeSeq = 0
+    this.libraryHub = null
     this.waiters = new Set()
   }
 
@@ -170,6 +187,7 @@ export class Hub {
       rev: this.rev, version: this.version, layout: this.layout,
       commands: this.commands.filter(c => c.id > since),
       lastCommand: this.seq, view: this.view, run: this.run, plan: this.plan ?? null, merge: this.merge ?? null, notice: this.notice, calls: this.calls,
+      libraryHub: this.libraryHub ?? null,
     }
   }
 

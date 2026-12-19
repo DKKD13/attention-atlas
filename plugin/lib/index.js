@@ -14,7 +14,7 @@ import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { defineTool } from '@deepseek-ai/dsh-tools'
 import { AtlasData } from './data.js'
-import { Hub } from './hub.js'
+import { Hub, normalizeLibraryHub } from './hub.js'
 import { registerRoutes } from './http.js'
 import { Runner } from './runner.js'
 import { createTools } from './tools.js'
@@ -26,7 +26,7 @@ const PLUGIN_DIR = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 
 /**
  * @param {import('@deepseek-ai/cordis').Context} ctx
- * @param {{ webDir?: string, dataDir?: string, overlayFile?: string, runCommand?: string[] | 'fake', runCwd?: string, runEnv?: Record<string,string>, allowStart?: boolean, appendCwd?: string, appendCommand?: string[] }} [config]
+ * @param {{ webDir?: string, dataDir?: string, overlayFile?: string, runCommand?: string[] | 'fake', runCwd?: string, runEnv?: Record<string,string>, allowStart?: boolean, appendCwd?: string, appendCommand?: string[], libraryHub?: string }} [config]
  */
 export function apply(ctx, config = {}) {
   const home = process.env.DSH_HOME?.trim() || join(homedir(), '.dsh')
@@ -39,6 +39,12 @@ export function apply(ctx, config = {}) {
   if (!existsSync(overlayFile)) writeFileSync(overlayFile, '')
 
   const hub = new Hub()
+  // the researcher hub on this machine: with it the page in the panel reads the whole store, not just the rows the
+  // agent read. Only a loopback http address is taken; anything else is refused loudly and the panel stays as it was.
+  if (config.libraryHub) {
+    hub.libraryHub = normalizeLibraryHub(config.libraryHub) ?? null
+    if (!hub.libraryHub) console.warn(`dsh-atlas: libraryHub ${JSON.stringify(config.libraryHub)} 不是本机地址（只接受 http://127.0.0.1:<端口> 或 http://localhost:<端口>），已忽略`)
+  }
   const data = new AtlasData(join(webDir, 'data'))
   const fake = config.runCommand === 'fake'
   const runCommand = fake ? [process.execPath, join(PLUGIN_DIR, 'dev/fake-run.mjs')] : config.runCommand

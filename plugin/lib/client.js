@@ -43,7 +43,10 @@ window.__ModuleLoader__.load({
 		}
 		function srcFor(address, version) {
 			const hash = address ? "#" + String(address).replace(/^#/, "") : "";
-			return APP_URL + "?embed=1&v=" + version + hash;
+			// in a frame the page asks nothing of its own accord; with a library address configured it reads the whole
+			// store on this machine instead of the rows the agent read (the host checked that it is a loopback address)
+			const lib = store.snap && store.snap.libraryHub;
+			return APP_URL + "?embed=1&v=" + version + (lib ? "&hub=" + encodeURIComponent(lib) : "") + hash;
 		}
 		function lastAddress() {
 			const v = store.snap.view;
@@ -194,7 +197,7 @@ window.__ModuleLoader__.load({
 			if (m.at <= mergeSeen) return null;
 			return h("div", { className: "atlas-strip", "data-state": m.ok ? "merged" : "merge-failed", role: "status", "data-merge": m.ok ? "ok" : m.error },
 				h("b", null, m.ok ? "已并入" : "没有并入"),
-				h("span", { className: "atlas-step atlas-wrap-text" }, mergeText(m)),
+				h("span", { className: "atlas-step" }, mergeText(m)),
 				h("span", { className: "atlas-actions" }, h("button", { type: "button", className: "atlas-btn", "aria-label": "知道了", onClick: () => { mergeSeen = m.at; set((n) => n + 1); } }, "知道了")));
 		}
 
@@ -248,7 +251,7 @@ window.__ModuleLoader__.load({
 					h("ul", { className: "atlas-days" }, (data.days || []).map((d) => {
 						const miss = Object.keys(LAYER).filter((k) => d.layers == null || d.layers[k] == null);
 						return h("li", { key: d.date, "data-missing": miss.length ? miss.join(" ") : undefined },
-							h("span", null, d.date.slice(5)), h("span", { className: "atlas-muted" }, (d.total == null ? "?" : d.total) + " 条"),
+							h("span", { className: "atlas-day" }, d.date.slice(5)), h("span", { className: "atlas-muted" }, (d.total == null ? "?" : d.total) + " 条"),
 							miss.length ? h("b", { className: "atlas-flag" }, "缺" + miss.map((k) => LAYER[k]).join("、")) : null);
 					})),
 					h("h4", null, "模型和额度"),
@@ -276,7 +279,13 @@ window.__ModuleLoader__.load({
 					if (store.pending && store.pending === p) { setTimeout(() => { sendTo(f, p); post({ op: "ack", id: p.id, panels: 1 }); }, 400); store.pending = null; }
 				};
 				f.el.addEventListener("load", onLoad, { once: true });
-				return () => { store.frames.delete(f); f.el.removeEventListener("load", onLoad); };
+				// the panel can mount before the host's first answer; if the library address arrives after it, load the
+				// frame once more, so the page reads the whole store on this machine instead of the rows the agent read
+				const catchUp = store.subscribe(() => {
+					if (!store.snap.libraryHub || !f.el || f.el.src.indexOf("hub=") >= 0) return;
+					try { f.el.src = srcFor(frameHash(f).replace(/^#/, "") || lastAddress(), store.snap.version || 0); } catch (e) { /* ignore */ }
+				});
+				return () => { catchUp(); store.frames.delete(f); f.el.removeEventListener("load", onLoad); };
 			}, [props.panel, props.sessionId]);
 			const [sheet, setSheet] = useState(false);
 			return h("div", { className: "atlas-wrap", "data-atlas-panel": props.panel },

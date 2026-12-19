@@ -17,6 +17,10 @@
 #     reload after a merge. Unset: nothing is merged. For QA, point it at a throwaway clone, never the owner's copy.
 #   appendCommand: argv of the merge script, the export folder is added at the end
 #     (default [/usr/bin/python3, -I, scripts/atlas_data.py, append])
+#   libraryHub: the researcher hub on this machine, e.g. http://127.0.0.1:8765. With it the 资料库 page in the panel
+#     reads the whole store instead of the rows the agent read. Only a loopback http origin is taken (127.0.0.1,
+#     localhost, ::1); anything else is refused with a line in the log and the panel stays as it was. The store holds
+#     material gathered with the owner's own logins, so it is never asked for over the network.
 - insert:
     - id: dsh-atlas
       name: dsh-atlas
