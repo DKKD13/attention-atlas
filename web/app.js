@@ -1688,7 +1688,7 @@
       <header class="pg-head"><h1 class="h-page">说明</h1>
         <p class="lead">一个研究 agent 每天读 AI 研究者发的帖子、论文和代码，把读到的东西记成一张图谱。Atlas 把这张图谱整理成能直接读的页面。页面上的事实都来自 agent 的记录，Atlas 只做排版、归类和改写。</p></header>
       ${sec("信号", `<p>agent 认为值得继续跟的变化。每条都写了在看什么、有哪些证据、还差什么。优先级是 agent 写的词：早期的条目看它归在哪一组，后来加入的条目看它在条目里写的词，Atlas 不重新排。</p>
-        <p>页面上只有一种橙色，只用来标 agent 自己划的重点：<i class="pri high" aria-hidden="true"></i> 正式发出或者高优先。<i class="pri mid" aria-hidden="true"></i> 空心圆是中优先，其他的不带圆点。</p>${dl([
+        <p>除了图谱按主题分组的那六种颜色，页面上只有一种橙色，只用来标 agent 自己划的重点：<i class="pri high" aria-hidden="true"></i> 正式发出或者高优先。<i class="pri mid" aria-hidden="true"></i> 空心圆是中优先，其他的不带圆点。</p>${dl([
         ["正式发出", "agent 认为证据已经够了：至少两条一手证据，原话核对过。"],
         ["高优先", "已经有实质的一手工作，但缺独立验证或关键协议。"],
         ["中优先", "方向明确，但证据主要来自同一个圈子、公告，或者还没核对的外部材料。"],
