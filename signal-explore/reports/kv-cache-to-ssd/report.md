@@ -50,7 +50,7 @@ key_numbers:
 ### 找共识 | 看卖方和供给侧怎么讲
 TrendForce 11-18 首尔路演：HBM4 现价 $2.05/Gb，2027 年 $3 到 5.50；HBM 占 DRAM 晶圆从 23% 升到 30%；美光 FY27 产量 75% 已锁定；2027 年 DRAM 没有一个季度预测下跌；新产能 2028 年才有量。Bernstein 12-08 把 SK 海力士目标价从 270 万韩元下调到 160 万，理由是 NAND 6 个月内、DRAM 12 个月内价格见顶。11 月 SanDisk 跌近 38%，美光跌约 22%，SK 海力士美股跌 15%。
 
-> 卖方讲的是价格周期，没有人把账拆到「每个 token 用多少 HBM、多少 SSD」。而 MFlashKV 那天，按道理该受益的 SSD 厂反而跌了。这是我看到的共识差距（我的观察，没有系统统计卖方报告）。
+> 卖方讲的是价格周期，没有人把账拆到「每个 token 用多少 HBM、多少 SSD」。而 MFlashKV 那天，按道理该受益的 SSD 厂反而跌了。这是我看到的口径差异（我的观察，没有系统统计卖方报告）。按「找共识」那条规则，我拿不出任何一群人、任何一句话真的因此误判，所以只能写成：**已确认存在口径差异，尚未证实有人因此误判**。替代解释有两个，都比「市场看错了」更省事：一是 SSD 厂当天下跌更可能是 NAND 价格见顶的周期判断（Bernstein 12-08）压过了一篇论文；二是市场可能已经知道 KV cache 会下沉，只是认为它影响出货结构要很久。
 
 来源：[TechTimes, 11-18](https://www.techtimes.com/articles/331031/20261118/trendforce-hbm4-contract-prices-2027.htm)；[finanztrends, 12-08](https://www.finanztrends.de/news/sk-hynix-aktie-bernstein-drueckt-kursziel-kraeftig-runter/)；[MT 新闻, 12-08](https://www.mt.co.kr/en/industry/2026/12/08/2026120816083047836)；[Stocktwits, 12-01](https://stocktwits.com/news-articles/markets/equity/mu-sndk-skhy-analyst-favors-sk-hynix-memory-prices-climb-2028-peak/cNP6Rv4R986)
 

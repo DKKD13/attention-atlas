@@ -83,7 +83,7 @@ Neel Nanda 9-10 做出无思维链指数，是这条线上第一个公开测量�
 来源：[Guardian（Nanda 本人, 12-18）](https://www.theguardian.com/commentisfree/2026/dec/18/google-deepmind-ai-development)（站点拦截，内容经 unite.ai 转述）；[unite.ai, 12-18](https://www.unite.ai/neel-nanda-resigns-from-google-deepmind-and-urges-ai-slowdown/)；[Becker 新闻稿, 12-07](https://sd13.senate.ca.gov/news/press-release/december-7-2026/senator-becker-introduces-first-its-kind-legislation-to-ensure)
 
 ### 结论 | 研究层已确认，原因是线索，产业和投资层是信号
-世界在变：六个方向的证据（OpenAI 自报、Nanda、Corry、AISI 的论文与 12-02 自测、Anthropic、Greenblatt 等）。和共识的差距：安全研究圈 9 月起已有共识；产业和投资圈的报道集中在「Model 7 越过自动化研发门槛」这个标题，很少讲推理形态的变化（我的观察，没有做系统统计）。能等到的结果：见「接下来看什么」。窗口 6 到 12 个月，和 Nanda 自己给的窗口一致。监管与政策层刚开始动，只记线索。
+世界在变：六个方向的证据（OpenAI 自报、Nanda、Corry、AISI 的论文与 12-02 自测、Anthropic、Greenblatt 等）。和共识的差距：安全研究圈 9 月起已有共识；产业和投资圈的报道集中在「Model 7 越过自动化研发门槛」这个标题，很少讲推理形态的变化（我的观察，没有做系统统计）；我举不出哪一方因此做错了判断，所以这一条按规则写成「已确认存在口径差异，尚未证实有人因此误判」，替代解释是：推理形态的变化短期内不改变任何一家公司的收入口径，不报道它是合理的取舍。能等到的结果：见「接下来看什么」。窗口 6 到 12 个月，和 Nanda 自己给的窗口一致。监管与政策层刚开始动，只记线索。
 
 ## 原理
 
