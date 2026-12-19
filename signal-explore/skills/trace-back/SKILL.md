@@ -111,3 +111,6 @@ nvidia-supply-commitments 二次终审：一篇投资文章转述 SK hynix「长
 
 ### 引公告页上的「累计」数字，要看 modified_time 并写明读的是哪一版
 同一题：Amkor 光州动工页写「Across its operations in Arizona and South Korea, Amkor has now announced multi-year agreements totaling over $3 billion.」，页面可见处只显示 2026-10-29，而 HTML 里 published_time 是 2026-10-29、**article:modified_time 是 2026-11-16**。「has now announced」这种累计写法最容易在改版时被更新，倒挂到首发日就会把后来的事算进那一天。做法：引公告页的累计或「迄今」类数字，先看 meta 里的 modified_time，正文写明引的是哪一版；取不到历史版本就明说。
+
+### 一个被广泛引用的倍数，要回到发布方自己的方法页
+inference-price-per-capability 那一题：传播最广的「一年 13 倍」在发布方原文里写的是「每季度约 47%」，而同一份报告自列的替代算法区间是每季度 42.9% 到 58.0%，作者还写了 "should not be read as exact"。同一家更早一版给的是 40 倍、范围 9 到 900 倍。做法：引任何被广泛引用的倍数，回发布方自己的方法页，抄三样——**原文的时间单位**（季度还是年）、**它自列的替代算法区间**、**它更早版本的数值与方法差异**；两版之间方法变了的，不能把两个数当成同一条曲线上的两点来解释成「在放缓」。
