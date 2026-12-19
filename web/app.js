@@ -417,14 +417,14 @@
       ${RUN ? `<div><dt>读入</dt><dd><b class="num">${fmt(RUN.read)}</b> 条<span class="sub2">${esc(layerText(RUN))}</span></dd></div>` : ""}
       <div><dt>在跟的信号</dt><dd><b class="num">${SG.length + ACTIVE.length}</b> 条<span class="sub2">${PRI.filter(([k]) => nPri(k)).map(([k, l]) => `${l} ${nPri(k)}`).join(" · ")}</span></dd></div>
       <div><dt${tipAttr(GLOSS.信号)}>正式发出</dt><dd><b class="num">${SG.length}</b> 条<span class="sub2">${SG.length ? "agent 认为证据够了" : "证据还不够，都在观察"}</span></dd></div>
-      <div><dt>这次新加</dt><dd><b class="num">${fresh.length}</b> 条${fresh.map((w) => `<span class="sub2"><a href="${hW(w)}">${esc(wTitle(w))}</a></span>`).join("")}</dd></div>
+      <div><dt>这次新加</dt><dd><b class="num">${fresh.length}</b> 条${fresh.slice(0, 4).map((w) => `<span class="sub2"><a href="${hW(w)}">${esc(wTitle(w))}</a></span>`).join("")}${fresh.length > 4 ? `<span class="sub2"><a href="${hashFor("watch")}">还有 ${fresh.length - 4} 条</a></span>` : ""}</dd></div>
       ${RUN && typeof RUN.search === "number" ? `<div><dt>查证</dt><dd>检索 <span class="num">${fmt(RUN.search)}</span> 次${checkSub(RUN) ? `<span class="sub2">${checkSub(RUN)}</span>` : ""}</dd></div>` : ""}
       ${RUN && typeof RUN.minutes === "number" ? `<div><dt>用时</dt><dd>${mins(RUN.minutes)}<span class="sub2">${esc(RUN.model)}</span></dd></div>` : ""}
     </dl></section>`;
     const daily = RUNS.filter((r) => !r.boot).slice(-6).reverse(), top1 = Math.max(1, ...daily.map((r) => r.read));
     const runs = daily.length > 1 ? `<section class="sec ov-runs" data-block="overview.runs"><div class="sec-head"><h2 class="h-sec">最近几次运行</h2><a class="more" href="${hashFor("log", "records")}">全部 ${RUNS.length} 次</a></div>
       <table class="tbl mini"><caption class="sr">最近几次运行读入了多少、分三层各多少、用了多久</caption><thead><tr><th scope="col">材料日期</th><th scope="col" class="r">读入</th><th scope="col" class="barc">分三层</th><th scope="col" class="r">用时</th></tr></thead><tbody>
-      ${daily.map((r) => `<tr${r === RUN ? ' class="cur"' : ""}><th scope="row" class="num">${esc(r.date.slice(5))}${r === RUN ? '<span class="sr">，页面现在显示的这次</span>' : ""}</th><td class="r num">${r.read}</td><td class="barc"${tipAttr(layerText(r))}>${layerBar(r, top1)}<span class="sr">${esc(layerText(r))}</span></td><td class="r num nowrap">${mins(r.minutes)}</td></tr>`).join("")}
+      ${daily.map((r) => `<tr${r === RUN ? ' class="cur"' : ""}><th scope="row" class="num">${esc(r.date.slice(5))}${r === RUN ? '<span class="sr">，页面现在显示的这次</span>' : ""}</th><td class="r num">${fmt(r.read)}</td><td class="barc"${tipAttr(layerText(r))}>${layerBar(r, top1)}<span class="sr">${esc(layerText(r))}</span></td><td class="r num nowrap">${mins(r.minutes)}</td></tr>`).join("")}
       </tbody></table>${layerKey()}</section>` : "";
     const mineO = MINE.o.filter((id) => OI[id] !== undefined).map((id) => O[OI[id]]), mineP = MINE.p.filter((id) => PI[id] !== undefined).map((id) => P[PI[id]]);
     const mineSec = mineO.length || mineP.length ? `<section class="sec ov-mine" data-block="overview.mine"><h2 class="h-sec">我的自选</h2><ul class="plain">${mineO.map((o) => `<li>${objLink(o)}</li>`).join("")}${mineP.map((p) => `<li><a href="${hP(p)}">${esc(p.name)}</a></li>`).join("")}</ul></section>` : "";
@@ -439,7 +439,7 @@
     const f = S.f in counts ? S.f : "all";
     const list = O.filter((o) => f === "all" || (o.state || null) === (f === "原文" ? null : f))
       .sort((a, b) => stateKey(a) - stateKey(b) || b.last.localeCompare(a.last));
-    const seg = tabs("按研究圈走到哪一步筛选", ["all", ...STATES, "原文"].filter((k) => k === "all" || counts[k]).map((k) => [hashFor("objects", null, k === "all" ? {} : { f: k }), k === "all" ? "全部" : k === "原文" ? "没写阶段" : IN_NAME[k], counts[k], f === k]));
+    const seg = tabs("按研究圈走到哪一步筛选", ["all", ...STATES, "原文"].filter((k) => k === "all" || counts[k] || k === f).map((k) => [hashFor("objects", null, k === "all" ? {} : { f: k }), k === "all" ? "全部" : k === "原文" ? "没写阶段" : IN_NAME[k], counts[k], f === k]));
     const rows = list.map((o) => `<tr class="click" data-href="${hO(o)}"><th scope="row"><a href="${hO(o)}" class="olink">${famDot(o.fam)}<span>${esc(short(o))}</span></a>${oLine(o) ? `<span class="t2 clamp">${inline(plain(oLine(o)))}</span>` : ""}</th>
       <td class="nowrap">${stageWord(o.state, o.state_text, IN_NAME)}</td><td class="nowrap hide-n">${stageWord(o.outside, o.outside_text, OUT_NAME)}</td><td class="r num">${o.timeline.length}</td><td class="num nowrap hide-n">${esc(o.last || "")}</td><td class="r num hide-n">${o.people.length || '<span class="none">0</span>'}</td></tr>`).join("");
     return `<div class="page" data-block="topics"><header class="pg-head"><h1 class="h-page">技术方向</h1><p class="sub">研究 agent 在跟的 ${O.length} 个技术方向，每个都具体到工程做法。按研究圈走到哪一步排。</p></header>
@@ -687,6 +687,7 @@
       ${srcOf("outside").length ? sec("outside", `${srcOf("outside").length} 个来源`, table("outside")) : ""}
       ${LIB ? "" : `<p class="note">来源统计那一份数据没有载入，这里只有名单里的研究者，研究圈和外部两层看不到。刷新页面再试一次。</p>`}`;
   }
+  let citedShown = 200;  // 「再显示 200 条」加上去的
   function libCited() {
     const t = S.q.get("t"), f = SRC_TYPES.some(([k]) => k === t) ? t : "all";
     const n = (k) => SRC.filter((x) => k === "all" || x.type === k).length;
@@ -696,8 +697,8 @@
     const row = (x) => `<tr><th scope="row"><a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">${esc(ID_RX.test(x.text) ? host(x.url) + " 上的原文" : x.text)}</a>${ID_RX.test(x.text) ? "" : ` <span class="muted small">${esc(host(x.url))}</span>`}${x.ctx ? `<span class="t2 clamp">${esc(cut(plain(x.ctx).replace(/^\s*\d{4}(-\d{2}){0,2}\s*[·:：]?\s*/, ""), 120))}</span>` : ""}</th>
       <td class="num nowrap hide-n">${esc(x.date || "")}</td><td>${[...x.o].map((oi) => objLink(O[oi])).join(" ")} ${[...x.p].filter((id) => PI[id] !== undefined).map((id) => `<a class="small" href="${hP(P[PI[id]])}">${esc(P[PI[id]].name)}</a>`).join("、")}</td></tr>`;
     return `<section class="sec lib-sec" data-block="library.cited"><h2 class="h-sec">agent 引用过的链接</h2><p class="note">agent 在技术方向和人物页里引用过的原始链接，每行下面是引用它的那句话。</p>${seg}
-      <div class="scroll-x"><table class="tbl"><caption class="sr">agent 引用过的原始链接</caption><thead><tr><th scope="col">材料</th><th scope="col" class="hide-n">日期</th><th scope="col">用在哪个方向，或者谁的页面</th></tr></thead><tbody>${list.slice(0, 200).map(row).join("")}</tbody></table></div>
-      ${list.length > 200 ? `<p class="note">只列最近的 200 条，按类型筛选可以看其余的。</p>` : ""}</section>`;
+      <div class="scroll-x"><table class="tbl"><caption class="sr">agent 引用过的原始链接</caption><thead><tr><th scope="col">材料</th><th scope="col" class="hide-n">日期</th><th scope="col">用在哪个方向，或者谁的页面</th></tr></thead><tbody>${list.slice(0, citedShown).map(row).join("")}</tbody></table></div>
+      ${list.length > citedShown ? `<p class="acts"><button type="button" class="btn" data-act="cited-more">已显示 ${fmt(citedShown)} 条，再显示 200 条</button></p>` : ""}</section>`;
   }
   function vPeople() {
     if (S.id && PI[S.id] !== undefined) return personPage(P[PI[S.id]]);
@@ -1574,13 +1575,13 @@
     </dl>${w.st.inq || w.st.outq ? `<p class="note">小字是 agent 的原句，出自${from}${w.st.read ? "。那句话同时讲了上位方向和这条本身，Atlas 按讲这条本身的那部分归类" : ""}。</p>` : ""}`;
   }
   // one rewrite of a signal. slot: what sits right under the lead; pick: the control that switches between rewrites
-  function readerCard(c, wid, slot = "", pick = "") {
+  function readerCard(c, wid, slot = "", pick = "", fallbackTitle = "") {
     const wr = WRITERS.find((x) => x.id === wid) || {}, name = wr.name || wid;
     const base = wr.base ? (WRITERS.find((x) => x.id === wr.base) || {}).name : "";  // a polish pass rewords another writer's draft
     if (!c) return `<div class="rd">${empty(name + " 没有改写这一条", "换另一版，或者展开下面的 agent 原文。")}</div>`;
     const p = (label, text) => (str(text) ? `<h3 class="rd-h">${label}</h3><p>${esc(text)}</p>` : "");
     return `<div class="rd">
-      <h2 class="h-page">${esc(str(c.title))}</h2>
+      <h2 class="h-page">${esc(str(c.title) || fallbackTitle)}</h2>
       ${str(c.summary) ? `<p class="lead">${esc(c.summary)}</p>` : ""}
       <div class="by"><span>Atlas 改写</span>${pick || `<span>${esc(name)}</span>`}${base ? `<span>初稿是 ${esc(base)} 写的</span>` : ""}</div>
       ${slot}
@@ -1600,7 +1601,7 @@
     const pick = have.length > 1 ? `<div class="tabs sub" role="radiogroup" aria-label="看哪一版改写">${[...have.map((x) => [x.id, x.name]), ["both", "两版并排"]].map(([id, l]) => { const on = id === (both ? "both" : ids[0]); return `<button type="button" data-act="writer" data-w="${esc(id)}" data-fk="writer:${esc(id)}" role="radio" aria-checked="${on}" tabindex="${on ? 0 : -1}">${esc(l)}</button>`; }).join("")}</div>` : "";
     return `<article class="detail${both ? " wide" : ""}" data-block="signals.detail">${bar}
       ${both ? `<div class="by"><span>Atlas 改写</span>${pick}</div>${sigFacts(w)}` : ""}
-      <div class="rd-cols n${ids.length}">${ids.map((id) => readerCard(w.rd[id], id, both ? "" : sigFacts(w), both ? "" : pick)).join("")}</div>
+      <div class="rd-cols n${ids.length}">${ids.map((id) => readerCard(w.rd[id], id, both ? "" : sigFacts(w), both ? "" : pick, wTitle(w))).join("")}</div>
       <details class="orig"><summary>agent 原文</summary>${md(w.raw, "")}</details></article>`;
   }
   const SIG_FIELDS = ["是什么", "为什么值得看", "证据", "全局位置", "把握", "什么情况说明我错了", "接下来盯什么", "粗略旁证", "复核结论"];
@@ -1936,7 +1937,7 @@
     const famCounts = FAMS.map((_, fi) => O.filter((o) => o.fam === fi).length);
     const fam = FAMS.map((f, fi) => famCounts[fi] ? `<li><button type="button" data-act="mfam" data-fi="${fi}" aria-pressed="false"${tipAttr(f.desc)}>${famDot(fi)}<span>${esc(f.label)}</span><span class="c">${famCounts[fi]}</span></button></li>` : "").join("");
     const stanceLeg = STANCE_KEYS.map(([k, l]) => `<li><span class="sw-dot s-${k}"></span>${esc(l)}</li>`).join("");
-    const watch = M.anchors.map(([kind, key]) => `<li><button type="button" data-act="manchor" data-key="${esc(kind + key)}" aria-pressed="false"><span class="ring${kind === "watch" ? " dash" : ""}"></span><span>${esc(kind === "watch" ? (WL[+key] ? wTitle(WL[+key]) : "") : (SG.find((s) => s.id === key) || {}).title)}</span></button></li>`).join("");
+    const watch = M.anchors.filter(([kind, key]) => (kind === "watch" ? WL[+key] : SG.find((s) => s.id === key))).map(([kind, key]) => `<li><button type="button" data-act="manchor" data-key="${esc(kind + key)}" aria-pressed="false"><span class="ring${kind === "watch" ? " dash" : ""}"></span><span>${esc(kind === "watch" ? (WL[+key] ? wTitle(WL[+key]) : "") : (SG.find((s) => s.id === key) || {}).title)}</span></button></li>`).join("");
     const people = [...P].sort((a, b) => a.name.localeCompare(b.name)).filter((p) => p.onTimeline.length).map((p) => `<option value="${esc(p.id)}">${esc(p.name)}（${p.onTimeline.length}）</option>`).join("");
     const bars = STEP_COUNTS.map((n, i) => `<rect x="${i}" y="${20 - Math.min(20, 3 + n * 1.4)}" width="0.72" height="${Math.min(20, 3 + n * 1.4)}" class="${i <= RUN_STEP && i >= STEP_OF[keyOf(DAYCUT)] ? "rec" : ""}"></rect>`).join("");
     return `<div class="map-page" data-block="map"><h1 class="sr">图谱</h1><div class="map-col">
@@ -2237,6 +2238,7 @@
       else if (act === "hub-off") { HUB.on = false; HUB.off = true; asOff(); renderChrome(); render(true); }
       else if (act === "hub-again") { HUB.off = false; HUB.gone = false; HUB.wait = true; renderChrome(); render(true); hubStart(); }
       else if (act === "reload") location.reload();
+      else if (act === "cited-more") { citedShown += 200; render(true); }
       else if (act === "hub-retry") { hubAsk = null; render(true); }
       else if (act === "hub-who") { hubWho.delete(b.dataset.id); render(true); }
       else if (act === "assist") asOpen(!AS.open);
