@@ -225,7 +225,7 @@ if (cmd === 'list') {
   if (!run || !day) process.exit(1)
   const r = day.run, ly = day.layers
   const events = [
-    `读收件箱：研究者 ${ly.researchers ?? '缺'} 条`, `读收件箱：研究圈 ${ly.field ?? '缺'} 条`, `读收件箱：外部 ${ly.outside ?? '缺'} 条`,
+    `读收件箱：研究者 ${ly.researchers ?? 0} 条`, `读收件箱：研究圈 ${ly.field ?? 0} 条`, `读收件箱：外部 ${ly.outside ?? 0} 条`,
     `检索 ${r.search ?? 0} 次，读原文 ${r.read_doc ?? 0} 篇`, `核对引文 ${r.quote ?? 0} 处`, `更新图谱，正式信号 ${r.signals ?? 0} 条`, '写日志',
   ]
   const update = patch => {
