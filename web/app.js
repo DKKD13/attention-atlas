@@ -230,7 +230,7 @@
     const url = kind === "x" && /^\d+$/.test(v) ? "https://x.com/i/status/" + v : ax ? "https://arxiv.org/abs/" + ax : "";
     const label = kind === "x" ? "X 帖" : ax ? "论文" : "来源";
     return url ? `<a class="srcmark" href="${esc(url)}" target="_blank" rel="noopener noreferrer" data-tip="${esc(idTip(id))}">${label}</a>`
-      : `<span class="srcmark" tabindex="0" data-tip="${esc(idTip(id))}">${label}</span>`;
+      : `<span class="srcmark" tabindex="0" role="note" aria-label="${esc(idTip(id))}" data-tip="${esc(idTip(id))}">${label}</span>`;
   }
   const ID_ONE = "`(?:x|bsky|arxiv|gh|blog|hf|lab|rel|a|t|h):[^`]+`";
   const ID_PAREN = new RegExp(`(\\]\\([^)\\s]+\\))?\\s*[（(]\\s*(${ID_ONE}(?:\\s*[、,，;；]\\s*${ID_ONE})*)\\s*[）)]`, "g");
@@ -506,7 +506,7 @@
         ${f["可靠性备注"] ? `<details class="orig"><summary>agent 的核实备注</summary>${md(f["可靠性备注"], "people")}</details>` : ""}
         ${hp ? hubPersonTabs(hp, p, "atlas") : ""}
       </header>
-      <section class="sec"><h2 class="h-sec">现在在关注<small>${p.attention.length} 个技术方向，关注不等于看好</small></h2>
+      <section class="sec"><h2 class="h-sec">现在在关注<small>${p.attention.length} 个技术方向，关注不等于看好；带色点的是图谱在跟的方向，可以点开</small></h2>
         ${att ? `<div class="scroll-x"><table class="tbl"><caption class="sr">这个人现在关注的技术方向</caption><thead><tr><th scope="col">技术方向</th><th scope="col"${tipAttr(GLOSS.深度)}>深度</th><th scope="col"${tipAttr(GLOSS.立场)}>立场</th><th scope="col" class="hide-n">首次</th><th scope="col" class="hide-n">证据</th></tr></thead><tbody>${att}</tbody></table></div>` : `<p class="note">没有。</p>`}</section>
       <section class="sec"><h2 class="h-sec">在评价和争论<small>对别人工作的反应，不算关注</small></h2>${dated(p.reacting)}</section>
       <section class="sec"><h2 class="h-sec">淡出</h2>${dated(p.fading)}</section>
