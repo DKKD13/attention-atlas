@@ -45,7 +45,7 @@ push_token() {
 }
 
 running() { [ -f "$PID" ] && kill -0 "$(cat "$PID")" 2>/dev/null; }
-url() { grep -o "http://127\.0\.0\.1:$PORT/?token=[A-Za-z0-9_-]*" "$LOG" 2>/dev/null | tail -1 || true; }
+url() { grep -o "https\{0,1\}://[A-Za-z0-9.:-]*/?token=[A-Za-z0-9_-]*" "$LOG" 2>/dev/null | tail -1 || true; }
 
 case "${1:-start}" in
   stop)
@@ -80,7 +80,9 @@ else
 fi
 
 U="$(url)"
-if [ -n "$U" ]; then
+if [ -n "$PUBLIC_HOST" ]; then
+  echo "从公网入口进：https://$PUBLIC_HOST （先输入口令；DSH 刚重启的话，入口大约 1 分钟后才认新的登录）"
+elif [ -n "$U" ]; then
   echo "登录地址（只给自己用，不要转发；从别的电脑看先做 ssh -L $PORT:127.0.0.1:$PORT）："
   echo "$U"
 else
