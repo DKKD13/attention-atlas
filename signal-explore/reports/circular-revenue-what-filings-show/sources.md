@@ -13,11 +13,10 @@
 | 现行 | 初稿 12-19、终审 12-20 | https://www.ecfr.gov/current/title-17/chapter-II/part-210/subject-group-ECFR4bd1dca2e2d0f5e/section-210.4-08 | should 管列报位置 | 总括句 "If applicable to the person for which the financial statements are filed, the following shall be set forth"（后文：报表正面或附注）；(k)(1) "Amounts of related party transactions should be stated on the face of the balance sheet, statement of comprehensive income"（后文含现金流量表）。初稿误引为 "should be shown on the face" |
 | 现行 | 终审 12-20 | https://viewpoint.pwc.com/dt/us/en/pwc/accounting_guides/financial_statement_/financial_statement___18_US/chapter_26_related_p_US/262_scope_and_releva_US.html | 权益法被投资方属关联方 | ASC 850-10-20 关联方定义第二项起首 "Entities for which investments in their equity securities would be required, absent the election of the fair value option"（后文：按权益法核算） |
 
-## 复核核到、我未自开
+## Mac 本机文件（12-20 补）
 
-- NVIDIA 10-Q 附注 10（印刷第 19–20 页）担保分项中的 SB Energy：WebFetch 文本在附注 10 开头截断。
-- NVIDIA 10-Q 附注 13（印刷第 25 页）收入集中度与关联方段落：同上。
-- FASB 2025-12-01 备忘录对现行指引的综述 "meet the definition of a related party"：本轮检索 storage.fasb.org 未找到该份。
+- NVIDIA 10-Q 原件：reviews/evidence/circular-revenue-what-filings-show-20261220/，URL https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/nvda-20261025.htm ，取得 2026-12-19T16:56:47Z，HTTP 200，1,665,705 字节，sha256 21cece26082e9d24ef32ccbe42175d042d2914e6316b7e976d284fcc98bea6d8，HTML 按印刷页码。附注 10 印刷第 19–20 页："…on behalf of a customer, an affiliate of OpenAI Group PBC, or OpenAI, related to leases for approximately 4.25 gigawatts of IT load…"、"In exchange for the guarantees, the site will exclusively host NVIDIA AI infrastructure, subject to limited exceptions."，汇总表 SB Energy 105.0、合计 118.0（十亿美元）。附注 13 印刷第 25 页："For the third quarter of fiscal year 2027, three direct customers represented 14%, 11%, and 11% of total revenue"；表注 (2) 前五大美国直接客户 76%／85%。Item 4（印刷第 38–39 页之间）："Senior management failed to report their relationships as required by our Code of Conduct and Conflict of Interest Policy."；"including whether related party disclosures may be required"（全文唯一一处 related party）。
+- FASB PCC Topic 7 Memo No. 4（Issue Date December 1, 2025，供 2025-12-12 会议）：URL https://storage.fasb.org/PCC%20Topic%207-EquityMethodofAccounting-2025%2012%2012.pdf ，取得 2026-12-19T16:59:06Z，HTTP 200，319,078 字节，sha256 e5718b252b5e8c8c723623dd8733f3ab04cb39072a6fde6fb45865bf570a0080。第 25 段 (a)，页脚 "Page 9 of 16"："Equity method investments, including those for which the FVO has been elected, meet the definition of a related party."
 
 ## 打不开
 

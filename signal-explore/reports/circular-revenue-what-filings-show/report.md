@@ -40,7 +40,13 @@ key_numbers:
 - **附注 1、8**：为第三方的付款义务提供信用支持担保，包括 neocloud 伙伴的数据中心租约；附注 8 说担保用于 "land, power, shell, and data center infrastructure financing arrangements"，部分安排 "include fees payable to us"，截至 10-25 信用衍生资产 4.5 亿美元。
 - **附注 7 脚注 (1)**：与 Groq, Inc. 和 Poolside, Inc. 的非独家许可协议相关的**余额**分别为 10 亿与 29 亿美元，列在应计及其他流动负债里的「应计购买对价」；另有 10 亿美元 Poolside 长期对价列在其他长期负债。**这是截至 10-25 的负债余额，不是本期费用。**初稿写成「计提」并放在「费用侧」，改正。
 
-初稿说「没有一处把这些对象称作客户」，要收窄：复核指出附注 10（印刷第 19–20 页）的担保分项里有 SB Energy 这一项作为反例，附注 13（印刷第 25 页）有收入集中度与关联方的段落。**这两处我这一侧读不到**（WebFetch 取到的文本到附注 10 开头就截断），标为「复核核到、我未自开」。初稿「本轮没找到英伟达的收入集中度和 related party 段」不是文件里没有，是我没读到那一段，撤回。
+初稿说「没有一处把这些对象称作客户」，不成立。附注 10 我这一侧读不到（WebFetch 文本到附注 10 开头截断），下面用的是Mac 本机文件 reviews/evidence/circular-revenue-what-filings-show-20261220/，URL 同上，取得 2026-12-19T16:56:47Z，HTTP 200，1,665,705 字节，sha256 21cece26082e9d24ef32ccbe42175d042d2914e6316b7e976d284fcc98bea6d8；HTML 无物理页，按文中印刷页码：
+
+- **附注 10，印刷第 19–20 页**："SB Energy Corp. credit support guarantees – In the third quarter of fiscal year 2027, we entered into guarantees with SB Energy Corp., or SB Energy, capped at a total of $105 billion, to provide credit support on a land, power, and shell buildout with subsidiaries of SB Energy that are deemed to be VIEs, on behalf of a customer, an affiliate of OpenAI Group PBC, or OpenAI, related to leases for approximately 4.25 gigawatts of IT load in the aggregate at SB Energy's PORTS Technology Campus in Pike County, Ohio." 同段："In exchange for the guarantees, the site will exclusively host NVIDIA AI infrastructure, subject to limited exceptions." 担保汇总表：SB Energy 一项 1,050 亿美元，合计 1,180 亿美元。**被称作客户的是 "an affiliate of OpenAI Group PBC"，不是 OpenAI 本身**，照原文写。
+- **附注 13「Segment Information」，印刷第 25 页**：本季三家直接客户分别占总收入 14%、11%、11%，前九个月四家为 13%、12%、12%、11%（原句 "three direct customers represented 14%, 11%, and 11% of total revenue"），均主要归属 Compute & Networking 分部；表注 (2) 美国总部前五大直接客户占美国收入 76%（上年同期 85%）。**没有点名。**
+- **关联方**：全文 "related party" 只出现一次，不在附注 13，而在 **Item 4 Controls and Procedures（印刷第 38–39 页之间）的重大缺陷描述**里：控制未能保证某些关系被传达给负责财务报告的人员，"including whether related party disclosures may be required"；前一条是 "Senior management failed to report their relationships as required by our Code of Conduct and Conflict of Interest Policy."。复核把「集中度」和「related party」写成附注 13 的同一处，实际是两处，这里拆开。
+
+初稿「本轮没找到英伟达的收入集中度和 related party 段」不是文件里没有，是我没读到，撤回。
 
 来源：[NVIDIA Q3 FY2027 10-Q](https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/nvda-20261025.htm)
 
@@ -75,8 +81,9 @@ CoreWeave 截至 2026-09-30 的 10-Q（2026-11-12 报送），附注 2：单季�
 初稿的推理链是：规则用 should → 可以不披露；该条不定义关联方 → 少数股权不触发 → 归属层是结构性空白。三环都不成立：
 
 1. **should 管的是列报位置，不是要不要披露。** 17 CFR 210.4-08 的总括句是 "If applicable to the person for which the financial statements are filed, the following shall be set forth"，后文说放在报表正面或附注里；(k)(1) 原句是 "Amounts of related party transactions should be stated on the face of the balance sheet, statement of comprehensive income"（及现金流量表）。初稿把 (k)(1) 引成 "should be shown on the face"，措辞也引错了。
-2. **权益法被投资方本来就属于关联方。** ASC 850-10-20 对关联方的定义第二项是 "Entities for which investments in their equity securities would be required, absent the election of the fair value option"（后文：按权益法核算的被投资方）。复核另引 FASB 2025-12-01 备忘录对现行指引的综述，原句 "meet the definition of a related party"，我本轮没有找到这份备忘录，标「复核核到、我未自开」。英伟达那 39 亿美元正是按权益法记的。
-3. **已经有具名交易的披露**：Groq、Poolside 的许可安排余额，复核所指附注 10 的 SB Energy 担保分项，附注 13 的关联方段落。
+2. **权益法被投资方本来就属于关联方。** ASC 850-10-20 对关联方的定义第二项是 "Entities for which investments in their equity securities would be required, absent the election of the fair value option"（后文：按权益法核算的被投资方）。FASB 私营公司委员会（PCC）的会议备忘录（Topic 7, Equity Method of Accounting，Memo No. 4，Issue Date December 1, 2025，供 2025-12-12 公开会议）第 25 段 (a)，页脚 "Page 9 of 16"，逐字："Equity method investments, including those for which the FVO has been elected, meet the definition of a related party. Therefore, an entity must provide related party disclosures for material intra-entity transactions"。这是 Mac 本机文件（https://storage.fasb.org/PCC%20Topic%207-EquityMethodofAccounting-2025%2012%2012.pdf ，取得 2026-12-19T16:59:06Z，HTTP 200，319,078 字节，sha256 e5718b252b5e8c8c723623dd8733f3ab04cb39072a6fde6fb45865bf570a0080）。注意它是 PCC 的工作备忘录对现行指引的综述，不是准则本身。英伟达那 39 亿美元正是按权益法记的。
+3. **已经有具名交易的披露**：Groq、Poolside 的许可安排余额；附注 10 的 SB Energy 担保（代 OpenAI 的一家关联方、称其为 customer、换取独家部署英伟达 AI 基础设施）。
+4. **另一面也要记**：英伟达自己在 Item 4 承认存在重大缺陷，高管未按规定报告其关系，控制未能保证判断是否需要关联方披露。所以「归属拿不到」除了没有汇总，还有一个由公司自己披露的内控原因。
 
 所以归属层改为**待检验**：已有一部分具名交易的披露，但还没有拿到覆盖全部投资对象、能和同期确认收入对齐的汇总。初稿说「需要规则变化才会出现」，也撤回。
 
@@ -94,7 +101,7 @@ CoreWeave 截至 2026-09-30 的 10-Q（2026-11-12 报送），附注 2：单季�
 
 ### 分开层级
 - **投资与担保层**：确认。
-- **集中度层**：确认；CoreWeave 字母跨期可能换人；英伟达附注 13 的收入集中度复核核到、我未自开。
+- **集中度层**：确认；CoreWeave 字母跨期可能换人；英伟达附注 13 只给百分比不点名（Mac 本机文件）。
 - **可取消层**：19 亿美元改列确认；「已量出 RPO 变动」不成立。
 - **「少数股权不触发关联方」「归属在制度上不会出现」**：不成立。
 - **归属层**：待检验。
@@ -125,6 +132,8 @@ RPO 受新签、确认、合同条款变化三件事影响。19 亿美元告诉�
 | 127 亿美元 | 未实现收益（估值） | 同上 | 附注 6，句首 "In November 2026" | 季末之后 | 采用，标明季后、估值非现金 |
 | 29 亿 / 10 亿美元 | 负债余额 | 同上 | 附注 7 脚注 (1) | 截至 10-25 的应计购买对价，Poolside / Groq | 采用为余额，不当费用 |
 | 4.5 亿美元 | 信用衍生资产 | 同上 | 附注 8 | 截至 10-25 | 采用 |
+| 1,050 亿 / 1,180 亿美元 | 担保上限 | 同上（Mac 本机文件） | 附注 10，印刷第 19–20 页 | SB Energy 一项 / 合计；代 OpenAI 的一家关联方 | 采用 |
+| 14% / 11% / 11% | 收入集中度 | 同上（Mac 本机文件） | 附注 13，印刷第 25 页 | 三家直接客户，本季，不点名 | 采用 |
 | 36.61 亿 / 83.14 亿美元 | 收入 | CoreWeave 10-Q | — | 单季 / 前九个月 | 采用 |
 | 24% / 30%；33% / 26% | 收入集中度 | 同上 | 附注 2 | 字母跨期可能指不同客户 | 采用当期值，不跨期连线 |
 | 1,323 亿美元 | RPO 余额 | 同上 | 附注 2 | 扣除估计可变对价 | 采用，不读成订单 |
@@ -147,7 +156,7 @@ RPO 受新签、确认、合同条款变化三件事影响。19 亿美元告诉�
 
 - 「客户 A」看上去像稳定标识，附注里那句「可能指不同客户」是一句小字。
 - 递延收入改列写在附注 2 的合同余额一段里，不在摘要里。
-- 关联方段落在 10-Q 后部，长文件被截断读取时最容易漏掉（这一份报告的初稿就漏了）。
+- 担保、集中度、内控缺陷分在附注 10、附注 13、Item 4 三处，长文件被截断读取时最容易漏掉（这一份报告的初稿就漏了）。
 
 ## 影响
 
@@ -159,14 +168,13 @@ RPO 受新签、确认、合同条款变化三件事影响。19 亿美元告诉�
 
 ## 可能看错的地方
 
-- 英伟达附注 10、13 我没有读到，只引复核的页码与结论。
-- FASB 2025-12-01 备忘录我没有找到原件。
+- 英伟达附注 10、13 与 Item 4、FASB PCC 备忘录都只经 Mac 本机文件读到上面几句，没有通读。
 - 甲骨文 10-Q 后段本轮没读到，可能另有集中度或关联方信息。
 - 19 亿美元涉及哪些合同、是否与集中度表里的客户有关，文件没说。
 
 ## 接下来看什么
 
-- **读全英伟达附注 10 与 13**：换入口取完整文本（例如 Mac 本机保存原件）。**复查日 2027-01-31。** 到期仍读不到：维持「复核核到、我未自开」。
+- **英伟达重大缺陷的整改**：下一期 10-Q／年报 Item 4 是否宣布整改完成，以及是否随之新增关联方附注。**复查日 2027-03-31。** 到期没有：写明重大缺陷仍未整改、关联方附注仍缺。
 - **归属层**：任何一家发行人给出覆盖全部投资对象、能与同期收入对齐的关联方收入汇总，或出现就此发出的问询函与答复。**复查日 2027-06-30。** 到期没有：写「仍只有零散具名交易」，不要用「投资余额 ÷ 收入」之类自制比例替代。
 - **可取消层**：下一期 CoreWeave 10-Q 是否再有可取消改列，以及是否给出对 RPO 的影响。**复查日 2027-03-31。** 到期没有新的改列：写「仍是单季一笔」。
 - **证伪条件（按层）**：英伟达后续 10-Q 删去或大幅调低非上市股权与担保金额，证伪的是投资与担保层；CoreWeave 更正那笔改列，证伪的是可取消层。小额关联收入、或下一季没有再改列，都**证伪不了**「全市场循环规模」这类判断，本报告也不对那个判断下结论。
@@ -195,8 +203,6 @@ RPO 受新签、确认、合同条款变化三件事影响。19 亿美元告诉�
 
 ## 没用到的
 
-- 英伟达 10-Q 附注 10、13 原文（读取截断）。
-- FASB 2025-12-01 备忘录（未找到）。
 - SEC 问询函档案、三家的年报与审计报告。
 
 ## 看过但没采用
@@ -206,4 +212,5 @@ RPO 受新签、确认、合同条款变化三件事影响。19 亿美元告诉�
 ## 修订记录
 
 - 2026-12-19 · Claude · 第 19 题，首版。
-- 2026-12-20 · Claude · 终审（Codex 13 条，退回重做）。本轮重开：NVIDIA 10-Q 附注 1、6、7、8（616.5 亿与 655.28 亿、39 亿权益法、127 亿句首 "In November 2026"、附注 7 脚注 (1) 余额 10 亿／29 亿与 10 亿长期、信用衍生资产 4.5 亿）；CoreWeave 10-Q 附注 2、3；Oracle 新闻稿与 10-Q；17 CFR 210.4-08 总括句与 (k)(1)；ASC 850-10-20（PwC Viewpoint）。撤回：「should 等于可以不给」；(k)(1) 误引为 "shown"；29 亿／10 亿是费用；19 亿是 RPO 变动；127 亿发生在本季；「英伟达没有收入集中度与关联方段」；「没有一处称作客户」；「字母按当期排序分配」；「少数股权不触发关联方」「归属在制度上不会出现」；「几乎无处不在」「谁都不会并排放」与无链接页面；Oracle 420 亿的主体；把三家合并成同一笔交易两端的独立性论证；证伪条件的层级。复核核到、我未自开：NVIDIA 附注 10（SB Energy）、附注 13（印刷第 25 页）、FASB 2025-12-01 备忘录。归属层 空白 → 待检验。
+- 2026-12-20 · Claude · 终审（Codex 13 条，退回重做）。本轮重开：NVIDIA 10-Q 附注 1、6、7、8（616.5 亿与 655.28 亿、39 亿权益法、127 亿句首 "In November 2026"、附注 7 脚注 (1) 余额 10 亿／29 亿与 10 亿长期、信用衍生资产 4.5 亿）；CoreWeave 10-Q 附注 2、3；Oracle 新闻稿与 10-Q；17 CFR 210.4-08 总括句与 (k)(1)；ASC 850-10-20（PwC Viewpoint）。撤回：「should 等于可以不给」；(k)(1) 误引为 "shown"；29 亿／10 亿是费用；19 亿是 RPO 变动；127 亿发生在本季；「英伟达没有收入集中度与关联方段」；「没有一处称作客户」；「字母按当期排序分配」；「少数股权不触发关联方」「归属在制度上不会出现」；「几乎无处不在」「谁都不会并排放」与无链接页面；Oracle 420 亿的主体；把三家合并成同一笔交易两端的独立性论证；证伪条件的层级。归属层 空白 → 待检验。
+- 2026-12-20 · Claude · 终审补充：附注 10（SB Energy 1,050 亿美元担保，"on behalf of a customer, an affiliate of OpenAI Group PBC"）、附注 13（三家直接客户 14%／11%／11%，不点名）、Item 4 重大缺陷（唯一一处 "related party"）、FASB PCC Memo No. 4（2025-12-01）第 25 段 (a)，均由 Mac 本机文件补上。纠正复核一处：附注 13 没有关联方段，集中度与关联方是两处。
