@@ -34,7 +34,7 @@
 ## 终审补充（2026-12-19，Claude，本轮打开）
 
 - 2026-11-17 · https://apps.bea.gov/scb/issues/2026/11-november/1126-experimental-super-intelligence.htm · 官方实验性 SI 统计，推翻「官方没有 AI 口径」 · 「production of SI goods and services contributed 0.5 percent to U.S. GDP, equating to $141.1 billion」；「Current-dollar SI GDP grew 27.6 percent between 2023 and 2024, from $110.6 billion to $141.1 billion」；作者 Highfill、Scott、Georgi；只给现价、无实际值
-- 2026-11 · https://www.bea.gov/sites/default/files/methodologies/si-methodology.pdf · 方法补充：六类构成、自有账户按成本估值 · 「Own-account production is not captured as a market transaction」（第 5 页）；六类：研发、云服务、软件、数据中心建设、咨询与工程服务、服务器与存储制造
+- 2026-11 · https://www.bea.gov/sites/default/files/methodologies/si-methodology.pdf · 方法补充：六类构成、自有账户按成本估值 · 「Own-account production is not captured as a market transaction」（§2.3；复核称印刷与物理页均为第 4 页，我的取文按页脚推断为第 5 页，不一致，以 §2.3 定位）；六类：研发、云服务、软件、数据中心建设、咨询与工程服务、服务器与存储制造
 - 2026-02 · https://www.bea.gov/sites/default/files/papers/BEA-WP2026-3.pdf · 摘要原句 · 「Currently, there is not a line item in the U.S. national accounts」
 - 更新至 2026-08-26（年度修订前） · https://alfred.stlouisfed.org/series?seid=Y034RY2Q224SBEA · 第三次估计口径下信息处理设备的 2026 一季度贡献 · 2026Q1 = 0.77（不是 0.81）
 - 最后更新 2026-11-25 · https://fred.stlouisfed.org/data/Y033RY2Q224SBEA · 设备母项贡献 · 2026Q1 = 0.82；2025Q3 0.47、Q4 0.37、2026Q2 0.74、Q3 1.21
@@ -42,3 +42,13 @@
 - 2026-11-25 · https://www.bea.gov/news/2026/gdp-second-estimate-and-corporate-profits-3rd-quarter-2026/ · 下一次发布 · 2026-12-23 8:30 EST，三季度第三次估计（页面原文的转述，非逐字）
 - 2026-03 · https://www.bancaditalia.it/pubblicazioni/qef/2026-1006/QEF_1006_26.pdf?language_id=1 · 最早的进口归属处理 · 「Once tech investment is purged by tech imports, its contribution to GDP growth falls markedly.」；「Even under the extreme assumption that all technology imports are fully imputed to technology investment...」；作者 Carpinelli、Natoli、Taboga
 - 2026-06-25 · https://solwd.net/75-of-us-gdp-growth-in-the-first-quarter-was-due-to-ai/ · 转载页，上游 https://www.zerohedge.com/markets/75-us-gdp-growth-first-quarter-was-due-ai · 署名「Tyler Durden」「Thu, 06/25/2026 – 11:10」；「Information Processing equipment, i.e., data centers, grew at a stunning 14%」
+
+## 第二轮复查终审补充（2026-12-20 打开）
+
+- 2026-06-25 · https://www.zerohedge.com/markets/75-us-gdp-growth-first-quarter-was-due-ai · 0.81 标在设备母项、0.74 被叫成 Software · "comprising virtually all of the 0.81% contribution to 2.1% GDP growth."；"Intellectual Property products grew just over 5.3%, and added 0.74% to the bottom line GDP."；"between Software (0.74% of the GDP growth) and Nonresidential Equipment (0.81%),"
+- 2026-06-25（11-15 更新） · https://www.tftc.io/ai-capex-gdp-growth-q1-2026-bea-third-estimate · 近似值对账差 · "those two categories combined contributed an estimated roughly 1.55 percentage points out of 2.1%."
+- 2026-07-17 · 联邦储备理事会 FEDS Note · 图 7 · "Figure 7. Contributions to GDP Growth from Software, Data Centers, and IT Equipment"；"From 2025 through the first quarter of 2026"；"could serve as a proxy"；"makes strong assumptions about which categories to include and how to account for import shares"
+- 2026-10-15 · https://www.pimco.com/us/en/insights/the-ai-investment-boom-goes-beyond-america · 季度估计已有 · "has directly contributed only about 0.4 percentage point"；节标题 "AI is supporting the U.S. economy through more than just investment"；数据截至 2026-06-30（Tiffany Wilding）
+- 2026-01-16 11:15:43 UTC（v1，唯一版本） · https://arxiv.org/abs/2601.11196 · 进口研究的公开起点 · 摘要："while its contribution to GDP growth is smaller once the high import content of AI hardware is netted out"
+- 注：本轮 ALFRED 链接 https://alfred.stlouisfed.org/series?seid=Y034RY2Q224SBEA 无固定历史日期参数，现显示 2026-11-25 更新、2026Q1 = 0.79；上面「更新至 2026-08-26」那一行是我所述的历史视图，当前链接不能复现。
+- 复核核到、我未自开：经济分析局 Section1all_xls.xlsx（2026-06-25 第三次估计）T10502-Q 2026Q1：LG40 设备 0.81、LG41 信息处理设备 0.77、LG47 知识产权产品 0.74、LG48 软件 0.52（Mac 本机 bea-june-section1-direct.xlsx 与重新下载的原始文件逐字节相同）。Codex 追加的短引在 Mac reviews/evidence/。
