@@ -33,3 +33,12 @@
 - 路易斯安那州议会术语表（legis.la.gov/LEGIS/Glossary.aspx）：Suspension of Law「The legislature may suspend a law for a restricted period of time by adoption of a Concurrent Resolution.」该条另写此类决议具有法律效力、不受州长否决。
 - Mac 本机文件（不是云端重开）：康涅狄格 PA 26-15 官方 PDF，cga.ct.gov/2026/ACT/PA/PDF/2026PA-00015-R00SB-00005-PA.PDF，2026-12-19 14:43 UTC，HTTP 200，362,657 字节，sha256 前缀 98052c11，存于 reviews/evidence/。「Sec. 2. (NEW) (Effective October 1, 2026) (a) As used in this section:」第 (8) 项「Frontier developer means any person doing business in the state who intends to train, initiates the training of or trains a foundation model and, in doing so, uses, or intends to use, a quantity of computing power that is greater than ten to the twenty-sixth power integer or floating-point operations」；第 (9) 项 Large frontier developer 另加「annual gross revenues in excess of five hundred million dollars for the most recently completed calendar year」；同节定义 Covered employee。
 - 纽约 S8828 / chap. 96：nysenate.gov 对 Mac 返回 403、开放 API 401，只有检索工具里的 Actions 摘录（Mar 27, 2026 signed chap.96 等），未升级。
+
+## 第二轮终审（2026-12-20，Claude）
+
+本轮没有新开原件，以下为第二轮复核核到、我未自开：
+- 纽约 S8828 PDF：Mac 本机文件 reviews/evidence/state-ai-laws-enacted-count-20261219/ny-amendment.pdf，fetch-log-3.json 记 2026-12-19T15:04:15Z、HTTP 200、31,267 字节，原址 legislation.nysenate.gov/pdf/bills/2025/S8828；第 9 页表头 S. 8828，§3 第 31–32 行、§5 第 40–45 行。
+- nysenate.gov bill 页 Actions 表首行「Mar 27, 2026 | signed chap.96」。
+- 加州 SB53（Chapter 138）§22757.12(a)「a large frontier developer」、(c)(1)「a frontier developer」、(c)(2) 风险评估、(c)(3) system card／model card。
+- OpenAI Frontier Governance Framework PDF 物理第 3 页 Introduction「this FGF is our Frontier AI Framework」（Mac 本机文件，sha256 与首轮相同）；加州议会 2026-10-27 听证会 OpenAI 陈述 PDF。
+- Cooley 页面日期「April 1, 2026」。
