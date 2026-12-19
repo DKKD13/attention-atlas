@@ -36,3 +36,12 @@ assistant uses the same gateway.
 From another computer: `ssh -L 18210:127.0.0.1:18210 doudou-dev`, then open the printed address. The panel reaches the
 hub through DSH's own `/api/atlas/hub/api/*` routes, so the library shows the whole store behind the DSH login, also
 over a tunnel.
+
+## Public entry
+
+https://atlas.doudou-board.workers.dev is a Cloudflare Worker (a copy of DSH Projects' entry worker, its own secrets) that
+reaches 127.0.0.1:18210 through a VPC service on the existing dsh-projects tunnel. Two gates: the entry passcode, then
+DSH's own login. Its files live on the Mac in `~/.local/state/mira-v4-local/atlas-entry/` (README there: rotate, links,
+removal). On the dev machine `~/atlas-dev/run/public-host` holds the host name and `~/atlas-dev/run/entry-push.key` (600)
+the push key; with both present `atlas-dsh.sh` starts DSH with `--public-url/--trusted-host` and pushes each new login
+token to the Worker. Without them it stays local only.

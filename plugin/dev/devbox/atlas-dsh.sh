@@ -4,6 +4,7 @@
 #   atlas-dsh.sh            start it (or say it is already running), then print the login address
 #   atlas-dsh.sh stop       stop the one this script started
 #   atlas-dsh.sh status     one JSON line
+#   atlas-dsh.sh push       tell the public entry the current login token again
 #
 # Everything lives under $ATLAS_DEV (default ~/atlas-dev): its own DSH_HOME, profile `atlas`, port 18210 on 127.0.0.1.
 # The model key is read from $ATLAS_KEY_FILE (default ~/.config/doudou-eval/hakko-newapi.env, HAKKO_NEWAPI_KEY) into the
@@ -18,9 +19,30 @@ DSH_BIN="${ATLAS_DSH_BIN:-/home/wangzhenhao/.npm-global/bin/dsh}"
 NODE_DIR="${ATLAS_NODE_DIR:-/home/wangzhenhao/.local/state/mira-projects/toolchains/node-v24.15.0-linux-x64/bin}"
 KEY_FILE="${ATLAS_KEY_FILE:-$HOME/.config/doudou-eval/hakko-newapi.env}"
 DIR="$ATLAS_DEV/run"
+# public entry (a Cloudflare Worker in front, see README): its host name in run/public-host, its push key in run/entry-push.key
+PUBLIC_HOST="${ATLAS_PUBLIC_HOST:-$(cat "$DIR/public-host" 2>/dev/null || true)}"
+PUSH_KEY_FILE="$DIR/entry-push.key"
 LOG="$DIR/dsh.log"
 PID="$DIR/dsh.pid"
 mkdir -p "$DIR"
+
+# Tell the public entry the new DSH login token, the way DSH Projects' serve.py does (report_token): POST the bare token as
+# text/plain to https://<host>/__token with the push key in x-dshp-push; 5 tries, 10 s apart. Neither value is printed.
+push_token() {
+  [ -n "$PUBLIC_HOST" ] && [ -s "$PUSH_KEY_FILE" ] || return 0
+  local tok hdr i
+  tok="$(grep -o 'token=[A-Za-z0-9_-]*' "$LOG" 2>/dev/null | tail -1 | cut -d= -f2)"
+  [ -n "$tok" ] || { echo "日志里还没有登录口令，没有报给公网入口。"; return 0; }
+  hdr="$(mktemp)"; chmod 600 "$hdr"
+  printf 'x-dshp-push: %s\n' "$(tr -d '[:space:]' < "$PUSH_KEY_FILE")" > "$hdr"
+  for i in 1 2 3 4 5; do
+    if printf '%s' "$tok" | curl -fsS -m 20 -o /dev/null -X POST -H @"$hdr" -H 'content-type: text/plain' -A atlas-launcher --data-binary @- "https://$PUBLIC_HOST/__token"; then
+      echo "已把登录口令报给 https://$PUBLIC_HOST"; rm -f "$hdr"; return 0
+    fi
+    sleep 10
+  done
+  rm -f "$hdr"; echo "报给公网入口失败了 5 次；公网入口暂时进不去，本机转发仍可用。"
+}
 
 running() { [ -f "$PID" ] && kill -0 "$(cat "$PID")" 2>/dev/null; }
 url() { grep -o "http://127\.0\.0\.1:$PORT/?token=[A-Za-z0-9_-]*" "$LOG" 2>/dev/null | tail -1 || true; }
@@ -33,6 +55,7 @@ case "${1:-start}" in
     if running; then echo "{\"ok\":true,\"running\":true,\"pid\":$(cat "$PID"),\"port\":$PORT,\"profile\":\"$PROFILE\"}"; else echo "{\"ok\":true,\"running\":false,\"port\":$PORT}"; fi
     exit 0 ;;
   start) ;;
+  push) push_token; exit 0 ;;
   *) echo "用法：$0 [start|stop|status]"; exit 2 ;;
 esac
 
@@ -46,11 +69,14 @@ else
   DOUDOU_DS_API_KEY="$(sed -n 's/^\(export \)\{0,1\}HAKKO_NEWAPI_KEY=["'\'']\{0,1\}\([^"'\'']*\)["'\'']\{0,1\}$/\2/p' "$KEY_FILE" | tail -1)"
   [ -n "$DOUDOU_DS_API_KEY" ] || { echo "在 $KEY_FILE 里没找到 HAKKO_NEWAPI_KEY。"; exit 1; }
   export DOUDOU_DS_API_KEY
-  setsid nohup "$DSH_BIN" --profile "$PROFILE" --no-open --port "$PORT" --host 127.0.0.1 < /dev/null > "$LOG" 2>&1 &
+  PUBLIC_ARGS=()
+  [ -n "$PUBLIC_HOST" ] && PUBLIC_ARGS=(--public-url "https://$PUBLIC_HOST" --trusted-host "$PUBLIC_HOST")
+  setsid nohup "$DSH_BIN" --profile "$PROFILE" --no-open --port "$PORT" --host 127.0.0.1 "${PUBLIC_ARGS[@]}" < /dev/null > "$LOG" 2>&1 &
   echo $! > "$PID"
   unset DOUDOU_DS_API_KEY
   for _ in $(seq 1 60); do grep -q 'token=' "$LOG" && break; sleep 1; done
   echo "Atlas 的 dsh 已启动（pid $(cat "$PID")），日志：$LOG"
+  push_token
 fi
 
 U="$(url)"
