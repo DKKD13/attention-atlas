@@ -609,12 +609,13 @@ button.as-cite:hover { border-color: var(--ink); color: var(--ink); }
 .pl:focus-visible { outline-offset: -2px; }
 .pl span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .pw { position: absolute; top: 4px; bottom: 4px; right: 0; border: 1px solid var(--rule-firm); border-radius: 2px; }
-.pd { position: absolute; top: 50%; padding: 0; border: 0; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 2px var(--paper); transform: translate(-50%, -50%); z-index: 1; }
-/* the hit zone is a fixed 24x40 whatever the dot's own size; wider would make a crowded month unpickable */
-.pd::before { content: ""; position: absolute; top: 50%; left: 50%; width: 24px; height: 40px; transform: translate(-50%, -50%); }
+.pd { position: absolute; top: 50%; padding: 0; border: 0; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 2px var(--paper); transform: translate(-50%, -50%); z-index: 1; pointer-events: none; }
 .pd.later { background: var(--paper); border: 2px solid var(--graphite); }
 .pd.hollow { background: var(--paper); border: 2px solid var(--c); }
-.pd:hover { box-shadow: 0 0 0 2px var(--ink); z-index: 3; }
+/* the whole 40px-tall track takes the pointer and lights the dot nearest to it: dots a few pixels apart
+   stay pickable, which a hit zone around each dot cannot do */
+.prog-rows .pt { cursor: pointer; }
+.pd.aim { box-shadow: 0 0 0 2px var(--ink); z-index: 3; }
 .pd:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; z-index: 3; }
 .prog .pd.on { box-shadow: 0 0 0 2px var(--paper), 0 0 0 4px var(--ink); z-index: 4; }
 .pn { font-size: 12px; color: var(--ink-soft); text-align: right; white-space: nowrap; }
@@ -695,6 +696,9 @@ button.as-cite:hover { border-color: var(--ink); color: var(--ink); }
   .bar .brand, .bar .search, .bar .rail-foot { align-self: center; min-height: 48px; }
   .bar .nav { order: 4; flex: 1 0 100%; flex-wrap: wrap; overflow-x: visible; border-top: 1px solid var(--rule); }
   .bar .nav a { height: 40px; }
+  /* the runs table's four columns add up to 285px, so the 96px bar column is the one that gives way;
+     at 64px the three layers still read as a proportion and the numbers stay in the tooltip */
+  .tbl .barc { min-width: 64px; }
 }
 @media (pointer: coarse) {
   .nav a, .btn, .field, .sel, .fct li a, .fam-list button, .rail-sigs button { min-height: 44px; }

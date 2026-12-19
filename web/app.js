@@ -43,7 +43,7 @@
     外部世界: "外部讲到哪一步：没人讲、刚开始讲、已讲开。外部指分析师、投资机构和科技媒体，只限当前覆盖的来源。",
     深度: "一个人在这件事上花了多少真实精力：顺口一提 / 给出看法 / 亲自测过 / 正在做 / 发了论文或代码。",
     立场: "支持 / 质疑 / 否定 / 探索 / 告知 / 跑题。关注不等于看好。",
-    信号: "读者现在就该去跟进的变化。agent 要写清以下六项：是什么、为什么值得看、证据（至少两条一手，原话已核）、全局位置、把握和怎么会错、接下来盯什么。",
+    信号: "读者现在就该去跟进的变化。每条信号页写清：是什么、为什么值得关注、证据（至少两条一手，原话已核）、全局位置、把握和可能看错的地方、接下来看什么。",
   };
   const ID_RX = /^(x|bsky|arxiv|gh|blog|hf|lab|rel|a|t|h):/;
   const idTip = (id) => (PREFIX[id.split(":")[0]] || "来源") + "。编号 " + id + "，和档案里的相同";
@@ -1553,7 +1553,7 @@
       ${slot}
       ${arr(c.terms).length ? `<h3 class="rd-h">关键名词</h3><dl class="terms">${arr(c.terms).map((t) => `<div><dt>${esc(str(t && t.term))}</dt><dd>${esc(str(t && t.explain))}</dd></div>`).join("")}</dl>` : ""}
       ${p("背景", c.background)}${p("为什么值得关注", c.why)}
-      ${arr(c.evidence).length ? `<h3 class="rd-h">依据</h3><ul class="ev">${arr(c.evidence).map((e) => `<li>${esc(str(e && e.text))}<span class="src">${esc(str(e && e.source))}${str(e && e.date) ? ` · ${esc(e.date)}` : ""}</span></li>`).join("")}</ul>` : ""}
+      ${arr(c.evidence).length ? `<h3 class="rd-h">证据</h3><ul class="ev">${arr(c.evidence).map((e) => `<li>${esc(str(e && e.text))}<span class="src">${esc(str(e && e.source))}${str(e && e.date) ? ` · ${esc(e.date)}` : ""}</span></li>`).join("")}</ul>` : ""}
       ${arr(c.could_be_wrong).length ? `<h3 class="rd-h">可能看错的地方</h3><ul class="cbw">${arr(c.could_be_wrong).map((x) => `<li>${esc(str(x))}</li>`).join("")}</ul>` : ""}
       ${p("接下来看什么", c.next)}</div>`;
   }
@@ -1936,6 +1936,28 @@
     if (t < P_MID) return 8 + 50 * (t - P_START) / (P_MID - P_START);
     return 60 + 40 * Math.min(1, (t - P_MID) / (P_END - P_MID));
   };
+  // the dots sit where their date falls, so several can land within a few pixels: the track takes the
+  // pointer and the dot nearest the pointer is the one picked, instead of whichever one happens to be on top
+  const aimGroup = (lane, x) => {
+    const ds = [...lane.querySelectorAll(".pd")].map((d) => { const r = d.getBoundingClientRect(); return { d, c: r.left + r.width / 2 }; });
+    if (!ds.length) return null;
+    let best = ds[0];
+    ds.forEach((o) => { if (Math.abs(o.c - x) < Math.abs(best.c - x)) best = o; });
+    if (Math.abs(best.c - x) > 24) return null;
+    return ds.filter((o) => Math.abs(o.c - best.c) <= 4).map((o) => o.d);  // the ones drawn on top of each other
+  };
+  // where several land on the same spot, each click moves on to the next one, so none of them is out of reach
+  const aimDot = (lane, x) => {
+    const g = aimGroup(lane, x);
+    if (!g) return null;
+    if (g.length === 1) return g[0];
+    return g[(g.findIndex((d) => d.classList.contains("on")) + 1) % g.length];
+  };
+  const aimTip = (lane, x, d) => {
+    const g = aimGroup(lane, x);
+    return d.dataset.tip + (g && g.length > 1 ? `（这个位置重叠 ${g.length} 条，再点一次看下一条）` : "");
+  };
+  const clearAim = () => document.querySelectorAll(".pd.aim").forEach((d) => d.classList.remove("aim"));
   function progress() {
     const recent = (o) => o.timeline.filter((t) => t.date && PT(t.date) >= P_MID).length;
     const rows = [...O].sort((a, b) => recent(b) - recent(a) || b.last.localeCompare(a.last));
@@ -1952,7 +1974,7 @@
       <div class="prog-head"><h2 class="h-sec">进展<small>每行一个技术方向，每个点是它时间线上的一条，点越大投入越深；按近 90 天的动静排</small></h2></div>
       <div class="prog-axis"><span></span><div class="pt">${ticks.map(([l, d]) => `<span class="tk${l === "2024" ? " old" : ""}" style="left:${PX(d).toFixed(2)}%">${l}</span>`).join("")}<span class="tk old" style="left:0">更早</span><i class="pnow" id="progNow"></i></div><span class="pn">近 90 天</span></div>
       <ul class="prog-rows">${rows.map(row).join("")}</ul>
-      <p class="note">点一行，上面的图会转到这个方向；点一个点，右边显示这一条写了什么。带框的那一段表示这个方向在前瞻窗口里：研究圈已经在动，外部还很少讲。竖线跟着上面的回放走。</p></section>`;
+      <p class="note">点一行，上面的图会转到这个方向；点那一行上离鼠标最近的点，右边显示这一条写了什么。带框的那一段表示这个方向在前瞻窗口里：研究圈已经在动，外部还很少讲。竖线跟着上面的回放走。</p></section>`;
   }
   function stopPlay() {
     if (playTimer) { clearInterval(playTimer); playTimer = 0; }
@@ -2127,6 +2149,8 @@
   window.addEventListener("hashchange", () => { readHash(); render(); asSync(); tell(); });
   const KIND_WORD = { signal: "信号", direction: "技术方向" };
   document.addEventListener("click", (e) => {
+    const lane = e.target.closest(".prog-rows .pt");
+    if (lane && !e.target.closest("[data-act]")) { const d = aimDot(lane, e.clientX); if (d) d.click(); return; }
     const b = e.target.closest("[data-act]");
     if (b) {
       const act = b.dataset.act, st = mapApi && mapApi.st;
@@ -2209,11 +2233,17 @@
   // a folded group of filters stays the way the reader left it when the column is drawn again
   view.addEventListener("toggle", (e) => { const d = e.target; if (d.dataset && d.dataset.facet) hubOpen[d.open ? "add" : "delete"](d.dataset.facet); }, true);
   view.addEventListener("pointermove", (e) => {
+    const lane = e.target.closest(".prog-rows .pt");
+    if (lane) {
+      const d = aimDot(lane, e.clientX);
+      clearAim();
+      if (d) { d.classList.add("aim"); showTip(esc(aimTip(lane, e.clientX, d)), e.clientX, e.clientY); return; }
+    } else clearAim();
     const el = e.target.closest("[data-tip]");
     if (el) { showTip(esc(el.dataset.tip), e.clientX, e.clientY); return; }
     if (!e.target.closest("canvas")) hideTip();
   });
-  view.addEventListener("pointerleave", hideTip);
+  view.addEventListener("pointerleave", () => { clearAim(); hideTip(); });
   view.addEventListener("focusin", (e) => { const el = e.target.closest("[data-tip]"); if (el) { const r = el.getBoundingClientRect(); showTip(esc(el.dataset.tip), r.left, r.bottom); } });
   view.addEventListener("focusout", hideTip);
   $("#themeBtn").addEventListener("click", () => {
