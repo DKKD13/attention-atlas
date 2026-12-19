@@ -5,8 +5,9 @@
 (() => {
   "use strict";
   const view = document.getElementById("view");
-  const G = window.ATLAS_GRAPH, M = window.ATLAS_GMAP;
-  if (!G || !M) { view.innerHTML = '<p class="empty"><b>数据没有载入</b>请刷新页面再试一次。</p>'; return; }
+  const G = window.ATLAS_GRAPH, NO_MAP = !window.ATLAS_GMAP;  // 图谱那一份数据没载入：其余页面照常，只有图谱页说明一句
+  const M = window.ATLAS_GMAP || { points: [], hubs: [], anchors: [], edges: [], families: [], fam: [], bounds: [0, 0, 100, 100] };
+  if (!G) { view.innerHTML = '<p class="empty"><b>数据没有载入</b>请刷新页面再试一次。</p>'; return; }
 
   // ---------- helpers ----------
   const $ = (s, el = document) => el.querySelector(s);
@@ -116,7 +117,7 @@
   O.forEach((o) => { o.people = uniq(o.people); });
   const AS_OF = RUN_DATE || maxDate(O.map((o) => o.last));
   // run records from the goal-agent page (data/runs.js): how much each finished run read, split by who is speaking
-  const RUNS = ((window.ATLAS_RUNS || {}).runs || []).filter((r) => r.done && typeof r.read === "number");
+  const RUNS = ((window.ATLAS_RUNS || {}).runs || []).filter((r) => r.done && typeof r.read === "number" && typeof r.date === "string");  // 没写日期的一次运行不能当记录用
   const RUN = RUNS.find((r) => r.label === G.label) || null;
   const LAYERS = [["researchers", "研究者", "名单内研究者自己发的帖子、论文和代码"], ["field", "研究圈", "名单外的一手和深度材料：实验室博客、技术拆解、各实验室的论文和榜单"], ["outside", "外部", "研究圈以外的人怎么说：分析师、投资机构、科技媒体"]];
 
@@ -353,7 +354,7 @@
   // the window's cells first, then the rest of the table row by row, then the signals without a stage
   const CELLS = [...STATES.flatMap((r) => OUTSIDE.map((c) => r + "|" + c)).sort((a, b) => cellHot(b) - cellHot(a)), "none"];
   const wasText = (w) => `${(w.st.was.label || "").slice(5)} 那次是${inText(w.st.was.inside)}、${outText(w.st.was.outside)}`;
-  const moved = (w) => !!(w.st.was && w.st.in && w.st.out && (w.st.was.inside !== w.st.in || w.st.was.outside !== w.st.out));
+  const moved = (w) => !!(w.st.was && w.st.was.inside && w.st.was.outside && w.st.in && w.st.out && (w.st.was.inside !== w.st.in || w.st.was.outside !== w.st.out));  // 上一次两边都写了，才谈得上换了格子
   const stageText = (w) => [w.st.in ? inText(w.st.in) : "", w.st.out ? outText(w.st.out) : ""].filter(Boolean).join("，");
   const byPri = (a, b) => PRI.findIndex(([k]) => k === a.pri) - PRI.findIndex(([k]) => k === b.pri);
   // one signal as a row: the mark is the agent's priority, the line under the summary says what else is known
@@ -410,12 +411,14 @@
       ${formal}${body || (formal ? "" : empty("这里没有信号", "换一个优先级，或者取消上面的筛选。"))}
     </section>`;
     const piv = `<section class="sec ov-pivot" data-block="overview.pivot"><div class="sec-head"><h2 class="h-sec">消化到哪一步</h2><span class="more">${pr === "all" ? "" : esc(priName(pr)) + " · "}${inPr.length} 条信号</span></div>${pivot(inPr, cell, href)}</section>`;
+    // 没记的那一项就不写，不能把 undefined 算成数字
+    const checkSub = (r) => [typeof r.read_doc === "number" ? `打开原文 ${fmt(r.read_doc)} 次` : "", typeof r.quote === "number" ? `核对引文 ${fmt(r.quote)} 次` : ""].filter(Boolean).join(" · ");
     const facts = `<section class="sec ov-facts" data-block="overview.facts"><h2 class="h-sec">这次运行</h2><dl class="kv">
       ${RUN ? `<div><dt>读入</dt><dd><b class="num">${fmt(RUN.read)}</b> 条<span class="sub2">${esc(layerText(RUN))}</span></dd></div>` : ""}
       <div><dt>在跟的信号</dt><dd><b class="num">${SG.length + ACTIVE.length}</b> 条<span class="sub2">${PRI.filter(([k]) => nPri(k)).map(([k, l]) => `${l} ${nPri(k)}`).join(" · ")}</span></dd></div>
       <div><dt${tipAttr(GLOSS.信号)}>正式发出</dt><dd><b class="num">${SG.length}</b> 条<span class="sub2">${SG.length ? "agent 认为证据够了" : "证据还不够，都在观察"}</span></dd></div>
       <div><dt>这次新加</dt><dd><b class="num">${fresh.length}</b> 条${fresh.map((w) => `<span class="sub2"><a href="${hW(w)}">${esc(wTitle(w))}</a></span>`).join("")}</dd></div>
-      ${RUN && typeof RUN.search === "number" ? `<div><dt>查证</dt><dd>检索 <span class="num">${fmt(RUN.search)}</span> 次<span class="sub2">打开原文 ${fmt(RUN.read_doc)} 次 · 核对引文 ${fmt(RUN.quote)} 次</span></dd></div>` : ""}
+      ${RUN && typeof RUN.search === "number" ? `<div><dt>查证</dt><dd>检索 <span class="num">${fmt(RUN.search)}</span> 次${checkSub(RUN) ? `<span class="sub2">${checkSub(RUN)}</span>` : ""}</dd></div>` : ""}
       ${RUN && typeof RUN.minutes === "number" ? `<div><dt>用时</dt><dd>${mins(RUN.minutes)}<span class="sub2">${esc(RUN.model)}</span></dd></div>` : ""}
     </dl></section>`;
     const daily = RUNS.filter((r) => !r.boot).slice(-6).reverse(), top1 = Math.max(1, ...daily.map((r) => r.read));
@@ -438,7 +441,7 @@
       .sort((a, b) => stateKey(a) - stateKey(b) || b.last.localeCompare(a.last));
     const seg = tabs("按研究圈走到哪一步筛选", ["all", ...STATES, "原文"].filter((k) => k === "all" || counts[k]).map((k) => [hashFor("objects", null, k === "all" ? {} : { f: k }), k === "all" ? "全部" : k === "原文" ? "没写阶段" : IN_NAME[k], counts[k], f === k]));
     const rows = list.map((o) => `<tr class="click" data-href="${hO(o)}"><th scope="row"><a href="${hO(o)}" class="olink">${famDot(o.fam)}<span>${esc(short(o))}</span></a>${oLine(o) ? `<span class="t2 clamp">${inline(plain(oLine(o)))}</span>` : ""}</th>
-      <td class="nowrap">${stageWord(o.state, o.state_text, IN_NAME)}</td><td class="nowrap hide-n">${stageWord(o.outside, o.outside_text, OUT_NAME)}</td><td class="r num">${o.timeline.length}</td><td class="num nowrap hide-n">${esc(o.last || "")}</td><td class="r num hide-n">${o.people.length || ""}</td></tr>`).join("");
+      <td class="nowrap">${stageWord(o.state, o.state_text, IN_NAME)}</td><td class="nowrap hide-n">${stageWord(o.outside, o.outside_text, OUT_NAME)}</td><td class="r num">${o.timeline.length}</td><td class="num nowrap hide-n">${esc(o.last || "")}</td><td class="r num hide-n">${o.people.length || '<span class="none">0</span>'}</td></tr>`).join("");
     return `<div class="page" data-block="topics"><header class="pg-head"><h1 class="h-page">技术方向</h1><p class="sub">研究 agent 在跟的 ${O.length} 个技术方向，每个都具体到工程做法。按研究圈走到哪一步排。</p></header>
       <div class="sec">${seg}
       <div class="scroll-x"><table class="tbl" data-block="topics.table"><caption class="sr">所有技术方向，按研究圈走到哪一步排</caption><thead><tr><th scope="col">技术方向</th><th scope="col"${tipAttr(GLOSS.圈内状态)}>研究圈</th><th scope="col" class="hide-n"${tipAttr(GLOSS.外部世界)}>外部</th><th scope="col" class="r">时间线</th><th scope="col" class="hide-n">最近一条</th><th scope="col" class="r hide-n">名单内研究者</th></tr></thead><tbody>${rows}</tbody></table></div>
@@ -449,7 +452,7 @@
     const f = o.fields;
     const tl = o.timeline.map((t) => `<li class="${t.title_only ? "to" : ""}">
         <div class="m"><span class="d num">${esc(t.date || "日期不明")}</span><span class="who">${esc(t.who || "")}</span>${ladder(t.depth, t.depth_raw)}${stanceChip(t.stances, t.stance_raw)}${t.title_only ? `<span class="tag quiet"${tipAttr("只有题名或空正文，agent 不据此判断")}>只有题名</span>` : ""}</div>
-        <p class="x">${itx(t.text)}</p>${t.links.length ? `<p class="links">${t.links.map((l) => linkHtml(l.text, l.url, "objects")).join(" ")}</p>` : ""}${t.more.length ? `<ul class="more-l">${t.more.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}</li>`).join("");
+        <p class="x">${itx(t.text)}</p>${(t.links || []).length ? `<p class="links">${t.links.map((l) => linkHtml(l.text, l.url, "objects")).join(" ")}</p>` : ""}${(t.more || []).length ? `<ul class="more-l">${t.more.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}</li>`).join("");
     const extra = Object.entries(o.sections || {}).filter(([, body]) => body.trim()).map(([k, body]) => `<details class="sec-d" open><summary>${esc(k)}</summary>${md(body, "objects")}</details>`).join("");
     const people = o.people.map((pid) => P[PI[pid]]).map((p) => {
       const a = p.attention.find((x) => (x.objects || []).includes(o.id));
@@ -473,7 +476,7 @@
       ${extra}
       </div>
       <aside class="aside" aria-label="这个方向的周边">
-        <div class="mini-map" data-o="${o.i}"><p class="map-title"><b>${esc(short(o))}</b> 在图谱上</p></div>
+        ${NO_MAP ? "" : `<div class="mini-map" data-o="${o.i}"><p class="map-title"><b>${esc(short(o))}</b> 在图谱上</p></div>`}
         ${watch ? `<section><h2>关联这个方向的信号</h2><ul class="plain wl-mini">${watch}</ul></section>` : ""}
         ${o.sigs.length ? `<section><h2>正式信号</h2><ul class="plain">${o.sigs.map((s) => `<li><a href="${hashFor("watch", s.id)}">${esc(s.title)}</a></li>`).join("")}</ul></section>` : ""}
         <section><h2>名单内研究者<small>${o.people.length} 位</small></h2>${people ? `<ul class="plist">${people}</ul>` : `<p class="note">时间线上没有名单内的研究者。</p>`}</section>
@@ -487,8 +490,8 @@
   function personPage(p) {
     const f = p.fields;
     const att = p.attention.map((a) => `<tr><th scope="row">${(a.objects || []).length ? a.objects.filter((id) => OI[id] !== undefined).map((id) => objLink(O[OI[id]])).join(" ") + `<span class="t2">${esc(a.object)}</span>` : `<span>${esc(a.object)}</span>`}${a.note ? `<span class="t2">${esc(cut(a.note, 220))}</span>` : ""}</th>
-      <td>${ladder(a.depth, a.depth_raw)}</td><td>${stanceChip(a.stances, a.stance_raw)}</td><td class="num nowrap hide-n">${esc(a.first_seen || "")}</td><td class="hide-n">${a.links.map((l) => linkHtml(l.text, l.url, "people")).join(" ")}</td></tr>`).join("");
-    const dated = (list) => list.length ? `<ol class="tl">${list.map((x) => `<li><div class="m"><span class="d num">${esc(x.date || "")}</span></div><p class="x">${itx(x.text.replace(/^\s*\d{4}(-\d{2}){0,2}\s*[·:：]?\s*/, ""))}</p>${x.links.length ? `<p class="links">${x.links.map((l) => linkHtml(l.text, l.url, "people")).join(" ")}</p>` : ""}${x.more.length ? `<ul class="more-l">${x.more.map((m) => `<li>${esc(m)}</li>`).join("")}</ul>` : ""}</li>`).join("")}</ol>` : `<p class="note">没有。</p>`;
+      <td>${ladder(a.depth, a.depth_raw)}</td><td>${stanceChip(a.stances, a.stance_raw)}</td><td class="num nowrap hide-n">${esc(a.first_seen || "")}</td><td class="hide-n">${(a.links || []).map((l) => linkHtml(l.text, l.url, "people")).join(" ")}</td></tr>`).join("");
+    const dated = (list) => list.length ? `<ol class="tl">${list.map((x) => `<li><div class="m"><span class="d num">${esc(x.date || "")}</span></div><p class="x">${itx(String(x.text || "").replace(/^\s*\d{4}(-\d{2}){0,2}\s*[·:：]?\s*/, ""))}</p>${(x.links || []).length ? `<p class="links">${x.links.map((l) => linkHtml(l.text, l.url, "people")).join(" ")}</p>` : ""}${(x.more || []).length ? `<ul class="more-l">${x.more.map((m) => `<li>${esc(m)}</li>`).join("")}</ul>` : ""}</li>`).join("")}</ol>` : `<p class="note">没有。</p>`;
     const onObjs = uniq(p.onTimeline.map(([oi]) => oi)).map((oi) => O[oi]);
     const read = LIB ? LIB.sources.find((x) => x.layer === "researchers" && x.name === p.name) : null;
     const hp = HUB.on ? hubPerson(p) : null;  // with the whole store at hand: the person's own posts and what is written about them
@@ -510,7 +513,7 @@
       <section class="sec"><h2 class="h-sec">历史<small>按日期</small></h2>${dated(p.history)}</section>
       </div>
       <aside class="aside" aria-label="这个人的周边">
-        <div class="mini-map" data-p="${esc(p.id)}"><p class="map-title"><b>${esc(p.name)}</b> 出现在哪些技术方向上</p></div>
+        ${NO_MAP ? "" : `<div class="mini-map" data-p="${esc(p.id)}"><p class="map-title"><b>${esc(p.name)}</b> 出现在哪些技术方向上</p></div>`}
         <section><h2>出现在这些方向的时间线上</h2>${onObjs.length ? `<ul class="plain">${onObjs.map((o) => `<li>${objLink(o)} <span class="muted small num">${p.onTimeline.filter(([oi]) => oi === o.i).length} 条</span></li>`).join("")}</ul>` : `<p class="note">技术方向页的时间线上没有写到这个名字。</p>`}</section>
       </aside></div>`;
   }
@@ -676,12 +679,13 @@
         <td class="r num">${p.attention.length}</td>${LIB ? read(byName[p.name]) : ""}</tr>`).join("");
     const table = (layer) => `<div class="scroll-x"><table class="tbl"><caption class="sr">${LAYER_NAME[layer]}这一层的来源</caption><thead><tr><th scope="col">来源</th><th scope="col">角色</th><th scope="col"${tipAttr(RANK_TIP)}>分级</th>${readHead}<th scope="col" class="hide-n">最近读到的一条</th></tr></thead><tbody>${srcOf(layer).map((x) => { const r = x.recent[0]; return `<tr><th scope="row"><a href="${hashFor("people", null, { so: cleanSrc(x.name) })}">${esc(cleanSrc(x.name))}</a></th>
       <td class="nowrap"${tipAttr(SRC_ROLE[x.role] || "")}>${esc(x.role)}</td><td class="num">${esc(x.rank)}</td>${read(x)}
-      <td class="hide-n trunc">${r ? `<span class="num">${esc(r.d.slice(5))}</span> ${esc(r.t)}` : ""}</td></tr>`; }).join("")}</tbody></table></div>`;
+      <td class="hide-n trunc">${r ? `${r.d ? `<span class="num">${esc(String(r.d).slice(5))}</span> ` : ""}${esc(r.t)}` : ""}</td></tr>`; }).join("")}</tbody></table></div>`;
     const sec = (k, n, body) => `<section class="sec lib-sec" data-block="library.sources.${k}"><div class="sec-head"><h2 class="h-sec">${LAYER_NAME[k]}<small>${n}</small></h2><a class="more" href="${hashFor("people", null, { ly: k })}">逐条看这一层</a></div><p class="note">${esc(LAYER_TIP[k])}。</p>${body}</section>`;
     return `${sec("researchers", `${fmt(P.length)} 位`, `<div class="scroll-x"><table class="tbl"><caption class="sr">名单内的研究者</caption><thead><tr><th scope="col">研究者</th><th scope="col" class="hide-n">角色</th><th scope="col" class="hide-n">在做什么</th><th scope="col" class="r"${tipAttr("人物页「现在在关注」里的技术方向数")}>在关注</th>${readHead}</tr></thead><tbody>${people}</tbody></table></div>
         <p class="note">agent 读材料时发现、还不在名单里的人，在<a href="${hashFor("log", "candidates")}">运行页的研究者候选</a>里。</p>`)}
       ${srcOf("field").length ? sec("field", `${srcOf("field").length} 个来源`, table("field")) : ""}
-      ${srcOf("outside").length ? sec("outside", `${srcOf("outside").length} 个来源`, table("outside")) : ""}`;
+      ${srcOf("outside").length ? sec("outside", `${srcOf("outside").length} 个来源`, table("outside")) : ""}
+      ${LIB ? "" : `<p class="note">来源统计那一份数据没有载入，这里只有名单里的研究者，研究圈和外部两层看不到。刷新页面再试一次。</p>`}`;
   }
   function libCited() {
     const t = S.q.get("t"), f = SRC_TYPES.some(([k]) => k === t) ? t : "all";
@@ -699,10 +703,11 @@
     if (S.id && PI[S.id] !== undefined) return personPage(P[PI[S.id]]);
     if (HUB.wait) return `<div class="page" data-block="library"><header class="pg-head"><h1 class="h-page">资料库</h1><p class="sub">正在读取这台电脑上的资料库。</p></header></div>`;
     if (HUB.on) return hubLibrary();
-    const st = libState(), tot = LIB ? LIB.totals : {}, sum = LIB ? tot.researchers + tot.field + tot.outside : 0;
+    const st = libState(), tot = LIB ? LIB.totals : {}, n3 = (k) => (typeof tot[k] === "number" ? tot[k] : 0), sum = LIB ? n3("researchers") + n3("field") + n3("outside") : 0;
     const nSrc = P.length + (LIB ? LIB.sources.filter((x) => x.layer !== "researchers").length : 0);
     return `<div class="page" data-block="library"><header class="pg-head"><h1 class="h-page">资料库</h1>
-      <p class="sub">研究 agent 读过的全部材料。${LIB ? `${LIB.runs.length} 次运行一共读入 ${fmt(sum)} 条：研究者 ${fmt(tot.researchers)}、研究圈 ${fmt(tot.field)}、外部 ${fmt(tot.outside)}。` : ""}</p></header>
+      <p class="sub">研究 agent 读过的全部材料。${LIB ? `${LIB.runs.length} 次运行一共读入 ${fmt(sum)} 条：研究者 ${fmt(n3("researchers"))}、研究圈 ${fmt(n3("field"))}、外部 ${fmt(n3("outside"))}。` : ""}</p>
+      ${HUB.off || HUB.gone ? `<p class="note">${HUB.off ? "现在显示的是 agent 读过的静态条目。" : "连不上这台电脑上的资料库，现在只显示 agent 读过的静态条目。地址里只有本机资料库才有的筛选没有生效。"}</p><p class="acts"><button type="button" class="btn" data-act="hub-again">重新连接</button></p>` : ""}</header>
       ${tabs("资料库的三种查看方式", [[hashFor("people"), "逐条看", sum || null, st.view === "items"], [hashFor("people", null, { view: "sources" }), "按来源看", nSrc, st.view === "sources"], [hashFor("people", null, { view: "cited" }), "agent 引用过的链接", SRC.length, st.view === "cited"]])}
       ${st.view === "sources" ? `<div class="lib-secs">${libSources()}</div>` : st.view === "cited" ? `<div class="lib-secs">${libCited()}</div>` : libItems(st)}</div>`;
   }
@@ -715,7 +720,7 @@
   // its own: inside a host's frame (the published artifact, the DSH panel) it asks nothing unless the host says so
   // with ?hub=1 (the page's own server) or ?hub=<the address of a hub on this machine>.
   const LOOPBACK = /^(127\.0\.0\.1|localhost|\[::1\])$/;
-  const HUB = { on: false, wait: false, base: null, meta: null, people: [], sources: [], personBy: new Map(), sourceBy: new Map() };
+  const HUB = { on: false, off: false, gone: false, wait: false, base: null, meta: null, people: [], sources: [], personBy: new Map(), sourceBy: new Map() };  // off: 读者自己选了先看静态条目
   HUB.base = (() => {
     const q = new URLSearchParams(location.search), want = q.get("hub"), web = /^https?:$/.test(location.protocol);
     if (want === "1") return web ? "" : null;
@@ -724,6 +729,7 @@
     try { framed = window.parent !== window; } catch (e) { /* a frame that cannot see its parent is still a frame */ }
     return web && !framed && q.get("embed") !== "1" ? "" : null;
   })();
+  HUB.asked = new URLSearchParams(location.search).has("hub") && HUB.base !== null;  // 宿主明确说了这台机器上有资料库
   HUB.wait = HUB.base !== null;
   const normName = (s) => String(s || "").toLowerCase().replace(/[\s\-_.]/g, "");  // the hub matches names the same way
   const hubMemo = new Map();
@@ -733,10 +739,10 @@
     const qs = q.toString(), url = `${HUB.base}/api/${path}${qs ? "?" + qs : ""}`, hit = hubMemo.get(url);
     if (hit && Date.now() - hit.at < 60000) return hit.p;  // the hub takes in new material every few minutes
     // 400 means the address carries a value the store does not know; it answers with a sentence worth showing
-    const p = fetch(url).then(async (r) => {
+    const p = fetch(url, { signal: AbortSignal.timeout(15000) }).then(async (r) => {  // 服务挂住不答时，等 15 秒就算失败
       if (r.ok) return r.json();
       const said = r.status === 400 ? await r.json().then((x) => x && x.error, () => "") : "";
-      const e = new Error("hub " + r.status); e.said = said || ""; throw e;
+      const e = new Error("hub " + r.status); e.said = said || ""; e.status = r.status; throw e;
     });
     hubMemo.set(url, { at: Date.now(), p });
     p.catch(() => hubMemo.delete(url));
@@ -747,21 +753,23 @@
     if (HUB.base === null) return;
     // The page waits 6 s, then goes on with the agent's rows. A hub that answers after that (one that has just been
     // started is busy importing) still switches the library over, and the page says so.
-    let shown = false;
+    let shown = false, answered = false;  // answered: 这台服务器答了话，只是它不是资料库（线上的页面就是这样）
     const show = (on) => {
       if (shown && !on) return;
       const late = shown;
       shown = true; HUB.wait = false;
+      if (!on) HUB.gone = HUB.asked || !answered;  // 说好了有资料库，或者根本连不上，才算连不上
       if (on) { HUB.on = true; hubSwitcher(); asStart(); }
       renderChrome();
       if (S.v === "people") render(true);
       if (on && late) toast("读到这台电脑上的资料库了，资料库改为显示它的全部内容。");
     };
     setTimeout(() => show(false), 6000);
-    fetch(`${HUB.base}/api/meta`).then((r) => (r.ok ? r.json() : null)).then((m) => {
+    fetch(`${HUB.base}/api/meta`).then((r) => { answered = true; return r.ok ? r.json() : null; }).then((m) => {
       if (!m || m.atlas !== true) return show(false);
       // the names behind the ids: people and sources are few, and every page of the library needs them
       return Promise.all([hubGet("people", { sort: "items" }), hubGet("sources", { sort: "layer" })]).then(([people, sources]) => {
+        ["status_labels", "kind_labels", "channel_labels", "content_labels", "substance_labels"].forEach((k) => { if (!m[k] || typeof m[k] !== "object") m[k] = {}; });  // 旧版本的资料库可能没写某一组名字
         HUB.meta = m; HUB.people = people; HUB.sources = sources;
         people.forEach((p) => [p.id, p.name, p.name_zh].filter(Boolean).forEach((n) => HUB.personBy.set(normName(n), p)));
         sources.forEach((s) => [s.id, s.name, ...(s.aliases || [])].filter(Boolean).forEach((n) => HUB.sourceBy.set(String(n).toLowerCase(), s)));
@@ -900,7 +908,7 @@
         if (hubPinned !== mine) return;
         const hp = it.person_id ? HUB.personBy.get(normName(it.person_id)) : null;
         mine.it = Object.assign({ person_name_zh: hp ? hp.name_zh : "" }, it); hubFull.set(uid, it); hubPaint("pin");
-      }, () => { if (hubPinned === mine) { mine.err = true; hubPaint("pin"); } });
+      }, (e) => { if (hubPinned === mine) { mine.err = e && e.status === 404 ? "gone" : "down"; hubPaint("pin"); } });
     }
     return hubPinned;
   }
@@ -910,7 +918,8 @@
     const seq = ++hubSeq, fkey = hubFKey(st), lq = hubListQuery(st), page = (limit, offset) => hubGet("items", Object.assign({ limit, offset: offset || "", snippet: 600 }, lq));
     const have = () => (HV && !HV.error ? HV : { key: null, total: 0, items: [], fkey: null, facets: null, error: false });
     let dead = false;
-    const fail = (e) => { if (seq !== hubSeq || dead) return; dead = true; HV = { key, total: 0, items: [], fkey, facets: null, error: true, said: (e && e.said) || "" }; hubPaint(); };
+    const fail = (e) => { if (seq !== hubSeq || dead) return; dead = true; HV = { key, total: 0, items: [], fkey, facets: null, error: true, said: (e && e.said) || "" }; hubAsk = null; hubPaint(); };  // hubAsk 清掉：同一组筛选还能再问一次
+    if (HV && HV.error) HV = null;  // 上一次是错误态，重来的时候先回到「正在读取」
     hubAsk = key;
     page(Math.min(st.shown, 200)).then(async (first) => {
       const items = first.items.slice();
@@ -1028,7 +1037,7 @@
     if (v.error) return { facets: "", facets2: "", head: "", chips: "", pin: "", n: "读不到", nPicked: 0,
       list: v.said
         ? `<div class="empty"><b>这个地址里有资料库不认识的值</b>${esc(v.said)}<p class="acts"><a class="btn" href="${hashFor("people", null, {})}">回到资料库</a></p></div>`
-        : `<div class="empty"><b>读不到本机资料库</b>资料库服务没有回应。确认它还在运行，再刷新页面。<p class="acts"><button type="button" class="btn" data-act="hub-off">先看 agent 读过的 ${fmt(LIB_TOTAL)} 条</button></p></div>` };
+        : `<div class="empty"><b>读不到本机资料库</b>资料库服务没有回应。确认它还在运行，再试一次。<p class="acts"><button type="button" class="btn" data-act="hub-retry">重试</button><button type="button" class="btn" data-act="hub-off">${LIB_TOTAL ? `先看 agent 读过的 ${fmt(LIB_TOTAL)} 条` : "先看 agent 读过的条目"}</button></p></div>` };
     const words = st.text.toLowerCase().split(/\s+/).filter(Boolean);
     const toggle = (k, val) => { const cur = st.sel[k]; return hubHref({ [k]: (cur.includes(val) ? cur.filter((x) => x !== val) : [...cur, val]).join(",") }); };
     const FA = v.facets || {};
@@ -1063,9 +1072,9 @@
     // the pinned item stands above the list, whole; the list under it leaves it out
     const pinned = hubPin(st), rows = pinned ? v.items.filter((it) => it.uid !== pinned.uid) : v.items;
     const pin = !pinned ? "" : `<section class="pin" data-block="library.pinned" aria-labelledby="pinH"><h3 class="grp-h" id="pinH"><span>置顶的一条</span></h3><p class="grp-act"><a class="more" data-fk="unpin" href="${hubHref({})}">取消置顶</a></p>
-      ${pinned.it ? `<ul class="its">${hubRow(pinned.it, words, st)}</ul>` : `<p class="note">${pinned.err ? "资料库里没有这一条，可能已经被删掉了。" : "正在读取"}</p>`}</section>`;
+      ${pinned.it ? `<ul class="its">${hubRow(pinned.it, words, st)}</ul>` : `<p class="note">${pinned.err === "gone" ? "资料库里没有这一条，可能已经被删掉了。" : pinned.err ? "读不到这一条，本机资料库还在运行吗？" : "正在读取"}</p>`}</section>`;
     const list = v.key === null ? "" : rows.length ? `${pinned ? `<h3 class="grp-h">当前筛选的其他条目</h3>` : ""}<ul class="its">${rows.map((it) => hubRow(it, words, st)).join("")}</ul>${v.items.length < v.total ? `<button type="button" class="grp-more" data-act="hub-more" data-fk="more-rows">已显示 ${fmt(v.items.length)} 条，再显示 ${PAGE} 条</button>` : ""}`
-      : empty("没有符合的条目", "去掉一个筛选条件，或者换个搜索词。");
+      : v.items.length ? "" : empty("没有符合的条目", "去掉一个筛选条件，或者换个搜索词。");  // 只剩置顶那一条时，上面已经显示了它
     return { head, pin, facets: v.facets ? HFACETS.slice(0, HSPLIT).map(facet).join("") : HUB_COUNTING, facets2: v.facets ? HFACETS.slice(HSPLIT).map(facet).join("") : "", nPicked: chips.length,
       n: v.key === null ? "正在读取" : `${fmt(v.total)} 条<small>${v.total < HUB.meta.n_items ? `共 ${fmt(HUB.meta.n_items)} 条` : "本机资料库的全部"}</small>`,
       chips: chips.length ? `<p class="chips">${chips.join("")}<a class="more" href="${hubHref(Object.assign(Object.fromEntries(HFACETS.map((f) => [f.k, ""])), { about: "", cited_by: "", no_reposts: "", labeled: "", since: "", until: "" }))}">全部清除</a></p>` : "", list };
@@ -1074,7 +1083,7 @@
   const facetsLabel = (n) => `筛选${n ? `，已选 ${n} 项` : ""}`;
   function hubItemsView(st) {
     const key = hubKey(st), listOk = !!HV && HV.key === key, facOk = !!HV && HV.fkey === hubFKey(st);
-    if (!(listOk && facOk) && hubAsk !== key) hubLoad(st, key);
+    if ((!(listOk && facOk) || (HV && HV.error)) && hubAsk !== key) hubLoad(st, key);  // 错误态不算这一组筛选已经就绪
     const p = HV ? hubParts(st, HV) : null;  // what was on screen stays, dimmed, until the answer is in
     if (!p) hubPin(st);
     // the two dates are drawn here and left alone when an answer is painted, so a date being typed is never replaced
@@ -1138,7 +1147,7 @@
       history.replaceState(null, "", withQ("people", { n: String(HV.items.length) }, [...HKEEP, "n", "pin"]));
       readHash();
       hubPaint("list");
-    }, () => { btn.disabled = false; btn.textContent = "没读到，再试一次"; });
+    }).catch(() => { btn.disabled = false; btn.textContent = "没读到，再试一次"; });  // 答复形状不对时按钮也要能再按
   }
   function hubOpenRow(li, open) {
     const uid = li && li.dataset.uid, it = uid ? (hubPinned && hubPinned.uid === uid ? hubPinned.it : null) || (HV ? HV.items.find((x) => x.uid === uid) : null) : null;
@@ -1178,7 +1187,7 @@
     const id = st.sel.person[0], hp = HUB.personBy.get(normName(id)), got = hubWhoGet(hp.id), d = got.d;
     const head = hubPersonHead(hp.id, "portrait");
     const frame = (body) => `<div class="pt-page">${head}${body}</div>`;
-    if (!d) return frame(got.err ? empty("读不到这个人的资料", "资料库服务没有回应这一次请求，刷新页面再试一次。") : `<p class="note">正在读取</p>`);
+    if (!d) return frame(got.err ? `<div class="empty"><b>读不到这个人的资料</b>资料库服务没有回应这一次请求。<p class="acts"><button type="button" class="btn" data-act="hub-who" data-id="${esc(hp.id)}">重试</button></p></div>` : `<p class="note">正在读取</p>`);
     const pt = d.portrait;
     if (!pt || !pt.data) return frame(empty("还没有画像", "资料库里这个人还没有写画像。可以先看本人发的内容和报道与访谈。"));
     const x = pt.data, rows = [];
@@ -1248,7 +1257,7 @@
   // the address never takes away what is being typed or an answer on its way. What it knows is what the reader has on
   // screen: the same filters, in the hub's own words. It may pin one item or switch the page to a view; every such
   // move keeps the address it came from, so the reader can go back.
-  const AS = { ok: false, open: false, busy: false, msgs: [], attach: [], seq: 0, waitFrom: 0, tick: 0 };
+  const AS = { ok: false, open: false, busy: false, msgs: [], attach: [], seq: 0, waitFrom: 0, tick: 0, abort: null };
   const asEl = document.getElementById("assist");
   const AS_DOCK = matchMedia("(min-width: 1240px)");
   const AS_MAX = 5;  // items the reader can hand over at once, as the hub's contract allows
@@ -1348,7 +1357,8 @@
       if (!b) return;
       const act = b.dataset.as;
       if (act === "close") asOpen(false);
-      else if (act === "clear") { AS.msgs = []; asSave(); asLog(); }
+      else if (act === "clear") { asCancel(); AS.msgs = []; asSave(); asLog(); }
+      else if (act === "stop") { asCancel(); asLog(); }
       else if (act === "send") asSend($("#asText").value);
       else if (act === "sugg") asSend(b.textContent);
       else if (act === "drop") { AS.attach = AS.attach.filter((a) => a.uid !== b.dataset.uid); asAtt(); asSugg$(); }
@@ -1387,7 +1397,7 @@
   }
 
   // ---------- the log ----------
-  const AS_WAIT = (n) => `<p class="as-wait" id="asWait">正在查资料…${n ? ` ${n} 秒` : ""}</p>`;
+  const AS_WAIT = (n) => `<p class="as-wait" id="asWait">正在查资料…${n ? ` ${n} 秒` : ""}</p><p class="as-stop"><button type="button" class="btn" data-as="stop">取消</button></p>`;
   function asLog() {
     const el = $("#asLog");
     if (!el) return;
@@ -1513,6 +1523,7 @@
     const t = $("#asText");
     if (t) t.value = "";
     const seq = ++AS.seq, context = asCtx(), before = location.hash || "#library";
+    AS.abort = new AbortController();
     AS.msgs.push({ role: "user", content: text, attach: AS.attach.slice(), where: asWhereText() });
     AS.attach = [];
     AS.busy = true;
@@ -1521,16 +1532,25 @@
     clearInterval(AS.tick);
     AS.tick = setInterval(() => { const w = $("#asWait"); if (w) w.textContent = `正在查资料… ${Math.round((Date.now() - t0) / 1000)} 秒`; }, 1000);
     const history = AS.msgs.filter((m) => !m.error && m.content).map((m) => ({ role: m.role, content: m.content }));
-    fetch(`${HUB.base}/api/chat`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ messages: history, context }) })
+    fetch(`${HUB.base}/api/chat`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ messages: history, context }), signal: AS.abort.signal })
       .then((r) => r.json().then((j) => (r.ok ? j : Promise.reject(new Error(j.error || r.status)))))
       .then((r) => {
         if (seq !== AS.seq) return;
-        const msg = { role: "assistant", content: r.answer || "", steps: r.steps || [], cited: r.cited || [], unknown: r.unknown_cites || [], people: r.people || {}, actions: [], error: !!r.error };
+        const msg = { role: "assistant", content: r.answer || (r.error ? String(r.error) : ""), steps: r.steps || [], cited: r.cited || [], unknown: r.unknown_cites || [], people: r.people || {}, actions: [], error: !!r.error };
         (r.actions || []).forEach((a) => { if (a.type === "show" && a.view) { msg.actions.push({ type: "show", view: a.view, back: before }); asApply(a.view); } });
         asDone(msg);
       })
       .catch((e) => { if (seq === AS.seq) asDone({ role: "assistant", content: "没有问成：" + String(e.message || e).slice(0, 160) + "。资料库服务还在运行吗？", error: true }); });
   }
+  // 取消这一次提问：答案回来也不再写进记录
+  function asCancel() {
+    if (!AS.busy) return;
+    AS.seq++;
+    if (AS.abort) AS.abort.abort();
+    AS.busy = false;
+    clearInterval(AS.tick);
+  }
+  function asOff() { asCancel(); AS.ok = false; AS.open = false; asLayout(); }  // 降级到静态条目之后，助理没有资料库可查
   function asDone(msg) {
     AS.busy = false;
     clearInterval(AS.tick);
@@ -1572,7 +1592,7 @@
   }
   function watchDetail(w) {
     const bar = itemBar(`信号 <span class="num">${esc(w.num)}</span>`, citeBtn("signal", w.num, wTitle(w), hW(w)));
-    if (!w.rd) return `<article class="detail" data-block="signals.detail">${bar}<h2 class="h-page">${inline(w.title)}</h2><p class="by">agent 原文，这一条还没有改写</p>${sigFacts(w)}${md(w.raw, "")}</article>`;
+    if (!w.rd) return `<article class="detail" data-block="signals.detail">${bar}<h2 class="h-page">${inline(w.title)}</h2><p class="by">${RD ? "agent 原文，这一条还没有改写" : "agent 原文。改写那一份数据没有载入，所有信号都只显示原文"}</p>${sigFacts(w)}${md(w.raw, "")}</article>`;
     const have = WRITERS.filter((x) => w.rd[x.id]);  // the switch shows only where this item has two rewrites
     let ids = shownWriters().filter((id) => w.rd[id]);
     if (!ids.length) ids = have.map((x) => x.id).slice(0, 1);
@@ -1610,13 +1630,14 @@
     const row = (w) => `<li><a class="row" href="${hW(w, pf !== "all" ? { pr: pf } : {})}" aria-current="${w === cur}">${priMark(w)}<span class="t">${esc(wTitle(w))}</span>${wSum(w) ? `<span class="x clamp">${esc(wSum(w))}</span>` : ""}<span class="m">${stageText(w) ? `<span>${esc(stageText(w))}</span>` : ""}${w.added && w.added === RUN_DATE ? "<span>这次新加</span>" : ""}${moved(w) ? "<span>位置变了</span>" : ""}<span class="num">信号 ${esc(w.num)}</span></span></a></li>`;
     const list = PRI.filter(([k]) => shown.some((w) => w.pri === k)).map(([k, l]) => `<h2 class="grp">${l}<span class="n num">${shown.filter((w) => w.pri === k).length} 条</span></h2><ul class="rows">${shown.filter((w) => w.pri === k).map(row).join("")}</ul>`).join("");
     const sigs = SG.length && pf === "all" ? `<h2 class="grp">agent 正式发出<span class="n num">${SG.length} 条</span></h2><ul class="rows">${[...SG].sort((a, b) => String(b.date).localeCompare(String(a.date))).map((x) => `<li><a class="row" href="${hashFor("watch", x.id)}"><i class="pri sig" aria-hidden="true"></i><span class="t">${esc(x.title)}</span><span class="m"><span class="num">${esc(x.date || "")}</span>${VERD[x.id] ? `<span>你判定：${esc(VL[VERD[x.id].v])}</span>` : ""}</span></a></li>`).join("")}</ul>` : "";
-    const prTabs = tabs("按 agent 写的优先级筛选", [[hashFor("watch"), "全部", SG.length + ACTIVE.length, pf === "all"], ...PRI.filter(([k]) => nPri(k)).map(([k, l]) => [hashFor("watch", null, { pr: k }), l, nPri(k), pf === k])]);
+    const zero = !sigs && !list && SG.length + ACTIVE.length > 0;  // 有信号，只是这一档筛出来是 0 条
+    const prTabs = tabs("按 agent 写的优先级筛选", [[hashFor("watch"), "全部", SG.length + ACTIVE.length, pf === "all"], ...PRI.filter(([k]) => nPri(k) || pf === k).map(([k, l]) => [hashFor("watch", null, { pr: k }), l, nPri(k), pf === k])]);
     return `<div class="desk" data-open="${sel ? "true" : "false"}" data-block="signals">
       <div class="desk-list" data-block="signals.list"><div class="desk-head"><h1 class="h-desk">信号</h1>${prTabs}</div>
         <p class="note">${SG.length ? `agent 正式发出 ${SG.length} 条。其余的证据还不够，按它写的优先级排。` : "agent 这次没有正式发出信号。下面是它还在跟的，按它写的优先级排。"}</p>
-        ${sigs}${list}
+        ${sigs}${list}${zero ? empty(`${priName(pf)}这一档是 0 条`, `agent 这次没有把信号写成${priName(pf)}。点上面的「全部」看其余 ${SG.length + ACTIVE.length} 条。`) : ""}
         <p class="note pad">agent 的完整清单（阅读队列、已放下的项、它的规则）在<a href="${hashFor("log", "watchlist")}">运行页</a>里。</p></div>
-      <div class="desk-detail"><a class="back" href="${pf === "all" ? hashFor("watch") : hashFor("watch", null, { pr: pf })}">${ICON.back}全部信号</a>${cur ? watchDetail(cur) : empty("还没有信号", "agent 还没有记下要跟的变化。")}</div></div>`;
+      <div class="desk-detail"><a class="back" href="${pf === "all" ? hashFor("watch") : hashFor("watch", null, { pr: pf })}">${ICON.back}全部信号</a>${cur ? watchDetail(cur) : zero ? empty("没有选中的信号", `${priName(pf)}这一档是 0 条。`) : empty("还没有信号", "agent 还没有记下要跟的变化。")}</div></div>`;
   }
 
   // ---------- 运行: the record of every run, and the agent's own documents as it wrote them ----------
@@ -1686,7 +1707,7 @@
   }
 
   // ---------- 图谱: replay steps ----------
-  const LASTD = maxDate([AS_OF, ...O.map((o) => o.last)]).slice(0, 10) || AS_OF;
+  const LASTD = maxDate([AS_OF, ...O.map((o) => o.last)]).slice(0, 10) || AS_OF || new Date().toISOString().slice(0, 10);  // 一个日期都没有的那一版数据，下面的日期计算也不能抛错
   const DAYCUT = addDays(LASTD, -45), MONTHCUT = (+LASTD.slice(0, 4) - 2) + "-01";
   const keyOf = (d) => (d.length >= 10 && d >= DAYCUT ? d.slice(0, 10) : d.length >= 7 && d.slice(0, 7) >= MONTHCUT ? d.slice(0, 7) : d.slice(0, 4));
   const startOf = (k) => (k.length === 4 ? k + "-01-01" : k.length === 7 ? k + "-01" : k);
@@ -1911,6 +1932,7 @@
   let mapApi = null, playTimer = 0;
   const PLAY_ICON = '<path d="M3 1.5l7 4.5-7 4.5z" fill="currentColor"/>', PAUSE_ICON = '<path d="M2.5 1.5h2.5v9H2.5zM7 1.5h2.5v9H7z" fill="currentColor"/>';
   function vMap() {
+    if (NO_MAP) return `<div class="page" data-block="map"><h1 class="h-page">图谱</h1>${empty("图谱没有载入", "这一版数据里的图谱部分没读到，刷新页面再试一次。其他页面照常看。")}</div>`;
     const famCounts = FAMS.map((_, fi) => O.filter((o) => o.fam === fi).length);
     const fam = FAMS.map((f, fi) => famCounts[fi] ? `<li><button type="button" data-act="mfam" data-fi="${fi}" aria-pressed="false"${tipAttr(f.desc)}>${famDot(fi)}<span>${esc(f.label)}</span><span class="c">${famCounts[fi]}</span></button></li>` : "").join("");
     const stanceLeg = STANCE_KEYS.map(([k, l]) => `<li><span class="sw-dot s-${k}"></span>${esc(l)}</li>`).join("");
@@ -2138,7 +2160,12 @@
     const keep = stay ? view.scrollTop : 0;
     const act = document.activeElement, fk = stay && act && view.contains(act) ? act.dataset.fk || (act.id ? "#" + act.id : "") : "";
     const oldList = view.querySelector(".desk-list"), listTop = oldList && lastV === S.v ? oldList.scrollTop : 0;
-    view.innerHTML = S.v === "overview" ? vOverview() : S.v === "objects" ? vObjects() : S.v === "watch" ? vWatch() : S.v === "people" ? vPeople() : S.v === "log" ? vLog() : S.v === "help" ? vHelp() : vMap();
+    try {
+      view.innerHTML = S.v === "overview" ? vOverview() : S.v === "objects" ? vObjects() : S.v === "watch" ? vWatch() : S.v === "people" ? vPeople() : S.v === "log" ? vLog() : S.v === "help" ? vHelp() : vMap();
+    } catch (e) {  // 一页画不出来时，至少让读者看见出了事，还能换一页
+      view.innerHTML = `<div class="empty"><b>这一页打不开</b>这一版数据里有这一页读不了的地方。换一页看，或者刷新页面再试一次。<p class="acts"><button type="button" class="btn" data-act="reload">刷新页面</button></p></div>`;
+      console.error(e);
+    }
     view.classList.toggle("full", S.v === "map" || S.v === "log" || (S.v === "watch" && !sigPage()));
     view.scrollTop = keep;
     const list = view.querySelector(".desk-list");
@@ -2207,7 +2234,11 @@
       else if (act === "writer") { WRITER = b.dataset.w; store("atlas-writer", WRITER); render(true); }
       else if (act === "hub-more") hubMore(b);
       else if (act === "hub-open" || act === "hub-close") hubOpenRow(b.closest("li"), act === "hub-open");
-      else if (act === "hub-off") { HUB.on = false; renderChrome(); render(true); }
+      else if (act === "hub-off") { HUB.on = false; HUB.off = true; asOff(); renderChrome(); render(true); }
+      else if (act === "hub-again") { HUB.off = false; HUB.gone = false; HUB.wait = true; renderChrome(); render(true); hubStart(); }
+      else if (act === "reload") location.reload();
+      else if (act === "hub-retry") { hubAsk = null; render(true); }
+      else if (act === "hub-who") { hubWho.delete(b.dataset.id); render(true); }
       else if (act === "assist") asOpen(!AS.open);
       else if (act === "as-attach") asAttach(b.dataset.fk.slice(4));
       else if (act === "facets") { facetsOpen = !facetsOpen; b.setAttribute("aria-expanded", String(facetsOpen)); const lib = b.closest(".lib"); if (lib) lib.classList.toggle("f-open", facetsOpen); }
@@ -2359,7 +2390,7 @@
     else qi.removeAttribute("aria-activedescendant");
   };
   const ALL = [
-    ...O.map((o) => ({ label: short(o), kind: "技术方向" + (o.state ? " · " + IN_NAME[o.state] : ""), h: hO(o), k: (short(o) + " " + o.title + " " + o.id + " " + (o.index ? o.index.line : "")).toLowerCase() })),
+    ...O.map((o) => ({ label: short(o), kind: "技术方向" + (o.state ? " · " + (IN_NAME[o.state] || o.state) : ""), h: hO(o), k: (short(o) + " " + o.title + " " + o.id + " " + (o.index ? o.index.line : "")).toLowerCase() })),
     ...P.map((p) => ({ label: p.name, kind: "研究者 · " + p.roles.join(" / "), h: hP(p), k: (p.name + " " + p.handle + " " + p.id + " " + (p.aka || []).join(" ")).toLowerCase() })),
     ...ACTIVE.map((w) => ({ label: wTitle(w), kind: "信号 · " + priOf(w), h: hW(w), k: (wTitle(w) + " " + w.title + " " + wSum(w) + " " + w.objects.join(" ")).toLowerCase() })),
     ...SG.map((s) => ({ label: s.title, kind: "信号 · " + (s.date || ""), h: hashFor("watch", s.id), k: (s.title + " " + (s.objects || []).join(" ")).toLowerCase() })),

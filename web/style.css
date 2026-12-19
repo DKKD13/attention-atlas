@@ -535,6 +535,7 @@ button.as-cite:hover { border-color: var(--ink); color: var(--ink); }
 .as-refs button:hover { text-decoration-color: currentColor; }
 .as-steps li { overflow-wrap: anywhere; color: var(--graphite); }
 .as-wait { margin-top: 12px; font-size: 12px; color: var(--graphite); }
+.as-stop { margin-top: 8px; }
 .as-atts { margin-top: 6px; }
 .as-foot { padding: 8px 16px 16px; border-top: 1px solid var(--rule); }
 .as-sugg { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
