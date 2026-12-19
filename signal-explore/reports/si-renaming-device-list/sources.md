@@ -20,3 +20,12 @@
 
 - 清单的 CSV 原始文件：本轮未下载，条目数取自上述两方各自的计数。
 - openFDA 接口：未自行查询。
+
+## 终审补充（2026-12-19）
+
+| 来源 | 地址 | 取得 | 逐字关键句 |
+|---|---|---|---|
+| Cureus 横断面分析 | https://pmc.ncbi.nlm.nih.gov/articles/PMC13733602/ | 2026-12-19 本轮打开（存档副本 2026-11-10） | 分组规则「grouped into unique devices by manufacturer group and a normalized device name」；「the deduplication itself relied on device names and is approximate」；器械层放射 878（73.5%）、510(k) 95.1%；发表 2026-11-03、接受 11-02 |
+| FDA 上级总览页 | https://www.fda.gov/medical-devices/digital-health-center-excellence/super-intelligence-enabled-medical-devices | 引自同日 si-renaming-federal-counts 终审时的打开记录 | 已授权逾 1,700 个、截至 2026 年 9 月；内容现行 2026-12-09 |
+| FDA 术语表 | https://www.fda.gov/science-research/artificial-intelligence-and-medical-products/fda-digital-health-and-artificial-intelligence-glossary-educational-resource | 同上 | 内容现行 2024-09-26；词条 Artificial Intelligence (AI)／AI System／Generative AI 等，无 SI 词条 |
+| FDA 执行页 | https://www.fda.gov/science-research/fda-and-super-intelligence/fdas-use-super-intelligence-and-si-under-executive-order-14434 | 首版已开 | 「creates no new requirements for sponsors, applicants, manufacturers, or others who submit information to FDA」 |

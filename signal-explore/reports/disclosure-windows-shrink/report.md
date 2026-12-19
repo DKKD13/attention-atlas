@@ -10,6 +10,7 @@ levels:
   - {layer: 产出速度层（同一批目标上的发现速率）, level: 线索}
   - {layer: 推论层（全行业窗口普遍缩短）, level: 线索}
   - {layer: 维护者侧（修复能否跟上）, level: 线索}
+  - {layer: 共识差距这条腿, level: 不成立}
 window: 6 到 14 个月
 signal_day: 2026-11-16
 timeline:

@@ -11,6 +11,7 @@ levels:
   - {layer: 严格归因层（自主发现的占比）, level: 线索}
   - {layer: 投资层（验证、分流与修复服务）, level: 线索}
   - {layer: 价格层, level: 另记}
+  - {layer: 共识差距这条腿, level: 不成立}
 window: 6 到 12 个月
 signal_day: 2025-06-24
 timeline:

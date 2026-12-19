@@ -9,6 +9,7 @@ levels:
   - {layer: 事实层（这一批里有多少能拿出证据）, level: 信号}
   - {layer: 产业层（电网时间表成为限制项、推动自建发电）, level: 线索}
   - {layer: 投资层（电网与发电资本开支）, level: 线索}
+  - {layer: 共识差距这条腿, level: 不成立}
 window: 6 到 18 个月
 signal_day: 2026-12-10
 timeline:

@@ -19,3 +19,9 @@
 
 - https://dl.acm.org/doi/full/10.1145/3715275.3732004（Auditing the Audits，ACM 数字图书馆）：站点返回 client_error，没有取到它对审计报告质量的计数。
 - 2026 年的实际处罚记录：检索范围是州审计长网站、DCWP 官方页面与公开检索，**不含任何付费数据库**，返回的全部是合规服务商与 SEO 页面（含若干自称「首批违规案例」的文章），没有可打开的官方记录。正文据此只写「本轮没有取到」，没有写成「没有处罚」。
+
+## 终审补充（12-19，Codex 复核退回重做后重开）
+
+- 州审计长报告 2024-N-6 全文 PDF：https://www.osc.ny.gov/files/state-agencies/audits/pdf/sga-2026-24n6.pdf（本轮重开）。逐字："Ultimately, DCWP makes the final decision of whether a tool meets the criteria of an AEDT." 以下为转述、非逐字：审计期内 DCWP 收到 2 件 AEDT 投诉（一件不在纽约市管辖，一件在雇主提交宣誓声明后结案）；审计人员 2024 年 8–9 月打 12 次 311 测试电话，只有 3 次转到 DCWP；抽查对象 32 家 = 22 家雇主 + 10 家供应商，取自康奈尔与 ACLU 已提出疑问的名单，不是随机样本；22 家雇主审计里的潜在问题项为 3（审计方独立性）+ 5（选中率与影响比计算）+ 9（历史数据）= 17，不含公示类；13 条建议，DCWP 答复：采纳 1–6、8、11（11 为有限采纳），部分采纳 10、12，不采纳 7、9，第 13 条在本轮取到的文本里截断。DCWP 自述已做的整改：2025-05 起 311 电子投诉、2025-07 OTI 培训、两封催告函。
+- 最终规则 §5-301(d)（Sidley 托管的 DCWP 采纳公告 PDF，链接见正文）：允许在计算影响比时排除占数据不足 2% 的类别。
+- Auditing the Audits（FAccT 2025 会议论文终稿）：https://facctconference.org/static/docs/facct2025-206archivalpdfs/facct2025-final14-acmpaginated.pdf（本轮可读，ACM 页面仍打不开）：收集 116 份第 144 号法偏见审计、来自 31 家雇主，86% 找不到首次使用日期。

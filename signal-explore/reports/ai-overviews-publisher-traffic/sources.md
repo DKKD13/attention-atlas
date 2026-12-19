@@ -25,3 +25,28 @@
 ## 检索范围
 
 - 本轮按「AI Overviews publisher traffic decline 2026」「Google organic click volume relatively stable August 2025」「European Commission Google AI Overviews investigation press release」「Digital Content Next Google search referrals median 19 companies」「Reuters Institute Trends and Predictions 2026 Chartbeat 33%」等词检索。只在检索结果标题里见过、没有打开的，都记在「未重开」或正文的「没用到的」里。
+
+## 终审补充（2026-12-19，Claude，本轮打开）
+
+- 2026-12-01 · https://ppc.land/google-now-shows-websites-how-many-clicks-its-ai-answers-send/ （谷歌帮助页 https://support.google.com/webmasters/answer/16984139 ） · 描述性细分已存在 · 谷歌原话「Starting today, we are adding clicks and average CTR to both reports.」；覆盖 AI 概览、AI 模式与 Discover；无汇总数
+- 2026-02-04（10-15 修改） · https://ahrefs.com/blog/ai-overviews-reduce-clicks-update · 带对照的观察研究 · 「the presence of an AI Overview now correlates with a 58% lower average clickthrough rate for the top-ranking page」；30 万关键词（15 万有 AI 概览、15 万无）；2023-12 对 2025-12；首位点击率 0.073→0.016，对照 0.076→0.039
+- 2025-08-14 · https://digitalcontentnext.org/?p=45831 · 区间方向 · 本轮取到的是页面概括：大多数降幅在 1% 到 25% 之间，降多于升约二比一；中位数 −10%，新闻 −7%、非新闻 −14%（非逐字）
+- 2026-01 · https://reutersinstitute.politics.ox.ac.uk/sites/default/files/2026-01/Newman%20-%20Trends%20and%20Predictions%202026%20FINAL.pdf · 7.3% 的分母与 −43% 的样本 · 图例「Share of total referral traffic」；Q5「What is your expectation in terms of how traffic from search engines might have changed in three years time?」N = 268
+- 2026-08-03 · https://www.stocktitan.net/sec-filings/PPLI/8-k-people-inc-reports-material-event-96d6c221b9cb.html · 一家公司自己的归因 · 「22% decline in Core Sessions, due primarily to the impact of the growing prominence of Google AI Overviews」
+- 2026-08-03 · https://www.amediaoperator.com/news/people-inc-reports-growth-in-q2-digital-revenue-session-based-sales-drop/ · 按会话计收入 · 「saw a 1% contraction due to a 22% drop in core sessions」
+- 2026-10-02 · https://mobilesyrup.com/2026/10/02/judge-dismisses-antitrust-lawsuits-google-ai-overviews · 驳回 · Mehta 法官 2026-10-01 驳回 Penske Media 与 Chegg 的诉讼，「an expectation is not an agreement」
+- 2026-11-04 · https://www.digitalmusicnews.com/2026/11/04/penske-media-google-lawsuit-appeal/ · 上诉 · 「Billboard owner Penske Media is officially appealing the dismissal of its AI-focused antitrust lawsuit」；页面标签 1:25-cv-03192、26-7219
+- 2026-05-06 · https://www.niemanlab.org/2026/05/google-highlights-links-from-subscribed-publications-in-new-ai-overviews-update/ · 产品改动日期 · 该文称谷歌「on Wednesday」发布（2026-05-06）；另一篇 05-06 发稿的报道写「On Tuesday」，两者冲突
+
+## 终审补记（2026-12-19，复核全文到手后）
+
+| 来源 | 地址 | 本轮怎么核的 | 取到什么 |
+|---|---|---|---|
+| 驳回裁定 ECF 32 | https://storage.courtlistener.com/recap/gov.uscourts.dcd.284823/gov.uscourts.dcd.284823.32.0.pdf | 我打开 | 「Dated: September 30, 2026 Amit P. Mehta」；两项驳回动议获准；加州不当得利请求不行使补充管辖权 |
+| 英国 CMA 出版商行为要求最终决定 | https://assets.publishing.service.gov.uk/media/6a1f0098b95db968c8f3bdb9/Publisher_CR_final_decision.pdf | 我打开 | 封面 3 June 2026；§3.38「Enabling publishers to assess click quality is therefore necessary for the CR to be effective」；§3.39 区分 AI 功能引荐 |
+| 欧洲出版商理事会投诉 | https://epceurope.eu/post/european-publishers-council-files-formal-antitrust-complaint-against-google-over-ai-overviews-and-ai | 检索结果（多家 2026-02-10 报道） | 正式投诉日期 |
+| 接口开放 | https://ppc.land/google-puts-its-ai-search-clicks-on-tap-back-to-may-18/ | 我打开（转述页） | 2026-12-09 开放，数据自 2026-05-18 |
+| People Inc. 8-K 附件 99.1 | https://www.stocktitan.net/sec-filings/PPLI/8-k-people-inc-reports-material-event-96d6c221b9cb.html | 我打开（转录页） | Core Sessions (in millions) 1,707 / 2,202 −22%；Digital Session-based Revenue 164.6 / 165.6（$ in millions） |
+| Pew 2025-07-22 | https://www.pewresearch.org/short-reads/2025/07/22/google-users-are-less-likely-to-click-on-links-when-an-ai-summary-appears-in-the-results/ | 只确认地址 | 8% / 15% 的原始发布方 |
+| Similarweb 公开页 26%、Chartbeat 原件第 4 页 −40.2%、谷歌 05-06 原帖发布时间、Digiday 标题与正文、趋势报告 Google News Initiative 资助、发布日 2026-01-12 | — | 复核核到，我未自开 | 按复核记 |
+| Dan Lauer 12-07 52 站分析；Ahrefs 初版 34.5% | — | 未开 / 只经同一发布方转述 | 不采用 |

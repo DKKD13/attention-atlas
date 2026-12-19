@@ -43,3 +43,16 @@
 ## 打不开
 
 - 本轮无。business.adobe.com 与 news.adobe.com 的 PDF 与网页都能用 WebFetch 取到。
+
+## 终审补充（逐字引句与取得日期）
+
+以下各条均于 2026-12-19 本轮打开原件取得。
+
+- 发布方 2026-12-01 新闻稿（Cyber Monday）：口径句 "measured by consumers clicking on a link"。
+- 发布方 2026-12-02 博客：观察窗 2026 年 9 月，"AI traffic converted 90% better (visits that become purchases) than non-AI traffic"；同文给 2025 年 8 月为 −9%、感恩节预测 +159%。
+- 发布方 2026-01-07 新闻稿：观察窗 2025-11-01 至 12-31，+693.4%，并写 "the base of users remains modest"。
+- 发布方 2026 年 1 月季度 AI 流量报告 PDF：图题 "Visit Share (%)"，纵轴 0–3%，正文不给绝对份额数值。
+- 发布方分析产品的 referrer type 说明页："includes only visits that have a referrer from the following list"，列 22 个域名；无 referrer 的访问归 Typed/Bookmarked；页面无版本历史。
+- Kaiser & Schulze，Marketing Science 45(4)，网上首发 2026-04-21（973 个站点，2025 年 2–8 月）：ChatGPT 引荐 "exhibits conversion rates and revenue per session above paid social but below all other traditional channels"。
+- Salesforce：AI 代理与 AI 引荐流量转化 "over 700% higher than social media traffic"、"200% higher than other traffic sources like traditional search and direct"；发布日期本轮未核到原页标注（复核称 11-19，复核核到、我未自开）。
+- Similarweb：本轮未打开，正文不引其数字。

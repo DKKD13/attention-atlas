@@ -1,5 +1,7 @@
 # 用到的链接（ai-cited-job-cuts）
 
+> 终审注：下方「本轮打开过」一节里，初稿的很多「引句」其实是中文概述，开头日期多是发布日而不是打开日。逐字引句与本轮打开日以文末「终审补充」为准；「纽约第一年零勾选及其制度原因」「宝洁原话没有 AI」「方法句在 7 月报告」三处初稿判断已在报告中撤回或降级。
+
 分三段：本轮打开过（逐字抄出用来证明什么）／未重开／打不开。
 
 ## 本轮打开过
@@ -28,3 +30,16 @@
 ## 打不开
 
 - 本轮没有遇到被网络策略拒绝的页面。
+
+## 终审补充（逐字引句；本轮打开日均为 2026-12-19，括号内为 WebFetch 存档副本日）
+
+- Challenger 11 月报告 PDF（存档 2026-12-19）：「AI has been cited for 142,393 job cuts so far in 2026, approximately 21% of all cuts」；「Artificial Intelligence (AI) was cited for 20,992 cuts in November, or 28% of the total, up from 1,265 in October.」；「Procter & Gamble's and Allstate's announcements are both reportedly tied to automation and AI.」理由表 Nov-26 / YTD：Market/Economic Conditions 25,107 / 155,638；Artificial Intelligence 20,992 / 142,393；Closing 10,074 / 119,416；Restructuring 8,092 / 93,483；Contract Loss 1,104 / 47,632。**该 PDF 没有宝洁对应的岗位数、没有说它最大，也没有「range or over multiple years」那句方法句。**
+- Challenger 7 月报告 PDF 表 4，表头「Reason Jul-26 YTD 2026」：「Artificial Intelligence 10,970 112,713」「Market/Economic Conditions 7,960 90,075」「Technological Update (possibly AI) 12 12」；automation 一行只显示 1,353。→ 7 月底年初至今 AI 第一。
+- Bloomberg Law 2026-03-10（存档 2026-12-18）：「More than 160 companies filed mass termination notices」；「But none of the notices—including from Amazon.com Inc. and Goldman Sachs Group Inc.」据州劳工厅发言人，无一归因于「technological innovation or automation」。
+- Hunton 2026-05-18（存档 2026-12-19）：第三段大意为法条未修改、雇主可能不确定该披露是可选还是必需；「more than 160 different companies」。该页另记州议会提出 A9581A、A9533A 两项法案（罚则属提案，不是现行法）。
+- Ogletree 2026-05-29：康涅狄格 Public Act No. 26-15（Substitute SB 5），WARN 通知须披露裁员是否「are related to the employer's use of artificial intelligence or another technological change」；「This provision takes effect on October 1, 2026.」Cooley 2026-11-03 记签署日 2026-05-27、只要求披露。立法原件未开。
+- 斯坦福 Canaries 2026 年 8 月版（存档 2026-12-19）：22–25 岁，Eloundou 等 GPT-4 暴露度最高两个五分位合并，对比最低三个；2022-11 至 2026-06 前者约 −11%、后者约 +10%，摘要表述为「kept-pace」缺口约 19%。引言、2.3、2.4、第 5 节引 Tucker (2026)（美国统计局经济研究中心工作论文，用 Quarterly Workforce Indicators）。页码我取不准，第 39 页未见 Tucker。
+- stockanalysis.com 2026-11-20（存档 2026-11-20）：Luc Reynaert「a 20%-30% reduction in our product supply workforce, including contractors, by 2030.」，场合为 11-19 投资者日；页面没有宝洁或高管提 AI 的句子（这不等于公司没提，演示稿未开）。
+- whatnow 2026-04-07（存档 2026-12-17）：Nespresso 纽约 46 人，WARN 通知日 2026-01-13，生效 04-13，「The company did not provide any reason for the layoffs」。这是公司对媒体的说法，与州表 Reason 字段不矛盾。
+- 打不开：data.ny.gov、dol.ny.gov（connect_rejected，HTTP 403，容器网络策略）。
+- Mac 本机文件（不是云端重开网页）：reviews/evidence/ai-cited-job-cuts-20261219/ny-warn.csv，取自 public.tableau.com/views/WorkerAdjustmentRetrainingNotificationWARN/WARN.csv，2026-12-19 14:41 UTC，HTTP 200，39,783 字节，sha256 前缀 9c053f87。第 172 行逐字 `Nespresso,2026-04-13,2026-01-13,2026-04-03,"111 West 33rd Street New York, NY, 10120",New York,Layoff,Permanent,"Relocation of Business, Artificial Intelligence",1,46,46`；列依次 Layoff Starts / WARN Notice / Posted / … / Reason；全文件 246 行，仅此一行含 Artificial Intelligence。同批本机文件：斯坦福论文物理第 39 页有 Tucker, L. C. (2026)「You're (not) Hired: Artificial Intelligence and Early Career Hiring…」；宝洁投资者日演示稿第 22 页抽出文本（$1.8BN Productivity Savings、90%+ FCF 等）无 AI 字样。

@@ -20,3 +20,11 @@
 ## 打不开
 
 - 本轮无。
+
+## 终审补充（逐字引句；本轮打开日 2026-12-19，括号内为 WebFetch 存档副本日）
+
+- Wiley 二季报，8-K 附件 99.1，https://www.sec.gov/Archives/edgar/data/0000107140/000162828026077832/ex991earningsrelease.htm （存档 2026-12-09），日期 2026-12-08，季度截至 2026-10-31：「Realized $26 million of AI revenue vs. $6 million in prior year period」；「$40 million realized year-to-date; over $150 million since 2024.」；Learning「with AI licensing revenue of $2 million year-to-date vs. $14 million in the prior year period.」
+- Wiley 12-08 电话会转录，https://nasdaq.com/articles/john-wiley-wly-q2-2027-earnings-call-transcript ：「AI revenue was $26 million in the quarter and $40 million for the first half」；「AI revenue grew from $23 million in fiscal '24 to $40 million in fiscal '25 and $49 million in fiscal '26.」；「Recurring AI revenue was $4 million in the first half due to timing.」全年经常性 AI 收入预计「2 to 3x last year's $8 million」；全年 AI 收入预期上调至 6,000 万。
+- Wiley 一季报（存档 2026-12-18）：只有取整数 14 / 29 / 16 / 4 / 8 / 5，未见 13.7 / 28.9 等精确值；该页无「recurring」字样。
+- Informa 半年报（存档 2026-12-18）：「Informa delivered 5.1% underlying revenue growth (6.8% growth excluding non-recurring data contracts) in the first half.」（集团）；T&F「First half underlying revenue growth of 5.4% (excluding non-recurring data contracts) was ahead of plan.」，分部表 Underlying revenue growth/(decline) 为 (4.4)%。**初稿把 5.1%/6.8% 挂在 T&F 名下，错。**
+- 复核核到、我未自开：4,910 万与 1,940 万的一手来源；分部精确金额；经常性 AI 金额最晚 2025-09-04 电话会已公开。
