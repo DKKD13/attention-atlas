@@ -428,7 +428,7 @@ a.it-t:hover { text-decoration: underline; text-underline-offset: 4px; }
 /* the whole store on this machine: the text of a post under its row, the head of one person's or one source's list */
 details.fct { padding: 0; }
 details.fct[open] { padding-bottom: 12px; }
-details.fct > summary.fct-h { display: list-item; padding: 12px 0 4px; cursor: pointer; }
+details.fct > summary.fct-h { display: list-item; padding: 12px 0; cursor: pointer; }  /* 12 + 一行 + 12 过 40px 的下限 */
 details.fct > summary.fct-h h3 { margin: 0; font: inherit; display: inline; }
 details.fct > summary.fct-h::marker { color: var(--graphite); }
 .dates { display: grid; gap: 8px; margin-top: 8px; }
@@ -442,6 +442,9 @@ details.fct > summary.fct-h::marker { color: var(--graphite); }
 .hub-head { display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px; }
 .hub-id { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; }
 .hub-ch { list-style: none; display: flex; flex-wrap: wrap; gap: 4px 20px; font-size: 12px; color: var(--ink-soft); }
+.hub-more { margin: 8px 0 0; font-size: 12px; line-height: 18px; }
+.hub-more a { position: relative; }
+.hub-more a::before { content: ""; position: absolute; inset: -11px -6px; }
 .it-x { margin-top: 4px; overflow-wrap: anywhere; }
 .it-x.clip { display: -webkit-box; -webkit-line-clamp: 6; -webkit-box-orient: vertical; overflow: hidden; }
 .it-x.pre { color: var(--ink-soft); }

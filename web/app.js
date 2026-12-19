@@ -952,7 +952,11 @@
     const tags = it.person_id ? [where, kindName(it.kind), it.source_name] : [it.role, it.tier ? it.tier + " 级" : "", kindName(it.kind), where];
     const url = safeUrl(it.url), text = String(it.text || ""), long = it.truncated || (it.length || text.length) > 400;
     const lead = it.title && text && text !== it.title ? text.replace(/\s+/g, " ") : "";  // a titled item: the start of its text under the title
-    const par = it.parent && it.parent.text ? `<p class="it-par clamp">${it.kind === "quote" ? "引用" : it.kind === "repost" ? "转发" : "回复"}${it.parent.author ? " @" + esc(it.parent.author) : ""}：${hl(cut(it.parent.text, 280), words)}</p>` : "";
+    const parT = it.parent && it.parent.text ? String(it.parent.text) : "";
+    // a repost carries the original's own text, so the two would read the same twice: keep the body, leave the line above it as the attribution
+    const sameAsPar = !!parT && parT.trim() === text.trim();
+    const parWord = it.kind === "quote" ? "引用" : it.kind === "repost" ? "转发" : "回复";
+    const par = parT ? `<p class="it-par${sameAsPar ? "" : " clamp"}">${parWord}${it.parent.author ? " @" + esc(it.parent.author) : ""}${sameAsPar ? "" : `：${hl(cut(parT, 280), words)}`}</p>` : "";
     const body = full ? `<div class="it-x full">${hubText(full.text, words)}</div>`
       : it.title ? (lead ? `<p class="it-x pre clamp">${hl(cut(lead, 200), words)}</p>` : "")
         : `<div class="it-x${long ? " clip" : ""}">${hubText(text, words)}</div>`;
@@ -1006,6 +1010,7 @@
       <p class="note">${esc([hp.org, hp.group, hp.region].filter(Boolean).join(" · "))}</p>
       ${hp.summary && on !== "portrait" ? `<p class="sub">${esc(hp.summary)}</p>` : ""}
       ${chans ? `<ul class="hub-ch">${chans}</ul>` : ""}
+      <p class="hub-more"><a href="${esc(HUB.base)}/library/#p=${encodeURIComponent(hp.id)}" target="_blank" rel="noopener noreferrer"${tipAttr("名单决定、已读标记和手动导入都在资料库自己的页面上")}>在完整资料库里打开</a></p>
       ${hubPersonTabs(hp, ap, on)}</section>`;
   }
   function hubSourceHead(id) {
@@ -1154,10 +1159,12 @@
     ["views", "观点", (x) => [x.topic, x.date].filter(Boolean).join("，"), (x) => x.stance, (x) => x.quote],
     ["circle", "合作和交流圈", (x) => x.who, (x) => x.relation],
   ];
-  function ptRefs(pt, x, person) {
+  // the store records the command that wrote a portrait ("kimi-code (coding-model-1127)"); a reader wants the model's name
+  const writerName = (w) => { const s = String(w || ""); return /codex/i.test(s) ? "Codex" : /kimi/i.test(s) ? "Kimi" : s; };
+  function ptRefs(pt, x, person, optional) {
     const refs = uniq([...(Array.isArray(x.refs) ? x.refs : x.refs ? [x.refs] : []), ...(x.ref ? [x.ref] : [])]
       .map((r) => (r && typeof r === "object" ? r.uid || r.url : r)).filter(Boolean).map(String));
-    if (!refs.length) return `<span class="pt-ref none"${tipAttr("资料库自己的检查也会把这里记成问题")}>出处缺失</span>`;
+    if (!refs.length) return optional ? "" : `<span class="pt-ref none"${tipAttr("资料库自己的检查也会把这里记成问题")}>出处缺失</span>`;
     return refs.map((r) => {
       if (safeUrl(r)) return `<a class="pt-ref" href="${esc(r)}" target="_blank" rel="noopener noreferrer"${tipAttr(r)}>网页</a>`;
       const info = (pt.refs || {})[r];
@@ -1175,21 +1182,24 @@
     const pt = d.portrait;
     if (!pt || !pt.data) return frame(empty("还没有画像", "资料库里这个人还没有写画像。可以先看本人发的内容和报道与访谈。"));
     const x = pt.data, rows = [];
-    const row = (label, main, sub, quote, src) => rows.push(`<tr><th scope="row">${esc(label)}</th><td>${main ? `<div>${esc(main)}</div>` : ""}${sub ? `<div class="pt-sub">${esc(sub)}</div>` : ""}
-      ${quote ? `<blockquote class="pt-q">${esc(quote)}</blockquote>` : ""}<div class="pt-srcs">${ptRefs(pt, src, hp.id)}</div></td></tr>`);
+    const row = (label, main, sub, quote, src, optional) => {
+      const chips = src ? ptRefs(pt, src, hp.id, optional) : "";
+      rows.push(`<tr><th scope="row">${esc(label)}</th><td>${main ? `<div>${esc(main)}</div>` : ""}${sub ? `<div class="pt-sub">${esc(sub)}</div>` : ""}
+      ${quote ? `<blockquote class="pt-q">${esc(quote)}</blockquote>` : ""}${chips ? `<div class="pt-srcs">${chips}</div>` : ""}</td></tr>`);
+    };
     const res = x.resume && typeof x.resume === "object" ? x.resume : {};
     (res.education || []).forEach((e) => row("教育", [e.school, e.degree, e.field].filter(Boolean).join("，"), [[e.from, e.to].filter(Boolean).join(" 到 "), e.advisor ? "导师 " + e.advisor : ""].filter(Boolean).join("，"), "", e));
     (res.career || []).forEach((e) => row("经历", [e.org, e.team, e.title].filter(Boolean).join("，"), [e.from, e.to || "至今"].filter(Boolean).join(" 到 "), "", e));
     (res.honors || []).forEach((e) => row("荣誉", [e.what, e.year].filter(Boolean).join("，"), "", "", e));
     PT_ROWS.forEach(([k, label, main, sub, quote]) => (x[k] || []).forEach((e) => { if (e && typeof e === "object") row(label, main(e), sub ? sub(e) : "", quote ? quote(e) : "", e); }));
-    (x.channels || []).forEach((e) => { if (e && typeof e === "object") row("渠道习惯", HUB.meta.channel_labels[e.channel] || e.channel, [e.role, e.share].filter(Boolean).join("，"), "", e); });
+    (x.channels || []).forEach((e) => { if (e && typeof e === "object") row("渠道习惯", HUB.meta.channel_labels[e.channel] || e.channel, [e.role, e.share].filter(Boolean).join("，"), "", e, true); });
     const list = (title, items) => (items && items.length ? `<section class="pt-list"><h3 class="h-sec">${title}</h3><ul class="pt-ul">${items.map((t) => `<li>${esc(String(t))}</li>`).join("")}</ul></section>` : "");
     const based = x.based_on && typeof x.based_on === "object" ? x.based_on : null;
     const probs = pt.problems || [];
     const when = String(pt.written_at || pt.imported_at || "").slice(0, 10);
     return frame(`<section class="sec" data-block="library.portrait" aria-labelledby="ptH">
       <h2 class="sr" id="ptH">人物画像</h2>
-      <p class="by">资料库写的画像${pt.written_by ? ` · ${esc(pt.written_by)}` : ""}${when ? ` · ${esc(when)}` : ""}${pt.n_refs ? ` · 引用 ${fmt(pt.n_refs)} 处` : ""}</p>
+      <p class="by">资料库写的画像${pt.written_by ? ` · ${esc(writerName(pt.written_by))}` : ""}${when ? ` · ${esc(when)}` : ""}${pt.n_refs ? ` · 引用 ${fmt(pt.n_refs)} 处` : ""}</p>
       ${probs.length ? `<div class="pt-bad"><p class="note"><b>资料库检查出 ${probs.length} 处要改</b>，这几处先别当准：</p><ul class="pt-ul">${probs.slice(0, 8).map((b) => `<li>${esc(b.at)}：${esc(b.why)}</li>`).join("")}${probs.length > 8 ? `<li>还有 ${probs.length - 8} 处</li>` : ""}</ul></div>` : ""}
       ${x.summary ? `<p class="lead">${esc(x.summary)}</p>` : ""}
       ${rows.length ? `<div class="scroll-x"><table class="tbl pt-tbl"><tbody>${rows.join("")}</tbody></table></div>` : `<p class="note">画像里还没有写具体条目。</p>`}
@@ -2312,6 +2322,7 @@
     toast: (text, backTo) => toast(text, backTo),
   };
   window.addEventListener("message", (e) => {
+    if (e.origin !== location.origin) return;  // only a host on this page's own origin may move it
     const d = e.data || {}, before = location.hash;
     if (d.type === "atlas.open") window.Atlas.open(d.v, d.id, d.extra);
     else if (d.type === "atlas.filter") window.Atlas.filter(d.v, d.filters);
