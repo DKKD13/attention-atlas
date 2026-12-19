@@ -58,3 +58,7 @@
 ## 打不开
 
 - 本轮无。govinfo.gov 与 fda.gov 都能用 WebFetch 取到正文（长文件用 offset 分段）。
+
+## 终审后补充（Mac 本机文件）
+
+- CMS 门诊规则 govinfo FR-2026-11-06/2026-22739.pdf（sha256 59c73753…，2026-12-20 取得，取得时刻与 HTTP 状态未留），印刷 70613 脚注 173 逐字："The term ''Super Intelligence'' is used herein to refer to what was formerly called Artificial Intelligence or AI. See Exec. Order No. 14434, Inaugurating the Era of Super Intelligence, 91 FR 63,129 (Oct. 2, 2026)." 医师费用表规则 FR-2026-11-09/2026-22743.pdf 印刷 71172 脚注 76 同句。用来证明：91 FR 63129 的第二个联邦机构出处与刊发日；CMS 也是执行同一份命令的机构之一（扩散，不是独立测量）。

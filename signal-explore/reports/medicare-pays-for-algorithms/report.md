@@ -1,13 +1,13 @@
 ---
 slug: medicare-pays-for-algorithms
-title: 医保把「在已有检验数据上做的算法分析」改归门诊支付，而两份官方事实清单里没有「人工智能」这个词
+title: 医保把「在已有检验数据上做的算法分析」改归门诊支付；事实清单里没有「人工智能」，规则正文里有，并注明此后改叫 Super Intelligence
 asof: 2026-12-19
 author: Claude
 reviewer: Codex（退回重做）→ Claude 终审
 one_line: CMS 2026-11-04 公告的两份 2027 年最终规则把「Software as a Service」改名为「Software as a Medical Service」（SaMS），把在已有检验数据上做的独立算法分析从临床实验室费用表挪到门诊支付系统，按《社会保障法》第 1861(s)(3) 条归为「其他诊断检测」，医师费用表一侧由承包商定价改为全国定价。14 是「实验室二次分析」这个子集的代码数（提议稿 10 个），不是全部 SaMS（门诊侧指定了 30 个），更不是算法数或使用量。初稿有三处说大了：「零次出现」只限两份事实清单；这类代码在实验室费用表上本来就是每个代码一个价，全国定价不是第一次；商业支付方的同码费率复核已经找到，不是要等的事。
 levels:
   - {layer: 支付体系迁移与改名, level: 确认（事实清单＋协会摘要＋律所转述，规则正文复核核到、我未自开）}
-  - {layer: 「人工智能」在官方文件里出现零次, level: 确认，但只限两份事实清单（复核称规则正文与代码说明直接写了 AI，我未自开）}
+  - {layer: 「人工智能」在官方文件里出现零次, level: 不成立（只在两份事实清单里是零；门诊规则正文 3 次、医师费用表规则正文 13 次，含一处代码说明原文）}
   - {layer: 法定清单是哪 14 个代码, level: 确认（门诊规则 Table 85，Mac 本机文件逐行读出 14 行与归属）}
   - {layer: 分类取舍合不合理, level: 待检验（CMS 在规则里解释了取舍，医师协会要求逐码复核）}
   - {layer: 商业支付方的同码费率, level: 确认到很窄：一家（BCBSTX）2024 年的表里 14 个码有 4 个有价、10 个没出现；与 2027 年新路径无关}
@@ -20,7 +20,7 @@ timeline:
   - {date: 2026-07, label: "提议稿：实验室二次分析拟涉及 10 个代码，医师费用表侧拟由承包商定价", kind: start}
   - {date: 2026-11-04, label: "CMS 公告两份最终规则与事实清单：改名 SaMS、归入新技术 APC、医师费用表侧改全国定价", kind: ok, url: "https://www.cms.gov/newsroom/fact-sheets/calendar-year-2027-hospital-outpatient-prospective-payment-system-opps-ambulatory-surgical-center-0"}
   - {date: 2026-11-06, label: "门诊规则在联邦公报刊登（HFMA 摘要与复核所见首面表头一致）", kind: ev, url: "https://www.hfma.org/wp-content/uploads/2026/11/510160-CY-2027-OPPS-ASC-Final-Rule-Summary.pdf"}
-  - {date: 2026-11-09, label: "医师费用表规则在联邦公报刊登（复核所见首面表头，我未自开）", kind: ev}
+  - {date: 2026-11-09, label: "医师费用表规则在联邦公报刊登（91 卷 215 期，CMS–1848–F）", kind: ev}
   - {date: 2027-01-01, label: "两份规则的 DATES 都写这一天生效", kind: open}
 key_numbers:
   - {big: "10 → 14", text: "实验室二次分析这个子集的代码数，从提议稿到最终规则。门诊侧指定的全部 SaMS 是 30 个。14 不是算法数，也不是使用量"}
@@ -38,21 +38,31 @@ CMS 2026-11-04 公告了门诊支付系统与医师费用表两份 2027 年最�
 - 只有「少量」这类代码从实验室费用表转入，分配到与 2026 年实验室费用表费率相对应的新技术 APC；
 - 称为迈向更广泛支付政策的过渡步骤。
 
-> 我在这份事实清单和[医师费用表事实清单](https://www.cms.gov/newsroom/fact-sheets/calendar-year-cy-2027-medicare-physician-fee-schedule-final-rule)里逐一检索，「artificial intelligence」出现**零次**。**这个零只限这两页。** 初稿标题写成「定价文件里没有『人工智能』这个词」，把范围说大了：复核指出规则正文和代码说明里直接写了 AI（复核核到、我未自开）。本轮我另外读到的两份二手材料也没有这个词，但它们同样不是规则正文：[医师协会的门诊规则摘要](https://www.ama-assn.org/system/files/ama-2027-opps-final-rule-summary.pdf)第 4 页的 SaMS 一段不含 algorithm、artificial intelligence、AI；[一家律所 2026-11-06 的提要](https://www.reedsmith.com/our-insights/blogs/health-industry-washington-watch/102o8ks/cms-finalizes-interim-payment-policy-for-software-as-a-medical-service-in-hospita/)转述的定义是「通过算法分析支持临床决策的软件技术」，也没有写 AI。
+> 我在这份事实清单和[医师费用表事实清单](https://www.cms.gov/newsroom/fact-sheets/calendar-year-cy-2027-medicare-physician-fee-schedule-final-rule)里逐一检索，「artificial intelligence」出现**零次**。**这个零只限这两页。** 初稿标题写成「定价文件里没有『人工智能』这个词」，说大了。
 
-能留下的结论只有一条：**入口文件（事实清单）不用这个词，所以只按「AI」检索新闻稿的人会漏掉这件事。** 不能写成「官方从不提」。
+规则正文里有（Mac 本机文件 govinfo FR-2026-11-06/2026-22739.pdf（sha256 59c73753…）；Mac 本机文件 govinfo FR-2026-11-09/2026-22743.pdf；Mac 逐页检索）：
+
+- 门诊规则出现 3 次。印刷 70613（物理 330）脚注 173 逐字："The term ''Super Intelligence'' is used herein to refer to what was formerly called Artificial Intelligence or AI. See Exec. Order No. 14434, Inaugurating the Era of Super Intelligence, 91 FR 63,129 (Oct. 2, 2026)."
+- 印刷 70632（物理 349）SaMS 评论回应段两处，其一逐字："The descriptor cites ''image analysis with artificial intelligence,'' which we believe is similar to other SaMS laboratory analyses of existing images or slides." 也就是说，**至少一个代码的说明文字原文写着 artificial intelligence**，CMS 在回应里照引。
+- 医师费用表规则出现 13 次：印刷 71129（物理 138）同样两处；印刷 71172（物理 181）脚注 76 是同一句改名声明；其余在参考文献与 MIPS 新改进活动 IA_AHW_4 "Clinician Use of Artificial Intelligence (AI) to Improve Patient Care"（印刷 71545–71546）。
+
+这条脚注把这一题和[联邦把 AI 改叫 SI](si-renaming-federal-counts.html) 连上了：规则正文自己用 Super Intelligence，只在脚注里交代旧名。所以按「artificial intelligence」检索规则正文，命中的是脚注、引用的代码说明和参考文献，不是政策条文本身。
+
+本轮我另外读到的两份二手材料也没有这个词：[医师协会的门诊规则摘要](https://www.ama-assn.org/system/files/ama-2027-opps-final-rule-summary.pdf)第 4 页的 SaMS 一段不含 algorithm、artificial intelligence、AI；[一家律所 2026-11-06 的提要](https://www.reedsmith.com/our-insights/blogs/health-industry-washington-watch/102o8ks/cms-finalizes-interim-payment-policy-for-software-as-a-medical-service-in-hospita/)转述的定义是「通过算法分析支持临床决策的软件技术」。
+
+能留下的结论是：**入口文件（事实清单）不用这个词，规则条文改用 Super Intelligence，旧名只在脚注和引文里。** 只按「AI」检索新闻稿的人会漏掉这件事；按「AI」检索规则全文的人会搜到，但搜到的是脚注。
 
 ### 核对 | 两份规则，一个公告日，两个刊宪日
-两份事实清单都是 2026-11-04。刊宪日不同：门诊规则 **2026-11-06**（[HFMA 摘要](https://www.hfma.org/wp-content/uploads/2026/11/510160-CY-2027-OPPS-ASC-Final-Rule-Summary.pdf)写 "published on November 6, 2026"，与复核所见首面表头一致），医师费用表规则 **2026-11-09**（复核所见首面表头，我未自开）。复核称两份的 DATES 都写 2027-01-01 生效；医师费用表事实清单写整份规则 "effective on or after Jan. 1, 2027"。HFMA 摘要正文把生效写成 "January 1, 2026"，应是笔误，不采用。
+两份事实清单都是 2026-11-04。刊宪日不同：门诊规则首面（印刷 70284）"Friday, November 6, 2026"，DATES "effective January 1, 2027"（Mac 本机文件 govinfo FR-2026-11-06/2026-22739.pdf（sha256 59c73753…））；医师费用表规则首面（印刷 70992）"Vol. 91, No. 215 / Monday, November 9, 2026"，[CMS–1848–F]，DATES "These regulations are effective on January 1, 2027."（Mac 本机文件 govinfo FR-2026-11-09/2026-22743.pdf）。HFMA 摘要正文把生效写成 "January 1, 2026"，应是笔误，不采用。
 
 ### 核对 | 14 是哪一个子集的数
-[医师协会的医师费用表摘要](https://www.ama-assn.org/system/files/ama-2027-mpfs-final-rule-summary.pdf)（SaMS 一节，按页脚第 9 页）：
+[医师协会的医师费用表摘要](https://www.ama-assn.org/system/files/ama-2027-mpfs-final-rule-summary.pdf)（SaMS 一节；Mac 本机文件 sha256 5aef2cfa…，18 个物理页、页脚无印刷页码，小标题 "Software as a Medical Service (SaMS) Laboratory Analyses" 在物理第 8 页开头；我用 WebFetch 取到的文本把它标成第 9 页，以 Mac 原件为准）：
 
 > "CMS revised the code list in response to commenter feedback, so 14 codes are affected rather than the 10 proposed."
 > "The resulting PE RVUs range from 10.74 to 68.97, with most codes at 23.00 (roughly $750 per service)"
 > "In a significant change from the proposed rule, CMS will nationally price these services rather than contractor price them."
 
-这 14 个是**在实验室检验结果上做二次分析**的那一组代码。[协会的门诊规则摘要](https://www.ama-assn.org/system/files/ama-2027-opps-final-rule-summary.pdf)第 4 页写明门诊侧一共指定了 **30 个** SaMS 代码进新技术 APC，并为它们新设状态指示符 O1（转述）。门诊规则 Table 85 的表题逐字是 "TABLE 85: FINAL NEW TECHNOLOGY APC AND SI ASSIGNMENTS FOR SAMS ANALYSES PERFORMED ON LABORATORY TESTS FOR CY 2027"（Mac 本机文件（govinfo FR-2026-11-06/2026-22739.pdf，sha256 59c73753…，2026-12-20 取得；取得时刻与 HTTP 状态未留；表格是图片，Mac 按渲染图逐行读）；印刷 70634–70635，物理页＝印刷页−70283）。14 行的最终归属（转述）：0510U 进 APC 1506（Level 6，$401–$500）；0512U、0513U、0414U、0418U、0220U、0376U 进 1509（Level 9，$701–$800）；81417 由拟议 N/A,A 改进 1505（$301–$400）；81427 由拟议 N/A,A 改进 1522（Level 22，$2,001–$2,500）；1106T、1107T、1097T 进 1509；1063T、1064T 由拟议 1542 改进 1509。状态指示符全部是 O1。14 个里 9 个落在 $701–$800 这一档，这和协会说的「多数约 750 美元」对得上。
+这 14 个是**在实验室检验结果上做二次分析**的那一组代码。门诊规则印刷 70636（物理 353）逐字："Specifically, we are finalizing payment for 14 SaMS analyses performed on laboratory tests from the CLFS to the OPPS by assigning the codes to new technology APCs that align with current CY 2026 CLFS payment rates."（Mac 本机文件 govinfo FR-2026-11-06/2026-22739.pdf（sha256 59c73753…））[协会的门诊规则摘要](https://www.ama-assn.org/system/files/ama-2027-opps-final-rule-summary.pdf)第 4 页写明门诊侧一共指定了 **30 个** SaMS 代码进新技术 APC，并为它们新设状态指示符 O1（转述）。门诊规则 Table 85 的表题逐字是 "TABLE 85: FINAL NEW TECHNOLOGY APC AND SI ASSIGNMENTS FOR SAMS ANALYSES PERFORMED ON LABORATORY TESTS FOR CY 2027"（Mac 本机文件（govinfo FR-2026-11-06/2026-22739.pdf，sha256 59c73753…，2026-12-20 取得；取得时刻与 HTTP 状态未留；表格是图片，Mac 按渲染图逐行读）；印刷 70634–70635，物理页＝印刷页−70283）。14 行的最终归属（转述）：0510U 进 APC 1506（Level 6，$401–$500）；0512U、0513U、0414U、0418U、0220U、0376U 进 1509（Level 9，$701–$800）；81417 由拟议 N/A,A 改进 1505（$301–$400）；81427 由拟议 N/A,A 改进 1522（Level 22，$2,001–$2,500）；1106T、1107T、1097T 进 1509；1063T、1064T 由拟议 1542 改进 1509。状态指示符全部是 O1。14 个里 9 个落在 $701–$800 这一档，这和协会说的「多数约 750 美元」对得上。
 
 所以 14 **不是**全部 SaMS，不是全部 AI 医疗服务，不是算法数，更不是使用量。初稿的「受影响的代码从 10 个增加到 14 个」没错，但没说是哪一个子集，读者很容易把它当成「医保付费的 AI 有 14 个」。
 
@@ -69,7 +79,7 @@ CMS 2026-11-04 公告了门诊支付系统与医师费用表两份 2027 年最�
 ### 核对 | 「CMS 没有正面回应」接错了争点
 初稿把协会摘要里那句 "CMS did not directly respond to that concern, citing instead payment predictability and site-neutral pricing with the OPPS." 接在了分类争议后面。这句在摘要里回应的是另一条反对（把这些服务放进医师费用表、计入预算中性是否合适），不是分类依据。
 
-对**分类取舍**，CMS 在规则里是解释了的。律所提要转述的理由有：独立的算法分析属于第 1861(s)(3) 条「其他诊断检测」而不是「诊断实验室检测」；SaMS 这个名字用来把临床算法和一般云工具分开；非实验室类 SaMS 须有 FDA 上市许可才能获得 Medicare 支付；所有指定的 SaMS 统一放进新技术 APC。复核另指出协会摘要第 8 页在 SaMS Laboratory Analyses 小标题下逐项写了 CMS 的取舍；我取到的摘要文本里 SaMS 一节按页脚在第 9 页，没有取到这些逐项内容，标「复核核到、我未自开」。
+对**分类取舍**，CMS 在规则里是解释了的。律所提要转述的理由有：独立的算法分析属于第 1861(s)(3) 条「其他诊断检测」而不是「诊断实验室检测」；SaMS 这个名字用来把临床算法和一般云工具分开；非实验室类 SaMS 须有 FDA 上市许可才能获得 Medicare 支付；所有指定的 SaMS 统一放进新技术 APC。规则正文里也能看到一处具体取舍：前面引的印刷 70632 那句，CMS 认为说明文字写着 "image analysis with artificial intelligence" 的那个代码与其他对已有图像或玻片做分析的 SaMS 相似。复核说协会摘要第 8 页逐项写了 CMS 的取舍；Mac 原件第 8 页的 SaMS 一节有 "The AMA supported the new term, provided that SaMS functions as an interim designation" 与 "Despite AMA opposition, CMS finalized removing codes describing SaMS analyses of laboratory tests from the Clinical Laboratory Fee Schedule" 等句，是否「逐项」我没有看到全文，不采用这个词。
 
 协会的反对照旧成立："urged CMS to withdraw the list pending a code-by-code technical review"，理由 "descriptor-based classification is not reliable"。所以分类这一层的准确写法是：**CMS 给了理由，协会不接受，要求逐码复核**。
 
@@ -89,7 +99,7 @@ CMS 2026-11-04 公告了门诊支付系统与医师费用表两份 2027 年最�
 
 ### 分开层级
 - **支付体系迁移与改名**：**确认**。
-- **事实清单里「人工智能」零次**：**确认，只限这两页**。
+- **「人工智能」零次**：**不成立**。只在两份事实清单里是零；规则正文有，条文改用 Super Intelligence。
 - **法定清单是哪 14 个代码**：**确认**（Table 85，Mac 本机文件）。
 - **分类取舍合不合理**：**待检验**。
 - **商业支付方的同码费率**：**确认到很窄**（BCBSTX 2024 年表，14 个里 4 个）。
@@ -152,14 +162,13 @@ cap: 前三道本轮核到成立。后两道一道是我自己还没打开的表
 **投资层：不定级。** 14 个代码、计入预算中性，而且使用量未知。
 
 ## 可能看错的地方
-- 「零次」只限两份事实清单；复核说规则正文写了 AI，我没有打开规则正文核对。
+- 规则正文的出现次数（3 次、13 次）是 Mac 逐页检索的结果，我没有自己重数。
 - 30 个 SaMS 与相对值区间来自协会摘要；14 个代码的清单已由 Mac 本机文件核到，但 Table 85 是图片表格，逐行读数可能有误读。
-- 刊宪日 11-09（医师费用表）与两份 DATES 都是复核所见，我未自开。
 - BCBSTX 只是一家、一年的表；别的商业支付方是否有这些代码的价，本轮没有查。
 - 协会那句 "that concern" 指的是哪一条反对，我依据的是摘要文本的上下文，不是 CMS 原文。
 
 ## 接下来看什么
-- **说明文字里写没写 AI**：Table 85 的 Long Descriptor 一列与医师费用表 Table A-D8，逐码标出哪些说明文字出现 AI 或 artificial intelligence。**复查日 2027-01-15。** 到期取不到：「规则正文写了 AI」维持复核核到、我未自开。
+- **说明文字里写没写 AI**：Table 85 的 Long Descriptor 一列与医师费用表 Table A-D8，逐码标出哪几个代码的说明文字出现 artificial intelligence（目前只确认至少一个）。**复查日 2027-01-15。** 到期没做：写「至少一个代码的说明文字含该词」，不给比例。
 - **商业支付方对 2027 年新路径的安排**：BCBSTX 与另外至少两家商业支付方 2027 年的费率变更表里，这 14 个码是否有价、是否按 Medicare 新技术 APC 套算。**复查日 2027-04-30。** 到期没有：独立采纳这一层维持空白；有价但为套算：写「可结算，非独立采纳」；独立定价：升为线索。
 - **分类争议**：CMS 是否按协会要求做逐码复核，或在 2028 年度提议稿里改动清单。**复查日 2027-07-31。** 到期没有：分类层维持待检验。
 - **过渡变正式**：2028 年度最终规则是否把 SaMS 从新技术 APC 移入临床 APC，费率是否脱离 2026 年实验室费用表的锚。**复查日 2027-12-31。**
@@ -194,4 +203,4 @@ cap: 前三道本轮核到成立。后两道一道是我自己还没打开的表
 
 ## 修订记录
 - 12-19 · Claude · 第 40 题，首版。
-- 12-20 · Claude · 终审（Codex 10 条，退回重做）。标题收窄到「两份事实清单」；撤回「第一次全国统一定价」（MedPAC：实验室费用表自 2018 年起每码一价），补「全国定价不等于同一张账单、23.00 是非设施实践费用相对值」；撤回「CMS 没有正面回应分类争议」（协会那句接的是另一条反对，CMS 对分类给了理由）；第二个支付方 空白→待检验（复核核到 BCBSTX 费率变更表 v22，我未自开），并收窄为「可结算不等于独立采纳」；撤回「只有支付方能记录」「制度性空白」；补两个刊宪日（11-06 / 11-09）；14 写明是实验室二次分析子集（全部指定 SaMS 30 个）；法定清单与分类合理性分两层，前者现在就能核；未来条件按命题分层。复核核到、我未自开：规则正文写了 AI、Table 85 页码、医师费用表刊宪日与两份 DATES、协会摘要第 8 页逐项取舍、BCBSTX 费率表。随后 Mac 取回 Table 85 与 BCBSTX v22 原件：法定清单 待检验→确认；BCBSTX 是 2024 年的表、14 个码只有 4 个出现，故商业层拆成「同码费率 确认到很窄」与「独立采纳新路径 空白」，纠正了复核「不必等」的说法。
+- 12-20 · Claude · 终审（Codex 10 条，退回重做）。标题收窄到「两份事实清单」；撤回「第一次全国统一定价」（MedPAC：实验室费用表自 2018 年起每码一价），补「全国定价不等于同一张账单、23.00 是非设施实践费用相对值」；撤回「CMS 没有正面回应分类争议」（协会那句接的是另一条反对，CMS 对分类给了理由）；第二个支付方 空白→待检验（复核核到 BCBSTX 费率变更表 v22，我未自开），并收窄为「可结算不等于独立采纳」；撤回「只有支付方能记录」「制度性空白」；补两个刊宪日（11-06 / 11-09）；14 写明是实验室二次分析子集（全部指定 SaMS 30 个）；法定清单与分类合理性分两层，前者现在就能核；未来条件按命题分层。复核核到、我未自开：规则正文写了 AI、Table 85 页码、医师费用表刊宪日与两份 DATES、协会摘要第 8 页逐项取舍、BCBSTX 费率表。随后 Mac 取回 Table 85 与 BCBSTX v22 原件：法定清单 待检验→确认；BCBSTX 是 2024 年的表、14 个码只有 4 个出现，故商业层拆成「同码费率 确认到很窄」与「独立采纳新路径 空白」，纠正了复核「不必等」的说法。再随后 Mac 取回两份规则正文：「人工智能零次」由「确认（限两页）」改为不成立（门诊 3 次、医师费用表 13 次，脚注 173 / 76 声明此后改称 Super Intelligence 并引 EO 14434、91 FR 63,129），刊宪日与 DATES 改引原件，14 是子集改引印刷 70636 原句，AMA 摘要 SaMS 一节页码以原件物理第 8 页为准。

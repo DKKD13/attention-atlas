@@ -19,14 +19,14 @@
 
 | 文件 | 字节 / sha256 | 用来证明什么 | 原文关键一句（逐字；转述另标） |
 |---|---|---|---|
-| govinfo FR-2026-11-06/2026-22739.pdf（门诊规则正文） | sha256 59c73753… | 刊宪日 11-06；14 个代码的法定清单与 APC 归属 | Table 85 表题 "TABLE 85: FINAL NEW TECHNOLOGY APC AND SI ASSIGNMENTS FOR SAMS ANALYSES PERFORMED ON LABORATORY TESTS FOR CY 2027"；转述：14 行，9 个进 APC 1509（$701–$800），0510U→1506，81417→1505，81427→1522，全部 SI 为 O1；物理页＝印刷页−70283；图片表格，按渲染图逐行读 |
+| govinfo FR-2026-11-06/2026-22739.pdf（门诊规则正文） | sha256 59c73753… | 刊宪日 11-06；14 个代码的法定清单与 APC 归属 | Table 85 表题 "TABLE 85: FINAL NEW TECHNOLOGY APC AND SI ASSIGNMENTS FOR SAMS ANALYSES PERFORMED ON LABORATORY TESTS FOR CY 2027"；转述：14 行，9 个进 APC 1509（$701–$800），0510U→1506，81417→1505，81427→1522，全部 SI 为 O1；物理页＝印刷页−70283；图片表格，按渲染图逐行读。首面（印刷 70284）"Friday, November 6, 2026"，DATES "effective January 1, 2027"；印刷 70613 脚注 173 "The term ''Super Intelligence'' is used herein to refer to what was formerly called Artificial Intelligence or AI."；印刷 70632 "The descriptor cites ''image analysis with artificial intelligence,''"；印刷 70636 "Specifically, we are finalizing payment for 14 SaMS analyses performed on laboratory tests from the CLFS to the OPPS" |
+| govinfo FR-2026-11-09/2026-22743.pdf（医师费用表规则正文） | 未留 | 刊宪日、DATES、正文中的 AI | 首面（印刷 70992）"Vol. 91, No. 215 / Monday, November 9, 2026"，[CMS–1848–F]；"These regulations are effective on January 1, 2027."；转述：artificial intelligence 13 次，印刷 71129 两处、71172 脚注 76 改名声明、MIPS IA_AHW_4 "Clinician Use of Artificial Intelligence (AI) to Improve Patient Care"（71545–71546） |
+| AMA MPFS 最终规则摘要 | sha256 5aef2cfa…，18 物理页 | SaMS 一节位置 | 物理第 8 页小标题 "Software as a Medical Service (SaMS) Laboratory Analyses"；"The AMA supported the new term, provided that SaMS functions as an interim designation" |
 | BCBSTX 专业服务费率变更表 v22 | 266,933 字节，sha256 819e8434… | 商业支付方同码费率只到「2024 年、14 个里 4 个」 | 封面 "2024 Reimbursement Changes/Updates"；"This schedule is not a guaranty of payment."；页脚 "Page 40 of 44"；转述：Post Date 全为 5/16/2024；0376U、0220U、0414U、0418U 出现，其后均为 $706.25；其余 10 个码未出现 |
 
 ## 复核核到、我未自开
 
-- 两份规则正文写了 AI（规则正文与代码说明）。
-- 门诊规则首面表头 2026-11-06、医师费用表 2026-11-09；两份 DATES 均为 2027-01-01。
-- 协会医师费用表摘要第 8 页 SaMS Laboratory Analyses 小标题下 CMS 的逐项取舍。
+- 协会医师费用表摘要里 CMS「逐项」取舍（Mac 原件第 8 页 SaMS 一节有该小标题与几句，是否逐项未见全文，不采用）。
 
 ## 终审撤回
 
