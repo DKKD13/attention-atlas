@@ -56,3 +56,13 @@
 - Kaiser & Schulze，Marketing Science 45(4)，网上首发 2026-04-21（973 个站点，2025 年 2–8 月）：ChatGPT 引荐 "exhibits conversion rates and revenue per session above paid social but below all other traditional channels"。
 - Salesforce：AI 代理与 AI 引荐流量转化 "over 700% higher than social media traffic"、"200% higher than other traffic sources like traditional search and direct"；发布日期本轮未核到原页标注（复核称 11-19，复核核到、我未自开）。
 - Similarweb：本轮未打开，正文不引其数字。
+
+## 第二轮终审（2026-12-20，Claude）
+
+| 来源 | 地址 | 本轮怎么核的 | 取到什么 |
+|---|---|---|---|
+| Adobe Experience League referrer-type 页 | https://experienceleague.adobe.com/en/docs/analytics/components/dimensions/referrer-type?lang=en | 我打开（存档副本取于 2026-11-24） | Conversational AI tools 共 21 项：chatgpt.com、chat.com、chat.deepseek.com、chat.openai.com、doubao.com、duck.ai、gemini.google.com、copilot.microsoft.com、m365.cloud.microsoft、perplexity.ai、labs.perplexity.ai、playground.perplexity.ai、claude.ai、grok.com、komo.ai、phind.com、poe.com、blackbox.ai、chat.mistral.ai、meta.ai、you.com；页面更新 2026-11-03 |
+| Shero AI referral benchmark | https://sherocommerce.com/blogs/insights/ai-referral-traffic-benchmark | 我打开 | 2026-09-28；数据 2025-09-01 至 2026-09-26；73 店（审 91+）；门槛 2026 年 ≥100 单、≥20,000 会话；9,640 万会话、976,668 单；对谷歌自然搜索中位店 1.27% 对 1.09%、高 25%；61 店中 41 家 AI 更高；「not a random sample of eCommerce stores」 |
+| Salesforce 2025-09-16 页（119%／700%／200%，「in the first half of this year」） | — | 第二轮复核核到，我未自开 | 按复核记 |
+| Adobe 博客 2026-01-12 第 1 段「converting 31% more than other traffic sources」；1 月 PDF 第 8 页 +31%／+54%／+38% | — | 第二轮复核核到，我未自开 | 按复核记 |
+| Adobe 2026-01 新闻稿「increased by 693.4%」 | https://news.adobe.com/news/2026/01/adobe-holiday-shopping-season | 首轮已开 | 同比相对增长，约 7.93 倍 |
