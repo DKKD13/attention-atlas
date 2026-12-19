@@ -234,6 +234,7 @@ a.srcmark:hover { color: var(--ink); background: var(--touch); }
 .kv dt { font-size: 13px; line-height: 1.6; color: var(--graphite); white-space: nowrap; }
 .kv dd { min-width: 0; overflow-wrap: anywhere; }
 .kv dd .sub2 { display: block; font-size: 13px; color: var(--graphite); }
+.detail .kv dd .sub2 { margin-top: 4px; font-size: 15px; color: var(--ink-soft); }  /* the agent's own sentence about the stage: prose to read, not a caption */
 .kv dd.objs { display: flex; flex-wrap: wrap; gap: 4px 16px; }
 .kv dd .q { display: block; margin-top: 4px; font-size: 13px; line-height: 1.6; color: var(--graphite); }
 
@@ -434,7 +435,9 @@ a.it-t:hover { text-decoration: underline; text-underline-offset: 4px; }
 .it:not(.has-t) .it-src { font-size: 15px; }
 a.it-src { text-decoration: none; }
 a.it-src:hover { text-decoration: underline; }
-.it-top .dim::before { content: "·"; margin-right: 8px; color: var(--faint); }
+/* the dot hangs after the piece before it, so a wrapped line never starts with one; a very long source name is cut to one line */
+.it-top > :has(+ .dim)::after { content: "·"; margin-left: 8px; font-weight: 400; color: var(--faint); }
+.it-top > .it-src { max-width: min(100%, 32em); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .it-top time { margin-left: auto; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .it-m { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 8px; margin-top: 8px; font-size: 13px; color: var(--graphite); }
 .it-m > :not(.act) + :not(.act)::before { content: "·"; margin-right: 8px; color: var(--faint); }
