@@ -26,6 +26,24 @@ def EB(s):
     """转义后再把成对的 ** 变成 <strong>：front matter 里的 Markdown 不能直接漏出星号。"""
     return re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", E(str(s)), flags=re.S)
 
+
+MDLINK = re.compile(r"\[([^\]]+)\]\((https?://[^)\s]+)\)")
+
+
+def EBL(s, links=True):
+    """行内安全渲染：转义、[文字](URL) 变链接（links=False 时只留文字，用在本身就是链接的卡片里）、** 变粗体。"""
+    t = E(str(s))
+    if links:
+        t = MDLINK.sub(lambda m: f'<a href="{m.group(2)}" target="_blank" rel="noopener">{m.group(1)}</a>', t)
+    else:
+        t = MDLINK.sub(r"\1", t)
+    return re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", t, flags=re.S)
+
+
+def plain(s):
+    """纯文本：去掉 ** 与反引号，[文字](URL) 只留文字。用于 title 属性与 meta description。"""
+    return re.sub(r"[*`]", "", MDLINK.sub(r"\1", str(s)))
+
 CSS = r"""
 :root{color-scheme:light dark;
 --bg:light-dark(#ffffff,#10191e);--ink:light-dark(#121212,#e9eef0);--mute:light-dark(#4d5559,#a9b6bc);
@@ -41,6 +59,7 @@ h1{font-size:clamp(30px,4.6vw,46px)}
 h2{font-size:clamp(24px,3.2vw,34px);margin-bottom:12px}
 h3{font-size:20px;margin:30px 0 10px}
 a{color:var(--slate);text-underline-offset:2px;overflow-wrap:anywhere}
+p,li,td,th,code,.lede,.key div{overflow-wrap:anywhere}
 p{margin:0 0 14px}
 .wrap{max-width:1180px;margin:0 auto}
 .band{padding-block:clamp(26px,4vw,56px);padding-inline:max(5vw,16px)}
@@ -125,6 +144,8 @@ th{border-bottom:2px solid var(--ink);font-weight:600;white-space:nowrap}
 .box.t{border-color:var(--slate);color:var(--slate)}
 .box.loop{border-color:var(--red);color:var(--red);font-weight:600}
 .arr{color:var(--mute);font-size:14px}
+.linkstep{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;max-width:100%}
+.linkstep .box{white-space:normal}
 .grid100{display:grid;grid-template-columns:repeat(20,1fr);gap:3px;max-width:420px}
 .grid100 i{display:block;aspect-ratio:1;background:var(--rule)}
 .grid100 i.on{background:var(--red)}
@@ -207,7 +228,9 @@ def fig(kind, src):
                 if mm:
                     cls, s = mm.group(1), mm.group(2)
                 parts.append(f'<span class="box {cls}">{E(s)}</span>')
-            out.append(f'<div class="lane"><span class="tag">{E(tag)}</span>' + '<span class="arr">→</span>'.join(parts) + "</div>")
+            # 箭头和它后面那一步包在一起，换行时不会把箭头孤零零留在行尾
+            joined = parts[0] + "".join(f'<span class="linkstep"><span class="arr">→</span>{b}</span>' for b in parts[1:]) if parts else ""
+            out.append(f'<div class="lane"><span class="tag">{E(tag)}</span>{joined}</div>')
     elif kind == "bars":
         rows = [[c.strip() for c in l.split("|")] for l in rest]
         mx = max(float(r[1]) for r in rows) or 1
@@ -271,7 +294,7 @@ def md(text):
     h = markdown.markdown(text, extensions=["tables", "sane_lists"])
     h = re.sub(r"<script.*?</script>", "", h, flags=re.S | re.I)
     h = re.sub(r"\son\w+=\"[^\"]*\"", "", h)
-    h = re.sub(r"<table>", '<p class="twhint">左右滑动看完整表格</p><div class="tw" tabindex="0" role="region" aria-label="数据表，可横向滚动"><table>', h).replace("</table>", "</table></div>")
+    h = label_tables(h)
     h = re.sub(r'<a href="(https?://[^"]+)"', r'<a href="\1" target="_blank" rel="noopener"', h)
     for i, f in enumerate(figs):
         h = h.replace(f"<p>FIGPLACEHOLDER{i}X</p>", f)
@@ -321,10 +344,10 @@ def d(s):
     return dt.date.fromisoformat(t)
 
 
-def stamp(s):
-    """显示用的时间戳，保留原文精度：完整日期写 MM-DD，只给到月或年就原样写。"""
+def stamp(s, full=False):
+    """显示用的时间戳，保留原文精度：完整日期写 MM-DD（full=True 时写全 YYYY-MM-DD），只给到月或年就原样写。"""
     raw = str(s)[:10].strip()
-    return raw[5:] if len(raw) == 10 else raw
+    return raw[5:] if len(raw) == 10 and not full else raw
 
 
 def timeline(meta):
@@ -389,15 +412,18 @@ def timeline(meta):
         if lane is not None:
             lanes[lane].append(iv)
             # 标签永远从它自己的点出发（左对齐或右对齐），不再钉到估算宽度，否则标签会和点错开
-            h.append(f'<span class="lab{r}{sig}" style="left:{px:.1f}%;top:{tops[lane]}px" title="{E(lab)}">{E(lab)}</span>')
+            h.append(f'<span class="lab{r}{sig}" style="left:{px:.1f}%;top:{tops[lane]}px" title="{E(plain(lab))}">{EBL(lab, links=False)}</span>')
         else:
             dropped += 1
+    # 跨年的时间线，事件列表写完整日期——窄屏隐藏轨道后只剩这个列表，MM-DD 看不出年份
+    multi_year = len({str(p["date"])[:4] for p in pts}) > 1
     for p in ordered:
         k = p.get("kind", "ev")
-        lab = f'{stamp(p["date"])} {p.get("label", "")}'
+        lab = f'{stamp(p["date"], multi_year)} {p.get("label", "")}'
         link = f' · <a href="{E(p["url"])}" target="_blank" rel="noopener">原文</a>' if p.get("url") else ""
         kl = KIND_LABEL.get(k, "")
-        lis.append(f'<li>{"<b>" if k == "sig" else ""}{E(lab)}{"（" + kl + "）" if kl else ""}{"</b>" if k == "sig" else ""}{link}</li>')
+        suf = f"（{kl}）" if kl and not str(lab).rstrip().endswith(f"（{kl}）") else ""
+        lis.append(f'<li>{"<b>" if k == "sig" else ""}{EBL(lab, links=False)}{suf}{"</b>" if k == "sig" else ""}{link}</li>')
     h.append("</div>")
     h.append(f'<div class="axis"><span>{lo.isoformat()}</span><span>{hi.isoformat()}</span></div>')
     # 车道放不下的事件在桌面端会没有标签，这时把完整事件列表一并显示出来
@@ -409,11 +435,51 @@ def timeline(meta):
     return "".join(h)
 
 
+def label_tables(h, ctx=""):
+    """每个可滚动表格用最近的上一个标题命名，读屏才分得出同页的几张表。"""
+    out, last, pos, n = [], ctx, 0, 0
+    for m in re.finditer(r"<h[23][^>]*>(.*?)</h[23]>|<table>", h, flags=re.S):
+        out.append(h[pos:m.start()])
+        if m.group(1) is not None:
+            last = re.sub(r"<[^>]+>", "", m.group(1)).strip()
+            out.append(m.group(0))
+        else:
+            n += 1
+            name = f"{last}：表格" if last else f"表格 {n}"
+            out.append(f'<p class="twhint">左右滑动看完整表格</p><div class="tw" tabindex="0" role="region" aria-label="{E(name)}，可横向滚动"><table>')
+        pos = m.end()
+    out.append(h[pos:])
+    return "".join(out).replace("</table>", "</table></div>")
+
+
+LEVEL_EXTRA = {"待检验": "l0", "本轮未检出": "l0", "未在统一任务下比较过": "l0",
+               "已确认存在口径差异，尚未证实有人因此误判": "l0", "已确认方法差异，尚未证实误判": "l0",
+               "成立到学术转述层": "l1", "成立到转述层": "l1"}
+LEVEL_ORDER = {"l3": 3, "l2": 2, "l1": 1, "l0": 0}
+UNMAPPED = set()
+
+
+def level_base(lvl):
+    """层级值规范化：去括号说明；「确认但匿名」这类以定级词开头的取开头那个词。"""
+    base = re.split(r"[（(]", str(lvl), maxsplit=1)[0].strip()
+    if base in LEVEL_CLASS or base in LEVEL_EXTRA:
+        return base
+    for k in ("确认", "信号", "线索", "不成立", "空白", "不定级", "未证实", "另记"):
+        if base.startswith(k):
+            return k
+    return base
+
+
 def level_class(lvl):
     # 「确认（但两组不可比）」这类带括号说明的状态，分类只看括号前那个词，
     # 显示文字保持原样；否则任何带说明的状态都会掉回 l1，被画成线索的颜色。
-    base = re.split(r"[（(]", lvl, maxsplit=1)[0].strip()
-    return LEVEL_CLASS.get(base, "l1")
+    base = level_base(lvl)
+    if base in LEVEL_CLASS:
+        return LEVEL_CLASS[base]
+    if base in LEVEL_EXTRA:
+        return LEVEL_EXTRA[base]
+    UNMAPPED.add(base)
+    return "l1"
 
 
 def tiers(meta):
@@ -431,6 +497,23 @@ WIDE = ["数字核对表", "独立来源"]
 FOOT = ["用到的信息源", "没用到的", "看过但没采用", "修订记录"]
 
 
+def _bare_link(m):
+    """裸 URL 转链接：已排除空白与中文标点；再剥掉句尾 ASCII 标点，括号按开闭平衡处理。"""
+    u = m.group(0)
+    tail = ""
+    while u:
+        c = u[-1]
+        if c in ".,;:!?'\"":
+            tail = c + tail
+            u = u[:-1]
+        elif c == ")" and u.count(")") > u.count("("):
+            tail = c + tail
+            u = u[:-1]
+        else:
+            break
+    return f"[{u}]({u}){tail}" if u else m.group(0)
+
+
 def sources_section(path):
     """把同目录的 sources.md 渲染成「来源台账」一节，每行给一个锚点，并登记 url→锚点。"""
     LEDGER.clear()
@@ -439,19 +522,27 @@ def sources_section(path):
         return ""
     raw = f.read_text(encoding="utf-8")
     # 台账里的裸 URL 先变成链接，否则 markdown 不会渲染
-    raw = re.sub(r"(?<![\(\[<\w])(https?://[^\s|)\]]+)", r"[\1](\1)", raw)
+    raw = re.sub(r"(?<![\(\[<\w])https?://[^\s|\]<>\u3000-\u303f\uff01-\uff0f\uff1a-\uff20]+", _bare_link, raw)
     h = markdown.markdown(raw, extensions=["tables", "sane_lists"])
     h = re.sub(r"<script.*?</script>", "", h, flags=re.S | re.I)
     h = re.sub(r"\son\w+=\"[^\"]*\"", "", h)
     h = re.sub(r'<a href="(https?://[^"]+)"', r'<a href="\1" target="_blank" rel="noopener"', h)
     h = h.replace("<h1>", "<h3>").replace("</h1>", "</h3>").replace("<h2>", "<h3>").replace("</h2>", "</h3>")
+    used = {}
+
+    def uid(url):
+        """同一个 URL 在台账里出现多次：首个条目用原锚点（正文「台账」指向它），后续加 -2、-3。"""
+        a = anch(url)
+        n = used.get(a, 0) + 1
+        used[a] = n
+        return a if n == 1 else f"{a}-{n}"
 
     def row(m):
         inner = m.group(1)
         u = re.search(r'href="(https?://[^"]+)"', inner)
         if not u:
             return m.group(0)
-        a = anch(u.group(1))
+        a = uid(u.group(1))
         LEDGER.setdefault(u.group(1), a)
         return f'<tr id="{a}">{inner}</tr>'
 
@@ -462,7 +553,7 @@ def sources_section(path):
         u = re.search(r'href="(https?://[^"]+)"', inner)
         if not u:
             return m.group(0)
-        a = anch(u.group(1))
+        a = uid(u.group(1))
         LEDGER.setdefault(u.group(1), a)
         return f'<li id="{a}">{inner}</li>'
 
@@ -504,10 +595,10 @@ def report_page(meta, secs, path=None, variant=None):
 <h1>{E(title)}</h1>
 {tiers(meta)}
 <p class="tierkey">灰色虚框＝非定级或另记类收尾（不成立／空白／未证实／不定级／另记），不是禁用，也不是没加载完。</p>
-<p class="lede">{EB(meta.get('one_line', ''))}</p>
+<p class="lede">{EBL(meta.get('one_line', ''))}</p>
 <p class="meta">信号日 {E(str(meta.get('signal_day', '未定')))} · 窗口 {E(str(meta.get('window', '')))} · 作者 {E(str(meta.get('author', '')))} · 复核 {E(str(meta.get('reviewer', '')))}</p>
 {timeline(meta)}
-<div class="key">{''.join(f'<div><strong>{EB(k.get("big", ""))}</strong>{EB(k.get("text", ""))}</div>' for k in meta.get('key_numbers') or [])}</div>
+<div class="key">{''.join(f'<div><strong>{EBL(k.get("big", ""))}</strong>{EBL(k.get("text", ""))}</div>' for k in meta.get('key_numbers') or [])}</div>
 </div></header>"""
     if "判断路线" in sd:
         nav.append(("route", "判断路线"))
@@ -527,8 +618,10 @@ def report_page(meta, secs, path=None, variant=None):
         body.append('<section class="band sec" id="read"><div class="wrap cols2"><div>' + "".join(f"<h2>{E(t)}</h2>{md(sd[t])}" for t in l) + "</div><div>" + "".join(f"<h2>{E(t)}</h2>{md(sd[t])}" for t in r) + "</div></div></section>")
     known = set(["判断路线", "原理"] + WIDE + LEFT + RIGHT + FOOT)
     other = [t for t, _ in secs if t not in known]
-    for t in other:
-        body.append(f'<section class="band sec"><div class="wrap"><h2>{E(t)}</h2>{md(sd[t])}</div></section>')
+    for i, t in enumerate(other):
+        sid = "data-scope" if t == "数据口径" else f"sec-{i + 1}"
+        nav.append((sid, t))
+        body.append(f'<section class="band sec" id="{sid}"><div class="wrap"><h2>{E(t)}</h2>{md(sd[t])}</div></section>')
     if srch:
         nav.append(("ledger", "来源台账"))
         body.append('<section class="band sec" id="ledger"><div class="wrap"><h2>来源台账</h2>'
@@ -542,20 +635,20 @@ def report_page(meta, secs, path=None, variant=None):
     seen = set()
     navh = "".join(f'<a href="#{a}">{E(b)}</a>' for a, b in nav if not (b in seen or seen.add(b)))
     navh = '<a href="../index.html">← 全部报告</a>' + navh
-    return page(title, head + f'<nav class="scroll">{navh}</nav>' + "".join(body), str(meta.get("one_line", "")))
+    return page(title, "".join(body), str(meta.get("one_line", "")), pre=head + f'<nav class="scroll" aria-label="章节">{navh}</nav>')
 
 
-def page(title, inner, desc):
+def page(title, inner, desc, pre=""):
     return f"""<!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{E(title)}</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Noto+Serif+SC:wght@400;600;700&display=swap">
 <meta name="claude:search" content="{E(SEARCH)}">
-<meta name="description" content="{E(re.sub(r"[*`]", "", str(desc)))}">
+<meta name="description" content="{E(plain(desc))}">
 <style>{CSS}</style></head><body>
 <a class="skip" href="#main">跳到正文</a>
-<main id="main">
+{pre}<main id="main" tabindex="-1">
 {inner}
 </main>
 </body></html>"""
@@ -575,7 +668,7 @@ def index_page(reports):
     for meta, secs in reports:
         slug = meta["slug"]
         sig = meta.get("signal_day", "未定")
-        cards.append(f"""<a class="card" href="r/{E(slug)}.html"{' data-neon="1"' if meta.get('_has_neon') else ''}><div><h3>{E(str(meta.get('title', '')))}</h3>{tiers(meta)}<p>{EB(meta.get('one_line', ''))}</p></div>
+        cards.append(f"""<a class="card" href="r/{E(slug)}.html"{' data-neon="1"' if meta.get('_has_neon') else ''}><div><h3>{E(str(meta.get('title', '')))}</h3>{tiers(meta)}<p>{EBL(meta.get('one_line', ''), links=False)}</p></div>
 <div class="small">截至 {E(str(meta.get('asof', '')))}<br>信号日 {E(str(sig))}<br>窗口 {E(str(meta.get('window', '')))}<br>作者 {E(str(meta.get('author', '')))} · 复核 {E(str(meta.get('reviewer', '')))}</div></a>""")
     steps = ["选题", "起点", "往回追", "数独立来源", "找共识", "讲原理", "写报告", "独立复核", "修订", "收尾学习"]
     flow = '<div class="flow">' + '<span class="arr">→</span>'.join(f'<span class="box">{s}</span>' for s in steps) + "</div>"
@@ -625,7 +718,7 @@ def main():
     reports.sort(key=lambda r: str(r[0].get("asof")), reverse=True)
     # 用 levels 的第一条（世界层）排，不用最高的那条：
     # 否则「论文内部结果：确认、世界层：线索」这种会被排到最前面，看起来像强结论
-    reports.sort(key=lambda r: -order.get(str((r[0].get("levels") or [{}])[0].get("level")), 0))
+    reports.sort(key=lambda r: -LEVEL_ORDER[level_class(str((r[0].get("levels") or [{}])[0].get("level", "")))])
     (OUT / "r").mkdir(parents=True, exist_ok=True)
     for meta, secs, p in reports:
         neon = neon_variant(p)
@@ -642,6 +735,8 @@ def main():
     print(f"neon variants: {sum(1 for m, _, _ in reports if m.get('_has_neon'))}")
     (OUT / "index.html").write_text(index_page([(m, s) for m, s, _ in reports]), encoding="utf-8")
     print(f"rendered {len(reports)} reports -> {OUT}")
+    if UNMAPPED:
+        print("WARNING levels 值未映射（按线索色显示）: " + "、".join(sorted(UNMAPPED)))
 
 
 if __name__ == "__main__":
