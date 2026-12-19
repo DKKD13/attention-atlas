@@ -403,12 +403,12 @@
     }).join("");
     const formal = SG.length && !cell && pr === "all" ? `<h3 class="grp-h">agent 正式发出<span class="n">${SG.length} 条</span></h3>
       <ul class="sigs">${SG.map((x) => `<li class="sig"><a class="sig-a" href="${hashFor("watch", x.id)}"><i class="pri sig" aria-hidden="true"></i><span class="sig-t">${esc(x.title)}</span><span class="sig-m"><span>正式信号</span><span class="num">${esc(x.date || "")}</span></span></a></li>`).join("")}</ul>` : "";
-    const prTabs = tabs("按 agent 写的优先级筛选", [[href({ pr: "" }), "全部", SG.length + ACTIVE.length, pr === "all"], ...PRI.filter(([k]) => nPri(k)).map(([k, l]) => [href({ pr: k }), l, nPri(k), pr === k])]);
+    const prTabs = tabs("按 agent 写的优先级筛选", [[href({ pr: "" }), "全部", SG.length + ACTIVE.length, pr === "all"], ...PRI.filter(([k]) => nPri(k) || pr === k).map(([k, l]) => [href({ pr: k }), l, nPri(k), pr === k])]);
     const list = `<section class="ov-list" data-block="overview.list">
       <div class="sec-head"><h2 class="h-sec">信号<small>按消化到哪一步分组，越靠前越早</small></h2><a class="more" href="${hashFor("watch")}">到信号页逐条读</a></div>
       ${prTabs}
       ${cell ? `<p class="filter-on">只看<a class="chip-x" data-fk="cell-off" href="${href({ cell: "" })}" aria-label="取消筛选：${esc(cellName(cell))}">${esc(cellName(cell))}${ICON.x}</a><span class="num">${inPr.filter((w) => (cell === "moved" ? moved(w) : cellOf(w) === cell)).length} 条</span>${cellHot(cell) ? `<span class="tag">前瞻窗口</span>` : ""}</p>` : ""}
-      ${formal}${body || (formal ? "" : empty("这里没有信号", "换一个优先级，或者取消上面的筛选。"))}
+      ${formal}${body || (formal ? "" : empty("这里没有信号", pr === "all" && !cell ? "agent 这次没有记下要跟的变化。" : "换一档，或者取消上面的筛选。"))}
     </section>`;
     const piv = `<section class="sec ov-pivot" data-block="overview.pivot"><div class="sec-head"><h2 class="h-sec">消化到哪一步</h2><span class="more">${pr === "all" ? "" : esc(priName(pr)) + " · "}${inPr.length} 条信号</span></div>${pivot(inPr, cell, href)}</section>`;
     // 没记的那一项就不写，不能把 undefined 算成数字
@@ -1955,7 +1955,7 @@
         <section class="sec"><h2 class="h-sec">颜色表示什么</h2><div class="tabs" role="radiogroup" aria-label="圆盘上色方式"><button type="button" data-act="mcolor" data-c="group" role="radio" aria-checked="true" tabindex="0">主题分组</button><button type="button" data-act="mcolor" data-c="stance" role="radio" aria-checked="false" tabindex="-1">立场</button></div>
           <ul class="fam-list" id="legGroup">${fam}</ul><ul class="st-leg" id="legStance" hidden>${stanceLeg}</ul>
           <p class="note" id="legNote">按主题分组上色。点一个分组只看它。</p></section>
-        <section class="sec"><h2 class="h-sec">信号<small>点一条，看它关联哪个方向</small></h2><ul class="rail-sigs">${watch}</ul></section>
+        <section class="sec"><h2 class="h-sec">信号<small>点一条，看它关联哪个方向</small></h2><ul class="rail-sigs">${watch || `<li class="note">还没有信号</li>`}</ul></section>
         <section class="sec"><h2 class="h-sec">只看一个人</h2><select id="mapPerson" class="sel" aria-label="只看一位研究者出现的地方"><option value="">全部研究者</option>${people}</select></section>
         <details class="sec-d"><summary>这张图怎么画的</summary><p class="note">每个圆盘是研究 agent 的一个技术方向页。圆盘里的每个点是这个方向时间线上的一条：大小是深度，空心是只有题名。灰线是 agent 在技术方向页里写的上位和相关链接。虚线圈是 agent 还在跟的信号，实线圈是它正式发出的信号。研究者不是节点。</p>
           <p class="note">位置由 agent 写的链接、同一批研究者、共同证据、名称和定义的用词决定，再加同一颜色分组的轻微吸引，用 SMACOF 这种把相近的东西摆近的算法排一次，回放时不动。颜色分组是 Atlas 定的。</p></details>
@@ -2281,13 +2281,26 @@
     else if (t.id === "libq") { clearTimeout(libTimer); libTimer = setTimeout(() => (HUB.on ? hubSearch(t.value) : libSearch(t.value)), HUB.on ? 300 : 140); }
     else if (t.dataset.rows) {  // the box above a long table: keep the rows that have every typed word
       const want = t.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
-      document.querySelectorAll(`#${t.dataset.rows} tbody tr`).forEach((tr) => { const s = tr.textContent.toLowerCase(); tr.hidden = !want.every((w) => s.includes(w)); });
+      const rows = [...document.querySelectorAll(`#${t.dataset.rows} tbody tr`)];
+      rows.forEach((tr) => { const s = tr.textContent.toLowerCase(); tr.hidden = !want.every((w) => s.includes(w)); });
+      const tb = document.getElementById(t.dataset.rows);
+      if (tb) sayNone(tb.closest(".scroll-x") || tb, rows.length > 0 && rows.every((tr) => tr.hidden), "没有匹配的");
     }
     else if (t.dataset.find) {  // the box inside a long group of filters: keep the values whose name has the typed text
       const want = t.value.trim().toLowerCase();
-      t.closest(".fct").querySelectorAll("li").forEach((li) => { li.hidden = !!want && !li.textContent.toLowerCase().includes(want); });
+      const box = t.closest(".fct"), lis = [...box.querySelectorAll("li")];
+      lis.forEach((li) => { li.hidden = !!want && !li.textContent.toLowerCase().includes(want); });
+      const ul = box.querySelector("ul");
+      if (ul) sayNone(ul, lis.length > 0 && lis.every((li) => li.hidden), "没有匹配的名字");
     }
   });
+  // 找不到任何一条的时候说一句，不然读者只看见一片空白
+  function sayNone(after, none, text) {
+    let p = after.nextElementSibling;
+    if (!p || !p.classList.contains("find-none")) { p = document.createElement("p"); p.className = "note find-none"; after.insertAdjacentElement("afterend", p); }
+    p.textContent = text;
+    p.hidden = !none;
+  }
   document.addEventListener("change", (e) => {
     const t = e.target;
     if (t.id === "mapPerson" && mapApi) { mapApi.st.person = t.value || null; mapApi.st.sel = null; mapApi.home(); mapApi.draw(); updateMapChrome(); }
