@@ -29,16 +29,16 @@ key_numbers:
 
 ### 起点 | 一个被传开的大数字
 
-这一题是从样例报告的「看过但没采用」里捡回来的，原因是转述里出现了两个差得很远的数字：一批媒体写「少 45% 到 59%」，另一批把「缩小 94.8%」写进标题。同一篇论文，两个口径。
+这一题是从样例报告的「看过但没采用」里捡回来的，原因是转述里出现了两个差得很远的数字：一批媒体写「少 45% 到 59%」，另一批[把「缩小 94.8%」写进标题](https://alphasignal.ai/repo/nvidia-s-nanolize-shrinks-codebases-by-94-8-so-ai-agents-work-faster)。同一篇论文，两个口径。
 
 来源：[AlphaSignal，12-10（页面有注册墙）](https://alphasignal.ai/repo/nvidia-s-nanolize-shrinks-codebases-by-94-8-so-ai-agents-work-faster)
 
 ### 核对 | 回到论文，四组数字各有各的条件
 
-论文（arXiv 2612.10354 v1，2026-12-07 05:09 UTC，英伟达研究院）的做法是：从行为规格出发，让 agent 把仓库从零重写，中间用一道「验证防火墙」把出检查的人、写代码的人、验收的人分开。
+[论文（arXiv 2612.10354 v1，2026-12-07 05:09 UTC，英伟达研究院）](https://arxiv.org/abs/2612.10354)的做法是：从行为规格出发，让 agent 把仓库从零重写，中间用一道「验证防火墙」把出检查的人、写代码的人、验收的人分开。
 
-- **表 1：9 个 Python 仓库整库重写**，token 口径平均缩 45.3%，范围 36.0% 到 59.2%，715 项冻结行为检查全过。
-- **表 2：另外 14 个仓库、七种语言**，平均缩 58.8%，603 项检查全过。**这 14 个里有 7 个是整库重写、7 个只选部分功能**，论文原话是「covering seven full-feature rewrites and seven feature-selected rewrites」。
+- **[表 1：9 个 Python 仓库整库重写](https://arxiv.org/pdf/2612.10354)**，token 口径平均缩 45.3%，范围 36.0% 到 59.2%，715 项冻结行为检查全过。
+- **[表 2：另外 14 个仓库、七种语言](https://arxiv.org/pdf/2612.10354)**，平均缩 58.8%，603 项检查全过。**这 14 个里有 7 个是整库重写、7 个只选部分功能**，论文原话是「covering seven full-feature rewrites and seven feature-selected rewrites」。
 - **只选部分功能那一档**：论文写明「the feature-selected rewrites reduce source tokens by 47.6% to 99.2%, including 94.8% on llama.cpp」。所以 94.8% 和 99.2% 的归属已经确定，不再是「转述页没写」。
 - **Detectron2 的下游任务**：agent 读懂代码少用 36.5% 的 token，端到端跑完少用 35.1%。这是使用成本，不是体积。
 
@@ -72,7 +72,7 @@ key_numbers:
 
 | 类别 | 本轮找到 | 说明 |
 |---|---|---|
-| 外部自述重跑 | 1 家 | 一位技术作者 12-09 写道「I installed it, ran it on python-dotenv, checked the output against the original tests.」，python-dotenv 从 1,181 行到 680 行、用时 11 分钟，6 万次随机输入与原版无差异，九项检查通过、一项未验证；又对 tomli 做了同样的事（938 行到 536 行）。该作者自带利益披露：「Disclosure: I'm an OpenAI, Firecrawl and Devin ambassador.」 |
+| 外部自述重跑 | 1 家 | [一位技术作者 12-09 写道](https://news.sulat.com/2026/12/09/nanolize/)「I installed it, ran it on python-dotenv, checked the output against the original tests.」，python-dotenv 从 1,181 行到 680 行、用时 11 分钟，6 万次随机输入与原版无差异，九项检查通过、一项未验证；又对 tomli 做了同样的事（938 行到 536 行）。该作者自带利益披露：「Disclosure: I'm an OpenAI, Firecrawl and Devin ambassador.」 |
 | 独立第三方验收 | 0 家 | 没有任何一方用自己的检查集去验收作者发布的 nano 版本 |
 | 完整复现 23 个仓库 | 0 家 | 没有 |
 
@@ -86,8 +86,8 @@ key_numbers:
 
 上一稿说「转述标题把单仓库的 94.8% 当成普遍结果」。本轮打开那两篇转述，结论反了：
 
-- 12-13 那篇把两档分开写得清清楚楚：「Those projects kept only part of their feature sets, so the figures are not apples-to-apples with the full rewrites.」它同时列了 9 个整库重写 45.3%、14 个多语言 58.8%、以及 llama.cpp 94.8% 属于 feature-selected。这不是误读，是正确转述。
-- 12-10 那篇确实把 94.8% 放进标题，但它的正文在注册墙后面，本轮取到的只是工具返回的二手文本，我无法确认它正文有没有写条件。按规矩，拿不到正文就不能指认它误读。
+- [12-13 那篇](https://cryptobriefing.com/nvidia-nanolize-ai-agents-shrink-codebases/)把两档分开写得清清楚楚：「Those projects kept only part of their feature sets, so the figures are not apples-to-apples with the full rewrites.」它同时列了 9 个整库重写 45.3%、14 个多语言 58.8%、以及 llama.cpp 94.8% 属于 feature-selected。这不是误读，是正确转述。
+- [12-10 那篇](https://alphasignal.ai/repo/nvidia-s-nanolize-shrinks-codebases-by-94-8-so-ai-agents-work-faster)确实把 94.8% 放进标题，但它的正文在注册墙后面，本轮取到的只是工具返回的二手文本，我无法确认它正文有没有写条件。按规矩，拿不到正文就不能指认它误读。
 
 所以这条腿判**不成立**：口径差异真实存在（混合均值、两档模式），但找不到那句被误读的原话和据此行动的人。按我们的规则，一道题以某条腿不成立收尾，是合格产出。
 
@@ -95,7 +95,7 @@ key_numbers:
 
 ### 结论 | 三个命题，三个级
 
-**「若干仓库在有限检查下重写后变小」——确认。** 论文的逐仓库数值 + 一位外部作者自述在两个小仓库上重跑一致。
+**「若干仓库在有限检查下重写后变小」——确认。** 论文的逐仓库数值 + [一位外部作者](https://news.sulat.com/2026/12/09/nanolize/)自述在两个小仓库上重跑一致。
 
 **「论文给出的总体均值可代表一般情况」——线索。** 23 个仓库是作者挑的；58.8% 是混合均值；没有任何一方完整复现过。
 

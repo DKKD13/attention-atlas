@@ -31,7 +31,7 @@ key_numbers:
 ## 判断路线
 
 ### 起点 | 一笔重要的协议，条款是空的
-12-15，纽约时报把 AI 内容授权加进它与谷歌既有的合作。按行业媒体转述的时报自己的声明，谷歌的 AI 产品与服务里会出现获得授权的时报内容；**财务条款没有给。**
+12-15，纽约时报把 AI 内容授权加进它与谷歌既有的合作。按[行业媒体转述的时报自己的声明](https://pressgazette.co.uk/platforms/news-publisher-ai-deals-lawsuits-openai-google/)，谷歌的 AI 产品与服务里会出现获得授权的时报内容；**财务条款没有给。**
 
 一家正在起诉 OpenAI 和微软的报社，同时把授权卖给谷歌，而价格不说。往下查的不是这笔交易，是「价格到底有没有人说」。
 
@@ -42,7 +42,7 @@ key_numbers:
 ### 核对 | 初稿那句「没有一笔由当事方公布」是错的
 我原来写：能查到价格的协议全部来自第三方报道，**没有一笔是当事方自己公布的**。复核指出这句被当事方自己的原件反驳，我回原件核了，复核是对的。
 
-Informa PLC，2024-05-08 市场公告，第 3 页「AI Development and Deployment」一节，逐字：
+[Informa PLC，2024-05-08 市场公告](https://www.informa.com/globalassets/documents/investor-relations/2024/informa-plc---market-update.pdf)，第 3 页「AI Development and Deployment」一节，逐字：
 
 > The agreement includes payment to Informa of both **an initial data access fee ($10m+)** and a recurring payment across three years (2025, 2026, 2027).
 
@@ -53,7 +53,7 @@ Informa PLC，2024-05-08 市场公告，第 3 页「AI Development and Deploymen
 来源：[Informa PLC 市场公告, 2024-05-08](https://www.informa.com/globalassets/documents/investor-relations/2024/informa-plc---market-update.pdf)
 
 ### 核对 | 第二种公布形式：把这类收入单列进季报
-另一条我也写错了：初稿说「出版商财报还没把这类收入单列」，并且把它写成一个升级条件。它早就发生了。Wiley 从 2026-09-03 的季报起把金额写在摘要里：「AI licensing revenue totaled $14 million for the quarter.」，并给出上年同期 2,900 万美元与分部拆分。
+另一条我也写错了：初稿说「出版商财报还没把这类收入单列」，并且把它写成一个升级条件。它早就发生了。[Wiley 从 2026-09-03 的季报起](https://newsroom.wiley.com/press-releases/press-release-details/2026/Wiley-Reports-First-Quarter-2027-Results-Q1-in-Line-With-Expectations-and-Full-Year-Outlook-Reaffirmed/default.aspx)把金额写在摘要里：「AI licensing revenue totaled $14 million for the quarter.」，并给出上年同期 2,900 万美元与分部拆分。
 
 这和 Informa 那笔不是一回事，要分开记：
 
@@ -67,12 +67,12 @@ Informa PLC，2024-05-08 市场公告，第 3 页「AI Development and Deploymen
 来源：[Wiley FY27 Q1 业绩, 2026-09-03](https://newsroom.wiley.com/press-releases/press-release-details/2026/Wiley-Reports-First-Quarter-2027-Results-Q1-in-Line-With-Expectations-and-Full-Year-Outlook-Reaffirmed/default.aspx)
 
 ### 撤回 | 「权威清单落后六周」也是我读错了
-初稿说那份行业清单的最新条目停在 11-02、落后约六周，还据此写了一整节「往回追」和一条「可学的规律」。本轮重开该页：**页面标的是 2026-12-17**，而且 12-15 纽约时报与谷歌那条就在上面。所以落后六周这件事不存在，整节撤销。
+初稿说那份[行业清单](https://pressgazette.co.uk/platforms/news-publisher-ai-deals-lawsuits-openai-google/)的最新条目停在 11-02、落后约六周，还据此写了一整节「往回追」和一条「可学的规律」。本轮重开该页：**页面标的是 2026-12-17**，而且 12-15 纽约时报与谷歌那条就在上面。所以落后六周这件事不存在，整节撤销。
 
 顺带把条目计数也撤了。该页**不给任何总计数字**，它是按时间倒序排的条目式长文；本轮两次读它，诉讼侧都约 38 条，签约侧一次读到约 50 条、另一次约 61 条。读不稳的数不能当数据用，所以初稿那组「47 笔已签 / 32 起诉讼」不采用，正文里也不再出现任何「一共几笔」。
 
 ### 核对 | 唯一在逐笔收录的那家，自己两个页面对不上
-那个专做授权交易追踪的商业站点：`figures/deals-disclosed` 页写 **141 条**、「Updated 15 Dec 2026」，定义逐字是「Every licence of data to an AI company that a party or the press disclosed, July 2023 onwards.」；它同一站的 `records/deal` 页写 **143 条**，最新条目同样是 12-15。
+那个专做授权交易追踪的商业站点：[`figures/deals-disclosed` 页](https://aidata.broker/figures/deals-disclosed)写 **141 条**、「Updated 15 Dec 2026」，定义逐字是「Every licence of data to an AI company that a party or the press disclosed, July 2023 onwards.」；它同一站的 [`records/deal` 页](https://aidata.broker/records/deal)写 **143 条**，最新条目同样是 12-15。
 
 > 这不是抓到它造假，而是说明**它是一家商业数据服务的在售产品**（两页都写着余下的记录要买它的数据授权才能看），条目口径在页面之间不一致，且它**自己不做金额求和**，还明说那些金额混了总营收、项目预算和年费三种东西。
 >
@@ -87,7 +87,7 @@ Informa PLC，2024-05-08 市场公告，第 3 页「AI Development and Deploymen
 
 ### 分开层级
 - **事实层（付费授权已成常态）**：确认。范围从展示摘要扩展到更广的 AI 产品使用。
-- **价格披露层（当事方自己公布过金额）**：**确认**。两种形式各至少一例：单笔对价（Informa「$10m+」）与公司收入科目（Wiley 1,400 万）。
+- **价格披露层（当事方自己公布过金额）**：**确认**。两种形式各至少一例：单笔对价（[Informa「$10m+」](https://www.informa.com/globalassets/documents/investor-relations/2024/informa-plc---market-update.pdf)）与公司收入科目（[Wiley 1,400 万](https://newsroom.wiley.com/press-releases/press-release-details/2026/Wiley-Reports-First-Quarter-2027-Results-Q1-in-Line-With-Expectations-and-Full-Year-Outlook-Reaffirmed/default.aspx)）。
 - **逐笔价格的普遍可核性**：**线索**。绝大多数协议仍然只有第三方转述，或者完全没有数字；但本轮无法给出「未披露占比」这个分母，所以只能是线索，不是空白。
 - **全市场总额**：**空白**。没有任何一方公布，逐笔收录方自己不求和，而且它的条目口径不稳。
 - **投资层**：**不定级**。

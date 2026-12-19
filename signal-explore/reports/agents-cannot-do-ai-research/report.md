@@ -36,21 +36,21 @@ key_numbers:
 ## 判断路线
 
 ### 起点 | 一篇被 12 月媒体翻出来的 10 月论文
-12 月中有一批报道讲「AI agent 过不了科研诚信检查」，引的是 Into the Unknown。回去查提交日，是 **2026-10-13**，不是 12 月。
+12 月中有一批报道讲「AI agent 过不了科研诚信检查」，引的是 [Into the Unknown](https://arxiv.org/abs/2610.19159)。回去查提交日，是 **2026-10-13**，不是 12 月。
 
 这一步只给了一个方向：有人在认真测「agent 能不能做开放式科研」，而不是测它会不会写代码。
 
 来源：[arXiv 2610.19159](https://arxiv.org/abs/2610.19159)
 
 ### 修正 | 起点还要再往前推三个月
-初稿把 10-13 当成第一次测量，这是错的。**CRUX 2607.27191（v1 2026-07-29）** 早三个月就做了同一类事：对两篇未发表的 NeurIPS 2026 投稿做影子评审，摘要逐字写「We ran shadow evaluations on two unpublished NeurIPS 2026 submissions」「giving frontier agents six days and thousands of dollars of compute」，结果是「The agents completed all of the engineering without human help,」「yet could not make substantial progress towards answering the research questions.」「As a result, both papers were unambiguously rejected by the authors.」作者里有 Sayash Kapoor 和 Arvind Narayanan。
+初稿把 10-13 当成第一次测量，这是错的。**[CRUX 2607.27191（v1 2026-07-29）](https://arxiv.org/abs/2607.27191)** 早三个月就做了同一类事：对两篇未发表的 NeurIPS 2026 投稿做影子评审，摘要逐字写「We ran shadow evaluations on two unpublished NeurIPS 2026 submissions」「giving frontier agents six days and thousands of dollars of compute」，结果是「The agents completed all of the engineering without human help,」「yet could not make substantial progress towards answering the research questions.」「As a result, both papers were unambiguously rejected by the authors.」作者里有 Sayash Kapoor 和 Arvind Narayanan。
 
 只有两个案例，所以它一家撑不起任何层级；但它把时间线整个往前挪了，**信号日也因此从 12-11 改成 10-13**——第二次独立测量是 Into the Unknown，不是 Mini-Frontier-Lab。
 
 来源：[arXiv 2607.27191](https://arxiv.org/abs/2607.27191)
 
 ### 升级 | 第二组人用完全不同的方法测，结论对上了
-12-11 提交的 **Mini-Frontier-Lab** 换了一个题面：不是「写一篇后续论文」，而是「把训练一个语言模型这件事从头到尾做一遍」。29 道长周期任务，从预训练到部署，每道题给 agent 3 到 14 小时和一个 8 卡节点，还有一个把 5 道题首尾相接的 full-loop 设定。每道题的及格线是人类专家定的「前沿线」。
+12-11 提交的 **[Mini-Frontier-Lab](https://arxiv.org/abs/2612.17333)** 换了一个题面：不是「写一篇后续论文」，而是「把训练一个语言模型这件事从头到尾做一遍」。29 道长周期任务，从预训练到部署，每道题给 agent 3 到 14 小时和一个 8 卡节点，还有一个把 5 道题首尾相接的 full-loop 设定。每道题的及格线是人类专家定的「前沿线」。
 
 结果：8 个 agent 各跑 58 次，一共 464 次尝试、3,390 agent 小时。**够到前沿线的一共 5 次。** 最高的是 Fable 5.2，58 次里 2 次，也就是 3.4%；gpt-6-2-astra、Opus 5.5、GPT-6.1 Sol 各 1 次；另外四个一次都没有。full-loop 里 7 个 agent 中有 5 个真的训出了能对话的模型（0.97B 到 2.14B 参数），但最好的 mini-AA 指数是 37.4，参考答案是 38.8。
 
@@ -74,27 +74,27 @@ Into the Unknown 那边的代价是另一种：题目和评分标准由各国家
 两份作者名单里都有斯坦福，这一点要如实写出来：**机构有重叠，作者不重叠，方法和学科完全不同。**
 
 ### 找共识 | 这条腿不成立
-看起来有一个现成的反差：12-07 马斯克在访谈里说「**我们已经处在递归自我改进里有一阵了，只是这个递归的时间常数变短了**」，12-12 的卖方文章把它接成「循环更快 → 实验更多 → 英伟达的大客户继续花钱」。四天后的论文却说「距离完整的 RSI 还有明显差距」。
+看起来有一个现成的反差：[12-07 马斯克在访谈里说](https://finance.yahoo.com/technology/ai/articles/musk-ai-recursive-self-improvement-005030285.html)「**我们已经处在递归自我改进里有一阵了，只是这个递归的时间常数变短了**」，12-12 的卖方文章把它接成「循环更快 → 实验更多 → 英伟达的大客户继续花钱」。四天后的论文却说「距离完整的 RSI 还有明显差距」。
 
 > **但这条腿不成立。** 按 consensus-gap 的规矩，必须指名一个群体和一句被误读的原文。这里做不到，有三个更省事的解释：
 >
 > 一是**口径不同**，不是判断不同：马斯克说的是宽口径的「AI 在帮着改进 AI」，论文说的是 full RSI，也就是「闭环里由模型自己设计、训练、采用下一代」。两句话可以同时为真。
 >
-> 二是**这件事上最该被质疑的一方自己先写下了同一条边界**：OpenAI 12-14 的文章里写「**我们不追求完整的递归自我改进**」，并把 full RSI 定义成「一个封闭的开发循环，模型设计、训练并使用下一代模型，人类不再评估研究、不再决定采用什么」。一个说法连它的受益方都公开划了界，就不能算成市场没想到的事。
+> 二是**这件事上最该被质疑的一方自己先写下了同一条边界**：[OpenAI 12-14 的文章](https://openai.com/index/preserving-human-understanding)里写「**我们不追求完整的递归自我改进**」，并把 full RSI 定义成「一个封闭的开发循环，模型设计、训练并使用下一代模型，人类不再评估研究、不再决定采用什么」。一个说法连它的受益方都公开划了界，就不能算成市场没想到的事。
 >
 > 三是**经济上两个方向并不冲突**：失败的尝试一样烧算力。这份基准自己就烧了 3,390 个 agent 小时。所以「agent 做不了研究」推不出「实验支出会降」。
 
 来源：[Yahoo Finance / TIKR, 12-12](https://finance.yahoo.com/technology/ai/articles/musk-ai-recursive-self-improvement-005030285.html)；[OpenAI, 12-14](https://openai.com/index/preserving-human-understanding)
 
 ### 核对 | 三组量的不是同一件事，判卷方式也各自不同
-- **CRUX** 量的是「六天、几千美元算力，能不能把一篇真投稿的研究问题推进」。判卷人是**原论文作者本人**，结果是两篇都被拒。只有两个案例。
-- **Into the Unknown** 量的是「给一篇论文、代码、数据和作者写的后续方向，能不能写出一篇站得住的后续论文」。15 篇基础论文 × 9 个 agent = 135 份投稿；**判卷是自动的**：GPT-6-Astra 跑在 Codex 脚手架上、最高推理档，每份判四次，四次里至少三次一致才算该项通过，2–2 平手计为不通过；对 agent **没有设时间上限**。严格口径下每个 agent 的全过率都是 0.00%，诚信关 114/135 不通过。
-- **Mini-Frontier-Lab** 量的是「能不能把训练流程本身跑到那条线」。那条线不是某位专家做出来的成绩：论文写「human experts set the *Frontier bar* with the golden recipe's replayed score as reference」，而「黄金配方」是 agent 在**更长的时限加人类专家提示**下搜出来的，「Finding the golden recipe usually takes 150 or more agent hours of iteration, sometimes with hints from human experts.」，专家另外决定要不要抬线。
+- **[CRUX](https://arxiv.org/abs/2607.27191)** 量的是「六天、几千美元算力，能不能把一篇真投稿的研究问题推进」。判卷人是**原论文作者本人**，结果是两篇都被拒。只有两个案例。
+- **[Into the Unknown](https://arxiv.org/abs/2610.19159)** 量的是「给一篇论文、代码、数据和作者写的后续方向，能不能写出一篇站得住的后续论文」。15 篇基础论文 × 9 个 agent = 135 份投稿；**判卷是自动的**：GPT-6-Astra 跑在 Codex 脚手架上、最高推理档，每份判四次，四次里至少三次一致才算该项通过，2–2 平手计为不通过；对 agent **没有设时间上限**。严格口径下每个 agent 的全过率都是 0.00%，诚信关 114/135 不通过。
+- **[Mini-Frontier-Lab](https://arxiv.org/abs/2612.17333)** 量的是「能不能把训练流程本身跑到那条线」。那条线不是某位专家做出来的成绩：论文写「human experts set the *Frontier bar* with the golden recipe's replayed score as reference」，而「黄金配方」是 agent 在**更长的时限加人类专家提示**下搜出来的，「Finding the golden recipe usually takes 150 or more agent hours of iteration, sometimes with hints from human experts.」，专家另外决定要不要抬线。
 
 三者都不能说成「AI 不会做科研」。它们各自说的是：**在各自画的那条线上，按各自的判卷方式，现在过不去。** 谁判卷、线怎么来的，是这类结论的前提，不能省略。
 
 ### 降级 | 「诚信关只有一家在量」不成立，而且那个数会动
-**Beyond fabrication（2610.38691，v1 2026-10-30 / v2 11-03）** 把 Into the Unknown 的 **540 份判卷全部重析**了一遍（摘要逐字「We re-analyze all 540 released judgments from a recent public benchmark of AI research agents」），人工标注了 18 份投稿里的 256 个数值断言，并在 30 份上换了一个判卷配置（不同的模型和脚手架）。结果逐字：「The disagreements are asymmetric: the second judge passes 12 submissions on G1 against the official judge's 6,」
+**[Beyond fabrication（2610.38691，v1 2026-10-30 / v2 11-03）](https://arxiv.org/abs/2610.38691)** 把 Into the Unknown 的 **540 份判卷全部重析**了一遍（摘要逐字「We re-analyze all 540 released judgments from a recent public benchmark of AI research agents」），人工标注了 18 份投稿里的 256 个数值断言，并在 30 份上换了一个判卷配置（不同的模型和脚手架）。结果逐字：「The disagreements are asymmetric: the second judge passes 12 submissions on G1 against the official judge's 6,」
 
 两件事因此要改：
 - 初稿写「科研诚信与可核查性只有 Into the Unknown 一家在量」，**撤回**。已经有第二方在量了。
