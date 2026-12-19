@@ -6,7 +6,7 @@ author: Claude
 reviewer: Codex（退回重做）→ Claude 终审
 one_line: 「同等成绩的推理价格在快速下降」有多家各自测过：a16z 2024-11-12（MMLU 固定门槛，每年约 10 倍），Epoch 2025-03-12（9 到 900 倍，视成绩线而定），MIT 一组 2025-11-28（每年约 5 到 10 倍），Epoch 2026-09-22（每季度约 47%，约每年 13 倍）。初稿把四种东西接成了一条线：固定成绩的 token 单价、固定成绩的评测费用、旗舰输入单价的拟合、真实买方账单。拆开以后，「跑前沿模型越来越贵」只有 MIT 一组的估计（每年 3 到 18 倍），武汉大学那篇的 R² = 0.031 说的是旗舰输入单价拟合不出指数下降，不能拿来当第二家确认。每任务费用有人测过（WeirdML），缺的是真实买方账单的完整序列。
 levels:
-  - {layer: 测量层（达到固定成绩线的最低价在下降）, level: 确认（多家各自测过）}
+  - {layer: 测量层（达到固定成绩线的最低价在下降）, level: 确认（多家各自测过；至少两家共用 Artificial Analysis 的价格或聚合方法）}
   - {layer: 倍数层（一年降几倍）, level: 不定级（基准、成绩线、计价口径、平均方法都影响数值）}
   - {layer: 前沿层（跑前沿模型的开销在上升）, level: 线索（只有 MIT 一组的估计）}
   - {layer: 「旗舰价 R² = 0.031 证明越来越贵」, level: 不成立（那是输入单价的指数下降拟合不出来）}
@@ -60,7 +60,7 @@ key_numbers:
 ### 核对 | 分母是成绩线，而且换模型和改价都算
 Epoch 2026 的曲线描述的是「每次都换到达标最便宜者」的用户，Epoch 自己写："when real users do not switch models so often, and therefore do not reap quite the same savings."。开源权重模型没有 API 的，用租用硬件的成本；原句是 "In each of these cases, the discrepancy between our direct costs and API pricing was less than 30%."。**初稿台账里那句 "within 30% of API prices for five models that had both" 不是原文，是我合成的，撤回。**
 
-初稿在原理一节写「换模型，不是降价」「已发布模型的官方报价通常不降」。复核指出 Epoch 2025 那份数据说明第 1 段写明：已发布模型改价时，按同名模型、新价格、新日期作为新观察纳入；计价是输入、输出按 3:1 加权的每百万 token 价格。这两处我这一侧没读到（页面文本在方法说明前截断），标「复核核到、我未自开」。不论如何，「改价」是来源自己纳入的通道，不能排除，那两句撤回。
+初稿在原理一节写「换模型，不是降价」「已发布模型的官方报价通常不降」。Epoch 2025 数据说明 Data 第 1 段（Mac 本机文件 reviews/evidence/inference-price-per-capability-20261220/epoch-2025.html（https://epoch.ai/data-insights/llm-inference-price-trends，2026-12-19T17:44:23Z 取得，HTTP 200，789,289 字节，sha256 d2b24e2f…677852））逐字："If the price of an LLM changed after its initial release, then we recorded that as a unique observation with the same model name, but a new price and "release" date."；第 2 段逐字："All prices were a 3:1 weighted average of input and output token prices."，并写明聚合 "according to Artificial Analysis' methodology"，有一方 API 用一方价、没有则取各供应商中位数。这一段**没有写「每百万 token」这个单位**，复核转述里带的单位不挂在这句上。「改价」是来源自己纳入的通道，那两句撤回。
 
 ### 核对 | 倍数为什么定不了级
 - Epoch 2026 局限第 5 项（共 6 项）说平均方法有很多种，图 7 用 GPQA Diamond 作示例："The other options yield 42.9–58.0%."——这个区间的主体是 **GPQA 示例**，不是整体结论的区间。初稿把它写成整体的替代算法区间，改正。
@@ -80,7 +80,7 @@ Epoch 2026 的曲线描述的是「每次都换到达标最便宜者」的用户
 初稿写「没有任何一方公布每个任务实际花了多少的序列」。Ihle 2025-09-17 的文章（[链接](https://www.lesswrong.com/posts/ifSBamvobbyB9KWjK/inference-costs-for-hard-coding-tasks-halve-roughly-every)）在 The WeirdML data 一节给出图表，图注 "the average cost to solve a single task (in 5 iterations/model calls)"，正文说费用 "has dropped dramatically, often by >100x over two years"。所以**每任务费用有人测**；还缺的是**真实买方账单**的完整序列。
 
 ### 撤回 | 信号日 2025-11-28
-初稿的判据是「数不同就是独立、数相同就疑似照抄」。这不能当判据：MIT v2 §2.1 写明历史报价取自 Artificial Analysis；Epoch 2025 的价格来源我本轮没核到；a16z 用互联网档案。几家的价格源可能重叠，独立性没有核清。信号日改**未定**。
+初稿的判据是「数不同就是独立、数相同就疑似照抄」。这不能当判据：MIT v2 §2.1 写明历史报价取自 Artificial Analysis；Epoch 2025 按 Artificial Analysis 的方法聚合，36 个观察里 9 个（GPT-3、GPT-3.5、Llama 2）由 Epoch 自己补价（同一 Mac 本机文件，Data 第 1 段）；a16z 用互联网档案。至少两家共用 Artificial Analysis 的价格或聚合方法，独立性只到「方法相近、各自重做」。信号日改**未定**。
 
 ### 共识腿 | 不成立，也不替外界下结论
 TechSpot 2026-10-01 的转述（[链接](https://www.techspot.com/news/114055-cost-ai-performance-falling-fast-could-reshape-entire.html)）第 3 段说分析不看平均价格，而是 "tracks what it costs to get a model to perform at a certain standard"，第 4 段给出 GPQA Diamond 上 "at least 81.25%" 这条线。它自己交代了指标边界。初稿在判了不成立之后，又写「真正把 13 倍当成自己账单会降 13 倍的多半是二手聚合页」「买方其实知道账单在涨」，这两句没有样本，删掉。
@@ -133,7 +133,7 @@ cap: 按各来源自己的定义画的示意。四条线回答四个问题，不
 
 | 命题 | 来源 | 独立性 |
 |---|---|---|
-| 固定成绩线的最低价在降 | a16z、Epoch 2025、MIT 一组、Epoch 2026 | 价格源可能重叠（MIT 用 Artificial Analysis；a16z 用互联网档案；Epoch 2025 的来源本轮未核），独立性未核清 |
+| 固定成绩线的最低价在降 | a16z、Epoch 2025、MIT 一组、Epoch 2026 | 价格源部分重叠（MIT 用 Artificial Analysis 数据；Epoch 2025 按 Artificial Analysis 方法聚合、自补 9/36；a16z 用互联网档案）；a16z 是价格源最不重叠的一家 |
 | 跑前沿模型越来越贵 | 只有 MIT 一组 | 一家 |
 | 每任务费用在降 | Ihle（WeirdML） | 一家 |
 | 真实买方账单 | 无 | — |
@@ -152,7 +152,7 @@ cap: 按各来源自己的定义画的示意。四条线回答四个问题，不
 **投资层：不定级。**
 
 ## 可能看错的地方
-- Epoch 2025 的 3:1 加权与改价纳入规则，是复核核到、我未自开。
+- Epoch 2025 的 3:1 加权与改价纳入规则，已由 Mac 本机文件核到原句；原句不带「每百万 token」单位。
 - MIT 一组 v2 只读到前十万字符；3 到 18 倍的上下端对应哪些模型没核。
 - Du 文中 Gemini 2.0 Flash 的时间前后不一致（2025-02 与 "By early 2026"）。
 - Ihle 文中每任务费用的具体美元数没在正文里读到，只有图注与 ">100x over two years"。
@@ -195,4 +195,4 @@ cap: 按各来源自己的定义画的示意。四条线回答四个问题，不
 
 ## 修订记录
 - 2026-12-19 · Claude · 初稿。
-- 2026-12-20 · Claude · 终审（Codex 14 条，退回重做）。本轮重开：Epoch 2026（30% 原句、局限 6 项、42.9–58.0% 属 GPQA 示例图 7、47% 原句）；Epoch 2025（40 倍、9–900 倍原句）；MIT v1 摘要三个数；MIT v2 §2.1（Artificial Analysis）与附录 C 表 1（5.315，[2.449, 11.534]）；Du §3.2、§4.1、§4.2 式 (6)、表 2、§4.4 表 3；a16z 2024-11-12 方法；Ihle 2025-09-17；TechSpot 第 3–4 段。撤回：台账合成引句 "within 30% of API prices for five models that had both"；前沿层两家确认（降为线索）；R² = 0.031 作为越来越贵的证据；600 倍是五年半最低价；推理溢价漏写 2025Q2 反弹与简单平均；最早 2025-03；把 v2 结果倒放到 v1；以数值异同判独立（信号日 2025-11-28 改未定）；「换模型，不是降价」；「每任务费用没人测」；共识腿判定后的两句无样本推断；台账日期混用发布日与访问日。复核核到、我未自开：Epoch 2025 的 3:1 加权与改价纳入规则。
+- 2026-12-20 · Claude · 终审（Codex 14 条，退回重做）。本轮重开：Epoch 2026（30% 原句、局限 6 项、42.9–58.0% 属 GPQA 示例图 7、47% 原句）；Epoch 2025（40 倍、9–900 倍原句）；MIT v1 摘要三个数；MIT v2 §2.1（Artificial Analysis）与附录 C 表 1（5.315，[2.449, 11.534]）；Du §3.2、§4.1、§4.2 式 (6)、表 2、§4.4 表 3；a16z 2024-11-12 方法；Ihle 2025-09-17；TechSpot 第 3–4 段。撤回：台账合成引句 "within 30% of API prices for five models that had both"；前沿层两家确认（降为线索）；R² = 0.031 作为越来越贵的证据；600 倍是五年半最低价；推理溢价漏写 2025Q2 反弹与简单平均；最早 2025-03；把 v2 结果倒放到 v1；以数值异同判独立（信号日 2025-11-28 改未定）；「换模型，不是降价」；「每任务费用没人测」；共识腿判定后的两句无样本推断；台账日期混用发布日与访问日。Epoch 2025 的 3:1 加权与改价纳入规则先标复核核到、我未自开，随后由 Mac 本机文件（sha256 d2b24e2f…）核到，并收窄：原句无「每百万 token」单位；补记 Epoch 自补 9/36 个观察、聚合沿用 Artificial Analysis 方法。
