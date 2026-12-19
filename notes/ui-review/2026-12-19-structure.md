@@ -132,3 +132,62 @@ web/app.js:1920 `div.tabs[role="group"]`（`<section class="sec"><h2 class="h-se
 - `plugin/lib/client.js:193,197,201` 模块级 `mergeSeen`：在一个面板点 `"知道了"` 会同时关掉另一个面板的并入提示，刷新页面后已读提示又会出现；需复核这是有意跨面板共享还是应按面板或按 `m.at` 记住已读。
 - `plugin/lib/client.js:198-201,225-228` 在 `"role": "status"` 内放操作按钮（`"知道了"`、`"停止"`）：ARIA 实践建议 `status` 只放纯通知文本，需用 VoiceOver / NVDA 实测按钮在实时区域内的朗读与聚焦表现，再决定是否拆成 `role="region"` 包裹独立只读 `status` 文本。
 - `plugin/lib/client.js:179,228,258,260` 的 `"atlas-plan"`、`"atlas-stop"`、`"atlas-models"`、`"atlas-lines"` 在 `plugin/ui/panel.css` 中没有对应规则：需复核是遗留死类名还是预留钩子；若是留给宿主的钩子，则与仓库规则「宿主只按 `data-block` 选、不按内部类名」冲突。
+---
+
+## 落地结果（云端这边改完后补写，2026-12-19）
+
+改在三个提交里：`86f8cf9` 插件、`4979d89` 页面与外壳，以及 Mac 在 DSH 里复验后补的插件文案。
+下面按评审的四节写每条的结果；没改的写清楚为什么。
+
+### 一、web/index.html（12 条）
+
+全部照改，除两条：
+
+- **原生 `<dialog>` + `showModal()`**：没换。`showModal()` 会把弹层放进浏览器的顶层并铺一张覆盖整个 DSH 窗口的 backdrop，而这个页面经常嵌在面板里，不该遮住宿主。这条要的行为另外补齐了：打开时焦点进输入框、背后的 `.shell` 设 `inert`、Escape 关闭、关闭后焦点回到搜索按钮，选中一条结果后焦点去正文。
+- **首屏六份数据脚本按需加载**：没改。七个脚本都加了 `defer`，但顶栏的四个计数（信号、技术方向、资料库、运行）在首屏就要拿到这几份数据，拆开要改构建，不在这一轮。
+
+其余照改：`noscript`、占位 `role="status"`、读 localStorage 与读系统暗色分开并删掉写死的 `data-theme="light"`（还补了监听系统主题变化，Mac 复验时看到的「页框要重载才变暗」正是这个）、删掉对不上的 `data-tab`、`defer`、「跳到正文」、combobox 与 listbox 语义、toast 常驻、description、favicon、`aria-haspopup`、品牌链接的 `aria-label`。
+
+需复核的四条查过了：`aria-current="page"` 原来就在 hash 路由里维护（app.js 的 `renderChrome`），这一轮改成按链接自己的地址判断；`document.title` 原来一直不变，现在跟着页面和条目走；`color-scheme` 在 `style.css` 的 `:root` 和暗色里都已经设了，不用补 meta；`claude:search` 是宿主字段，名字保留，只去掉写死的条数。`#assist` 继续叫 `library.assistant`：研究助理只有资料库会开，它就是资料库的东西。
+
+### 二、标题层级与 landmark（13 条）
+
+全部照改。三个条目页的 `<h1>` 从 `<section class="sec">` 改成 `<header class="sec">`；三个 `aside` 里的 `<h3>` 升成 `<h2>` 并各自命名；图谱页选中内容装进有名字的 `<section>`、`h3/h4` 各降一级；资料库筛选栏和结果区改成有名字的区域并各补一个只给读屏的 `<h2>`；「agent 引用过的链接」「人物画像」补标题；技术方向列表页那个没有标题的 `<section>` 改成 `<div>`；折叠和不折叠的筛选组都带上标题；「进展」「置顶的一条」改用 `aria-labelledby` 指向看得见的标题；图谱上色那组按钮改名叫「圆盘上色方式」。
+
+需复核里有一条是真的：**图谱页没有 `<h1>`**。补了一个只给读屏的 `<h1>图谱</h1>`。中途一度把 `#mapTitle` 直接当成 h1，发现不对又改回去了——那一行是状态，回放每走一步、每选一个方向都在变，不是页面标题。
+
+### 三、表格、表单与可交互元素（16 条）
+
+全部照改，一处部分：
+
+- **`md()` 渲染出来的表格补 `<caption>`**：只补了 `scope="col"`。那些表格来自 agent 写的 markdown，标题得现编，宁可不写。页面自己的数据表都补了 `caption`（只给读屏）。
+
+其余照改：多选筛选项去掉 `aria-current`、选中的在行内写一句「已选」；搜索结果改成带 id 的 `role="option"`（仍是 `a[href]`，还能新标签页打开）并用 `aria-activedescendant`；分三层的条形和概览里的 0 补上读屏读得到的文字；「清除」「取消置顶」从标题里挪出来（位置和样子没变，用绝对定位放回原处）；展开全文/收起补 `aria-expanded`；筛选按钮和问助理补 `aria-controls`；结果条数补 `role="status"`；三组互斥按钮改成 `radiogroup`+`radio` 并支持方向键，切换后焦点留在原位；「加入自选」去掉 `aria-pressed`；时间线的点在名字里补上深度和「只有题名」；面包屑当前页补 `aria-current`、分隔符 `aria-hidden`；概览「最近几次运行」当前那一行补「页面现在显示的这次」。
+
+顺手修掉一个评审没提、但这轮测出来的真 bug：Enter 选中搜索结果时没有 `preventDefault`，焦点刚还给搜索按钮，这个 Enter 的默认行为就把弹层又打开了。
+
+### 四、插件面板（15 条）
+
+照改 13 条，两条没改：
+
+- **窄栏下把 `.atlas-step` 的 16em 基准调小**：没改。在窄面板里让正文独占一行、按钮下来一行是有意的，Mac 上五种提示条在 299px 实测过都不截断。同一条的另一半（`.atlas-strips` 没有高度上限会把页框压到接近零高）是真的，改了：最多占面板一半，超了自己滚，并且把需要人拍板的启动计划排到最上面。
+- **窄栏下把悬浮的「运行」按钮收进文档流**：没改。它只有 32px 高，收进来要从页框身上拿走高度，而高度正是窄面板里最缺的东西（上一条刚刚为此设了上限）。同一条里 `.atlas-sheet li` 不换行的问题改了。
+
+其余照改：iframe 加最小权限 sandbox、`postMessage` 改成本站来源、`onMessage` 开头校验 `e.origin`；暗色跟 `html[data-theme="dark"]` 和 `html.dark` 走、系统设置只兜底；面板那份 token 副本改成 `--atlas-*` 前缀；运行浮层补完整对话框行为（焦点进出、Escape、页框 `inert`）；启动计划条改成带名字的实时区域；`.atlas-warn` 去掉 `order: 3`、DOM 顺序跟着调；两个面板的 iframe title 分开；禁用按钮改成 `aria-disabled` + `aria-busy`，原因写进看得见的话里；运行条只让状态词进实时区域、模型和额度从 title 挪进正文；失败的运行和出错的提示留到人点「知道了」；面板各块补 `data-block` 并在上报时合并；浮层标题改成 `h2`/`h3` 并用 `aria-labelledby`；按钮名字补上宾语。
+
+需复核里 `mergeSeen` 跨面板共享是有意的：同一次并入，认一次就够。
+
+沙箱那条要说清楚：`allow-scripts` 和 `allow-same-origin` 同时开不构成源隔离（面板要直读页框的地址和 `Atlas` 对象），Chrome 每次加载都会这么警告。真正堵住「被导航走的页框冒充页面往输入框写草稿」的是 `onMessage` 里新加的来源校验；sandbox 拿掉的是顶层跳转、表单、下载和 alert 这类能力。
+
+### Mac 在 DSH 里复验（86f8cf9，12 项量测）
+
+sandbox 原文、亮暗四个 computed 值、四条同时在时提示条占比（760px 0.29、299px 卡在 0.50 并自己滚）、条的顺序和「提醒：」的位置、失败条 211 秒后还在、完成条 18.6 秒自己消失、浮层焦点与 Escape 与连按 140 次 Tab 不进页框、299px 下浮层 275px 不溢出、八个按钮都是 32px + 上下各 4px = 40px，全过。加沙箱后页面本身三件事没坏：主题切换、原文链接开新标签、搜索弹层。
+
+复验还发现一条评审没提的：**allowStart 关着时，agent 仍然让主人去点「确认启动」**。`makePlan` 现在把 `enabled` 一起返回，计划文案据此改口，并补了回归用例。
+
+### 守住这些的检查
+
+新写 `structure.js`（在 `/mnt/project-files/atlas-tests/`）：12 个页面逐页查 h1 唯一、标题不跳级、地标有名字、无 role 的元素不写 `aria-label`、表格有名字有 `scope`、id 唯一且引用都指得到、`aria-current`/`aria-selected` 用在该用的角色上、按钮有名字、单选组只有一个 Tab 停靠点。静态页和本机全量模式各 103 项。
+新写 `panelcheck.js`：面板样式四种主题 × 宽窄两档共 84 项。
+
+这一轮跑完的回归：navtest9 75、layoutsweep 四档宽度加暗色、structure 103×2、classify 41、hubtest 47、assist 45、modes 13、aimtest 9、hub_smoke 31、panelcheck 84、plugin 单测 27，全过。
