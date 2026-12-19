@@ -47,3 +47,13 @@
 
 - https://www.census.gov/hfp/btos/data —— 数据页由 JavaScript 渲染，WebFetch 只拿到「需要启用 JavaScript」的提示，所以**官方数据表（含旧问法那张表）本轮没有取到**，「并行期能否用于分解」只是原则上的推断。
 - Crane、Green 与 Soto（2025）那份 16 份调查的综述：本轮未找原件。
+
+## 终审补充（2026-12-19，逐字关键句与取得日期）
+
+| 来源 | 地址 | 取得 | 逐字关键句 |
+|---|---|---|---|
+| CES 26-25R（修订版，封面 CES 26-25R October 2026） | https://www2.census.gov/library/working-papers/2026/adrm/ces/CES-WP-26-25R.pdf | 2026-12-19 本轮打开（存档副本 2026-12-17） | §3.1「Although survey revisions preclude a direct comparison of aggregate pre- and post-revision adoption rates」；两项职能合并 6%（过去六个月）/7%（未来六个月）对旧问法 10%/14%；表 4：AI 使用企业中 2.3% 增员、2.0% 减员、95.7% 不变，就业加权 3.7%/2.4%；§5.3 以职能使用者为分母 3.0%/2.3%（"slightly higher than the full sample"） |
+| 论文页 | https://www.census.gov/library/working-papers/2026/adrm/CES-WP-26-25.html | 2026-12-19 本轮打开 | 发布 2026-04-15、页面修改 2026-10-14；摘要「AI-related employment decreases are rare, occurring in only 2% of firms.」 |
+| 圣路易斯联储 On the Economy | https://www.stlouisfed.org/on-the-economy/2026/jun/measuring-ai-adoption-firms-how-you-ask-matters | 2026-12-19 本轮打开（存档副本 2026-10-25），只取到摘要级内容 | 标题「Measuring AI Adoption among Firms: How You Ask Matters」，2026-06-01，Bick/Blandin/Deming/Fuchs-Schündeln/Jessen；把约 10%→17% 主要归于问法，未做同批企业分解 |
+| BTOS National.xlsx「Collection and Reference Dates」 | （官方数据下载，本轮未自开） | 复核核到 | 202524 期采集 2025-11-17 至 11-30，参考期 11-03 至 11-16 |
+| 统计局专题页 | https://census.gov/library/stories/2026/05/ai-use-businesses.html | 首版已开 | 页面标注 2026-05-22 为修订日（复核指出），原始发布日本轮未取到 |
