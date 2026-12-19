@@ -153,7 +153,8 @@ if (pick) {
 const only = people.body.filter((h) => h.n_items && !atlasPeople.some((a) => match(a) === h))[0]
 if (only) {
   await go(`#person-${only.id}`); i = await info()
-  ok(`${only.name}: a person only the hub knows gets a list of their own`, num(i.n) === only.n_items && i.tabs.length === 2 && i.hash === `#v=library&person=${only.id}`, { n: i.n, hash: i.hash, head: i.head })
+  // 画像 is a tab of its own where the library has written one for this person
+  ok(`${only.name}: a person only the hub knows gets a list of their own`, num(i.n) === only.n_items && i.tabs.length === (only.portrait ? 3 : 2) && i.hash === `#v=library&person=${only.id}`, { n: i.n, hash: i.hash, head: i.head, tabs: i.tabs })
 }
 
 // a source by its name, and one run
