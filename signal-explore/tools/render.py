@@ -24,7 +24,8 @@ CSS = r"""
 :root{color-scheme:light dark;
 --bg:light-dark(#ffffff,#10191e);--ink:light-dark(#121212,#e9eef0);--mute:light-dark(#4d5559,#a9b6bc);
 --red:light-dark(#e3120b,#ff5a4e);--slate:light-dark(#2e6f8e,#7fb6d0);--panel:light-dark(#e3ecf0,#18262d);
---rule:light-dark(#d2d9dc,#2b3b43);--hi:light-dark(#fde3e1,#3a1d1c)}
+--rule:light-dark(#d2d9dc,#2b3b43);--hi:light-dark(#fde3e1,#3a1d1c);
+--on-red:light-dark(#ffffff,#10191e)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px}
@@ -38,19 +39,19 @@ p{margin:0 0 14px}
 .wrap{max-width:1180px;margin:0 auto}
 .band{padding-block:clamp(26px,4vw,56px);padding-inline:max(5vw,16px)}
 .top{border-bottom:1px solid var(--rule)}
-.tab{display:inline-block;background:var(--red);color:#fff;font-weight:600;font-size:14px;padding:3px 10px;margin-bottom:18px;text-decoration:none}
+.tab{display:inline-flex;align-items:center;min-height:44px;background:var(--red);color:var(--on-red);font-weight:600;font-size:14px;padding:3px 12px;margin-bottom:18px;text-decoration:none}
 .lede{font-size:19px;max-width:780px;margin-top:16px}
 .small{font-size:14px;color:var(--mute)}
-.tiers{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 4px}
-.tier{display:inline-block;font-size:14px;font-weight:600;padding:2px 10px;border:1.5px solid var(--red);color:var(--red)}
+.tiers{display:flex;flex-wrap:wrap;align-items:flex-start;gap:6px;margin:12px 0 4px}
+.tier{display:inline-block;max-width:100%;font-size:14px;font-weight:600;line-height:1.4;padding:3px 8px;border:1.5px solid var(--red);color:var(--red);text-wrap:pretty}
 .tier.l1{border-color:var(--mute);color:var(--mute)}
-.tier.l0{border-color:var(--rule);color:var(--mute);font-weight:400;border-style:dashed}
-.tier.l3{background:var(--red);color:#fff}
+.tier.l0{border:1.5px dashed var(--mute);color:var(--mute);font-weight:400}
+.tier.l3{background:var(--slate);border-color:var(--slate);color:var(--on-red)}
 .meta{font-size:14px;color:var(--mute);margin-top:8px}
-nav.scroll{display:flex;gap:18px;white-space:nowrap;overflow-x:auto;padding:12px max(5vw,16px);border-bottom:1px solid var(--rule);font-size:15px;background:var(--bg)}
+nav.scroll{display:flex;gap:18px;white-space:nowrap;overflow-x:auto;padding:4px max(5vw,16px);border-bottom:1px solid var(--rule);font-size:15px;background:var(--bg)}
 @media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
-nav a{color:var(--ink);text-decoration:none;border-bottom:2px solid transparent;padding-bottom:2px;flex:none}
-nav a:hover{border-color:var(--red)}
+nav a{display:inline-flex;align-items:center;min-height:44px;color:var(--ink);text-decoration:none;border-bottom:2px solid transparent;flex:none}
+nav a:is(:hover,:focus-visible){border-color:var(--red)}
 .track{position:relative;height:104px;margin-top:22px}
 .track .base{position:absolute;left:0;right:0;top:48px;height:2px;background:var(--rule)}
 .track .span{position:absolute;top:47px;height:4px;background:var(--slate)}
@@ -58,16 +59,18 @@ nav a:hover{border-color:var(--red)}
 .dot.sig{background:var(--red);border-color:var(--red)}
 .dot.ok{background:var(--slate)}
 .dot.us{border-color:var(--mute);border-style:dashed}
-.lab{position:absolute;font-size:13px;line-height:1.25;white-space:nowrap;color:var(--mute)}
+.lab{position:absolute;font-size:13px;line-height:1.25;white-space:nowrap;color:var(--mute);max-width:min(320px,100%);overflow:hidden;text-overflow:ellipsis}
 .lab.r{transform:translateX(-100%)}
+.lab.clamped{transform:none}
 .lab.sig{color:var(--red);font-weight:600}
 .axis{display:flex;justify-content:space-between;font-size:12.5px;color:var(--mute)}
 .evs{display:none;font-size:13.5px;color:var(--mute);line-height:1.6;margin:6px 0 0;padding-left:18px}
-@media(max-width:700px){.lab{display:none}.track{height:44px}.track .base,.track .span{top:20px}.dot{top:14px}.evs{display:block}}
+.evs.show{display:block}
+@media(max-width:700px){.lab{display:none}.track{height:44px}.track .base,.track .span{top:20px}.dot{top:14px}.evs{display:block}.track.dense{display:none}}
 .key{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-top:22px;border-top:2px solid var(--ink)}
 .key div{padding:14px 16px 14px 0;border-bottom:1px solid var(--rule)}
 .key strong{display:block;font-size:28px;font-family:"Source Serif 4","Noto Serif SC",serif;line-height:1.15}
-.key div:first-child strong{color:var(--red)}
+.key div:first-child strong{color:var(--ink)}
 .sec{border-top:6px solid var(--ink)}
 .cols{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
 .cols2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
@@ -81,7 +84,7 @@ ol.route>li.down::before{background:var(--bg);border-color:var(--red)}
 ol.route>li.fix::before{background:var(--mute);border-color:var(--mute)}
 ol.route>li.end::before{background:var(--ink);border-color:var(--ink)}
 .mv{display:inline-block;font-size:13px;font-weight:600;padding:0 8px;margin-right:8px;border-radius:2px;background:var(--panel);color:var(--ink);vertical-align:2px}
-li.up .mv{background:var(--red);color:#fff}
+li.up .mv{background:var(--red);color:var(--on-red)}
 li.down .mv{background:var(--hi);color:var(--red)}
 li.end .mv{background:var(--ink);color:var(--bg)}
 .st{font-weight:600}
@@ -90,9 +93,12 @@ blockquote{margin:8px 0 14px;padding:6px 14px;border-left:3px solid var(--slate)
 blockquote p{margin:4px 0}
 ul,ol{padding-left:20px;margin:0 0 14px}li{margin-bottom:6px}
 .tw{overflow-x:auto;margin:0 0 18px}
-table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.55}
+.tw:focus-visible{outline:2px solid var(--slate);outline-offset:2px}
+.twhint{font-size:13px;color:var(--mute);margin:0 0 4px}
+@media(min-width:760px){.twhint{display:none}}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:14px;line-height:1.55;font-variant-numeric:tabular-nums}
 th,td{text-align:left;vertical-align:top;padding:8px 10px 8px 0;border-bottom:1px solid var(--rule)}
-th{border-bottom:2px solid var(--ink);font-weight:600}
+th{border-bottom:2px solid var(--ink);font-weight:600;white-space:nowrap}
 .fig{margin:6px 0 18px;background:var(--panel);padding:16px 18px}
 .fig .cap{font-size:14px;color:var(--mute);margin-top:10px}
 .lane{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:8px 0}
@@ -106,6 +112,7 @@ th{border-bottom:2px solid var(--ink);font-weight:600}
 .grid100 i.on{background:var(--red)}
 .bars div{display:grid;grid-template-columns:6.5em minmax(0,1fr) 6em;gap:8px;align-items:center;font-size:14px;margin:6px 0}
 .bars span.b{display:block;height:16px;background:var(--slate);min-width:2px}
+.bars span.b.zero{display:none}
 .bars span.b.h{background:var(--red)}
 .gate{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:4px;font-size:13.5px}
 .gate div{padding:10px;background:var(--bg);border-top:3px solid var(--slate)}
@@ -114,10 +121,19 @@ th{border-bottom:2px solid var(--ink);font-weight:600}
 .foot{border-top:1px solid var(--rule)}
 .cards{display:grid;gap:0;border-top:2px solid var(--ink)}
 .card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,260px);gap:24px;padding:22px 0;border-bottom:1px solid var(--rule);color:var(--ink);text-decoration:none}
-.card:hover h3{color:var(--red)}
+.card:is(:hover,:focus-visible) h3{color:var(--slate)}
+.card:focus-visible{outline:2px solid var(--slate);outline-offset:4px}
+.card:active{background:var(--panel)}
 .card h3{margin:0 0 8px}
 @media(max-width:760px){.card{grid-template-columns:1fr;gap:6px}}
 .flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0 18px}
+@media(max-width:600px){.flow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));counter-reset:step}.flow .arr{display:none}.flow .box::before{counter-increment:step;content:counter(step) ". ";color:var(--mute)}}
+.skip{position:absolute;left:16px;top:-48px;background:var(--bg);padding:8px;z-index:10}
+.skip:focus{top:8px}
+.empty{padding:24px 0;border-block:1px solid var(--rule)}
+h1,h2,h3{text-wrap:balance}
+p,li{text-wrap:pretty}
+.key strong,.meta,.axis{font-variant-numeric:tabular-nums}
 """
 
 SEARCH = "中文信号判断路线报告集：每份报告讲一个正在发生的 AI 或半导体变化，按判断顺序写先看到什么、核对了什么、为什么升级或降级，附原理示意图、数字核对表、独立来源表和原文链接。版式像周刊社论页，白底黑字配红色强调。"
@@ -179,8 +195,10 @@ def fig(kind, src):
         mx = max(float(r[1]) for r in rows) or 1
         out.append('<div class="bars">')
         for r in rows:
-            w = max(float(r[1]) / mx * 100, 0.8)
+            v = float(r[1])
+            w = 0.0 if v == 0 else max(v / mx * 100, 0.8)
             hi = " h" if len(r) > 3 and r[3] == "hi" else ""
+            hi += " zero" if v == 0 else ""
             out.append(f'<div><span>{E(r[0])}</span><span class="b{hi}" style="width:{w:.1f}%"></span><span>{E(r[2] if len(r) > 2 else r[1])}</span></div>')
         out.append("</div>")
     elif kind == "gate":
@@ -213,7 +231,7 @@ def md(text):
     h = markdown.markdown(text, extensions=["tables", "sane_lists"])
     h = re.sub(r"<script.*?</script>", "", h, flags=re.S | re.I)
     h = re.sub(r"\son\w+=\"[^\"]*\"", "", h)
-    h = re.sub(r"<table>", '<div class="tw"><table>', h).replace("</table>", "</table></div>")
+    h = re.sub(r"<table>", '<p class="twhint">左右滑动看完整表格</p><div class="tw" tabindex="0" role="region" aria-label="数据表，可横向滚动"><table>', h).replace("</table>", "</table></div>")
     h = re.sub(r'<a href="(https?://[^"]+)"', r'<a href="\1" target="_blank" rel="noopener"', h)
     for i, f in enumerate(figs):
         h = h.replace(f"<p>FIGPLACEHOLDER{i}X</p>", f)
@@ -277,7 +295,8 @@ def timeline(meta):
         return (d(day) - lo).days / span * 100
 
     xs = sorted(x(p["date"]) for p in pts)
-    h = ['<div class="track"><div class="base"></div>']
+    # 点太多时窄屏会挤成一串重叠的圆环，这时窄屏只留日期轴和完整列表
+    h = [f'<div class="track{" dense" if len(pts) > 6 else ""}"><div class="base"></div>']
     h.append(f'<div class="span" style="left:{xs[0]:.1f}%;width:{xs[-1] - xs[0]:.1f}%"></div>')
     lis = []
     lanes = {0: [], 1: [], 2: [], 3: []}
@@ -289,13 +308,19 @@ def timeline(meta):
         h.append(f'<div class="dot {E(p.get("kind", "ev"))}" style="left:{px:.1f}%" title="{E(str(p["date"]))}"></div>')
     # 标签按重要性先占车道，再按日期，免得末尾的关键点被挤掉
     PRIO = {"sig": 0, "ok": 1, "start": 1, "us": 2, "ev": 3}
+    dropped = 0
     for p in sorted(pts, key=lambda p: (PRIO.get(p.get("kind", "ev"), 3), d(p["date"]))):
         k = p.get("kind", "ev")
         px = x(p["date"])
         lab = f'{d(p["date"]).strftime("%m-%d")} {p.get("label", "")}'
         w = sum(1.15 if ord(c) > 255 else 0.62 for c in lab) + 0.8
-        iv = (px, px + w) if px + w <= 100 else (px - w, px)
-        r = "" if px + w <= 100 else " r"
+        # 默认左对齐；放不下就右对齐；右对齐也放不下，就从点出发、裁断并用省略号
+        if px + w <= 100:
+            r, iv = "", (px, px + w)
+        elif px - w >= 0:
+            r, iv = " r", (px - w, px)
+        else:
+            r, iv = " clamped", (px, min(100.0, px + w))
         lane = None
         prefer = order if k in ("sig", "ok", "start") else order
         for ln in prefer:
@@ -305,11 +330,10 @@ def timeline(meta):
         sig = " sig" if k == "sig" else ""
         if lane is not None:
             lanes[lane].append(iv)
-            # 右对齐的标签把左边界推出画面时，钉回 0：宁可标签和它的点错开，也不要被裁掉
-            lx = px
-            if r and px - w < 0:
-                lx = min(100.0, w)
-            h.append(f'<span class="lab{r}{sig}" style="left:{lx:.1f}%;top:{tops[lane]}px">{E(lab)}</span>')
+            # 标签永远从它自己的点出发（左对齐或右对齐），不再钉到估算宽度，否则标签会和点错开
+            h.append(f'<span class="lab{r}{sig}" style="left:{px:.1f}%;top:{tops[lane]}px" title="{E(lab)}">{E(lab)}</span>')
+        else:
+            dropped += 1
     for p in ordered:
         k = p.get("kind", "ev")
         lab = f'{d(p["date"]).strftime("%m-%d")} {p.get("label", "")}'
@@ -318,7 +342,10 @@ def timeline(meta):
         lis.append(f'<li>{"<b>" if k == "sig" else ""}{E(lab)}{"（" + kl + "）" if kl else ""}{"</b>" if k == "sig" else ""}{link}</li>')
     h.append("</div>")
     h.append(f'<div class="axis"><span>{lo.isoformat()}</span><span>{hi.isoformat()}</span></div>')
-    h.append('<ul class="evs">' + "".join(lis) + "</ul>")
+    # 车道放不下的事件在桌面端会没有标签，这时把完整事件列表一并显示出来
+    h.append(f'<ul class="evs{" show" if dropped else ""}">' + "".join(lis) + "</ul>")
+    if dropped:
+        h.append(f'<p class="small">有 {dropped} 个时间点在图上放不下标签，完整清单见上方列表。</p>')
     h.append('<p class="small">红点是信号日（第二个独立方测出），实心蓝点是确认，虚线圈是我们自己的 agent 记下的日子。窄屏下看列表。</p>')
     return "".join(h)
 
@@ -387,10 +414,15 @@ def page(title, inner, desc):
     return f"""<!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{E(title)}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Noto+Serif+SC:wght@400;600&display=swap">
 <meta name="claude:search" content="{E(SEARCH)}">
 <meta name="description" content="{E(desc)}">
 <style>{CSS}</style></head><body>
+<a class="skip" href="#main">跳到正文</a>
+<main id="main">
 {inner}
+</main>
 </body></html>"""
 
 
@@ -407,7 +439,7 @@ def index_page(reports):
 <span class="tab">信息探索报告</span>
 <h1>信号判断路线，一题一份</h1>
 <p class="lede">每份报告只讲一个正在发生的变化，按判断的真实顺序写：先看到哪条材料，去核对了什么，哪一步升级或降级，最后为什么定这个层级。世界层、投资层分开定级，价格单独记。</p>
-<p class="small">共 {len(reports)} 份。层级：线索（一条腿站稳或只有一家）/ 信号（三条腿都有证据，至少两个独立来源）/ 确认（第二家独立证实或已成公开事实）。另有三种收尾：不成立（这条腿拿不出被误读的原句）/ 空白（这件事确定还没有发生，比如零判例、零复现）/ 不定级。信号日 = 第二个独立方用自己的方法测出的那天。</p>
+<p class="small">共 {len(reports)} 份。层级：线索（一条腿站稳或只有一家）/ 信号（三条腿都有证据，至少两个独立来源）/ 确认（第二家独立证实或已成公开事实）。灰色虚框 = 非定级或另记类收尾：不成立（这条腿拿不出被误读的原句）/ 空白（这件事确定还没有发生，比如零判例、零复现）/ 未证实 / 不定级 / 另记；它不是禁用，也不是没加载完。信号日 = 第二个独立方用自己的方法测出的那天。</p>
 </div></header>
 <section class="band"><div class="wrap"><div class="cards">{''.join(cards)}</div></div></section>
 <section class="band sec"><div class="wrap cols"><div><h2>每一份是怎么做出来的</h2>{flow}
