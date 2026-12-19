@@ -28,7 +28,7 @@ key_numbers:
 ## 判断路线
 
 ### 起点 | 同一家公司，同一行收入，两个方向
-2026-06-16，Wiley 发布 2026 财年（截至 2026-04-30）业绩。同一份新闻稿里，AI 授权出现了两次，方向相反：
+2026-06-16，Wiley 发布 [2026 财年（截至 2026-04-30）业绩](https://www.businesswire.com/news/home/20260616444615/en/)。同一份新闻稿里，AI 授权出现了两次，方向相反：
 
 > Research Publishing 增长 "largely driven by strong growth in gold open access and AI licensing."
 > Learning 分部四季度收入下降，"reflecting lower AI licensing revenue in Academic and Professional, macro headwinds, and retail channel softness."
@@ -36,7 +36,7 @@ key_numbers:
 一行收入同时是一个分部增长的原因和另一个分部下滑的原因。这意味着它既不是一笔整体的顺风，也不是整体的逆风，而是**按分部各自签约、各自到期**的东西。
 
 ### 核对 | 三个月后，金额出来了，是腰斩
-2026-09-03 的一季报（截至 2026-07-31）摘要里，Wiley 第一次把金额写清楚：
+2026-09-03 的[一季报（截至 2026-07-31）](https://newsroom.wiley.com/press-releases/press-release-details/2026/Wiley-Reports-First-Quarter-2027-Results-Q1-in-Line-With-Expectations-and-Full-Year-Outlook-Reaffirmed/default.aspx)摘要里，Wiley 第一次把金额写清楚：
 
 > "AI licensing revenue totaled $14 million for the quarter."
 > "offset by prior year AI licensing revenue of $29 million"
@@ -54,7 +54,7 @@ key_numbers:
 一次性的模型训练授权之外，开始提「订阅式知识流」——也就是把一次性收入改造成经常性收入的尝试。
 
 ### 核对 | 第二家只能给到线索
-Informa 的 2026 半年报（截至 2026-06-30，2026-07-30 发布）里，Taylor & Francis 这一块写的是：
+Informa 的 [2026 半年报](https://www.informa.com/globalassets/documents/investor-relations/2026/informa-half-year-results-2026-statement.pdf)（截至 2026-06-30，2026-07-30 发布）里，Taylor & Francis 这一块写的是：
 
 > "The value of our data and content is continuing to attract licensing interest"、"we are exploring a range of opportunities both with AI companies and other corporates"
 > "In H1 2025, Taylor & Francis secured a significant non-recurring data contract"
@@ -65,7 +65,7 @@ Informa 的 2026 半年报（截至 2026-06-30，2026-07-30 发布）里，Taylo
 > 更要紧的一点：**这份半年报从头到尾没有把那笔合同称作 AI 合同**。它用的词是 "non-recurring data contract"。所以把它当成「第二家 AI 授权收入回落」的证据，是我替它加的标签。这一层只能给线索，并写明为什么。
 
 ### 核对 | 唯一的全行业数字自带三重限定
-2026-09-21 有一个聚合页把十一家上市内容公司的相关科目放在一起。它的做法比我预想的规矩：
+2026-09-21 有[一个聚合页](https://talika.ai/signal/ai-data-licensing-revenue-public-companies-q2-2026)把十一家上市内容公司的相关科目放在一起。它的做法比我预想的规矩：
 
 - 它给的是**上限**不是估计：把每家公司里**可能**含 AI 或数据授权款项的最小科目相加，约 1.95 亿美元，并写明其中大部分是订阅、会员、新闻聚合分成等非 AI 收入。
 - 明确标为 AI 授权的只有 Wiley 那 1,370 万美元，占这个上限的 **7.0%**。
@@ -74,7 +74,7 @@ Informa 的 2026 半年报（截至 2026-06-30，2026-07-30 发布）里，Taylo
 > 所以「全行业的 AI 授权总额」这一层写**空白**，而不是引用 1.95 亿。理由不是这个页面不可靠——它恰恰把自己的口径写得很清楚——而是**结构性的**：除 Wiley 外没有一家公司单列这一行，其余公司的科目把 AI 授权和订阅、会员、音乐授权、数字资产管理混在一起，所以任何总额都只能是上限。要让这一层出现，需要的是更多公司单列这一行，不是更多的估算。
 
 ### 不采用 | 「全年 4,900 万美元」这个数不能和季度数并排
-聚合页把 Wiley 2026 财年的 AI 授权收入写成 4,910 万美元。而 Wiley 自己 06-16 的新闻稿里，那句话是：
+[聚合页](https://talika.ai/signal/ai-data-licensing-revenue-public-companies-q2-2026)把 Wiley 2026 财年的 AI 授权收入写成 4,910 万美元。而 Wiley 自己 [06-16 的新闻稿](https://www.businesswire.com/news/home/20260616444615/en/)里，那句话是：
 
 > "Delivered $49 million of AI revenue (+23%)"
 
@@ -129,27 +129,27 @@ cap: 实线是本轮能核到的，虚线是现行披露下还不存在的。
 
 | 数字 | 数值类型 | 谁说的 | 原文怎么写 | 条件 | 我们怎么用 |
 |---|---|---|---|---|---|
-| 1,400 万美元 | 流量（季度收入） | Wiley 一季报摘要 | "AI licensing revenue totaled $14 million for the quarter." | 截至 2026-07-31 的季度 | 采用 |
+| 1,400 万美元 | 流量（季度收入） | [Wiley 一季报摘要](https://newsroom.wiley.com/press-releases/press-release-details/2026/Wiley-Reports-First-Quarter-2027-Results-Q1-in-Line-With-Expectations-and-Full-Year-Outlook-Reaffirmed/default.aspx) | "AI licensing revenue totaled $14 million for the quarter." | 截至 2026-07-31 的季度 | 采用 |
 | 2,900 万美元 | 流量（上年同期） | 同上 | "offset by prior year AI licensing revenue of $29 million" | 上年同期 | 采用 |
 | 1,600 万 / 400 万 | 流量（分部） | 同上 | "($16 million vs. $4 million this quarter)" | Research Solutions | 采用 |
 | 800 万 / 500 万 | 流量（分部，上年） | 同上 | "in Academic and Professional ($8 million and $5 million, respectively)" | Learning | 采用 |
 | 16+8+5=29 | 我的核对 | — | — | 与摘要数一致 | 采用，作为内部一致性检验 |
-| 1,370 万 / −52.6% | 流量与同比 | 聚合页 | 精确到小数的版本（公司新闻稿写的是约数 14 与 29） | 2026-09-21 | 采用，但以公司原文的约数为准 |
+| 1,370 万 / −52.6% | 流量与同比 | [聚合页](https://talika.ai/signal/ai-data-licensing-revenue-public-companies-q2-2026) | 精确到小数的版本（公司新闻稿写的是约数 14 与 29） | 2026-09-21 | 采用，但以公司原文的约数为准 |
 | 4,910 万美元 | 流量（全年） | 聚合页称其为「AI 授权收入」 | **Wiley 自己写的是 "Delivered $49 million of AI revenue (+23%)"** | 2026 财年；口径本轮未从财报原件确认 | **不采用为 AI 授权口径**，只记为「公司自称的全年 AI 收入」 |
 | 1.95 亿美元 | 上限（十一家公司科目相加） | 聚合页 | 页面自己写明这是上限，大部分是非 AI 收入 | 2026 年年中季度为主 | 不作为规模采用，只用来说明 7.0% 这个比例 |
 | 7.0% | 比例 | 同上 | 明确标为 AI 授权的部分占该上限的比重 | 同上 | 采用 |
 | 约 39.5%（1,940 万） | **聚合页的估算** | 同上 | 称 Wiley 的这笔收入里有这一部分来自向其他出版商授权的内容、需付版税 | 该页自己标为估算 | 采用，并标明是估算与该页的利益关系 |
-| 5.1% / 6.8% | 增长率 | Informa 半年报 | 含与不含那笔非经常性数据合同 | H1 2026 | 采用，只作增长率，**不反推金额** |
+| 5.1% / 6.8% | 增长率 | [Informa 半年报](https://www.informa.com/globalassets/documents/investor-relations/2026/informa-half-year-results-2026-statement.pdf) | 含与不含那笔非经常性数据合同 | H1 2026 | 采用，只作增长率，**不反推金额** |
 | 「非经常性数据合同」 | 定性 | 同上 | "a significant non-recurring data contract"；"the absence of any new, non-recurring data contracts in the period" | **原文没有称之为 AI 合同** | 采用原词，不加 AI 标签 |
 
 ## 独立来源
 
 | 来源 | 方法 | 利益关系 | 日期 | 证明了什么 | 分量 |
 |---|---|---|---|---|---|
-| Wiley 一季报新闻稿（**原件**） | 定期报告口径，含上年同期比较 | **对自己不利**（写在摘要第一屏） | 2026-09-03 | 金额、同比、分部拆分 | 高 |
-| Wiley 2026 财年业绩新闻稿（**原件**） | 同上 | 当事方 | 2026-06-16 | 同一行收入在两个分部方向相反 | 高 |
-| Informa 半年报（**原件**） | 定期报告 | 当事方 | 2026-07-30 | 一笔非经常性数据合同的有无会改变增长率 | 中（没有金额，且未称其为 AI） |
-| 一个行业聚合页 | 把十一家公司的最小相关科目相加，自称上限 | **页尾推广自家授权服务** | 2026-09-21 | 除一家外无人单列；7.0% 这个比例 | 中（口径写得清楚，但有方向性利益，且其中九家的科目本轮我没有逐家核） |
+| [Wiley 一季报新闻稿](https://newsroom.wiley.com/press-releases/press-release-details/2026/Wiley-Reports-First-Quarter-2027-Results-Q1-in-Line-With-Expectations-and-Full-Year-Outlook-Reaffirmed/default.aspx)（**原件**） | 定期报告口径，含上年同期比较 | **对自己不利**（写在摘要第一屏） | 2026-09-03 | 金额、同比、分部拆分 | 高 |
+| [Wiley 2026 财年业绩新闻稿](https://www.businesswire.com/news/home/20260616444615/en/)（**原件**） | 同上 | 当事方 | 2026-06-16 | 同一行收入在两个分部方向相反 | 高 |
+| [Informa 半年报](https://www.informa.com/globalassets/documents/investor-relations/2026/informa-half-year-results-2026-statement.pdf)（**原件**） | 定期报告 | 当事方 | 2026-07-30 | 一笔非经常性数据合同的有无会改变增长率 | 中（没有金额，且未称其为 AI） |
+| [一个行业聚合页](https://talika.ai/signal/ai-data-licensing-revenue-public-companies-q2-2026) | 把十一家公司的最小相关科目相加，自称上限 | **页尾推广自家授权服务** | 2026-09-21 | 除一家外无人单列；7.0% 这个比例 | 中（口径写得清楚，但有方向性利益，且其中九家的科目本轮我没有逐家核） |
 
 缺口：Wiley 财报原件里 4,900 万的口径定义；Informa 那笔合同的金额与是否与 AI 有关；第二家单列 AI 授权收入的公司；作者与版权方实际分到多少（本轮只有聚合页的估算）。
 
@@ -192,9 +192,9 @@ cap: 实线是本轮能核到的，虚线是现行披露下还不存在的。
 - `scout`：找「一次性收入」的指纹，去搜 "prior year comparison" 这类会计短语，比搜行业名词更快。
 
 ## 用到的信息源
-- Wiley 的两份业绩新闻稿（原件）。
-- Informa 的 2026 半年报（原件）。
-- 一个行业聚合页（2026-09-21）。
+- Wiley 的两份业绩新闻稿（原件）：[2026 财年](https://www.businesswire.com/news/home/20260616444615/en/)、[2027 财年一季度](https://newsroom.wiley.com/press-releases/press-release-details/2026/Wiley-Reports-First-Quarter-2027-Results-Q1-in-Line-With-Expectations-and-Full-Year-Outlook-Reaffirmed/default.aspx)。
+- [Informa 的 2026 半年报](https://www.informa.com/globalassets/documents/investor-relations/2026/informa-half-year-results-2026-statement.pdf)（原件）。
+- [一个行业聚合页](https://talika.ai/signal/ai-data-licensing-revenue-public-companies-q2-2026)（2026-09-21）。
 
 ## 没用到的
 - Wiley 的 10-K／10-Q 原件。

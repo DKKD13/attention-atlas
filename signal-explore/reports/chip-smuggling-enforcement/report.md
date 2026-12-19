@@ -31,7 +31,7 @@ key_numbers:
 ## 判断路线
 
 ### 起点 | 一个数字被当成既成事实在传
-公开报道里反复出现的是「25 亿美元芯片走私案」。回到司法部 2026-12-08 的新闻稿，原文是：
+公开报道里反复出现的是「25 亿美元芯片走私案」。回到司法部 [2026-12-08 的新闻稿](https://www.justice.gov/opa/pr/three-defendants-charged-superseding-indictment-conspiring-divert-us-technology-china)，原文是：
 
 > 被告被指控把「over approximately $2.5 billion worth of the U.S. Manufacturer's servers integrating Nvidia GPUs」转运到中国。
 
@@ -43,7 +43,7 @@ key_numbers:
 **所以 25 亿是指控的货值，不是认定的事实。** 这一点本身不新鲜，新鲜的是：除了这个金额，整条线上几乎没有别的量。
 
 ### 核对 | 官方唯一的总量是人数，不是芯片数
-真正给出总量的是司法部与商务部 2026-11-17 的联合声明（11-18 更新）：
+真正给出总量的是司法部与商务部 [2026-11-17 的联合声明](https://www.justice.gov/opa/pr/joint-statement-department-commerce-and-department-justice-megaspeed-investigation)（11-18 更新）：
 
 > 本届政府下，「seventeen defendants across six separate investigations have been charged」；
 > 涉及「billions of dollars' worth of semiconductors」；
@@ -60,9 +60,9 @@ key_numbers:
 > 规模这一层写**空白**：不是证据不足，而是**起诉书的功能是指控行为，不是盘点库存**。检方要证明的是「明知而转运」，不需要也不会给出一个流出总量。
 
 ### 核对 | 被点名不等于被起诉
-那家新加坡公司在 12-08 的新闻稿里被描述为「a Singapore-based company that purports to provide legitimate cloud computing services」，并且「facilitates the diversion of export-controlled technology to China」。
+那家新加坡公司在 [12-08 的新闻稿](https://www.justice.gov/opa/pr/three-defendants-charged-superseding-indictment-conspiring-divert-us-technology-china)里被描述为「a Singapore-based company that purports to provide legitimate cloud computing services」，并且「facilitates the diversion of export-controlled technology to China」。
 
-但 11-17 的联合声明在讲完调查经过之后，用的措辞是两部门会就「any criminal conduct that may have occurred」采取行动——**截至该声明，没有宣布对这家公司本身提出任何指控**。12-08 的替代起诉书也只列了三名自然人被告。
+但 [11-17 的联合声明](https://www.justice.gov/opa/pr/joint-statement-department-commerce-and-department-justice-megaspeed-investigation)在讲完调查经过之后，用的措辞是两部门会就「any criminal conduct that may have occurred」采取行动——**截至该声明，没有宣布对这家公司本身提出任何指控**。12-08 的替代起诉书也只列了三名自然人被告。
 
 **所以「某公司被起诉」和「某公司在起诉书里被点名」是两回事**，而标题层面的报道经常把两者写成一件事。
 
@@ -97,7 +97,7 @@ cap: 第一道已经过了，后四道分别是「我没查」「结构上不会
 ```
 
 ### 共识 | 发布方自己说公开报道里有错，但没说哪一条
-11-17 那份联合声明开宗明义说它是为了回应「inaccurate information circulating in public reporting」——**但通篇没有指出哪一条不准确。**
+[11-17 那份联合声明](https://www.justice.gov/opa/pr/joint-statement-department-commerce-and-department-justice-megaspeed-investigation)开宗明义说它是为了回应「inaccurate information circulating in public reporting」——**但通篇没有指出哪一条不准确。**
 
 这是一个少见的情况：指认误读的是发布方自己，而它不肯具体化。按 consensus-gap 的规矩，我仍然需要打开被指认的材料才能指名；**本轮我没有打开任何一篇被指认的报道**（只在检索结果标题层面见到）。所以这条腿只到**线索**：有一个权威方声明存在误读，但误读的具体内容没有被任何一方说出来，我也没有自己去核。
 
@@ -136,10 +136,10 @@ cap: 四类记录里，只有第二类给了总量，而那个总量的单位是
 
 | 数字 | 数值类型 | 谁说的 | 原文怎么写 | 快照日 | 条件 | 我们怎么用 |
 |---|---|---|---|---|---|---|
-| 17 人 / 6 起 | 计数（被告人数 / 调查数） | 司法部与商务部联合声明（本轮开过原文） | 「seventeen defendants across six separate investigations have been charged」 | 2026-11-17（11-18 更新） | **起诉数不是定罪数**；范围是「本届政府下」 | 采用，作为官方唯一总量 |
+| 17 人 / 6 起 | 计数（被告人数 / 调查数） | [司法部与商务部联合声明（本轮开过原文）](https://www.justice.gov/opa/pr/joint-statement-department-commerce-and-department-justice-megaspeed-investigation) | 「seventeen defendants across six separate investigations have been charged」 | 2026-11-17（11-18 更新） | **起诉数不是定罪数**；范围是「本届政府下」 | 采用，作为官方唯一总量 |
 | 数十亿美元规模 | 金额（无分项） | 同上 | 「billions of dollars' worth of semiconductors」 | 同上 | 没有分项、没有说明是哪一种价 | 采用，只作量级 |
 | 十八倍 | 倍数（罚没） | 同上 | 「an eighteen-fold increase over the Biden administration」 | 同上 | **度量（金额还是件数）与分母（几年）都没给** | **不采用**，记进不定级 |
-| 约 25 亿美元 | 金额（**指控的**货值） | 司法部新闻稿（本轮开过原文） | 「over approximately $2.5 billion worth of the U.S. Manufacturer's servers integrating Nvidia GPUs to China」 | 2026-12-08 | 同篇写明「merely an accusation」 | 采用，严格标为指控 |
+| 约 25 亿美元 | 金额（**指控的**货值） | [司法部新闻稿（本轮开过原文）](https://www.justice.gov/opa/pr/three-defendants-charged-superseding-indictment-conspiring-divert-us-technology-china) | 「over approximately $2.5 billion worth of the U.S. Manufacturer's servers integrating Nvidia GPUs to China」 | 2026-12-08 | 同篇写明「merely an accusation」 | 采用，严格标为指控 |
 | 逾 1,000 台 | 计数（服务器，**单次被指控的下单**） | 同上 | 「place orders for over 1,000 servers with Nvidia GPUs」 | 同上 | 一次行为，不是总量 | 采用，并写明不是总量 |
 | 三项罪名 / 20 年 + 5 年 + 5 年 | 罪名与法定最高刑 | 同上 | 共谋违反《出口管制改革法》、共谋走私、共谋诈骗美国 | 同上 | 法定最高，不是预期刑期 | 采用 |
 | 2026 年 3 月 | 日期（前两名被告被起诉） | 同上 | 「previously charged in March 2026」 | 同上 | 月份口径 | 采用 |
@@ -150,8 +150,8 @@ cap: 四类记录里，只有第二类给了总量，而那个总量的单位是
 
 | 来源 | 方法 | 利益关系 | 日期 | 证明了什么 | 分量 |
 |---|---|---|---|---|---|
-| 司法部与商务部联合声明（本轮开过原文） | 一手，两部门联署 | 执法方；声明本身是为回应公开报道 | 2026-11-17 | 起诉总量、时间线、罚没倍数的说法 | 高（对「说了什么」），但它是当事方的自述 |
-| 司法部 12-08 新闻稿（本轮开过原文） | 一手 | 同上（**与上一行同源，都是司法部**） | 2026-12-08 | 被告、罪名、指控货值、对那家公司的描述 | 高，但同源 |
+| [司法部与商务部联合声明（本轮开过原文）](https://www.justice.gov/opa/pr/joint-statement-department-commerce-and-department-justice-megaspeed-investigation) | 一手，两部门联署 | 执法方；声明本身是为回应公开报道 | 2026-11-17 | 起诉总量、时间线、罚没倍数的说法 | 高（对「说了什么」），但它是当事方的自述 |
+| [司法部 12-08 新闻稿（本轮开过原文）](https://www.justice.gov/opa/pr/three-defendants-charged-superseding-indictment-conspiring-divert-us-technology-china) | 一手 | 同上（**与上一行同源，都是司法部**） | 2026-12-08 | 被告、罪名、指控货值、对那家公司的描述 | 高，但同源 |
 | 法院判决 | — | — | — | **本轮未检索** | 缺口，直接限制定罪层 |
 | 被告方材料 | — | — | — | **本轮未找到** | 缺口 |
 | 媒体报道 | 转述官方稿 | 媒体 | — | **只见标题，未开原页** | 不计入 |
@@ -206,7 +206,7 @@ cap: 四类记录里，只有第二类给了总量，而那个总量的单位是
 
 ## 用到的信息源
 
-- 一手：司法部与商务部 2026-11-17 联合声明；司法部 2026-12-08 替代起诉新闻稿。
+- 一手：[司法部与商务部 2026-11-17 联合声明](https://www.justice.gov/opa/pr/joint-statement-department-commerce-and-department-justice-megaspeed-investigation)；[司法部 2026-12-08 替代起诉新闻稿](https://www.justice.gov/opa/pr/three-defendants-charged-superseding-indictment-conspiring-divert-us-technology-china)。
 
 ## 没用到的
 

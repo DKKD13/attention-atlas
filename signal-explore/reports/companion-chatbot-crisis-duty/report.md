@@ -29,19 +29,19 @@ key_numbers:
 ## 判断路线
 
 ### 起点 | 一条写进法条的技术义务
-纽约州长 2025-11-05 致全部在该州运营陪伴类 AI 的公司的信里，义务写得很具体：
+纽约州长 2025-11-05 [致全部在该州运营陪伴类 AI 的公司的信](https://www.governor.ny.gov/sites/default/files/2025-11/Companion_AI_Letter.pdf)里，义务写得很具体：
 
 > "Effective November 5th, 2025, companies providing companion AI bots must:"
 > "AI bots must detect signs of suicidal ideation or self-harm and direct users to crisis service providers."
 > "Clearly and regularly notify users that they are not interacting with a human"
 > "conspicuous notifications at session start and periodic intervals of every three hours of continued companion use."
 
-纽约《一般商业法》第 47 章第 1701 条的条文开头是 "It shall be unlawful for any operator to operate for or provide an AI companion to a user unless such AI companion"——后面接的就是检测与转介协议，转介对象举的是 988 自杀与行为健康援助热线和危机短信热线。
+纽约[《一般商业法》第 47 章第 1701 条](https://newyork.public.law/laws/n.y._general_business_law_section_1701)的条文开头是 "It shall be unlawful for any operator to operate for or provide an AI companion to a user unless such AI companion"——后面接的就是检测与转介协议，转介对象举的是 988 自杀与行为健康援助热线和危机短信热线。
 
 > 法条的立法年份、章节号与它属于哪一部法案，本轮我没有从州参议院的原始法案文本取到，只核到法典条文本身。补证路线写在接下来看什么里。
 
 ### 核对 | 加州那一部把「要报什么」也写进去了
-加州 2025 年第 677 章（州长 2025-10-13 批准并同日备案）是两部里更完整的一部：
+[加州 2025 年第 677 章](https://legiscan.com/CA/text/SB243/2025)（州长 2025-10-13 批准并同日备案）是两部里更完整的一部：
 
 - 定义（22601）把「仅用于客服、运营、生产力或技术支持」的机器人、游戏内只能回答游戏相关内容的机器人、以及不维持跨次关系的语音助手排除在外。
 - 安全协议（22602(b)）：要维持防止生成自杀意念、自杀或自残内容的协议，协议细节须公开在运营者网站上。
@@ -57,7 +57,7 @@ key_numbers:
 > 按 independent-count 的规矩，**采纳不是复现**。所以这一层判为**不成立**：这是条文扩散，不是两次独立测量。也因此，这一题的**信号日未定**——两州的日期都不能当第二次独立测量。要定信号日，得换观测对象：第一份由监管机构公布的转介次数统计，或者一次把运营者协议与实际行为做对照的第三方检验。
 
 ### 核对 | 现有唯一的量化，发布方自己给了一长串限定
-2025-10-27 有一家公司公布了自己的初步分析。它给的是百分比，而且用户口径和消息口径分开：
+2025-10-27 有[一家公司公布了自己的初步分析](https://openai.com/index/strengthening-chatgpt-responses-in-sensitive-conversations/)。它给的是百分比，而且用户口径和消息口径分开：
 
 > 自杀与自伤："around 0.15% of users active in a given week have conversations that include explicit indicators"，消息口径 0.05%
 > 心理健康紧急情况："around 0.07% of users active in a given week and 0.01% of messages indicate possible signs"
@@ -68,7 +68,7 @@ key_numbers:
 > 一家公司主动公布自家产品上出现自杀相关对话的比例，是对自己不利的数字，分量不低。但它自己写明不可比，所以这一层只能给**线索**：有一个数，但它不能用来看趋势。
 
 ### 找共识 | 这条腿这次成立，但只成立到转述层
-同一天有媒体把这个百分比变成了人数：
+同一天有[媒体把这个百分比变成了人数](https://techcrunch.com/2025/10/27/openai-says-over-a-million-people-talk-to-chatgpt-about-suicide-weekly)：
 
 > "Given that ChatGPT has more than 800 million weekly active users, that translates to more than a million people a week."
 
@@ -122,13 +122,13 @@ cap: 数值按万分之一为单位画，便于比较量级。分母两两不同
 | 每三小时 | 条文数值 | 两州法条 | 纽约："periodic intervals of every three hours of continued companion use."；加州 22602(c)：默认至少每三小时 | 加州那一条只对明知是未成年人的用户 | 采用，并作为「扩散而非独立」的证据 |
 | 2027-07-01 | 起始日 | 加州 22603 | 运营者每年报告的起始 | 办公室公布数据的日期条文未写 | 采用 |
 | 1,000 美元 | 法定赔偿 | 加州 22605 | 每次违规，与实际损害取高者 | 需 injury in fact | 采用 |
-| 第 677 章 / 2025-10-13 | 章号与日期 | 加州法案页 | Chapter 677, Statutes of 2025；州长同日批准并备案 | — | 采用 |
-| 2025-11-05 | 生效日 | 纽约州长信 | "Effective November 5th, 2025" | 立法年份与章节号本轮未取到 | 采用生效日，不写章节号 |
-| 0.15% / 0.05% | 比例（用户 / 消息） | 公司自己的页面 | "around 0.15% of users active in a given week have conversations that include explicit indicators" | **自称初步估计**；"These may change materially"；"future measurements may not be directly comparable to past ones" | 采用，写明两个分母，不用来看趋势 |
+| 第 677 章 / 2025-10-13 | 章号与日期 | [加州法案页](https://legiscan.com/CA/text/SB243/2025) | Chapter 677, Statutes of 2025；州长同日批准并备案 | — | 采用 |
+| 2025-11-05 | 生效日 | [纽约州长信](https://www.governor.ny.gov/sites/default/files/2025-11/Companion_AI_Letter.pdf) | "Effective November 5th, 2025" | 立法年份与章节号本轮未取到 | 采用生效日，不写章节号 |
+| 0.15% / 0.05% | 比例（用户 / 消息） | [公司自己的页面](https://openai.com/index/strengthening-chatgpt-responses-in-sensitive-conversations/) | "around 0.15% of users active in a given week have conversations that include explicit indicators" | **自称初步估计**；"These may change materially"；"future measurements may not be directly comparable to past ones" | 采用，写明两个分母，不用来看趋势 |
 | 0.07% / 0.01% | 比例 | 同上 | 心理健康紧急情况迹象 | 类别之间有重叠 | 采用，不与上一行相加 |
 | 71–77% | 一致性 | 同上 | 专家之间的 "inter-rater agreement" | — | 采用，说明连判定本身都有分歧 |
 | 65–80% | 降幅 | 同上 | 不合期望回答的减少 | 相对 8 月 15 日那一版 GPT-5，且离线样本为刻意挑选的难例 | 采用，但写明基线与样本偏差 |
-| 8 亿以上周活跃用户 | 分母 | **转述方自己加的** | "Given that ChatGPT has more than 800 million weekly active users" | 该报道未给出处或链接 | **不采用** |
+| 8 亿以上周活跃用户 | 分母 | [**转述方自己加的**](https://techcrunch.com/2025/10/27/openai-says-over-a-million-people-talk-to-chatgpt-about-suicide-weekly) | "Given that ChatGPT has more than 800 million weekly active users" | 该报道未给出处或链接 | **不采用** |
 | 每周一百多万人 | **转述方的换算** | 同上 | "that translates to more than a million people a week." | 未标成换算，标题归给了发布方 | **不采用**，只作为共识腿的指名对象 |
 | 数十万人每周 | 发布方自己的绝对数说法 | 公司页面 | "the company estimates these issues affect hundreds of thousands of people every week" | 针对的是另一类对话 | 采用，用来对照上一行 |
 
@@ -136,10 +136,10 @@ cap: 数值按万分之一为单位画，便于比较量级。分母两两不同
 
 | 来源 | 方法 | 利益关系 | 日期 | 证明了什么 | 分量 |
 |---|---|---|---|---|---|
-| 加州法案文本（**原件**） | 立法文本 | 立法机关 | 2025-10-13 | 定义、义务、报告、诉权 | 高 |
-| 纽约法典条文与州长信（**原件**） | 法典与行政通知 | 州政府 | 2025-11-05 | 生效日与义务内容 | 高（但与加州那部**不构成互相独立**） |
-| 公司自己的页面（**原件**） | 自家产品流量上的初步分析 | **对自己不利，但口径由自己定义** | 2025-10-27 | 目前唯一的量化 | 中（自称初步、自称不可比） |
-| 一篇同日报道 | 把百分比乘上自己加的分母 | 媒体 | 2025-10-27 | 一处可指名的转述错误 | 低（只作为共识腿的对象） |
+| [加州法案文本](https://legiscan.com/CA/text/SB243/2025)（**原件**） | 立法文本 | 立法机关 | 2025-10-13 | 定义、义务、报告、诉权 | 高 |
+| [纽约法典条文](https://newyork.public.law/laws/n.y._general_business_law_section_1701)与[州长信](https://www.governor.ny.gov/sites/default/files/2025-11/Companion_AI_Letter.pdf)（**原件**） | 法典与行政通知 | 州政府 | 2025-11-05 | 生效日与义务内容 | 高（但与加州那部**不构成互相独立**） |
+| [公司自己的页面](https://openai.com/index/strengthening-chatgpt-responses-in-sensitive-conversations/)（**原件**） | 自家产品流量上的初步分析 | **对自己不利，但口径由自己定义** | 2025-10-27 | 目前唯一的量化 | 中（自称初步、自称不可比） |
+| [一篇同日报道](https://techcrunch.com/2025/10/27/openai-says-over-a-million-people-talk-to-chatgpt-about-suicide-weekly) | 把百分比乘上自己加的分母 | 媒体 | 2025-10-27 | 一处可指名的转述错误 | 低（只作为共识腿的对象） |
 
 缺口：纽约那部法的立法年份与章节号；加州自杀预防办公室公布报告数据的具体日期与格式；任何把运营者协议与实际行为做对照的第三方检验；两州之外是否还有同类法条。
 
@@ -183,9 +183,9 @@ cap: 数值按万分之一为单位画，便于比较量级。分母两两不同
 - `trace-back`：引一个比例时，连它的分母定义一起抄；同一份材料里用户口径和消息口径常常并列，而且数值很接近，极易串用。
 
 ## 用到的信息源
-- 加州法案文本页面、纽约法典条文页面与州长致运营者的信（原件）。
-- 一家公司 2025-10-27 的公开页面（原件）。
-- 同日的一篇媒体报道（作为共识腿的指名对象）。
+- [加州法案文本页面](https://legiscan.com/CA/text/SB243/2025)、[纽约法典条文页面](https://newyork.public.law/laws/n.y._general_business_law_section_1701)与[州长致运营者的信](https://www.governor.ny.gov/sites/default/files/2025-11/Companion_AI_Letter.pdf)（原件）。
+- [一家公司 2025-10-27 的公开页面](https://openai.com/index/strengthening-chatgpt-responses-in-sensitive-conversations/)（原件）。
+- [同日的一篇媒体报道](https://techcrunch.com/2025/10/27/openai-says-over-a-million-people-talk-to-chatgpt-about-suicide-weekly)（作为共识腿的指名对象）。
 
 ## 没用到的
 - 纽约那部法的原始法案文本与立法记录。

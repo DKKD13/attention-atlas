@@ -30,14 +30,14 @@ key_numbers:
 ## 判断路线
 
 ### 起点 | 一个确凿的数，和一个它答不了的问题
-「数据中心耗水」的争论里，最常被拿来收尾的是一个全国占比：**不足 1%**。这个数站得住：国家实验室 2024 年 12 月那份报告给出 2023 年全美数据中心直接耗水 **660 亿升**（原件的单位就是升，流传的 174 亿加仑是换算），智库再用联邦地质调查局的全国消耗性用水评估作分母，算出「less than 1 percent of total U.S. water consumption」。
+「数据中心耗水」的争论里，最常被拿来收尾的是一个全国占比：**不足 1%**。这个数站得住：国家实验室 [2024 年 12 月那份报告](https://climate.mit.edu/sites/default/files/2025-02/lbnl-2024-united-states-data-center-energy-usage-report.pdf)给出 2023 年全美数据中心直接耗水 **660 亿升**（原件的单位就是升，流传的 174 亿加仑是换算），[智库](https://www2.itif.org/2026-data-centers-water.pdf)再用联邦地质调查局的全国消耗性用水评估作分母，算出「less than 1 percent of total U.S. water consumption」。
 
 但一个全国年总量，回答不了任何一个本地问题：某个县的供水厂能不能扛住、夏天最热那几天够不够、管网要不要扩。这一题查的就是**另一套口径什么时候开始被用，以及谁为它付钱**。
 
 ### 核对一 | 原件自己说这是模拟值
 先把第一个数的性质写清楚。那份报告第 4 节定义的 WUE（site）是**每千瓦时多少升、按模型算出来的，不是实测**；报告自己对模拟值的限定是这些系统「are commissioned and operate as designed」。所以 660 亿升是一个自下而上的推算，不是水表读数。
 
-智库 2026 年 7 月那份报告把这件事说得更直白：
+智库 [2026 年 7 月那份报告](https://www2.itif.org/2026-data-centers-water.pdf)把这件事说得更直白：
 
 > 「There is no accurate national data on water consumption by data centers.」
 
@@ -52,7 +52,7 @@ key_numbers:
 **这两个数不能相减也不能互相否定**：前者是存量电力对应的全部间接用水，后者是按新增电量算的增量。把它们并排当成「同一件事的两个估计」，就会得出「差五十倍、所以谁都不可信」这种假结论。同一份报告还给了区域差：从太平洋西北地区约 **2.1 加仑/千瓦时**到光伏为主的加州约 **0.13**，差十六倍——这说明「间接用水」这个词本身在不同电网下不是同一个量。
 
 ### 升级 | 口径换成峰值容量
-2026-03-03 的一篇论文（Han、Li、Wierman、Ren，加州大学河滨分校 / 罗彻斯特理工 / 加州理工）把问题从「一年用多少」换成「要建多大的能力」：
+2026-03-03 的[一篇论文](https://arxiv.org/abs/2603.02705)（Han、Li、Wierman、Ren，加州大学河滨分校 / 罗彻斯特理工 / 加州理工）把问题从「一年用多少」换成「要建多大的能力」：
 
 - 若 2024 年的用水强度不变，到 2030 年美国数据中心需要新增 **697–1,451 MGD**（百万加仑/日）的供水能力；用水强度每年降 10% 的乐观情形下降到 **227–604 MGD**；
 - 对应的基建估值「on the order of $10 billion」，高增长情形最高 **580 亿美元**（按 17 个公共供水工程算出的每 MGD 1,000 万到 4,000 万美元）；
@@ -68,13 +68,13 @@ key_numbers:
 ### 代价 | 两个州今年先后把钱锁回项目方
 这一题最硬的证据不在论文里，在法律里。
 
-**佛罗里达 SB 484（2026 年第 65 章，2026-05-07 签署并存档，2026-07-01 生效）**：
+**[佛罗里达 SB 484（2026 年第 65 章](https://laws.flrules.org/files/Ch_2026-065.pdf)，2026-05-07 签署并存档，2026-07-01 生效）**：
 - 日均取水达 **10 万加仑**以上的申请必须列出全部水源与损耗，并提交节水计划，该计划「at a minimum」须「incorporates recycling cooling water before discharge or disposal」；
 - 「may not approve a permit application made under this part by a largescale data center without a hearing」——**大型数据中心的取水许可一律要开听证会**；
 - 条件满足时「shall require the use of reclaimed water」，是强制不是鼓励；
 - 政府问责机构须在 **2027-07-01 前**提交一份独立研究，报送州长与两院议长。
 
-**加州 AB 2469（2026 年第 436 章，2026-09-21 签署并存档）**：
+**[加州 AB 2469（2026 年第 436 章](https://calmatters.digitaldemocracy.org/bills/b-30233)，2026-09-21 签署并存档）**：
 - 触发条件写的就是峰值——新建，或者「an expansion that increases its maximum peak water use」；
 - 申请方须向地方政府提交供水评估、用水预测与节水措施，**2028-01-01 起**另须提交枯水年的缺水预案；
 - **「the applicant must take on the full cost of any required water conveyance, treatment, storage, or distribution upgrades」**，额度由供水方定；
@@ -123,27 +123,27 @@ cap: 前三套都有人给过数，第四套没有。两部新法要求申请方
 
 | 数字 | 数值类型 | 谁说的 | 原文怎么写 | 快照日 | 条件 | 我们怎么用 |
 |---|---|---|---|---|---|---|
-| 660 亿升 | 流量（年耗水） | 国家实验室报告（本轮取到这一页） | 「By 2023, hyperscale and colocation account for 84% of the 66-billion-liter total.」 | 2024 年 12 月 | **WUE 是模拟值不是实测**；直接用水 | 采用，并写明单位是升、174 亿加仑是换算 |
-| 不足 1% | 比例 | 智库报告 | 「less than 1 percent of total U.S. water consumption」 | 2026 年 7 月 | 分母是联邦地质调查局的全国消耗性用水评估（覆盖约 90% 的全国取水） | 采用，并写明它回答不了本地问题 |
+| 660 亿升 | 流量（年耗水） | [国家实验室报告（本轮取到这一页）](https://climate.mit.edu/sites/default/files/2025-02/lbnl-2024-united-states-data-center-energy-usage-report.pdf) | 「By 2023, hyperscale and colocation account for 84% of the 66-billion-liter total.」 | 2024 年 12 月 | **WUE 是模拟值不是实测**；直接用水 | 采用，并写明单位是升、174 亿加仑是换算 |
+| 不足 1% | 比例 | [智库报告](https://www2.itif.org/2026-data-centers-water.pdf) | 「less than 1 percent of total U.S. water consumption」 | 2026 年 7 月 | 分母是联邦地质调查局的全国消耗性用水评估（覆盖约 90% 的全国取水） | 采用，并写明它回答不了本地问题 |
 | 2,110 亿加仑 | 流量（间接用水） | 国家实验室，**经智库转述** | 约为直接用水的 12 倍 | 同上 | **本轮未取到原件这一页** | 采用但标「未独立核实」 |
 | 约 40 亿加仑 | 流量（增量间接用水） | 智库报告 | 0.47 加仑/千瓦时 → 每新增 1 GWh 约 47.4 万加仑 | 同上 | **按新增电量算，与上一行不是同一个问题** | 采用，并明说两行不可比 |
 | 2.1 vs 0.13 | 强度（加仑/千瓦时） | 同上 | 太平洋西北地区对光伏为主的加州 | 同上 | 区域差十六倍 | 采用 |
-| 697–1,451 MGD | 容量（新增供水能力） | arXiv 2603.02705 | 2024 年强度不变、到 2030 年 | 2026-03-03 | 基准情形；乐观情形 227–604 | 采用 |
+| 697–1,451 MGD | 容量（新增供水能力） | [arXiv 2603.02705](https://arxiv.org/abs/2603.02705) | 2024 年强度不变、到 2030 年 | 2026-03-03 | 基准情形；乐观情形 227–604 | 采用 |
 | 3 到 10 / 4.5 | 系数（峰值） | 同上 | 规划时「conservatively adopt an average peaking factor of 4.5」 | 同上 | 运营商「rarely disclose their peak water requirements」，样本少 | 采用，标明样本限制 |
 | 0.6–1.1% / 4–7% | 比例 | 同上 | 到 2030 年占公共供水取水量 / 消耗性用水 | 同上 | 全国口径 | 采用，与「不足 1%」方向一致 |
 | 100 亿 / 580 亿美元 | 估值 | 同上 | 每 MGD 1,000 万到 4,000 万美元，取自 17 个公共供水工程 | 同上 | 作者自写「should not be interpreted as the actual financial obligations」 | 采用，标明不是实际义务 |
-| 10 万加仑/日 | 门槛 | 佛州第 2026-65 章（本轮开过原文） | 「an allocation of at least an average daily flow of 100,000 gallons of water per day」 | 2026-05-07 | 法条门槛，不是用量 | 采用 |
+| 10 万加仑/日 | 门槛 | [佛州第 2026-65 章（本轮开过原文）](https://laws.flrules.org/files/Ch_2026-065.pdf) | 「an allocation of at least an average daily flow of 100,000 gallons of water per day」 | 2026-05-07 | 法条门槛，不是用量 | 采用 |
 | 约 100 部法案 / 39 个州 | 计数 | 一家行业刊物 | — | — | **本轮未核** | 不采用 |
 
 ## 独立来源
 
 | 来源 | 方法 | 利益关系 | 日期 | 证明了什么 | 分量 |
 |---|---|---|---|---|---|
-| 佛州第 2026-65 章（本轮开过原文） | 一手法条 | — | 2026-05-07 签署 | 强制听证、强制再生水、10 万加仑门槛、2027-07-01 独立研究 | 高 |
-| 加州第 436 章 / AB 2469（经立法追踪页） | 一手法条，**本轮读的是追踪页不是法条全文** | — | 2026-09-21 签署 | 按最大峰值用水触发、扩容成本全额由申请方承担 | 中高（条文原句未逐字核） |
-| arXiv 2603.02705（本轮开过 PDF 正文） | 厂商披露的用水强度 + 公开记录的峰值系数 | 学术，无商业方向 | 2026-03-03 | 峰值容量这套口径 | 中（只有一家，峰值样本稀少） |
-| 国家实验室报告（本轮取到水那一节） | 自下而上的 WUE 模拟 | 政府实验室 | 2024 年 12 月 | 全国年耗水量级 | 高（但自述是模拟值） |
-| 智库报告（本轮开过 PDF） | 综述 + 用联邦统计重算 | 产业政策倾向明显（标题即「问题是可解的」） | 2026 年 7 月 | 「没有准确的全国数据」这句自述 | 中（方向性利益存在，但这句对它自己的论点不利） |
+| [佛州第 2026-65 章（本轮开过原文）](https://laws.flrules.org/files/Ch_2026-065.pdf) | 一手法条 | — | 2026-05-07 签署 | 强制听证、强制再生水、10 万加仑门槛、2027-07-01 独立研究 | 高 |
+| [加州第 436 章 / AB 2469（经立法追踪页）](https://calmatters.digitaldemocracy.org/bills/b-30233) | 一手法条，**本轮读的是追踪页不是法条全文** | — | 2026-09-21 签署 | 按最大峰值用水触发、扩容成本全额由申请方承担 | 中高（条文原句未逐字核） |
+| [arXiv 2603.02705（本轮开过 PDF 正文）](https://arxiv.org/abs/2603.02705) | 厂商披露的用水强度 + 公开记录的峰值系数 | 学术，无商业方向 | 2026-03-03 | 峰值容量这套口径 | 中（只有一家，峰值样本稀少） |
+| [国家实验室报告（本轮取到水那一节）](https://climate.mit.edu/sites/default/files/2025-02/lbnl-2024-united-states-data-center-energy-usage-report.pdf) | 自下而上的 WUE 模拟 | 政府实验室 | 2024 年 12 月 | 全国年耗水量级 | 高（但自述是模拟值） |
+| [智库报告（本轮开过 PDF）](https://www2.itif.org/2026-data-centers-water.pdf) | 综述 + 用联邦统计重算 | 产业政策倾向明显（标题即「问题是可解的」） | 2026 年 7 月 | 「没有准确的全国数据」这句自述 | 中（方向性利益存在，但这句对它自己的论点不利） |
 
 缺口：加州法条全文的逐字核对；国家实验室报告间接用水那一页；任何一个供水系统按时段公布的数据中心用水实测。
 
@@ -191,10 +191,10 @@ cap: 前三套都有人给过数，第四套没有。两部新法要求申请方
 
 ## 用到的信息源
 
-- 法条一手：佛州 2026 年第 65 章；加州第 436 章（经立法追踪页）。
-- 学术：arXiv 2603.02705。
-- 政府实验室：2024 年美国数据中心能耗报告的水那一节。
-- 智库：2026 年 7 月那份数据中心与水的报告。
+- 法条一手：[佛州 2026 年第 65 章](https://laws.flrules.org/files/Ch_2026-065.pdf)；[加州第 436 章（经立法追踪页）](https://calmatters.digitaldemocracy.org/bills/b-30233)。
+- 学术：[arXiv 2603.02705](https://arxiv.org/abs/2603.02705)。
+- 政府实验室：[2024 年美国数据中心能耗报告](https://climate.mit.edu/sites/default/files/2025-02/lbnl-2024-united-states-data-center-energy-usage-report.pdf)的水那一节。
+- 智库：[2026 年 7 月那份数据中心与水的报告](https://www2.itif.org/2026-data-centers-water.pdf)。
 
 ## 没用到的
 
