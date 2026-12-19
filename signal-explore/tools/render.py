@@ -44,6 +44,7 @@ p{margin:0 0 14px}
 .tiers{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 4px}
 .tier{display:inline-block;font-size:14px;font-weight:600;padding:2px 10px;border:1.5px solid var(--red);color:var(--red)}
 .tier.l1{border-color:var(--mute);color:var(--mute)}
+.tier.l0{border-color:var(--rule);color:var(--mute);font-weight:400;border-style:dashed}
 .tier.l3{background:var(--red);color:#fff}
 .meta{font-size:14px;color:var(--mute);margin-top:8px}
 nav.scroll{display:flex;gap:18px;white-space:nowrap;overflow-x:auto;padding:12px max(5vw,16px);border-bottom:1px solid var(--rule);font-size:15px;background:var(--bg)}
@@ -127,7 +128,7 @@ DOWN = {"降级", "压住层级", "分开层级"}
 FIX = {"修正", "往回追", "核对", "找共识"}
 END = {"结论"}
 
-LEVEL_CLASS = {"线索": "l1", "信号": "l2", "确认": "l3"}
+LEVEL_CLASS = {"线索": "l1", "信号": "l2", "确认": "l3", "不成立": "l0", "空白": "l0", "未证实": "l0", "不定级": "l0", "另记": "l0"}
 
 
 def parse(path):
@@ -295,7 +296,11 @@ def timeline(meta):
         sig = " sig" if k == "sig" else ""
         if lane is not None:
             lanes[lane].append(iv)
-            h.append(f'<span class="lab{r}{sig}" style="left:{px:.1f}%;top:{tops[lane]}px">{E(lab)}</span>')
+            # 右对齐的标签把左边界推出画面时，钉回 0：宁可标签和它的点错开，也不要被裁掉
+            lx = px
+            if r and px - w < 0:
+                lx = min(100.0, w)
+            h.append(f'<span class="lab{r}{sig}" style="left:{lx:.1f}%;top:{tops[lane]}px">{E(lab)}</span>')
     for p in ordered:
         k = p.get("kind", "ev")
         lab = f'{d(p["date"]).strftime("%m-%d")} {p.get("label", "")}'
@@ -393,7 +398,7 @@ def index_page(reports):
 <span class="tab">信息探索报告</span>
 <h1>信号判断路线，一题一份</h1>
 <p class="lede">每份报告只讲一个正在发生的变化，按判断的真实顺序写：先看到哪条材料，去核对了什么，哪一步升级或降级，最后为什么定这个层级。世界层、投资层分开定级，价格单独记。</p>
-<p class="small">共 {len(reports)} 份。层级：线索（一条腿站稳或只有一家）/ 信号（三条腿都有证据，至少两个独立来源）/ 确认（第二家独立证实或已成公开事实）。信号日 = 第二个独立方用自己的方法测出的那天。</p>
+<p class="small">共 {len(reports)} 份。层级：线索（一条腿站稳或只有一家）/ 信号（三条腿都有证据，至少两个独立来源）/ 确认（第二家独立证实或已成公开事实）。另有三种收尾：不成立（这条腿拿不出被误读的原句）/ 空白（这件事确定还没有发生，比如零判例、零复现）/ 不定级。信号日 = 第二个独立方用自己的方法测出的那天。</p>
 </div></header>
 <section class="band"><div class="wrap"><div class="cards">{''.join(cards)}</div></div></section>
 <section class="band sec"><div class="wrap cols"><div><h2>每一份是怎么做出来的</h2>{flow}
