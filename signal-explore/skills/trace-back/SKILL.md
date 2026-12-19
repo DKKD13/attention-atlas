@@ -87,3 +87,6 @@ china-compute-occupancy 终审那一轮：3.33% 在华升股份问询回复的�
 
 ### 费率与合同条款要从费率表／命令原文读，不从裁决报道读
 large-load-tariffs 终审那一轮：我从报道里读来的「按订购容量至少 85% 付费、最长 12 年」，三处都不准。费率表原文是 "85% of the customer's highest previously established monthly billing demand during the past 11 months"，再以合同容量的 85% 封顶，而且是**需量（千瓦）不是电量**；年限是 "The initial term of the contract will equal the load ramp period (no greater than four years) plus eight years."，四年爬坡对应十二年总期，我却又加了四年；还有报道完全没有的一条——"the contract term will begin on the actual date of energization."。另一州的最低收费也不是一个数，而是配电 85%／输电 85%／发电 60% 三档。做法：条款类事实的优先顺序固定为**费率表／命令原文 > 监管机构公告 > 本地报道**；报道几乎必然把分档压成一个百分比、把年限相加、丢掉起算日。
+
+### 页面上的「数据不足」是渲染状态，不是数据事实
+同一题：我把一张图上的 "Not enough data" 当成了「这个库没有汇总金额」。同页其实写明图反映的是**当前筛选条件命中的记录**，我取到的那份快照命中为 0——同一页「案件随时间分布」那张图也写着同样的字，而那显然不可能真的无数据；作者的问答页还写着可以按金钱与执业处罚筛选。做法：图表里的占位文字（数据不足、暂无数据、无结果）一律当成渲染状态，不作为数据存在与否的证据；要么取到数据层或 CSV 自己数，要么把这一层写成**未检验**，并说明取不到的原因。
