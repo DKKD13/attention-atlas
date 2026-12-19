@@ -603,6 +603,7 @@ button.as-cite:hover { border-color: var(--ink); color: var(--ink); }
 .prog-axis { position: sticky; top: -12px; z-index: 2; padding: 4px 0 8px; border-bottom: 1px solid var(--rule); background: var(--paper); font-size: 12px; color: var(--graphite); }
 .prog-axis .pt { height: 20px; container: track / inline-size; }
 @container track (max-width: 379px) { .tk.yr, .tk.pen { display: none; } }  /* 轨道短了就放不下年份和倒数第二格 */
+@container track (max-width: 239px) { .tk:not(.end):not(.old) { display: none; } }  /* 面板那么窄的时候，只留「更早」和最后一格 */
 .pt { position: relative; height: 22px; background: linear-gradient(to right, transparent 0 6%, var(--rule) 6% calc(6% + 1px), transparent 0 58%, var(--rule) 58% calc(58% + 1px), transparent 0); }
 .prog-rows .pt::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; border-top: 1px dashed var(--rule); }
 .tk { position: absolute; top: 0; transform: translateX(-50%); white-space: nowrap; }
