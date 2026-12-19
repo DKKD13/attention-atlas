@@ -1,272 +1,218 @@
 ---
 slug: ai-cited-job-cuts
-title: 「AI 成了裁员第一理由」数的是公告里的措辞
+title: 「AI 裁员 142,393」是宣布削减的岗位数：公告口径站得住，「法定口径为零」那条主叙事要撤
 asof: 2026-12-19
 author: Claude
-reviewer: 未复核
-one_line: 2026 年 11 月前，美国有 142,393 个被归到「人工智能」名下的裁员公告，这个计数本身是真的，但它测的是公司在公告里说了什么，不是有多少人真的离职。同期唯一一套法定披露——纽约 WARN 表格上的技术/自动化勾选项——第一年 160 多家公司无一勾选。公司自述口径的归因是空白层，加州 SB 951 自 2027-01-01 起把它变成强制项，所以这个空白有到期日。
+reviewer: Codex（12 条，退回重做）→ Claude 终审
+one_line: Challenger 的 142,393 是 2026 年前 11 个月被归入「人工智能」理由的宣布削减岗位数，不是公告份数，也不是离职人数。初稿拿它对照纽约 WARN 勾选项的「0」，并推出「零是制度必然、加州 SB 951 是第一个强制口径、空白有到期日」。这条主叙事撤回：纽约的零只是第一年的历史快照，复核在当前公开记录里指出了反例；四步推理每一步都接不上；康涅狄格 Public Act 26-15 的披露要求 2026-10-01 已生效，比加州早。年初至今排名也说错了：7 月底 AI 是第一。
 levels:
-  - {layer: 公告口径层（用 AI 当理由的公告在增多）, level: 确认}
-  - {layer: 公司自述归因层（公司自己把裁员归给 AI）, level: 空白}
-  - {layer: 就业数据层（薪资微观数据里能不能看到）, level: 信号}
-  - {layer: 投资层, level: 线索}
-  - {layer: 价格层, level: 另记}
+  - {layer: 公告口径层（被归入 AI 理由的宣布削减岗位数在增加）, level: 确认}
+  - {layer: 年初至今排名：7 月底第一、11 月底第二, level: 确认}
+  - {layer: 纽约勾选项第一年为零（历史快照）, level: 确认}
+  - {layer: 纽约当前记录仍为零, level: 不成立}
+  - {layer: 「法条没改，所以零是制度必然」, level: 不成立}
+  - {layer: 「加州 SB 951 是首个强制披露」, level: 不成立}
+  - {layer: 公司签字的 AI 归因（康涅狄格自 2026-10-01、加州自 2027-01-01）, level: 待检验}
+  - {layer: 就业数据层（年轻高暴露群体的就业缺口）, level: 信号}
+  - {layer: 共识差距这条腿, level: 不成立}
+  - {layer: 投资层, level: 不定级}
 window: 6 到 12 个月
-signal_day: 2026-08-12
+signal_day: 未定
 timeline:
-  - {date: 2023-01-01, label: "Challenger 开始把「人工智能」列为单独的裁员理由", kind: start, url: "https://www.challengergray.com/wp-content/uploads/2026/11/Challenger-Report-October-2026.pdf"}
-  - {date: 2025-03-01, label: "纽约在 WARN 表格上加技术与自动化勾选项", kind: ev, url: "https://www.hunton.com/hunton-employment-labor-perspectives/new-york-warn-act-no-ai-related-layoffs-reported-in-first-year-of-adding-ai-related-disclosure-to-the-system"}
-  - {date: 2026-05-18, label: "第一年结果公布：160 多家公司无一勾选", kind: ev, url: "https://natlawreview.com/article/new-york-warn-act-no-ai-related-layoffs-reported-first-year-adding-ai-related"}
-  - {date: 2026-08-12, label: "斯坦福用 ADP 薪资微观数据测出年轻高暴露群体的缺口", kind: sig, url: "https://digitaleconomy.stanford.edu/app/uploads/2026/08/Canaries_August2026.pdf"}
-  - {date: 2026-09-30, label: "加州签署 SB 951，强制披露 AI 与自动化导致的大规模裁员", kind: ok, url: "https://natlawreview.com/article/california-amends-calwarn-act-require-ai-and-automation-disclosures-layoff-notices"}
-  - {date: 2026-11-19, label: "宝洁投资者日：到 2030 年减 20% 到 30% 的供应链用工", kind: ev, url: "https://www.supplychaindive.com/news/procter-gamble-plans-supply-chain-workforce-cuts-as-automation-expands/875533/"}
-  - {date: 2026-12-03, label: "11 月报告：AI 当月 20,992，年初至今 142,393", kind: ev, url: "https://www.challengergray.com/wp-content/uploads/2026/12/Challenger-Report-November-2026.pdf"}
+  - {date: 2025-03-01, label: "纽约在 WARN 申报中加入技术创新或自动化的问题（2025 年 3 月，具体日未核）", kind: start, url: "https://www.hunton.com/hunton-employment-labor-perspectives/new-york-warn-act-no-ai-related-layoffs-reported-in-first-year-of-adding-ai-related-disclosure-to-the-system"}
+  - {date: 2026-03-10, label: "Bloomberg Law 引州劳工厅发言人：一年内 160 多家公司的通知无一勾选", kind: ev, url: "https://news.bloomberglaw.com/daily-labor-report/ai-related-layoffs-test-new-yorks-ability-to-track-job-losses"}
+  - {date: 2026-05-18, label: "Hunton 第一年复盘：法条未改，雇主可能不确定是否强制", kind: ev, url: "https://www.hunton.com/hunton-employment-labor-perspectives/new-york-warn-act-no-ai-related-layoffs-reported-in-first-year-of-adding-ai-related-disclosure-to-the-system"}
+  - {date: 2026-10-01, label: "康涅狄格 Public Act 26-15 的 WARN 披露条款生效", kind: ev, url: "https://www.ogletree.com/insights-resources/blog-posts/new-connecticut-law-restricts-employer-ai-use-mandates-notice-for-ai-caused-rifs/"}
+  - {date: 2026-11-19, label: "宝洁投资者日：到 2030 年产品供应用工（含承包商）减 20%–30%", kind: ev, url: "https://stockanalysis.com/news/pg-cut-product-supply-jobs-automation/"}
+  - {date: 2026-12-03, label: "Challenger 11 月报告：AI 当月 20,992，年初至今 142,393，第二", kind: ev, url: "https://www.challengergray.com/wp-content/uploads/2026/12/Challenger-Report-November-2026.pdf"}
+  - {date: 2027-01-01, label: "加州 SB 951 生效", kind: ok, url: "https://natlawreview.com/article/california-amends-calwarn-act-require-ai-and-automation-disclosures-layoff-notices"}
 key_numbers:
-  - {big: "142,393 对 0", text: "前者是年初至今被归到人工智能名下的裁员公告数，后者是纽约法定表格上勾选技术或自动化的公司数"}
-  - {big: "20,992", text: "11 月一个月就占全年 AI 归因的近 15%，其中最大一笔是一个到 2030 年的百分比区间"}
-  - {big: "1,265", text: "同一口径下 10 月的 AI 数，全年最低，当月排不进第一"}
-  - {big: 约 19%, text: "斯坦福用薪资数据测出的 22 到 25 岁高暴露群体就业缺口，作者自述是描述性不是因果"}
+  - {big: "142,393", text: "2026 年前 11 个月被归入 AI 理由的宣布削减岗位数，约占全部 21%。单位是岗位，不是公告份数，也不是已离职人数"}
+  - {big: "112,713 对 90,075", text: "7 月底年初至今：AI 对市场与经济状况，AI 第一。到 11 月底变成 142,393 对 155,638，AI 第二"}
+  - {big: "2026-10-01", text: "康涅狄格 WARN 通知须说明裁员是否与 AI 或其他技术变化有关，比加州 SB 951 早三个月生效"}
+  - {big: "约 19%", text: "斯坦福 ADP：22–25 岁、暴露度最高两个五分位合并，对比最低三个五分位的反事实缺口，作者自述描述性非因果"}
 ---
 
 ## 判断路线
 
-### 起点 | 一句被反复转述的话：AI 已经是裁员的头号理由
+### 起点 | 「AI 已经是裁员的头号理由」
+这句话 2026 年传了大半年。要核的是：这个数是谁数的、单位是什么、排名在哪个口径哪个时点成立，以及有没有带法律后果的第二套口径。
 
-这句话 2026 年传了大半年。我想查的是三件事：这个数是谁数的、数的是什么单位、以及有没有第二套方法能看到同一件事。
+### 核对一 | 单位：宣布削减的岗位数
+Challenger 11 月报告逐字：「AI has been cited for 142,393 job cuts so far in 2026, approximately 21% of all cuts」；11 月当月「Artificial Intelligence (AI) was cited for 20,992 cuts in November, or 28% of the total, up from 1,265 in October.」
 
-第一步就有收获。Challenger, Gray & Christmas 的 10 月报告写，年初至今被归到人工智能名下的是 **121,401**，约占 2026 年全部裁员公告的 20%；但**当月只有 1,265**，是全年最低，当月的头号理由是「市场与经济状况」（16,407）。报告自己的句子是：「The reasons employers give have shifted from technology to the economy.」
+**单位是被宣布削减的岗位数（job cuts）**，按公司公告给出的理由归类。它不是公告份数（初稿 frontmatter 写过「142,393 个裁员公告」，错），也不是已经离职的人数。
 
-也就是说，「AI 是第一理由」这句话成立于某几个月的月度口径，不成立于年初至今的口径。11 月报告里，年初至今前两名是市场与经济状况 155,638、人工智能 142,393——AI 排第二。
+分类依据是公告里的理由陈述，不是按某个词自动落位。7 月报告说明「Technological Update (possibly AI)」一类用于公司称新技术是裁员主因、但没有直接把 AI 和裁员连起来的情形。初稿据「可能是 AI 只有 12」推出「落位几乎完全取决于公告里有没有那个词」，**撤回**：两行相差悬殊只说明 Challenger 怎么判，不说明它按关键词判。
 
-来源：[Challenger 10 月报告](https://www.challengergray.com/wp-content/uploads/2026/11/Challenger-Report-October-2026.pdf)；[Challenger 11 月报告](https://www.challengergray.com/wp-content/uploads/2026/12/Challenger-Report-November-2026.pdf)
+### 核对二 | 排名：7 月底第一，11 月底第二
+初稿说「年初至今一直是第二，第一只在月度口径成立」。**错，而且是被我自己引的表推翻的**：7 月报告第 9 页表 4，年初至今 Artificial Intelligence **112,713**，Market/Economic Conditions **90,075**，AI 第一（7 月当月 10,970 对 7,960）。到 11 月报告，年初至今变成市场与经济状况 155,638、人工智能 142,393，AI 第二。
 
-### 核对 | 这张表里有三个并列的「技术」理由，不是一个
+所以「AI 是第一理由」在 7 月底的年初至今口径上成立过，之后被反超。任何「第一」都要带口径和时点。
 
-年初至今那张理由表上同时有三行：
+### 核对三 | 宝洁那一笔：只能写到「报告点名的一笔」
+11 月报告逐字「Procter & Gamble's and Allstate's announcements are both reportedly tied to automation and AI.」报告**没有给宝洁对应的岗位数，也没有说它是最大一笔**。我读到的报道（stockanalysis.com 2026-11-20）记宝洁首席产品供应官 Luc Reynaert 在 11-19 投资者日说「a 20%-30% reduction in our product supply workforce, including contractors, by 2030.」
 
-- 人工智能：**142,393**
-- 技术升级（自动化）：**1,353**
-- 技术升级（可能是 AI）：**12**
+初稿的三句话都没证成，撤回：
+- 「最大一笔」：报告没这么说，我也没有逐笔数据。
+- 「一个到 2030 年的区间变成了 11 月的一个整数」：报告没给宝洁对应的数，转成哪个整数无从知道。初稿引的方法句「Some reductions are announced as a range or over multiple years; Challenger records the announced figure.」本轮重开 11 月 PDF 没有找到，只在台账里记在 7 月报告名下，本轮未重核。
+- 「公司原话没有 AI」：我读的两篇报道里高管引语没有 AI，但公司投资者日演示稿本轮没打开（复核指向第 22 页），不能替公司下「没说」的结论。
 
-最后一行是 Challenger 自己设的一个口径：当一家公司说新技术是裁员主因、但只是影射到 AI 时，就记进这一行。这意味着「人工智能」那一行收的是公司明确提到 AI 的公告，而「可能是 AI」那一行全年只有 12 个——两行相差四个数量级，说明这套分类的落点几乎完全取决于公告里有没有出现那个词。
+### 核对四 | 纽约那个零：历史快照，不是当前记录
+纽约州劳工厅 2025 年 3 月在 WARN 申报中加了一个问题：技术创新或自动化是否是裁员原因之一，勾了要写明是哪种技术。两份来源记下第一年的结果：
+- Bloomberg Law 2026-03-10：一年内「More than 160 companies filed mass termination notices」，据州劳工厅发言人，没有一份归因于「technological innovation or automation」。
+- Hunton 2026-05-18 复盘：同样是 160 多家、零勾选。
 
-> 一张按关键词落位的表，它的增量会随着公司公关用语的变化而变化，而表格本身不会提示这件事。
+这是**一个时点的快照**，层级确认。但初稿把它写成「这一栏不会出现 AI」，复核指出州劳工厅的公开导出 CSV 第 172 行（Nespresso）就勾了。我这边 data.ny.gov 与 dol.ny.gov 都被容器网络拒绝，**没能自己打开那份 CSV**，这一条是复核核到、我未自开。还要记一处我没解开的出入：本地媒体 whatnow 2026-04-07 报道 Nespresso 这份通知（46 人，通知日 2026-01-13）写「The company did not provide any reason for the layoffs」。这条通知日落在第一年内，与 03-10 的「无一勾选」也对不上，可能是记录后来被修改，也可能是两处说的不是同一字段，本轮无法判断。
 
-来源：[Challenger 7 月报告](https://www.challengergray.com/wp-content/uploads/2026/08/Challenger-Report-July-2026.pdf)；[Challenger 11 月报告](https://www.challengergray.com/wp-content/uploads/2026/12/Challenger-Report-November-2026.pdf)
+结论：**「纽约当前记录仍为零」不成立**（有具体反例，来自复核）；第一年快照为零确认；两者分开写。
 
-### 往回追 | 11 月那一笔跳升，最大的一块是一个到 2030 年的百分比区间
+### 核对五 | 四步推理撤回
+初稿写：法条没改 → 所以这一栏是自愿的 → 所以填不填没有法律后果 → 所以零是制度必然。**每一步都接不上**：
+1. Hunton 第三段只说法条没改、雇主**可能不确定**是自愿还是强制，没说它是自愿的。
+2. 即便自愿，也推不出填错没有任何后果（州机构的表格有它自己的执行方式，本轮没查）。
+3. 「勾上等于给诉讼留把柄」是我的推测，没有样本。
+4. 「零是制度必然」被核对四的反例直接推翻。
 
-10 月的 1,265 到 11 月的 20,992，单月涨了十六倍，占全年 AI 归因的近 15%。Challenger 自己的说法是「AI was back in a big way in November after three quiet months.」
+连带撤回：「这是一个有到期日的空白」「在现行制度下这个数据不会出现」。
 
-翻开这个月的构成，报告写宝洁和 Allstate 的公告 "reportedly tied to automation and AI"——**reportedly**，也就是这条联系来自媒体报道，不是公司确认。再往下追宝洁那一笔：2026-11-19 投资者日上，首席产品供应官 Luc Reynaert 说的是到 **2030 年**把产品供应用工（含承包商）**减少 20% 到 30%**，公司自己的用词是 "robotics, automation and digitization"，**没有说 AI**。
+### 核对六 | 第一个强制披露是康涅狄格，不是加州
+初稿说加州 SB 951「第一次会出现由公司自己签字、带法律后果的 AI 归因口径」。**被更早生效的成文法推翻**：康涅狄格 **Public Act 26-15**（SB 5）要求雇主向州劳工厅提交 WARN 通知时说明裁员是否「related to the employer's use of artificial intelligence or another technological change」，Ogletree 逐字「This provision takes effect on October 1, 2026.」签署日两家律所写法不同（Ogletree 2026-05-29，Cooley 2026-05-27），未核州档案。Cooley 写明这一条**只要求披露**。
 
-而 Challenger 的方法说明写得很清楚：「Some reductions are announced as a range or over multiple years; Challenger records the announced figure.」
+加州 SB 951 于 2026-09-30 签署、**2027-01-01** 生效，要求更细（人数、被自动化的职能、技术类别、通知顶部写「This notice is for a technology displacement」）。但它是第二个，不是第一个。复核说要用最终通过文本、不是 3 月提案；我核的是两家律所对已签署法案的梳理，未开立法原件。
 
-> 于是一个到 2030 年的百分比区间、一句不含 AI 的公司原话，变成了 2026 年 11 月「人工智能」这一列里的一个整数。三件事各自都没错，合起来读就错了。
+**公司签字的 AI 归因这一层改为待检验**：康涅狄格的条款已经生效两个半月，这一层有可能已经有数据，本轮没去查康涅狄格劳工厅的 WARN 记录。它不是空白。
 
-来源：[Challenger 11 月报告说明](https://www.challengergray.com/blog/challenger-report-november-2026-job-cut-plans-rise-71/)；[宝洁投资者日报道](https://www.supplychaindive.com/news/procter-gamble-plans-supply-chain-workforce-cuts-as-automation-expands/875533/)
+### 核对七 | 五件事要分开
+初稿把几样东西混成「法定口径对公告口径」。至少是五件事：
 
-### 空白 | 唯一的法定披露在同一期间是零
+```fig-grid
+事 | 本题的例子 | 本轮状态
+法律生效 | 康涅狄格 2026-10-01、加州 2027-01-01 | 确认（律所梳理）
+公告公开 | Challenger 按公告理由归类，142,393 个宣布削减岗位 | 确认
+统计覆盖 | 纽约勾选项第一年零勾选；当前记录有反例（复核） | 快照确认，当前不成立
+实际离职 | JOLTS 单月裁员与解雇 150 万–180 万人 | 量级对照，不可与公告数相除
+因果验收 | 公司自称与 AI 有关 ≠ AI 导致了这次裁员 | 本题没有任何一份材料做到这一步
+cap: 一项法律生效，不等于有公司按它披露；有公司披露，不等于统计口径收录；收录了，不等于人真的离职；离职了，也不等于原因经过验收。
+```
 
-公告口径之外，有没有一套公司必须填、填错有后果的口径？有一套，而且它的结果是零。
+### 就业数据层 | 信号，且非 ADP 的测量已经存在
+斯坦福数字经济实验室 2026 年 8 月版（Canaries in the Coal Mine）用 ADP 匿名薪资记录：**22–25 岁、暴露度最高两个五分位合并**，对比**最低三个五分位**，2022-11 到 2026-06 前者下降约 11%、后者增长约 10%，摘要表述为如果跟上低暴露同侪，就业会高约 19%。缺口主要通过少招而不是多裁实现。作者自述描述性非因果、ADP 幅度大于 ACS 基准。
 
-纽约州劳工厅自 **2025 年 3 月**起在 WARN 申报表上加了一个问题：技术创新或自动化是否是本次裁员的原因之一；勾了就必须写明是哪种技术。州长 2025 年 1 月指示加这一项。第一年里有 **160 多家公司**提交了 WARN 通知，**没有一家**把裁员归给 AI 或自动化。
+初稿把 2026-08-12 定为信号日，理由是「另一套完全不同的方法」，并把「等非 ADP 数据」列为升级条件。**两处都撤回**：同一篇论文在引言、2.3、2.4 与第 5 节多处指向 **Tucker (2026)**，一份用美国统计局季度劳动力指标（QWI）的经济研究中心工作论文，论文自己写年龄与行业暴露的描述性模式在代表性的政府行政数据里一致。所以非 ADP 的测量**已经发生**，08-12 也不是另一套方法第一次出现。复核给的页码是第 4、16、39 页；我取到的文本页码不可靠，第 39 页没找到 Tucker，其余位置找到了。Tucker 那篇本身本轮没开。
 
-为什么会这样，原因写在制度里：州议会**没有修改法条**来增加这项要求，所以这一栏究竟是自愿还是强制，律所自己也说employers 会有疑问。一栏没有法律后果的勾选项，填或不填对公司没有区别，而勾上它等于给未来的诉讼和舆论留一个把柄。
+而且这一层测的是就业结构，与公告口径测的不是同一件事，**两者不能互证数量**。信号日改**未定**。
 
-> 这是一个「有到期日的空白」。它不是找不到数据，是在现行制度下这个数据不会出现。
-
-来源：[Hunton 的第一年复盘，2026-05-18](https://www.hunton.com/hunton-employment-labor-perspectives/new-york-warn-act-no-ai-related-layoffs-reported-in-first-year-of-adding-ai-related-disclosure-to-the-system)；[同一篇的另一处发布](https://natlawreview.com/article/new-york-warn-act-no-ai-related-layoffs-reported-first-year-adding-ai-related)
-
-### 定到期日 | 加州 SB 951 把这一栏改成强制，2027-01-01 生效
-
-2026-09-30，加州州长签署 **SB 951**，自 **2027-01-01** 起修改 Cal/WARN：凡裁员「caused in whole or in substantial part by」AI 或其他自动化技术的，通知里必须写明四件事——可归因于 AI 或自动化的裁员人数（含职位类别与工作地点）、被自动化掉的具体职能、涉及的 AI 系统或自动化技术的类别，以及在通知顶部写上 "This notice is for a technology displacement"。现行 Cal/WARN 下未按要求通知的，可能承担补发工资与福利，并面临每日最高 500 美元的民事罚款。
-
-加州是全美就业人口最多的州，这一条生效后，第一次会出现由公司自己签字、带法律后果的 AI 归因口径。和纽约那一栏的区别只有一个：法条改了。
-
-> 所以这个空白层的复查日是明确的：2027 年第一季度起看加州的 WARN 库里有没有带 "technology displacement" 抬头的通知，以及它们报的人数加起来是多少。
-
-来源：[加州 SB 951 的条款梳理](https://natlawreview.com/article/california-amends-calwarn-act-require-ai-and-automation-disclosures-layoff-notices)
-
-### 定信号日 | 2026-08-12，另一套完全不同的方法看到了别的东西
-
-第二次独立测量不是另一家也去数公告，而是斯坦福数字经济实验室用 **ADP 的匿名薪资记录**：一个平衡的公司面板，按月观测 2021-01 到 2026-06，每月 350 万到 500 万名雇员，暴露度用 Eloundou 等人的 GPT-4 β 和 Anthropic Economic Index 的使用数据来衡量。
-
-它的六条结论里，和本题最相关的四条：
-
-1. 没有全经济范围的大规模替代。2022-11 到 2026-06 总就业涨约 **6%**，最高暴露的那个五分位也涨了约 **4%**。
-2. **22 到 25 岁**在高暴露职业里的就业，比「跟上低暴露同侪」的反事实低约 **19%**；有经验的工人没有可比的缺口。
-3. 这个差距主要通过**减少招聘**实现，不是通过增加离职——最高暴露的年轻人群里，离职率至少下降了同样多。
-4. 下降集中在 AI 用法是**替代性**的地方；互补性用法对应的就业持平或上升。
-
-作者自己写明这是描述性而非因果，并说 ADP 的幅度大于 ACS 基准（同一缺口在 2022–2024 的 ACS 上是 −0.022），所以不要外推到全经济；底层薪资记录是专有数据，不公开。
-
-> 这一天定为信号日的理由是：它用完全不同的数据、不同的总体、不同的因变量，独立地测到了「AI 与就业结构有关」。但它**没有**也不能证实公告口径的那个数——一个测措辞，一个测人头，两者不能互证数量。
-
-来源：[Canaries in the Coal Mine，2026 年 8 月版](https://digitaleconomy.stanford.edu/app/uploads/2026/08/Canaries_August2026.pdf)；[同项目的月更看板](https://digitaleconomy.stanford.edu/project/canaries-dashboard/)
-
-### 对照 | 把公告数放回实际离职数旁边，但不要相除
-
-劳工统计局 JOLTS 的「裁员与解雇」是实际发生的离职，季节调整后：2026 年 7 月 1,702 千人、8 月 1,768 千、9 月 1,657 千、10 月初值 1,567 千。
-
-也就是说，**单月**的实际裁员与解雇在 150 万到 180 万人之间，而被归到人工智能名下的**十一个月累计**公告数是 142,393。
-
-这两个数不能相除。JOLTS 是对实际离职的抽样调查，Challenger 数的是公告，公告可以跨年、可以是区间、可以从不发生，也可以包含提前退休等安排；两者的总体、时点和计数对象全都不同。能说的只有一句：即便把公告数当成人头，它的量级也只相当于一个月实际离职量的十分之一上下。
-
-来源：[JOLTS 表 5：裁员与解雇](https://www.bls.gov/news.release/jolts.t05.htm)
-
-### 找共识 | 差距是真的，但最该被指名的那几页自己写了限定
-
-本来预期能指认一句把公告数读成失业数的原句。查下来没有。
-
-传播这个数最广的一篇（invezz 11-12）正文写的是雇主 "have blamed artificial intelligence for 121,401 announced job cuts"，并且专门写了 Challenger 数的是「layoff plans that US-based employers announce and the reason they give, not people who actually lose work」，图注写 "Announced plans by US-based employers, not confirmed job losses"，还补了一句 "Some plans are phased over years; some never happen"。另一篇（HRD 10-19，11-05 更新）也写明这些计数反映的是雇主在公告里给出的理由，不是对成因的独立测量。
-
-所以按规矩写：**已确认存在口径差异，尚未证实有人因此误判**。替代解释是，这个差异在产业媒体那一层是公开讲明的，滑移发生在标题与二次转述里，而我这一轮没有系统抽样标题层，不能把它写成一个可指认的群体。
-
-真正硬的差距不在共识，在两套口径之间：同一时期，自愿公告口径给出 142,393，法定申报口径给出 0。这不是谁错了，是两套制度分别在测不同的东西。
-
-来源：[invezz 11-12](https://invezz.com/news/2026/11/12/ai-layoffs-2026-so-far-job-cuts-firms-jobs-regions/)；[HRD 10-19 / 11-05 更新](https://www.hcamag.com/us/news/general/ai-blamed-for-121401-job-cuts-but-the-labor-data-isnt-buying-it/594129)
-
-### 结论 | 公告在增多是确认，公司自述的归因是空白，就业数据里只是信号
-
-**世界真的在变。** 把 AI 写进裁员公告的公司确实在变多：2023 年设类至今累计 193,226，2026 年前十个月就占了 121,401。这个计数带代价、可复核、口径稳定——只要记住它测的是措辞。
-
-**和共识的差距这条腿不成立。** 已确认存在口径差异（自愿公告 142,393 对法定申报 0；月度第一对年初至今第二；一个到 2030 年的区间记进 11 月），但本轮没有找到可指认的误读原句，最该被指名的那几页自己写了限定。
-
-**有一条能等到结果的路径。** 加州 SB 951 自 2027-01-01 生效，第一次会产生带法律后果的 AI 归因口径；斯坦福的看板按月更新。公告口径层确认，公司自述归因层空白（到期日 2027 年第一季度），就业数据层信号，投资层线索，价格层另记。
+### 共识 | 不成立
+初稿已判不成立，但又在结论里补了一句「滑移发生在标题与二次转述里」，这是没测过的传播故事，**删去**。invezz 2026-11-12 正文写 Challenger 数的是「layoff plans that US-based employers announce and the reason they give, not people who actually lose work」，图注「Announced plans by US-based employers, not confirmed job losses」——它把计划和实际分清了。没有找到误读样本。
 
 ## 原理
 
-### 一次裁员从被说出到被统计，中间有六道口径
+### 一张「理由」表测的是公司怎么说
+Challenger 的理由列是公司给出的理由、由 Challenger 归类。它的增量里同时有真实变化与公司表述方式的变化，表本身分不开这两样。这不是表的缺陷，是它的定义。
 
-**公告**是公司对外说的话，可以是一个范围、一个跨年目标，也可以从不执行。**法定通知**（WARN）是达到门槛时必须提交的申报，有时间与内容要求。**实际离职**是 JOLTS 这类调查测的、真的发生了的分离。**失业登记**又是另一套。归因——到底是不是 AI——只在公告和法定通知这两道上出现，而且一道自愿、一道到 2027 年才强制。
-
-```fig-gate
-公司说了 AI | Challenger 按公告措辞落位，2026 年前十一个月 142,393。 | done
-公司自己签字承认 | 纽约 WARN 勾选项，第一年 160 多家公司勾选 0 次。 | open
-说的是不是同一件事 | 宝洁原话是 robotics, automation and digitization，公司没说 AI。 | open
-真的有人离职 | JOLTS 单月裁员与解雇 150 万到 180 万，与公告不同总体，不能相除。 | open
-就业数据里看得见 | 斯坦福 ADP：22 到 25 岁高暴露群体缺口约 19%，描述性非因果。 | done
-cap: done 表示本轮能核到的检查，open 表示现行制度或口径下还不能回答的部分。
-```
-
-### 为什么「减少招聘」和「裁员」要分开记
-
-斯坦福那篇最容易被跳过的一条是第四条：高暴露年轻人群的缺口主要来自**少招**，而不是**多裁**——同一批人群的离职率至少下降了同样多。
-
-这两件事在数据上方向相反，在直觉上却经常合成一句「AI 让人丢了工作」。裁员会出现在公告、WARN 和 JOLTS 里，少招一个人不会出现在任何一张表上，它只在就业存量的增长曲线上留下一个缺口。所以一个测公告的口径，结构上就看不见这件事里可能更大的那一半。
-
-```fig-bars
-公告口径·人工智能（11 个月累计） | 142393 | 142,393
-JOLTS 裁员与解雇（10 月单月） | 1567000 | 1,567,000
-纽约 WARN 勾选 AI 的公司（第一年） | 0 | 0 | hi
-cap: 三个数来自三套不同的制度，总体、时点与计数对象都不同，并排看，不可相除。
-```
+### 少招不进任何一张裁员表
+斯坦福那篇里缺口主要来自少招。公告、WARN、JOLTS 的裁员与解雇都只看分离，看不到没发生的招聘。
 
 ## 数字核对表
 
-| 数字 | 数值类型 | 谁说的 | 原文怎么写 | 条件 | 我们怎么用 |
+| 数字 | 类型 | 谁说的 | 原文 | 条件 | 怎么用 |
 |---|---|---|---|---|---|
-| 142,393 | 年初至今的公告归因累计 | Challenger 11 月报告 | 理由表上「Artificial Intelligence」一行 | 截至 2026-11；记的是公告措辞，不是人头 | 采用为公告口径，不写成失业人数 |
-| 155,638 | 同表第一名 | Challenger 11 月报告 | Market/Economic Conditions | 同上 | 用来说明 AI 年初至今排第二 |
-| 121,401；约 20% | 截至 10 月的累计与占比 | Challenger 10 月报告 | 约占 2026 年全部裁员的 20% | 截至 2026-10 | 采用；与 11 月数相减得 11 月单月 |
-| 1,265 | 月度值 | Challenger 10 月报告 | AI 当月全年最低，当月第一是市场与经济状况 16,407 | 2026-10 | 用来证明「第一理由」是月度口径 |
-| 20,992；约 28% | 月度值与占比 | Challenger 11 月报告与说明 | 「AI was back in a big way in November after three quiet months」 | 2026-11；当月第一仍是市场与经济状况 25,107（33%） | 采用；并写明其中最大一笔的性质 |
-| 193,226 | 设类以来累计 | Challenger 10 月报告 | 自 2023 年把 AI 列为单独理由起的累计 | 2023-01 至 2026-10 | 采用为累计，不按年切分 |
-| 1,353；12 | 同表另外两行 | Challenger 的理由表 | Technological Update (automation)；Technological Update (possibly AI) | 表上这两行只给一个数，月度还是累计不明 | 分列，用来说明分类按关键词落位 |
-| 20% 到 30%；2030 | 公司目标的区间与年份 | 宝洁 2026-11-19 投资者日 | 首席产品供应官 Luc Reynaert；产品供应用工含承包商；公司用词 "robotics, automation and digitization" | 四年期目标，不是一次裁员；公司没说 AI | 不作为 2026 年的裁员人数，只作为口径例证 |
-| reportedly | 归因来源的性质 | Challenger 11 月报告 | 宝洁与 Allstate 的公告 "reportedly tied to automation and AI" | 这条联系来自媒体报道 | 采用为归因来源的降级标记 |
-| 160 多家；0 | 法定申报家数与勾选数 | Hunton，2026-05-18 | 第一年无一把裁员归给 AI 或自动化 | 纽约；法条未修改，是否强制存疑 | 采用为空白层的核心证据 |
-| 2025-03；2025-01 | 加栏日与指示日 | 同上 | 州劳工厅加栏；州长先行指示 | 纽约 | 采用为空白层的起算点 |
-| SB 951；2026-09-30；2027-01-01 | 法案号、签署日、生效日 | 加州法案梳理 | 裁员须「caused in whole or in substantial part by」AI 或其他自动化技术；通知顶部须写 "This notice is for a technology displacement" | 现行 Cal/WARN 下另有补发工资福利与每日最高 500 美元罚款 | 采用为空白层的到期日 |
-| 1,702 / 1,768 / 1,657 / 1,567 千 | 实际离职的月度水平 | BLS JOLTS 表 5 | 裁员与解雇，季节调整 | 2026 年 7 至 10 月，10 月为初值 | 并排对照，明确不可与公告数相除 |
-| 约 19%；约 6%；约 4% | 反事实缺口与总体增幅 | 斯坦福 ADP 研究 | 22 到 25 岁高暴露群体低约 19%；总就业涨约 6%，最高暴露五分位涨约 4% | 2022-11 至 2026-06；描述性非因果；ADP 幅度大于 ACS 基准 | 采用为就业数据层的信号，不外推全经济 |
-| 350 万到 500 万 | 每月观测的雇员数 | 同上 | 平衡公司面板，2021-01 至 2026-06 | 全职、70 岁以下、有正收入 | 用于说明样本量，不代表全美 |
+| 142,393；约 21% | 年初至今宣布削减岗位数 | Challenger 11 月报告 | 「AI has been cited for 142,393 job cuts so far in 2026, approximately 21% of all cuts」 | 截至 2026-11 | 单位是岗位，不是公告份数或离职人数 |
+| 20,992；28% | 当月 | 同上 | 「…20,992 cuts in November, or 28% of the total, up from 1,265 in October.」 | 2026-11 | 采用 |
+| 155,638 | 同表第一 | 同上 | Market/Economic Conditions | 截至 2026-11 | AI 年初至今第二 |
+| 112,713；90,075 | 年初至今 | Challenger 7 月报告表 4 | Artificial Intelligence / Market/Economic Conditions，YTD 2026 | 截至 2026-07 | AI 年初至今第一 |
+| 12 | 年初至今 | 同上 | Technological Update (possibly AI) | 用于公司称新技术为主因、AI 只被影射的情形 | 不再用来推「按关键词落位」 |
+| 20%–30%；2030 | 公司目标 | 宝洁高管，经 stockanalysis.com 2026-11-20 | 「a 20%-30% reduction in our product supply workforce, including contractors, by 2030.」 | Challenger 未给对应岗位数 | 不作为任何月份的数 |
+| 160 多家；0 | 第一年快照 | 州劳工厅发言人经 Bloomberg Law 2026-03-10；Hunton 2026-05-18 | 「More than 160 companies filed mass termination notices」 | 第一年 | 快照，不代表当前记录 |
+| 第 172 行 | 反例 | 复核 | 纽约公开导出 CSV，Nespresso | 我未能打开（主机被拒） | 复核核到、我未自开 |
+| 2026-10-01 | 生效日 | Ogletree、Cooley | 「This provision takes effect on October 1, 2026.」 | 康涅狄格 PA 26-15，只要求披露 | 推翻「加州是第一个」 |
+| 2027-01-01 | 生效日 | 加州 SB 951 梳理 | 「This notice is for a technology displacement」 | 2026-09-30 签署 | 第二个强制口径 |
+| 约 19% | 反事实缺口 | 斯坦福 2026 年 8 月版 | 22–25 岁；最高两个五分位合并 vs 最低三个 | 描述性非因果 | 信号，带完整组别 |
+| 1,567–1,768 千 | 单月实际离职 | BLS JOLTS 表 5 | 裁员与解雇，季节调整，2026 年 7–10 月 | 10 月为初值 | 量级对照，不可相除 |
 
 ## 独立来源
 
 | 来源 | 方法 | 利益关系 | 日期 | 证明了什么 | 分量 |
 |---|---|---|---|---|---|
-| Challenger, Gray & Christmas 月报 | 按公告措辞给每笔裁员落一个理由，范围与跨年目标按公告数字记 | 再就业服务公司，裁员报道量越大越有曝光 | 2026 年 7、10、11 月 | 用 AI 当理由的公告在增多；分类规则与其局限 | 高，限公告口径 |
-| 纽约州 WARN 申报（经律所复盘） | 公司自填的技术与自动化勾选项 | 复盘方是雇主方律所，立场偏雇主 | 2025-03 加栏，2026-05-18 复盘 | 法定口径下第一年零归因，以及为什么 | 高，限纽约与第一年 |
-| 加州 SB 951 | 立法强制披露，带现行罚则 | 立法机关 | 2026-09-30 签署，2027-01-01 生效 | 空白层的到期日与将来会出现什么字段 | 高，限条款本身 |
-| 斯坦福数字经济实验室 | ADP 匿名薪资微观数据，暴露度分组，反事实比较 | 研究机构，与 ADP 有数据合作；底层数据不公开 | 2026-08-12，看板月更 | 年轻高暴露群体的就业缺口，且主要通过少招实现 | 中高，作者自述描述性非因果 |
-| BLS JOLTS | 对雇主的抽样调查，测实际离职 | 统计机构 | 2026 年 7 至 10 月 | 实际裁员与解雇的量级 | 高，限其口径 |
-| 宝洁投资者日（经行业媒体） | 公司高管在投资者日的表述 | 公司自述；媒体转述 | 2026-11-19（报道 11-24） | 被计入 AI 列的最大一笔，其原话里没有 AI | 中，本轮未开公司原始材料 |
-
-四类来源彼此独立：一家私营统计机构、两套州法定申报、一套联邦抽样调查、一项学术微观数据研究。最缺的是公司自己签字的归因——这正是空白层，而且它的到期日已经定在 2027-01-01。
+| [Challenger 11 月报告](https://www.challengergray.com/wp-content/uploads/2026/12/Challenger-Report-November-2026.pdf)、[7 月报告](https://www.challengergray.com/wp-content/uploads/2026/08/Challenger-Report-July-2026.pdf) | 按公告理由归类宣布削减岗位数 | 再就业服务公司 | 2026-12-03；2026 年 8 月 | 公告口径、排名随时点变化 | 高，限公告口径 |
+| [Bloomberg Law 2026-03-10](https://news.bloomberglaw.com/daily-labor-report/ai-related-layoffs-test-new-yorks-ability-to-track-job-losses)、[Hunton 2026-05-18](https://www.hunton.com/hunton-employment-labor-perspectives/new-york-warn-act-no-ai-related-layoffs-reported-in-first-year-of-adding-ai-related-disclosure-to-the-system) | 州机构发言人；律所复盘 | 律所偏雇主 | 见左 | 纽约第一年快照 | 中，限第一年 |
+| [Ogletree](https://www.ogletree.com/insights-resources/blog-posts/new-connecticut-law-restricts-employer-ai-use-mandates-notice-for-ai-caused-rifs/)、[Cooley](https://cooley.com/news/insight/2026/2026-11-03-connecticuts-ai-rules-take-shape-what-employers-and-developers-need-to-know) | 律所对已签署法案的梳理 | 律所 | 2026-05-29；2026-11-03 | 康涅狄格生效日 | 中，立法原件未开 |
+| [加州 SB 951 梳理](https://natlawreview.com/article/california-amends-calwarn-act-require-ai-and-automation-disclosures-layoff-notices) | 同上 | 同上 | 2026-09-30 签署 | 加州条款 | 中 |
+| [斯坦福 2026 年 8 月版](https://digitaleconomy.stanford.edu/app/uploads/2026/08/Canaries_August2026.pdf) | ADP 薪资微观数据 | 研究机构，数据专有 | 2026 年 8 月 | 年轻高暴露群体缺口；引 Tucker (2026) 的 QWI 证据 | 中高，描述性 |
+| [BLS JOLTS 表 5](https://www.bls.gov/news.release/jolts.t05.htm) | 抽样调查 | 统计机构 | 2026 年 7–10 月 | 实际离职量级 | 高，限其口径 |
 
 ## 为什么大家可能没注意到
 
-- 「第一理由」在月度口径上成立过几个月，在年初至今口径上一直是第二。两种口径出自同一张表，相邻两页。
-- 同一张表上有三个「技术」类理由，其中「可能是 AI」全年只有 12，说明落位几乎完全取决于公告里有没有那个词。
-- 单月跳升最大的一笔是一个到 2030 年的百分比区间，而且公司原话里没有 AI。方法说明里那句「按公告数字记」藏在脚注区。
-- 法定申报的那个零没有新闻价值：没有发生的事不会上标题，所以 142,393 传遍了，0 只在律所通讯里。
-- 「少招」不出现在任何一张裁员表上。结构上，公告口径看不见这件事里可能更大的那一半。
+- 「第一」随时点变：7 月底年初至今第一，11 月底第二，出自同一机构的两份月报。
+- 「岗位数」「公告数」「离职人数」在转述里常互换，而 Challenger 正文写的是 job cuts。
+
+这两条是对材料本身的观察，不是对任何读者群的测量。
 
 ## 影响
 
-- 任何用「AI 裁员数」做输入的模型都要先问它数的是公告还是人头。两者差一个数量级以上，且公告数随公关用语波动。
-- 2027 年起加州的通知会给出第一份由公司自己签字的 AI 归因数。这个数大概率远小于公告口径，因为填错有后果；它变化的方向比绝对值更有信息。
-- 对企业侧，SB 951 的「通知顶部必须写 technology displacement」实际上提高了把 AI 写进公告的成本。这可能让公告口径本身在 2027 年回落，而这个回落不代表替代变少了。
+- 用「AI 裁员数」做输入前，先确认单位是宣布削减的岗位数，并带上时点。
+- 康涅狄格（已生效）与加州（2027-01-01）会产生公司在法定通知里自报的 AI 关联口径。它与公告口径的差会比任何一个数本身更有信息，但它仍只是「公司自称有关」，不是因果验收。
+- 投资层不定级：本题所有材料都推不出任何资产的方向。初稿写线索，没有对应的证据，改不定级。
 
 ## 可能看错的地方
 
-- Challenger 的理由分配规则没有逐笔公开，我只能从报告里的说明与个别案例推断。某一笔具体落在哪一行，外部无法复核。
-- 11 月 20,992 里我只追到宝洁与 Allstate 两笔被标 reportedly，其余构成没有逐笔核。因此「最大一块是跨年目标」这句的强度只到「报告自己点名的两笔之一」。
-- 宝洁那一笔我读的是行业媒体对投资者日的报道，没有打开公司自己的投资者日材料；公司是否在别处说过 AI，本轮未核。
-- 纽约的零只覆盖第一年（2025-03 起）和 160 多家公司，而且是律所的复盘，不是州劳工厅自己的统计。第二年有没有出现勾选，本轮搜索没有找到任何报道，不能据此断言仍然是零。
-- 斯坦福的 19% 是相对一个反事实的缺口，不是失业率。作者自述描述性、存在预趋势、控制大学学历占比后系数会衰减，ADP 幅度大于 ACS。
-- JOLTS 10 月是初值，会修订。
-- 空白层的到期日依赖加州按期生效且公司按期提交。若 2027 年第一季度一份带 technology displacement 抬头的通知都没有，那不等于没有 AI 裁员，而要先去查是不是门槛、豁免或认定标准挡住了。
+- 纽约当前记录的反例（Nespresso）来自复核，我没能打开原始 CSV；而且它与 04-07 的本地报道、03-10 的「无一勾选」都有出入。
+- 康涅狄格的条款内容与生效日只来自两家律所梳理，签署日两家相差两天。
+- Challenger 的逐笔归类不公开，宝洁对应多少岗位无从知道。
+- Tucker (2026) 本身本轮没开；斯坦福论文的页码我取不准。
+- JOLTS 10 月是初值。
 
 ## 接下来看什么
 
-- **升级条件（公司自述归因层）**：2027 年第一季度起，加州 WARN 库里出现带 "This notice is for a technology displacement" 抬头的通知，且这些通知自报的人数可以加总。届时这一层从空白升到至少信号；如果同时有第二个州按同样的强制口径产出数据，可以升到确认。到期拿不到，就在修订记录里写「加州口径未产出」，并查门槛与豁免，不默认为零。
-- **升级条件（就业数据层）**：斯坦福之外，出现第二套不依赖 ADP 的微观数据（州失业保险工资记录、税务面板或另一家薪资服务商）测出同向的年龄与暴露度交互，且公开方法。只有同一团队更新月份不算升级。
-- **证伪条件（公告口径层）**：Challenger 修改理由分类规则或重述历史数据。这会使 2023 年以来的序列不可直接比较，该层要降级并在时间序列上画一条竖线。
-- **证伪条件（就业数据层）**：年轻高暴露群体的缺口在后续版本中收窄，或被证明主要由大学学历占比等构成变化解释。
-- **反向要盯的**：2027 年公告口径的 AI 数若下降，先排除「写进公告的成本提高」，再考虑替代放缓。
-- **复查日 2027-03-31 与 2027-06-30**，基准固定为：公告口径 142,393（截至 2026-11）、纽约勾选 0（第一年）、斯坦福缺口约 19%（2026-06 数据）。比较时必须保留口径名、时点与总体，拿不到同口径数据就记「无法比较」。
+**已经发生、记入基线的**：纽约第一年零勾选的快照（2026-03-10、05-18）；康涅狄格条款 2026-10-01 生效；Tucker (2026) 的非 ADP 证据；Challenger 7 月底 AI 年初至今第一、11 月底第二。
+
+**仍待我自己去查的**：
+- 换一台能访问 data.ny.gov 的机器，打开纽约 WARN 导出 CSV，逐行数勾选技术创新或自动化的记录，写明取数日与字段名。
+- 康涅狄格劳工厅 2026-10-01 以来的 WARN 记录里，有多少通知答了与 AI 或技术变化有关（公司签字层从待检验升级的条件）。
+- 宝洁投资者日演示稿（复核指向第 22 页）、康涅狄格 PA 26-15 与加州 SB 951 的立法原件、Tucker (2026) 原文。
+
+**未来才会出现的**：
+- 加州 2027-01-01 起带「technology displacement」抬头的通知。复查日 **2027-03-31**；到期拿不到，写「加州口径未产出」并先查门槛与豁免，不默认为零。
+
+**证伪条件**：Challenger 修改理由分类或重述历史数据（公告口径层降级）；年轻高暴露群体缺口在后续版本收窄或被构成变化解释（就业数据层降级）。
 
 ## 可学的规律
 
-- 一张按关键词落位的理由表，它的增量同时包含真实变化和公关用语变化，表格本身不会提示这件事。
-- 「第一」几乎总要问「在哪个口径的哪个时段」。月度第一和年初至今第二可以出自同一张表的相邻两页。
-- 跨年目标与百分比区间被记成当月整数，是公告类统计的结构性特征，不是失误；方法说明里通常明写。
-- 自愿填报的零和法定填报的零是两种东西。前者先问「填了有什么后果」。
-- 「少招」不进任何一张裁员表。只测裁员的口径，结构上看不见替代里可能更大的那一半。
+- **先问单位。** 同一个数可以被读成公告份数、宣布削减岗位数、离职人数，三者差别巨大。
+- **「第一」要带口径和时点**，并且回头看自己引过的每一张表。
+- **快照不是现状。** 「第一年零勾选」与「当前记录里没有」是两句话。
+- **一条推理链里每一步都要有来源**，「可能不确定是否强制」推不出「自愿」，「自愿」推不出「没有后果」。
+- **「第一个」要按生效日查全美**，不能只看最显眼的那一个州。
 
 ## 对 Skills 的启示
 
-- `independent-count`：自愿勾选项与强制申报项要分成两类记。判断依据是**法条改没改**、**填错有没有后果**；没有后果的栏目，零是制度的结果，不是测量的结果。
-- `write-report`：「第一」「最大」这类排序断言，数字核对表里要多一列「排序口径与时段」。本题的月度第一与累计第二出自同一张表。
-- `trace-back`：看到月度数跳升，先去报告自己的构成说明里找有没有 reportedly、区间或跨年目标这三个标记，再去开被点名公司的原话。
-- `scout`：查「某个归因有没有被统计」，除了统计机构，还要去找有没有**法定申报口径**；两套口径的差值往往比任何一个数本身更有信息。
-- `consensus-gap`：当被指名的那几页自己写了限定，差距就要改写成两套制度之间的口径差，而不是某群人的误判。
+- write-report：计数类数字第一次出现时写明单位原文（如 job cuts），并把「法律生效／公告公开／统计覆盖／实际离职／因果验收」分行记。
+- trace-back：引用某个「零」时写明它的时点与来源（机构发言人、律所复盘、导出数据），并去当前公开数据里找一次反例。
+- independent-count：判「第二次独立测量」前，先读被引论文自己的文献部分，看它是否已经指向非同源数据。
+- consensus-gap：判了不成立的腿，正文其他地方不能再补一个没测过的传播故事。
+- scout：查「第一个强制披露」时，按生效日排所有州的已签署法案，并区分提案文本与最终通过文本。
 
 ## 用到的信息源
 
-- 私营统计一手：Challenger, Gray & Christmas 2026 年 7、10、11 月报告 PDF 与 11 月的发布说明。
-- 法定口径：纽约 WARN 技术与自动化勾选项（经 Hunton 2026-05-18 复盘）；加州 SB 951 的条款梳理。
-- 官方统计：BLS JOLTS 表 5（裁员与解雇，季节调整）。
-- 学术一手：斯坦福数字经济实验室 Canaries in the Coal Mine 2026 年 8 月版 PDF 与其月更看板。
-- 公司侧：宝洁 2026-11-19 投资者日（经行业媒体转述）。
-- 二次转述（只用于找共识那一节）：invezz 2026-11-12；HRD 2026-10-19（11-05 更新）。
+- Challenger 2026 年 7、11 月报告 PDF。
+- Bloomberg Law 2026-03-10；Hunton 2026-05-18。
+- Ogletree 2026-05-29、Cooley 2026-11-03（康涅狄格 PA 26-15）；National Law Review 的加州 SB 951 梳理。
+- 斯坦福 Canaries in the Coal Mine 2026 年 8 月版；BLS JOLTS 表 5。
+- stockanalysis.com 2026-11-20（宝洁投资者日报道）；invezz 2026-11-12（共识腿）；whatnow 2026-04-07（Nespresso 通知）。
 
 ## 没用到的
 
-- 各类「AI 裁员追踪器」类聚合站点：按本轮的硬规矩，综述汇编不得作为任何数量断言的依据，只用来找原件链接。本题没有从中取任何数字。
-- 宝洁与 Allstate 的公司原始投资者材料：本轮没有打开，宝洁那一笔只按行业媒体对投资者日的报道记录。
-- 纽约州劳工厅自己的 WARN 数据库：本轮没有逐条下载核对勾选项，零这个结果来自律所复盘。
-- 任何需要登录或付费的劳动力数据产品。
+- 纽约 WARN 公开导出 CSV：data.ny.gov 与 dol.ny.gov 被容器网络拒绝（403）。
+- 宝洁投资者日演示稿；康涅狄格与加州立法原件；Tucker (2026) 原文。
 
 ## 看过但没采用
 
-- Lightcast 经济学家对「劳动力数据不支持大规模替代」的书面表态：是一句立场表述，页面没有给出对应的序列与数字，因此只用来说明存在反向意见，不作为证据。
-- 「科技业今年裁员超过 206,000 人」一类的行业口径统计：与本题的理由口径不是同一分母，未并入。
-- 各州 2026 年的 AI 就业法案清单：与本题相关的只有改变申报口径的那一类，其余未展开。
+- 各类「AI 裁员追踪器」聚合站：综述汇编不作为数量依据。
+- layofftracker.us 的 Nespresso 条目：只有通知日与人数，没有理由字段，无法判断勾选。
 
 ## 修订记录
 
-- 2026-12-19 · Claude · 初稿。核心是把三个口径分开：公告措辞（142,393）、法定申报（0）、薪资微观数据（约 19% 缺口）。发现「AI 是第一理由」只在月度口径上成立过，年初至今一直是第二；11 月跳升里被点名的最大一笔是宝洁到 2030 年的 20% 到 30% 区间，而公司原话是 robotics, automation and digitization，没有 AI。空白层按新规矩写明了它为什么在现行制度下不会出现（法条未改、勾选无后果）以及什么动作会让它出现（加州 SB 951，2027-01-01）。共识腿按规矩判为「已确认口径差异、尚未证实有人因此误判」：传播最广的两页都自己写了限定。
+- 2026-12-19 · Claude · 初稿（公告 142,393 / 纽约 0 / 斯坦福 19% 三口径对照，信号日 2026-08-12）。
+- 2026-12-19 · Codex 复核 12 条，结论退回重做。
+- 2026-12-19 · Claude 终审：12 条采纳。本轮重开原件核过的：Challenger 11 月报告的单位句与宝洁句（报告没给宝洁岗位数、没说最大）；7 月报告表 4（112,713 对 90,075）；Hunton 05-18（法条未改、雇主可能不确定是否强制）与 Bloomberg Law 03-10（160 多家、零勾选，来源为州劳工厅发言人）；康涅狄格 PA 26-15（Ogletree、Cooley，2026-10-01 生效）；斯坦福 8 月版的 Tucker (2026) 引用与 19% 的完整组别；stockanalysis 的宝洁高管原话；invezz 的计划与实际之分。撤回：「142,393 个公告」「两套口径的硬差距 142,393 对 0」「有到期日的空白」「四步推理」「加州是首个强制披露」「年初至今一直第二」「按关键词落位」「最大一笔／转成整数／公司没提 AI」「08-12 是另一套方法第一次出现」「等非 ADP 数据」、共识腿里补的传播故事。信号日 2026-08-12 → 未定；投资层 线索 → 不定级；公司签字层 空白 → 待检验。**未能自开**：纽约 CSV 第 172 行（主机被拒），且我找到的 whatnow 04-07 报道写该公司「did not provide any reason」，与复核所说有出入，两说并记；宝洁演示稿第 22 页；斯坦福论文第 39 页（我取到的文本里没找到 Tucker，其余位置找到了）。台账补了逐字引句与本轮打开日。
