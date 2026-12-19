@@ -105,3 +105,9 @@ state-ai-laws-enacted-count 那一题：一份年度盘点写「前沿模型类 
 
 ### 引用「有几个 X 超过门槛」，必须抄下数据集的覆盖率
 compute-threshold-nobody-reports 那一题：一份逐条计数给出「至少 10^26 的有 4 个」，同一页写明数据集 1,102 个模型里只有 546 个有算力估计、2026 年的 103 个里 77 个没有，并自称「a floor, not a census」。做法：引用任何基于数据集的门槛以上计数，固定抄两样进报告——**覆盖率（有该字段的条目 / 总条目）**，以及发布方自己对这个计数是不是普查的表述；并在正文里写明这是下限。缺了覆盖率，同一个数可以被用来论证门槛太严，也可以被用来论证门槛太松。另外，逐条计数与模型化投影是两种口径，必须分行记录并各带日期与方法，合成一个区间会被读成不确定性区间。
+
+### 二手转述的「某公司自己说……」，要去它最新一期法定文件的同一节核版本
+nvidia-supply-commitments 二次终审：一篇投资文章转述 SK hynix「长期合同下没有可确认的订单簿、价格按月按季重置」，我把它当成截至日的现状写进了报告。回法定文件核：该公司半年报 6-K（期间至 2026-06-30）在 II.5 B. Order Status 确实写着 "there is no order backlog based on long term supply contracts"，而 **11-16 报送、期间至 2026-09-30 的三季报在同一位置已改写成** "has entered into long-term supply agreements for memory semiconductors"，并加上「细节属商业秘密」。全文检索该公司 6-K，"no order backlog" 只命中半年报那一份。做法：凡是「某公司自己说」的**状态描述**（有没有、属于哪一类、怎么定价），去它最新一期的同一节核一遍，两个版本都记下来；二手转述的时点常常停在它写稿时读到的那一版。
+
+### 引公告页上的「累计」数字，要看 modified_time 并写明读的是哪一版
+同一题：Amkor 光州动工页写「Across its operations in Arizona and South Korea, Amkor has now announced multi-year agreements totaling over $3 billion.」，页面可见处只显示 2026-10-29，而 HTML 里 published_time 是 2026-10-29、**article:modified_time 是 2026-11-16**。「has now announced」这种累计写法最容易在改版时被更新，倒挂到首发日就会把后来的事算进那一天。做法：引公告页的累计或「迄今」类数字，先看 meta 里的 modified_time，正文写明引的是哪一版；取不到历史版本就明说。
