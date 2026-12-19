@@ -69,6 +69,15 @@ export function beijing(t) {
   return new Date(ms + 8 * 3600_000).toISOString().slice(5, 16).replace('T', ' ')
 }
 
+/**
+ * The day of the snapshot a plan starts from. The real launcher gives the snapshot's folder
+ * (…/graph_snapshots/2026-12-07/after), the fake gives the day; only the day is ever shown.
+ */
+export function snapshotDay(from) {
+  const m = String(from?.snapshot ?? '').match(/\d{4}-\d{2}-\d{2}/g)
+  return m ? m.at(-1) : null
+}
+
 export const minutesSince = (t, now = Date.now()) => (Number.isFinite(Date.parse(t)) ? Math.max(0, Math.round((now - Date.parse(t)) / 60_000)) : null)
 
 function exec(argv, { cwd, env, timeoutMs }) {
@@ -141,6 +150,8 @@ export class Runner {
 
   async export(label) {
     if (!label) return { ok: false, error: 'bad_arguments', detail: '要给 label' }
+    // export writes files on the launcher's side, so it is gated like start and stop
+    if (!this.allowStart) return { ok: false, error: 'not_enabled', detail: '导出还没有开放（allowStart 没打开）。' }
     return this.call(['export', '--label', String(label)], { timeoutMs: 120_000 })
   }
 
@@ -182,7 +193,9 @@ export class Runner {
     const d = p.dry
     return {
       id: p.id, label: d.label, date: d.date, model: d.model, quota: d.quota ?? this.quota[d.model] ?? null, rerun: !!d.rerun,
-      from: d.from ?? null, warnings: d.warnings ?? [], scale: SCALE, at: p.at, expiresAt: p.at + PLAN_TTL, enabled: !!this.allowStart,
+      // no launcher paths, workspace or command line go to the browser: the line and the snapshot's day only
+      from: d.from ? { line: d.from.line ?? null, day: snapshotDay(d.from) } : null,
+      warnings: d.warnings ?? [], scale: SCALE, at: p.at, expiresAt: p.at + PLAN_TTL, enabled: !!this.allowStart,
     }
   }
 

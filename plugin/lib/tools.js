@@ -7,7 +7,7 @@
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { describeAddress, library, listSignals, overview, signal, topic } from './data.js'
 import { LAYOUTS } from './hub.js'
-import { DEFAULT_MODEL, LAYER_NAMES, MAIN_LINE, MODELS, SCALE, beijing, minutesSince, missingLayers } from './runner.js'
+import { DEFAULT_MODEL, LAYER_NAMES, MAIN_LINE, MODELS, SCALE, beijing, minutesSince, missingLayers, snapshotDay } from './runner.js'
 
 const STRING_OUT = {
   schema: { type: 'string' },
@@ -224,7 +224,12 @@ export function createTools({ defineTool, data, hub, runner, webDir, overlayFile
     async execute(args) {
       switch (args.op) {
         case 'list': return describeList(await runner.list())
-        case 'status': return [describeStatus(await runner.status(args.label)), runner.lastMerge ? `最近一次并入：${mergeText(runner.lastMerge)}` : null].filter(Boolean).join('\n\n')
+        case 'status': {
+          const st = await runner.status(args.label)
+          // the launcher only knows the runs it started; lines started some other way show up in list as running
+          const others = st?.ok && !(st.runs ?? []).length && !args.label ? ((await runner.list())?.lines ?? []).filter(l => l.running).map(l => l.label) : null
+          return [describeStatus(st, others), runner.lastMerge ? `最近一次并入：${mergeText(runner.lastMerge)}` : null].filter(Boolean).join('\n\n')
+        }
         case 'merge': return mergeText(await runner.merge(args.label))
         case 'plan': return describePlan(await runner.makePlan({ date: args.date, model: args.model, from: args.from, rerun: args.rerun === true }), runner.quota)
         case 'stop': return describeStop(await runner.stop(args.label))
@@ -259,7 +264,7 @@ export function describeList(r) {
   return [
     `可跑的日期 ${days.length} 天：${days.join('、') || '无'}`,
     `允许的模型：${(r.models ?? []).map(m => `${m.model}（${m.quota}${m.default ? '，默认' : ''}）`).join('；')}；规模：${SCALE}`,
-    `运行线：${(r.lines ?? []).map(l => `${l.label}${l.running ? '（在跑）' : ''}${l.last_day ? `，最新快照 ${l.last_day}` : ''}`).join('；') || '无'}`,
+    `运行线：${(r.lines ?? []).map(l => `${l.label}${l.running ? '（在跑）' : l.stopped ? '（被停过，没在跑）' : '（没在跑）'}${Array.isArray(l.days_done) ? `，跑完 ${l.days_done.length} 天` : ''}${l.last_day ? `，最新日终快照 ${l.last_day}` : ''}`).join('；') || '无'}`,
     (r.launch_runs ?? []).length ? `启动过的运行：${r.launch_runs.map(x => `${x.label}${x.running ? '（在跑）' : ''}`).join('；')}` : null,
   ].filter(Boolean).join('\n')
 }
@@ -278,10 +283,15 @@ function oneRun(x) {
   ].filter(Boolean).join('\n')
 }
 
-export function describeStatus(r) {
+/** `others`: labels of lines running that the launcher did not start (from list), shown when it has no runs. */
+export function describeStatus(r, others = null) {
   if (!r?.ok) return refusal(r)
   const runs = r.runs ?? []
-  if (!runs.length) return '现在没有运行记录。'
+  if (!runs.length) {
+    const head = '启动器发起的运行：现在没有（没有在跑的，也没有跑完的记录）。'
+    if (others === null) return head
+    return head + (others.length ? `另外有 ${others.length} 条运行线在跑，不是从这里发起的，这里看不到它们的进度：${others.join('、')}。` : '其他运行线也都没有在跑。')
+  }
   const sorted = [...runs].sort((a, b) => String(b.started).localeCompare(String(a.started)))
   return sorted.slice(0, 5).map(oneRun).join('\n\n') + (sorted.length > 5 ? `\n……还有 ${sorted.length - 5} 次更早的运行` : '')
 }
@@ -290,7 +300,7 @@ export function describePlan(r, quota = {}) {
   if (!r?.ok) return refusal(r)
   const w = r.warnings ?? []
   return [
-    `计划（没有启动）：日期 ${r.date}，模型 ${r.model}（额度：${r.quota ?? quota[r.model] ?? '未知'}），从「${r.from?.line}」${r.from?.snapshot ?? ''} 的日终快照接着跑，运行线 ${r.label}${r.rerun ? '（重跑）' : ''}。`,
+    `计划（没有启动）：日期 ${r.date}，模型 ${r.model}（额度：${r.quota ?? quota[r.model] ?? '未知'}），从「${r.from?.line}」${snapshotDay(r.from) ?? ''} 的日终快照接着跑，运行线 ${r.label}${r.rerun ? '（重跑）' : ''}。`,
     `规模：${SCALE}。`,
     w.length ? `启动器的提醒：${w.join('；')}` : '启动器没有提醒。',
     '计划已经放在面板顶部。请把以上内容告诉主人，并请主人在面板顶部点「确认启动」；你自己不能启动。',
@@ -304,6 +314,7 @@ export function describeStop(r) {
 }
 
 export function describeExport(r, st) {
+  if (r?.error === 'not_enabled') return r.detail  // the plugin's own gate, not the launcher
   if (!r?.ok) return refusal(r)
   const run = (st?.runs ?? []).find(x => x.label === r.label)
   return [
@@ -322,7 +333,18 @@ export function mergeText(m) {
   return `${m.label ?? '这次运行'} 没有并进 Atlas（${m.error}${m.step ? `，在${m.step === 'export' ? '导出' : '并入'}这一步` : ''}）：${m.detail}`
 }
 
+/** Each line: how many days, up to which day, and every day that did not start from the previous day's end graph. */
 export function describeAudit(r) {
   if (!r?.ok) return refusal(r)
-  return JSON.stringify(r).slice(0, 3000)
+  const lines = r.lines ?? []
+  if (!lines.length) return '审计：没有运行线。'
+  return [`审计（只读）：${lines.length} 条运行线。`, ...lines.map(l => {
+    const days = l.days ?? []
+    const broken = days.filter(d => d.starts_from_previous_end === false)
+    const unknown = days.slice(1).filter(d => d.starts_from_previous_end === null || d.starts_from_previous_end === undefined)
+    // these are days a run started from a graph, not finished days: the last one may still be running or never have finished
+    return `- ${l.label}：有 ${days.length} 天的起跑图谱${days.length ? `（${days[0].date} 到 ${days.at(-1).date}，最后一天不一定跑完；跑完到哪天看运行线列表里的最新日终快照）` : ''}；` +
+      (broken.length ? `有 ${broken.length} 天不是从前一天的日终图谱开始的：${broken.map(d => `${d.date}（起始 ${d.start_files ?? '?'} 个文件，前一天结束 ${d.prev_end_files ?? '?'} 个）`).join('、')}` : '每一天都从前一天的日终图谱开始') +
+      (unknown.length ? `；${unknown.length} 天没法核对` : '')
+  })].join('\n')
 }
