@@ -15,10 +15,26 @@
 
 ## 未重开
 
-- 2026 年 5 月报告原件里的 "does not recommend action on the proposed Rule 707 at this time"——只读到上面那份二手页面的转述。
 - 第二版 Rule 707 的条文（议程书自称在第 173 页）：同一份 PDF 试过 offset 0、60000、100000，以及同名的 9-23 final 版，均未取到。
 - "artificial intelligence" 定义引自哪部法规：议程书只写 "taken from a statute"。
 
 ## 打不开
 
 - 本轮无。
+
+## 终审补充（12-20，Codex 复核退回重做后重开）
+
+| 日期 | 链接 | 用来证明什么 | 原文关键一句（逐字或注明转述） |
+|---|---|---|---|
+| 2026-05-17 | https://www.uscourts.gov/sites/default/files/document/advisory_committee_on_evidence_rules_may_2026.pdf | 5 月报告原件：暂不建议行动；改写版先请专家审视；901(c) 若 2026 夏发布最早 2028-12-01（主席，条件句） | "The Committee does not recommend action on the proposed Rule 707 at this time."（报告第 1 页）；其余为转述（报告第 11 页，纪要第 7–8、12–15 页） |
+| 2025-05-15 | https://www.uscourts.gov/sites/default/files/document/2025-05-15_evidence_rules_committee_report.pdf | 条文第 75 页 "basic scientific instruments"，注释第 77 页 "simple"；注释第 76 页 702 对不经专家的机器输出 "not obviously applicable"；第 59 页 8 比 1、司法部反对 | 见左 |
+| 2026 年 10 月 | https://www.uscourts.gov/sites/default/files/document/2026-10-evidence-rules-agenda-book.pdf | 议程正文 PDF 第 5 页 "the Committee received testimony at two hearings, as well as more than 70 written comments."、"After review, the Committee at the last meeting voted to withdraw the proposed rule as issued for public comment."；纪要 PDF 第 25 页 59 份与 3/27/27；纪要无撤回表决记录 | 见左 |
+| 修订 2026-08-27 | https://www.uscourts.gov/sites/default/files/document/sept_2026_rules_report_and_attachments_final.pdf | 707 仍列为信息事项「继续审议」；609 被常设委员会 2026-08 一致表决退回咨询委员会 | "continued consideration of a possible New Rule 707 to address evidence that is the product of artificial intelligence"；"the Standing Committee in August 2026 unanimously voted to withdraw the recommendation and to return the proposal to the" |
+| 2026-01-15 | https://www.uscourts.gov/sites/default/files/document/jan-15-hearing-schedule-and-testimony-packet-final.pdf | 第一场听证日期（Rule 609 与新 Rule 707），7 名证人 | "Hearing on Proposed Amendments" "to Rule 609 and new Rule 707" "January 15, 2026" |
+| 现行 | https://www.uscourts.gov/sites/default/files/guide-vol01-ch04-sec440_procedures_for_rules_cmtes_1.pdf | 制度下限：征求意见期与可缩短 | §440.20.40(b) "must extend for at least six months after notice is published in the Federal Register"；§440.20.40(d) "The Standing Committee may shorten the public comment period or eliminate public hearings if it determines"；§440.20.50(b) "If the advisory committee makes substantial changes, the proposed rule should be republished" |
+| 现行 | https://www.law.cornell.edu/uscode/text/28/2074 | 5 月 1 日送交、最早当年 12 月 1 日生效 | "The Supreme Court shall transmit to the Congress not later than May 1 of the year"；其余转述 |
+| 2025-06-11 | https://www.nelsonmullins.com/insights/blogs/red-zone/news/safeguarding-the-courtroom-from-ai-generated-evidence-federal-rule-of-evidence-707-approved-by-judicial-conference | 误述样本：把批准发布征求意见写成司法会议批准、正式采用 | 标题 "Federal Rule of Evidence 707 Approved by Judicial Conference"；"approved several key amendments to the Federal Rules, including the creation of a new provision"；"the formal adoption of Rule 707" |
+| 2026-11-05 | https://www.recordinglaw.com/us-laws/deepfake-laws/deepfake-evidence-in-court/ | 现状被写对；当时 10 月会议无官方记录 | "no minutes or report from that meeting has been published"；"It was not adopted, and 'rejected' is the wrong word: the Committee is studying a revised version." |
+| 未注日期 | https://www.objectionacademy.com/articles/federal-evidence-rules-committee-weighs-ai-evidence-rules-at-fall-2026-mini-conference | 10 月会议结果的二手描述，无官方出处 | "rather than voting on final amendments at that time" |
+
+未找到：复核所称 10 月会议之后的官方报告。找过：法院系统站内文件（检索 evidence rules committee report 2026、Rule 707 October 15 2026）、recordinglaw 11-05 页的说明。
