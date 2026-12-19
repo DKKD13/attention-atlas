@@ -1,42 +1,30 @@
-# 来源台账 · peer-review-llm-policy
+# 用到的链接（peer-review-llm-policy）
 
-## 本轮打开过原文
+## 本轮打开过
 
-- 2026-03-18（3-26 更新） · https://blog.icml.cc/2026/03/18/
-  用来证明：下限、方法、代价。795 条（约 1%）、506 位适用 Policy A 的评审人、每条人工复核、51 人在过半评审里如此、桌拒 497 篇（对应 398 位互评评审人，另 108 位不是在审投稿的互评人）、17 万条短语词典、截止前测试多数模型命中率 80% 以上、族系误报概率 0.0001、对评审质量与意图不作判断。
+- 2025-11-18 · https://www.pangram.com/blog/pangram-predicts-21-of-iclr-reviews-are-ai-generated · 21% 的一手出处 · 原文关键一句：「Pangram analyzed every paper and peer review submitted to ICLR and found 21% of reviews show signs of being AI-generated.」「While Pangram's false positive rate is extremely low, it is non-zero.」「overall false positive rate is 1 in 10,000 on test set documents」；五档分类，15,899 条落在「完全由 AI 生成」；页面写「19,000 papers and 70,000 reviews」，而 15,899 ÷ 21% ≈ 75,710（我的计算）。
+- 2026-03-18（含 03-26 更新） · https://blog.icml.cc/2026/03/18/ · ICML 的水印执法 · 逐字：「the reviewer used an LLM at some point when composing the review」「we are not making a judgment call about the quality of flagged reviews or the reviewers' intentions」；795 条命中、506 位评审人、约占全部评审 1%、51 人过半、桌拒 497 篇（约投稿 2%，对应 398 位互评评审人）、17 万条短语词典、族系误报概率 0.0001；署名为程序主席 Alekh Agarwal、Miroslav Dudik、Sharon Li、Martin Jaggi，科学诚信主席 Nihar B. Shah，传播主席 Katherine Gorman、Gautam Kamath。
+- 2026-09-16 · https://arxiv.org/html/2609.19420v1 · 《Use and Effects of LLMs in Peer Review: A Randomized Experiment and Survey at ICML 2026》 · 中间那一段的唯一测量 · 作者 Sunnie S. Y. Kim、Wesley Hanwen Deng、Jennifer Wortman Vaughan、Buxin Su、Weijie Su、Alekh Agarwal、Sharon Li、Martin Jaggi、Daniel G. Goldstein、Nihar B. Shah、Miroslav Dudík（Microsoft Research NY、宾夕法尼亚大学、Google Research、威斯康星大学麦迪逊分校、EPFL、CMU）——**其中五位与上一条公告署名重合**；匿名事后问卷 1,486 份；保守（禁用）组自报用过 22.5%、未用 77.5%、有过不允许的用法 22.5%，宽松组 91.5% / 8.5% / 36.5%；Pangram 抽样（800 + 500 + 500 条，标签 human-written / AI-generated / mixed）判「完全人写」保守组 52.2%、宽松组 37.0%（随机化子样本 48.2% / 35.4%）。**本轮只读到网页版前十万字符**，§5.2.1 的细分图与 §5.3 的局限一节未读到。
+- 2026-12-04 · https://blog.neurips.cc/2026/12/04/reflections-on-the-neurips-2026-evaluations-datasets-track/ · 信号日的依据 · 关键内容：投稿 PDF 内埋隐藏提示注入，只标记评审或元评审中**完整出现**水印（即输出几乎未经改动）者，由赛道主席逐条人工复核以排除只是提到水印存在的情形；确认 8 位领域主席（约 2.1%）与 25 位评审人（约 0.7%）违规，涉及 33 条评审、12 条元评审；其中 10 人同时是该赛道作者，导致 8 篇桌拒，其中两篇本会被接收；该赛道评审过程不允许使用大模型。赛道主席为 Konstantina Palla、Joaquin Vanschoren、Jessica Schrouff、Alexandre Drouin、Lijun Wu。
+- v1 2026-03-20 / v2 2026-06-23 · https://arxiv.org/html/2603.20450v2 · 检测器可执行性 · 关键内容：表 2 分易、难两个子集，每个子集给 AI-BP / AI-EP / AI-HI 的真阳性率与 H-AI 的假阳性率，末列为纯人写评审的假阳性率；**97.0（Pangram 3.0）/ 96.0（GPTZero）/ 72.1（Fast-DetectGPT 无论文上下文，带上下文 75.3）/ 21.6（Binoculars 无上下文，带上下文 20.5）全部是难子集 AI-BP 列**，AI-BP 指只把论文与会议官方评审指引喂给模型、评审人不贡献任何内容；难子集 H-AI 假阳性率 Pangram 3.1%、GPTZero 3.4%（易子集均 3.0%；按润色所用模型不同，Pangram 在 1.3%–5.5% 之间，GPTZero 对 Qwen-3-30B 为 9.2%）；表 2 说明里逐字「Hence, Polishing-only policies are currently not enforceable.」；完全禁用政策下润色稿被判为 Human 的漏报率 Pangram 74.7%、GPTZero 10.5%；§4.2 的对抗改写（Undetectable AI）**只在易子集上报**，Pangram 检出 100% → 44.6%，GPTZero 误伤 3.0% → 65.6%；约 2,250 次错误指控是按 7.5 万条 × 3% 的推算。**本轮读到网页版前十万字符。**
+- 无日期 · https://iclr.cc/Conferences/2027/AIPolicyForReviewers · 留痕式政策已落地 · 逐字：「you will be required to report your original, self-written paper assessment, and any LM interactions」；允许「有限而负责任地」辅助撰写，披露强制，评审表单内设文本框，违规可导致纪律处分（含桌拒该评审人自己的投稿）。
+- 2026-03-31 · https://blog.iclr.cc/2026/03/31/a-retrospective-on-the · 会议自己没有公布这个数 · 原文关键一句：「While systems exist for detecting LLM-generated content, their accuracy is far from perfect」「we did not want to penalize cases where an LLM was used to assist with writing」；对全部评审跑了两个检测器但未给命中数、未点名工具，只把「两个检测器都判为完全由 LLM 生成」的名单交给领域主席。
+- 2026-05-24 · https://blog.pebblous.ai/report/iclr-2026-ai-peer-review-crisis/en/ · 共识腿材料 · §3.4 表六行，其中「GPTZero (Stanford evaluation)｜Average 22% FP｜Multi-genre text, external evaluation｜Stanford evaluation」——**主体是 GPTZero，来源栏无年份、无作者、无链接**；同表另有「Pangram EditLens｜FP 1 / 100,000｜…(vendor claim)｜Pangram Labs (2026)」与「GPTZero (self-benchmark)｜99.39% accuracy, 0.00% FP｜Vendor claim, no independent verification」；页面确实把两处标为 vendor claim。它另写检测厂商发布在 ICLR 回顾「Days later」之后——**这一处是错的**，厂商页面是 2025-11-18。
+- 2025 年 9 月 · https://www.nber.org/system/files/working_papers/w34223/w34223.pdf · 检测器误报与漏报的学术测量 · 关键内容：表 B.2 里的 0.2222 是 **Pangram** 在 50 词以下短文本、某一模型某一类语料上的**漏报**率；中长文本上 Pangram 的误报率为 0.0000 到 0.0075；作者 Jabarian 与 Imas（芝加哥大学布斯商学院），**不是斯坦福**。
+- 2025-11-23 · https://r02b.github.io/llm_generated_reviews_iclr · 独立研究者对厂商数据的梳理 · 要点：21% 只数五档里的「完全生成」那一档；主张检测结果只应作分流信号。
+- 2025-11-19 · https://blog.iclr.cc/2025/11/19/iclr-2026-response-to-llm-generated-papers-and-reviews/ · 时间线上的一点。
 
-- v1 2026-03-20（v2 2026-06-23） · https://arxiv.org/abs/2603.20450 ，正文取自 https://arxiv.org/pdf/2603.20450
-  标题「Policies Permitting LLM Use for Polishing Peer Reviews Are Currently Not Enforceable」，作者 Saha / Juneja / Chaudhuri / Sajeevan / Shah / Pruthi。
-  用来证明：检测器分不开「润色」与「生成」。表 2 说明句「Hence, Polishing-only policies are currently not enforceable.」；难子集 Pangram 97.0 / 3.1、GPTZero 96.0 / 3.4、Fast-DetectGPT 72.1 / 4.6、Binoculars 21.6 / 0.1；完全禁用政策下漏报 Pangram 74.7%、GPTZero 10.5%；去 AI 味后（仅易子集）Pangram 检出 100→44.6、GPTZero 误伤 3.0→65.6；人写样本取自 PeerRead 3,499 条；EMNLP 2025 政策原话可用于 "paraphrasing, grammatical checks and proof-reading, but not for" 评审内容；按 NeurIPS 7.5 万条 × 3% 推算约 2,250 次错误指控。
+## 未重开
 
-- 2026-03-31 · https://blog.iclr.cc/2026/03/31/a-retrospective-on-the
-  用来证明：会议自己没有公布这个数。原文「While systems exist for detecting LLM-generated content, their accuracy is far from perfect」「we did not want to penalize cases where an LLM was used to assist with writing」；对全部评审跑了两个检测器但未给命中数、未点名工具；名单只给领域主席，「consider this analysis as an aspect of review quality」；处罚口径是反复被标记为低质量评审的人会被移出评审池。
-
-- 2025-11-18 · https://www.pangram.com/blog/pangram-predicts-21-of-iclr-reviews-are-ai-generated
-  用来证明：21% 的一手出处与口径。原文「Pangram analyzed every paper and peer review submitted to ICLR and found 21% of reviews show signs of being AI-generated.」；15,899 条完全生成；五档；「19,000 papers and 70,000 reviews」；「overall false positive rate is 1 in 10,000 on test set documents」；「While Pangram's false positive rate is extremely low, it is non-zero.」；经 OpenReview API 下载 PDF 与 notes；用于桌拒或处罚前应先验证可靠性。
-  我的计算：15,899 ÷ 21% ≈ 75,710，与页面写的 7 万对不上。
-
-- 2025 年 9 月 · https://www.nber.org/system/files/working_papers/w34223/w34223.pdf
-  「Artificial Writing and Automated Detection」，Jabarian 与 Imas，芝加哥大学布斯商学院 / NBER，工作论文 34223。
-  用来纠正那处转述：表 B.2 里的 0.2222 是**漏报**率（50 词以下短文本、Claude Opus 4 的新闻语料），不是误报率，也不是平均值；中长文本上 Pangram 的误报率 0.0000–0.0075；语料为 1,992 条人写样本、六类来源。
-
-- 2025-11-23 · https://r02b.github.io/llm_generated_reviews_iclr
-  用来证明：21% 只数五档里的「完全生成」那一档；检测只作分流信号；作者 Noga H. Rotman。
-
-- 2026-05-24 · https://blog.pebblous.ai/report/iclr-2026-ai-peer-review-crisis/en/
-  用来指认两处错误：把厂商发布说成在 ICLR 回顾「Days later」之后（实际早四个多月）；把 0.2222 写成「Stanford evaluation: Average 22% FP」（机构错、方向错）。该页同时自标「vendor claim」与「a time-buying tool, not a permanent fix」，所以不能当作「有人因此误判」的例子。标题分母 76,139 与正文 75,800 不一致。
-
-- https://iclr.cc/FAQ/LLM
-  用来证明：ICLR 的政策是「允许润色但必须披露」，生成整份评审属潜在道德准则违规，后果可至桌拒该评审人的全部投稿。
-
-## 未重开 / 未独立核实
-
-- ICLR 2025-11-19 的回应原文（时间线引用了，本轮未开）。
-- ICLR 2026 Fact Sheet（76,139 这个分母的一手出处）。
-- arXiv 2611.26286（评审同质化）、2605.03202（反对未经严格评测就自动化评审）：相邻选题，未开。
-- LessWrong 上质疑该检测厂商的帖子：未开。
-- 2603.20450 正文的最后约 1.9 万字符（附录末尾）未读，所以「没有专门的限制一节」这个判断只覆盖已读部分。
+- arXiv 2609.19420v1 的后两万字符（§5.2.1 细分图、§5.3 局限）。
+- arXiv 2603.20450v2 的后两万字符。
+- 被引作「Stanford evaluation」的那份原件：本轮没有找到。
+- ICLR 2026 Fact Sheet、LessWrong 上质疑该检测厂商的帖子：未开。
 
 ## 打不开
 
-- 本轮无。
+- 本轮没有遇到被容器策略拒绝的域名（arxiv.org、blog.icml.cc、blog.neurips.cc、iclr.cc、nber.org 均可取）。
+
+## 检索范围
+
+- 本轮按「ICML LLM reviewer policy watermark」「ICLR AI policy for reviewers 2027」「NeurIPS unauthorized LLM use reviewers」「randomized experiment LLM peer review ICML survey」等词检索。凡是只在检索结果标题里见过的，都记在「未重开」或正文的「没用到的」里。
