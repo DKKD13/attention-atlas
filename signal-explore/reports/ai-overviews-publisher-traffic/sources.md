@@ -50,3 +50,18 @@
 | Pew 2025-07-22 | https://www.pewresearch.org/short-reads/2025/07/22/google-users-are-less-likely-to-click-on-links-when-an-ai-summary-appears-in-the-results/ | 只确认地址 | 8% / 15% 的原始发布方 |
 | Similarweb 公开页 26%、Chartbeat 原件第 4 页 −40.2%、谷歌 05-06 原帖发布时间、Digiday 标题与正文、趋势报告 Google News Initiative 资助、发布日 2026-01-12 | — | 复核核到，我未自开 | 按复核记 |
 | Dan Lauer 12-07 52 站分析；Ahrefs 初版 34.5% | — | 未开 / 只经同一发布方转述 | 不采用 |
+
+## 第二轮终审（2026-12-20，Claude）
+
+| 来源 | 地址 | 本轮怎么核的 | 取到什么 |
+|---|---|---|---|
+| arXiv 2608.18352v1 摘要页 | https://alphaxiv.org/abs/2608.18352v1 | 我打开（摘要页；PDF 正文取不到，显示 Loading PDF） | 标题「AI in Search Reduces Publisher Referrals Without Improving User Experience: Experimental Evidence」；Wang、Gleason、Bart、Wilson、Metaxa；2026-08-18 提交；预注册田野实验 N=1,100 |
+| 同上的转述 | https://ppc.land/googles-ai-mode-cuts-clicks-to-websites-by-18-8-points-field-test-finds/ | 我打开（转述页，2026-11-17） | 招募 2026-03-17—19，基线 3 天、处理 7 天；1,444 入组、1,100 行为样本；AI 模式 −18.8 个百分点（−22.2 到 −15.3）；No AI 组 ITT +2.7（p=0.124），依从调整 +8.8；隐藏成功 51.1%；依从调整与排除规则不在预注册里；新闻站 ITT +7.1（p=0.033），换 Topics API 分类后约为零 |
+| §2「participants were randomly assigned」、§3、§4、H5 原文 | — | 复核核到，我未自开 | 按复核记 |
+| Agarwal 与 Sen 工作论文（SSRN abstract_id=6513059）的转述 | https://www.searchenginejournal.com/ai-overviews-cut-organic-clicks-38-field-study-finds/573145/ ；https://ppc.land/researchers-find-google-ai-overviews-cut-publisher-clicks-39-8/ | 我打开两页转述；原文未开 | AEA RCT Registry 17393 预注册；1,065 名美国台式机 Chrome 用户（Prolific），2026 年 1–2 月各两周；三组；外部点击 0.38→0.61（SEJ）或 0.37→0.62（PPC Land），−38%（SEJ）／−39.8%（PPC Land）；广告点击不变；AI 模式组流失更高、作者称探索性；SSRN 2026-04-03 挂出、06-17 修订（PPC Land） |
+| Search Analytics 接口的 AI 范围 | https://ppc.land/google-puts-its-ai-search-clicks-on-tap-back-to-may-18/ | 我打开（转述页） | scope generativeAi；2026-05-18 之前无数据；「average position and query-level breakdowns aren't included」；AI 概览与 AI 模式不分 |
+| 英国出版商行为要求通知 | https://assets.publishing.service.gov.uk/media/6a1ec73a59fb7a60f827f64e/Publisher_CR_Notice.pdf | 我打开 | 第 4 页 §6「will come into force six months after the date of this Notice」，第 4.b 款九个月；通知日 2026-06-03 |
+| 英国合规报告通知 | https://assets.publishing.service.gov.uk/media/6a1ec37a916cd732dcdaae30/_Publisher_CR_Compliance_Reporting_Notice_.pdf | 我打开 | Version 1 June 2026；§17 前两期各六个月、期末后一个月内交；第 7 页首期 2026-06-03 至 12-03、到期 2027-01-03；§19「the CMA expects to issue a subsequent notice」要求公开摘要或非保密版本 |
+| CMA 说明页 | https://assets.publishing.service.gov.uk/media/6a7195d7aec8358a34958bfa/Publisher_conduct_requirement_-_3_Aug_2026.pdf | 我打开 | 「Google has until 3 December 2026 to comply with the CR」，页面级控制另加 3 个月 |
+| Reuters Institute 表头「Change year-on-year (Nov 2024–Nov 2025)」（印刷 11／物理 13 页） | — | 复核核到，我未自开 | 按复核记 |
+| Digiday「linked to 25% drop」 | — | 复核看到标题（付费预览，未登录），我未开 | 只作标题样本 |
