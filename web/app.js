@@ -797,7 +797,9 @@
     { k: "status", api: "status", label: "名单状态", fold: true, hide: ["none"], note: "研究者在名单里的状态，由你在资料库里决定。来源没有这一项。" },
     { k: "ru", api: "run", label: "哪次运行读入", fold: true, newest: true, name: (v) => runDay(v) + (String(v).startsWith("boot-") ? "，冷启动" : "") },
   ];
-  const HKEEP = ["view", ...HFACETS.map((f) => f.k), "about", "since", "until", "q", "more"];
+  const HKEEP = ["view", ...HFACETS.map((f) => f.k), "about", "since", "until", "q", "sort", "more"];
+  // the orders the hub offers; the address carries one only when it is not the first
+  const HSORT = [["new", "新的在前"], ["old", "旧的在前"], ["fetched", "最近抓到的在前"], ["cited", "agent 引用多的在前"], ["agent", "agent 读到次数多的在前"]];
   const hubHref = (change) => withQ("people", change, HKEEP);
   const hubLabel = (f, v) => {
     const m = HUB.meta;
@@ -809,7 +811,7 @@
     const q = S.v === "people" ? S.q : new URLSearchParams(), list = (k) => (q.get(k) || "").split(",").filter(Boolean);
     const day = (k) => (/^\d{4}-\d{2}-\d{2}$/.test(q.get(k) || "") ? q.get(k) : "");
     const st = { view: ["sources", "cited"].includes(q.get("view")) ? q.get("view") : "items", sel: Object.fromEntries(HFACETS.map((f) => [f.k, list(f.k)])),
-      about: list("about"), since: day("since"), until: day("until"), text: (q.get("q") || "").trim(), shown: Math.min(600, Math.max(60, +q.get("n") || 0)), more: list("more"), moved: false };
+      about: list("about"), since: day("since"), until: day("until"), text: (q.get("q") || "").trim(), sort: HSORT.some(([k]) => k === q.get("sort")) ? q.get("sort") : "new", shown: Math.min(600, Math.max(60, +q.get("n") || 0)), more: list("more"), moved: false };
     // a source or a person may arrive by name, and a kind or 「引用过」 in the artifact's words: the hub wants its own
     const so = [], person = [...st.sel.person];
     // #person-<id> of someone the agent keeps no page for is that person's own list
@@ -837,7 +839,10 @@
     return st;
   }
   const hubQuery = (st) => Object.assign(Object.fromEntries(HFACETS.map((f) => [f.api, st.sel[f.k].join(",")])), { about: st.about.join(","), since: st.since, until: st.until, q: st.text });
-  const hubKey = (st) => JSON.stringify(hubQuery(st));
+  // the list also depends on the order; the counts beside it do not, so they keep their own key
+  const hubListQuery = (st) => Object.assign({ sort: st.sort === "new" ? "" : st.sort }, hubQuery(st));
+  const hubKey = (st) => JSON.stringify(hubListQuery(st));
+  const hubFKey = (st) => JSON.stringify(hubQuery(st));
 
   let HV = null;                 // what is on screen: the list { key, total, items }, the counts beside it { fkey, facets }, error
                                  // (key or fkey null: that answer has not come in yet)
@@ -850,10 +855,10 @@
   // The list comes back at once; counting every group of filters takes the hub about a second on a large store. Each
   // is put on screen as it arrives, and until then what was there stays, dimmed.
   function hubLoad(st, key) {
-    const seq = ++hubSeq, q = hubQuery(st), page = (limit, offset) => hubGet("items", Object.assign({ limit, offset: offset || "", snippet: 600 }, q));
+    const seq = ++hubSeq, fkey = hubFKey(st), lq = hubListQuery(st), page = (limit, offset) => hubGet("items", Object.assign({ limit, offset: offset || "", snippet: 600 }, lq));
     const have = () => (HV && !HV.error ? HV : { key: null, total: 0, items: [], fkey: null, facets: null, error: false });
     let dead = false;
-    const fail = () => { if (seq !== hubSeq || dead) return; dead = true; HV = { key, total: 0, items: [], fkey: key, facets: null, error: true }; hubPaint(); };
+    const fail = () => { if (seq !== hubSeq || dead) return; dead = true; HV = { key, total: 0, items: [], fkey, facets: null, error: true }; hubPaint(); };
     hubAsk = key;
     page(Math.min(st.shown, 200)).then(async (first) => {
       const items = first.items.slice();
@@ -866,7 +871,7 @@
       HV = Object.assign({}, have(), { key, total: first.total, items });
       hubPaint("list");
     }).catch(fail);
-    hubGet("facets", q).then((facets) => { if (seq !== hubSeq || dead) return; HV = Object.assign({}, have(), { fkey: key, facets }); hubPaint("facets"); }, fail);
+    if (have().fkey !== fkey) hubGet("facets", hubQuery(st)).then((facets) => { if (seq !== hubSeq || dead) return; HV = Object.assign({}, have(), { fkey, facets }); hubPaint("facets"); }, fail);
   }
   // text as the hub holds it: links made clickable, the words of a search marked, line breaks kept
   const safeUrl = (u) => (/^https?:\/\//i.test(u || "") ? u : "");
@@ -984,7 +989,7 @@
   const HUB_COUNTING = `<p class="note">正在数每一组有多少条</p>`;
   const facetsLabel = (n) => `筛选${n ? `，已选 ${n} 项` : ""}`;
   function hubItemsView(st) {
-    const key = hubKey(st), listOk = !!HV && HV.key === key, facOk = !!HV && HV.fkey === key;
+    const key = hubKey(st), listOk = !!HV && HV.key === key, facOk = !!HV && HV.fkey === hubFKey(st);
     if (!(listOk && facOk) && hubAsk !== key) hubLoad(st, key);
     const p = HV ? hubParts(st, HV) : null;  // what was on screen stays, dimmed, until the answer is in
     // the two dates are drawn here and left alone when an answer is painted, so a date being typed is never replaced
@@ -995,7 +1000,7 @@
         <div class="facets" id="libSide" data-block="library.facets" aria-label="筛选" aria-busy="${!facOk}"><div id="libFacets">${p ? p.facets : HUB_COUNTING}</div>${dates}<div id="libFacets2">${p ? p.facets2 : ""}</div></div></div>
       <div class="res" id="libRes" data-block="library.results" aria-busy="${!listOk}">
         <div id="libHead">${p ? p.head : ""}</div>
-        <div class="res-head"><span class="res-n num" id="libN">${p ? p.n : "正在读取"}</span><span class="res-tools"><input class="field" type="search" id="libq" value="${esc(st.text)}" placeholder="搜全文" aria-label="在资料库里搜全文"></span></div>
+        <div class="res-head"><span class="res-n num" id="libN">${p ? p.n : "正在读取"}</span><span class="res-tools"><input class="field" type="search" id="libq" value="${esc(st.text)}" placeholder="搜全文" aria-label="在资料库里搜全文"><select class="sel" id="libSort" aria-label="排序">${HSORT.map(([k, l]) => `<option value="${k}"${st.sort === k ? " selected" : ""}>${l}</option>`).join("")}</select></span></div>
         <div id="libChips">${p ? p.chips : ""}</div>
         <div id="libList">${p ? p.list : ""}</div>
       </div></div>`;
@@ -1004,7 +1009,7 @@
   // `part` says which answer ("list" or "facets"); without it everything that is current is drawn again.
   function hubPaint(part) {
     if (!HUB.on || S.v !== "people" || S.id || !HV) return;
-    const st = hubState(), key = hubKey(st), listOk = HV.key === key, facOk = HV.fkey === key;
+    const st = hubState(), key = hubKey(st), listOk = HV.key === key, facOk = HV.fkey === hubFKey(st);
     if (st.view !== "items" || !(listOk || facOk)) return;
     const p = hubParts(st, HV), put = (id, html) => { const el = $(id); if (el) el.innerHTML = html; };
     const act = document.activeElement, fk = act && view.contains(act) ? act.dataset.fk || "" : "";
@@ -1038,7 +1043,7 @@
     const st = hubState(), key = hubKey(st);
     if (HV.key !== key) return;
     btn.disabled = true; btn.textContent = "正在读取";
-    hubGet("items", Object.assign({ limit: PAGE, offset: HV.items.length, snippet: 600 }, hubQuery(st))).then((more) => {
+    hubGet("items", Object.assign({ limit: PAGE, offset: HV.items.length, snippet: 600 }, hubListQuery(st))).then((more) => {
       if (!HV || HV.key !== key) return;
       HV.items.push(...more.items);
       history.replaceState(null, "", withQ("people", { n: String(HV.items.length) }, [...HKEEP, "n"]));
@@ -1762,7 +1767,7 @@
   document.addEventListener("change", (e) => {
     const t = e.target;
     if (t.id === "mapPerson" && mapApi) { mapApi.st.person = t.value || null; mapApi.st.sel = null; mapApi.home(); mapApi.draw(); updateMapChrome(); }
-    else if (t.id === "libSort") location.hash = libHref({ sort: t.value === "new" ? "" : t.value, n: "" });
+    else if (t.id === "libSort") { if (HUB.on) hubApply({ sort: t.value === "new" ? "" : t.value }); else location.hash = libHref({ sort: t.value === "new" ? "" : t.value, n: "" }); }
     else if (t.dataset.date) hubDate(t);
   });
   // a folded group of filters stays the way the reader left it when the column is drawn again

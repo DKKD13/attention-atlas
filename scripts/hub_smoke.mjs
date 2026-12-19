@@ -103,6 +103,15 @@ if (newest) {
   await p.click('#libDatesClear'); await p.waitForTimeout(200); await settle()
 }
 
+// the order of the list. A hub that does not know `sort` answers newest first whatever is asked: then there is nothing to check.
+const old = await api('items?limit=5&sort=old'), oldest = old.body ? old.body.items : []
+if (oldest.length && items.length && oldest[0].uid !== items[0].uid && (await p.$('#libSort'))) {
+  await p.selectOption('#libSort', 'old'); await p.waitForTimeout(200); await settle(); i = await info()
+  const top = await p.evaluate(() => (document.querySelector('#libList .it') || { dataset: {} }).dataset.uid || '')
+  ok('旧的在前: the first row is the oldest item the hub holds', oldest.filter((x) => x.published_at === oldest[0].published_at).some((x) => x.uid === top) && /sort=old/.test(i.hash) && num(i.n) === M.n_items, { hash: i.hash, hub_ms: old.ms })
+  await p.selectOption('#libSort', 'new'); await p.waitForTimeout(200); await settle()
+} else console.log('     this hub does not order items, or the page has no order control: order not checked')
+
 // the whole text of one item, and more rows
 const opener = await p.$('#libList .it [data-act="hub-open"]')
 if (opener) {
