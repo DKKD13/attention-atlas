@@ -28,3 +28,17 @@
 ## 检索范围
 
 - 本轮的页面是按「AI capex 74% GDP growth Q1 2026」「information processing equipment intellectual property products contribution」「BEA measuring artificial intelligence no line item」「contributions to percent change in real GDP intellectual property products」等词检索到的。凡是只在检索结果标题里见过、没有打开的，都记在「没用到的」或「看过但没采用」里。
+
+> 说明：上面「本轮打开过」各行的「关键结构／关键数值」是**概括**，不是逐字引句。逐字关键句见下一节。旧行里「0.81 与 0.74 两个分项两篇一致给出」不成立：TFTC 只给了约 1.55 的合计。
+
+## 终审补充（2026-12-19，Claude，本轮打开）
+
+- 2026-11-17 · https://apps.bea.gov/scb/issues/2026/11-november/1126-experimental-super-intelligence.htm · 官方实验性 SI 统计，推翻「官方没有 AI 口径」 · 「production of SI goods and services contributed 0.5 percent to U.S. GDP, equating to $141.1 billion」；「Current-dollar SI GDP grew 27.6 percent between 2023 and 2024, from $110.6 billion to $141.1 billion」；作者 Highfill、Scott、Georgi；只给现价、无实际值
+- 2026-11 · https://www.bea.gov/sites/default/files/methodologies/si-methodology.pdf · 方法补充：六类构成、自有账户按成本估值 · 「Own-account production is not captured as a market transaction」（第 5 页）；六类：研发、云服务、软件、数据中心建设、咨询与工程服务、服务器与存储制造
+- 2026-02 · https://www.bea.gov/sites/default/files/papers/BEA-WP2026-3.pdf · 摘要原句 · 「Currently, there is not a line item in the U.S. national accounts」
+- 更新至 2026-08-26（年度修订前） · https://alfred.stlouisfed.org/series?seid=Y034RY2Q224SBEA · 第三次估计口径下信息处理设备的 2026 一季度贡献 · 2026Q1 = 0.77（不是 0.81）
+- 最后更新 2026-11-25 · https://fred.stlouisfed.org/data/Y033RY2Q224SBEA · 设备母项贡献 · 2026Q1 = 0.82；2025Q3 0.47、Q4 0.37、2026Q2 0.74、Q3 1.21
+- 2026-08-17 · https://bea.gov/news/blog/2026-08-17/annual-update-gdp-industry-and-state-stats-publicly-available-starting-sept-30 · 年度修订日期 · 「BEA will release this year’s annual update of gross domestic product and related statistics beginning Sept. 30」
+- 2026-11-25 · https://www.bea.gov/news/2026/gdp-second-estimate-and-corporate-profits-3rd-quarter-2026/ · 下一次发布 · 2026-12-23 8:30 EST，三季度第三次估计（页面原文的转述，非逐字）
+- 2026-03 · https://www.bancaditalia.it/pubblicazioni/qef/2026-1006/QEF_1006_26.pdf?language_id=1 · 最早的进口归属处理 · 「Once tech investment is purged by tech imports, its contribution to GDP growth falls markedly.」；「Even under the extreme assumption that all technology imports are fully imputed to technology investment...」；作者 Carpinelli、Natoli、Taboga
+- 2026-06-25 · https://solwd.net/75-of-us-gdp-growth-in-the-first-quarter-was-due-to-ai/ · 转载页，上游 https://www.zerohedge.com/markets/75-us-gdp-growth-first-quarter-was-due-ai · 署名「Tyler Durden」「Thu, 06/25/2026 – 11:10」；「Information Processing equipment, i.e., data centers, grew at a stunning 14%」
