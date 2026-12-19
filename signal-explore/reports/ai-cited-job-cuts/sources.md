@@ -1,0 +1,30 @@
+# 用到的链接（ai-cited-job-cuts）
+
+分三段：本轮打开过（逐字抄出用来证明什么）／未重开／打不开。
+
+## 本轮打开过
+
+- 2026-12-03 · https://www.challengergray.com/wp-content/uploads/2026/12/Challenger-Report-November-2026.pdf · 证明年初至今的口径与排序 · 11 月 75,321，年初至今 692,510；理由表：Market/Economic Conditions 155,638、Artificial Intelligence 142,393、Closing 119,416、Restructuring 93,483、Cost-Cutting 39,049、Technological Update (automation) 1,353、Technological Update (possibly AI) 12、DOGE Downstream Impact 2,000；AI 自 2023 年起作为单独理由跟踪；宝洁与 Allstate 两笔 "reportedly" 与自动化和 AI 有关；方法句「Listings are identified by the location of the layoff or corporate headquarters as stated in announcement.」
+- 2026-12-03 · https://www.challengergray.com/blog/challenger-report-november-2026-job-cut-plans-rise-71/ · 证明 11 月的月度构成 · 11 月 75,321（环比 +71%）；AI 20,992，约 28%，原话「AI was back in a big way in November after three quiet months.」；当月第一仍是 Market/Economic Conditions 25,107（33%），连续第三个月第一；宝洁 11 月称到 2030 年减 20% 到 30% 的产品供应用工。
+- 2026-11 · https://www.challengergray.com/wp-content/uploads/2026/11/Challenger-Report-October-2026.pdf · 证明「第一理由」是月度口径 · 10 月总 43,994；AI 当月 1,265，为全年最低，非当月第一（Market/Economic Conditions 16,407）；AI 年初至今 121,401，约占 2026 年全部裁员的 20%；自 2023 年设类以来累计 193,226；原话「The reasons employers give have shifted from technology to the economy.」
+- 2026-08 · https://www.challengergray.com/wp-content/uploads/2026/08/Challenger-Report-July-2026.pdf · 证明三个技术类理由并列与范围记法 · 表 4 同时有 Artificial Intelligence（7 月 10,970、年初至今 112,713）、Technological Update (automation) 1,353、Technological Update (possibly AI) 12；方法句「Some reductions are announced as a range or over multiple years; Challenger records the announced figure.」；「possibly AI」的用法是公司称新技术为主因而只影射到 AI。
+- 2026-05-18 · https://www.hunton.com/hunton-employment-labor-perspectives/new-york-warn-act-no-ai-related-layoffs-reported-in-first-year-of-adding-ai-related-disclosure-to-the-system · 证明法定口径第一年为零及其制度原因 · 纽约州劳工厅 2025 年 3 月加栏（州长 2025 年 1 月指示），问雇主「technological innovation or automation」是否是裁员原因之一，勾选则须写明是哪种技术；第一年 160 多家公司提交 WARN，无一归因于 AI 或自动化；页面指出法条本身未被修改，因此这一栏是自愿还是强制存疑。
+- 2026-05-18 · https://natlawreview.com/article/new-york-warn-act-no-ai-related-layoffs-reported-first-year-adding-ai-related · 同一篇的另一处发布，用于交叉核对上述事实。
+- 2026-09-30 签署 · https://natlawreview.com/article/california-amends-calwarn-act-require-ai-and-automation-disclosures-layoff-notices · 证明空白层的到期日 · 加州 SB 951，2026-09-30 签署、2027-01-01 生效；适用于「caused in whole or in substantial part by」AI 或其他自动化技术的大规模裁员、迁址或终止；须披露可归因人数（含职位类别与地点）、将被自动化的职能、AI 系统或自动化技术的类别，并在通知顶部写「This notice is for a technology displacement」；现行 Cal/WARN 下未按要求通知可承担补发工资与福利，并面临每日最高 500 美元民事罚款（页面未写 SB 951 新增罚则）。
+- 2026-08-12 · https://digitaleconomy.stanford.edu/app/uploads/2026/08/Canaries_August2026.pdf · 证明第二套方法的独立测量 · ADP 匿名薪资记录，平衡公司面板，按月 2021-01 至 2026-06（部分分析自 2018-01），每月 350 万到 500 万名雇员，限全职、70 岁以下、有正收入；暴露度用 Eloundou 等（2024）GPT-4 β 与 Anthropic Economic Index 使用数据；六条结论含：总就业 2022-11 至 2026-06 涨约 6%、最高暴露五分位涨约 4%；22 到 25 岁高暴露群体比反事实低约 19%（2025-07 版次为 15%）；差距主要通过减少招聘实现，最高暴露年轻人群离职率至少同步下降；下降集中在替代性用法；作者自述描述性非因果、存在预趋势、控制大学学历占比后系数由约 −0.18 衰减到约 −0.09、ADP 幅度大于 ACS 基准（−0.022）、底层数据专有不公开。
+- 2026-10-21 最后更新 · https://digitaleconomy.stanford.edu/project/canaries-dashboard/ · 证明该研究按月更新 · 25,000 家公司、2022 年 11 月约 460 万名雇员；按暴露度、年龄、性别与自动化／增强比例分组；页面最后更新日 2026-10-21，元数据修改日 2026-12-17。
+- 2026-12-01 最后修改 · https://www.bls.gov/news.release/jolts.t05.htm · 提供实际离职的量级对照 · 表 5「Layoffs and discharges levels and rates by industry and region, seasonally adjusted」；总计（千人）：2025-10 为 1,891；2026 年 7 月 1,702、8 月 1,768、9 月 1,657、10 月初值 1,567。
+- 2026-11-24 报道（事件 2026-11-19）· https://www.supplychaindive.com/news/procter-gamble-plans-supply-chain-workforce-cuts-as-automation-expands/875533/ · 证明被计入 AI 列的最大一笔的原话 · 宝洁首席产品供应官 Luc Reynaert 在 2026-11-19 投资者日表示，到 2030 年削减产品供应用工（含承包商）20% 到 30%；公司自己的用词是「robotics, automation and digitization」，页面未显示公司使用「AI」一词。
+- 2026-11-12 · https://invezz.com/news/2026/11/12/ai-layoffs-2026-so-far-job-cuts-firms-jobs-regions/ · 用于判定共识腿 · 正文写雇主「have blamed artificial intelligence for 121,401 announced job cuts」，并写明 Challenger 数的是「layoff plans that US-based employers announce and the reason they give, not people who actually lose work」，图注「Announced plans by US-based employers, not confirmed job losses」，另有「Some plans are phased over years; some never happen」。
+- 2026-10-19（2026-11-05 更新）· https://www.hcamag.com/us/news/general/ai-blamed-for-121401-job-cuts-but-the-labor-data-isnt-buying-it/594129 · 同上 · 写明这些计数反映的是雇主在公告里给出的理由，不是对成因的独立测量；2025 年全年 AI 归因为 54,836；引 Lightcast 经济学家 Elena Magrini 的书面表态称劳动力数据未显示大规模替代，但未给出对应序列与数字。
+
+## 未重开
+
+- 宝洁与 Allstate 的公司原始投资者日材料：本轮没有打开，宝洁那一笔只按行业媒体对投资者日的报道记录，Allstate 那一笔只按 Challenger 的 "reportedly" 标记记录。
+- 纽约州劳工厅的 WARN 数据库：没有逐条下载核对勾选项，零这个结果来自律所复盘。
+- 加州 SB 951 的法案原文：条款内容按律所梳理记录，未打开立法原件；因此罚则一栏只写现行 Cal/WARN 的既有罚则。
+- 各类「AI 裁员追踪器」聚合站点：按硬规矩不作为任何数量断言的依据，本轮没有从中取数。
+
+## 打不开
+
+- 本轮没有遇到被网络策略拒绝的页面。

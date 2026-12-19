@@ -96,3 +96,6 @@ si-renaming-device-list 那一题：FDA 的器械清单自述条目是「primari
 
 ### 会回溯修订的公开看板，要连它的修订说明页一起引
 ai-finds-cves 二次终审：Anthropic 披露看板的说明页有一节「CHANGES BETWEEN UPDATES」，记了把时间口径从太平洋时间改成 UTC、把卡片上的「Reported to tracker」改成「Discovered or logged」（日期因此可能变早），以及 11-02 那次把三项总数相对 10-02 调低，理由逐字是「We found that many reported findings were duplicates of our other findings」。做法：引用任何持续更新的官方看板或台账，固定做两件事——打开它的修订说明页并抄下最近一次修订改了什么，以及在报告里写明自己读到的是哪一天的版本。把这类读数一律当快照，不当台账最终值；拿它当复查基准时，基准里要连修订日一起固定。
+
+### 月度数突然跳升，先在报告自己的构成说明里找三个标记
+ai-cited-job-cuts 那一题：按公告措辞统计的 AI 裁员数从 10 月的 1,265 跳到 11 月的 20,992，报告自己点名的最大一笔是宝洁投资者日说的「到 2030 年减 20% 到 30% 的产品供应用工」，公司原话是 robotics, automation and digitization，没有 AI；而方法说明写着范围与跨年目标按公告数字记。做法：遇到任何月度统计的跳升，先在发布方自己的构成说明里找三个标记——reportedly（归因来自媒体而非当事方）、区间、跨年目标；命中任何一个，就去打开被点名当事方的原话，看它用的是不是统计表上那个词。三件事各自都没错，合起来读才错。
