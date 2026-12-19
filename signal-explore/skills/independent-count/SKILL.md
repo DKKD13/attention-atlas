@@ -124,3 +124,6 @@ provenance-labels-survival 那一题：2026-03-18 有一家标准组织发文报
 
 ### 百科词条、综述汇编不得作为任何数量断言的依据
 同一题：我把三个百分比都读自同一份百科词条，其中一个被它转错了口径——原件的图表标题逐字是「Percent of teens whose teacher(s) flagged their schoolwork as being created by gen AI when it was not」（771 名青少年的自述经历），词条写成了「generative AI detectors had a 20% false positive rate for Black students」。读起来毫无破绽，因为两句话的数字一模一样。做法：这类汇编只能用来找线索与找原件链接；凡是要写进报告、图表或数字核对表的数，必须打开原件抄出它自己的表头或句子，并把原件的受测对象记下来。
+
+### 维护者对产出的验收，不是对那套系统的复现
+ai-finds-cves 二次终审：curl 维护者把一次 AI 审计称作「the 5th external official audit of curl over several years」，听起来像一次正式的独立验证，但他验收的是送来的发现，没有重跑对方的系统，同一篇文章还写这些发现「backed up by a team of skilled humans」。做法：把「接受并修复了这批发现」和「复现了这套发现方法」分成两行记。前者只能抬高「发现已进入维护流程」那一层，后者才是对方法本身的独立检验；维护者给产出命名编号（第几次审计）不改变这个区分，反而常被当成后者引用。

@@ -450,3 +450,14 @@ Codex 给了 12 条必须改，我逐条回原件核，采纳 7 条、撤回 1 �
 **cloudflare-cpu-single-tenant 终审**（Kimi 写、Codex 复核、我回原件核）：5 条必须改全部采纳，同时改正了复核转述里的两处偏差。其一，Akamai 的 8-K **没有**给出任何股权百分比——它给的是 387,051 股 B 类优先股 × 每股可转 20 股 = 至多 774.1 万股普通股当量，行权价每股 Warrant Share 2,226.60 美元；「约 5%／2%／3%」出自新闻稿，「约 111.33 美元」是把 2,226.60 除以 20 得到的派生值。**股数口径优先于比例口径，比例要注明出处。** 其二，那条控制权变更终止权不是 Akamai 的权利而是**客户**的——Anthropic 可在 Akamai 控制权转给其直接竞争对手时终止主服务协议；Cloudflare 那边同样是客户可在控制权转给某些指定公司时无责任终止整份协议。**看终止权先问「这条在谁手里」。** 我自己那 5 条预审里第 1 条是我错了：新闻稿导语前第 1 条项目符号逐字就有 "support CPU workload growth at scale"。
 
 还新立一条实务规矩：引用财报复查节点要分开 reportDate 与 filingDate（同一家公司 2026-06-30 那季的 10-Q 到 2026-08-06 才报送），复查日按报送日设并另设补查日，到期结果分「已披露并达到／已披露但落后或终止／未披露无法检验」三种。
+
+**ai-finds-cves 二次终审**（这份我在 10:13 已终审过一次，Codex 回头复核 7 条，结论「降级后发布」，我逐条回原件后全部采纳或改正）。四处实质错误：
+
+1. **维护流程层定高了一档。** 我用 curl 4 月的确认率回升和 10-14 的正面审计，去撑「这套验证闸门可以推广」，却漏了同一个项目同一年的两份公告：06-15 宣布自 07-01 00:00 CEST 起停止处理漏洞报告（HackerOne 表单与安全邮箱都不处理，08-03 09:00 CEST 才重开，付费支持合同客户不受影响），以及 10-20 宣布自 10-26 起把 LOW/MEDIUM 报告赶出私密渠道、改走公开 GitHub issue，理由逐字「avalanche of vulnerability reports」、维护者「strained, overloaded」，并写明过去几年超过九成提交可很快判定低于 HIGH。**公开材料最完整的那个项目，恰恰是先关门一个月、再拆掉私密分流的那个。** 降为线索。新规矩（scout）：写「某项目采用了某套流程」之前，把这个项目同一年的**停收、改制、积压**三类公告各搜一遍——正面文章传播最广，制度改动往往只在一篇不起眼的公告里。
+2. **起点与信号日都偏晚。** 起点 2025-07-15 → **2024-11-01**：Project Zero 自己的文章逐字写「We believe this is the first public example of an AI agent finding a previously unknown exploitable memory-safety issue in widely used real-world software」「fixed it on the same day」。我的初稿在「看过但没采用」里写着「本轮搜索没有定位到预期的 2024 年原文」——它一直在那里。宽口径信号日 2025-10-29 → **2025-06-24**（XBOW：近 1,060 份提交、130 resolved，且自述提交前经自家安全团队复核，所以这个第二次独立测量自带上限）。
+3. **证伪条件混层。** 我把四条证伪写在同一个列表里，其中「维护者处理时长和积压持续恶化」证伪的是「闸门可推广」，根本不证伪「AI 参与的发现已被接受与修复」；而且这件事**已经发生**，该写进基线而不是留作将来的证伪。「新模型复测失败」也不能追溯否定已经合并的补丁。新规矩（review）：**证伪条件要逐条标出它证伪的是哪一层**，否则任何一条成真都会被读成整份报告被推翻。
+4. **两处时点与性质写错。** 87 个确认漏洞、超过 10 万美元是**公告日 2026-01-26 的累计**，不是 01-31 停止日的结算值；curl 10-14 的「第 5 次外部正式审计」是**维护者对产出的局部验收**，原文还写发现「backed up by a team of skilled humans」，不是重跑 AISLE 那套系统。
+
+另有两处是把初稿**改轻**：Stingrai 的 pending 状态是它自己在方法一节（「Where a CVE cluster is still reserved at NVD, its severities are marked pending rather than estimated」）和 FFmpeg 那一行的单元格里写明的，初稿说它「标题式概括不够严谨」偏重了，真正的问题是标题的 verified 与单元格的 pending 并存；共识腿改写成标准口径「已确认存在口径差异，尚未证实有人因此误判」，但「15 对 5」矛盾消失这个修正经复核后保留。
+
+并补上一条 trace-back 新规矩：Anthropic 披露看板的说明页有「CHANGES BETWEEN UPDATES」，11-02 那次把三项总数相对 10-02 **调低**（理由逐字「We found that many reported findings were duplicates of our other findings」）。**一份会回溯修订的公开看板，引用时要连修订说明页一起引，并写明读到的是哪一天的版本。** 未照搬一条：复核称说明页末段另有 12-05 的修订与「We corrected some records and reassigned some findings.」，该域名在容器网络里取不到实时页面，我只读到 12-03 的存档副本，核不到这句，故只写到 11-02 为止并在正文注明范围。

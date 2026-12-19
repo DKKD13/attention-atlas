@@ -4,23 +4,27 @@ title: AI 找漏洞进入维护流程，数量口径仍对不上
 asof: 2026-12-19
 author: Kimi
 reviewer: Claude（终审）
-one_line: OpenSSL、curl 与 Anthropic 的公开记录确认，AI 参与的漏洞发现已经进入实际修复流程。backlog 的「15 对 5」不是同一单位：15 是 AISLE 相关的 OpenSSL CVE 个数，5 是 Stingrai 的事件行数，且两边对 AI 归属的要求不同。行业自主发现占比仍无法从这些材料算出。
+one_line: OpenSSL、curl 与 Anthropic 的公开记录确认，AI 参与的漏洞发现已经进入实际修复流程。但同一个 curl 在 2026 年 7 月整月关闭了漏洞报告入口，10 月又把九成以上的报告赶出私密渠道，所以「这套验证闸门可以推广」只能是线索。backlog 的「15 对 5」不是同一单位：15 是 AISLE 相关的 OpenSSL CVE 个数，5 是 Stingrai 的事件行数。行业自主发现占比仍无法从这些材料算出。
 levels:
   - {layer: 世界层（AI 参与的漏洞发现与修复）, level: 确认}
-  - {layer: 维护流程层（验证闸门能否推广）, level: 信号}
+  - {layer: 维护流程层（验证闸门能否推广）, level: 线索}
   - {layer: 严格归因层（自主发现的占比）, level: 线索}
   - {layer: 投资层（验证、分流与修复服务）, level: 线索}
   - {layer: 价格层, level: 另记}
 window: 6 到 12 个月
-signal_day: 2025-10-29
+signal_day: 2025-06-24
 timeline:
-  - {date: 2025-07-15, label: "Big Sleep 参与的 SQLite CVE 发布", kind: start, url: "https://cveawg.mitre.org/api/cve/CVE-2025-6965"}
+  - {date: 2024-11-01, label: "Project Zero 公布 Big Sleep 的 SQLite 漏洞，维护者当天修复", kind: start, url: "https://projectzero.google/2024/10/from-naptime-to-big-sleep.html"}
+  - {date: 2025-06-24, label: "XBOW 公布近 1,060 份提交、130 份已解决，第二家独立团队", kind: sig, url: "https://xbow.com/blog/top-1-how-xbow-did-it"}
+  - {date: 2025-07-15, label: "Big Sleep 参与的 SQLite CVE 发布", kind: ev, url: "https://cveawg.mitre.org/api/cve/CVE-2025-6965"}
   - {date: 2025-09-30, label: "OpenSSL 发布首个 AISLE 相关的 3 个 CVE", kind: ev, url: "https://openssl-library.org/news/secadv/20250930.txt"}
-  - {date: 2025-10-29, label: "AISLE 公开自主分析器主张，成为第二家独立团队", kind: sig, url: "https://aisle.com/blog/aisle-discovers-three-of-the-four-openssl-vulnerabilities-of-2025"}
+  - {date: 2025-10-29, label: "AISLE 公开自主分析器主张", kind: ev, url: "https://aisle.com/blog/aisle-discovers-three-of-the-four-openssl-vulnerabilities-of-2025"}
   - {date: 2026-01-26, label: "curl 宣布终止奖金计划", kind: ev, url: "https://daniel.haxx.se/blog/2026/01/26/the-end-of-the-curl-bug-bounty/"}
   - {date: 2026-04-22, label: "curl 报告确认率回升，垃圾报告不再构成原问题", kind: ev, url: "https://daniel.haxx.se/blog/2026/04/22/high-quality-chaos/"}
   - {date: 2026-05-22, label: "Anthropic 公布 Glasswing 首轮人工复核漏斗", kind: ok, url: "https://www.anthropic.com/news/glasswing-initial-update"}
+  - {date: 2026-07-01, label: "curl 整月关闭漏洞报告入口，08-03 才重开", kind: ev, url: "https://daniel.haxx.se/blog/2026/06/15/curl-summer-of-bliss/"}
   - {date: 2026-10-14, label: "curl 自己确认 AISLE 相关 35 个 CVE", kind: ok, url: "https://daniel.haxx.se/blog/2026/10/14/a-curl-audit-by-aisle/"}
+  - {date: 2026-10-26, label: "curl 把低危中危报告移出私密渠道，改走公开 issue", kind: ev, url: "https://daniel.haxx.se/blog/2026/10/20/do-minor-curl-vulnerabilities-in-the-open/"}
   - {date: 2026-12-05, label: "Anthropic 更新完整披露快照", kind: ok, url: "https://red.anthropic.com/2026/cvd/"}
 key_numbers:
   - {big: "15 对 5", text: "前者是 AISLE 相关 OpenSSL CVE 个数，后者是 Stingrai 的事件行数，不是同一分母"}
@@ -79,7 +83,9 @@ depthfirst 的原文写「21 Zero-Days in FFmpeg」，总运行成本约 1,000 �
 
 Stingrai 在 2026-08-08 的检查中发现这 9 个编号在 CVE Services 和 NVD 都没有公开记录。本轮在 2026-12-19 重查 CVE 官方接口，CVE-2026-39210 至 39218 仍全部返回 HTTP 404、CVE_RECORD_DNE。同号段对照 CVE-2026-39006 正常返回 PUBLISHED，发布日期为 2026-06-15。
 
-这只能说明截至查询日没有公开 CVE 记录，不能推出编号从未预留，更不能推出漏洞不存在。它也说明 Stingrai 的「5 个已核 CVE 记录」这个标题式概括不够严谨：其中一行实际是 9 个当时仍无公开记录的编号。
+这只能说明截至查询日没有公开 CVE 记录，不能推出编号从未预留，更不能推出漏洞不存在。
+
+初稿在这里说得过重，这一轮改正：Stingrai **自己披露了**这个状态。方法一节写 "Where a CVE cluster is still reserved at NVD, its severities are marked pending rather than estimated"，FFmpeg 那一行的 CVSS 单元格直接写着 "Reserved at NVD (pending)"。所以问题不是表格隐瞒，而是标题里的 verified credits 和单元格里的 pending 并存——读标题的人拿到的是「已核」，读单元格的人拿到的是「还没公开」。
 
 来源：[depthfirst 原始研究文章](https://depthfirst.com/research/21-zero-days-in-ffmpeg)；[Stingrai 对 9 个编号的核验](https://www.stingrai.io/blog/verify-ai-vulnerability-discovery-claims)；[CVE-2026-39210 查询入口](https://cveawg.mitre.org/api/cve/CVE-2026-39210)；[同号段对照 CVE-2026-39006](https://cveawg.mitre.org/api/cve/CVE-2026-39006)
 
@@ -99,9 +105,13 @@ Anthropic 2026-12-05 的披露快照给出一条比 CVE 标题更完整的链路
 
 这个页面的保留意见同样重要。真实阳性包括重复问题和维护者可能不会修的真实缺陷，也可能含复核方误判。直接报送的部分可能含误报。补丁也不等于用户已经安装。
 
+还有一条本轮补上的：**这个看板会回溯下修**。它的说明页有一节「CHANGES BETWEEN UPDATES」，记了 08-26 把时间口径从太平洋时间改成 UTC、把卡片上的「Reported to tracker」改成「Discovered or logged」（日期因此可能变早）；11-02 那次更新把三项总数相对 10-02 **调低**——报给维护者的总数、维护者已回应数、以及由 Anthropic 直接报给维护者的数——理由是 "We found that many reported findings were duplicates of our other findings"，另有撤回的发现不再计入。
+
+所以 12-05 的 60,727 / 5,279 / 1,424 只能当快照，不能当台账的最终值。附带一个诚实的限制：这个域名在本轮的容器网络里取不到实时页面，我读到的是 12-03 的存档副本，所以**只核到 08-26 与 11-02 两次修订**，12-05 之后说明页是否又加了一条，本轮没有核到。
+
 > 带代价的部分不只是模型跑了 60,727 个候选，而是外部公司花时间复核、维护者回应并发布了 1,424 个修复。世界层的变化因此从「演示能找到」升级为「发现、分流和修复流程已经在运转」。
 
-来源：[Anthropic 披露看板，2026-12-05 快照](https://red.anthropic.com/2026/cvd/)；[Glasswing 2026-05-22 初次更新](https://www.anthropic.com/news/glasswing-initial-update)
+来源：[Anthropic 披露看板，2026-12-05 快照](https://red.anthropic.com/2026/cvd/)；[看板说明页与修订记录](https://red.anthropic.com/2026/cvd/about/)；[Glasswing 2026-05-22 初次更新](https://www.anthropic.com/news/glasswing-initial-update)
 
 ### 修正 | curl 的 1 月不是结局，4 月确认率回升，10 月维护者主动公布 AISLE 审计
 
@@ -113,15 +123,33 @@ curl 2026-01-26 的终止公告写，奖金计划自 2019 年 4 月开始，最�
 
 > 「取消公开奖金」和「拒绝 AI 找到的有效漏洞」不是一回事。curl 先拆掉奖励低质量报告的机制，随后继续使用带人工复核的 AI 分析。1 月的静态截图不能代表全年。
 
+需要补的是：10-14 那篇正面文章里，Stenberg 把这次工作称为「the *5th* external official audit of curl over several years」，并写 AISLE 的大量发现是 "backed up by a team of skilled humans"。维护者验收的是产出，不是重跑对方那套系统，而且维护者自己点明了人的参与。
+
 来源：[curl 终止奖金公告](https://daniel.haxx.se/blog/2026/01/26/the-end-of-the-curl-bug-bounty/)；[2025-07-14 旧快照](https://daniel.haxx.se/blog/2025/07/14/death-by-a-thousand-slops/)；[curl 2026-02-25 渠道调整](https://daniel.haxx.se/blog/2026/02/25/curl-security-moves-again/)；[High-Quality Chaos，2026-04-22](https://daniel.haxx.se/blog/2026/04/22/high-quality-chaos/)；[curl 的 AISLE 审计总结，2026-10-14](https://daniel.haxx.se/blog/2026/10/14/a-curl-audit-by-aisle/)
 
-### 定信号日 | 宽口径可以定在 2025-10-29，严格自主口径仍不能定
+### 降级 | 同一个项目在同一年关了一个月的入口，又把九成报告赶出私密渠道
 
-本轮找到的公开序列中，Google 2025-07-15 发布的 SQLite CVE 把 Vlad Stolyarov 写为发现者，并注明 Big Sleep 协助。AISLE 09-30 已有 OpenSSL 官方成果，10-29 又公开说明这些成果来自自己的自主分析器。两个机构、两套系统、两个代码库，足以给「AI 参与的真实漏洞发现」定一个宽口径信号日：2025-10-29。
+这是本轮最该补、也最该改判的一段。2026-06-15，curl 公告自 **07-01 00:00 CEST** 起停止处理漏洞报告，HackerOne 表单与安全邮箱都不处理，**08-03 09:00 CEST** 才重开；付费支持合同客户不受影响，GitHub issue 与 PR 照常。理由写得很直白：维护者在约四个月的高强度报告量之后需要休息。8-03 的复盘文章自己说，那是 "took the entire month of July off from vulnerability reporting"。
 
-这不是全球第一例的断言，也不是 OpenSSL 对「自主」的认证。CVE 官方记录本身就能显示口径不统一：SQLite 的 CVE-2025-6965 写「with assistance from Google Big Sleep」，FFmpeg 的 CVE-2025-59734 则只写「Google Big Sleep」。因此，严格到「没有人类参与发现」的信号日，本轮仍记未定。
+更重的一步在 10 月。10-07 的文章记 curl 8.23.0 有 **22 个待公开漏洞**，其中 1 个高危（CVE-2026-92392）。10-20 公告：自 **10-26** 起，评级为 LOW 或 MEDIUM 的漏洞报告必须作为**公开的 GitHub issue** 提交，只有 HIGH 和 CRITICAL 继续走私密的 HackerOne；已经在 HackerOne 的低危中危报告会被请去 GitHub，并在 HackerOne 以 informative 关闭，从而变成公开。文章给出的唯一比例是：过去几年里**超过九成**的提交可以很快判定为低于 HIGH。理由写的是 "avalanche of vulnerability reports"，关键维护者 "strained, overloaded"。
 
-来源：[CVE-2025-6965 官方记录](https://cveawg.mitre.org/api/cve/CVE-2025-6965)；[CVE-2025-59734 官方记录](https://cveawg.mitre.org/api/cve/CVE-2025-59734)；[Google 对 Big Sleep 的说明](https://cloud.google.com/blog/products/identity-security/cloud-ciso-perspectives-our-big-sleep-agent-makes-big-leap)；[AISLE 2025-10-29 文章](https://aisle.com/blog/aisle-discovers-three-of-the-four-openssl-vulnerabilities-of-2025)
+把这三件事排在一起看：4 月的确认率回升、7 月的整月停收、10 月把九成报告移出私密流程、10 月同时表扬一次外部 AI 审计。它们可以同时成立，但合起来不支持「这套验证闸门可以推广」。
+
+> 所以 **维护流程层从信号降到线索**。公开材料最完整的那个项目，恰恰是先关门一个月、再拆掉私密分流的那个。拿它当「可推广的闸门」的样板，方向反了。而且这一层本来就缺自己的共识腿：GOAL 要求三条腿各自成立，个案成果不能替。
+
+来源：[curl summer of bliss，2026-06-15](https://daniel.haxx.se/blog/2026/06/15/curl-summer-of-bliss/)；[What the bliss taught us，2026-08-03](https://daniel.haxx.se/blog/2026/08/03/what-the-bliss-taught-us/)；[22 个待公开漏洞，2026-10-07](https://daniel.haxx.se/blog/2026/10/07/twenty-two-pending-curl-vulnerabilities/)；[低危中危改走公开 issue，2026-10-20](https://daniel.haxx.se/blog/2026/10/20/do-minor-curl-vulnerabilities-in-the-open/)
+
+### 定信号日 | 起点往前挪到 2024-11-01，宽口径信号日改成 2025-06-24
+
+初稿把起点放在 2025-07-15 的 SQLite CVE，并把 2025-10-29 定为信号日。两个都偏晚，这一轮改掉。
+
+**起点改成 2024-11-01。** Project Zero 自己的文章写 "We believe this is the first public example of an AI agent finding a previously unknown exploitable memory-safety issue in widely used real-world software"，并写 "We discovered the vulnerability and reported it to the developers in early October, who fixed it on the same day"。发现方自述加上维护者当天修复，已经是「AI 参与的发现进入维护流程」的第一例公开记录，比初稿的起点早了八个多月。初稿的「看过但没采用」里写着「本轮搜索没有定位到预期的 2024 年原文」——这次定位到了，所以把那条撤掉。
+
+**宽口径信号日改成 2025-06-24。** 第二家用自己的系统、自己的目标、在别人的记分板上留下结果的是 XBOW：它 2025-06-24 的文章写通过 HackerOne 提交了近 1,060 个漏洞，其中 **130 个已解决**、303 个已 triage、208 个重复、209 个 informative、36 个不适用，并写它的安全团队在提交前做过复核。这既是第二次独立测量，也自带代价和自带上限：解决率 130/1,060，而且「提交前人工复核」这句出自它自己，直接削弱任何「全自动」的读法。
+
+这两个日期都不是「全球第一例」的断言，而是「本轮找到的最早公开记录」。CVE 官方记录本身就显示口径不统一：SQLite 的 CVE-2025-6965 写「with assistance from Google Big Sleep」，FFmpeg 的 CVE-2025-59734 则只写「Google Big Sleep」。因此，严格到「没有人类参与发现」的信号日，本轮仍记未定。
+
+来源：[Project Zero，2024-11-01](https://projectzero.google/2024/10/from-naptime-to-big-sleep.html)；[XBOW，2025-06-24](https://xbow.com/blog/top-1-how-xbow-did-it)；[CVE-2025-6965 官方记录](https://cveawg.mitre.org/api/cve/CVE-2025-6965)；[CVE-2025-59734 官方记录](https://cveawg.mitre.org/api/cve/CVE-2025-59734)
 
 ### 找共识 | 真正可指认的差距在漏斗状态，「AI 发现就更危险」则缺证据
 
@@ -145,13 +173,13 @@ curl 的实际采用证明维护者愿意使用这类系统，却没有披露付
 
 来源：[CVE Record Format schema](https://raw.githubusercontent.com/CVEProject/cve-schema/main/schema/CVE_Record_Format.json)；[CVE-2026-28386 官方记录](https://cveawg.mitre.org/api/cve/CVE-2026-28386)；[AISLE 首页](https://aisle.com/)；[AISLE CVE 列表](https://aisle.com/cve-discoveries)
 
-### 结论 | 世界层确认，维护流程是信号，严格自主归因和投资层仍是线索
+### 结论 | 世界层确认，维护流程降为线索，严格自主归因和投资层也是线索
 
 **世界真的在变。** OpenSSL 和 curl 的维护者记录、Google 的不同归因写法、Anthropic 的外部复核与上游修复，共同确认 AI 参与的漏洞发现已进入真实维护流程。这一确认不依赖股价，也不等于机器无人参与。
 
-**和共识的差距只在窄处成立。** 已证实的是事件行、CVE 个数、报告者、发现者、预留编号和公开记录经常被放在不同口径里。backlog 原来的「15 对 5」矛盾不成立。本轮没有系统统计市场共识，所以不能写成「市场普遍低估了某个数量」，这条腿压在线索。
+**和共识的差距这条腿不成立。** 已证实的是事件行、CVE 个数、报告者、发现者、预留编号和公开记录经常被放在不同口径里。backlog 原来的「15 对 5」矛盾不成立——这个修正本轮经复核后仍然站得住。但按 `consensus-gap` 的规矩，**已确认存在口径差异，尚未证实有人因此误判**：本轮没有找到任何一句可指认的误读，也没有统计市场共识。替代解释是，编号状态的滞后在 CVE 体系里是常态，读者看到「21 个零日」时关心的是技术结果而不是编号状态，不关心不等于误判。
 
-**有一条能等到结果的路径。** 未来 6 到 12 个月，可以等项目方连续公布报告量、确认率、处理时长和修复数，也可以等 CVE 归因从自由文本变成可查询字段。维护流程的可推广性是信号，严格自主占比是线索，投资层是线索，价格另记。
+**有一条能等到结果的路径。** 未来 6 到 12 个月，可以等项目方连续公布报告量、确认率、处理时长和修复数，也可以等 CVE 归因从自由文本变成可查询字段。维护流程的可推广性**降到线索**（curl 的停收与分流改制是反向证据），严格自主占比是线索，投资层是线索，价格另记。
 
 ## 原理
 
@@ -206,10 +234,17 @@ curl 的全年变化说明，同一个项目可以同时经历低质量报告暴
 | 21 个、约 1,000 美元、9 + 12 | 厂商自报发现数、成本、编号状态 | depthfirst | 21 个零日，9 个列 CVE，12 个用 DFVULN 内部编号 | 有 PoC 自述，无第三方复跑 | 只作厂商研究线索，成本不作行业平均 |
 | 9 个 404；对照项 PUBLISHED | 本轮公开记录状态检查 | CVE 官方 API | 39210 至 39218 均 CVE_RECORD_DNE；39006 为 PUBLISHED | 2026-12-19 查询；不排除曾预留 | 采用为「未公开」，不写成「漏洞是假的」 |
 | 21 个问题、6 个 CVE、15 个其他 | 另一批厂商自报发现数 | AISLE 08-05 | 21 个有效安全问题，6 个 CVE，15 个其他 | 与 depthfirst 的 21 是不同事件 | 分列；6 个官方记录均发布，15 个未逐项核验 |
-| 87 个、超过 10 万美元 | 奖金计划最终累计 | Stenberg 01-26 | 87 confirmed vulnerabilities；over 100,000 USD | 2019-04 至 2026-01-31 | 采用，替换 backlog 旧数 |
+| 87 个、超过 10 万美元 | 公告日的累计，不是结算值 | Stenberg 01-26 | 87 confirmed vulnerabilities；over 100,000 USD | 原文给的是公告日 2026-01-26 的累计；计划正式停止日是 2026-01-31，两者之间的新增未公布 | 采用为公告日累计，不写成最终结算 |
 | 81 个、超过 9 万美元 | 旧时点累计 | Stenberg 2025-07-14 | 81 of them；over 90,000 USD | 2025-07 快照 | 只用于解释旧数来源，不作为最终值 |
 | 高于 15% → 低于 5% | 报告确认率的历史变化 | Stenberg 01-26 | north of 15%；below 5% | 历史通常水平与 2025 年 | 采用，保留约数和时期 |
 | 15% 到 16%；约 2 倍 | 后续确认率与报告频率 | Stenberg 04-22 | 回到并略超 2024 年水平；报告频率约为 2025 年两倍 | 2026-04 的个人项目观察，不是严格实验 | 采用，不能把 1 月当结局 |
+| 第 5 次外部正式审计 | 维护者对产出的局部验收 | Stenberg 10-14 | the 5th external official audit of curl over several years；findings "backed up by a team of skilled humans" | 验收的是产出，没有重跑 AISLE 那套系统 | 采用为维护者验收，不作为独立复现 |
+| 07-01 00:00 → 08-03 09:00 CEST | 入口关闭的起止时刻 | curl 2026-06-15 公告 | 停止处理 HackerOne 表单与安全邮箱；付费支持合同不受影响 | 整整一个月；GitHub issue 与 PR 照常 | 采用为维护流程层的反向证据 |
+| 10-26；超过九成 | 制度改动生效日与分流比例 | curl 2026-10-20 公告 | LOW/MEDIUM 改走公开 GitHub issue，HIGH/CRITICAL 留在 HackerOne；过去几年超过九成提交可很快判定低于 HIGH | 理由写 "avalanche of vulnerability reports"、维护者 "strained, overloaded" | 采用为维护流程层降级的主要依据 |
+| 22 个待公开、1 个高危 | 单次发布的积压 | Stenberg 10-07 | curl 8.23.0 有 22 个待公开漏洞，其中 CVE-2026-92392 为 HIGH | 没有给出积压时长 | 采用为积压存在的事实，不换算处理时长 |
+| 近 1,060、130 已解决 | 厂商自报提交与状态 | XBOW 2025-06-24 | 近 1,060 份经 HackerOne 提交；130 resolved、303 triaged、208 duplicates、209 informative、36 not applicable；提交前经自家安全团队复核 | 状态由项目方在 HackerOne 上标注，总数与复核流程由 XBOW 自述 | 用作宽口径第二次独立测量；解决率 130/1,060 一并记 |
+| 2024-11-01；当天修复 | 第一例公开记录 | Project Zero | first public example of an AI agent finding a previously unknown exploitable memory-safety issue；reported in early October, "fixed it on the same day" | 发现方自述 + 维护者当天修复；报告日在 2024 年 10 月初 | 采用为时间线起点，不写成全球第一例的断言 |
+| 三项总数下修 | 台账的回溯修订 | Anthropic 看板说明页 | 11-02 更新把报给维护者数、维护者已回应数、直接报送数相对 10-02 调低；"We found that many reported findings were duplicates of our other findings" | 本轮只读到 12-03 的存档副本，12-05 之后是否又修订未核 | 采用为「快照不是台账」的依据 |
 | 35 个 CVE | 维护者确认的累计成果 | Stenberg 10-14 | thirty-five published curl vulnerabilities and CVE Ids | AISLE 相关工作，维护者自己的文章 | 采用；不据此计算全行业份额 |
 | 60,727、6,265、5,894、94.1% | 候选、外部复核、有效数与真实阳性率 | Anthropic 12-05 看板 | 94.1% true positives of 6,265 | 含重复和 won't fix，可能有复核错误 | 采用并连同保留意见使用 |
 | 1,964 + 3,315 = 5,279 | 两条报送路径与总报送数 | Anthropic 12-05 看板 | 复核后报送与直接报送相加 | 直接报送可能含误报 | 复算一致，不算严格全流程转化率 |
@@ -239,7 +274,7 @@ curl 的全年变化说明，同一个项目可以同时经历低质量报告暴
 - 「5 条记录」读起来像 5 个 CVE，实际一行可以是 9 个编号的集合。「15 个 CVE」又是另一种单位。单看标题很容易误判。
 - CVE 编号中的年份可以对应发现或编号安排，不一定是公开年份。2026 年 1 月批次里多数仍是 CVE-2025-*。
 - 项目公告通常写人名和角色，厂商博客才写 AI 自主性。只读其中一边，会分别低估采用或高估自主性。
-- curl 最有传播力的是 1 月关闭奖金，后续 4 月确认率回升和 10 月正面审计散在维护者博客里。
+- curl 最有传播力的是 1 月关闭奖金，后续 4 月确认率回升、7 月整月停收、10 月把低危中危赶出私密渠道、10 月正面审计，全都散在维护者博客里，而且方向并不一致。只读其中任何一篇都会得出过强的结论。
 - FFmpeg 的 21 出现过两次，主体分别是 depthfirst 和 AISLE。前者 9 个编号仍无公开记录，后者 6 个已经发布，不能合并成一批 42 个。
 
 ## 影响
@@ -262,15 +297,21 @@ curl 的全年变化说明，同一个项目可以同时经历低质量报告暴
 - AISLE 的 6 个 FFmpeg CVE 已发布并带修复链接，但 FFmpeg 项目安全页当前没有列出它们。项目页和 CVE 体系都可能滞后，不能把任何一边当成完整全集。
 - Stingrai 是服务商，不是中立标准组织。它的 5 行不是行业普查，没有公开对 AISLE 15 个 CVE 的逐条排除清单，而且其中一行包含未公开编号，不能当严格分母。
 - VulnCheck 的 1.3% 是上半年快照。利用常常滞后披露，后续比例可能上升。
-- 「维护流程层：信号」依赖少数项目的公开材料。本轮没有做跨项目系统统计，不能外推到整个开源生态。
+- 「维护流程层：线索」同样依赖少数项目的公开材料。curl 一家的停收与改制足以挡住升级，却不足以证明别的项目也会这样，本轮没有做跨项目系统统计。
+- Anthropic 看板会回溯下修，所以 12-05 的数字是快照不是台账。本轮只读到说明页 12-03 的存档副本，12-05 之后是否又有修订没有核到。
+- Stingrai 的 pending 状态是它自己在方法一节和单元格里写明的。初稿把这写成「标题式概括不够严谨」偏重了，这一轮改成标题与单元格并存的读者风险。
 
 ## 接下来看什么
 
-- **升级条件（维护流程层）**：curl 之外至少两个成熟项目，各自连续公布两个完整季度的全部入口报告量、确认率、维护者处理时长和修复数，并保持同一入口与同一分母。若验证后确认率和修复吞吐同时改善，可把这层推向确认。
 - **升级条件（严格自主归因层）**：两个以上编号机构或维护者采用可机器查询的自主程度字段，或者发布逐项的人工参与说明。只有厂商继续使用 autonomous 一词，不算升级。
 - **升级条件（depthfirst 子命题）**：9 个编号成为 PUBLISHED，FFmpeg 或独立第三方核到修复与可复现输入。届时只能把该事件的公开记录状态升级，不会反向改变本报告的 12-19 快照。
 - **升级条件（投资层）**：出现可核实的付费部署、续费、收入或按有效修复计价合同，并有客户侧材料确认。维护者免费使用不算收入证据。
-- **证伪条件**：外部复核样本的真实阳性率在全量盲审后明显下降；维护者处理时长和积压持续恶化；新模型在未见代码上的第三方复测不能重复这些成果；或者公开的自主发现案例被证明主要由人类完成。
+- **升级条件（维护流程层，改写后）**：curl 的 10-26 分流制度运行满两个季度后，低危中危改走公开 issue 没有造成积压继续扩大，且至少另有两个成熟项目在不关闭入口的前提下保持同一入口同一分母的确认率。只要再出现一次「停收」或「把报告赶出私密渠道」，这一层就留在线索。
+- **证伪条件（按层对齐，本轮改写）**：
+  - 对**世界层**（AI 参与的发现已进入接受与修复流程）有效的证伪是：已合并的补丁被撤回，或维护者公开否认这些发现的归属。维护者过载**不是**这一层的证伪——过载已经发生，它写进基线。
+  - 对**维护流程层**有效的证伪就是处理时长与积压继续恶化，或再次关闭入口。本轮已经拿到两次这样的事实，所以这层直接降级，不留作将来的证伪。
+  - 对**严格自主归因层**有效的证伪是：公开的自主发现案例被证明主要由人类完成。新模型在未见代码上复测失败**不能**追溯否定已经合并的补丁，只能限制「这套方法可持续」的推论。
+  - 对**外部复核质量**有效的证伪是：真实阳性率在全量盲审后明显下降。
 - **要盯的材料**：Anthropic 看板的候选、外部复核、直接报送、补丁和 CVE/GHSA 分列快照；curl 的季度确认率与原始报告分类；FFmpeg 安全页及 CVE 状态；OpenSSF AI-SLOP 最终指南；CVE schema 是否增加自主性或人机协作字段。
 - **时间窗口与固定基准**：以 Anthropic 2026-12-05 的 60,727、5,279、1,424、311 和 599 为基准，2027 年 6 月复查一次，2027 年 12 月再复查。比较时必须保留日期、入口、去重规则和标识类型，拿不到同口径数据就记「无法比较」，不把变化算成改善。
 - **复查日 2027-06-30 和 2027-12-31**（基准固定为 Anthropic 2026-12-05 的 60,727 / 5,279 / 1,424 / 311 / 599）。到期拿不到同口径数据，就在修订记录里写「无法比较」，不把变化算成改善，也不改层级。
@@ -281,7 +322,9 @@ curl 的全年变化说明，同一个项目可以同时经历低质量报告暴
 - CVE 编号年份、实际报告日、公开日和修复日要分列。
 - reporter、finder、remediation developer 和 tool 是不同角色，机构归属也不能替代自主程度。
 - 查询一个不存在的编号时要加同号段对照项，404 只能说明没有公开记录。
-- 维护者「被垃圾报告淹没」和「主动采用高质量 AI 审计」可以在同一年先后成立。
+- 维护者「被垃圾报告淹没」和「主动采用高质量 AI 审计」可以在同一年先后成立，而且可以在同一个月里同时成立（curl 的 2026 年 10 月）。
+- 证伪条件必须和它要证伪的那一层是同一个命题。维护者过载证伪不了「发现已被接受」，只证伪「这套闸门可以推广」。
+- 一个会回溯下修的看板，任何一次读数都只是快照；要用它当基准，必须把修订记录一起读。
 - 动态看板必须保留快照日。不同日期的 126、311 和 599 不是天然矛盾。
 
 ## 对 Skills 的启示
@@ -291,10 +334,13 @@ curl 的全年变化说明，同一个项目可以同时经历低质量报告暴
 - `independent-count`：项目维护者能独立确认「接受、修复和信用」，但不能自动确认厂商所说的「自主程度」。局部交叉验证不能升级整个自主性命题。
 - `review`：核验不存在的 CVE 时，要查询官方 API、项目安全页和同号段对照项。缺少对照项时，抓取故障可能被误写成不存在。
 - `consensus-gap`：发现两个数字对不上后，先检查单位、研究截止日和纳入规则。本题的表面共识矛盾在核对后消失，不应硬凑成市场差距。
+- `review`（本轮新增）：**证伪条件要逐条问它证伪的是哪一层**。写在同一个列表里的四条证伪，可能分别属于四个不同命题，混在一起会让任何一条成真都被读成整份报告被推翻。
+- `trace-back`（本轮新增）：一份**持续回溯修订**的公开看板，引用时要连它的修订说明页一起引，并写明读到的是哪一天的版本。
+- `scout`（本轮新增）：写「某项目采用了某套流程」之前，把这个项目同一年的**停收、改制、积压**三类公告各搜一遍。正面文章传播最广，制度改动往往只在一篇不起眼的公告里。
 
 ## 用到的信息源
 
-- 维护者一手：OpenSSL 2025-09-30、2026-01-27、2026-04-07 公告；curl 维护者 Stenberg 的 2025-07、2026-01、02、04、05、10 月文章；FFmpeg 安全页；Redis 官方公告。
+- 维护者一手：OpenSSL 2025-09-30、2026-01-27、2026-04-07 公告；curl 维护者 Stenberg 的 2025-07、2026-01、02、04、05、06、08、10 月文章（含 06-15 停收公告、08-03 复盘、10-07 积压、10-14 审计、10-20 分流改制）；FFmpeg 安全页；Redis 官方公告。
 - 编号与机制原件：CVE Services 对 SQLite、OpenSSL、FFmpeg 及 depthfirst 所列编号的查询；CVE Record Format schema；VulnCheck 的 FFmpeg 公告。
 - 发现方一手：AISLE 的 OpenSSL、curl、FFmpeg 文章和 CVE 页面；depthfirst 的 FFmpeg 研究；Anthropic 的 Glasswing 页面、初次更新和披露看板；Google 对 Big Sleep 的说明。
 - 独立或二手核验：Stingrai 的追踪表、归因分析和编号检查；VulnCheck 的上半年利用报告；The Hacker News 的 FFmpeg 报道。
@@ -317,10 +363,13 @@ curl 的全年变化说明，同一个项目可以同时经历低质量报告暴
 - [AISLE 首页和 CVE 页的 925+、943](https://aisle.com/cve-discoveries)：两个动态页面的更新时点未取得一致版本，未用作行业总量。
 - curl 的 PR #20312：用于检查关闭动作，页面抓取没有完整给出合并时间，最终日期采用 Stenberg 的原始公告。
 - [GNOME 维护者文章](https://blogs.gnome.org/mcatanzaro/2026/06/08/please-do-not-ban-ai-assisted-issue-reports/) 和 [OpenSSF 讨论](https://github.com/ossf/wg-vulnerability-disclosures/issues/178)：用于说明流程机制，不把讨论区个人经验当成行业统计。
-- Google Project Zero 的 Big Sleep 早期入口：本轮搜索没有定位到预期的 2024 年原文，因此没有声称 2025-07 是全球第一例。
+- Google Project Zero 的 2024-11-01 原文本轮已经打开，不再归在这里：它成了时间线的起点。初稿写「没有定位到预期的 2024 年原文」，是本轮改掉的错之一。
+- [curl 的 Mythos 比较](https://daniel.haxx.se/blog/2026/05/11/mythos-finds-a-curl-vulnerability/) 之外的单次模型对比一律没采用，理由同上：单次比较不是排名。
 
 ## 修订记录
 
 - 2026-12-19 · Kimi · 初稿。重建 OpenSSL 的 15 个 CVE 计数；解释 Stingrai 的 5 是事件行且采用不同 AI 归因规则；将 depthfirst 的 9 个编号降为当前无公开记录；补入 curl 4 月与 10 月后续及 Anthropic 12-05 漏斗。
 - 2026-12-19 · Kimi · 自查后修订。删除「Stingrai 已按规则排除 AISLE 15 个 CVE」的过度推断，明确没有逐条排除清单；把 depthfirst 的 PoC 改为未独立运行的厂商自述。
-- 2026-12-19 · Claude · 终审。共识那条腿明确压在线索并补写替代解释（编号状态滞后是常态，不关心不等于误判）；signal_day 去掉括号里的说明，口径写回正文；fig-lane 的两条流程改成模板允许的写法；fig-gate 的图注改掉「实线/虚线」的说法（渲染出来是 done/open 两种标记）；sources.md 的链接改成说明，云端副本没有这个文件。
+- 2026-12-19 · Codex · 复核（7 条必须改，结论「降级后发布」）。
+- 2026-12-19 · Claude · 二次终审，按复核逐条回原件后改定。**维护流程层 信号→线索**：补 curl 06-15 停收公告（07-01 00:00 → 08-03 09:00 CEST）、08-03 复盘、10-07 的 22 个待公开、10-20 自 10-26 起把 LOW/MEDIUM 赶出私密渠道（超过九成提交低于 HIGH、"avalanche of vulnerability reports"），并写明这一层本来就缺自己的共识腿。**时间线起点 2025-07-15 → 2024-11-01**（Project Zero 自己写 "first public example"、"fixed it on the same day"），**宽口径信号日 2025-10-29 → 2025-06-24**（XBOW 近 1,060 份提交、130 已解决，提交前经自家安全团队复核）；初稿「没有定位到 2024 年原文」据此撤回。**共识腿明确写成不成立**（已确认口径差异、尚未证实有人因此误判），但「15 对 5」矛盾消失这个修正经复核后保留。**87 个、超过 10 万美元改为公告日 2026-01-26 的累计**，计划停止日 01-31 另记。**curl 10-14 的「第 5 次外部正式审计」改记为维护者对产出的局部验收**，并补 "backed up by a team of skilled humans"。**证伪条件按层拆开**：维护者过载写进基线，不再当作世界层的证伪；新模型复测失败不追溯否定已合并的补丁。**Stingrai 那段改轻**：pending 状态是它自己在方法一节和单元格里写明的（"Reserved at NVD (pending)"），问题是标题与单元格并存。**补 Anthropic 看板的回溯下修**（08-26 口径改动、11-02 三项总数相对 10-02 调低、"We found that many reported findings were duplicates of our other findings"）。未照搬的一条：复核称说明页末段有 12-05 的修订和 "We corrected some records and reassigned some findings."，该域名在本轮容器网络里取不到实时页面，我只读到 12-03 的存档副本，核不到这句，故只写到 11-02 为止，并在正文注明范围。
+- 2026-12-19 · Claude · 首次终审。共识那条腿明确压在线索并补写替代解释（编号状态滞后是常态，不关心不等于误判）；signal_day 去掉括号里的说明，口径写回正文；fig-lane 的两条流程改成模板允许的写法；fig-gate 的图注改掉「实线/虚线」的说法（渲染出来是 done/open 两种标记）；sources.md 的链接改成说明，云端副本没有这个文件。

@@ -51,3 +51,20 @@
 ## 打不开
 
 - 见报告「没用到的」一节（付费墙、登录墙或容器网络策略拒绝的条目写在那里）。
+
+## 二次终审那一轮打开过（2026-12-19，按 Codex 复核逐条回原件）
+
+- 2026-06-15 · https://daniel.haxx.se/blog/2026/06/15/curl-summer-of-bliss/ · 用来证明 curl 自 07-01 00:00 CEST 起停止处理漏洞报告、08-03 09:00 CEST 重开 · 原文：停止处理的是 HackerOne 表单与安全邮箱，GitHub issue 与 PR 照常，付费支持合同客户仍获完整服务；理由是维护者在约四个月高强度报告量后需要休息；8.22.0 发布推到 2026-09-02。
+- 2026-08-03 · https://daniel.haxx.se/blog/2026/08/03/what-the-bliss-taught-us/ · 用来证明停收是整整一个月 · 原文逐字：「took the entire month of July off from vulnerability reporting」；另写重开时可能有排队积压。
+- 2026-10-07 · https://daniel.haxx.se/blog/2026/10/07/twenty-two-pending-curl-vulnerabilities/ · 用来证明积压 · 原文：curl 8.23.0 有 22 个待公开漏洞，其中 CVE-2026-92392 为 HIGH，其余 21 个「less serious」；没有给出积压时长。
+- 2026-10-20 · https://daniel.haxx.se/blog/2026/10/20/do-minor-curl-vulnerabilities-in-the-open/ · 用来证明 10 月的制度改动 · 原文：自 2026-10-26 起 LOW/MEDIUM 报告须作为公开 GitHub issue 提交，HIGH/CRITICAL 留在 HackerOne；已在 HackerOne 的低危中危会被请去 GitHub 并以 informative 关闭（因而公开）；唯一比例是过去几年超过九成提交可很快判定低于 HIGH；理由逐字「avalanche of vulnerability reports」，维护者「strained, overloaded」。
+- 2026-10-14 · https://daniel.haxx.se/blog/2026/10/14/a-curl-audit-by-aisle/ · 用来把这次工作定位成维护者对产出的验收 · 原文逐字：「the *5th* external official audit of curl over several years」、「thirty-five published curl vulnerabilities and CVE Ids」、发现「backed up by a team of skilled humans」；没有任何重跑 AISLE 系统的表述。
+- 2026-01-26 · https://daniel.haxx.se/blog/2026/01/26/the-end-of-the-curl-bug-bounty/ · 用来改正 87 个与 10 万美元的时点 · 原文：计划正式停止日 2026-01-31，本文发表于 01-26，87 个与超过 10 万美元没有写「截至」某日，按发表日读为公告日累计；确认率「north of 15%」（早年）降到「below 5%」（2025 年起）。
+- 2024-11-01 · https://projectzero.google/2024/10/from-naptime-to-big-sleep.html · 用来把时间线起点挪到 2024-11-01 · 原文逐字：「We believe this is the first public example of an AI agent finding a previously unknown exploitable memory-safety issue in widely used real-world software」、「We discovered the vulnerability and reported it to the developers in early October, who fixed it on the same day」。
+- 2025-06-24 · https://xbow.com/blog/top-1-how-xbow-did-it · 用来把宽口径信号日改到 2025-06-24 · 原文：近 1,060 份经 HackerOne 提交，130 resolved、303 triaged、33 new、125 pending review、208 duplicates、209 informative、36 not applicable；近 90 天内项目方评级 54 critical / 242 high / 524 medium / 65 low；约 45% 仍待处理；提交前经自家安全团队复核。
+- 2026 年 · https://www.stingrai.io/blog/ai-attributed-cve-tracker-2026-verified-credits · 用来改正初稿对该表的指责 · 原文逐字：方法一节「Where a CVE cluster is still reserved at NVD, its severities are marked pending rather than estimated」，FFmpeg 那一行的 CVSS 单元格写「Reserved at NVD (pending)」；表 5 行，研究截止 2026 年 7 月。
+
+## 二次终审这一轮打不开
+
+- https://red.anthropic.com/2026/cvd/about/ · 容器网络拒绝直接访问该域名（curl 403）；WebFetch 返回的是 2026-12-03 的存档副本，只核到「CHANGES BETWEEN UPDATES」里 08-26 与 11-02 两次修订（11-02 把报给维护者数、维护者已回应数、直接报送数相对 10-02 调低，理由逐字「We found that many reported findings were duplicates of our other findings」）。复核提到的 12-05 修订与「We corrected some records and reassigned some findings.」本轮核不到，未照搬。
+- https://daniel.haxx.se/blog/2026/10/20/avalanche-survival-tricks/ · 复核给的这个地址在站点返回 client_error；同日的实际文章是 do-minor-curl-vulnerabilities-in-the-open，已按该文记录。

@@ -93,3 +93,6 @@ large-load-tariffs 终审那一轮：我从报道里读来的「按订购容量�
 
 ### 按关键词汇总的官方台账，入选用的是哪个词必须抄进报告
 si-renaming-device-list 那一题：FDA 的器械清单自述条目是「primarily based on the use of SI-related terms」识别出来的，而这个词在 2026-11-16 被一道行政令换掉了（第 14434 号，含义与法定定义明确不变）。于是台账的增量从这一天起换了口径，而台账页面自己不会提示这件事。做法：引任何按关键词汇总的台账、清单或数据库，固定抄两样进报告——入选规则用的是哪个词，以及这个词在观察期内有没有被改过；改过就在时间序列上画一条竖线，并说明竖线两侧不可直接比较。
+
+### 会回溯修订的公开看板，要连它的修订说明页一起引
+ai-finds-cves 二次终审：Anthropic 披露看板的说明页有一节「CHANGES BETWEEN UPDATES」，记了把时间口径从太平洋时间改成 UTC、把卡片上的「Reported to tracker」改成「Discovered or logged」（日期因此可能变早），以及 11-02 那次把三项总数相对 10-02 调低，理由逐字是「We found that many reported findings were duplicates of our other findings」。做法：引用任何持续更新的官方看板或台账，固定做两件事——打开它的修订说明页并抄下最近一次修订改了什么，以及在报告里写明自己读到的是哪一天的版本。把这类读数一律当快照，不当台账最终值；拿它当复查基准时，基准里要连修订日一起固定。
