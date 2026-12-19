@@ -163,6 +163,37 @@ if (src) { ms = await go(`#v=library&source=${encodeURIComponent(src.name)}`); i
 const run = (M.agent_runs || []).slice(-1)[0]
 if (run) { ms = await go(`#v=library&run=${encodeURIComponent(run.run)}`); i = await info(); ok(`one run (${run.run}): as many as the hub counts`, num(i.n) === run.n, { ms, n: i.n, hub: run.n }) }
 
+// 知识归类: the column's four groups, and one content type against the hub's own count
+if (M.n_labeled) {
+  const fac = await api('facets')
+  const top = (dim) => (fac.body[dim] || []).filter((x) => x.n).sort((a, b) => b.n - a.n)[0]
+  const c = top('content'), tp = top('topic')
+  ms = await go('#library')
+  const shown = await p.evaluate(() => ['content', 'substance', 'direction', 'topic'].filter((k) => document.querySelector(`[data-facet="${k}"]`)))
+  ok(`归类: ${M.n_labeled} of ${M.n_items} items are labelled, and the column has their groups`, shown.length === 4, shown)
+  if (c) {
+    const inCol = await facetN('content', c.value)
+    ms = await go(`#v=library&content=${encodeURIComponent(c.value)}`)
+    i = await info()
+    const hub = await api(`items?content=${encodeURIComponent(c.value)}&limit=1`)
+    const lb = await p.evaluate(() => { const r = document.querySelector('#libList .it .it-lb'); return r ? [...r.children].map((x) => x.textContent) : null })
+    ok(`归类 ${c.label}: the column's count, the list and the hub agree`, inCol === c.n && num(i.n) === hub.body.total && i.chips.some((x) => x.startsWith(c.label)),
+      { ms, col: inCol, n: i.n, hub: hub.body.total, chips: i.chips })
+    ok(`归类 ${c.label}: the chip says it, so the rows do not repeat it`, lb === null || !lb.includes(c.label), lb)
+  }
+  if (tp) {
+    ms = await go(`#v=library&topic=${encodeURIComponent(tp.value)}`)
+    i = await info()
+    const hub = await api(`items?topic=${encodeURIComponent(tp.value)}&limit=1`)
+    ok(`归类 话题 ${tp.value}: as many as the hub holds`, num(i.n) === hub.body.total, { ms, n: i.n, hub: hub.body.total })
+  }
+  ms = await go('#v=library&labeled=1')
+  i = await info()
+  ok('归类: 只看归过类的 is the hub\'s own count', num(i.n) === M.n_labeled, { ms, n: i.n, hub: M.n_labeled })
+} else {
+  console.log('note: this store has no 知识归类 yet (meta.n_labeled is 0), so those checks are skipped')
+}
+
 // narrow and dark
 await p.setViewportSize({ width: 390, height: 844 }); await go('#library')
 const over = await p.evaluate(() => { const v = document.querySelector('#view'); return { view: v.scrollWidth - v.clientWidth, doc: document.documentElement.scrollWidth - innerWidth } })

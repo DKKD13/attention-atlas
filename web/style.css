@@ -423,6 +423,7 @@ details.fct > summary.fct-h { display: list-item; padding: 12px 0; cursor: point
 details.fct > summary.fct-h a { float: right; }
 details.fct > summary.fct-h::marker { color: var(--graphite); }
 details.fct > ul { margin-top: -8px; }
+details.fct > .field + ul { margin-top: 4px; }  /* a group with a find box: the list starts under it, not over it */
 .dates { display: grid; gap: 8px; margin-top: 8px; }
 .dates label { display: grid; grid-template-columns: 14px minmax(0, 1fr); align-items: center; gap: 8px; font-size: 12px; color: var(--graphite); }
 .dates .field { margin-top: 0; }
@@ -435,6 +436,13 @@ details.fct > ul { margin-top: -8px; }
 .it-x.pre { color: var(--ink-soft); }
 .it-x.full { max-width: 72ch; padding: 8px 0; line-height: 1.75; }
 .it-par { margin-top: 4px; font-size: 12px; color: var(--graphite); overflow-wrap: anywhere; }
+/* 知识归类 under a row: content type, how much it carries, its topics, and on an opened row the grader's note */
+.it-lb { display: flex; flex-wrap: wrap; gap: 0 8px; margin-top: 4px; font-size: 12px; color: var(--graphite); }
+.it-lb > * + *::before { content: "·"; margin-right: 8px; color: var(--faint); }
+.it-lb a { color: inherit; text-decoration: underline; text-decoration-color: var(--rule-firm); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.it-lb a:hover { color: var(--ink); text-decoration-color: currentColor; }
+.it-lb .lb-n { flex: 1 1 100%; color: var(--ink-soft); overflow-wrap: anywhere; }
+.it-lb .lb-n::before { content: none; }
 button.more, button.grp-more { padding: 0; border: 0; background: none; text-decoration: underline; text-decoration-color: var(--rule-firm); text-decoration-thickness: 1px; text-underline-offset: 3px; }
 button.more:hover, button.grp-more:hover { text-decoration-color: currentColor; }
 button.more { position: relative; }

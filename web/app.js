@@ -799,16 +799,22 @@
     { k: "rk", api: "tier", label: "来源分级", order: ["S", "A", "B", "C", "none"], name: (v, l) => (v === "none" ? "没有分级" : l), note: RANK_TIP },
     { k: "ki", api: "kind", label: "类型", top: 6, name: (v) => kindName(v) },
     { k: "channel", api: "channel", label: "发在哪里", top: 6 },
+    // 知识归类: the store labels each item by what it carries. Items not labelled yet fall in none of these.
+    { k: "content", api: "content", label: "内容类型", top: 6, note: "这一条是一手工作、拆解分析、观点判断，还是转述和宣传。还在逐条归类，没归到的条目不在这几项里。" },
+    { k: "substance", api: "substance", label: "信息量", order: ["2", "1", "0"], note: "这一条有没有可以核对的一手细节。" },
     { k: "agent", api: "agent", label: "研究 agent", order: ["read", "unread", "cited"], name: (v) => AGENT_NAME[v] || v },
     { k: "group", api: "group", label: "方向", fold: true, hide: ["none"] },
+    { k: "direction", api: "direction", label: "这条讲的方向", fold: true, note: "这一条本身讲的方向，和上面的「方向」（人或信息源登记的方向）不是一回事。" },
+    { k: "topic", api: "topic", label: "话题", fold: true, top: 8, find: true, note: "归类时记下的话题标签，这里列条数最多的那些。" },
     { k: "region", api: "region", label: "地区", fold: true, hide: ["none"] },
     { k: "status", api: "status", label: "名单状态", fold: true, hide: ["none"], note: "研究者在名单里的状态，由你在资料库里决定。来源没有这一项。" },
     { k: "ru", api: "run", label: "哪次运行读入", fold: true, newest: true, name: (v) => runDay(v) + (String(v).startsWith("boot-") ? "，冷启动" : "") },
   ];
-  // what an address of the library keeps when one filter changes. `cited_by` (material a signal or a direction cites)
-  // and `no_reposts` have no group in the column: a link or the assistant sets them, and a chip takes them off.
+  const HSPLIT = 9;  // the groups above the two dates in the column; the rest go under them
+  // what an address of the library keeps when one filter changes. `cited_by` (material a signal or a direction cites),
+  // `no_reposts` and `labeled` have no group in the column: a link or the assistant sets them, and a chip takes them off.
   // `pin` (one item shown on top of the list) is left out on purpose: it belongs to one address and goes when the list changes.
-  const HKEEP = ["view", ...HFACETS.map((f) => f.k), "about", "cited_by", "no_reposts", "since", "until", "q", "sort", "more"];
+  const HKEEP = ["view", ...HFACETS.map((f) => f.k), "about", "cited_by", "no_reposts", "labeled", "since", "until", "q", "sort", "more"];
   // the orders the hub offers; the address carries one only when it is not the first
   const HSORT = [["new", "新的在前"], ["old", "旧的在前"], ["fetched", "最近抓到的在前"], ["cited", "agent 引用多的在前"], ["agent", "agent 读到次数多的在前"]];
   const hubHref = (change) => withQ("people", change, HKEEP);
@@ -816,13 +822,14 @@
     const m = HUB.meta;
     if (f.k === "person") return personLabel(v);
     if (f.k === "so") return (HUB.sourceBy.get(String(v).toLowerCase()) || { name: v }).name;
-    return ({ ly: LAYER_NAME, channel: m.channel_labels, status: m.status_labels }[f.k] || {})[v] || v;
+    return ({ ly: LAYER_NAME, channel: m.channel_labels, status: m.status_labels, content: m.content_labels, substance: m.substance_labels }[f.k] || {})[v] || v;
   };
   function hubState() {
     const q = S.v === "people" ? S.q : new URLSearchParams(), list = (k) => (q.get(k) || "").split(",").filter(Boolean);
     const day = (k) => (/^\d{4}-\d{2}-\d{2}$/.test(q.get(k) || "") ? q.get(k) : "");
     const st = { view: ["sources", "cited", "portrait"].includes(q.get("view")) ? q.get("view") : "items", sel: Object.fromEntries(HFACETS.map((f) => [f.k, list(f.k)])),
       about: list("about"), citedBy: list("cited_by"), noRe: q.get("no_reposts") === "1", pin: (q.get("pin") || "").trim(),
+      labeled: ["1", "0"].includes(q.get("labeled")) ? q.get("labeled") : "",
       since: day("since"), until: day("until"), text: (q.get("q") || "").trim(), sort: HSORT.some(([k]) => k === q.get("sort")) ? q.get("sort") : "new", shown: Math.min(600, Math.max(60, +q.get("n") || 0)), more: list("more"), moved: false };
     // a source or a person may arrive by name, and a kind or 「引用过」 in the artifact's words: the hub wants its own
     const so = [], person = [...st.sel.person];
@@ -852,7 +859,7 @@
     }
     return st;
   }
-  const hubQuery = (st) => Object.assign(Object.fromEntries(HFACETS.map((f) => [f.api, st.sel[f.k].join(",")])), { about: st.about.join(","), cited_by: st.citedBy.join(","), no_reposts: st.noRe ? "1" : "", since: st.since, until: st.until, q: st.text });
+  const hubQuery = (st) => Object.assign(Object.fromEntries(HFACETS.map((f) => [f.api, st.sel[f.k].join(",")])), { about: st.about.join(","), cited_by: st.citedBy.join(","), no_reposts: st.noRe ? "1" : "", labeled: st.labeled, since: st.since, until: st.until, q: st.text });
   // the list also depends on the order; the counts beside it do not, so they keep their own key
   const hubListQuery = (st) => Object.assign({ sort: st.sort === "new" ? "" : st.sort }, hubQuery(st));
   const hubKey = (st) => JSON.stringify(hubListQuery(st));
@@ -930,7 +937,7 @@
     return text ? `<a href="#${m[0]}"${tipAttr(w ? wTitle(w) : "")}>${esc(text)}</a>` : "";
   }
   const hubTime = (t) => { const s = String(t || ""); return /T00:00:00Z?$/.test(s) ? s.slice(0, 10) : s.slice(0, 16).replace("T", " "); };
-  function hubRow(it, words) {
+  function hubRow(it, words, st) {
     const m = HUB.meta, ap = it.person_id ? atlasPerson(it.person_id, it.person_name) : null, full = hubFull.get(it.uid);
     const name = it.person_name ? (it.person_name_zh ? `${it.person_name_zh} ${it.person_name}` : it.person_name) : "";
     const who = it.person_id ? `<a class="it-src" href="${ap ? hP(ap) : hashFor("people", null, { person: it.person_id })}">${hl(name || it.person_id, words)}</a>`
@@ -952,7 +959,22 @@
       AS.ok ? `<span><button type="button" class="more" data-act="as-attach" data-fk="ask:${esc(it.uid)}"${tipAttr("把这一条附给研究助理，就着它提问")}>问助理</button></span>` : ""];
     return `<li class="it" data-uid="${esc(it.uid)}"><div class="it-top">${who}<span>${esc(tags.filter(Boolean).join(" · "))}</span><time datetime="${esc(it.published_at || "")}">${esc(hubTime(it.published_at))}</time></div>
       ${it.title ? (url ? `<a class="it-t" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${hl(it.title, words)}</a>` : `<span class="it-t">${hl(it.title, words)}</span>`) : ""}
-      ${par}${body}<div class="it-m">${meta.filter(Boolean).join("")}</div></li>`;
+      ${par}${body}${hubLabels(it, !!full, st)}<div class="it-m">${meta.filter(Boolean).join("")}</div></li>`;
+  }
+  // 知识归类 under a row: what kind of content it is, and its topics. Three things are left off:
+  // the middle step of 信息量 ("有具体信息"), which is the common case and says nothing a reader can act on;
+  // a value the reader is filtering by, which the chip above the list already says and every row would repeat;
+  // and the grader's own note, which shows only on an opened row.
+  function hubLabels(it, full, st) {
+    const L = it.labels;
+    if (!L) return "";
+    const only = (k, v) => !(st && st.sel[k].length === 1 && st.sel[k][0] === v);
+    const sub = [0, 2].includes(L.substance) && only("substance", String(L.substance)) ? (HUB.meta.substance_labels || {})[String(L.substance)] : "";
+    const bits = [L.content && only("content", L.content) ? `<a href="${hashFor("people", null, { content: L.content })}">${esc(L.content_label || L.content)}</a>` : "",
+      sub ? `<span>${esc(sub)}</span>` : "",
+      ...(L.topics || []).filter((t) => only("topic", t)).slice(0, 4).map((t) => `<a href="${hashFor("people", null, { topic: t })}">${esc(t)}</a>`),
+      full && L.note ? `<span class="lb-n">${esc(L.note)}</span>` : ""].filter(Boolean);
+    return bits.length ? `<p class="it-lb">${bits.join("")}</p>` : "";
   }
   // the head of the list when it is one person's or one source's: who it is, where they publish, how far the store reaches
   const CHECKED = { likely: "名字和机构对得上，没有直接链接", unverified: "还没核实是不是本人" };
@@ -1019,6 +1041,7 @@
       ...st.about.map((id) => chip(hubHref({ about: st.about.filter((x) => x !== id).join(",") }), `写的是 ${personLabel(id)}`)),
       ...st.citedBy.map((ref) => chip(hubHref({ cited_by: st.citedBy.filter((x) => x !== ref).join(",") }), `${refName(ref)} 引用的`)),
       ...(st.noRe ? [chip(hubHref({ no_reposts: "" }), "不看转发")] : []),
+      ...(st.labeled ? [chip(hubHref({ labeled: "" }), st.labeled === "1" ? "只看归过类的" : "只看还没归类的")] : []),
       ...(st.since ? [chip(hubHref({ since: "" }), `${st.since} 起`)] : []), ...(st.until ? [chip(hubHref({ until: "" }), `到 ${st.until}`)] : [])];
     const one = (a) => (a.length === 1 && !["none", "any"].includes(a[0]) ? a[0] : "");
     const head = one(st.about) && !st.sel.person.length ? hubPersonHead(one(st.about), "about") : one(st.sel.person) && !st.about.length ? hubPersonHead(one(st.sel.person), "own")
@@ -1026,12 +1049,12 @@
     // the pinned item stands above the list, whole; the list under it leaves it out
     const pinned = hubPin(st), rows = pinned ? v.items.filter((it) => it.uid !== pinned.uid) : v.items;
     const pin = !pinned ? "" : `<section class="pin" data-block="library.pinned" aria-label="置顶的一条"><h3 class="grp-h"><span>置顶的一条</span><a class="more" data-fk="unpin" href="${hubHref({})}">取消置顶</a></h3>
-      ${pinned.it ? `<ul class="its">${hubRow(pinned.it, words)}</ul>` : `<p class="note">${pinned.err ? "资料库里没有这一条，可能已经被删掉了。" : "正在读取"}</p>`}</section>`;
-    const list = v.key === null ? "" : rows.length ? `${pinned ? `<h3 class="grp-h">当前筛选的其他条目</h3>` : ""}<ul class="its">${rows.map((it) => hubRow(it, words)).join("")}</ul>${v.items.length < v.total ? `<button type="button" class="grp-more" data-act="hub-more" data-fk="more-rows">已显示 ${fmt(v.items.length)} 条，再显示 ${PAGE} 条</button>` : ""}`
+      ${pinned.it ? `<ul class="its">${hubRow(pinned.it, words, st)}</ul>` : `<p class="note">${pinned.err ? "资料库里没有这一条，可能已经被删掉了。" : "正在读取"}</p>`}</section>`;
+    const list = v.key === null ? "" : rows.length ? `${pinned ? `<h3 class="grp-h">当前筛选的其他条目</h3>` : ""}<ul class="its">${rows.map((it) => hubRow(it, words, st)).join("")}</ul>${v.items.length < v.total ? `<button type="button" class="grp-more" data-act="hub-more" data-fk="more-rows">已显示 ${fmt(v.items.length)} 条，再显示 ${PAGE} 条</button>` : ""}`
       : empty("没有符合的条目", "去掉一个筛选条件，或者换个搜索词。");
-    return { head, pin, facets: v.facets ? HFACETS.slice(0, 7).map(facet).join("") : HUB_COUNTING, facets2: v.facets ? HFACETS.slice(7).map(facet).join("") : "", nPicked: chips.length,
+    return { head, pin, facets: v.facets ? HFACETS.slice(0, HSPLIT).map(facet).join("") : HUB_COUNTING, facets2: v.facets ? HFACETS.slice(HSPLIT).map(facet).join("") : "", nPicked: chips.length,
       n: v.key === null ? "正在读取" : `${fmt(v.total)} 条<small>${v.total < HUB.meta.n_items ? `共 ${fmt(HUB.meta.n_items)} 条` : "本机资料库的全部"}</small>`,
-      chips: chips.length ? `<p class="chips">${chips.join("")}<a class="more" href="${hubHref(Object.assign(Object.fromEntries(HFACETS.map((f) => [f.k, ""])), { about: "", cited_by: "", no_reposts: "", since: "", until: "" }))}">全部清除</a></p>` : "", list };
+      chips: chips.length ? `<p class="chips">${chips.join("")}<a class="more" href="${hubHref(Object.assign(Object.fromEntries(HFACETS.map((f) => [f.k, ""])), { about: "", cited_by: "", no_reposts: "", labeled: "", since: "", until: "" }))}">全部清除</a></p>` : "", list };
   }
   const HUB_COUNTING = `<p class="note">正在数每一组有多少条</p>`;
   const facetsLabel = (n) => `筛选${n ? `，已选 ${n} 项` : ""}`;
@@ -1106,7 +1129,7 @@
     const uid = li && li.dataset.uid, it = uid ? (hubPinned && hubPinned.uid === uid ? hubPinned.it : null) || (HV ? HV.items.find((x) => x.uid === uid) : null) : null;
     if (!it) return;
     const words = hubState().text.toLowerCase().split(/\s+/).filter(Boolean);
-    const swap = () => { const tmp = document.createElement("ul"); tmp.innerHTML = hubRow(it, words); const next = tmp.firstElementChild; li.replaceWith(next); const b = next.querySelector("[data-fk]"); if (b) b.focus({ preventScroll: true }); };
+    const swap = () => { const tmp = document.createElement("ul"); tmp.innerHTML = hubRow(it, words, hubState()); const next = tmp.firstElementChild; li.replaceWith(next); const b = next.querySelector("[data-fk]"); if (b) b.focus({ preventScroll: true }); };
     if (!open) { hubFull.delete(uid); swap(); return; }
     hubGet("item", { uid }).then((full) => { hubFull.set(uid, full); if (li.isConnected) swap(); }, () => { const b = li.querySelector('[data-act="hub-open"]'); if (b) b.textContent = "没读到，再试一次"; });
   }
@@ -1229,7 +1252,8 @@
     AS.open = on;
     store("atlas-assist-open", on);
     asLayout();
-    if (on) { asLog(); const t = $("#asText"); if (t) t.focus({ preventScroll: true }); }
+    // while it was closed the reader may have moved the page, and asSync leaves a closed panel alone: catch it up here
+    if (on) { asSync(); asLog(); const t = $("#asText"); if (t) t.focus({ preventScroll: true }); }
   }
   AS_DOCK.addEventListener("change", asLayout);
 
@@ -1250,6 +1274,11 @@
     put("kind", st.sel.ki.join(","));
     put("agent", st.sel.agent.join(","));
     put("cited_by", st.citedBy.join(","));
+    put("direction", st.sel.direction.join(","));
+    put("topic", st.sel.topic.join(","));
+    put("content", st.sel.content.join(","));
+    put("substance", st.sel.substance.join(","));
+    put("labeled", st.labeled);
     if (!person) { put("status", st.sel.status.join(",")); put("group", st.sel.group.join(",")); put("region", st.sel.region.join(",")); }
     put("q", st.text); put("since", st.since); put("until", st.until);
     if (st.noRe) c.no_reposts = true;
@@ -1268,6 +1297,7 @@
     if (st.since || st.until) extra.push(`${st.since || "最早"} 到 ${st.until || "今天"}`);
     if (st.citedBy.length) extra.push(st.citedBy.map(refName).join("、") + " 引用的");
     if (st.noRe) extra.push("不看转发");
+    if (st.labeled) extra.push(st.labeled === "1" ? "只看归过类的" : "只看还没归类的");
     return { main, extra };
   }
   const asWhereText = () => { const w = asWhere(); return w.main + (w.extra.length ? " · " + w.extra.join(" · ") : ""); };
@@ -1275,7 +1305,7 @@
     if (AS.attach.length) return ["这几条在说什么？背景和关键名词讲一下", "这个说法和别人的看法一致吗？", "这个人之前在这件事上说过什么？"];
     const p = asOne(hubState().sel.person) || asOne(hubState().about);
     if (p) { const n = personLabel(p); return [`${n} 最近一个月在关注什么？哪几条值得读原文？`, `${n} 有哪些亲手做的工作（代码、论文、实验）？`, `把 ${n} 讲得最具体的几条挑出来`]; }
-    return ["最近一周，有没有几个人在说同一件事？", "最近两周谁发了新论文或新代码？", "现在筛出来的这些里，哪几条值得先读？"];
+    return ["最近一周，有没有几个人在说同一件事？", HUB.meta.n_labeled ? "最近一个月，有可核对一手细节的内容有哪些？" : "最近两周谁发了新论文或新代码？", "现在筛出来的这些里，哪几条值得先读？"];
   }
 
   // ---------- the panel ----------
@@ -1435,7 +1465,8 @@
   }
 
   // ---------- moving the page ----------
-  const AS_VIEW = { channel: "channel", status: "status", group: "group", region: "region", q: "q", since: "since", until: "until", source: "so", layer: "ly", role: "ro", tier: "rk", kind: "ki", agent: "agent", cited_by: "cited_by", about: "about" };
+  const AS_VIEW = { channel: "channel", status: "status", group: "group", region: "region", q: "q", since: "since", until: "until", source: "so", layer: "ly", role: "ro", tier: "rk", kind: "ki", agent: "agent", cited_by: "cited_by", about: "about",
+    direction: "direction", topic: "topic", content: "content", substance: "substance", labeled: "labeled" };
   function asApply(v) {
     const to = {};
     Object.entries(AS_VIEW).forEach(([k, key]) => { if (v[k]) to[key] = String(v[k]); });

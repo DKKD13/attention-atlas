@@ -45,6 +45,7 @@
 资料库读本机全部内容时（见下面「资料库的两种数据」）多出这些筛选：`person`（研究者，资料库的 id、这里人物页的 id 或名字都行）、`about`（写的是谁）、
 `channel`（发在哪里）、`agent`（`read` `unread` `cited`）、`group`、`region`、`status`、`since`、`until`、`cited_by`（被哪条信号或技术方向引用）、`no_reposts`、`n`（已经显示了多少条）；`sort` 的值换成 `old`、`fetched`（最近抓到的在前）、`cited`（agent 引用多的在前）、`agent`。例如 `#v=library&person=lucas-beyer&agent=read`。
 `view=portrait` 是某一个人的画像（资料库写了才有），`pin=<条目 uid>` 把某一条置顶在列表最上面，例如 `#v=library&person=<id>&view=portrait`、`#v=library&person=<id>&pin=x:1867…`。
+资料库归过类的内容还认 `content`（内容类型，如 `first_hand` `teardown` `opinion`）、`substance`（`2` `1` `0`）、`direction`（这条讲的方向）、`topic`（话题）、`labeled`（`1` 只看归过类的，`0` 只看还没归类的），例如 `#v=library&content=first_hand&substance=2&topic=GRPO`。
 资料库自己托管页面、并且配好了模型时，页面右边还有一个研究助理（`library.assistant`）：它只读资料库，宿主不用管它；`Atlas.state()` 里的 `library` 仍然只说这一页读的是全部内容还是 agent 读过的那些。
 
 旧版的短写法（`ly` `ro` `pr` 等）和页面内部的名字（`watch` `objects` `people`）仍然认。

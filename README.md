@@ -87,7 +87,8 @@ HUB_ATLAS_WEB=<这个仓库>/web python3 server/hub.py     # 在 researcher-hub 
 - 切换之后：逐条看正文、搜全文、按研究者、来源、类型、发在哪里、发布时间、agent 读过或引用过筛选，按新旧、最近抓到、agent 引用多少排序；每位研究者有「agent 的记录 / 画像 / 本人发的 / 报道与访谈」几个页签；「按来源看」列出名单上所有人和所有来源。
 - **人物画像**：资料库里给某个人写了画像时，这个人多一个「画像」页签：简历、方向变化、代表作、最近在关注、观点、合作和交流圈、渠道习惯，每一条后面跟着出处小标签，点一下就把那一条原文置顶在这个人的列表上。画像是资料库写的，Atlas 原样显示、不加判断；资料库导入时检查出的问题列在画像上方，那几处先别当准。
 - **研究助理**：资料库自己托管这个页面时，右上角多一个「问助理」。助理只读这个资料库，知道页面此刻按什么筛，回答里的方块是出处、点开就在页面上打开那一条，也可以把页面切到它想给你看的一批内容并留「回到之前」。每条内容后面有「问助理」，可以把那一条附进去提问（最多 5 条）。窗口宽的时候它停在右边一栏，窄的时候浮在页面上；换页不会打断正在进行的问答。助理要资料库配好模型（`/api/meta` 里的 `assistant_ready`），而且页面和资料库是同一个地址（回答是 POST 请求，跨地址不放行）。
-- 地址多出这些筛选：`person` `about`（写的是谁）`channel` `agent`（`read` `unread` `cited`）`group` `region` `status` `since` `until` `q` `cited_by`（被哪条信号或技术方向引用）`no_reposts` `sort`（`old` `fetched` `cited` `agent`），例如 `#v=library&person=<id>&agent=read`。人可以写资料库的 id、这里人物页的 id 或名字，来源可以写名字。`#v=library&person=<id>&view=portrait` 是这个人的画像，`&pin=<条目 uid>` 把某一条置顶在列表最上面。
+- **知识归类**：资料库一边跑一边给每条内容归类，页面照着显示。筛选栏多出「内容类型」（一手工作、拆解分析、观点判断、转述、发布宣传……）、「信息量」（有没有可以核对的一手细节）和折叠起来的「这条讲的方向」「话题」；每条内容下面多一行，写着它是什么、有没有一手细节、涉及哪几个话题，点一下就按那一项筛。还没归类的条目没有这一行。两处留白是有意的：信息量的中间档「有具体信息」是常态，不写在条目上；已经在筛的那一项上面的标签已经说过，条目上不再重复一遍。展开全文时才显示归类时记下的那句话。
+- 地址多出这些筛选：`person` `about`（写的是谁）`channel` `agent`（`read` `unread` `cited`）`group` `region` `status` `since` `until` `q` `cited_by`（被哪条信号或技术方向引用）`no_reposts` `content` `substance` `direction` `topic` `labeled`（`1` 只看归过类的，`0` 只看还没归类的）`sort`（`old` `fetched` `cited` `agent`），例如 `#v=library&person=<id>&agent=read`、`#v=library&content=first_hand&substance=2`。人可以写资料库的 id、这里人物页的 id 或名字，来源可以写名字。`#v=library&person=<id>&view=portrait` 是这个人的画像，`&pin=<条目 uid>` 把某一条置顶在列表最上面。
 - 资料库的内容按需读取，不进这个仓库，也不进发布出去的页面。
 - 检查：`node scripts/hub_smoke.mjs --base http://127.0.0.1:8765`（要有 Playwright，没装它自带的浏览器时用本机的 Chrome；只发读取请求，页面上的每个数都和资料库自己的回答对一遍）。
 
