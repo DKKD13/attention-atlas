@@ -122,6 +122,9 @@ svg { flex: none; }
 .sub { color: var(--ink-soft); max-width: 46em; }
 .note, .meta, .by { font-size: 12px; line-height: 1.6; color: var(--graphite); }
 .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; }
+/* .meta 里不带类名的那几个「去看更多」链接只有一行 19px 高，和 .more 一样给它一圈外扩 */
+.meta > a:not([class]) { position: relative; }
+.meta > a:not([class])::before { content: ""; position: absolute; inset: -11px -4px; }
 .sec { display: flex; flex-direction: column; gap: 12px; }
 .sec + .sec { margin-top: 32px; }
 .sec-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px; }
@@ -192,8 +195,8 @@ a.srcmark:hover { color: var(--ink); background: var(--touch); }
 
 /* ---------- tables ---------- */
 .tbl { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
-.tbl td > a { position: relative; }
-.tbl td > a::before { content: ""; position: absolute; inset: -12px 0; }
+.tbl :is(td, th) > a { position: relative; }
+.tbl :is(td, th) > a::before { content: ""; position: absolute; inset: -12px 0; }
 .tbl th, .tbl td { padding: 12px; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top; }
 .tbl thead th { padding-top: 0; padding-bottom: 8px; border-bottom-color: var(--rule-firm); font-size: 12px; font-weight: 500; color: var(--graphite); white-space: nowrap; vertical-align: bottom; }
 .tbl th:first-child, .tbl td:first-child { padding-left: 0; }
@@ -376,6 +379,9 @@ details.orig > .md, .sec-d > .md, .sec-d > .note { margin-top: 4px; }
 .tl .x { line-height: 1.75; overflow-wrap: anywhere; }
 .tl li.to .x { color: var(--ink-soft); }
 .links { display: flex; flex-wrap: wrap; gap: 4px 8px; font-size: 12px; }
+/* 时间线每条下面的「链接」只有一行 19px 高，所在的 p 独占一行，往外扩一圈到 41px */
+.links > a { position: relative; }
+.links > a::before { content: ""; position: absolute; inset: -11px -4px; }
 .more-l { padding-left: 20px; color: var(--ink-soft); line-height: 1.6; }
 .plist { list-style: none; display: flex; flex-direction: column; gap: 8px; }
 .plist li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 8px; }
