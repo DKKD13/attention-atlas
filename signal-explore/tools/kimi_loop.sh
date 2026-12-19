@@ -25,7 +25,7 @@ loop() {
     wait "$kp"; rc=$?
     kill "$wp" 2>/dev/null
     echo "$(date '+%F %T') round $n exit $rc; $(grep -o 'ROUND DONE.*' "$log" | tail -1)" >>"$DIR/logs/loop.log"
-    if grep -Eqi '\b(401|402|403)\b|unauthori[sz]ed|payment required|insufficient balance|upgrade your plan' "$log"; then
+    if ! grep -q 'ROUND DONE' "$log" && grep -Eqi '\b(401|402|403)\b|unauthori[sz]ed|payment required|insufficient balance|upgrade your plan' "$log"; then
       echo "$(date '+%F %T') auth/billing error, stopping" >>"$DIR/logs/loop.log"; break
     fi
     if grep -Eqi '\b429\b|rate limit|usage limit|quota' "$log" && ! grep -q 'ROUND DONE' "$log"; then
