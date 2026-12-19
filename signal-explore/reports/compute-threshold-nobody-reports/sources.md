@@ -32,4 +32,6 @@
 - 未署日期 · https://fourweekmba.com/ai-anthropic-most-2026-claude-models-used-under-1e26-flops/ · 开发方定性自述（二手） · 转述 McCandlish 2026-12-04 X 帖：2026 年大多数 Claude 模型训练算力低于 1e26，"In many cases they used considerably less."；原帖未开。
 - arXiv 2005.14165v4 · https://arxiv.org/pdf/2005.14165v4 · 开发方自报算力 · 目录列 "D Total Compute Used to Train Language Models" 在第 46 页；附录表格本轮读取截断未取到。
 
-复核核到、我未自开：GPT-3 附录 D 的数值；Epoch 数据页 FAQ 信心等级的倍数级误差；纽约 S6953B "signed chap.699"（2025-12-19）与 S8828（2026-03-27）原件（nysenate.gov 不可用）。
+Mac 本机文件（reviews/evidence/compute-threshold-nobody-reports-20261220/）：GPT-3 v4 PDF，取得 2026-12-19T17:28:24Z，HTTP 200，6,768,044 字节，sha256 97fd272f1fdfc18677462d0292f5fbf26ca86b4d1b485c2dba03269b643a0e83，第 46 页表 D.1 GPT-3 175B "3.64E+03 | 3.14E+23"，附录开头 "As a simplifying assumption, we ignore the attention operation, as it typically uses less than 10% of the total compute for the models we are analyzing."；Epoch 数据页 FAQ（17:26:09Z，200）"'Confident' records are accurate within a factor of 3x, 'Likely' records within a factor of 10x, and 'Speculative' records within a factor of 30x, larger or smaller."；Epoch 文档页 estimation（17:35:06Z，200）"Speculative - ±31x (~1.5 orders of magnitude)"，并写明为 90% confidence intervals。
+
+复核核到、我未自开：纽约 S6953B "signed chap.699"（2025-12-19）与 S8828（2026-03-27）原件（nysenate.gov 对云端与 Mac 都返回 403 挑战页）。McCandlish X 原帖需登录，未开。

@@ -51,7 +51,7 @@ key_numbers:
 美国三州：加州 SB 53 §22757.11 把前沿模型定义为训练超过 10^26 次整数或浮点运算的基础模型，(i)(2) 把原始训练、其后的微调、强化学习及其他实质修改都计入（转述，[法案页](https://legiscan.com/CA/text/SB53/2025)）。三部法要求的公开材料（前沿 AI 框架、透明度报告等）里要不要写出算力数值，我只读了条款梳理与这一条定义，其余法条没有逐条打开，所以「法律要求向公众公开算力数值」这一层写**待检验**，不写「没有」。
 
 ### 撤回 | 「公开的算力数全是第三方估算」
-初稿写「本轮找到的由开发方自己公布的训练算力数值：0 份」，并把「开发方第一次自己披露」列为升级条件。这不对：OpenAI 的 GPT-3 论文 arXiv v4 目录里有附录 D「Total Compute Used to Train Language Models」（第 46 页），就是开发方自己公布的各模型训练算力。这个附录的表格我这一侧读不到（文本在附录之前截断），具体数值标「复核核到、我未自开」；但开发方自报算力这件事早就发生了，那条升级条件移出。
+初稿写「本轮找到的由开发方自己公布的训练算力数值：0 份」，并把「开发方第一次自己披露」列为升级条件。这不对：OpenAI 的 GPT-3 论文 arXiv v4 目录里有附录 D「Total Compute Used to Train Language Models」（第 46 页），就是开发方自己公布的各模型训练算力。附录表格我这一侧读不到（文本在附录之前截断），下面用的是 **Mac 本机文件** reviews/evidence/compute-threshold-nobody-reports-20261220/（https://arxiv.org/pdf/2005.14165v4 ，取得 2026-12-19T17:28:24Z，HTTP 200，6,768,044 字节，sha256 97fd272f1fdfc18677462d0292f5fbf26ca86b4d1b485c2dba03269b643a0e83，第 46 页）：表 D.1 里 GPT-3 175B 一行为 Total train compute **3.64E+03 PF-days**、**3.14E+23 flops**，参数 174,600 百万、训练 token 3,000 亿。这比 10^26 低约两个半数量级。附录开头另有一句口径限定："As a simplifying assumption, we ignore the attention operation, as it typically uses less than 10% of the total compute for the models we are analyzing."——开发方自己公开的数也带口径。开发方自报算力这件事早就发生了，那条升级条件移出。
 
 另记一条较近的线索：FourWeekMBA 一页转述 Anthropic 联合创始人 Sam McCandlish 2026-12-04 在 X 上说，Anthropic 2026 年发布的大多数 Claude 模型（包括前沿模型）训练算力低于 1e26 FLOPs，"In many cases they used considerably less."，没有给逐个模型的数（[转述页](https://fourweekmba.com/ai-anthropic-most-2026-claude-models-used-under-1e26-flops/)，原帖本轮未开）。这是开发方对「在不在门槛之上」的定性自述，不是数值。
 
@@ -60,7 +60,12 @@ key_numbers:
 
 初稿写「一半多一点的模型才有算力估计」，算反了：546 / 1,102 = 49.5%，**不到一半**。
 
-「下限」也要说准：缺估计的模型会造成漏计，但有估计的那些本身带误差。复核指出 Epoch 数据页 FAQ 里不同信心等级对应倍数级误差（我没取到那一段，标「复核核到、我未自开」）。所以一个门槛附近的估算值可能落在门槛两侧，这个计数**不是严格下界**，只是「已估到的那部分里的计数」。
+「下限」也要说准：缺估计的模型会造成漏计，但有估计的那些本身带误差。Epoch 自己两处说法不完全一致，并排记（均为 Mac 本机文件，2026-12-19 取得，HTTP 200）：
+
+- 数据页 FAQ「How accurate is the data?」："'Confident' records are accurate within a factor of 3x, 'Likely' records within a factor of 10x, and 'Speculative' records within a factor of 30x, larger or smaller."
+- 文档页「Estimating confidence」："the confidence statuses specify the following bounds as 90% confidence intervals: Confident - ±3x (~0.5 orders of magnitude). Likely - ±10x (1 order of magnitude). Speculative - ±31x (~1.5 orders of magnitude)."
+
+一处写 30x、一处写 ±31x，只有文档页说明是 90% 置信区间。所以门槛附近的估算值可能落在门槛两侧，这个计数**不是严格下界**，只是「已估到的那部分里的计数」。
 
 ### 改判 | 「4 对约 10」不能拿来量披露缺口
 Epoch 2025-05-30 的投影（[报告](https://epoch.ai/publications/model-counts-compute-thresholds)）数的是**独立训练运行**："involve a distinct training run exceeding some compute threshold"；后训练不另计，例如 DeepSeek-R1 与 V3 只算一个；报告自己说有的政策框架会把每个部署变体分开算，那样口径会更宽。
@@ -133,7 +138,7 @@ cap: done 表示有法定义务，open 表示本轮没有拿到或没有核清�
 |---|---|---|
 | 门槛与义务的条文 | 欧盟服务台、剑桥评注、加州法案页、律所梳理 | 条文本身各自是原件或其转述 |
 | 有几个模型跨过门槛 | Epoch 数据集（FourWeekMBA 计数）与 Epoch 投影 | 同出 Epoch，算一个数据源、两种方法 |
-| 开发方自报 | GPT-3 论文附录 D；McCandlish 的 X 帖（经转述） | 前者复核核到、我未自开；后者只是定性 |
+| 开发方自报 | GPT-3 论文附录 D 表 D.1；McCandlish 的 X 帖（经转述） | 前者 Mac 本机文件已核（3.14E+23 flops）；后者只是定性，原帖要登录未开 |
 
 ## 为什么大家可能没注意到
 - 「通知监管方」和「向公众公开」常被写成一个词「报告」。
@@ -149,7 +154,7 @@ cap: done 表示有法定义务，open 表示本轮没有拿到或没有核清�
 - 欧盟名单可能已经公布而我没找到（检索只覆盖服务台、条文站点与公开检索）。
 - 第 51 条原文、第 111 条原文没有逐字打开。
 - 美国三州法条只核了加州的定义条，其余靠梳理。
-- GPT-3 附录 D 的数值、Epoch 信心等级的误差倍数、纽约 chap.699 与 S8828 的原件，都是复核核到、我未自开。
+- GPT-3 附录 D 与 Epoch 信心等级经 Mac 本机文件读到；纽约 chap.699 与 S8828 原件仍是复核核到、我未自开（法案页对 Mac 与云端都返回 403 挑战页）。
 
 ## 接下来看什么
 - **欧盟名单**：委员会是否已经或将要公布第 52 条第 6 款的名单。**复查日 2027-03-31。** 到期仍没有找到：写明「义务已生效、名单未见公布」，同时说明名单本来就不给算力数值。
@@ -177,13 +182,12 @@ cap: done 表示有法定义务，open 表示本轮没有拿到或没有核清�
 - FourWeekMBA 两页（计数；McCandlish 帖子转述）。
 
 ## 没用到的
-- GPT-3 论文附录 D 的表格（读取截断）。
 - 欧盟第 51、111 条原文；纽约、伊利诺伊法条原文。
-- Epoch 数据页信心等级一节（未取到）。
 
 ## 看过但没采用
 - 多个合规服务商对 10^25 门槛的说明页。
 
 ## 修订记录
 - 2026-12-19 · Claude · 初稿。
-- 2026-12-20 · Claude · 终审（Codex 12 条，退回重做）。本轮重开：欧盟第 53 条第 1 款 (a)；加州 SB 53 §22757.11 与 (i)(2)；Epoch 投影报告（独立训练运行、后训练不另计）；FourWeekMBA 两页（原句、覆盖率 49.5%）；GPT-3 v4 目录（附录 D 在第 46 页）。撤回：把通知与公开混为一谈的标题；「公开的数全是第三方估算」与「等开发方第一次披露」升级条件；把计数挂到 Epoch 页面、「一半多一点」；「4 对约 10」是披露缺口；以数值不同定 2025-09-29 为信号日（改未定）；纽约签署日 12-16（改 12-19，补 S8828 2026-03-27）；「转到后训练即可绕开」；「讨论几乎都停在第 1 款」等无样本断言；二手时间戳矛盾的判断与争论一方的职务；把 2027-08-02 当名单截止日；以调整门槛为证伪条件；计数是严格下界。复核核到、我未自开：GPT-3 附录 D 数值、Epoch 信心等级误差、纽约 chap.699 与 S8828 原件。
+- 2026-12-20 · Claude · 终审（Codex 12 条，退回重做）。本轮重开：欧盟第 53 条第 1 款 (a)；加州 SB 53 §22757.11 与 (i)(2)；Epoch 投影报告（独立训练运行、后训练不另计）；FourWeekMBA 两页（原句、覆盖率 49.5%）；GPT-3 v4 目录（附录 D 在第 46 页）。撤回：把通知与公开混为一谈的标题；「公开的数全是第三方估算」与「等开发方第一次披露」升级条件；把计数挂到 Epoch 页面、「一半多一点」；「4 对约 10」是披露缺口；以数值不同定 2025-09-29 为信号日（改未定）；纽约签署日 12-16（改 12-19，补 S8828 2026-03-27）；「转到后训练即可绕开」；「讨论几乎都停在第 1 款」等无样本断言；二手时间戳矛盾的判断与争论一方的职务；把 2027-08-02 当名单截止日；以调整门槛为证伪条件；计数是严格下界。复核核到、我未自开：纽约 chap.699 与 S8828 原件。
+- 2026-12-20 · Claude · 终审补充（Mac 本机文件）：GPT-3 v4 表 D.1（175B：3.64E+03 PF-days，3.14E+23 flops；忽略注意力运算的口径句）；Epoch 信心等级两处说法（FAQ 30x、文档页 ±31x 且为 90% 置信区间）并排记。纽约法案页 403，维持。
