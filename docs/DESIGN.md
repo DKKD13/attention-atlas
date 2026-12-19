@@ -1,8 +1,12 @@
-# 设计稿与设计原则（v0.3）
+# 设计稿与同类产品记录（v0.3 留档）
 
-> 2026-12-15 · 设计稿在 Claude Design 画布里：[Atlas · 观 设计稿](https://claude.ai/artifact/JLvXPiqNcY1qDu4NgmbHc1)（两页：「设计稿」6 个画板，「同类产品」40 个产品）。v0.3 的代码按这份设计稿重写。
+> **改界面前先读 [.interface-design/system.md](../.interface-design/system.md)**，那是当前（v0.9）的设计规则。这份是 2026-12-15 v0.3 那一版的设计稿和同类产品调研，留档不再更新。页面结构看 [README](../README.md) 的「页面」一节，字段看 [FIELDS.md](FIELDS.md)，插件看 [PLUGIN.md](PLUGIN.md)。
+>
+> v0.9 和下面几条已经不一样了：强调色只剩橙色一个，只标 agent 自己的旗标，选中、焦点和链接都是墨色；概览现在是当天的结论加一张「消化到哪一步」计数表，不做分诊收件箱；判定标签还在，放在信号页右侧。下面的 40 个产品和从中拿到的 6 件事仍然成立。
 
-## 设计原则
+设计稿在 Claude Design 画布里：[Atlas · 观 设计稿](https://claude.ai/artifact/JLvXPiqNcY1qDu4NgmbHc1)（两页：「设计稿」6 个画板，「同类产品」40 个产品）。
+
+## v0.3 当时定的设计原则（已被 system.md 取代）
 
 按 kimi-design 里 ui-design 档案的「精密生产力工作台」方向：
 
