@@ -43,3 +43,12 @@
 - whatnow 2026-04-07（存档 2026-12-17）：Nespresso 纽约 46 人，WARN 通知日 2026-01-13，生效 04-13，「The company did not provide any reason for the layoffs」。这是公司对媒体的说法，与州表 Reason 字段不矛盾。
 - 打不开：data.ny.gov、dol.ny.gov（connect_rejected，HTTP 403，容器网络策略）。
 - Mac 本机文件（不是云端重开网页）：reviews/evidence/ai-cited-job-cuts-20261219/ny-warn.csv，取自 public.tableau.com/views/WorkerAdjustmentRetrainingNotificationWARN/WARN.csv，2026-12-19 14:41 UTC，HTTP 200，39,783 字节，sha256 前缀 9c053f87。第 172 行逐字 `Nespresso,2026-04-13,2026-01-13,2026-04-03,"111 West 33rd Street New York, NY, 10120",New York,Layoff,Permanent,"Relocation of Business, Artificial Intelligence",1,46,46`；列依次 Layoff Starts / WARN Notice / Posted / … / Reason；全文件 246 行，仅此一行含 Artificial Intelligence。同批本机文件：斯坦福论文物理第 39 页有 Tucker, L. C. (2026)「You're (not) Hired: Artificial Intelligence and Early Career Hiring…」；宝洁投资者日演示稿第 22 页抽出文本（$1.8BN Productivity Savings、90%+ FCF 等）无 AI 字样。
+
+## 第二轮终审（2026-12-20，Claude）
+
+本轮没有新开原件，以下均为第二轮复核核到、我未自开：
+- Canaries（August 2026 版，140 页）第 1 页 Abstract 第 2 项「stands 19% below」；§2.2 第 10–11 页约 −11%／+10%。
+- 纽约 WARN CSV 重下与首轮逐字节相同（sha256 9c053f87…），246 物理行＝245 数据行；第 172 行两列人数均为 46。
+- whatnow「Nespresso to Lay Off Employees Next Week」小标题后第 1 段为作者叙述，无发言人或采访渠道。
+- CT PA 26-15（Mac 本机 PDF，74 页）第 44 页 §26「Effective October 1, 2026」，第 74 页末「Approved May 27, 2026」。
+- 宝洁投资者日演示稿 Mac 本机全份 76 页（reviews/evidence/ai-cited-job-cuts-20261219/pg-investor-day-2026.pdf）：物理第 18、19 页（幻灯片 54、55）有「AI FACTORY」；第 22 页（幻灯片 64）2030 年 20–30% 目标无独立 AI 字样。
