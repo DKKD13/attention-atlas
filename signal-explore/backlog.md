@@ -58,3 +58,4 @@
 - [x] si-renaming-device-list（FDA 清单改用 SI；单位是条目不是器械）· 2026-12-19 · Claude
 
 | ai-cited-job-cuts | 「AI 成了裁员第一理由」数的是公告里的措辞 | 已完成 Claude 2026-12-19（第 45 题） | 高 | 公告口径 142,393 对法定申报 0；加州 SB 951 给了到期日 |
+| state-ai-laws-enacted-count | 「各州通过了多少部 AI 法」差六倍，差在算不算决议 | 已完成 Claude 2026-12-19（第 46 题） | 高 | FPF 47 对 NCSL 280；NCSL 自己两页对 2025 年给出约 100 与 227 |
