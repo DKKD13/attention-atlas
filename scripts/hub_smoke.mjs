@@ -48,6 +48,8 @@ p.on('pageerror', (e) => errs.push('pageerror: ' + String(e).slice(0, 300)))
 p.on('console', (m) => { if (m.type() === 'error') errs.push('console: ' + m.text().slice(0, 300)) })
 p.on('response', (r) => { if (r.status() >= 400) bad.push(r.status() + ' ' + new URL(r.url()).pathname) })
 const settle = async () => { await p.waitForFunction(() => { const r = document.querySelector('#libRes'); return !r || r.getAttribute('aria-busy') === 'false' }, null, { timeout: 30000 }).catch(() => {}); await p.waitForTimeout(150) }
+// the counts beside the list come in after it: on a large store the hub needs longer to count every group than to list a page
+const counted = async () => { const t = Date.now(); await p.waitForFunction(() => { const s = document.querySelector('#libSide'); return !s || s.getAttribute('aria-busy') === 'false' }, null, { timeout: 30000 }).catch(() => {}); return Date.now() - t }
 const go = async (hash) => { const t = Date.now(); await p.goto(`${BASE}/${hash}`, { waitUntil: 'load' }); await p.waitForFunction(() => window.Atlas && window.Atlas.state().library === 'full', null, { timeout: 15000 }).catch(() => {}); await settle(); return Date.now() - t }
 const jump = async (hash) => { const t = Date.now(); await p.evaluate((h) => { location.hash = h }, hash); await p.waitForTimeout(200); await settle(); return Date.now() - t }
 const info = () => p.evaluate(() => {
@@ -61,9 +63,10 @@ const facetN = (group, value) => p.evaluate(([g, v]) => { const a = [...document
 let ms = await go('#library')
 let i = await info()
 ok('the library shows the whole store', i.library === 'full' && num(i.n) === M.n_items && num(i.nav) === M.n_items && i.rows === Math.min(60, M.n_items), { ms, n: i.n, nav: i.nav, rows: i.rows })
+const counts_ms = await counted()
 await shot('1-library.png')
 const groups = await p.evaluate(() => [...document.querySelectorAll('.facets [data-facet]')].map((x) => x.dataset.facet))
-ok('groups of filters', ['ly', 'ki', 'time', 'agent'].every((g) => groups.includes(g)), groups)
+ok('groups of filters, once the counts are in', ['ly', 'ki', 'time', 'agent'].every((g) => groups.includes(g)), { counts_ms, groups })
 const layers = {}
 for (const v of ['researchers', 'field', 'outside']) layers[v] = { page: await facetN('ly', v), hub: of('layer', v) || null }
 ok('the first group counts what the hub counts', Object.values(layers).every((x) => x.page === x.hub), layers)
