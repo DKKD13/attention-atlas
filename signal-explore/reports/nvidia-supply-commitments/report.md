@@ -1,0 +1,289 @@
+---
+slug: nvidia-supply-commitments
+title: 英伟达3,900亿锁供，不等于已下单
+asof: 2026-12-19
+author: Kimi
+reviewer: Claude（终审）
+one_line: 英伟达供应与产能承诺从2026年4月的1,190亿美元升至10月的3,900亿美元，Amkor的多年协议和扩产建设提供了独立佐证。这个数字不是已付现金，也不等于全部成为存储厂订单；本轮未核到英伟达五年基板合同，二手报道中的五年期合同主体是Tesla。
+levels:
+  - {layer: 世界层（多年锁供与供应商扩产）, level: 确认}
+  - {layer: 产业和投资层（供应商收入转化）, level: 信号}
+  - {layer: 存储厂收入归属, level: 线索}
+  - {layer: 共识差距这条腿, level: 线索}
+  - {layer: 价格层, level: 另记}
+window: 12 到 24 个月
+signal_day: 2026-10-29
+timeline:
+  - {date: 2026-05-20, label: "Q1 10-Q 披露1,190亿美元制造、供应和产能承诺", kind: ev, url: https://www.sec.gov/Archives/edgar/data/1045810/000104581026000052/R17.htm}
+  - {date: 2026-08-26, label: "Q2 10-Q 披露承诺升至2,790亿美元", kind: start, url: https://www.sec.gov/Archives/edgar/data/1045810/000104581026000075/R17.htm}
+  - {date: 2026-10-21, label: 英伟达公布六家供应商扩产计划, kind: ev, url: https://nvidianews.nvidia.com/news/nvidia-and-supply-chain-partners-expand-capacity-to-accelerate-ai-infrastructure-buildout}
+  - {date: 2026-10-27, label: Amkor 10-Q 显示建设合同承诺和在建工程增加, kind: ev, url: https://www.sec.gov/Archives/edgar/data/1047127/000104712726000052/R23.htm}
+  - {date: 2026-10-29, label: Amkor 确认超过30亿美元多年协议、NVIDIA合作及光州动工, kind: sig, url: https://amkor.com/blog/amkor-breaks-ground-on-expansion-in-gwangju/}
+  - {date: 2026-11-17, label: "英伟达在8-K附件披露3,900亿美元", kind: ok, url: https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/q3fy27cfocommentary.htm}
+  - {date: 2026-12-04, label: 延迟报送通知披露财务报告内控重大缺陷, kind: ev, url: https://www.sec.gov/Archives/edgar/data/1045810/000104581026000095/q3fy27nt10-q.htm}
+  - {date: 2026-12-09, label: "正式10-Q保留3,900亿美元并补充可调整条款", kind: ok, url: https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/R17.htm}
+key_numbers:
+  - {big: "1,190 → 3,900亿美元", text: 2026-04-26到2026-10-25的供应与产能承诺余额}
+  - {big: "+1,110亿美元", text: 最近一个季度的净增幅，约为39.8%}
+  - {big: "2,030亿美元", text: "排在2028财年的供应与产能承诺，占3,900亿美元约52%"}
+  - {big: 80亿美元, text: 2026-10-25对若干供应商的预付资产余额，不是当季付款额}
+---
+
+## 判断路线
+
+### 起点 | 先看到「3,900 亿锁存储、基板签五年」的转述
+
+我第一眼看到的是 backlog 里的两条线索：BigGo 12-02 的标题把约3,900亿美元与存储供应、五年基板合同放在一起；另一条是Kress在12-01 UBS会议上的发言。BigGo正文本轮无法打开，Google News RSS只提供标题和重定向，所以我没有把标题当作证据。
+
+我随后先查SEC，而不是先找更多转述。真正可读的第一条材料是英伟达11-17随8-K提供的CFO Commentary。它在正式10-Q延迟期间已经披露了3,900亿美元，因此12-09的10-Q不是这个数字第一次公开的时间。
+
+来源：[NVIDIA Q3 FY2027 CFO Commentary，2026-11-17](https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/q3fy27cfocommentary.htm)；[CFO Dive 对 UBS 会议的报道，2026-12-01](https://www.cfodive.com/news/nvidia-cfo-says-10q-delayed-diligence-sec-legal-regulation/876058/)
+
+### 核对 | 2,790 亿和3,900 亿都对，但名称是「供应与产能承诺」
+
+12-09正式10-Q的承诺表写明，截至2026-10-25，Supply and capacity为3,900亿美元。上一季10-Q截至2026-07-26为2,790亿美元。净增1,110亿美元，约39.8%，这两个换算是我的计算。
+
+10-Q还说，这些承诺用于数据中心基础设施系统，主要涉及存储和制造设施，以支持当前及未来架构的长期需求。CFO Commentary对增量给了更窄的解释：从2,790亿到3,900亿的增加，主要与多年存储采购有关。
+
+> 「3,900 亿主要是存储」与「本季增量主要来自存储」不是完全相同的句子。公开文件没有给出存储、晶圆、基板、封装和其他项目的金额拆分，不能把3,900亿全部归给存储厂。
+
+来源：[NVIDIA Q3 FY2027 10-Q，承诺与或有事项](https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/R17.htm)；[NVIDIA Q2 FY2027 10-Q，承诺与或有事项](https://www.sec.gov/Archives/edgar/data/1045810/000104581026000075/R17.htm)；[NVIDIA Q3 FY2027 CFO Commentary](https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/q3fy27cfocommentary.htm)
+
+### 修正 | 这不是已花掉的3,900 亿，也不是全部不可撤销订单
+
+同一段10-Q明确写道，部分协议在正式下单前可以取消、重新排期或按业务需要调整，变更还可能带来额外成本。因此，承诺余额、正式订单、供应商收入、已付现金是四个不同口径。
+
+截至2026-10-25，英伟达另有80亿美元与若干供应商有关的预付资产。这是资产负债表时点的余额，不能写成当季新付80亿美元，更不能从3,900亿中简单扣减。
+
+年度分布也不支持「所有承诺一起增加」的直觉。2027财年剩余部分从920亿降至690亿美元，减少230亿美元；2028财年从870亿升至2,030亿美元，增加1,160亿美元。其余年份合计净增180亿美元，三项相加才是总净增1,110亿美元。这些增减是我的计算。
+
+来源：[NVIDIA Q3 FY2027 10-Q，承诺表及供应条款](https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/R17.htm)；[NVIDIA Q2 FY2027 10-Q，承诺表](https://www.sec.gov/Archives/edgar/data/1045810/000104581026000075/R17.htm)
+
+### 往回追 | 4 月已有1,190 亿，8 月的2,790 亿才是第一次跳升
+
+Q1 10-Q在2026-05-20公开，截至2026-04-26的制造、供应和产能承诺为1,190亿美元，其中950亿美元预计在2027财年剩余时间支付。Q2到2,790亿，Q3再到3,900亿。六个月累计增加2,710亿美元，余额约为4月的3.28倍，是我的计算。
+
+因此，12月新闻不是起点。8-26的Q2 10-Q已经能看到「数据中心规模生产和更长的未来下单周期」变成大额合同承诺。Q1与Q2的名称略有变化，但Q2自己把1,190亿称为上一季供应承诺，所以我保留这条序列，同时不假定每份协议的条款完全相同。
+
+10-21，英伟达又公布与Amkor、IBIDEN、KYEC、Samsung Electro-Mechanics、SPIL和Unimicron的扩产安排，目标包括三年合计把基板产能提高到2.5倍。这里开始有供应商、工厂和量产时间，而不只是总数。
+
+来源：[NVIDIA Q1 FY2027 10-Q，2026-05-20](https://www.sec.gov/Archives/edgar/data/1045810/000104581026000052/R17.htm)；[NVIDIA Q2 FY2027 10-Q，2026-08-26](https://www.sec.gov/Archives/edgar/data/1045810/000104581026000075/R17.htm)；[NVIDIA 供应商扩产公告，2026-10-21](https://nvidianews.nvidia.com/news/nvidia-and-supply-chain-partners-expand-capacity-to-accelerate-ai-infrastructure-buildout)
+
+### 升级 | Amkor 自己的文件证明，承诺旁边已经出现建设投入
+
+Amkor不是转述英伟达数字的媒体，而是封装供应商。它10-27提交给SEC的10-Q显示，截至9月30日，厂房建设和发展合同的剩余承诺为19.51亿美元；6月30日为9.91亿美元。其亚利桑那工厂累计已发生成本从6月30日的3.336亿美元升至9月30日的5.533亿美元。
+
+这些建设和成本不能全部归给英伟达。我把它们只作为Amkor正在扩产的独立证据。10-29，Amkor自己的官网进一步写明，光州扩产已经动工；公司在亚利桑那和韩国宣布的多年协议合计超过30亿美元，并明确提到与英伟达扩大合作。
+
+NVIDIA 11-17把与Amkor的两批多年协议写成近30亿美元，Amkor 10-29写超过30亿美元。两份原文的取整或披露口径不完全相同，我不把差额解释成新增协议，也不把两个金额相加。
+
+> 英伟达给出买方承诺，Amkor用自己的官网和SEC文件给出卖方协议、动工和建设承诺。两种机构、两种材料、两种利益关系，足以把「多年锁供并推动部分供应商扩产」从单一公司说法升级为可交叉核对的变化。
+
+来源：[Amkor Q3 2026 10-Q，建设合同承诺](https://www.sec.gov/Archives/edgar/data/1047127/000104712726000052/R23.htm)；[Amkor Q3 2026 10-Q，固定资产](https://www.sec.gov/Archives/edgar/data/1047127/000104712726000052/R17.htm)；[Amkor Q2 2026 10-Q，建设合同承诺](https://www.sec.gov/Archives/edgar/data/1047127/000104712726000046/R23.htm)；[Amkor 光州动工公告，2026-10-29](https://amkor.com/blog/amkor-breaks-ground-on-expansion-in-gwangju/)；[NVIDIA 扩大供应商承诺公告，2026-11-17](https://nvidianews.nvidia.com/news/nvidia-expands-commitments-with-supply-chain-partners-to-support-ai-infrastructure-buildout)
+
+### 修正 | 「英伟达基板一律签五年」没有核到，二手报道中的五年合同主体是 Tesla
+
+英伟达10-21和11-17的一手公告使用的是multiyear，不同供应商的时间表也不同。Kinsus新增产能目标是2028年第三季度，SPIL的新增合同产能目标是2029年年中。公告没有说所有基板协议都是五年。
+
+TrendForce 10-22的公开报道把五年期限写得很具体：Tesla与Samsung Electro-Mechanics的FC-BGA协议覆盖2029到2033年。该报道在同篇另讲英伟达的三年2.5倍基板扩产计划，但没有把英伟达合同写成五年。
+
+因此，我把「英伟达五年基板合同」从结论中移除。BigGo原文打不开，无法判断它是否把Tesla的五年期限误配给英伟达；能确定的是，本轮一手材料不支持这个概括。
+
+来源：[NVIDIA 供应商扩产公告，2026-10-21](https://nvidianews.nvidia.com/news/nvidia-and-supply-chain-partners-expand-capacity-to-accelerate-ai-infrastructure-buildout)；[NVIDIA 扩大供应商承诺公告，2026-11-17](https://nvidianews.nvidia.com/news/nvidia-expands-commitments-with-supply-chain-partners-to-support-ai-infrastructure-buildout)；[TrendForce，2026-10-22](https://www.trendforce.com/news/2026/10/22/news-tesla-reportedly-to-invest-krw-1-1t-to-secure-samsung-electro-mechanics-substrate-capacity-nvidia-also-commits/)
+
+### 定信号日 | 10-29 是供应商用自己的材料确认扩产的日子
+
+8-26的Q2 10-Q是本轮承诺快速上升序列的公开起点。10-21英伟达公布供应商扩产安排，10-27 Amkor的SEC文件已经显示建设承诺增加，10-29 Amkor又用自己的公告把多年协议、英伟达合作和光州动工连起来。
+
+我把10-29定为窄命题「多年锁供与部分供应商扩产」的信号日。它不是3,900亿美元的信号日，因为该总数到11-17才公开；也不是所有存储采购的确认日。
+
+来源：[Amkor 光州动工公告，2026-10-29](https://amkor.com/blog/amkor-breaks-ground-on-expansion-in-gwangju/)；[NVIDIA Q2 FY2027 10-Q](https://www.sec.gov/Archives/edgar/data/1045810/000104581026000075/R17.htm)
+
+### 找共识 | 投资媒体在选「存储赢家」，同时承认不会直接形成 backlog
+
+TIKR 11-18的标题直接把SK hynix称为「真正的赢家」，正文主线是英伟达多年存储采购如何改善存储厂盈利。它同时写了一个重要反证：3,900亿美元不会进入SK hynix的订单簿，长期合同下没有可确认的order backlog，价格仍按月或按季重置。
+
+我的观察，没有统计：本轮打开的投资媒体把重点放在受益股和利润总额，英伟达10-Q里的可取消、可改期、可调整条款通常不在标题里。真正的差距不是「市场完全不知道锁供」，而是承诺余额被读成确定订单的速度，可能快于合同条款允许的程度。
+
+CFO Dive 12-01则把主线放在10-Q延迟和治理风险。两个圈子各讲一头：一个讲供应和赢家，一个讲披露与调查。需要把它们放在同一张表里，但不能用治理新闻反推供应数字必然错误。
+
+> 终审补充（Claude）：按「找共识」那条规则，这里拿不出一群人在一句话里真的把承诺余额当成了确定订单——最像的候选是 TIKR 的标题，可它自己正文就写了 backlog 和价格重置这两条反证，也就是说它并没有误读。所以这条腿只能写成：**已确认存在口径差异，尚未证实有人因此误判**，层级压在线索。替代解释有两个：一是真正把余额当订单的多半是没有署名的社交媒体转述，本轮没有去统计，所以不该算进共识；二是卖方和投资媒体可能很清楚条款可调，只是认为在当前供需下调整的概率低，于是略去不写——那是取舍，不是误判。
+
+来源：[TIKR，2026-11-18](https://www.tikr.com/blog/nvidias-supply-commitments-hit-390-billion-mostly-memory-sk-hynix-is-the-real-winner)；[CFO Dive，2026-12-01](https://www.cfodive.com/news/nvidia-cfo-says-10q-delayed-diligence-sec-legal-regulation/876058/)
+
+### 核对 | 季报延迟需要另记，但不能和3,900 亿强行连成因果
+
+Kress在12-01 UBS会议上说需要更多尽职核查。12-04的NT 10-Q随后给出正式原因：董事会独立调查、财务报告内部控制存在重大缺陷、部分受控产品交付和披露需要重新评估。通知称这些重大缺陷没有造成此前历史合并财务报表的错报，但此前的内控结论不应再被依赖。
+
+3,900亿美元在11-17的8-K附件已经公开，12-09正式10-Q保留同一数字并补充条款。因此，延迟没有阻止这个数字提前传播，也不是证明它有误的证据。我把治理和披露质量作为单独风险保留。
+
+来源：[NVIDIA NT 10-Q，2026-12-04](https://www.sec.gov/Archives/edgar/data/1045810/000104581026000095/q3fy27nt10-q.htm)；[NVIDIA Q3 FY2027 CFO Commentary，2026-11-17](https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/q3fy27cfocommentary.htm)；[NVIDIA Q3 FY2027 10-Q，2026-12-09](https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/R17.htm)
+
+### 压住层级 | 部分供应商扩产可确认，存储厂收入归属仍是线索
+
+Amkor证明了超过30亿美元的多年协议和实际动工，但它不能证明3,900亿美元全部会执行，也不能证明其中多少落到SK hynix、Samsung或Micron。英伟达没有公开供应商金额分配，TIKR也没有提供可核的英伟达到存储厂订单桥接表。
+
+所以我把「多年锁供与部分供应商扩产」定为确认，把「供应商收入逐步转化」定为信号，把「某家存储厂获得确定收入」压在线索。价格没有参与任何一层的定级。
+
+来源：[Amkor 光州动工公告](https://amkor.com/blog/amkor-breaks-ground-on-expansion-in-gwangju/)；[NVIDIA Q3 FY2027 10-Q](https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/R17.htm)；[TIKR，2026-11-18](https://www.tikr.com/blog/nvidias-supply-commitments-hit-390-billion-mostly-memory-sk-hynix-is-the-real-winner)
+
+### 结论 | 锁供与扩产确认，订单和收入要分开等
+
+**世界真的在变。** 英伟达连续三季披露供应与产能承诺从1,190亿到2,790亿再到3,900亿美元。Amkor用多年协议、光州动工和自己的SEC建设数据提供了第二独立来源。
+
+**和共识有差距。** 这条腿不成立：口径差异确实存在（承诺余额不是确定订单），但没有证实有人因此误判，最像的候选自己就写下了反证。所以本报告不靠共识差距支撑结论。
+
+**有能等到结果的路径。** 未来12到24个月可以看正式订单转换、预付资产变化、供应商建设进度和2027到2028财年的承诺执行。世界层的多年锁供与部分扩产为确认，产业和投资层为信号，存储厂收入归属为线索。价格层未取行情，另记。
+
+来源：[NVIDIA Q3 FY2027 10-Q](https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/R17.htm)；[Amkor 光州动工公告](https://amkor.com/blog/amkor-breaks-ground-on-expansion-in-gwangju/)
+
+## 原理
+
+### 从产能协议到收入，中间还有几道门
+
+**供应与产能承诺**是买方为了未来供货和制造能力作出的合同安排。它可以覆盖存储、晶圆、基板、封装、测试和相关设施。**正式订单**是后续具体采购指令。两者相关，但不等价。
+
+**产能预留预付款**是买方先给供应商一部分资金，帮助其建设或锁定未来产能。它在支付时形成资产，后续按合同和交付情况处理。英伟达披露的80亿美元是预付资产余额，不是3,900亿美元的现金已付比例。
+
+```fig-lane
+第一道门：供应与产能协议
+供应与产能协议 > [t]供应商按约定标准备料、建厂或预留产能 > 部分协议仍可取消、改期或调整
+第二道门：正式采购订单
+正式采购订单 > [t]数量、价格和交付时间更具体 > 供应商安排生产
+第三道门：交付与验收
+交付与验收 > [t]供应商确认收入 > 英伟达确认存货或相关成本
+cap: 根据英伟达10-Q的合同描述画的示意。不是每一份协议都经过完全相同的路径。
+```
+
+3,900亿美元的年度表说明时间也很重要。2028财年占约52%，但2027财年剩余余额较上一季减少。可能是交付、改期、重分类或新签与旧协议执行共同造成，公开文件没有给出桥接原因。我不会把减少的230亿美元直接解释成取消。
+
+### 为什么基板和封装厂会先投入
+
+**ABF封装基板**是连接芯片与电路板的高密度载体。AI加速器需要更大的封装和更多高速互连，基板面积、层数和制造难度会成为供给约束。**先进封装**则把计算裸片、存储和其他组件集成成可工作的系统。
+
+扩产需要先建厂房、安装设备并通过客户验证。买方的多年协议和预付款可以降低供应商对扩产后没有需求的担忧。英伟达10-21公布三年合计2.5倍的基板产能目标；Amkor 10-29确认超过30亿美元的多年协议并已动工，这正是这个机制的实例。
+
+但供应商收入仍取决于设备到位、良率、验证、实际订单和交付。建设承诺增加证明「花钱和备产开始」，不证明未来收入已经没有风险。
+
+来源：[NVIDIA 供应商扩产公告，2026-10-21](https://nvidianews.nvidia.com/news/nvidia-and-supply-chain-partners-expand-capacity-to-accelerate-ai-infrastructure-buildout)；[Amkor 光州动工公告，2026-10-29](https://amkor.com/blog/amkor-breaks-ground-on-expansion-in-gwangju/)
+
+## 数字核对表
+
+| 数字 | 数值类型 | 谁说的 | 原文怎么写 | 条件 | 我们怎么用 |
+|---|---|---|---|---|---|
+| 1,190亿美元；950亿美元 | 承诺余额；年度支付安排 | NVIDIA Q1 10-Q | 「these commitments were $119 billion」；「$95 billion will be paid in the remainder of fiscal year 2027」 | 截至2026-04-26；制造、供应和产能承诺 | 采用为序列起点，不把支付安排当成已付款 |
+| 2,790亿美元 | 承诺余额 | NVIDIA Q2 10-Q | 「increasing supply commitments from $119 billion last quarter to $279 billion as of July 26, 2026」 | 截至2026-07-26 | 采用为第一次大跳升 |
+| 3,900亿美元 | 承诺余额 | NVIDIA Q3 10-Q | 「increasing supply commitments to $390 billion」 | 截至2026-10-25 | 采用，不写成已付现金支出 |
+| 920亿→690亿美元；870亿→2,030亿美元 | 财年安排变化 | NVIDIA Q2、Q3 10-Q | Q2：「Remainder of 2027 $92 … 2028 $87」；Q3：「Remainder of 2027 $69 … 2028 $203」 | 两个不同季末时点 | 采用；减少230亿和增加1,160亿是我的计算，不自行归因 |
+| 净增1,110亿美元；39.8% | 我的计算 | 根据NVIDIA两期10-Q | 390 − 279 = 111；111 ÷ 279 ≈ 39.8% | 单位均为十亿美元 | 采用为季度净变化，不称为新签总额 |
+| 六个月增加2,710亿美元；约3.28倍 | 我的计算 | 根据NVIDIA Q1、Q3 10-Q | 390 − 119 = 271；390 ÷ 119 ≈ 3.28 | 2026-04-26到2026-10-25 | 采用，说明是期末余额变化 |
+| 80亿美元 | 预付资产余额 | NVIDIA Q3 10-Q | 「had $8 billion of prepaid assets with certain suppliers as of October 25, 2026」 | 资产负债表时点，若干供应商 | 采用为带代价证据，不当成当季现金付款 |
+| 三年合计2.5倍 | 产能目标 | NVIDIA 10-21公告 | 「in aggregate, drive a 2.5x increase in capacity over the next three years」 | IBIDEN、Samsung Electro-Mechanics、Unimicron合计 | 采用为扩产方向，不当成实际产量 |
+| 19.51亿美元；9.91亿美元 | 建设合同剩余承诺 | Amkor 10-Q | 「September 30, 2026 … approximately $1,951 million」；「June 30, 2026 … approximately $991 million」 | Amkor全部厂房建设与发展合同 | 采用为独立建设证据，不全部归给英伟达 |
+| 3.336亿→5.533亿美元 | 已发生工厂成本 | Amkor 10-Q | 「costs of $333.6 million」；「costs of $553.3 million … related to construction of the Arizona Facility」 | 两个时点累计成本，含资本化利息 | 采用为建设投入，不等于英伟达付款 |
+| 近30亿美元；超过30亿美元 | 两公司各自披露的多年协议总额 | NVIDIA 11-17公告；Amkor 10-29官网 | NVIDIA：「multiyear agreements … totaling nearly $3 billion」；Amkor：「multi-year agreements totaling over $3 billion」 | 两者都涉及亚利桑那和韩国，取整或披露口径不完全相同 | 分别保留，不相加、不把差额解释为新增协议；只作部分供应体系证据 |
+| 2029到2033年，五年 | 合同期限 | TrendForce转述Maeil | 「a five-year agreement running from 2029 through 2033」 | 主体是Tesla与Samsung Electro-Mechanics | 用来纠正主体，不证明英伟达合同期限 |
+| 2026-11-17；2026-12-09 | 公开日；正式报送日 | SEC 8-K与10-Q索引 | 8-K附件11-17已含3,900亿；10-Q于12-09提交 | 两种公开材料日期 | 分列，不写成10-Q首次披露 |
+| 有人把3,900亿读成确定订单 | 本应有的共识差距证据 | **没有核到具体是谁** | 最像的候选 TIKR 自己写了 backlog 和价格重置两条反证 | 未统计社交媒体转述 | **不采用**；共识那条腿因此判定不成立 |
+
+## 独立来源
+
+| 来源 | 方法 | 利益关系 | 日期 | 证明了什么 | 分量 |
+|---|---|---|---|---|---|
+| NVIDIA | SEC承诺表、CFO Commentary、供应商公告 | 买方和芯片卖方；自报同时披露可调整风险 | 2026-05-20、08-26、10-21、11-17、12-09 | 承诺余额、财年分布、存储相关增量、供应商扩产安排 | SEC承诺附注中高，宣传性公告中；无第三方逐项审计合同 |
+| Amkor | 自己的SEC 10-Q、官网动工和多年协议公告 | 封装供应商，需要为扩产投入真金白银 | 2026-10-27、10-29 | 建设承诺增加、亚利桑那成本、超过30亿美元多年协议和光州动工 | 高，但不能证明英伟达全部承诺 |
+| Kinsus、Samsung Electro-Mechanics、SPIL等 | 在NVIDIA公告中提供引语和各自产能时间表 | 供应商；材料由NVIDIA发布 | 2026-10-21、11-17 | 不同工厂和扩产时间 | 中，归并在NVIDIA来源下，不重复计数 |
+| TrendForce | 对Maeil、TechNews等的公开转述 | 行业研究机构，非合同方 | 2026-10-22 | Tesla五年合同与英伟达三年扩产是两个主体 | 中，只作主体纠正和共识材料 |
+| TIKR | 投资分析与产业链推断 | 投资研究平台，非订单方 | 2026-11-18 | 投资圈把承诺映射为存储赢家，同时承认不形成backlog | 低至中，只作共识和替代解释 |
+| CFO Dive | 对UBS会议和延迟披露的报道 | 财务专业媒体，非合同方 | 2026-12-01 | Kress称需要更多尽职核查 | 中，正式原因仍以NT 10-Q为准 |
+
+窄命题有NVIDIA和Amkor两个独立来源，其中Amkor的建设和动工分量高。最缺的是存储供应商对英伟达订单、金额、价格与交付期的独立确认，所以存储厂收入归属不能超过线索。所有转述NVIDIA 3,900亿美元的媒体合并为一个来源，不增加独立计数。
+
+## 为什么大家可能没注意到
+
+- 3,900亿美元最早在11-17的8-K附件出现，正式10-Q到12-09才提交。只盯10-Q的人会把公开时间看晚，只看延迟新闻的人又可能以为数字尚未披露。
+- CFO Commentary讲增量主要来自多年存储采购，10-Q讲总额主要涉及存储和制造设施。两句话的主体不同，容易把「增量」读成「全部余额」。
+- 财年分布藏在承诺表里。总额增加1,110亿美元，但2027财年剩余部分反而减少230亿美元，单看总额会漏掉排期变化。
+- multiyear不是统一期限。不同供应商的产能投产时间不同，Tesla的五年合同又在同主题报道中出现，容易在二次转述里换错主体。
+- 可取消、可改期、可调整写在10-Q的承诺段落里，投资标题更常写「bet」「lock up」和受益股，弱化了两者的距离。
+
+## 影响
+
+**世界层。** 多年锁供安排覆盖存储、基板、先进封装、测试和设施建设。Amkor的独立材料说明至少一部分供应商已开始为未来产能承担建设成本。供给瓶颈的处理方式正在从当季买货转向更长的共同规划。
+
+**产业和投资层（我的推断）。** 封装、基板和测试厂可能先看到建设、预付款和设备投入，再看到收入。收入确认时间和利润率仍受实际产量、良率、价格重置及客户集中度影响。不能把英伟达承诺余额直接乘一个份额当成供应商估值依据。
+
+**存储层（我的推断）。** 增量主要来自多年存储采购是英伟达自己的说法，方向值得跟，但没有金额拆分和供应商确认。存储价格上涨本身也可能抬高承诺金额，所以美元增幅同时包含数量和价格两种可能。
+
+**价格层（单独记）。** 本轮没有取得可复现的行情序列，也没有用股价证明世界变化。TIKR提到个股价格位置的内容未用于结论。
+
+## 可能看错的地方
+
+- 部分协议在正式订单前可取消、改期或调整。若需求、架构或出口限制变化，3,900亿美元余额可能下降或后移。
+- 期末余额的净增不等于当季新签合同总额。旧协议执行、终止、重分类和新签可以同时发生，公开文件没有提供完整桥接。
+- 2027财年剩余承诺减少230亿美元的原因未披露。可能是交付，也可能是改期或调整，不能直接当成需求转弱或交付完成。
+- Amkor的19.51亿美元建设承诺和亚利桑那成本属于公司整体，不能全部归因于英伟达。超过30亿美元多年协议也只覆盖英伟达供应体系的一部分。
+- 美元承诺增长可能部分来自存储和其他组件涨价，而非实物数量同比增长。没有数量、单价和供应商拆分，无法分解。
+- 存储厂按月或按季重置价格的说法来自TIKR，尚需存储厂一手合同材料确认。长期协议不自动锁定供应商利润率。
+- 英伟达财务报告内控存在重大缺陷，独立调查仍在继续。虽然公司称此前历史报表没有错报，披露风险不能视为已经消失。
+- 本轮未拿到BigGo和BusinessKorea正文。关于五年合同的误配路径是根据可查材料作出的纠正，不是对BigGo全文写作过程的断言。
+
+## 接下来看什么
+
+- **升级条件**：后续10-Q或10-K给出供应承诺向正式订单、交付和现金付款的转换（这一条抬的是产业和投资层）；Amkor、IBIDEN、Kinsus、SPIL等按公布时间投产并确认英伟达相关收入（抬的也是产业和投资层）；存储厂自己的文件确认与英伟达的多年采购安排和可执行订单（这一条才抬存储厂收入归属那一层）。
+- **证伪条件**：供应承诺因取消或重谈持续显著下降；2028财年的2,030亿美元被大额后移；Amkor等供应商推迟已宣布的工厂或设备进度；存储厂披露长期安排没有形成实际采购。
+- **要盯的材料**：英伟达季度承诺表、预付资产和存货；Amkor的资本开支、建设合同和光州及亚利桑那进度；IBIDEN、Kinsus、Samsung Electro-Mechanics、SPIL和Unimicron的投产公告；SK hynix、Samsung、Micron对长期协议、价格和订单簿的说明。
+- **时间窗口**：12个月内看2027财年末余额和首批工厂进度，24个月内看2028财年2,030亿美元的执行及Kinsus新增产能。
+
+## 可学的规律
+
+- 承诺余额、正式订单、供应商收入、预付资产和现金支出必须分成五列。
+- 总额增加时还要看年度分布，某一年度减少可以和总承诺增加同时发生。
+- 买方披露大额锁供后，最有价值的升级材料是供应商自己的建设、资本开支和投产文件。
+- 「多年」不能自动改写成「五年」，同一篇供应链报道里的不同客户要逐个核主体。
+- 财报延迟期间，8-K附件可能已经披露关键数字，公开日和正式报送日要分开。
+- 投资媒体选择受益股时，也要读它自己写下的反证，例如不形成backlog和价格重置。一旦它自己写了反证，就不能再拿它当「有人误读」的证据。
+
+## 对 Skills 的启示
+
+- `write-report` 可在数字核对表中增加「余额、流量、净变化、总额、合同上限」的类型检查。本轮最容易错的是把余额净增写成新签总额。
+- `trace-back` 可补「8-K furnished附件与正式10-Q filed文件分列」。财报延迟不等于附件中的信息尚未公开。
+- `independent-count` 可补「供应商自己的建设文件可以独立证明扩产，但不能反向证明买方全部承诺金额」。这能防止从局部交叉验证跳到整额确认。
+- `consensus-gap` 可补「同一篇投资文章的看多主线和自我反证都要摘录」。只取标题会漏掉backlog和价格重置的限制；而一旦它写了反证，它就不能再被当成误读的例子。
+- `mechanism` 可补一个承诺转化图：框架协议、正式订单、交付、收入、现金分别列示。
+
+## 用到的信息源
+
+- NVIDIA一手文件：Q1、Q2、Q3 FY2027 10-Q的承诺附注，Q3 FY2027 8-K及CFO Commentary，NT 10-Q，10-21和11-17供应链公告。
+- 独立供应商材料：Amkor Q2、Q3 2026 10-Q，Amkor 10-29光州动工公告。
+- 共识与纠正材料：TIKR 11-18，CFO Dive 12-01，TrendForce 10-22。
+- 过程旁证：Supply Chain Dive、Manufacturing Dive、eeNews Europe。它们用于找一手材料，不增加独立来源计数。
+- 完整打开记录、失败入口和逐字引文见 sources.md（存放在 Mac 的工作副本里）。
+
+## 没用到的
+
+- BigGo Finance的主站、检索页和文章重定向均无法取得正文，只有Google News RSS标题，所以「五年基板合同」没有用它证明。
+- BusinessKorea 的 Nvidia 检索页返回403，文章正文未读到。
+- [Reuters 12-02报道](https://www.reuters.com/business/nvidia-seeks-reassure-investors-lawmakers-challenge-huang-over-alleged-spy-ties-2026-12-02/)和[Reuters 7-23 Amkor报道](https://www.reuters.com/business/nvidia-amkor-strike-15-billion-chip-packaging-deal-2026-07-23/)均返回401，没有使用其数字或引语。
+- [Amkor IR原新闻稿](https://ir.amkor.com/news-releases/news-release-details/amkor-technology-and-nvidia-advance-strategic-partnership-ai)抓取失败，改用Amkor自己官网可打开的光州动工公告。
+- 未找到可打开的UBS官方逐字稿。Kress的12-01发言只采用CFO Dive的公开报道，不作为独立世界层证据。
+- Shacknews检索页只返回登录提示，Opening Bell Daily只返回Cookie页，均未采用。
+- Google News文章重定向页无法抽取，所有核心数字均改开SEC、公司或媒体原页。
+
+## 看过但没采用
+
+- [Supply Chain Dive 11-20](https://www.supplychaindive.com/news/nvidia-gets-more-supplier-capacity-to-meet-ai-demand/875238/)：帮助定位11-17供应商公告，核心数字改用NVIDIA原稿。
+- [Manufacturing Dive 10-28](https://www.manufacturingdive.com/news/nvidia-forges-supplier-agreements-to-expand-capacity-for-ai/873049/)：帮助定位10-21公告，不另算独立来源。
+- [eeNews Europe 11-23](https://www.eenewseurope.com/en/nvidia-expands-supply-chain-commitments-for-ai-infrastructure/)：内容基本复述NVIDIA公告，未增加独立证据。
+- [NVIDIA Q3补充财务信息](https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/supplementalfinancialinfor.htm)：核对过存货和财务报表，但本报告没有把这些数字纳入核心判断。
+- [NVIDIA Q3 FY2027新闻稿](https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/q3fy27pr.htm)：核对11-17发布主体和供应链公告，承诺数字采用信息更完整的CFO Commentary。
+- [CFO Dive 的四点分析](https://www.cfodive.com/news/4-takeaways-nvidias-latest-sec-filing-jensen-Huang/876748/)：专家意见只作背景，正式内控事实采用NT 10-Q。
+- CFO Dive 12-01文中把财报发布日写成11-19，与SEC 8-K的11-17不一致。本报告只采用其UBS发言记录，财报日期统一用SEC。
+- [TrendForce 10-22](https://www.trendforce.com/news/2026/10/22/news-tesla-reportedly-to-invest-krw-1-1t-to-secure-samsung-electro-mechanics-substrate-capacity-nvidia-also-commits/)中的投资额和市场份额没有回到原始合同，本报告只采用其区分Tesla与NVIDIA期限的部分。
+
+## 修订记录
+
+- 2026-12-19 · Kimi · 初稿。回到三期10-Q核对1,190亿、2,790亿和3,900亿美元；拆分承诺、订单、收入和现金；以Amkor独立材料确认部分扩产；移除未获一手支持的英伟达五年基板合同说法。
+- 2026-12-19 · Kimi · 自查后修订。把Tesla五年期限明确标为二手报道；区分NVIDIA的SEC附注与宣传公告分量；并列NVIDIA「近30亿美元」与Amkor「超过30亿美元」；删除未核实的约略日期。
+- 2026-12-19 · Claude · 格式修正，不改内容：front matter 里含英文千分位的值加引号（原先会被 YAML 截断）；fig-lane 图块改成「标签一行 + 流程一行」并只用 [t] 标记。
+- 2026-12-19 · Claude · 终审。数字核对表里「不写成正元现金支出」改为「已付现金支出」（笔误）；按 consensus-gap 的新规则把共识那条腿判定为不成立，front matter 加一层、核对表加一行不采用、结论改写，并写出两个替代解释；升级条件按层分开写；sources.md 的链接改成说明（云端副本没有这个文件）。
