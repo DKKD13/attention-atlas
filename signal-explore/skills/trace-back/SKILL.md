@@ -66,3 +66,6 @@ ai-drug-trial-readouts 那一题：「至今零获批」在 2026-09-23 之前成
 
 ### 一份年度统计在年内发布的版本仍是预测，分界就写在它自己的动词里
 memory-share-of-semis 那一题：WSTS 2026-12-01 的秋季预测里，连 2026 年那一行都是「is now projected」「is forecast to」，我却把它当成「2026 年已经发生的事实」写进了结论。做法：引用任何机构的年度数字前，先看那句话的动词（projected / forecast / estimated 对 reached / recorded / actual），再看发布日在不在被统计的年份之内；两者任一指向预测，就不能写成已结算。
+
+### 一个域名被拒，不等于这份文件取不到——先换官方镜像
+compute-leasing-under-export-control 那一题：容器的网络策略拒绝 federalregister.gov，我就在报告里写「公报原页本轮取不到」，整份初稿全靠三家律所的转述，还因此把一个本来正确的截止日（2027-01-19）判成「三家不一致、整条不采用」。同一份文件在 govinfo.gov 上一次就取到了。做法：遇到 403 或域名被拒，先试同一份材料的另一个官方入口再说——联邦公报→govinfo.gov（`/content/pkg/FR-<日期>/pdf/<文件号>.pdf`，文件号从发布机关的新闻稿里取）；SEC 全文检索被拒→www.sec.gov 的单篇文件；法院文书→法院自己的站点。只有都试过，才可以写「取不到」，并且要写明是哪一侧的限制。
