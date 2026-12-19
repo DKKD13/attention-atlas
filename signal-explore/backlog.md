@@ -31,3 +31,5 @@
 | retractions-and-ai-text | 期刊撤稿量创新高，但撤稿公告里几乎不写「AI 生成」这个原因 | 已完成 Claude 2026-12-19 | 中 |
 
 | ai-hallucination-sanctions | 法院对 AI 编造判例的处置被当成一个数在传，实际分母从来没人给过：被指控、被认定、被制裁是三层 | 已完成 Claude 2026-12-19 | 中 |
+
+| ai-detectors-switched-off | 多所大学把 AI 写作检测功能关掉，而「检测器能查出来」仍是公开讨论的默认假设 | 已完成 Claude 2026-12-19 | 中 |

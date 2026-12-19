@@ -251,7 +251,16 @@ def route(text):
 def d(s):
     if isinstance(s, dt.date):
         return s
-    return dt.date.fromisoformat(str(s)[:10])
+    t = str(s)[:10].strip()
+    # 只给到月份（2023-04）或只给到年（2023）时，按该月 / 该年的最后一天放点，
+    # 标签里仍然写原样，报告正文负责说明「原文只给到月份」。
+    if len(t) == 7 and t[4] == "-":
+        y, m = int(t[:4]), int(t[5:7])
+        nxt = dt.date(y + (m == 12), 1 if m == 12 else m + 1, 1)
+        return nxt - dt.timedelta(days=1)
+    if len(t) == 4:
+        return dt.date(int(t), 12, 31)
+    return dt.date.fromisoformat(t)
 
 
 def timeline(meta):
