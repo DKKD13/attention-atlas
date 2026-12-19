@@ -15,7 +15,7 @@ PROFILE="${ATLAS_PROFILE:-atlas}"
 PORT="${ATLAS_PORT:-18210}"
 export DSH_HOME="${ATLAS_DSH_HOME:-$ATLAS_DEV/dsh-home}"
 DSH_BIN="${ATLAS_DSH_BIN:-/home/wangzhenhao/.npm-global/bin/dsh}"
-NODE_DIR="${ATLAS_NODE_DIR:-/home/wangzhenhao/.local/state/mira-projects/toolchains/node-v24.15.0/bin}"
+NODE_DIR="${ATLAS_NODE_DIR:-/home/wangzhenhao/.local/state/mira-projects/toolchains/node-v24.15.0-linux-x64/bin}"
 KEY_FILE="${ATLAS_KEY_FILE:-$HOME/.config/doudou-eval/hakko-newapi.env}"
 DIR="$ATLAS_DEV/run"
 LOG="$DIR/dsh.log"
@@ -46,7 +46,7 @@ else
   DOUDOU_DS_API_KEY="$(sed -n 's/^\(export \)\{0,1\}HAKKO_NEWAPI_KEY=["'\'']\{0,1\}\([^"'\'']*\)["'\'']\{0,1\}$/\2/p' "$KEY_FILE" | tail -1)"
   [ -n "$DOUDOU_DS_API_KEY" ] || { echo "在 $KEY_FILE 里没找到 HAKKO_NEWAPI_KEY。"; exit 1; }
   export DOUDOU_DS_API_KEY
-  nohup "$DSH_BIN" --profile "$PROFILE" --no-open --port "$PORT" --host 127.0.0.1 > "$LOG" 2>&1 &
+  setsid nohup "$DSH_BIN" --profile "$PROFILE" --no-open --port "$PORT" --host 127.0.0.1 < /dev/null > "$LOG" 2>&1 &
   echo $! > "$PID"
   unset DOUDOU_DS_API_KEY
   for _ in $(seq 1 60); do grep -q 'token=' "$LOG" && break; sleep 1; done

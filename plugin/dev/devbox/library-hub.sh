@@ -20,7 +20,8 @@ MODEL="${ATLAS_HUB_MODEL:-deepseek-v4.1-flash}"
 DIR="$ATLAS_DEV/run"
 LOG="$DIR/hub.log"
 PID="$DIR/hub.pid"
-mkdir -p "$DIR" "$SNAP_DIR" "$ATLAS_DEV/hub-drop"  # an empty drop: the importer writes nothing into the mirror
+DROP="$ATLAS_DEV/hub-drop"
+mkdir -p "$DIR" "$SNAP_DIR" "$DROP"
 
 running() { [ -f "$PID" ] && kill -0 "$(cat "$PID")" 2>/dev/null; }
 stop() { if running; then kill "$(cat "$PID")"; rm -f "$PID"; for _ in $(seq 1 20); do ss -ltn "sport = :$PORT" | grep -q LISTEN || break; sleep 0.5; done; fi; }
@@ -39,15 +40,22 @@ if ok != "ok": sys.exit(f"quick_check: {ok}")
 print(f"snapshot: {n} items")
 PY
   mv -f "$SNAP.new" "$SNAP"
+  # a COPY of the mirror's drop/: the importer runs at start and writes _known_*.json into its drop folder, so it must
+  # not point at the mirror; and an EMPTY drop would make it treat every portrait and file record as deleted
+  rsync -a --delete "$HUB_SRC/drop/" "$DROP/"
 }
 start() {
   if running; then echo "资料库已经在跑（pid $(cat "$PID")），http://127.0.0.1:$PORT/"; return; fi
-  [ -f "$SNAP" ] || snapshot
+  [ -f "$SNAP" ] && [ -n "$(ls -A "$DROP")" ] || snapshot
   KEY="$(sed -n 's/^\(export \)\{0,1\}HAKKO_NEWAPI_KEY=["'\'']\{0,1\}\([^"'\'']*\)["'\'']\{0,1\}$/\2/p' "$KEY_FILE" | tail -1)"
   BASE="$(sed -n 's/^\(export \)\{0,1\}HAKKO_NEWAPI_BASE=["'\'']\{0,1\}\([^"'\'']*\)["'\'']\{0,1\}$/\2/p' "$KEY_FILE" | tail -1)"
-  ( cd "$HUB_SRC" && HUB_DB="$SNAP" HUB_HOST=127.0.0.1 HUB_PORT="$PORT" HUB_ATLAS_WEB="$WEB" HUB_IMPORT_EVERY=86400 \
-      HUB_TRACKER="$ATLAS_DEV/none" HUB_DROP="$ATLAS_DEV/hub-drop" HUB_API_KEY="$KEY" HUB_BASE_URL="${BASE:-https://newapi.hakko.ai/v1}" HUB_MODEL="$MODEL" \
-      nohup python3 server/hub.py > "$LOG" 2>&1 & echo $! > "$PID" )
+  cd "$HUB_SRC"
+  # `env … python3` with nothing chained, so $! is the python process itself; stdin closed so an ssh session can leave
+  setsid nohup env HUB_DB="$SNAP" HUB_HOST=127.0.0.1 HUB_PORT="$PORT" HUB_ATLAS_WEB="$WEB" HUB_IMPORT_EVERY=86400 \
+      HUB_TRACKER="$ATLAS_DEV/none" HUB_DROP="$DROP" HUB_API_KEY="$KEY" HUB_BASE_URL="${BASE:-https://newapi.hakko.ai/v1}" HUB_MODEL="$MODEL" HUB_AGENT_TURNS="${ATLAS_HUB_TURNS:-24}" \
+      python3 server/hub.py < /dev/null > "$LOG" 2>&1 &
+  echo $! > "$PID"
+  cd - > /dev/null
   for _ in $(seq 1 60); do curl -fs "http://127.0.0.1:$PORT/api/meta" >/dev/null 2>&1 && break; sleep 1; done
   echo "资料库已启动（pid $(cat "$PID")）：http://127.0.0.1:$PORT/ ，读的是快照 $SNAP"
 }

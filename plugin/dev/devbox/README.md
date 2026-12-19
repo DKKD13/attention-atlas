@@ -6,7 +6,7 @@ A second DeepSeek Harness instance with dsh-atlas, next to DSH Projects and neve
 |---|---|---|
 | this repo | `~/atlas-dev/attention-atlas` | |
 | DSH (`atlas` profile, own `DSH_HOME`) | `~/atlas-dev/dsh-home` | 127.0.0.1:18210 |
-| researcher hub over a snapshot of the mirrored store | `~/atlas-dev/hub-snapshot/hub.db` | 127.0.0.1:18211 |
+| researcher hub over a snapshot of the mirrored store (+ a copy of its drop/ in `~/atlas-dev/hub-drop`) | `~/atlas-dev/hub-snapshot/hub.db` | 127.0.0.1:18211 |
 | logs, pids | `~/atlas-dev/run/` | |
 
 Model: the same gateway as DSH Projects' default (provider `doudou-ds`, `deepseek-v4.1-flash`, key from
@@ -24,6 +24,7 @@ assistant uses the same gateway.
        libraryHub: http://127.0.0.1:18211
    ```
    No `runCommand`: research-agent runs stay on the Mac.
+3. On first login DSH asks for a workspace folder: use `~/atlas-dev/workspace` (empty).
 
 ## Daily
 
