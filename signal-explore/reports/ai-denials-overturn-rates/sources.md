@@ -32,3 +32,13 @@
 - 华盛顿 Chapter 157, Laws of 2026（ESSB 5395）https://lawfilesext.leg.wa.gov/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5395-S2.SL.htm （存档 2026-12-19）：州长 2026-03-23 批准，一般生效 2026-06-11（第 3、7 节 2027-01-01）；第 8 节修订 RCW 48.43.0161，保费占比至少 1% 的承保方 2026-10-01 起每年报送，须写「the percentage of total denials that were aided by artificial intelligence」；AI 定义「the use of machine learning and related technologies that use data to train statistical models」。
 - CMS-10003-NDMCP 填写指引 https://cms.gov/files/document/integrated-denial-notice-form-instructions-cms-10003-eff-jan-2025.pdf （存档 2026-12-16）：「A plan is permitted to insert additional fields of information in the header section of the notice」；「the plan must provide a specific and detailed explanation of why the medical services/items」。
 - 未核：KFF 2026-08-13；华盛顿保险监理官的汇编报告。
+
+## 第二轮终审（2026-12-20，Claude）
+
+| 来源 | 地址 | 本轮怎么核的 | 取到什么 |
+|---|---|---|---|
+| 马里兰 HB 820（2025，第三读版本） | https://mgaleg.maryland.gov/2025RS/bills/hb/hb0820T.pdf | 我打开（存档副本） | §15–10A–06(a)(3)(vi)「WHETHER AN ARTIFICIAL INTELLIGENCE, ALGORITHM, OR OTHER SOFTWARE TOOL WAS USED IN MAKING THE ADVERSE DECISION」，季度报送；Section 2 生效 2025-10-01；该版本章号与批准栏空白 |
+| 马里兰保险管理局 AI 用于利用审查拒付的演示稿 | https://insurance.maryland.gov/Documents/newscenter/legislativeinformation/MIA-Presentation-Use-of-AI-for-Utilization-Review-Denials.pdf | 我打开 | 无计数；提到申诉仪表板；最新日期「As of April 1, 2026」 |
+| 马里兰 Chapter 747、2025-05-20 批准；MIA 2026-12-01 年报物理第 65 页 Appendix 9 Figure 15 | — | 复核核到，我未自开 | 已公布结果，数值本轮未取 |
+| 华盛顿 Ch. 157 §8(2)(a)(b)；OIC 2026-07 填报说明第 3、4、6、11 页 | — | 复核核到，我未自开 | (1)(a) 总量趋势按承保方与 HCBM 具名；交表 2026-09-15 17:00 PST；2025 年按服务日期；1 月 1 日前向立法机关报告并上网 |
+| OEI-09-18-00260 页码 | https://www.oversight.gov/sites/default/files/oig-reports/HHSOIG/OEI-09-18-00260.pdf | 复核核到（与首轮 sha256 相同） | 13%／1,631 物理 13／印刷 9；13.3%（8.9–19.3）物理 35／印刷 31；Exhibit 3 物理 30／印刷 26 |
