@@ -25,7 +25,7 @@ timeline:
 key_numbers:
   - {big: "4 → 1", text: "热缓存下 AutoModel.from_pretrained 的 HTTP 请求数（AutoTokenizer 6→3，pipeline 9→3）。是 HTTP 请求数，不是计入下载的请求数，两者之间本轮没有换算关系"}
   - {big: "40–50%", text: "七月以来的下降幅度。只有一位分析者的一张图，样本是他自选的「核心模型」，正文在付费墙后，本轮没能重数"}
-  - {big: "34 → 8", text: "sentence-transformers 跟进 PR 3890 自报的热缓存请求数。它是已经存在的跟进，要算进基线；在我读到的存档副本里尚未合并"}
+  - {big: "34 → 8", text: "sentence-transformers 跟进 PR 3890 自报的热缓存请求数。它是已经存在的跟进，要算进基线；2026-09-01 已由 tomaarsen 合并（Mac 本机留存的 PR 原件 merged_at）"}
 ---
 
 
@@ -43,14 +43,20 @@ key_numbers:
 
 直接反例是 [hub-docs PR 2687](https://github.com/huggingface/hub-docs/pull/2687)，标题「Count modular_model_index.json downloads for diffusers repos」。它的 Changes 第一段把 `modular_model_index.json` 加进这页 diffusers 的计数过滤条件，理由逐字是「matching the internal codebase」——也就是说**服务端的计数代码先改了，文档随后跟上**。我本轮重开这一页，diffusers 那段过滤代码里确实已有这一条，前面注释「Downloaded from diffusers lib through modular pipelines」。
 
-这次规则变动的方向是**多计**（把一类原来不计的加载计进去），范围只限 diffusers 的模块化管线仓库，所以它不能解释七月以后的下降。但它足以推翻「规则一个字都没改」，也说明这个指标的规则是会在文档之外先动的。PR 页面上我没看到合并日期；我读到的是 2026-09-27 的存档副本，所以它不晚于这一天。
+这次规则变动的方向是**多计**（把一类原来不计的加载计进去），范围只限 diffusers 的模块化管线仓库，所以它不能解释七月以后的下降。但它足以推翻「规则一个字都没改」，也说明这个指标的规则是会在文档之外先动的。PR 页面的存档副本（2026-09-27）不显示合并状态；首轮 Mac 本机留存的 PR 原件（reviews/hf-download-counts-drop-evidence/pr2687.json）里 merged_at 是 **2026-08-06**，由 Pierrci 合并。
 
 ### 核对二 | 客户端在减少重复请求（确认）
 transformers 的 [PR 47611](https://github.com/huggingface/transformers/pull/47611)（标题「Resolve the Hub revision once per load instead of passing a private `_commit_hash` around」）在每个公开加载入口顶部解析一次版本号。它报的是**热缓存下的 HTTP 请求数**：`AutoModel.from_pretrained` 4 → 1，`AutoTokenizer.from_pretrained` 6 → 3，`pipeline("text-classification")` 9 → 3。PR 正文的 TL;DR 只写「Results in less HTTP calls (i.e. faster loading)」，不提下载计数。
 
 vLLM 的 [API 文档](https://docs.vllm.ai/en/latest/api/vllm/transformers_utils/repo_utils/)写同一机制：「Resolving the commit hash once prevents repeated HTTP calls downstream.」同类改动还有 [diffusers PR 14340](https://github.com/huggingface/diffusers/pull/14340)（「one HTTP call per file, and no guarantee that two calls land on the same commit」→「resolves the revision once, at the top of the loading entrypoints」）和底层的 [huggingface_hub PR 4604](https://github.com/huggingface/huggingface_hub/pull/4604)（新增 `resolve_revision`；五文件下载热缓存 10 次 → 1 次）。
 
-**这几份不是互相独立的证据。** [vLLM PR 49990](https://github.com/vllm-project/vllm/pull/49990) 的作者自述「I'm maintainer of the `huggingface_hub` which handles all the download/cache system」；transformers、diffusers、hub 这三份的评审评论都出自同一位维护者（Wauplin）。复核称四份都出自同一批人；我读到的页面没显示另外三份的作者名，所以「作者是同一批人」这一句是复核核到、我未自开。确定的是：**它们是同一个团队把同一个底层函数推到几个下游库**，是一次改动的扩散，不是两个项目各自独立发现同一件事。机制层仍然是确认，因为每一份都是改动者自己的一手文本；但它的分量是「一处来源、多处落地」。
+**这几份不是互相独立的证据。** [vLLM PR 49990](https://github.com/vllm-project/vllm/pull/49990) 的作者自述「I'm maintainer of the `huggingface_hub` which handles all the download/cache system」；复核称四份都出自同一批人；我读到的页面没显示另外三份的作者名，所以「作者是同一批人」这一句是复核核到、我未自开。上一稿接着把评审也写成了同一位维护者，**这是改过头了**：第二轮复核核到评审各不相同——transformers PR 47611 由 Cyrilvallez 批准（APPROVED），diffusers PR 14340 由 sayakpaul 评审，vLLM 那份另有评审人（我未自开）。所以要分三列记：
+
+- **作者**：同源（vLLM 那份作者自述是 huggingface_hub 维护者；其余为复核核到）——是一次改动的扩散，不是几个项目各自独立发现同一件事；
+- **评审**：各库自己的维护者，各不相同；
+- **验收**：每个下游库的维护者各自批准合并，这是对「改动在本库里成立」的局部验收，不是对下载计数影响的独立测量。
+
+机制层仍然是确认，因为每一份都是改动者自己的一手文本、并经各库维护者批准；但它作为「发现」的分量是「一处来源、多处落地」。
 
 ### 核对三 | 请求数降幅和下载数降幅之间没有换算关系
 初稿的图把「4 次 HTTP」直接画成「计 4 次下载」，图注又说「4→1 是上限不是等式」。**两句都不成立。**
@@ -72,7 +78,7 @@ cap: 两种情形都与 PR 报的「4→1」相容。PR 没有说明省掉的请
 
 初稿写「分析者没给 PR 编号」，**这是错的**：同文第一节「Here are the specific commits when this changed for vLLM, Transformers, and Diffusers」直接链了 vLLM PR 49990、transformers PR 47611、diffusers PR 14340。所以 9 月 30 日与 PR 47611 的对应是他做的，不是我。
 
-这一层仍是**线索**：样本是他自选的一组「核心模型」；正文在付费墙后；本轮我没能自己重数（公开数据集要走 datasets-server，被容器网络策略拒绝）。这个数原则上可以复算，本轮做不到是我的限制。
+这一层仍是**线索**：样本是他自选的一组「核心模型」；正文在付费墙后。上一稿写「公开数据集、换台机器就能复算」，和原分析的数据来源对不上：他的模型清单仓库 README 写明项目起于「private daily download data from HuggingFace」。不过第二轮复核从他看板的静态资源里取到了 dashboard.interconnects.ai/data/downloads.json 与 meta.json，按地区求和，**七月到十一月下降 46.2386%**（复核核到、我未自开），落在「40-50%」之内。这能核算他的降幅描述，**核算不了客户端改动在其中占多少**；而且降幅的研究来源仍只有他一家。
 
 ### 核对五 | 「两条同期序列方向相反」没有证成（不成立）
 初稿把 12-16 那份年度盘点的「pool grew faster, from 300 million to 769 million」读成「十二次读数相加的年度总量」，并说它和 12-15 的下降曲线方向相反。**读错了**：这一句解释的是某家份额下滑，前一句是「from about 105 million in 30 days to 170 million」，**3 亿和 7.69 亿是池子在两个时点的滚动 30 天总量**，不是十二次读数之和（年度总量另有一个数，79.6 亿）。
@@ -87,7 +93,7 @@ cap: 两种情形都与 PR 报的「4→1」相容。PR 没有说明省掉的请
 ### 空白 | 下降里有没有真实使用的变化
 初稿写「这四到五成里没有一个用户消失」。**撤回**：下载数从来不是用户数，它的下降既不能证明有用户离开，也不能证明没有。本轮只能说已知有一个机制会在使用不变时压低计数，不能说下降全部来自这个机制。
 
-初稿还写「需要原始请求日志，发布方没有公开」，把两件事混在一起。同一说明页写明有 [Publisher Analytics](https://huggingface.co/docs/hub/publisher-analytics) 的 granular logs：给**发布方本组织**的模型和数据集提供「anonymized, request-level access logs」，可以区分 `config.json` 与权重、排除 CI、对下载者去重。所以**数据是记录的，只是不对公众公开**；任何一家大发布方用自己的日志都能做这次分解。本轮没有找到任何一家公开做过；这句只限本轮检索，不是「没人做过」。
+初稿还写「需要原始请求日志，发布方没有公开」，把两件事混在一起。同一说明页写明有 [Publisher Analytics](https://huggingface.co/docs/hub/publisher-analytics) 的 granular logs：给**发布方本组织**的模型和数据集提供「anonymized, request-level access logs」，可以区分 `config.json` 与权重、排除 CI、对下载者去重。所以**数据是记录的，只是不对公众公开**。但上一稿接着说「任何一家大发布方用自己的日志都能做这次分解」，说宽了：第二轮复核指出，请求级日志属于 Advanced Publisher Analytics，是 Enterprise Plus 的附加服务；文档写「Each line represents a single download-related request」，hashedUserId 只对应已认证账户（我未自开）。这些日志**看不到缓存之后在本地又运行了多少次**，去重得到的标识也不能叫「唯一使用者人数」。所以能做的是：买了这项服务的发布方，可以就**自己的仓库**把「请求数下降」和「已认证下载者的变化」分开看；它回答不了真实使用量。本轮没有找到任何一家公开做过；这句只限本轮检索。
 
 ### 定信号日 | 未定
 信号日要第二个独立方用自己的方法测出同一变化。**这一题只有一次测量。** 12-16 的年度盘点没有测这次下降；转述页不是测量；改动者自己的 PR 报的是请求数，不是下载曲线。
@@ -98,7 +104,7 @@ cap: 两种情形都与 PR 报的「4→1」相容。PR 没有说明省掉的请
 ## 原理
 
 ### 断点可以出在被计数的一方
-第 55 份报告是发布方改了问法、另立新序列。这一次主因在被计数的一方：几个开源库为了加载更快，少发了重复请求，指标是按请求次数定义的，所以跟着变小。这类断点的特征：
+第 55 份报告是发布方改了问法、另立新序列。这一次已知的断点在被计数的一方：几个开源库为了加载更快，少发了重复请求，而指标是按请求次数定义的，所以计数**可能**跟着变小——会不会变小、变小多少，取决于省掉的请求打在不在查询文件上（核对三），具体负载待测。「客户端改动是这次下降的主因」是**分析者的归因假说**，本轮没有证成。这类断点的特征：
 
 1. **写在性能优化 PR 里**，正文不提这个指标的名字。
 2. **发布方统计页上没有断点标记。**
@@ -109,7 +115,7 @@ cap: 两种情形都与 PR 报的「4→1」相容。PR 没有说明省掉的请
 ```fig-grid
 谁改了 | 改了什么 | 公告 | 断点标记 | 方向
 发布方（第 55 份的情形） | 问卷问法 | 有 | 另立新序列、旧表保留 | 均匀
-被计数方（这一份的主因） | 每次加载的请求次数 | 无，写在性能 PR 里 | 无 | 向下，按客户端版本分化
+被计数方（分析者归因的主因，未证成） | 每次加载的请求次数 | 无，写在性能 PR 里 | 无 | 可能向下（负载待测），按客户端版本分化
 发布方（这一份的次要变动） | 计数文件清单多了一项 | 文档 PR，「matching the internal codebase」 | 无 | 向上，只限 diffusers 模块化管线
 cap: 一个指标的断点可以同时来自两侧，方向还可以相反。
 ```
@@ -122,10 +128,10 @@ cap: 一个指标的断点可以同时来自两侧，方向还可以相反。
 | 项 | 类型 | 谁说的 | 原文怎么写 | 快照日 | 条件 | 我们怎么用 |
 |---|---|---|---|---|---|---|
 | 计数规则 | 规则 | 发布方文档 | 「Every HTTP request to these files, including `GET` and `HEAD`, will be counted as a download.」 | 2026-12-12 取 | 该页无变更说明 | 采用为规则文本；**不再用它推「今年没改」** |
-| `modular_model_index.json` 列入计数 | 规则变动 | hub-docs PR 2687 | 「matching the internal codebase」；说明页 diffusers 过滤代码已有这一条 | PR 存档副本 2026-09-27 | 合并日期页面未显示；方向是多计 | 采用，推翻「一个字都没改」 |
+| `modular_model_index.json` 列入计数 | 规则变动 | hub-docs PR 2687 | 「matching the internal codebase」；说明页 diffusers 过滤代码已有这一条 | PR 存档副本 2026-09-27；合并 2026-08-06（Mac 本机 PR 原件） | 方向是多计 | 采用，推翻「一个字都没改」 |
 | 4 → 1 / 6 → 3 / 9 → 3 | HTTP 请求数（热缓存） | transformers PR 47611 | TL;DR「Results in less HTTP calls (i.e. faster loading)」 | 存档副本 2026-09-27 | **与计入下载的请求数没有换算关系** | 采用，只证机制 |
 | 10 → 1 | HTTP 请求数（五文件、热缓存） | huggingface_hub PR 4604 | 「Cold cache costs one extra call (the `repo_info`), the win is on reuse」 | 存档副本 2026-09-27 | 冷缓存多一次 | 采用，只证机制 |
-| 34 → 8 / 35 → 9 | HTTP 请求数（热缓存） | sentence-transformers PR 3890 | 「every cached file cost a HEAD on `resolve/main/<file>` plus its redirect」 | 存档副本 2026-09-27 | 副本里未合并、推迟到 v6.1 | 记入基线：已存在的跟进 |
+| 34 → 8 / 35 → 9 | HTTP 请求数（热缓存） | sentence-transformers PR 3890 | 「every cached file cost a HEAD on `resolve/main/<file>` plus its redirect」 | 存档副本 2026-09-27；合并 2026-09-01（Mac 本机 PR 原件） | 2026-09-01 由 tomaarsen 合并 | 记入基线：已存在的跟进 |
 | 40–50% | 降幅 | Interconnects 2026-12-15 | 「There's a clear bend in the curve, with a 40-50% reduction in downloads per period of time.」 | 2026-12-15 | 自选样本；付费墙；本轮未能重数 | 线索 |
 | 08-10 / 09-30 | 生效时间 | 同上 | 链了 vLLM 49990、transformers 47611、diffusers 14340 | 同上 | PR 与日期的对应是他做的 | 采用并标明出处 |
 | 3 亿 → 7.69 亿 | 池子的滚动 30 天总量（两个时点） | 年度盘点 2026-12-16 | 「the pool grew faster, from 300 million to 769 million」 | 2026-12-16 | **不是年度总量**；池子与 12-15 的样本不同 | 只作背景，不与 40–50% 对比 |
@@ -138,11 +144,11 @@ cap: 一个指标的断点可以同时来自两侧，方向还可以相反。
 |---|---|---|---|---|---|
 | [下载统计说明页](https://huggingface.co/docs/hub/models-download-stats) | 一手规则文本 | 平台本身 | 2026-12-12 取 | 规则、查询文件、GGUF 处理、Publisher Analytics | 高（规则层） |
 | [hub-docs PR 2687](https://github.com/huggingface/hub-docs/pull/2687) | 文档变更 | 平台本身 | 存档副本 2026-09-27 | 规则今年动过一次，方向多计 | 高 |
-| transformers 47611、vLLM 49990、diffusers 14340、hub 4604 | 一手代码讨论 | 改动实施方，同一维护团队推动 | 存档副本 2026-09-27 | 热缓存请求数下降的机制 | 高，但**算一处来源的扩散，不是四次独立发现** |
+| transformers 47611、vLLM 49990、diffusers 14340、hub 4604 | 一手代码讨论 | 改动实施方，作者同源、评审各库不同 | 存档副本 2026-09-27 | 热缓存请求数下降的机制 | 高，但作为发现**算一处来源的扩散**；各库评审与合并是局部验收 |
 | [Interconnects 2026-12-15](https://www.interconnects.ai/p/can-you-trust-hugging-face-downloads) | 自建时间序列 | 独立分析者 | 2026-12-15 | 降幅与对应的 PR | 中：唯一一次测量 |
 | [年度盘点 2026-12-16](https://benchlm.ai/blog/posts/2026-in-open-models) | 自建时间序列 | 独立分析者 | 2026-12-16 | 池子总量、GGUF 份额、「下载不是用户」 | 低：不是对这次下降的测量 |
 
-**独立性说明**：机制层的一手文本都出自同一个团队推动的同一次改动；降幅层只有一次测量；规则层只有平台一家。数据集是公开的，换一台能访问 datasets-server 的机器就能复算降幅。
+**独立性说明**：机制层的一手文本作者同源、评审与合并各库不同；降幅层只有一次测量（原分析起于平台给他的私有日数据；看板 JSON 可取，复核按它算出七月到十一月 −46.2386%，这是对同一测量的核算，不是第二次测量）；规则层只有平台一家。
 
 ## 为什么大家可能没注意到
 
@@ -153,7 +159,7 @@ cap: 一个指标的断点可以同时来自两侧，方向还可以相反。
 
 ## 影响
 
-**指标层。** 跨 2026 年八九月比较下载数时，要考虑客户端版本分化带来的向下偏差，以及 diffusers 模块化管线的向上变动。幅度本轮不知道，所以只能说「跨这个时段的相减和相除要带限定」，不能给修正系数。
+**指标层。** 跨 2026 年八九月比较下载数时，要考虑客户端版本分化**可能**带来的向下偏差（负载待测），以及 diffusers 模块化管线的向上变动。幅度本轮不知道，所以只能说「跨这个时段的相减和相除要带限定」，不能给修正系数。
 
 **往前推（我的判断）。** 分析者说其余库还要 6 到 12 个月跟上；sentence-transformers 的跟进 PR 已经存在。如果陆续合并，偏差会分批出现，断点是一段而不是一个点。
 
@@ -163,23 +169,23 @@ cap: 一个指标的断点可以同时来自两侧，方向还可以相反。
 
 - 40–50% 是一位分析者的自选样本，付费墙后，我没重数。
 - HTTP 请求数的降幅与计入下载的降幅之间，本轮没有任何换算依据。
-- 「作者是同一批人」除 vLLM 49990 的自述外，是复核核到、我未自开。
-- hub-docs PR 2687、sentence-transformers PR 3890 的合并状态与日期，我只读到 09-27 的存档副本。
+- 「作者是同一批人」除 vLLM 49990 的自述外，是复核核到、我未自开；评审人各不相同也是复核核到。
+- hub-docs PR 2687（2026-08-06 合并）、sentence-transformers PR 3890（2026-09-01 合并）的状态取自 Mac 本机留存的 PR 原件，我从云端只读到 09-27 的存档副本（不显示合并状态）。上一稿据存档副本写 3890「尚未合并、推迟到 v6.1」，与首轮留存的原件对不上，已改。
+- 看板 JSON 与 46.2386% 是复核核到、我未自开。
 - 年度盘点的池子与 GGUF 份额我一个都没复算。
 
 ## 接下来看什么
 
-**已经发生、记入基线的**：transformers、vLLM、diffusers 三处改动；hub-docs 2687 的计数文件变动；sentence-transformers 3890 的跟进 PR（存档副本里未合并）。
+**已经发生、记入基线的**：transformers、vLLM、diffusers 三处改动；hub-docs 2687 的计数文件变动；sentence-transformers 3890 的跟进 PR（2026-09-01 已合并）。
 
 **仍待我自己去查的**：
-- 换一台能访问 datasets-server 的机器，用公开数据集把 2026 年的序列按「主要由哪个库加载」分组画出来（降幅层，复查日 **2027-01-31**；到期没做，写明降幅仍只有一次测量）。
-- 打开 sentence-transformers 3890 与 hub-docs 2687 的当前页面，确认合并状态与日期。
+- 用看板的 downloads.json 自己重算一遍降幅，并试着按「主要由哪个库加载」把模型分组（降幅层，复查日 **2027-01-31**；到期没做，写明降幅仍只有一次测量、只经复核核算）。
 
 **未来才会出现的**：
-- 任何一家发布方用自己的 granular logs 公开做「请求数下降 vs 去重下载者」的分解（真实使用层，复查日 **2027-06-30**；到期没有，写本项目未找到）。
+- 买了请求级日志服务的发布方，就自己的仓库公开「请求数下降 vs 已认证下载者变化」（只能部分回答真实使用层：看不到缓存后本地运行次数；复查日 **2027-06-30**；到期没有，写本项目未找到）。
 - `X-HF-Download-Counter` 在服务端启用的公告及其计数方式说明。
 
-**证伪条件**：有人按客户端分组画出曲线，发现弯折在不受这几个 PR 影响的客户端（例如 llama.cpp 直接拉取）上同样出现、幅度相近——那样「客户端改动是主因」不成立。
+**证伪条件**（针对分析者的归因假说「客户端改动是主因」）：需要两组在改动前趋势可比的模型——一组主要由改动过的库加载，一组主要由没改动的客户端（例如 llama.cpp 直接拉取）加载——且改动前后两组的弯折同时出现、幅度相近，假说才不成立。只看到不受影响的那组也在降，还不够：两组改动前的趋势若本来就不同，这个比较没有意义（复核给过一个构造的反例，说明是构造、不是实测）。
 
 ## 可学的规律
 
@@ -217,3 +223,4 @@ cap: 一个指标的断点可以同时来自两侧，方向还可以相反。
 - 12-19 · Claude · 第 57 题，首版。
 - 12-19 · Codex 复核 12 条，结论退回重做。
 - 12-19 · Claude 终审：12 条全部采纳，其中 9 条自己重开原件核过（hub-docs 2687、Interconnects 第一节的 PR 链接、vLLM 49990 作者自述、年度盘点「300 million to 769 million」的上下文与 FAQ、transformers GGUF 文档、说明页的 Publisher Analytics 段落与 diffusers 过滤代码、sentence-transformers 3890、HTTP 与计数的换算、X-HF-Download-Counter 的描述）。撤回四句超出证据的话：「规则一个字都没改」「两条序列方向相反」「GGUF 不受影响」「没有一个用户消失 / 任何一次性能优化都会压低它」。改正「分析者没给 PR 编号」；机制层的几份 PR 改记为同一团队的一次扩散；删去「4 次 HTTP＝计 4 次下载」与「HTTP 降幅是上限」；「不公开」与「不记录」分开；sentence-transformers 3890 记入基线；`X-HF-Download-Counter` 启用不再推断会让曲线再弯；共识腿 线索 → 不成立；信号日仍未定；40–50% 仍只有 Interconnects 一处。**部分未照搬**：复核称 sentence-transformers 3890 是「已经发生的跟进」，我读到的 09-27 存档副本里它尚未合并、推迟到 v6.1，所以记为「已存在的跟进 PR」而非已生效；transformers、diffusers、hub 三份 PR 的作者名页面未显示，「同一批人」标为复核核到、我未自开。
+- 12-20 · Claude 第二轮终审（Codex 第二轮 5 条必须改，结论改后发布），5 条全部采纳。**①** PR 3890 2026-09-01 由 tomaarsen 合并、PR 2687 2026-08-06 由 Pierrci 合并（Mac 本机 PR 原件 merged_at，首轮已留存；云端存档副本不显示），删去「尚未合并／推迟到 v6.1」。**②** 「公开数据集、换台机器就能复算」撤回：原分析起于「private daily download data from HuggingFace」；补复核从看板 JSON 算出的七月到十一月 −46.2386%（复核核到、我未自开），只能核算降幅描述。**③** 「评审同一位维护者」撤回，恢复作者／评审／验收三列（评审 Cyrilvallez、sayakpaul 等各不相同）。**④** 「任何一家大发布方都能分解」收窄：请求级日志是 Enterprise Plus 附加服务，hashedUserId 只对已认证账户，看不到缓存后本地运行次数。**⑤** 方向改为「可能压低、负载待测」，主因标为分析者的归因假说；证伪条件改为两组改动前趋势可比的对照。层级不动。

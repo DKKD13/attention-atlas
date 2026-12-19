@@ -67,3 +67,14 @@
 - 存档副本 2026-11-28 · https://huggingface.co/docs/transformers/main/en/gguf
   例子逐字「model = AutoModelForCausalLM.from_pretrained(model_id, gguf_file=filename)」。→ GGUF 也可走 transformers 加载，不是天然对照组。
 - 2026-12-16 发布（存档副本 2026-12-18）· 年度盘点 FAQ 逐字「A download count measures activity, not users or quality.」并说明公开计数不剔除自动拉取、不对用户去重。→ 共识腿不成立。
+
+## 第二轮终审（2026-12-20，Claude）
+
+| 来源 | 地址 | 本轮怎么核的 | 取到什么 |
+|---|---|---|---|
+| hub-docs PR 2687 | https://github.com/huggingface/hub-docs/pull/2687 | 我重开（仍是 2026-09-27 存档副本，不显示合并状态）；合并信息取自 Mac 本机文件 reviews/hf-download-counts-drop-evidence/pr2687.json（首轮留存） | merged_at 2026-08-06，Pierrci |
+| sentence-transformers PR 3890 | — | Mac 本机文件 reviews/hf-download-counts-drop-evidence/pr3890.json（首轮留存；sources.mac.md 第 59、71 行） | merged_at 2026-09-01，tomaarsen |
+| Interconnects 模型清单仓库 README | — | 复核核到，我未自开 | 「private daily download data from HuggingFace」 |
+| dashboard.interconnects.ai/data/downloads.json、meta.json | — | 复核核到（只读文本），我未自开 | 七月到十一月按地区求和 −46.2386% |
+| transformers PR 47611 评审 Cyrilvallez APPROVED；diffusers PR 14340 评审 sayakpaul；vLLM 另有评审人 | — | 复核核到，我未自开 | 评审各不相同 |
+| Publisher Analytics 文档 Advanced Publisher Analytics 节 | https://huggingface.co/docs/hub/publisher-analytics | 首轮我开过该页概述；这一节为复核核到 | Enterprise Plus 附加服务；「Each line represents a single download-related request」；hashedUserId 只对应已认证账户 |
