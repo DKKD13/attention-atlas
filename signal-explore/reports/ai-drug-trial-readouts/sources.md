@@ -12,6 +12,13 @@
 - 2026-03-03（修改于 04-06） · https://sciencereader.com/ai-drug-discovery-2026/ · 「零获批」这句话在 2025 年底成立，且该页自带定义警告 · 「zero AI-designed drugs have received regulatory approval」「There is no agreed definition」；173 这个计数引自某年终盘点，零获批一句正文未给来源
 - 2026-10-05（更新记录至 11-16） · https://bioai-agents.com/en/blog/state-of-biopharma-ai-2026-report/ · 共识材料：9-23 之后仍在写零获批，但用的是最窄定义 · 「As of mid-2026, no AI-discovered drug holds FDA approval.」「no AI-discovered drug has an FDA approval today」；该页未提 lirafugratinib，并把 zasocitinib 归为 AI-enabled、称其 FDA 决定在 2027 年一季度
 
+## 终审轮（12-19）新打开或新核到的
+
+- 2024-04-30（Epub） · https://api-pubmed-ncbi.laibokeji.com/38692505 · 2024 年那份分析的期刊记录：起点日期 · 字段：Drug Discovery Today 29(6)、文章号 104009、出版 2024 年 6 月、Epub 2024-04-30、DOI 10.1016/j.drudis.2024.104009、类型 Review（该镜像页不含作者名单；pubmed.ncbi.nlm.nih.gov 原页在本容器里取不到）
+- 本轮重开 · https://www.bcg.com/publications/2025/how-successful-are-ai-discovered-drugs-in-clinical-trials · 发布页的同一篇在 /2025/ 路径下也有一版 · 该版打开时**既没有日期也没有署名**，正文只有「a first analysis of the clinical pipelines of AI-native biotech companies」一句和一个 Read More 链接；三位署名人在 /2024/ 那一版上
+- 本轮重开 · https://garymarklevin.substack.com/p/how-successful-are-ai-discovered · 证明这篇转载没有删掉限定 · 逐字：二期「~40%」「comparable to historic industry averages」「on a limited sample size」；替代解释「pursue well-validated biological targets and pathways」，并自述这「might play a part」、还举了打新靶点也过了一期的分子说明不是全部原因；标题就是论文原标题
+- 2026-10-08（网络版，未独立核实） · 经 https://www.mdpi.com/3042-6723/1/4/23 的参考文献第 2 条与正文引用 · 信号日依据：Haque 等（2026），129 个 AI 相关资产、一期 77.8%、二期 19.5%，数据截至 2026-03-01，数据集「available only on request」 · PMID 42874241 与 Epub 日期来自复核方给的记录，**我没有打开原件**
+
 ## 初稿时打开过、本轮未重开
 
 （本报告是初稿，无此类条目。）
@@ -22,4 +29,5 @@
 - lirafugratinib 的说明书 PDF 与 FDA 审评文件（accessdata.fda.gov 上的标签文件） · 未打开。引句栏：无
 - 审计正文里的各张表格 · 只读了页面文字，未逐表核对（页面文本超过 10 万字符，本轮工具分两段取，最后 1,404 字符未读）。引句栏：无
 - 173 与 117 这两个计数各自的纳入规则 · 未追到原始盘点。引句栏：无
+- Haque 等（2026）的原件（PMID 42874241） · pubmed.ncbi.nlm.nih.gov 与 eutils.ncbi.nlm.nih.gov 在本容器里均被网络策略拒（curl 403 / robots_disallowed），WebFetch 也取不到；本轮检索也没有找到可读的全文页。引句栏：无
 - 各公司对管线终止的原始公告 · 审计已编码，本轮未逐条回到公告。引句栏：无
