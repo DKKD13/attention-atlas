@@ -684,6 +684,8 @@ button.as-cite:hover { border-color: var(--ink); color: var(--ink); }
 .toast button::before { content: ""; position: absolute; inset: -4px 0; }
 
 /* ---------- narrower containers ---------- */
+/* the runs table: the share bar and the model name give way first, so 用时 is never cut off at the right edge */
+@container view (max-width: 899px) { .hide-m { display: none; } }
 @container view (max-width: 859px) {
   .page { padding: 20px 16px 48px; }
   .h-page { font-size: 20px; }
@@ -731,7 +733,7 @@ button.as-cite:hover { border-color: var(--ink); color: var(--ink); }
 @media (max-width: 440px) {
   .bar .rail { flex-wrap: wrap; height: auto; padding: 0 8px 0 12px; }
   .bar .brand, .bar .search, .bar .rail-foot { align-self: center; min-height: 48px; }
-  .bar .nav { order: 4; flex: 1 0 100%; flex-wrap: wrap; overflow-x: visible; border-top: 1px solid var(--rule); }
+  .bar .nav { order: 4; flex: 1 0 100%; border-top: 1px solid var(--rule); }  /* one row; it scrolls sideways when the seven names do not fit */
   .bar .nav a { height: 40px; padding: 0 6px; }
   /* the runs table's four columns add up to 285px, so the 96px bar column is the one that gives way;
      at 64px the three layers still read as a proportion and the numbers stay in the tooltip */

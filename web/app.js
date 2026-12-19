@@ -1679,12 +1679,12 @@
     const n = (v) => (typeof v === "number" ? fmt(v) : `<span class="none">没记</span>`);
     const launched = RUNS.filter((r) => r.launch).length;  // started one by one through the launcher, after the main line
     const rows = [...RUNS].reverse().map((r) => `<tr${r === RUN ? ' class="cur"' : ""}><th scope="row"><span class="num">${esc(r.date)}</span>${r.boot ? `<span class="t2 nowrap">冷启动，读前一周</span>` : ""}${r.launch ? `<span class="t2 nowrap">常规运行之外单独发起</span>` : ""}${!r.boot && r === RUN ? `<span class="t2 nowrap">页面现在显示的这次</span>` : ""}</th>
-      <td class="r num">${fmt(r.read)}</td><td class="hide-n barc"${tipAttr(layerText(r))}>${layerBar(r)}</td>
+      <td class="r num">${fmt(r.read)}</td><td class="hide-n hide-m barc"${tipAttr(layerText(r))}>${layerBar(r)}</td>
       <td class="r num hide-n">${n(r.search)}</td><td class="r num hide-n">${n(r.read_doc)}</td><td class="r num hide-n">${n(r.quote)}</td>
-      <td class="r num">${n(r.signals)}</td><td class="r num nowrap">${mins(r.minutes) || `<span class="none">没记</span>`}</td><td class="hide-n small muted nowrap">${esc(r.model || "")}</td></tr>`).join("");
+      <td class="r num">${n(r.signals)}</td><td class="r num nowrap">${mins(r.minutes) || `<span class="none">没记</span>`}</td><td class="hide-n hide-m small muted nowrap">${esc(r.model || "")}</td></tr>`).join("");
     return `<article class="detail wide" data-block="runs.records"><h2 class="h-page">运行记录</h2>
       <p class="lead">常规运行一共跑完 ${RUNS.length - launched} 次${launched ? `，之后单独发起了 ${launched} 次` : ""}，最近一次读的是 ${esc(RUNS[RUNS.length - 1].date)} 的内容。</p>
-      <div class="scroll-x"><table class="tbl"><caption class="sr">每次运行读入多少、检索多少次、发了几条信号、用了多久</caption><thead><tr><th scope="col">材料日期</th><th scope="col" class="r">读入</th><th scope="col" class="hide-n barc"${tipAttr(LAYERS.map(([, l, t]) => l + "：" + t).join("；"))}>三层各占多少</th><th scope="col" class="r hide-n"${tipAttr("agent 在档案里检索了多少次")}>检索</th><th scope="col" class="r hide-n"${tipAttr("打开全文读了多少次")}>读原文</th><th scope="col" class="r hide-n"${tipAttr("把引用的原话拿回原文核对了多少次")}>核对引文</th><th scope="col" class="r"${tipAttr(GLOSS.信号)}>正式信号</th><th scope="col" class="r">用时</th><th scope="col" class="hide-n">模型</th></tr></thead><tbody>${rows}</tbody></table></div>
+      <div class="scroll-x"><table class="tbl"><caption class="sr">每次运行读入多少、检索多少次、发了几条信号、用了多久</caption><thead><tr><th scope="col">材料日期</th><th scope="col" class="r">读入</th><th scope="col" class="hide-n hide-m barc"${tipAttr(LAYERS.map(([, l, t]) => l + "：" + t).join("；"))}>三层各占多少</th><th scope="col" class="r hide-n"${tipAttr("agent 在档案里检索了多少次")}>检索</th><th scope="col" class="r hide-n"${tipAttr("打开全文读了多少次")}>读原文</th><th scope="col" class="r hide-n"${tipAttr("把引用的原话拿回原文核对了多少次")}>核对引文</th><th scope="col" class="r"${tipAttr(GLOSS.信号)}>正式信号</th><th scope="col" class="r">用时</th><th scope="col" class="hide-n hide-m">模型</th></tr></thead><tbody>${rows}</tbody></table></div>
       ${layerKey()}
       <p class="note">数字照抄 agent 的运行记录。每一步的思考过程和原文在<a href="${PANEL_URL}" target="_blank" rel="noopener noreferrer">运行后台</a>里看${launched ? "；单独发起的运行不在运行后台里，它的记录留在跑它的那台机器上" : ""}。</p></article>`;
   }
@@ -1876,11 +1876,14 @@
         const [sx, sy] = toS(an.x, an.y), on = st.anchor === an.kind + an.key, faded = (st.sel !== null && an.oi !== st.sel) || (st.anchor && !on);
         ctx.globalAlpha = faded ? 0.35 : 1;
         if (on || (st.hover && st.hover.an === an)) { const [hx, hy] = toS(hubs[an.oi].x, hubs[an.oi].y); ctx.strokeStyle = colors.ink; ctx.lineWidth = 1; ctx.setLineDash([3, 3]); ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(hx, hy); ctx.stroke(); ctx.setLineDash([]); }
-        ctx.fillStyle = colors.bg; ctx.beginPath(); ctx.arc(sx, sy, 8, 0, Math.PI * 2); ctx.fill();
-        ctx.strokeStyle = colors.ink; ctx.lineWidth = 1.6;
-        if (an.kind === "watch") ctx.setLineDash([3, 2.5]);
-        ctx.beginPath(); ctx.arc(sx, sy, 8, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]);
-        if (an.kind === "signal") { ctx.fillStyle = colors.ink; ctx.beginPath(); ctx.arc(sx, sy, 5, 0, Math.PI * 2); ctx.fill(); }
+        // 41 dashed rings with a question mark each drowned the map: a watch ring is small and plain until it is pointed at or picked
+        const loud = an.kind === "signal" || on || !!(st.hover && st.hover.an === an), rr = loud ? 8 : 5;
+        ctx.fillStyle = colors.bg; ctx.beginPath(); ctx.arc(sx, sy, rr, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = colors.ink; ctx.lineWidth = loud ? 1.6 : 1.2;
+        if (an.kind === "watch") ctx.setLineDash(loud ? [3, 2.5] : [2, 2]);
+        ctx.beginPath(); ctx.arc(sx, sy, rr, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]);
+        if (!loud) { /* nothing inside */ }
+        else if (an.kind === "signal") { ctx.fillStyle = colors.ink; ctx.beginPath(); ctx.arc(sx, sy, 5, 0, Math.PI * 2); ctx.fill(); }
         else { ctx.fillStyle = colors.ink; ctx.font = `600 10px ${colors.font}`; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText("?", sx, sy + 0.5); }
         if (on) { ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(sx, sy, 12.5, 0, Math.PI * 2); ctx.stroke(); }
         if (on && !mini) label(cut(an.title, 26), sx, sy, boxes, { bold: true, cands: [[14, 0, "left"], [-14, 0, "right"], [0, -18, "center"], [0, 18, "center"]] });
