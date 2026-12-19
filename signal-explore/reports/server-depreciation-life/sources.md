@@ -14,6 +14,19 @@
 - 取到 2026-12-19 · https://www.sec.gov/Archives/edgar/data/1326801/000162828026003942/meta-20251231.htm · Meta 2025 年年报，想取注释未果（工具只取到风险因素部分） · 无
 - 取到 2026-12-19 · https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm · 微软 FY2026 10-K，同上未取到注释 · 封面「For the Fiscal Year Ended June 30, 2026」
 
+## 终审轮（12-19）新打开的
+
+- 2026-08-12 报送 · https://www.sec.gov/Archives/edgar/data/1513845/000110465926094844/nbis-20260812xex99d2.htm · SEC 原件，推翻初稿「2026 年没有任何一家再改」，且方向是延长 · 服务器与网络设备年限 "extended from four to five years"，自 "beginning January 1, 2026" 起按未来适用法；上半年折旧 −8,610 万美元、持续经营业务净利润 +7,570 万美元（第二季度 −4,300 万 / 净亏损少 3,410 万）
+- 报送日 2025-01-29 · https://www.sec.gov/Archives/edgar/data/1326801/000132680125000017/R47.htm · SEC 原件的 XBRL 渲染页，用来定公开可知日 · 「Servers and network assets | Subsequent Event」一行在 "Jan. 29, 2025" 列为 "5 years 6 months"；"Minimum / Maximum | Servers and network assets" 在截至 2023-12-31 的十二个月列为 "4 years" / "5 years"；**该页未给预计影响金额**
+- 本年年报 · https://www.sec.gov/Archives/edgar/data/1326801/000162828026003942/R10.htm · 本年政策表写的是区间不是单一年限 · 「servers and network assets」一行为 "Five to 5.5 years"（原页少一个空格）；另有 buildings "25 to 30 years"、equipment and other "One to 25 years"
+- 本年申报 · https://www.sec.gov/Archives/edgar/data/1018724/000101872426000004/R35.htm · 亚马逊全年金额的 SEC 侧数值佐证 · "Accelerated depreciation and amortization expense" 1,400、"Reduction in net income" $1,000、基本与稀释每股各 $0.10。**本轮取到的那份副本列头错乱（列标签显示为截至 2024-12-31 的十二个月），所以只用作数值佐证，叙述句仍以第三方全文镜像为准。**
+- 2026 年 4 月（封面写 "April 2026 Market Analysis"） · https://storage.googleapis.com/barkr-resources/GPU%20Market%20Report.pdf · 推翻初稿「没有一个有方法说明的二手指数」 · "is a quality-adjusted monthly index of secondary market GPU resale prices, normalized to 100 in July 2024."；"The index is constructed using a hedonic regression with GPU-model fixed effects"；"Data are drawn from public secondary market listings and Barkr's proprietary transaction dataset."；2026 年 3 月读数 118.2；"The resale price of an H100 80GB has remained resilient, with units currently trading between $25,000 and $30,000."；"GPUs lose approximately 30 to 40% of MSRP within the first 12 months of deployment, after which values tend to plateau."。**发布方自己做二手生意，利益关系写在来源表里。**
+
+## 终审轮试过但仍未取到
+
+- 亚马逊本年 10-K 正文的注释（https://www.sec.gov/Archives/edgar/data/1018724/000101872426000004/amzn-20251231.htm）：该页正文 12 万字符，工具分两段读到的都还在 Item 7，注释没进入范围；R10 与 R35 两页取到的是列头错乱的副本。所以叙述句仍来自第三方全文镜像。
+- Meta 本年年报注释里关于土地与在建工程不计提折旧的那一句：R10 只给到政策表。报告里因此只按一般会计事实写分母限定，不引原句。
+
 ## 初稿时打开过、本轮未重开
 
 （本报告是初稿，无此类条目。）
