@@ -647,10 +647,10 @@
     };
     const row = (it) => {
       const who = it.layer === "researchers" ? (it.person ? `<a class="it-src" href="${hP(it.person)}">${hl(it.author, words)}</a>` : `<span class="it-src">${hl(it.author, words)}</span>`) : `<span class="it-src">${hl(it.src, words)}</span>`;
-      const tags = it.layer === "researchers" ? [VIA[it.via] || it.via, KIND_NAME[it.kind] || it.kind] : [KIND_NAME[it.kind] || it.kind, it.role, it.rank ? it.rank + " 级" : ""];
+      const tags = it.layer === "researchers" ? [VIA[it.via] || it.via] : [it.role, it.rank ? it.rank + " 级" : ""];
       const title = hl(it.title, words);
-      return `<li class="it has-t">${it.url ? `<a class="it-t" href="${esc(it.url)}" target="_blank" rel="noopener noreferrer">${title}</a>` : `<span class="it-t">${title}</span>`}
-        <div class="it-top">${who}${tags.filter(Boolean).map((t) => `<span class="dim">${esc(t)}</span>`).join("")}<time datetime="${esc(it.t)}">${esc(it.t.slice(0, 16).replace("T", " "))}</time></div>
+      return `<li class="it has-t"><div class="it-k"><span class="k">${esc(KIND_NAME[it.kind] || it.kind)}</span><time datetime="${esc(it.t)}">${esc(it.t.slice(0, 16).replace("T", " "))}</time></div>${it.url ? `<a class="it-t" href="${esc(it.url)}" target="_blank" rel="noopener noreferrer">${title}</a>` : `<span class="it-t">${title}</span>`}
+        <div class="it-top">${who}${tags.filter(Boolean).map((t) => `<span class="dim">${esc(t)}</span>`).join("")}</div>
         <div class="it-m">${it.layer !== "researchers" && it.author && it.author.toLowerCase() !== it.src.toLowerCase() ? `<span>${hl(it.author, words)}</span>` : ""}${typeof it.chars === "number" ? `<span class="num">${fmt(it.chars)} 字</span>` : ""}<span>${esc(runDay(it.run).slice(5))} 那次读入</span>${it.cite ? cited(it) : ""}</div></li>`;
     };
     const list = rows.length ? `<ul class="its">${rows.slice(0, st.shown).map(row).join("")}</ul>${rows.length > st.shown ? `<a class="grp-more" data-fk="more-rows" href="${withQ("people", { n: String(st.shown + 60) }, [...LIB_KEEP, "n"])}">已显示 ${fmt(st.shown)} 条，再显示 60 条</a>` : ""}`
@@ -967,7 +967,8 @@
       : it.source_id ? `<a class="it-src" href="${hashFor("people", null, { so: it.source_id })}">${hl(it.source_name || it.source_id, words)}</a>` : `<span class="it-src">${esc(it.source || "没写来源")}</span>`;
     const where = m.channel_labels[it.channel] || it.channel;
     // one line under the title, always in the same order: where it was published, what kind of thing it is, then how the source is ranked
-    const tags = it.person_id ? [where, kindName(it.kind), it.source_name] : [where, kindName(it.kind), it.role, it.tier ? it.tier + " 级" : ""];
+    const tags = it.person_id ? [where, it.source_name] : [where, it.role, it.tier ? it.tier + " 级" : ""];
+    const kline = `<div class="it-k"><span class="k">${esc(kindName(it.kind))}</span><time datetime="${esc(it.published_at || "")}">${esc(hubTime(it.published_at))}</time></div>`;
     const url = safeUrl(it.url), text = String(it.text || ""), long = it.truncated || (it.length || text.length) > 400;
     const lead = it.title && text && text !== it.title ? text.replace(/\s+/g, " ") : "";  // a titled item: the start of its text under the title
     const parT = it.parent && it.parent.text ? String(it.parent.text) : "";
@@ -986,9 +987,9 @@
       full ? `<span class="act"><button type="button" class="more" data-act="hub-close" data-fk="row:${esc(it.uid)}" aria-expanded="true">收起</button></span>` : (it.title ? lead && (it.truncated || lead.length > 120) : long) ? `<span class="act"><button type="button" class="more" data-act="hub-open" data-fk="row:${esc(it.uid)}" aria-expanded="false">展开全文</button></span>` : "",
       DSH_AGENT ? `<span class="act"><button type="button" class="more" data-act="ask-dsh" data-fk="ask:${esc(it.uid)}"${tipAttr("把这一条放进对话输入框，问 DSH 里的 agent")}>问 agent</button></span>`
         : AS.ok ? `<span class="act"><button type="button" class="more" data-act="as-attach" data-fk="ask:${esc(it.uid)}"${tipAttr("把这一条附给研究助理，就着它提问")}>问助理</button></span>` : ""];
-    const top = `<div class="it-top">${who}${tags.filter(Boolean).map((t) => `<span class="dim">${esc(t)}</span>`).join("")}<time datetime="${esc(it.published_at || "")}">${esc(hubTime(it.published_at))}</time></div>`;
+    const top = `<div class="it-top">${who}${tags.filter(Boolean).map((t) => `<span class="dim">${esc(t)}</span>`).join("")}</div>`;
     // a titled item reads title, then who and where, then the start of its text; a post has no title, so who said it leads
-    return `<li class="it${it.title ? " has-t" : ""}" data-uid="${esc(it.uid)}">${it.title ? (url ? `<a class="it-t" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${hl(it.title, words)}</a>` : `<span class="it-t">${hl(it.title, words)}</span>`) : ""}
+    return `<li class="it${it.title ? " has-t" : ""}" data-uid="${esc(it.uid)}">${kline}${it.title ? (url ? `<a class="it-t" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${hl(it.title, words)}</a>` : `<span class="it-t">${hl(it.title, words)}</span>`) : ""}
       ${top}${par}${body}${hubLabels(it, !!full, st)}<div class="it-m">${meta.filter(Boolean).sort((a, b) => a.startsWith('<span class="act"') - b.startsWith('<span class="act"')).join("")}</div></li>`;
   }
   // 知识归类 under a row: what kind of content it is, and its topics. Three things are left off:

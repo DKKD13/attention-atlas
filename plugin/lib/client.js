@@ -365,12 +365,14 @@ window.__ModuleLoader__.load({
 				}));
 		}
 
-		function AtlasPage() { return h(AtlasFrame, { panel: "full" }); }
-		// 「问 Atlas」: no page of its own; it opens the Atlas conversation (a real DSH session) with the panel beside it
-		function AskPage() {
-			const [err, setErr] = useState("");
-			useEffect(() => { askAtlas("").catch((e) => setErr(String((e && e.message) || e))); }, []);
-			return h("div", { className: "atlas-wrap", style: { padding: 24 } }, err ? "没能打开 Atlas 对话：" + err : (chat.t ? chat.t("opening") : ""));
+		// The one Atlas entry. It has no page of its own: it opens the Atlas conversation (a real DSH session) in the
+		// main area and puts the Atlas page in the pane on the right, the way a browser tab sits beside a chat.
+		// Only a DSH without conversations (or a failed open) falls back to the page filling the main area.
+		function AtlasPage() {
+			const [mode, setMode] = useState("opening");
+			useEffect(() => { askAtlas("").then(() => setMode("opened"), (e) => { console.warn("dsh-atlas: open chat", e); setMode("full"); }); }, []);
+			if (mode === "full") return h(AtlasFrame, { panel: "full" });
+			return h("div", { className: "atlas-wrap", style: { padding: 24 } }, chat.t ? chat.t("opening") : "");
 		}
 		function AtlasTab(props) { return h(AtlasFrame, { panel: "side", sessionId: props.sessionId }); }
 
@@ -411,10 +413,6 @@ window.__ModuleLoader__.load({
 				name: "sidebar.panellist", id: PANEL_ID, order: 30, locale: NS, label: () => t("panel"),
 			}, AtlasIcon)), "dsh-atlas: panel entry");
 			chat.t = t;
-			ctx.effect(() => ctx.slots.inject("main", () => ctx.slots.register({ name: "main", key: ASK_ID, locale: NS }, AskPage)), "dsh-atlas: ask page");
-			ctx.effect(() => ctx.slots.inject("sidebar.panellist", () => ctx.slots.register({
-				name: "sidebar.panellist", id: ASK_ID, order: 29, locale: NS, label: () => t("ask"),
-			}, AtlasIcon)), "dsh-atlas: ask entry");
 
 			const layout = { openSide: () => {}, openFull: () => {} };
 			ui = layout;
