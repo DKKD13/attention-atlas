@@ -2005,7 +2005,7 @@
       .concat([0, 1, 2, 3].map((k) => { const t = new Date(P_MID + k * 30 * DAY); return [`${t.getMonth() + 1} 月`, t.toISOString().slice(0, 10)]; }));
     const dot = (o, t, ti) => {
       const di = DEPTHS.indexOf(t.depth), r = 6 + Math.max(0, di) * 1.5;
-      return `<button type="button" class="pd${t.title_only ? " hollow" : ""}" data-act="mdot" data-oi="${o.i}" data-ti="${ti}" data-s="${stepOfDate(t.date)}" aria-label="${esc(t.date)} ${esc(cut(plain(t.who), 40))}${t.depth ? "，" + esc(t.depth) : "，深度没写"}${t.title_only ? "，只有题名" : ""}" style="left:${PX(t.date).toFixed(2)}%;width:${r}px;height:${r}px"${tipAttr(`${t.date} · ${plain(t.who)}${t.depth ? " · " + t.depth : ""}：${plain(t.text).slice(0, 90)}`)}></button>`;
+      return `<button type="button" class="pd${t.title_only ? " hollow" : ""}" data-act="mdot" tabindex="-1" data-oi="${o.i}" data-ti="${ti}" data-s="${stepOfDate(t.date)}" aria-label="${esc(t.date)} ${esc(cut(plain(t.who), 40))}${t.depth ? "，" + esc(t.depth) : "，深度没写"}${t.title_only ? "，只有题名" : ""}" style="left:${PX(t.date).toFixed(2)}%;width:${r}px;height:${r}px"${tipAttr(`${t.date} · ${plain(t.who)}${t.depth ? " · " + t.depth : ""}：${plain(t.text).slice(0, 90)}`)}></button>`;
     };
     const row = (o) => `<li data-oi="${o.i}"><button type="button" class="pl" data-act="mrow" data-oi="${o.i}">${famDot(o.fam)}<span>${esc(short(o))}</span></button>
       <div class="pt" style="--c:${o.fam >= 0 ? `var(--f${o.fam})` : "var(--fam-none)"}">${hot(o.state, o.outside) ? `<span class="pw" style="left:60%"></span>` : ""}${o.timeline.map((t, ti) => (t.date ? dot(o, t, ti) : "")).join("")}</div>

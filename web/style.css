@@ -43,6 +43,9 @@ a:hover { text-decoration-color: currentColor; }
 button, input, select { font: inherit; color: inherit; }
 button { cursor: pointer; }
 :focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; border-radius: 2px; }
+/* 墨色填底的控件上，墨色的焦点框等于没有，画在外面的纸色框也看不见：纸色，画在里面 */
+.btn[aria-pressed="true"]:focus-visible, .btn.ink:focus-visible, a.pv-b[aria-current="true"]:focus-visible,
+.replay .play:focus-visible, .toast button:focus-visible { outline-color: var(--paper); outline-offset: -3px; }
 h1, h2, h3, h4, h5, p, dl, dd, figure { margin: 0; }
 h1, h2, h3, h4, h5 { font-size: inherit; line-height: 1.5; }
 ul, ol { margin: 0; padding: 0; }
