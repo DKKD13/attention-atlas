@@ -20,12 +20,17 @@ OUT = pathlib.Path(sys.argv[2]) if len(sys.argv) > 2 else ROOT / "site"
 
 E = html.escape
 
+
+def EB(s):
+    """转义后再把成对的 ** 变成 <strong>：front matter 里的 Markdown 不能直接漏出星号。"""
+    return re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", E(str(s)), flags=re.S)
+
 CSS = r"""
 :root{color-scheme:light dark;
 --bg:light-dark(#ffffff,#10191e);--ink:light-dark(#121212,#e9eef0);--mute:light-dark(#4d5559,#a9b6bc);
 --red:light-dark(#e3120b,#ff5a4e);--slate:light-dark(#2e6f8e,#7fb6d0);--panel:light-dark(#e3ecf0,#18262d);
 --rule:light-dark(#d2d9dc,#2b3b43);--hi:light-dark(#fde3e1,#3a1d1c);
---on-red:light-dark(#ffffff,#10191e)}
+--on-red:light-dark(#ffffff,#10191e);--down-ink:light-dark(#a10c07,#ff8a80)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px}
@@ -48,9 +53,12 @@ p{margin:0 0 14px}
 .tier.l0{border:1.5px dashed var(--mute);color:var(--mute);font-weight:400}
 .tier.l3{background:var(--slate);border-color:var(--slate);color:var(--on-red)}
 .meta{font-size:14px;color:var(--mute);margin-top:8px}
+.tierkey{margin:6px 0 0;font-size:13px;color:var(--mute)}
+.foot .cols2>div>h3:first-child{margin-top:0}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
 nav.scroll{display:flex;gap:18px;white-space:nowrap;overflow-x:auto;padding:4px max(5vw,16px);border-bottom:1px solid var(--rule);font-size:15px;background:var(--bg)}
 @media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
-nav a{display:inline-flex;align-items:center;min-height:44px;color:var(--ink);text-decoration:none;border-bottom:2px solid transparent;flex:none}
+nav a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;color:var(--ink);text-decoration:none;border-bottom:2px solid transparent;flex:none}
 nav a:is(:hover,:focus-visible){border-color:var(--red)}
 .track{position:relative;height:104px;margin-top:22px}
 .track .base{position:absolute;left:0;right:0;top:48px;height:2px;background:var(--rule)}
@@ -64,9 +72,9 @@ nav a:is(:hover,:focus-visible){border-color:var(--red)}
 .lab.clamped{transform:none}
 .lab.sig{color:var(--red);font-weight:600}
 .axis{display:flex;justify-content:space-between;font-size:12.5px;color:var(--mute)}
-.evs{display:none;font-size:13.5px;color:var(--mute);line-height:1.6;margin:6px 0 0;padding-left:18px}
+.evs{display:block;font-size:13.5px;color:var(--mute);line-height:1.6;margin:6px 0 0;padding-left:18px}
 .evs.show{display:block}
-@media(max-width:700px){.lab{display:none}.track{height:44px}.track .base,.track .span{top:20px}.dot{top:14px}.evs{display:block}.track.dense{display:none}}
+@media(max-width:700px){.lab{display:none}.track{height:44px}.track .base,.track .span{top:20px}.dot{top:14px}.track.dense{display:none}}
 .key{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-top:22px;border-top:2px solid var(--ink)}
 .key div{padding:14px 16px 14px 0;border-bottom:1px solid var(--rule)}
 .key strong{display:block;font-size:28px;font-family:"Source Serif 4","Noto Serif SC",serif;line-height:1.15}
@@ -85,7 +93,7 @@ ol.route>li.fix::before{background:var(--mute);border-color:var(--mute)}
 ol.route>li.end::before{background:var(--ink);border-color:var(--ink)}
 .mv{display:inline-block;font-size:13px;font-weight:600;padding:0 8px;margin-right:8px;border-radius:2px;background:var(--panel);color:var(--ink);vertical-align:2px}
 li.up .mv{background:var(--red);color:var(--on-red)}
-li.down .mv{background:var(--hi);color:var(--red)}
+li.down .mv{background:var(--hi);color:var(--down-ink)}
 li.end .mv{background:var(--ink);color:var(--bg)}
 .st{font-weight:600}
 .src{font-size:14px;color:var(--mute)}
@@ -216,7 +224,7 @@ def fig(kind, src):
     else:
         out.append(f"<pre>{E(src)}</pre>")
     if cap:
-        out.append(f'<p class="cap">{E(cap)}</p>')
+        out.append(f'<p class="cap">{EB(cap)}</p>')
     return '<div class="fig">' + "".join(out) + "</div>"
 
 
@@ -270,8 +278,8 @@ def d(s):
     if isinstance(s, dt.date):
         return s
     t = str(s)[:10].strip()
-    # 只给到月份（2023-04）或只给到年（2023）时，按该月 / 该年的最后一天放点，
-    # 标签里仍然写原样，报告正文负责说明「原文只给到月份」。
+    # 只给到月份（2023-04）或只给到年（2023）时，按该月 / 该年的最后一天放点。
+    # 显示用的是 stamp()，保留原始精度，不会把 2024-01 写成 01-31。
     if len(t) == 7 and t[4] == "-":
         y, m = int(t[:4]), int(t[5:7])
         nxt = dt.date(y + (m == 12), 1 if m == 12 else m + 1, 1)
@@ -279,6 +287,12 @@ def d(s):
     if len(t) == 4:
         return dt.date(int(t), 12, 31)
     return dt.date.fromisoformat(t)
+
+
+def stamp(s):
+    """显示用的时间戳，保留原文精度：完整日期写 MM-DD，只给到月或年就原样写。"""
+    raw = str(s)[:10].strip()
+    return raw[5:] if len(raw) == 10 else raw
 
 
 def timeline(meta):
@@ -295,24 +309,36 @@ def timeline(meta):
         return (d(day) - lo).days / span * 100
 
     xs = sorted(x(p["date"]) for p in pts)
-    # 点太多时窄屏会挤成一串重叠的圆环，这时窄屏只留日期轴和完整列表
-    h = [f'<div class="track{" dense" if len(pts) > 6 else ""}"><div class="base"></div>']
+    # 窄屏可用轨道约 337px，两点至少要隔 18px 才分得开，折算约 5.3%。
+    # 点多、或任意两点挨得太近，窄屏都只留日期轴和完整列表——只按点数判断会漏掉近点。
+    uniq = sorted(set(round(v, 4) for v in xs))
+    gap = min((b - a for a, b in zip(uniq, uniq[1:])), default=100.0)
+    dense = len(pts) > 6 or gap < 5.3
+    h = [f'<div class="track{" dense" if dense else ""}"><div class="base"></div>']
     h.append(f'<div class="span" style="left:{xs[0]:.1f}%;width:{xs[-1] - xs[0]:.1f}%"></div>')
     lis = []
     lanes = {0: [], 1: [], 2: [], 3: []}
     tops = {0: 0, 1: 19, 2: 64, 3: 83}
     order = [0, 2, 1, 3]
     ordered = sorted(pts, key=lambda p: d(p["date"]))
+    # 同一天的几个点会完全叠在一起，看上去只剩一个，归属就读错了：一天只画一个点，
+    # 圆环取这一天里最重要的那种，title 写明这天有几条，细节都在完整列表里。
+    PRIO_DOT = {"sig": 0, "ok": 1, "start": 2, "us": 3, "ev": 4}
+    byday = {}
     for p in ordered:
-        px = x(p["date"])
-        h.append(f'<div class="dot {E(p.get("kind", "ev"))}" style="left:{px:.1f}%" title="{E(str(p["date"]))}"></div>')
+        byday.setdefault(str(p["date"])[:10], []).append(p)
+    for day, group in byday.items():
+        px = x(group[0]["date"])
+        kind = min((g.get("kind", "ev") for g in group), key=lambda k: PRIO_DOT.get(k, 4))
+        tip = day if len(group) == 1 else f"{day}，{len(group)} 条"
+        h.append(f'<div class="dot {E(kind)}" style="left:{px:.1f}%" title="{E(tip)}"></div>')
     # 标签按重要性先占车道，再按日期，免得末尾的关键点被挤掉
     PRIO = {"sig": 0, "ok": 1, "start": 1, "us": 2, "ev": 3}
     dropped = 0
     for p in sorted(pts, key=lambda p: (PRIO.get(p.get("kind", "ev"), 3), d(p["date"]))):
         k = p.get("kind", "ev")
         px = x(p["date"])
-        lab = f'{d(p["date"]).strftime("%m-%d")} {p.get("label", "")}'
+        lab = f'{stamp(p["date"])} {p.get("label", "")}'
         w = sum(1.15 if ord(c) > 255 else 0.62 for c in lab) + 0.8
         # 默认左对齐；放不下就右对齐；右对齐也放不下，就从点出发、裁断并用省略号
         if px + w <= 100:
@@ -336,25 +362,33 @@ def timeline(meta):
             dropped += 1
     for p in ordered:
         k = p.get("kind", "ev")
-        lab = f'{d(p["date"]).strftime("%m-%d")} {p.get("label", "")}'
+        lab = f'{stamp(p["date"])} {p.get("label", "")}'
         link = f' · <a href="{E(p["url"])}" target="_blank" rel="noopener">原文</a>' if p.get("url") else ""
         kl = KIND_LABEL.get(k, "")
         lis.append(f'<li>{"<b>" if k == "sig" else ""}{E(lab)}{"（" + kl + "）" if kl else ""}{"</b>" if k == "sig" else ""}{link}</li>')
     h.append("</div>")
     h.append(f'<div class="axis"><span>{lo.isoformat()}</span><span>{hi.isoformat()}</span></div>')
     # 车道放不下的事件在桌面端会没有标签，这时把完整事件列表一并显示出来
-    h.append(f'<ul class="evs{" show" if dropped else ""}">' + "".join(lis) + "</ul>")
+    # 图上的标签会被省略号裁断，而 title 只有鼠标读得到，所以完整清单始终显示
+    h.append('<ul class="evs show">' + "".join(lis) + "</ul>")
     if dropped:
         h.append(f'<p class="small">有 {dropped} 个时间点在图上放不下标签，完整清单见上方列表。</p>')
     h.append('<p class="small">红点是信号日（第二个独立方测出），实心蓝点是确认，虚线圈是我们自己的 agent 记下的日子。窄屏下看列表。</p>')
     return "".join(h)
 
 
+def level_class(lvl):
+    # 「确认（但两组不可比）」这类带括号说明的状态，分类只看括号前那个词，
+    # 显示文字保持原样；否则任何带说明的状态都会掉回 l1，被画成线索的颜色。
+    base = re.split(r"[（(]", lvl, maxsplit=1)[0].strip()
+    return LEVEL_CLASS.get(base, "l1")
+
+
 def tiers(meta):
     out = []
     for lv in meta.get("levels") or []:
         lvl = str(lv.get("level", ""))
-        c = LEVEL_CLASS.get(lvl, "l1")
+        c = level_class(lvl)
         out.append(f'<span class="tier {c}">{E(str(lv.get("layer", "")))}：{E(lvl)}</span>')
     return '<div class="tiers">' + "".join(out) + "</div>"
 
@@ -374,17 +408,18 @@ def report_page(meta, secs):
 <a class="tab" href="../index.html">信息探索报告 · 截至 {E(str(meta.get('asof', '')))}</a>
 <h1>{E(title)}</h1>
 {tiers(meta)}
-<p class="lede">{E(str(meta.get('one_line', '')))}</p>
+<p class="tierkey">灰色虚框＝非定级或另记类收尾（不成立／空白／未证实／不定级／另记），不是禁用，也不是没加载完。</p>
+<p class="lede">{EB(meta.get('one_line', ''))}</p>
 <p class="meta">信号日 {E(str(meta.get('signal_day', '未定')))} · 窗口 {E(str(meta.get('window', '')))} · 作者 {E(str(meta.get('author', '')))} · 复核 {E(str(meta.get('reviewer', '')))}</p>
 {timeline(meta)}
-<div class="key">{''.join(f'<div><strong>{E(str(k.get("big", "")))}</strong>{E(str(k.get("text", "")))}</div>' for k in meta.get('key_numbers') or [])}</div>
+<div class="key">{''.join(f'<div><strong>{EB(k.get("big", ""))}</strong>{EB(k.get("text", ""))}</div>' for k in meta.get('key_numbers') or [])}</div>
 </div></header>"""
     if "判断路线" in sd:
         nav.append(("route", "判断路线"))
         right = ""
         if "原理" in sd:
-            nav.append(("route", "原理"))
-            right = f"<div><h2>原理</h2>{md(sd['原理'])}</div>"
+            nav.append(("principle", "原理"))
+            right = f"<div><h2 id=\"principle\">原理</h2>{md(sd['原理'])}</div>"
         body.append(f'<section class="band sec" id="route"><div class="wrap cols"><div><h2>判断路线</h2>{route(sd["判断路线"])}</div>{right}</div></section>')
     wide = [t for t in WIDE if t in sd]
     if wide:
@@ -415,9 +450,9 @@ def page(title, inner, desc):
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{E(title)}</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Noto+Serif+SC:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Noto+Serif+SC:wght@400;600;700&display=swap">
 <meta name="claude:search" content="{E(SEARCH)}">
-<meta name="description" content="{E(desc)}">
+<meta name="description" content="{E(re.sub(r"[*`]", "", str(desc)))}">
 <style>{CSS}</style></head><body>
 <a class="skip" href="#main">跳到正文</a>
 <main id="main">
@@ -431,7 +466,7 @@ def index_page(reports):
     for meta, secs in reports:
         slug = meta["slug"]
         sig = meta.get("signal_day", "未定")
-        cards.append(f"""<a class="card" href="r/{E(slug)}.html"><div><h3>{E(str(meta.get('title', '')))}</h3>{tiers(meta)}<p>{E(str(meta.get('one_line', '')))}</p></div>
+        cards.append(f"""<a class="card" href="r/{E(slug)}.html"><div><h3>{E(str(meta.get('title', '')))}</h3>{tiers(meta)}<p>{EB(meta.get('one_line', ''))}</p></div>
 <div class="small">截至 {E(str(meta.get('asof', '')))}<br>信号日 {E(str(sig))}<br>窗口 {E(str(meta.get('window', '')))}<br>作者 {E(str(meta.get('author', '')))} · 复核 {E(str(meta.get('reviewer', '')))}</div></a>""")
     steps = ["选题", "起点", "往回追", "数独立来源", "找共识", "讲原理", "写报告", "独立复核", "修订", "收尾学习"]
     flow = '<div class="flow">' + '<span class="arr">→</span>'.join(f'<span class="box">{s}</span>' for s in steps) + "</div>"
@@ -441,7 +476,7 @@ def index_page(reports):
 <p class="lede">每份报告只讲一个正在发生的变化，按判断的真实顺序写：先看到哪条材料，去核对了什么，哪一步升级或降级，最后为什么定这个层级。世界层、投资层分开定级，价格单独记。</p>
 <p class="small">共 {len(reports)} 份。层级：线索（一条腿站稳或只有一家）/ 信号（三条腿都有证据，至少两个独立来源）/ 确认（第二家独立证实或已成公开事实）。灰色虚框 = 非定级或另记类收尾：不成立（这条腿拿不出被误读的原句）/ 空白（这件事确定还没有发生，比如零判例、零复现）/ 未证实 / 不定级 / 另记；它不是禁用，也不是没加载完。信号日 = 第二个独立方用自己的方法测出的那天。</p>
 </div></header>
-<section class="band"><div class="wrap"><div class="cards">{''.join(cards)}</div></div></section>
+<section class="band"><div class="wrap"><h2 class="sr-only">全部报告</h2><div class="cards">{''.join(cards)}</div></div></section>
 <section class="band sec"><div class="wrap cols"><div><h2>每一份是怎么做出来的</h2>{flow}
 <p>每一步是一个 Skill，写的是原则和已知的坑，不是死流程。一份报告由一个模型写，另一个模型逐条打开链接复核，作者按复核意见修订。每轮结束把踩到的坑写进 LESSONS，再合并回 Skill，下一轮更少犯同样的错。</p></div>
 <div class="panel small" style="color:var(--ink)"><b>判断规则</b><ul><li>每个数字、日期、引语都有能打开的原文链接。</li><li>二手转述回到一手；同一条新闻被转述十次只算一个来源。</li><li>原因和能力分开判断；推断标明「我的推断」。</li><li>截至日之后的事不能用来证明当时的判断。</li></ul></div></div></section>"""
