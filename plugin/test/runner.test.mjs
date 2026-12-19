@@ -1,11 +1,11 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { execFileSync } from 'node:child_process'
-import { cpSync, existsSync, readFileSync } from 'node:fs'
+import { chmodSync, cpSync, existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { Runner, beijing, missingLayers, parseLauncherOutput } from '../lib/runner.js'
-import { describeExport, describeList, describePlan, describeStatus, describeStop, mergeText } from '../lib/tools.js'
+import { Runner, beijing, missingLayers, parseLauncherOutput, snapshotDay } from '../lib/runner.js'
+import { describeAudit, describeExport, describeList, describePlan, describeStatus, describeStop, mergeText } from '../lib/tools.js'
 import { fixtureWeb, tmp } from './helpers.mjs'
 
 const FAKE = resolve(fileURLToPath(new URL('.', import.meta.url)), '../dev/fake-run.mjs')
@@ -31,7 +31,7 @@ test('fake list: one JSON line, ok first, the contract shape, missing layers vis
   assert.deepEqual(Object.keys(l), ['ok', 'days', 'lines', 'models', 'parallel', 'launch_runs'])
   assert.deepEqual(l.days.map(d => d.date), ['2026-12-05', '2026-12-06', '2026-12-07'])
   assert.deepEqual(missingLayers(l.days[1]), ['researchers'])
-  assert.deepEqual(Object.keys(l.lines[0]), ['label', 'model', 'days_done', 'last_day', 'running', 'stopped', 'workspace', 'snapshots'])
+  assert.deepEqual(Object.keys(l.lines[0]), ['label', 'model', 'days_done', 'last_day', 'running', 'pid', 'stopped', 'workspace', 'snapshots'])  // the real launcher's order (read-only check 2026-12-19)
   assert.deepEqual(Object.keys(l.models[0]), ['model', 'quota', 'default'])
   assert.equal(l.models.find(m => m.default).model, 'kimi-k3.1-pro-highspeed')
   assert.match(l.models.find(m => m.model === 'kimi-for-coding-highspeed').quota, /主人套餐额度/)
@@ -257,4 +257,62 @@ test('Runner: busy is retried once; refusals pass detail through; no runCommand;
   assert.equal(parseLauncherOutput('nothing'), undefined)
   assert.match(describeStatus({ ok: false, error: 'launcher_failed', detail: '429 Too Many Requests' }), /不要重试/)
   assert.equal(beijing('2026-12-18T21:21:00Z'), '12-19 05:21')
+})
+
+// Shapes the real launcher answered with (read-only test, 2026-12-19); paths shortened to /repo.
+const REAL_DRY = { ok: true, dry_run: true, label: 'launch-2026-12-08-kimi-k3.1-pro-highspeed', date: '2026-12-08', model: 'kimi-k3.1-pro-highspeed', quota: '公司 free tokens（免费接口）', rerun: false,
+  from: { line: '主线', snapshot: '/repo/data/bench/goal_agent/graph_snapshots/2026-12-07/after', files: 101, digest: 'b6c71c0f952673ff' },
+  workspace: '/repo/data/bench/goal_agent/tracks/launch-2026-12-08-kimi-k3.1-pro-highspeed/ws', would_run: 'cd /repo/bench/goal_agent/plumbing && GOAL_PROVIDER=x ./track.sh launch-2026-12-08 2026-12-08',
+  warnings: ['现在还有 2 条线在跑（coding-model-pro-1216、gemini-4-neon-free），共用接口时会互相拖慢'] }
+
+test('real launcher shapes: the plan shows the snapshot day, never a path, workspace or command line', async () => {
+  const dir = tmp('atlas-real-')
+  const script = join(dir, 'launcher.sh')
+  writeFileSync(script, `#!/bin/sh\necho "$@" >> '${join(dir, 'calls')}'\necho '${JSON.stringify(REAL_DRY)}'\n`)
+  chmodSync(script, 0o755)
+  const plans = []
+  const r = new Runner({ command: [script], onPlan: p => plans.push(p) })
+  const p = await r.makePlan({ date: '2026-12-08', from: '主线' })
+  assert.equal(p.ok, true)
+  assert.equal(snapshotDay(p.from), '2026-12-07')
+  assert.equal(snapshotDay({ snapshot: '2026-12-06' }), '2026-12-06')
+  assert.equal(snapshotDay({}), null)
+  const pub = JSON.stringify(plans.at(-1))
+  assert.deepEqual(plans.at(-1).from, { line: '主线', day: '2026-12-07' })
+  for (const leak of ['/repo', 'bench', 'track.sh', 'workspace', 'GOAL_']) assert.ok(!pub.includes(leak), `public plan leaks ${leak}`)
+  const text = describePlan(p, r.quota)
+  assert.match(text, /从「主线」2026-12-07 的日终快照接着跑/)
+  assert.match(text, /额度：公司 free tokens（免费接口）/)
+  assert.match(text, /启动器的提醒：现在还有 2 条线在跑（coding-model-pro-1216、gemini-4-neon-free），共用接口时会互相拖慢/)
+  for (const leak of ['/repo', 'track.sh', 'GOAL_']) assert.ok(!text.includes(leak), `plan text leaks ${leak}`)
+  // with allowStart unset, start, stop and export never reach the launcher
+  const seen = () => readFileSync(join(dir, 'calls'), 'utf8').trim().split('\n')
+  const before = seen().length
+  assert.equal((await r.confirm(p.plan_id)).error, 'not_enabled')
+  assert.equal((await r.stop('x')).error, 'not_enabled')
+  assert.equal((await r.export('x')).error, 'not_enabled')
+  assert.equal(describeExport(await r.export('x')), '导出还没有开放（allowStart 没打开）。')
+  assert.equal(seen().length, before)
+  r.dispose()
+})
+
+test('real launcher shapes: audit reads as text; status with no launcher runs; a day without a layer key', () => {
+  const audit = { ok: true, lines: [
+    { label: '主线', days: [{ date: '2026-11-25', start_files: 35, prev_end_files: null, starts_from_previous_end: null }, { date: '2026-11-26', start_files: 38, prev_end_files: 38, starts_from_previous_end: true }] },
+    { label: 'x-fault', days: [{ date: '2026-11-25', start_files: 35, prev_end_files: null, starts_from_previous_end: null }, { date: '2026-11-26', start_files: 30, prev_end_files: 38, starts_from_previous_end: false }] },
+  ] }
+  const t = describeAudit(audit)
+  assert.match(t, /- 主线：有 2 天的起跑图谱（2026-11-25 到 2026-11-26，最后一天不一定跑完.*）；每一天都从前一天的日终图谱开始/)
+  assert.match(t, /- x-fault：有 2 天的起跑图谱.*有 1 天不是从前一天的日终图谱开始的：2026-11-26（起始 30 个文件，前一天结束 38 个）/)
+  assert.ok(!t.includes('{')); assert.ok(!/\blist\b|op=/.test(t))
+  assert.match(describeStatus({ ok: true, runs: [] }), /启动器发起的运行：现在没有/)
+  assert.match(describeStatus({ ok: true, runs: [] }, ['coding-model-pro-1216', 'gemini-4-neon-free']), /另外有 2 条运行线在跑，不是从这里发起的.*coding-model-pro-1216、gemini-4-neon-free/)
+  assert.match(describeStatus({ ok: true, runs: [] }, []), /其他运行线也都没有在跑/)
+  assert.ok(!/op=/.test(describeStatus({ ok: true, runs: [] }, ['x'])))
+  const list = { ok: true, days: [], models: [], lines: [{ label: 'coding-model-pro-1216', model: 'coding-model-pro-1216', days_done: ['2026-11-29', '2026-11-30'], last_day: '2026-11-30', running: true, pid: 1, stopped: false, workspace: '/repo/ws', snapshots: '/repo/graph_snapshots' }] }
+  assert.match(describeList(list), /coding-model-pro-1216（在跑），跑完 2 天，最新日终快照 2026-11-30/)
+  assert.ok(!describeList(list).includes('/repo'))
+  list.lines.push({ label: 'x-fault', model: 'm', days_done: ['2026-11-26'], last_day: '2026-11-26', running: false, pid: null, stopped: true, workspace: '/repo/ws2', snapshots: '/repo/s2' })
+  assert.match(describeList(list), /x-fault（被停过，没在跑），跑完 1 天/)
+  assert.deepEqual(missingLayers({ date: '2026-12-15', layers: { field: 61, outside: 89 }, total: 150 }), ['researchers'])
 })

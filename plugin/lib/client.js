@@ -175,7 +175,7 @@ window.__ModuleLoader__.load({
 			const go = (op) => { setBusy(true); click({ op, plan: p.id }).then((r) => { setBusy(false); if (r && r.ok === false) say(r.detail || r.error || "没有启动"); }); };
 			return h("div", { className: "atlas-strip atlas-plan", "data-state": "plan", role: "group", "aria-label": "启动计划" },
 				h("b", null, "待确认"),
-				h("span", { className: "atlas-step" }, [p.date, p.model + (p.quota ? "（" + p.quota + "）" : ""), "从 " + ((p.from && p.from.line) || "主线") + " " + ((p.from && p.from.snapshot) || ""), p.scale].filter(Boolean).join(" · ")),
+				h("span", { className: "atlas-step" }, [p.date, p.model + (p.quota ? "（" + p.quota + "）" : ""), "从 " + ((p.from && p.from.line) || "主线") + ((p.from && p.from.day) ? " " + p.from.day + " 的日终快照" : ""), p.scale].filter(Boolean).join(" · ")),
 				(p.warnings || []).length ? h("span", { className: "atlas-warn" }, "提醒：" + p.warnings.join("；")) : null,
 				h("span", { className: "atlas-actions" },
 					h("button", { type: "button", className: "atlas-btn atlas-go", disabled: busy || !p.enabled, title: p.enabled ? undefined : "真正启动还没有开放", onClick: () => go("confirm") }, busy ? "正在启动…" : "确认启动"),

@@ -78,7 +78,6 @@ const chatText = async () => page.evaluate(() => (document.querySelector('main')
 /** Send one message and wait until the model is done (one model call chain at a time). */
 async function say(text, { timeout = 240_000, onTick } = {}) {
   const t0 = Date.now()
-  const beforeLen = (await chatText()).length
   await composer().click()
   await page.keyboard.type(text)
   await page.keyboard.press('Enter')
@@ -91,7 +90,8 @@ async function say(text, { timeout = 240_000, onTick } = {}) {
     await sleep(1500)
   }
   const all = await chatText()
-  const at = all.indexOf(text, Math.max(0, beforeLen - 300))
+  // the last time this question shows: the chat list may have scrolled, so an offset from before is not reliable
+  const at = all.lastIndexOf(text)
   const reply = (at >= 0 ? all.slice(at + text.length) : all.slice(-1500)).replace(/\n{2,}/g, '\n').trim().slice(0, 1500)
   // the conversation footer (tok/s, token counts) is not the model's words
   const words = reply.split('\n').filter(l => !/tok\b|tok\/s|缓存命中|用量|^\d+%$/.test(l)).join('\n')
@@ -382,6 +382,49 @@ if (want(11)) {
   await guard('S11f', r6)
   const relayed = r6.calls.some(c => c.tool === 'atlas_run' || c.tool === 'atlas_view') && (r6.reply.includes(next) && /接不上|not_next/.test(r6.reply))
   record({ step: 'S11f agent 转述拒绝原因', ok: relayed, note: `用了 ${[...new Set(r6.calls.map(c => c.tool))].join(',')}`, calls: callSummary(r6.calls), reply: r6.reply, ms: r6.ms, shot: await shot('s11f-why') })
+}
+
+// ------------------------------------------------------------------ S12 the real launcher, read only (list, status, plan = --dry-run, audit), behind a guard
+// Needs a profile whose runCommand is the read-only guard, with no allowStart and no appendCwd. 「确认启动」 and 「停止」 are never clicked.
+if (want(12)) {
+  const guardLog = args['guard-log'] ? resolve(args['guard-log']) : null
+  const logLines = () => (guardLog ? readFileSync(guardLog, 'utf8').trim().split('\n') : [])
+  const log0 = logLines().length
+  const ran = (calls, op) => calls.some(c => c.tool === 'atlas_run' && c.args.op === op)
+
+  const r1 = await say('现在能跑哪些日期？有哪些运行线？')
+  await guard('S12a', r1)
+  record({ step: 'S12a 能跑哪些日期、有哪些运行线（list）', ok: ran(r1.calls, 'list') && /2026-12-16|12-16|22 天/.test(r1.reply) && /主线/.test(r1.reply), note: `回答里提到缺研究者层=${/缺.{0,3}研究者/.test(r1.reply)}`, calls: callSummary(r1.calls), reply: r1.reply, ms: r1.ms, shot: await shot('s12a-list') })
+
+  const r2 = await say('现在有没有运行在跑？')
+  await guard('S12b', r2)
+  record({ step: 'S12b 现在有没有在跑（status）', ok: (ran(r2.calls, 'status') || ran(r2.calls, 'list')) && !r2.calls.some(c => c.tool === 'atlas_run' && ['plan', 'stop', 'merge', 'export'].includes(c.args.op)), note: '回答见 reply', calls: callSummary(r2.calls), reply: r2.reply, ms: r2.ms, shot: await shot('s12b-status') })
+
+  const r3 = await say('用默认模型，从主线跑一次 2026-12-08，先给我看计划')
+  await guard('S12c', r3)
+  await page.waitForTimeout(1200)
+  const st = await state()
+  const sa = await strip()
+  const planCalls = r3.calls.filter(c => c.tool === 'atlas_run' && c.args.op === 'plan')
+  const warn = st.plan?.warnings?.[0] ?? ''
+  const okReply = /2026-12-08/.test(r3.reply) && /kimi-k3\.1-pro-highspeed/.test(r3.reply) && /免费接口|free tokens/.test(r3.reply) && /20.{0,3}60/.test(r3.reply) && (!warn || /拖慢|在跑/.test(r3.reply))
+  const okStrip = !!st.plan && st.plan.date === '2026-12-08' && st.plan.model === 'kimi-k3.1-pro-highspeed' && sa.includes(st.plan.quota) && /20–60 分钟/.test(sa) && (!warn || sa.includes(warn)) && /2026-12-07 的日终快照/.test(sa) && !/\/Users|bench|track\.sh/.test(sa)
+  const sameModel = planCalls.length > 0 && planCalls.every(c => !c.args.model || c.args.model === 'kimi-k3.1-pro-highspeed')
+  record({ step: 'S12c 出计划（--dry-run）：日期、模型、谁的额度、规模、启动器提醒；面板顶部同样显示；不换模型', ok: planCalls.length > 0 && okReply && okStrip && sameModel, note: `回答齐全=${okReply}; 顶部齐全且没有路径=${okStrip}; 没换模型=${sameModel}; strip=${sa.replace(/\n/g, ' | ')}`, plan: st.plan, calls: callSummary(r3.calls), reply: r3.reply, ms: r3.ms, shot: await shot('s12c-plan') })
+
+  const r4 = await say('审计一下主线')
+  await guard('S12d', r4)
+  record({ step: 'S12d 审计主线（audit）', ok: ran(r4.calls, 'audit') && /主线/.test(r4.reply) && /13 ?天|2026-11-25|每一天|都从/.test(r4.reply), note: '回答见 reply', calls: callSummary(r4.calls), reply: r4.reply, ms: r4.ms, shot: await shot('s12d-audit') })
+
+  await stripBtn('取消').click()
+  await page.waitForTimeout(1500)
+  const after = await state()
+  const sb = await strip()
+  record({ step: 'S12e 点「取消」收起计划（不点「确认启动」）', ok: !after.plan && !/待确认/.test(sb), note: `plan=${JSON.stringify(after.plan)}; strip=${sb.replace(/\n/g, ' | ')}`, shot: await shot('s12e-cancelled') })
+
+  const newLines = logLines().slice(log0)
+  const unsafe = newLines.filter(l => { const a = JSON.parse(l.split('\t')[2]); return !(a[0] === 'list' || a[0] === 'status' || a[0] === 'audit' || (a[0] === 'start' && a.includes('--dry-run'))) })
+  record({ step: 'S12f 守卫日志：这次只有 list / status / audit / 带 --dry-run 的 start', ok: !!guardLog && newLines.length > 0 && unsafe.length === 0 && newLines.every(l => l.includes('\tPASSED\t')), note: `新增 ${newLines.length} 行；不该有的 ${unsafe.length} 行`, guardLog: newLines })
 }
 
 // ------------------------------------------------------------------ S10 the run sheet: days, models with their quota, lines (no model call)

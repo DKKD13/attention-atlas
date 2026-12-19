@@ -115,6 +115,9 @@ function lines(s, all) {
   return [main, ...launched]
 }
 
+// what the real launcher prints for a line: days_done the finished days, snapshots the folder, pid when running
+const lineOut = l => ({ label: l.label, model: l.model, days_done: l.days_done, last_day: l.last_day, running: l.running, pid: null, stopped: l.stopped, workspace: l.workspace, snapshots: `(fake)/${l.label}/graph_snapshots` })
+
 const KEYS = ['label', 'phase', 'date', 'model', 'started', 'ended', 'agents_done', 'agents_seen', 'calls', 'prompt_tokens', 'minutes', 'last_event', 'signals', 'start_graph_ok', 'error', 'reason', 'stop_file', 'last_log_line', 'result']
 const statusOf = r => Object.fromEntries(KEYS.map(k => [k, r[k] ?? null]))
 
@@ -126,7 +129,7 @@ if (cmd === 'list') {
   out({
     ok: true,
     days: all.map(d => ({ date: d.date, layers: { field: d.layers.field ?? null, outside: d.layers.outside ?? null, researchers: d.layers.researchers ?? null }, total: d.total })),
-    lines: lines(s, all), models: MODELS, parallel: 2,
+    lines: lines(s, all).map(lineOut), models: MODELS, parallel: 2,
     launch_runs: s.runs.map(r => ({ label: r.label, date: r.date, model: r.model, running: r.phase === 'running' })),
   })
 } else if (cmd === 'start') {
@@ -213,7 +216,8 @@ if (cmd === 'list') {
   const s = settle(load()), all = days()
   const ls = lines(s, all).filter(l => !a.line || l.label === a.line)
   if (a.line && !ls.length) refuse('no_such_line', `没有 ${a.line} 这条线`)
-  out({ ok: true, lines: ls.map(l => ({ label: l.label, snapshots: l.snapshots.length, last_day: l.last_day, problems: [] })) })
+  // the real shape: per line, each day that has a start graph and whether it is the previous day's end graph
+  out({ ok: true, lines: ls.map(l => ({ label: l.label, days: l.snapshots.map((d, i) => ({ date: d, start_files: 3, prev_end_files: i ? 3 : null, starts_from_previous_end: i ? true : null })) })) })
 } else if (cmd === '_work') {
   const s0 = load()
   const run = s0.runs.find(r => r.label === a.label)
