@@ -57,3 +57,7 @@
 | 圣路易斯联储 On the Economy | https://www.stlouisfed.org/on-the-economy/2026/jun/measuring-ai-adoption-firms-how-you-ask-matters | 2026-12-19 本轮打开（存档副本 2026-10-25），只取到摘要级内容 | 标题「Measuring AI Adoption among Firms: How You Ask Matters」，2026-06-01，Bick/Blandin/Deming/Fuchs-Schündeln/Jessen；把约 10%→17% 主要归于问法，未做同批企业分解 |
 | BTOS National.xlsx「Collection and Reference Dates」 | （官方数据下载，本轮未自开） | 复核核到 | 202524 期采集 2025-11-17 至 11-30，参考期 11-03 至 11-16 |
 | 统计局专题页 | https://census.gov/library/stories/2026/05/ai-use-businesses.html | 首版已开 | 页面标注 2026-05-22 为修订日（复核指出），原始发布日本轮未取到 |
+
+## 第二轮终审（2026-12-20，Claude）
+
+本轮没有新开原件。以下均为第二轮复核核到、我未自开：CES-WP-26-25R §3.1 第一段三种成因（物理 13／印刷 10 页）与「likely captured AI use beyond that in production and service provision」；圣路易斯联储 2026-06-01「A Natural Experiment: Changing the Question」小节及同文后面的限定；CES-WP-26-61（September 2026）§3.3 脚注 19（物理 21–22／印刷 19–20 页）；AAPOR 最佳实践「How can I measure change over time?」中「with all other factors kept as similar as possible across the two versions」。
