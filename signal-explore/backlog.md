@@ -18,3 +18,4 @@
 | nvidia-supply-commitments | 英伟达供应承诺一个季度从约 2,790 亿到约 3,900 亿美元，基板签五年 | Kress 在 UBS 会议 12-01（经 BigGo 转述） | 花真钱锁长期产能；要回到 10-Q 原文核对口径；和 12 月「延迟提交季报」一起看 | 高 | 已完成（Kimi 写，Claude 终审发布；共识腿判定不成立） |
 | agent-code-shrink | agent 重写代码库后体积变小（Nvidia Nanolize，arXiv 2612.10354） | 样例「看过但没采用」 | 单篇论文；查有没有第二家复现或采用 | 低 | 已完成（Claude 2026-12-19；只有一篇论文，无第三方复现，定为线索） |
 | memory-share-of-semis | 存储可能占 2027 年半导体收入 62% | Crypto Briefing 11-30 | 来源不清，先查是谁的情景；和存储股 11 月大跌对照找共识差距 | 中 | 已完成（Claude 2026-12-19；一手是 TechInsights 直陈句，WSTS 口径 59.1%，2026 年已过半） |
+| compute-leasing-under-export-control | 美国把「远程使用算力」本身纳入出口管制，并废止 AI 扩散规则 | BIS 12 月的临时最终规则；Paul Weiss、Arnold Porter、Covington 三家所的客户备忘 | 规则改变是带代价的：合规义务落到数据中心和租户身上，不是落到芯片上；和并网排队、锁供两题接得上 | 高 | 已完成 Claude 2026-12-19 |
