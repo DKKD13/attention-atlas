@@ -7,6 +7,7 @@ Usage: python3 tools/render.py [root] [outdir]
 Output: <outdir>/index.html and <outdir>/r/<slug>.html
 """
 import datetime as dt
+import hashlib
 import html
 import pathlib
 import re
@@ -97,6 +98,10 @@ li.down .mv{background:var(--hi);color:var(--down-ink)}
 li.end .mv{background:var(--ink);color:var(--bg)}
 .st{font-weight:600}
 .src{font-size:14px;color:var(--mute)}
+sup.led{font-size:11px;line-height:1;margin-left:2px;white-space:nowrap}
+sup.led a{color:var(--mute);text-decoration:none;border-bottom:1px dotted var(--mute)}
+sup.led a:hover,sup.led a:focus{color:var(--ink);border-bottom-color:var(--ink)}
+tr:target{outline:2px solid var(--red);outline-offset:-2px}
 blockquote{margin:8px 0 14px;padding:6px 14px;border-left:3px solid var(--slate);font-size:15.5px;background:var(--panel)}
 blockquote p{margin:4px 0}
 ul,ol{padding-left:20px;margin:0 0 14px}li{margin-bottom:6px}
@@ -228,6 +233,28 @@ def fig(kind, src):
     return '<div class="fig">' + "".join(out) + "</div>"
 
 
+LEDGER = {}          # url -> anchor id, set per report by report_page()
+KB_BASE = ""         # 用户的知识库前缀，等用户确认后填；为空时只链本页台账
+
+
+def anch(url):
+    return "s-" + hashlib.md5(url.encode("utf-8")).hexdigest()[:8]
+
+
+def ledger_chips(h):
+    """句内每个原文链接后面挂一个小「台账」链接，指向本页来源台账对应那一行。"""
+    if not LEDGER:
+        return h
+
+    def add(m):
+        url = m.group(1)
+        if url not in LEDGER or url.startswith("#"):
+            return m.group(0)
+        return m.group(0) + f'<sup class="led"><a href="#{LEDGER[url]}" title="看这条来源在台账里的原文引句">台账</a></sup>'
+
+    return re.sub(r'<a href="(https?://[^"]+)"[^>]*>.*?</a>', add, h, flags=re.S)
+
+
 def md(text):
     figs = []
 
@@ -244,7 +271,7 @@ def md(text):
     for i, f in enumerate(figs):
         h = h.replace(f"<p>FIGPLACEHOLDER{i}X</p>", f)
     h = re.sub(r"<p>(来源：.*?)</p>", r'<p class="src">\1</p>', h, flags=re.S)
-    return h
+    return ledger_chips(h)
 
 
 def route(text):
@@ -399,8 +426,38 @@ WIDE = ["数字核对表", "独立来源"]
 FOOT = ["用到的信息源", "没用到的", "看过但没采用", "修订记录"]
 
 
-def report_page(meta, secs):
+def sources_section(path):
+    """把同目录的 sources.md 渲染成「来源台账」一节，每行给一个锚点，并登记 url→锚点。"""
+    LEDGER.clear()
+    f = path.parent / "sources.md"
+    if not f.exists():
+        return ""
+    raw = f.read_text(encoding="utf-8")
+    # 台账里的裸 URL 先变成链接，否则 markdown 不会渲染
+    raw = re.sub(r"(?<![\(\[<\w])(https?://[^\s|)\]]+)", r"[\1](\1)", raw)
+    h = markdown.markdown(raw, extensions=["tables", "sane_lists"])
+    h = re.sub(r"<script.*?</script>", "", h, flags=re.S | re.I)
+    h = re.sub(r"\son\w+=\"[^\"]*\"", "", h)
+    h = re.sub(r'<a href="(https?://[^"]+)"', r'<a href="\1" target="_blank" rel="noopener"', h)
+    h = h.replace("<h1>", "<h3>").replace("</h1>", "</h3>").replace("<h2>", "<h3>").replace("</h2>", "</h3>")
+
+    def row(m):
+        inner = m.group(1)
+        u = re.search(r'href="(https?://[^"]+)"', inner)
+        if not u:
+            return m.group(0)
+        a = anch(u.group(1))
+        LEDGER.setdefault(u.group(1), a)
+        return f'<tr id="{a}">{inner}</tr>'
+
+    h = re.sub(r"<tr>(.*?)</tr>", row, h, flags=re.S)
+    h = re.sub(r"<table>", '<p class="twhint">左右滑动看完整表格</p><div class="tw" tabindex="0" role="region" aria-label="来源台账，可横向滚动"><table>', h).replace("</table>", "</table></div>")
+    return h
+
+
+def report_page(meta, secs, path=None):
     sd = dict(secs)
+    srch = sources_section(path) if path else ""
     nav = []
     body = []
     title = str(meta.get("title", ""))
@@ -434,6 +491,11 @@ def report_page(meta, secs):
     other = [t for t, _ in secs if t not in known]
     for t in other:
         body.append(f'<section class="band sec"><div class="wrap"><h2>{E(t)}</h2>{md(sd[t])}</div></section>')
+    if srch:
+        nav.append(("ledger", "来源台账"))
+        body.append('<section class="band sec" id="ledger"><div class="wrap"><h2>来源台账</h2>'
+                    '<p class="small">正文里每个原文链接后面的「台账」二字，跳到下表对应那一行，那里有逐字引句、打开日期和这条来源用来证明什么。</p>'
+                    + srch + '</div></section>')
     f = [t for t in FOOT if t in sd]
     if f:
         nav.append(("notes", "来源与修订"))
@@ -496,7 +558,7 @@ def main():
     for p in sorted((ROOT / "reports").glob("*/report.md")):
         meta, secs = parse(p)
         meta.setdefault("slug", p.parent.name)
-        reports.append((meta, secs))
+        reports.append((meta, secs, p))
     order = {"确认": 3, "信号": 2, "线索": 1}
     # 先按截至日倒序，再按最高层级稳定排序：同一档里新的在前
     reports.sort(key=lambda r: str(r[0].get("asof")), reverse=True)
@@ -504,9 +566,9 @@ def main():
     # 否则「论文内部结果：确认、世界层：线索」这种会被排到最前面，看起来像强结论
     reports.sort(key=lambda r: -order.get(str((r[0].get("levels") or [{}])[0].get("level")), 0))
     (OUT / "r").mkdir(parents=True, exist_ok=True)
-    for meta, secs in reports:
-        (OUT / "r" / f"{meta['slug']}.html").write_text(report_page(meta, secs), encoding="utf-8")
-    (OUT / "index.html").write_text(index_page(reports), encoding="utf-8")
+    for meta, secs, p in reports:
+        (OUT / "r" / f"{meta['slug']}.html").write_text(report_page(meta, secs, p), encoding="utf-8")
+    (OUT / "index.html").write_text(index_page([(m, s) for m, s, _ in reports]), encoding="utf-8")
     print(f"rendered {len(reports)} reports -> {OUT}")
 
 
