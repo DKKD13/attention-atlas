@@ -41,6 +41,9 @@ export const LAYOUTS = ['side', 'full']
  * the rows the agent read. Only a loopback http origin is allowed: the store holds material gathered with the
  * owner's own logins, and it must never be asked for over the network.
  */
+/** Where the panel's page reaches the researcher hub: the plugin forwards it to libraryHub (see http.js). */
+export const LIBRARY_PATH = '/api/atlas/hub'
+
 export function normalizeLibraryHub(raw) {
   const s = String(raw ?? '').trim()
   if (!s) return undefined
@@ -188,6 +191,9 @@ export class Hub {
       commands: this.commands.filter(c => c.id > since),
       lastCommand: this.seq, view: this.view, run: this.run, plan: this.plan ?? null, merge: this.merge ?? null, notice: this.notice, calls: this.calls,
       libraryHub: this.libraryHub ?? null,
+      // the page asks the store through the plugin's own routes (same origin, behind the DSH login), so it also works
+      // when DSH is opened from another machine; libraryHub stays for older panels
+      libraryPath: this.libraryHub ? LIBRARY_PATH : null,
     }
   }
 

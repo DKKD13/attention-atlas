@@ -120,14 +120,14 @@ export function overview(m) {
     lines.push(`读入 ${m.run.read} 条：${LAYERS.map(([k, n]) => `${n} ${ly[k] ?? 0}`).join('，')}。正式发出信号 ${m.run.signals ?? 0} 条；用时 ${m.run.minutes ?? '?'} 分钟。`)
   } else lines.push('这次运行没有读入记录（runs.js 里找不到同一天）。')
   const count = k => m.signals.filter(s => s.pri === k).length
-  lines.push(`观察中的信号 ${m.signals.length} 条：${PRIORITIES.map(([k, n]) => `${n} ${count(k)}`).join('，')}；其中前瞻窗口（圈内已在动、外面还少）${m.signals.filter(s => s.window).length} 条。正式信号 ${m.formal.length} 条。`)
+  lines.push(`在观察 ${m.signals.length} 条（观察 = 可能在变、证据还不够；信号 = 证据够了、正式下结论）：${PRIORITIES.map(([k, n]) => `${n} ${count(k)}`).join('，')}；其中前瞻窗口（圈内已在动、外面还少）${m.signals.filter(s => s.window).length} 条。正式信号 ${m.formal.length} 条。`)
   if (m.day) {
     lines.push(`这一天的结论：${m.day.title ?? ''}`)
     if (m.day.summary) lines.push(m.day.summary)
     if (m.day.next) lines.push(`接下来：${m.day.next}`)
   }
   const high = m.signals.filter(s => s.pri === 'high')
-  if (high.length) lines.push('高优先信号：', ...high.map(s => `- ${s.num}. ${s.title}（地址 ${s.address}）`))
+  if (high.length) lines.push('高优先的观察：', ...high.map(s => `- ${s.num}. ${s.title}（地址 ${s.address}）`))
   return lines.join('\n')
 }
 
@@ -137,10 +137,10 @@ export function signal(m, num) {
   if (!s) {
     const f = m.formal.find(x => String(x.id) === key)
     if (f) return `正式信号 ${f.id}：${f.title}（${f.date}）\n地址：${f.address}\n技术方向：${f.objects.join('、') || '无'}`
-    return `没有编号为 ${key || '（空）'} 的信号。现有编号：${m.signals.map(x => x.num).join('、')}`
+    return `没有编号为 ${key || '（空）'} 的观察或信号。现有编号：${m.signals.map(x => x.num).join('、')}`
   }
   const lines = [
-    `信号 ${s.num}：${s.title}`,
+    `观察 ${s.num}：${s.title}`,
     s.agentTitle !== s.title ? `agent 原标题：${s.agentTitle}` : null,
     `级别：${s.priText}（分组：${plain(s.group)}）`,
     `阶段：圈内 ${s.inside ?? '未定'} · 外部 ${s.outside ?? '未定'}${s.window ? ' · 在前瞻窗口' : ''}`,
@@ -172,7 +172,7 @@ export function listSignals(m, { priority, stage, limit = 50 } = {}) {
     else return `不认识的阶段 ${st}。圈内：${INSIDE.join(' / ')}；外部：${OUTSIDE.join(' / ')}；或 window（前瞻窗口）、unplaced（未定）`
     notes.push(`阶段 ${st}`)
   }
-  const head = `${notes.length ? notes.join('，') + '：' : '全部观察中的信号：'}共 ${rows.length} 条`
+  const head = `${notes.length ? notes.join('，') + '：' : '全部观察：'}共 ${rows.length} 条`
   const body = rows.slice(0, limit).map(s => `- ${s.num}. ${s.title} · ${s.priText} · 圈内 ${s.inside ?? '未定'} / 外部 ${s.outside ?? '未定'}${s.window ? ' · 前瞻窗口' : ''}`)
   return [head, ...body, rows.length > limit ? `……还有 ${rows.length - limit} 条` : null].filter(Boolean).join('\n')
 }
@@ -197,7 +197,7 @@ export function topic(m, id) {
     o.index?.line ? `一句话：${cut(plain(o.index.line), 300)}` : null,
     `时间线 ${o.timeline?.length ?? 0} 条，最近：`,
     ...tl.map(t => `- ${t.date ?? ''} ${cut(plain(t.text ?? t.line ?? t.title ?? ''), 160)}`),
-    sigs.length ? `挂在这里的信号：${sigs.map(s => `${s.num}. ${s.title}`).join('；')}` : '没有信号挂在这个方向上。',
+    sigs.length ? `挂在这里的观察：${sigs.map(s => `${s.num}. ${s.title}`).join('；')}` : '这个方向上没有观察。',
   ].filter(Boolean).join('\n')
 }
 
@@ -266,7 +266,7 @@ export function describeAddress(m, item) {
   const sm = String(item).match(/^signal-(.+)$/)
   if (sm) {
     const s = m.signals.find(x => x.num === sm[1]) ?? m.formal.find(x => String(x.id) === sm[1])
-    return s ? `信号 ${sm[1]}：${s.title}` : null
+    return s ? `${m.signals.includes(s) ? '观察' : '正式信号'} ${sm[1]}：${s.title}` : null
   }
   const tm = String(item).match(/^topic-(.+)$/)
   if (tm) { const o = m.objects[m.OI[tm[1]]]; return o ? `技术方向：${o.index?.short || o.title}` : null }

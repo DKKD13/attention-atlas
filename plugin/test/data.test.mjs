@@ -27,7 +27,7 @@ test('queries answer in Chinese with the numbers on disk', () => {
   assert.match(ov, /读入 174 条：研究者 55，研究圈 54，外部 65/)
   assert.match(ov, /高优先 1，中优先 1，其他 1/)
   assert.match(ov, /本次没有正式发出信号/)
-  assert.match(signal(m, '13'), /信号 13：得分中心化/)
+  assert.match(signal(m, '13'), /观察 13：得分中心化/)
   assert.match(signal(m, 'signal-13'), /地址：signal-13/)
   assert.match(signal(m, '99'), /没有编号为 99/)
   assert.match(listSignals(m, { priority: 'high' }), /共 1 条[\s\S]*1\. 跨实验室/)
@@ -45,7 +45,7 @@ test('queries answer in Chinese with the numbers on disk', () => {
   assert.match(library(m, { length: 'xl' }), /Nvidia and the moat/)
   assert.match(library(m, { q: 'capex' }), /AI capex is rising/)
   assert.match(library(m, { source: 'Lucas Beyer' }), /读入条目 1 条/)  // researchers: the source is the person
-  assert.equal(describeAddress(m, 'signal-13'), '信号 13：得分中心化能否修正异步 RL')
+  assert.equal(describeAddress(m, 'signal-13'), '观察 13：得分中心化能否修正异步 RL')
   assert.equal(describeAddress(m, 'person-lucas-beyer'), '研究者：Lucas Beyer')
 })
 

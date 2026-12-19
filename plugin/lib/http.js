@@ -9,10 +9,13 @@
  *   GET  /api/atlas/app/overlay.css   the CSS overlay (agent-editable)
  *   GET  /api/atlas/ui/panel.css  the plugin's own panel chrome (agent-editable)
  *   GET  /api/atlas/runs          the launcher's `list` (days, lines, models), for the panel's run sheet
+ *   GET  /api/atlas/hub/api/<ep>  the researcher hub's read API, forwarded to libraryHub (only when configured)
+ *   POST /api/atlas/hub/api/chat  the hub's library assistant, forwarded the same way
  */
 
 import { readFileSync } from 'node:fs'
 import { contentType, resolveInside, scan, withOverlay } from './files.js'
+import { LIBRARY_PATH } from './hub.js'
 
 export const STATE_PATH = '/api/atlas/state'
 export const ACTION_PATH = '/api/atlas/action'
@@ -21,6 +24,35 @@ export const PANEL_CSS_PATH = '/api/atlas/ui/panel.css'
 export const RUNS_PATH = '/api/atlas/runs'
 
 const NO_STORE = { 'cache-control': 'no-store' }
+
+// the hub endpoints the Atlas page reads (web/app.js hubGet) plus the assistant; nothing that writes to the store
+export const HUB_GET = ['meta', 'facets', 'items', 'item', 'people', 'person', 'sources', 'source', 'people_facets', 'chat_progress']
+export const HUB_POST = ['chat']
+
+/** Forward one request to the hub on this machine and hand its answer back as is. */
+export async function forwardHub({ base, ep, request, fetchImpl = fetch, timeoutMs }) {
+  const url = new URL(request.url)
+  const target = `${base}/api/${ep}${url.search}`
+  const ctl = new AbortController()
+  const timer = setTimeout(() => ctl.abort(), timeoutMs)
+  const stop = () => ctl.abort()
+  request.signal?.addEventListener?.('abort', stop, { once: true })
+  try {
+    const init = { method: request.method, signal: ctl.signal, headers: { accept: 'application/json' } }
+    if (request.method === 'POST') {
+      init.body = await request.text()
+      init.headers['content-type'] = 'application/json'
+    }
+    const r = await fetchImpl(target, init)
+    return new Response(await r.arrayBuffer(), { status: r.status, headers: { 'content-type': r.headers.get('content-type') || 'application/json; charset=utf-8', ...NO_STORE } })
+  } catch (error) {
+    const timedOut = ctl.signal.aborted && !request.signal?.aborted
+    return json({ error: timedOut ? 'hub_timeout' : 'hub_unreachable', detail: timedOut ? '资料库服务太久没有回应' : `读不到本机资料库：${error?.message ?? error}` }, timedOut ? 504 : 502)
+  } finally {
+    clearTimeout(timer)
+    request.signal?.removeEventListener?.('abort', stop)
+  }
+}
 
 function json(value, status = 200) {
   return new Response(JSON.stringify(value), { status, headers: { 'content-type': 'application/json; charset=utf-8', ...NO_STORE } })
@@ -39,7 +71,7 @@ export function serveApp({ webDir, rel, version }) {
   return new Response(readFileSync(full), { headers: { 'content-type': type, ...NO_STORE } })
 }
 
-export function registerRoutes(ctx, { hub, runner, webDir, overlayFile, panelCssFile, logger }) {
+export function registerRoutes(ctx, { hub, runner, webDir, overlayFile, panelCssFile, logger, fetchImpl }) {
   const disposers = []
   const reg = route => ctx.connection.fetch.register({ requestBody: 'buffered', ...route })
 
@@ -79,6 +111,12 @@ export function registerRoutes(ctx, { hub, runner, webDir, overlayFile, panelCss
     path: RUNS_PATH, methods: ['GET'],
     fetch: async () => json(runner ? await runner.list() : { ok: false, error: 'not_configured', detail: '没有配置启动器' }),
   }))
+
+  // the researcher hub, reached through DSH's own origin so its login guards it and a remote browser can use it
+  if (hub.libraryHub) {
+    for (const ep of HUB_GET) disposers.push(reg({ path: `${LIBRARY_PATH}/api/${ep}`, methods: ['GET'], fetch: request => forwardHub({ base: hub.libraryHub, ep, request, fetchImpl, timeoutMs: 30_000 }) }))
+    for (const ep of HUB_POST) disposers.push(reg({ path: `${LIBRARY_PATH}/api/${ep}`, methods: ['POST'], fetch: request => forwardHub({ base: hub.libraryHub, ep, request, fetchImpl, timeoutMs: 180_000 }) }))
+  }
 
   disposers.push(reg({
     path: `${APP_PREFIX}overlay.css`, methods: ['GET'],

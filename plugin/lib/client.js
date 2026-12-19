@@ -55,7 +55,7 @@ window.__ModuleLoader__.load({
 			const hash = address ? "#" + String(address).replace(/^#/, "") : "";
 			// in a frame the page asks nothing of its own accord; with a library address configured it reads the whole
 			// store on this machine instead of the rows the agent read (the host checked that it is a loopback address)
-			const lib = store.snap && store.snap.libraryHub;
+			const lib = store.snap && (store.snap.libraryPath || store.snap.libraryHub);
 			return APP_URL + "?embed=1&v=" + version + (lib ? "&hub=" + encodeURIComponent(lib) : "") + hash;
 		}
 		function lastAddress() {
@@ -341,7 +341,7 @@ window.__ModuleLoader__.load({
 				// the panel can mount before the host's first answer; if the library address arrives after it, load the
 				// frame once more, so the page reads the whole store on this machine instead of the rows the agent read
 				const catchUp = store.subscribe(() => {
-					if (!store.snap.libraryHub || !f.el || f.el.src.indexOf("hub=") >= 0) return;
+					if (!(store.snap.libraryPath || store.snap.libraryHub) || !f.el || f.el.src.indexOf("hub=") >= 0) return;
 					try { f.el.src = srcFor(frameHash(f).replace(/^#/, "") || lastAddress(), store.snap.version || 0); } catch (e) { /* ignore */ }
 				});
 				return () => { catchUp(); store.frames.delete(f); f.el.removeEventListener("load", onLoad); };

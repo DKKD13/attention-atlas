@@ -15,10 +15,10 @@ const STRING_OUT = {
 }
 
 const ADDRESS_HELP = [
-  '地址写法：overview（概览）、signals（信号）、signal-13（编号 13 的信号）、topics、topic-jepa（某个技术方向）、person-lucas-beyer、library（资料库）、map（图谱）、runs（运行记录）、help。',
+  '地址写法：overview（概览）、signals（观察与信号）、signal-13（编号 13 的观察）、topics、topic-jepa（某个技术方向）、person-lucas-beyer、library（资料库）、map（图谱）、runs（运行记录）、help。',
   '带筛选的地址写成 v=页面&键=值，多个值用英文逗号连，键用全名：',
   '资料库 v=library&layer=outside&role=投资分析,传话层&rank=S，键有 layer（researchers 研究者 / field 研究圈 / outside 外部）、role（一手研究 / 深度拆解 / 投资分析 / 传话层）、rank（S/A/B/C/按人定）、kind（tweet reply quote retweet paper repo blog release paper-title article）、source（来源名）、run（boot-2026-11-24、2026-11-25 … 2026-12-07）、length（s/m/l/xl）、cited（y/n）、q（搜索词）、sort（new/old/long）、view（sources 按来源看 / cited 引用过的链接；不写是逐条看）；',
-  '信号 v=signals&priority=high（high/mid/other）；概览 v=overview&priority=high&cell=刚出现|未见（cell 是 圈内阶段|外部阶段，圈内：刚出现/扩散中/已成默认/退潮，外部：未见/刚开始/已广泛；另有 cell=none、cell=moved）。',
+  '观察与信号 v=signals&priority=high（high/mid/other）；概览 v=overview&priority=high&cell=刚出现|未见（cell 是 圈内阶段|外部阶段，圈内：刚出现/扩散中/已成默认/退潮，外部：未见/刚开始/已广泛；另有 cell=none、cell=moved）。',
 ].join('')
 
 const MAX_CSS = 100_000
@@ -65,15 +65,15 @@ export function createTools({ defineTool, data, hub, runner, webDir, overlayFile
   add({
     name: 'atlas_read',
     description: [
-      '查 Atlas 研究面板里的数据（研究 agent 最近一次运行读了什么、发现了哪些信号、跟踪哪些技术方向、在读哪些信息源）。',
-      '用户问这次运行、信号、技术方向、资料库里的来源时用它，回答前先查，不要凭记忆。',
-      'op：overview=运行概览（日期、各层读入条数、各级信号条数、这一天的结论）；signal=按编号看一条信号（num）；',
-      'signals=列信号，可按 priority（high 高优先 / mid 中优先 / other 其他 / formal 正式发出）或 stage（刚出现、扩散中、已成默认、退潮、未见、刚开始、已广泛、window=前瞻窗口）筛；',
+      '查 Atlas 研究面板里的数据（研究 agent 最近一次运行读了什么、在观察哪些变化、正式发出了哪些信号、跟踪哪些技术方向、在读哪些信息源）。',
+      '用户问这次运行、观察、信号、技术方向、资料库里的来源时用它，回答前先查，不要凭记忆。分清三件事：技术方向是被跟踪的对象；观察是 agent 觉得可能在变、证据还不够的事（挂在方向上，有编号）；信号是证据够了、正式下结论的观察。',
+      'op：overview=运行概览（日期、各层读入条数、各级观察条数、正式信号条数、这一天的结论）；signal=按编号看一条观察或正式信号（num）；',
+      'signals=列观察，可按 priority（high 高优先 / mid 中优先 / other 其他 / formal 正式发出）或 stage（刚出现、扩散中、已成默认、退潮、未见、刚开始、已广泛、window=前瞻窗口）筛；',
       'topic=看一个技术方向（id，如 jepa，也可以写关键词）；library=查资料库里逐条读入的材料（2,595 条），和面板一样按 layer、role、rank、kind、source、run、length、q 筛，回答条数和最近的条目；多个值用逗号连。',
     ].join(''),
     parameters: {
       op: { type: 'string', enum: ['overview', 'signal', 'signals', 'topic', 'library'], required: true, description: '查什么。' },
-      num: { type: 'string', description: 'op=signal 时的信号编号，例如 13。' },
+      num: { type: 'string', description: 'op=signal 时的观察编号，例如 13。' },
       priority: { type: 'string', enum: ['high', 'mid', 'other', 'formal'], description: 'op=signals 时按级别筛。' },
       stage: { type: 'string', description: 'op=signals 时按阶段筛。' },
       id: { type: 'string', description: 'op=topic 时的技术方向 id 或关键词。' },

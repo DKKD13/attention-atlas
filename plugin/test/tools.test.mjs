@@ -59,7 +59,7 @@ test('atlas_open reports whether a panel got it; atlas_view names the item', asy
   assert.match(tools.atlas_open.description, /role=投资分析/)
   assert.match(await tools.atlas_view.execute({}), /还没有/)
   hub.setView({ view: 'signals', item: 'signal-13', run: '2026-12-07' }, 'side')
-  assert.match(await tools.atlas_view.execute({}), /信号 13：得分中心化能否修正异步 RL/)
+  assert.match(await tools.atlas_view.execute({}), /观察 13：得分中心化能否修正异步 RL/)
   assert.match(await tools.atlas_view.execute({}), /没有筛选/)
   hub.setView({ view: 'library', run: '2026-12-07', filters: { layer: ['outside'], role: ['投资分析'] } }, 'side')
   assert.match(await tools.atlas_view.execute({}), /筛选：layer=outside；role=投资分析/)
