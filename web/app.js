@@ -477,10 +477,10 @@
       </div>
       <aside class="aside" aria-label="这个方向的周边">
         ${NO_MAP ? "" : `<div class="mini-map" data-o="${o.i}"><p class="map-title"><b>${esc(short(o))}</b> 在图谱上</p></div>`}
-        ${watch ? `<section><h2>关联这个方向的信号</h2><ul class="plain wl-mini">${watch}</ul></section>` : ""}
-        ${o.sigs.length ? `<section><h2>正式信号</h2><ul class="plain">${o.sigs.map((s) => `<li><a href="${hashFor("watch", s.id)}">${esc(s.title)}</a></li>`).join("")}</ul></section>` : ""}
-        <section><h2>名单内研究者<small>${o.people.length} 位</small></h2>${people ? `<ul class="plist">${people}</ul>` : `<p class="note">时间线上没有名单内的研究者。</p>`}</section>
-        ${rel ? `<section><h2>相关方向</h2><ul class="plain">${rel}</ul></section>` : ""}
+        ${watch ? `<section><h2 class="h-sec">关联这个方向的信号</h2><ul class="plain wl-mini">${watch}</ul></section>` : ""}
+        ${o.sigs.length ? `<section><h2 class="h-sec">正式信号</h2><ul class="plain">${o.sigs.map((s) => `<li><a href="${hashFor("watch", s.id)}">${esc(s.title)}</a></li>`).join("")}</ul></section>` : ""}
+        <section><h2 class="h-sec">名单内研究者<small>${o.people.length} 位</small></h2>${people ? `<ul class="plist">${people}</ul>` : `<p class="note">时间线上没有名单内的研究者。</p>`}</section>
+        ${rel ? `<section><h2 class="h-sec">相关方向</h2><ul class="plain">${rel}</ul></section>` : ""}
       </aside></div>`;
   }
 
@@ -514,7 +514,7 @@
       </div>
       <aside class="aside" aria-label="这个人的周边">
         ${NO_MAP ? "" : `<div class="mini-map" data-p="${esc(p.id)}"><p class="map-title"><b>${esc(p.name)}</b> 出现在哪些技术方向上</p></div>`}
-        <section><h2>出现在这些方向的时间线上</h2>${onObjs.length ? `<ul class="plain">${onObjs.map((o) => `<li>${objLink(o)} <span class="muted small num">${p.onTimeline.filter(([oi]) => oi === o.i).length} 条</span></li>`).join("")}</ul>` : `<p class="note">技术方向页的时间线上没有写到这个名字。</p>`}</section>
+        <section><h2 class="h-sec">出现在这些方向的时间线上</h2>${onObjs.length ? `<ul class="plain">${onObjs.map((o) => `<li>${objLink(o)} <span class="muted small num">${p.onTimeline.filter(([oi]) => oi === o.i).length} 条</span></li>`).join("")}</ul>` : `<p class="note">技术方向页的时间线上没有写到这个名字。</p>`}</section>
       </aside></div>`;
   }
 
@@ -1616,7 +1616,7 @@
         <dl class="kv">${s.date ? `<div><dt>发出</dt><dd class="num">${esc(s.date)}</dd></div>` : ""}${s.confidence ? `<div><dt>把握</dt><dd>${esc(s.confidence)}</dd></div>` : ""}${objs ? `<div><dt>技术方向</dt><dd class="objs">${objs}</dd></div>` : ""}</dl></header>
       ${SIG_FIELDS.filter((k) => s.fields[k]).map((k) => `<section class="sec"><h2 class="h-sec">${esc(k)}</h2>${md(s.fields[k], "")}</section>`).join("")}
       <details class="sec-d"><summary>agent 原文</summary>${md(s.raw, "")}</details></div>
-      <aside class="aside" aria-label="你自己的记录"><section><h2>你的判定<small>只存在这个浏览器里</small></h2><div class="verdicts" role="radiogroup" aria-label="你对这条信号的判定">${Object.entries(VL).map(([k, l], i) => `<button type="button" class="btn" data-act="verdict" data-id="${esc(s.id)}" data-v="${k}" role="radio" aria-checked="${v === k}" tabindex="${v === k || (!v && i === 0) ? 0 : -1}">${esc(l)}</button>`).join("")}</div>
+      <aside class="aside" aria-label="你自己的记录"><section><h2 class="h-sec">你的判定<small>只存在这个浏览器里</small></h2><div class="verdicts" role="radiogroup" aria-label="你对这条信号的判定">${Object.entries(VL).map(([k, l], i) => `<button type="button" class="btn" data-act="verdict" data-id="${esc(s.id)}" data-v="${k}" role="radio" aria-checked="${v === k}" tabindex="${v === k || (!v && i === 0) ? 0 : -1}">${esc(l)}</button>`).join("")}</div>
         <p class="note">agent 的复核结论在左边「复核结论」里，和你的判定分开记。</p></section></aside></div>`;
   }
   const sigPage = () => S.v === "watch" && S.id && SG.find((x) => x.id === S.id);
@@ -1693,7 +1693,7 @@
       ${sec("消化到哪一步", `<p>同一条信息通常先在研究者之间出现，再在研究圈里扩散，最后被圈外的人讲开。看到得越早越有用。概览里的表把每条信号放在这两条阶梯的交叉处，格子里的数字是有几条，点一格就只看这一格。</p>${dl([
         ["研究圈", `${names(STATES, IN_NAME)}。刚出现通常只有一个团队在做，在扩散是多个团队在做。`],
         ["外部", `${names(OUTSIDE, OUT_NAME)}。只看 agent 当前覆盖的来源，「没人讲」是说这些来源里没有。`],
-        ["前瞻窗口", "研究圈刚出现或者在扩散，外部没人讲或者刚开始讲。表里用粗线框出。"],
+        ["前瞻窗口", "研究圈刚出现或者在扩散，外部没人讲或者刚开始讲。概览的表和图谱的进展里都用线框出。"],
         ["位置变了", `和${CMP_DAY ? " " + esc(CMP_DAY) + " " : "之前"}那次相比换了格子的信号，条目下面写着之前在哪。`],
         ["agent 的原词", `agent 自己记的词是${STATES.map(esc).join("、")}，以及${OUTSIDE.map(esc).join("、")}。页面统一用上面的说法，意思相同。引用 agent 原句的地方保留它的写法。`]])}`)}
       ${sec("技术方向", `<p>具体到工程做法的一个技术点，比如一种训练方法或一类评测。每个方向有自己的页面：它是什么、谁在做、各方立场、时间线。一条信号通常关联一个技术方向。</p>`)}
@@ -2008,7 +2008,7 @@
       <div class="pt" style="--c:${o.fam >= 0 ? `var(--f${o.fam})` : "var(--fam-none)"}">${hot(o.state, o.outside) ? `<span class="pw" style="left:60%"></span>` : ""}${o.timeline.map((t, ti) => (t.date ? dot(o, t, ti) : "")).join("")}</div>
       <span class="pn num">${recent(o) || ""}</span></li>`;
     return `<section class="prog" aria-labelledby="progH" data-block="map.progress">
-      <div class="prog-head"><h2 class="h-sec" id="progH">进展<small>每行一个技术方向，每个点是它时间线上的一条，点越大投入越深；按近 90 天的动静排</small></h2></div>
+      <div class="prog-head"><h2 class="h-sec" id="progH">进展<small>每行一个技术方向，每个点是它时间线上的一条，点越大投入越深；方框是前瞻窗口，研究圈已经在动、外部还很少讲；按近 90 天的动静排</small></h2></div>
       <div class="prog-axis"><span></span><div class="pt">${ticks.map(([l, d]) => `<span class="tk${l === "2024" ? " old" : ""}" style="left:${PX(d).toFixed(2)}%">${l}</span>`).join("")}<span class="tk old" style="left:0">更早</span><i class="pnow" id="progNow"></i></div><span class="pn">近 90 天</span></div>
       <ul class="prog-rows">${rows.map(row).join("")}</ul>
       <p class="note">点一行，上面的图会转到这个方向；点那一行上离鼠标最近的点，右边显示这一条写了什么。带框的那一段表示这个方向在前瞻窗口里：研究圈已经在动，外部还很少讲。竖线跟着上面的回放走。</p></section>`;

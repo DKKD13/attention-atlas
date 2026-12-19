@@ -361,8 +361,6 @@ details.orig > .md, .sec-d > .md, .sec-d > .note { margin-top: 4px; }
 .item-page .main { min-width: 0; }
 .item-page .aside { display: flex; flex-direction: column; gap: 24px; min-width: 0; }
 .item-page .aside > section { display: flex; flex-direction: column; gap: 8px; padding-top: 16px; border-top: 1px solid var(--rule); }
-.item-page .aside h3 { font-size: 12px; font-weight: 600; }
-.item-page .aside h3 small { margin-left: 4px; font-weight: 400; color: var(--graphite); }
 @container view (min-width: 1000px) { .item-page { grid-template-columns: minmax(0, 1fr) 320px; gap: 48px; } }
 .title-row { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 12px; }
 .title-row .l { display: flex; flex-direction: column; gap: 8px; flex: 1 1 320px; min-width: 0; }
