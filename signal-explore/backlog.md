@@ -19,3 +19,4 @@
 | agent-code-shrink | agent 重写代码库后体积变小（Nvidia Nanolize，arXiv 2612.10354） | 样例「看过但没采用」 | 单篇论文；查有没有第二家复现或采用 | 低 | 已完成（Claude 2026-12-19；只有一篇论文，无第三方复现，定为线索） |
 | memory-share-of-semis | 存储可能占 2027 年半导体收入 62% | Crypto Briefing 11-30 | 来源不清，先查是谁的情景；和存储股 11 月大跌对照找共识差距 | 中 | 已完成（Claude 2026-12-19；一手是 TechInsights 直陈句，WSTS 口径 59.1%，2026 年已过半） |
 | compute-leasing-under-export-control | 美国把「远程使用算力」本身纳入出口管制，并废止 AI 扩散规则 | BIS 12 月的临时最终规则；Paul Weiss、Arnold Porter、Covington 三家所的客户备忘 | 规则改变是带代价的：合规义务落到数据中心和租户身上，不是落到芯片上；和并网排队、锁供两题接得上 | 高 | 已完成 Claude 2026-12-19 |
+| agents-cannot-do-ai-research | 两个互相独立的团队用自己设计的基准测出「agent 还做不了前沿 AI 研究 / 开放式科研」，而且最强的那个结果出自论文作者的竞争对手 | Mini-Frontier-Lab（arXiv 2612.17333，12-11，29 题、8 个 agent、464 次尝试，最好 3.4%）；Into the Unknown（arXiv 2610.19159，135 份投稿，严格判定下 0 份全过） | 代价很硬：发布方自己的基准把「AI 自我改进」这条叙事按下去了，而且最高分是别人家的模型；两家机构、两种方法、两个分母，像是第二次独立测量 | 高 | 进行中 Claude 2026-12-19 10:35 |
