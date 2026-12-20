@@ -1,0 +1,21 @@
+{
+ "slug": "ai-drug-trial-readouts",
+ "source_sha": "9c4b9696e2794a68",
+ "model": "gemini-4-neon",
+ "model_version": "gemini-4-neon",
+ "backend": "openai",
+ "units": 33,
+ "status": {
+  "polished": 33
+ },
+ "seconds": 189.0,
+ "tokens": {
+  "in": 5801,
+  "out": 4722,
+  "think": 0
+ },
+ "chars_before": 7052,
+ "chars_after": 7064,
+ "fallbacks": {},
+ "polished_at": "2026-12-20T08:56:18+0800"
+}
