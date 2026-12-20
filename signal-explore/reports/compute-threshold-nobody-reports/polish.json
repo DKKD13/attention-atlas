@@ -1,0 +1,21 @@
+{
+ "slug": "compute-threshold-nobody-reports",
+ "source_sha": "dbf220ace64c8be3",
+ "model": "gemini-4-neon",
+ "model_version": "gemini-4-neon",
+ "backend": "openai",
+ "units": 22,
+ "status": {
+  "polished": 22
+ },
+ "seconds": 102.2,
+ "tokens": {
+  "in": 3088,
+  "out": 2552,
+  "think": 0
+ },
+ "chars_before": 4584,
+ "chars_after": 4599,
+ "fallbacks": {},
+ "polished_at": "2026-12-20T09:39:34+0800"
+}
