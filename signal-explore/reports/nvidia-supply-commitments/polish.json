@@ -1,0 +1,21 @@
+{
+ "slug": "nvidia-supply-commitments",
+ "source_sha": "c9ca8aef5e7d8827",
+ "model": "gemini-4-neon",
+ "model_version": "gemini-4-neon",
+ "backend": "openai",
+ "units": 50,
+ "status": {
+  "polished": 50
+ },
+ "seconds": 210.7,
+ "tokens": {
+  "in": 7152,
+  "out": 6117,
+  "think": 0
+ },
+ "chars_before": 9317,
+ "chars_after": 9375,
+ "fallbacks": {},
+ "polished_at": "2026-12-20T10:20:03+0800"
+}
