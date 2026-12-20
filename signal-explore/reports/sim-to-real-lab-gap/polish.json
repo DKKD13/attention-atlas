@@ -1,0 +1,22 @@
+{
+ "slug": "sim-to-real-lab-gap",
+ "source_sha": "bd2b09eff809560a",
+ "model": "gemini-4-neon",
+ "model_version": "gemini-4-neon",
+ "backend": "openai",
+ "units": 38,
+ "status": {
+  "polished": 37,
+  "polished_on_retry": 1
+ },
+ "seconds": 153.6,
+ "tokens": {
+  "in": 5654,
+  "out": 4008,
+  "think": 0
+ },
+ "chars_before": 5670,
+ "chars_after": 5718,
+ "fallbacks": {},
+ "polished_at": "2026-12-20T10:41:30+0800"
+}
