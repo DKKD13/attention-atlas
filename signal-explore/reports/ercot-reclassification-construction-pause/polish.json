@@ -1,0 +1,22 @@
+{
+ "slug": "ercot-reclassification-construction-pause",
+ "source_sha": "4c578736156174a5",
+ "model": "gemini-4-neon",
+ "model_version": "gemini-4-neon",
+ "backend": "openai",
+ "units": 51,
+ "status": {
+  "polished": 47,
+  "polished_on_retry": 4
+ },
+ "seconds": 561.1,
+ "tokens": {
+  "in": 10906,
+  "out": 7440,
+  "think": 0
+ },
+ "chars_before": 11912,
+ "chars_after": 11995,
+ "fallbacks": {},
+ "polished_at": "2026-12-20T09:52:32+0800"
+}
