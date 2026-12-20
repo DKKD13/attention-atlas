@@ -1,0 +1,21 @@
+{
+ "slug": "inference-price-per-capability",
+ "source_sha": "6c1dcf113d2fae10",
+ "model": "gemini-4-neon",
+ "model_version": "gemini-4-neon",
+ "backend": "openai",
+ "units": 20,
+ "status": {
+  "polished": 20
+ },
+ "seconds": 109.9,
+ "tokens": {
+  "in": 2770,
+  "out": 2233,
+  "think": 0
+ },
+ "chars_before": 4803,
+ "chars_after": 4826,
+ "fallbacks": {},
+ "polished_at": "2026-12-20T10:06:22+0800"
+}
