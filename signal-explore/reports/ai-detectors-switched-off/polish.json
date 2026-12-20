@@ -1,0 +1,21 @@
+{
+ "slug": "ai-detectors-switched-off",
+ "source_sha": "818443fcd7b7d436",
+ "model": "gemini-4-neon",
+ "model_version": "gemini-4-neon",
+ "backend": "openai",
+ "units": 31,
+ "status": {
+  "polished": 31
+ },
+ "seconds": 106.5,
+ "tokens": {
+  "in": 3529,
+  "out": 3284,
+  "think": 0
+ },
+ "chars_before": 5154,
+ "chars_after": 5173,
+ "fallbacks": {},
+ "polished_at": "2026-12-20T08:53:07+0800"
+}
