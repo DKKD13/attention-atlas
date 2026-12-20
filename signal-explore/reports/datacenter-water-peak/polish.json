@@ -1,0 +1,21 @@
+{
+ "slug": "datacenter-water-peak",
+ "source_sha": "75a9807af37d9c5a",
+ "model": "gemini-4-neon",
+ "model_version": "gemini-4-neon",
+ "backend": "openai",
+ "units": 39,
+ "status": {
+  "polished": 39
+ },
+ "seconds": 124.2,
+ "tokens": {
+  "in": 5482,
+  "out": 4429,
+  "think": 0
+ },
+ "chars_before": 7890,
+ "chars_after": 7911,
+ "fallbacks": {},
+ "polished_at": "2026-12-20T09:41:41+0800"
+}
