@@ -1,0 +1,21 @@
+{
+ "slug": "time-horizon-doubling",
+ "source_sha": "484fa33c418bf307",
+ "model": "gemini-4-neon",
+ "model_version": "gemini-4-neon",
+ "backend": "openai",
+ "units": 36,
+ "status": {
+  "polished": 36
+ },
+ "seconds": 149.8,
+ "tokens": {
+  "in": 5684,
+  "out": 4594,
+  "think": 0
+ },
+ "chars_before": 7789,
+ "chars_after": 7803,
+ "fallbacks": {},
+ "polished_at": "2026-12-20T10:46:00+0800"
+}
