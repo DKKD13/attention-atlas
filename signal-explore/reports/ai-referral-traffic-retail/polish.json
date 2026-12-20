@@ -1,0 +1,21 @@
+{
+ "slug": "ai-referral-traffic-retail",
+ "source_sha": "e90393d3b712efde",
+ "model": "gemini-4-neon",
+ "model_version": "gemini-4-neon",
+ "backend": "openai",
+ "units": 28,
+ "status": {
+  "polished": 28
+ },
+ "seconds": 99.6,
+ "tokens": {
+  "in": 3861,
+  "out": 3342,
+  "think": 0
+ },
+ "chars_before": 5365,
+ "chars_after": 5434,
+ "fallbacks": {},
+ "polished_at": "2026-12-20T09:16:01+0800"
+}
