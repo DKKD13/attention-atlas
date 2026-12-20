@@ -1,0 +1,21 @@
+{
+ "slug": "ai-content-licensing-prices",
+ "source_sha": "0430e4dc9508bfcc",
+ "model": "gemini-4-neon",
+ "model_version": "gemini-4-neon",
+ "backend": "openai",
+ "units": 23,
+ "status": {
+  "polished": 23
+ },
+ "seconds": 263.7,
+ "tokens": {
+  "in": 2782,
+  "out": 2250,
+  "think": 0
+ },
+ "chars_before": 4334,
+ "chars_after": 4339,
+ "fallbacks": {},
+ "polished_at": "2026-12-20T08:46:21+0800"
+}
