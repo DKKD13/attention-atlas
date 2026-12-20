@@ -1,0 +1,21 @@
+{
+ "slug": "china-compute-occupancy",
+ "source_sha": "682500dfcbb983e1",
+ "model": "gemini-4-neon",
+ "model_version": "gemini-4-neon",
+ "backend": "openai",
+ "units": 20,
+ "status": {
+  "polished": 20
+ },
+ "seconds": 88.2,
+ "tokens": {
+  "in": 2660,
+  "out": 2124,
+  "think": 0
+ },
+ "chars_before": 3363,
+ "chars_after": 3371,
+ "fallbacks": {},
+ "polished_at": "2026-12-20T09:26:25+0800"
+}
