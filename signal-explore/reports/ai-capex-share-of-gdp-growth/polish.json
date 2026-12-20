@@ -1,0 +1,21 @@
+{
+ "slug": "ai-capex-share-of-gdp-growth",
+ "source_sha": "060f60bdb8c13896",
+ "model": "gemini-4-neon",
+ "model_version": "gemini-4-neon",
+ "backend": "openai",
+ "units": 43,
+ "status": {
+  "polished": 43
+ },
+ "seconds": 213.2,
+ "tokens": {
+  "in": 7304,
+  "out": 6187,
+  "think": 0
+ },
+ "chars_before": 10118,
+ "chars_after": 10141,
+ "fallbacks": {},
+ "polished_at": "2026-12-20T08:34:14+0800"
+}
