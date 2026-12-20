@@ -1,0 +1,21 @@
+{
+ "slug": "rl-beyond-base-measurement",
+ "source_sha": "19d65c583dccfea6",
+ "model": "gemini-4-neon",
+ "model_version": "gemini-4-neon",
+ "backend": "openai",
+ "units": 25,
+ "status": {
+  "polished": 25
+ },
+ "seconds": 131.6,
+ "tokens": {
+  "in": 3967,
+  "out": 3427,
+  "think": 0
+ },
+ "chars_before": 6677,
+ "chars_after": 6681,
+ "fallbacks": {},
+ "polished_at": "2026-12-20T10:32:25+0800"
+}
