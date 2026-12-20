@@ -70,3 +70,23 @@ html[data-theme="dark"] .atlas-wrap, html.dark .atlas-wrap {
 /* a day the material is short of a layer: said in ink, not in a colour of its own */
 .atlas-flag { color: var(--atlas-ink); font-weight: 600; margin-left: auto; }
 .atlas-days li[data-missing] .atlas-day { text-decoration: underline; text-decoration-color: var(--atlas-rule-firm); text-decoration-thickness: 1px; text-underline-offset: 4px; }
+
+/* Atlas inside the conversation: the library tools' card, the starter questions above the input */
+.atlas-tc { display: flex; flex-direction: column; gap: 8px; padding: 12px 14px; border-radius: 12px; border: 1px solid color-mix(in srgb, currentColor 12%, transparent); font-size: 13px; line-height: 1.5; }
+.atlas-tc-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; opacity: .85; }
+.atlas-tc-head b { font-weight: 600; }
+.atlas-tc-n { margin-left: auto; opacity: .7; font-variant-numeric: tabular-nums; }
+.atlas-tc[data-state="running"] .atlas-tc-head { opacity: .6; }
+.atlas-tc-text { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; opacity: .8; }
+.atlas-tc-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.atlas-tc-row { display: flex; flex-direction: column; gap: 2px; width: 100%; padding: 10px 12px; border: 0; border-radius: 10px; background: color-mix(in srgb, currentColor 5%, transparent); color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.atlas-tc-row:hover { background: color-mix(in srgb, currentColor 9%, transparent); }
+.atlas-tc-k { font-size: 12px; font-weight: 600; color: #255a97; }
+.atlas-tc-t { font-weight: 600; }
+.atlas-tc-w { font-size: 12px; opacity: .7; }
+.atlas-tc-more { align-self: flex-start; padding: 4px 0; border: 0; background: none; color: #255a97; font: inherit; cursor: pointer; }
+.atlas-starters { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 0 4px 8px; }
+.atlas-starter { min-height: 30px; padding: 0 12px; border: 1px solid color-mix(in srgb, currentColor 18%, transparent); border-radius: 999px; background: none; color: inherit; font: inherit; font-size: 13px; cursor: pointer; }
+.atlas-starter:hover { border-color: #255a97; color: #255a97; }
+.atlas-starter-x { width: 28px; height: 28px; border: 0; border-radius: 50%; background: none; color: inherit; opacity: .6; cursor: pointer; }
+@media (prefers-color-scheme: dark) { .atlas-tc-k, .atlas-tc-more { color: #8fb8ee; } }

@@ -983,3 +983,31 @@ a.pv-b[aria-current="true"] .pv-n span { color: var(--on-brand); }
 .mov-c { margin-left: 16px; font-size: 13px; color: var(--graphite); }
 .mov-c b { color: var(--ink); }
 .ov-mine .plain li + li { margin-top: 8px; }
+
+/* 说明页：九个 Skill，一步一块 */
+.steps { list-style: none; counter-reset: st; display: grid; gap: 12px; margin-top: 16px; }
+.steps > li { counter-increment: st; position: relative; padding: 18px 22px 18px 60px; border-radius: 12px; background: var(--paper-sunk); }
+.steps > li::before { content: counter(st); position: absolute; left: 20px; top: 18px; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--brand); color: var(--on-brand); font-size: 13px; font-weight: 700; }
+.steps.plain-n > li { padding-left: 22px; } .steps.plain-n > li::before { content: none; }
+.st-h { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px; font-size: 16px; font-weight: 700; }
+.st-h code { font-size: 13px; font-weight: 400; color: var(--brand-deep); }
+.steps p { margin-top: 4px; max-width: 72ch; }
+.st-kv { display: grid; gap: 4px; margin-top: 10px; font-size: 13px; line-height: 1.65; }
+.st-kv > div { display: grid; grid-template-columns: 64px minmax(0, 72ch); gap: 12px; }
+.st-kv dt { color: var(--graphite); } .st-kv dd { color: var(--ink-soft); }
+
+/* priority as a small tag, not a dot beside a word: one shape, read as one thing */
+.pri-p { display: inline-flex; align-items: center; height: 22px; padding: 0 8px; border-radius: 6px; font-size: 12px; font-weight: 600; line-height: 1; background: var(--paper-well); color: var(--ink-soft); }
+.pri-p.high { background: color-mix(in srgb, var(--mark) 13%, transparent); color: var(--mark-ink); }
+.pri-p.other { font-weight: 500; color: var(--graphite); }
+.sig-k { gap: 0 10px; min-height: 22px; line-height: 22px; font-weight: 400; color: var(--graphite); }
+.sig-k > span + span::before { margin-right: 10px; }
+.sig-a { gap: 8px; }
+.ask-s { display: flex; flex-wrap: wrap; gap: 8px; }
+.ask-s button { min-height: 32px; padding: 0 12px; border: 1px solid #cdcdcf; border-radius: 999px; background: none; font: inherit; font-size: 13px; color: var(--ink-soft); cursor: pointer; }
+.ask-s button:hover { border-color: var(--brand); color: var(--brand); }
+.mov-c { margin-left: 0; }
+/* the question box: a plain bordered field like the conversation's own input, no glow */
+.ask { box-shadow: 0 0 0 1px var(--rule-firm); }
+.ask:focus-within { box-shadow: 0 0 0 2px var(--brand); }
+.ask:has(textarea:placeholder-shown) .ask-go { background: var(--paper-well); color: var(--faint); }

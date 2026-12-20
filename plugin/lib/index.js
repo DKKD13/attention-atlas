@@ -88,7 +88,7 @@ export function apply(ctx, config = {}) {
   }
 
   ctx.effect(() => {
-    const routes = registerRoutes(ctx, { hub, runner, chat, webDir, overlayFile, panelCssFile, logger: console })
+    const routes = registerRoutes(ctx, { hub, runner, chat, data, webDir, overlayFile, panelCssFile, logger: console })
     // Any change under webDir, the overlay or the panel chrome reloads the panels.
     let timer
     const changed = (why) => {

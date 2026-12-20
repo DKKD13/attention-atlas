@@ -178,6 +178,13 @@ window.__ModuleLoader__.load({
 					if (mine.length) blocks = [...new Set([...(blocks || []), ...mine])];
 					post({ op: "view", panel: frame.panel, state: Object.assign({}, st, { hash: frameHash(frame), blocks }) });
 				}, 300);
+			} else if (d.type === "atlas.ask" && typeof d.text === "string" && d.text.trim()) {
+				// the question box on the page: the person pressed send there, so it is sent, into the conversation
+				// beside the page; if this DSH cannot send for a plugin it lands as a draft instead
+				const text = d.text.trim().slice(0, 4000);
+				Promise.resolve().then(() => (chat.send ? chat.send(frame.sessionId, text) : Promise.reject(new Error("no send"))))
+					.catch(() => (cite ? cite(text, frame.sessionId).then(() => say("已放进对话输入框，回车发送")) : Promise.reject(new Error("这个 DSH 没有对话输入接口"))))
+					.catch((err) => say("没能发到对话：" + (err && err.message ? err.message : err), true));
 			} else if (d.type === "atlas.cite" && typeof d.text === "string" && cite) {
 				cite(d.text, frame.sessionId).then(
 					(status) => (status === "blocked" ? say("对话正在发送，引用没有放进输入框", true) : say("已放进对话输入框，改好后再发")),
@@ -336,7 +343,7 @@ window.__ModuleLoader__.load({
 				const p = store.pending;
 				const onLoad = () => {
 					// the page reads its own hash on load; a filter or a note still has to be sent
-					if (store.pending && store.pending === p) { setTimeout(() => { sendTo(f, p); post({ op: "ack", id: p.id, panels: 1 }); }, 400); store.pending = null; }
+					if (store.pending && store.pending === p) { setTimeout(() => { sendTo(f, p); if (p.id) post({ op: "ack", id: p.id, panels: 1 }); }, 400); store.pending = null; }
 				};
 				f.el.addEventListener("load", onLoad, { once: true });
 				// the panel can mount before the host's first answer; if the library address arrives after it, load the
@@ -386,16 +393,112 @@ window.__ModuleLoader__.load({
 		// ------------------------------------------------------------------ the Atlas conversation
 		// Like DSH Projects: the server finds or creates one real DSH session for Atlas, the client opens it in the
 		// main area (DSH's own conversation UI, on phones too) and puts the Atlas tab beside it.
-		const chat = { open: null, reveal: null, draft: null, t: null };
+		const chat = { open: null, reveal: null, draft: null, send: null, t: null, sessionId: null };
 		async function askAtlas(text) {
 			if (!chat.open) throw new Error("这个 DSH 没有会话界面");
 			const r = await fetch(ACTION_URL, { method: "POST", credentials: "same-origin", headers: { "content-type": "application/json" }, body: JSON.stringify({ op: "openChat" }) }).then((x) => x.json());
 			if (!r || !r.ok) throw new Error((r && (r.detail || r.error)) || "没有拿到 Atlas 对话");
+			chat.sessionId = r.sessionId;
 			chat.open(r.sessionId);
 			if (chat.reveal) chat.reveal(r.sessionId);
 			if (text && chat.draft) return chat.draft(r.sessionId, text);
 			return "opened";
 		}
+
+		// ------------------------------------------------------------------ Atlas inside the conversation itself
+		// Three places DSH already has, so Atlas does not grow a chat of its own: a card for what the library tools
+		// found, the @ menu, and a row of starter questions above the input. Each opens the Atlas tab on the right.
+		const MENTION_URL = "/api/atlas/mention";
+		// a click in the conversation, not a command from the agent: same path to the page, no acknowledgement owed
+		function openAddress(address) {
+			const cmd = { kind: "open", address: String(address || "overview").replace(/^#/, "") };
+			if (ui) ui.openSide();
+			if (store.frames.size === 0) { store.pending = cmd; return; }
+			for (const f of store.frames) sendTo(f, cmd);
+		}
+		const refAddress = (ref) => {
+			const r = String(ref || "");
+			if (r.startsWith("lib:")) return "v=library&pin=" + encodeURIComponent(r.slice(4));
+			return /^(signal|topic)-[\w.:-]+$/.test(r) ? r : null;
+		};
+		const day = (iso) => String(iso || "").slice(0, 10);
+		const clip = (text, n) => { const x = String(text || "").replace(/\s+/g, " ").trim(); return x.length > n ? x.slice(0, n - 1) + "…" : x; };
+		const KIND = { post: "帖子", reply: "回复", quote: "引用帖", repost: "转发", article: "文章", paper: "论文", release: "发版", video: "视频", podcast: "播客" };
+		const TOOL_WORD = { library_search: "检索资料库", library_list: "列出资料", library_read: "读原文" };
+		function toolArgs(props) {
+			const b = props.block || {};
+			const raw = "kind" in b ? (b.call && b.call.argsRaw) : b.argsRaw;
+			try { return typeof raw === "string" && raw ? JSON.parse(raw) : (raw && typeof raw === "object" ? raw : {}); } catch (e) { return {}; }
+		}
+		function toolResult(props) {
+			const b = props.block || {};
+			if (!("kind" in b) && props.phase !== "result") return null;
+			const text = (b.content || []).filter((c) => c && c.type === "text").map((c) => c.text).join("");
+			let data = null;
+			try { data = JSON.parse(text); } catch (e) { /* truncated or a sentence: shown as text */ }
+			return { text, data, isError: !!b.isError };
+		}
+		// what library_search / library_list / library_read found, written the way the library writes a row
+		function LibraryToolView(props) {
+			const args = toolArgs(props), res = toolResult(props), name = props.toolName || "";
+			const asked = [args.q ? "「" + args.q + "」" : "", args.person, args.channel, args.uid].filter(Boolean).join(" · ");
+			const head = h("div", { className: "atlas-tc-head" }, h(AtlasIcon, { size: 14 }), h("b", null, TOOL_WORD[name] || name), asked ? h("span", null, asked) : null,
+				res && res.data && typeof res.data.total === "number" ? h("span", { className: "atlas-tc-n" }, "共 " + res.data.total + " 条") : null);
+			if (!res) return h("div", { className: "atlas-tc", "data-state": "running" }, head);
+			const items = res.data ? (Array.isArray(res.data.items) ? res.data.items : res.data.uid ? [res.data] : null) : null;
+			if (!items) return h("div", { className: "atlas-tc", "data-state": res.isError ? "error" : "text" }, head, h("p", { className: "atlas-tc-text" }, clip(res.text, 600)));
+			const more = typeof res.data.total === "number" ? res.data.total - items.length : 0;
+			const listAddress = "v=library" + (args.q ? "&q=" + encodeURIComponent(args.q) : "") + (args.person ? "&person=" + encodeURIComponent(args.person) : "") + (args.channel ? "&channel=" + encodeURIComponent(args.channel) : "");
+			return h("div", { className: "atlas-tc", "data-state": "result" }, head,
+				h("ul", { className: "atlas-tc-list" }, items.slice(0, 8).map((it) => h("li", { key: it.uid },
+					h("button", { type: "button", className: "atlas-tc-row", onClick: () => openAddress("v=library&pin=" + encodeURIComponent(it.uid)), title: "在右边的 Atlas 里打开这一条" },
+						h("span", { className: "atlas-tc-k" }, [KIND[it.kind] || it.kind || "", day(it.published_at)].filter(Boolean).join(" · ")),
+						h("span", { className: "atlas-tc-t" }, clip(it.title || it.text, 96)),
+						h("span", { className: "atlas-tc-w" }, [it.person_name || it.source_name, it.channel, it.role].filter(Boolean).join(" · ")))))),
+				items.length > 8 || more > 0 ? h("button", { type: "button", className: "atlas-tc-more", onClick: () => openAddress(listAddress) }, "在 Atlas 里看全部" + (res.data.total ? " " + res.data.total + " 条" : "") + " ›") : null);
+		}
+
+		// starter questions above the input of the Atlas conversation; a click writes the draft, the person sends it
+		const STARTERS = ["今天这次运行有什么值得看的？", "高优先的观察里，哪几条还缺独立验证？", "最近两周谁在讲 KV cache？把原帖列给我", "外部还没人讲、研究圈已经在扩散的方向有哪些？"];
+		let startersOff = false;
+		function StarterDock(props) {
+			const [, set] = useState(0);
+			const sid = props.sessionId;
+			if (startersOff || !sid || sid !== chat.sessionId || !chat.draft) return null;
+			return h("div", { className: "atlas-starters", role: "group", "aria-label": "可以这样问 Atlas" },
+				STARTERS.map((q) => h("button", { key: q, type: "button", className: "atlas-starter", onClick: () => { chat.draft(sid, q).catch((e) => say("没能放进输入框：" + (e && e.message ? e.message : e), true)); } }, q)),
+				h("button", { type: "button", className: "atlas-starter-x", "aria-label": "收起建议问题", onClick: () => { startersOff = true; set((n) => n + 1); } }, "×"));
+		}
+
+		// the @ menu: signals, directions and library rows; the chip opens the record on the right, the model reads the record itself
+		const mentionSource = {
+			trigger: "@", name: "atlas", order: 40,
+			async candidates(session, q) {
+				const query = (q && q.query) || "";
+				try {
+					const r = await fetch(MENTION_URL + "?q=" + encodeURIComponent(query), { credentials: "same-origin", cache: "no-store", signal: q && q.signal }).then((x) => x.json());
+					return ((r && r.items) || []).map((it) => ({ name: it.ref, label: it.label, description: it.description, section: "Atlas · " + it.section, value: it }));
+				} catch (e) { return []; }
+			},
+			onPick(pick) {
+				const it = pick && pick.candidate && pick.candidate.value;
+				if (!it || !it.ref) return undefined;
+				return { insert: { source: "atlas", ref: it.ref, label: it.label, appearance: "file", clipboardText: "[Atlas " + it.ref + "] " + it.label } };
+			},
+			openReference(session, o) {
+				const address = refAddress(o && o.ref && (o.ref.ref || o.ref));
+				if (!address) return false;
+				openAddress(address); return true;
+			},
+			codec: {
+				clipboardText: (ref) => "[Atlas " + ((ref && ref.ref) || ref) + "]",
+				async serialize(ref, signal) {
+					const id = (ref && ref.ref) || ref;
+					try { const r = await fetch(MENTION_URL + "?ref=" + encodeURIComponent(id), { credentials: "same-origin", cache: "no-store", signal }).then((x) => x.json()); return (r && r.text) || "[Atlas " + id + "]"; }
+					catch (e) { return "[Atlas " + id + "]"; }
+				},
+			},
+		};
 
 		// ------------------------------------------------------------------ plugin
 		const inject = ["slots", "locale"];
@@ -456,6 +559,19 @@ window.__ModuleLoader__.load({
 				rctx.effect(() => () => { layout.openSide = () => layout.openFull(); }, "dsh-atlas: right tab opener");
 			});
 
+			// Inside the conversation. Every one of these is optional: a DSH without the slot or the service simply
+			// does not get that piece, and the panel beside the chat works as before.
+			const optional = (what, fn) => { try { fn(); } catch (e) { console.warn("dsh-atlas: " + what, e); } };
+			optional("tool cards", () => {
+				for (const name of Object.keys(TOOL_WORD)) ctx.effect(() => ctx.slots.inject("tool.call.toolview", () => ctx.slots.register({ name: "tool.call.toolview", key: name, locale: NS }, LibraryToolView)), "dsh-atlas: card for " + name);
+			});
+			optional("starters", () => ctx.effect(() => ctx.slots.inject("conversation.input.dock", () => ctx.slots.register({
+				name: "conversation.input.dock", id: "atlas-starters", order: 40, locale: NS, inject: (sessionId) => ({ sessionId }),
+			}, StarterDock)), "dsh-atlas: starter questions"));
+			optional("@ source", () => ctx.inject(["inputTriggers"], (ictx) => {
+				ictx.effect(() => ictx.inputTriggers.registerSource(mentionSource), "dsh-atlas: @ source");
+			}));
+
 			// 交给 agent: the cite text goes into the conversation input as a draft, never sent.
 			cite = () => Promise.reject(new Error("这个 DSH 没有对话输入接口"));
 			ctx.inject(["sessions", "conversation", "uiWorkspace"], (cctx) => {
@@ -464,7 +580,16 @@ window.__ModuleLoader__.load({
 					const binding = await reference.ready;
 					return cctx.conversation.input.requestDraftInitialization(binding, { prompt: text, whenDraftExists: "append" });
 				});
-				cctx.effect(() => () => { chat.open = null; chat.draft = null; }, "dsh-atlas: chat");
+				// send as the person: from the page's question box only. Without a conversation beside the page it goes to the Atlas conversation.
+				chat.send = async (sessionId, text) => {
+					let id = sessionId;
+					if (!id) { await askAtlas(""); id = chat.sessionId; }
+					return cctx.sessions.using(id, { source: "workspaceOperation" }, async (reference) => {
+						const binding = (await reference.ready) || reference.binding;
+						return binding.session.prompt([{ type: "text", text }], "queue");
+					});
+				};
+				cctx.effect(() => () => { chat.open = null; chat.draft = null; chat.send = null; }, "dsh-atlas: chat");
 				cite = async (text, sessionId) => {
 					// from the full Atlas page (no conversation beside it): the Atlas conversation, opened with the panel
 					if (!sessionId) return askAtlas(text);

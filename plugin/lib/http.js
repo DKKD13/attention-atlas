@@ -8,6 +8,7 @@
  *   GET  /api/atlas/app/<file>    the Atlas web folder, one exact route per file
  *   GET  /api/atlas/app/overlay.css   the CSS overlay (agent-editable)
  *   GET  /api/atlas/ui/panel.css  the plugin's own panel chrome (agent-editable)
+ *   GET  /api/atlas/mention?q=    what the conversation's @ menu offers (signals, directions, library rows); ?ref= gives the text for the model
  *   GET  /api/atlas/runs          the launcher's `list` (days, lines, models), for the panel's run sheet
  *   GET  /api/atlas/hub/api/<ep>  the researcher hub's read API, forwarded to libraryHub (only when configured)
  *   POST /api/atlas/hub/api/chat  the hub's library assistant, forwarded the same way
@@ -16,12 +17,14 @@
 import { readFileSync } from 'node:fs'
 import { contentType, resolveInside, scan, withOverlay } from './files.js'
 import { LIBRARY_PATH } from './hub.js'
+import { mentionCandidates, mentionLibrary, mentionText } from './mention.js'
 
 export const STATE_PATH = '/api/atlas/state'
 export const ACTION_PATH = '/api/atlas/action'
 export const APP_PREFIX = '/api/atlas/app/'
 export const PANEL_CSS_PATH = '/api/atlas/ui/panel.css'
 export const RUNS_PATH = '/api/atlas/runs'
+export const MENTION_PATH = '/api/atlas/mention'
 
 const NO_STORE = { 'cache-control': 'no-store' }
 
@@ -71,7 +74,7 @@ export function serveApp({ webDir, rel, version }) {
   return new Response(readFileSync(full), { headers: { 'content-type': type, ...NO_STORE } })
 }
 
-export function registerRoutes(ctx, { hub, runner, chat, webDir, overlayFile, panelCssFile, logger, fetchImpl }) {
+export function registerRoutes(ctx, { hub, runner, chat, data, webDir, overlayFile, panelCssFile, logger, fetchImpl }) {
   const disposers = []
   const reg = route => ctx.connection.fetch.register({ requestBody: 'buffered', ...route })
 
@@ -115,6 +118,21 @@ export function registerRoutes(ctx, { hub, runner, chat, webDir, overlayFile, pa
   disposers.push(reg({
     path: RUNS_PATH, methods: ['GET'],
     fetch: async () => json(runner ? await runner.list() : { ok: false, error: 'not_configured', detail: '没有配置启动器' }),
+  }))
+
+  disposers.push(reg({
+    path: MENTION_PATH, methods: ['GET'],
+    fetch: async (request) => {
+      if (!data) return json({ ok: false, error: 'not_configured', items: [] })
+      const url = new URL(request.url)
+      let m
+      try { m = data.get() } catch (error) { return json({ ok: false, error: 'no_data', detail: String(error?.message ?? error), items: [] }) }
+      const ref = url.searchParams.get('ref')
+      if (ref) return json({ ok: true, text: await mentionText(m, ref, { base: hub.libraryHub, fetchImpl }) })
+      const q = url.searchParams.get('q') ?? ''
+      const [own, lib] = await Promise.all([mentionCandidates(m, q), mentionLibrary({ base: hub.libraryHub, q, fetchImpl })])
+      return json({ ok: true, items: [...own, ...lib] })
+    },
   }))
 
   // the researcher hub, reached through DSH's own origin so its login guards it and a remote browser can use it
