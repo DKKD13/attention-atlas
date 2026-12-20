@@ -1,0 +1,21 @@
+{
+ "slug": "ai-share-of-code",
+ "source_sha": "8049dc1f1b70aac2",
+ "model": "gemini-4-neon",
+ "model_version": "gemini-4-neon",
+ "backend": "openai",
+ "units": 29,
+ "status": {
+  "polished": 29
+ },
+ "seconds": 158.0,
+ "tokens": {
+  "in": 5633,
+  "out": 4537,
+  "think": 0
+ },
+ "chars_before": 7774,
+ "chars_after": 7812,
+ "fallbacks": {},
+ "polished_at": "2026-12-20T09:20:06+0800"
+}
