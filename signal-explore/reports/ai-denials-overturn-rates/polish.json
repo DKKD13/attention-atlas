@@ -1,0 +1,21 @@
+{
+ "slug": "ai-denials-overturn-rates",
+ "source_sha": "cd0c23cf203e349c",
+ "model": "gemini-4-neon",
+ "model_version": "gemini-4-neon",
+ "backend": "openai",
+ "units": 31,
+ "status": {
+  "polished": 31
+ },
+ "seconds": 147.0,
+ "tokens": {
+  "in": 4287,
+  "out": 3754,
+  "think": 0
+ },
+ "chars_before": 6453,
+ "chars_after": 6500,
+ "fallbacks": {},
+ "polished_at": "2026-12-20T08:51:17+0800"
+}
