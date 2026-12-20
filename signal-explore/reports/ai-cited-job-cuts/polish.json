@@ -1,0 +1,21 @@
+{
+ "slug": "ai-cited-job-cuts",
+ "source_sha": "1d7d041e9e225ddd",
+ "model": "gemini-4-neon",
+ "model_version": "gemini-4-neon",
+ "backend": "openai",
+ "units": 32,
+ "status": {
+  "polished": 32
+ },
+ "seconds": 458.2,
+ "tokens": {
+  "in": 4224,
+  "out": 3666,
+  "think": 0
+ },
+ "chars_before": 6219,
+ "chars_after": 6228,
+ "fallbacks": {},
+ "polished_at": "2026-12-20T08:41:55+0800"
+}
