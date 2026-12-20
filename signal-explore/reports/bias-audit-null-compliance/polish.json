@@ -1,0 +1,22 @@
+{
+ "slug": "bias-audit-null-compliance",
+ "source_sha": "bd6196922fc39577",
+ "model": "gemini-4-neon",
+ "model_version": "gemini-4-neon",
+ "backend": "openai",
+ "units": 23,
+ "status": {
+  "polished": 22,
+  "polished_on_retry": 1
+ },
+ "seconds": 150.9,
+ "tokens": {
+  "in": 3292,
+  "out": 2388,
+  "think": 0
+ },
+ "chars_before": 3534,
+ "chars_after": 3591,
+ "fallbacks": {},
+ "polished_at": "2026-12-20T09:24:55+0800"
+}
