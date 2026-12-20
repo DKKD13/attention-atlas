@@ -1,0 +1,21 @@
+{
+ "slug": "kv-cache-to-ssd",
+ "source_sha": "3606c95ca44026a7",
+ "model": "gemini-4-neon",
+ "model_version": "gemini-4-neon",
+ "backend": "openai",
+ "units": 34,
+ "status": {
+  "polished": 34
+ },
+ "seconds": 134.9,
+ "tokens": {
+  "in": 3995,
+  "out": 3461,
+  "think": 0
+ },
+ "chars_before": 5316,
+ "chars_after": 5330,
+ "fallbacks": {},
+ "polished_at": "2026-12-20T10:08:40+0800"
+}
