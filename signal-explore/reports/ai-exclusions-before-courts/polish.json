@@ -1,0 +1,21 @@
+{
+ "slug": "ai-exclusions-before-courts",
+ "source_sha": "6d49dc41002a3162",
+ "model": "gemini-4-neon",
+ "model_version": "gemini-4-neon",
+ "backend": "openai",
+ "units": 29,
+ "status": {
+  "polished": 29
+ },
+ "seconds": 113.0,
+ "tokens": {
+  "in": 3944,
+  "out": 3397,
+  "think": 0
+ },
+ "chars_before": 5953,
+ "chars_after": 5957,
+ "fallbacks": {},
+ "polished_at": "2026-12-20T08:59:59+0800"
+}
