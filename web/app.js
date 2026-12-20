@@ -1808,6 +1808,32 @@
   });
   const STEP_COUNTS = STEPS.map((_, i) => PTS.filter((p) => p.s === i).length);
 
+  // ---------- 图谱: heat. The map's first question is 「这段时间注意力往哪里走」: for each direction, how many
+  // timeline entries fall in the chosen window up to the replay date, against the window before it.
+  const WINS = [7, 14, 30, 90], WIN0 = 14;
+  let ET = null;  // entry times, filled on first use (PT is set up further down)
+  const heatCache = new Map();
+  function heatOf(at, win) {
+    const key = at + "|" + win;
+    if (heatCache.has(key)) return heatCache.get(key);
+    if (!ET) ET = O.map((o) => o.timeline.map((t) => (t.date ? PT(t.date) : NaN)));
+    const end = PT(at) + DAY - 1, a = end - win * DAY, b = a - win * DAY;
+    const out = O.map((o, oi) => {
+      let n = 0, prev = 0, last = null, st = {};
+      o.timeline.forEach((t, ti) => {
+        const x = ET[oi][ti];
+        if (!(x <= end)) return;
+        if (x > a) { n++; const k = stCls(t.stances[0]); st[k] = (st[k] || 0) + 1; if (!last || t.date > last.date) last = t; }
+        else if (x > b) prev++;
+      });
+      const dom = Object.entries(st).sort((p, q) => q[1] - p[1])[0];
+      return { n, prev, last, stance: dom ? dom[0] : "none" };
+    });
+    heatCache.set(key, out);
+    return out;
+  }
+  const winName = (w) => `近 ${w} 天`;
+
   // ---------- 图谱: the canvas (frozen positions, replay by step) ----------
   function MapView(host, opts) {
     const cv = document.createElement("canvas");
@@ -1819,7 +1845,8 @@
     let W = 0, H = 0, dpr = 1, raf = 0, colors = null;
     const cam = { x: 0, y: 0, k: 1 };
     let baseK = 1;  // the zoom at which the whole map fits: names come in as the reader zooms past it
-    const st = { step: LAST_STEP, sel: opts.object ?? null, anchor: null, person: opts.person || null, fam: null, hover: null, pick: null, playing: 0, color: opts.color || "group" };
+    const st = { step: LAST_STEP, sel: opts.object ?? null, anchor: null, person: opts.person || null, fam: opts.fam ?? null, hover: null, pick: null, playing: 0, color: opts.color || "group", win: opts.win || WIN0 };
+    const heatNow = () => heatOf(STEPS[st.step].at, st.win);
     const hubs = M.hubs.map(([x, y, r], oi) => ({ oi, x, y, r, s0: Math.min(LAST_STEP, ...PTS.filter((p) => p.oi === oi).map((p) => p.s)) }));
     const anchors = M.anchors.map(([kind, key, oi, x, y]) => {
       const sig = kind === "signal" ? SG.find((s) => s.id === key) : null;
@@ -1831,7 +1858,7 @@
     const readColors = () => {
       const cs = getComputedStyle(document.documentElement), g = (n) => cs.getPropertyValue(n).trim();
       colors = { f: FAMS.map((_, fi) => g("--f" + fi)), none: g("--fam-none"), st: Object.fromEntries(["sup", "neu", "dbt", "neg", "off", "none"].map((k) => [k, g("--st-" + k)])),
-        bg: g("--map-bg"), ink: g("--map-ink"), halo: g("--map-halo"), edge: g("--map-edge"), mark: g("--mark"), pill: g("--paper"), pillRule: g("--rule-firm"), brand: g("--brand"), dim: parseFloat(g("--map-dim")) || 0.16, font: getComputedStyle(document.body).fontFamily };
+        bg: g("--map-bg"), faint: g("--graphite"), ink: g("--map-ink"), halo: g("--map-halo"), edge: g("--map-edge"), mark: g("--mark"), pill: g("--paper"), pillRule: g("--rule-firm"), brand: g("--brand"), dim: parseFloat(g("--map-dim")) || 0.16, font: getComputedStyle(document.body).fontFamily };
     };
     const famColor = (fi) => (fi >= 0 ? colors.f[fi] : colors.none);
     const ptColor = (p) => (st.color === "stance" ? colors.st[p.sc] : famColor(p.f));
@@ -1889,6 +1916,26 @@
     }
     const anchorShown = (an) => an.s <= st.step && (an.hi || st.sel === an.oi || st.anchor === an.kind + an.key || !!(st.hover && st.hover.an === an));
     const hubDim = (h) => (st.sel !== null && h.oi !== st.sel) || (st.fam !== null && FAM_OF[h.oi] !== st.fam) || (st.person && !O[h.oi].people.includes(st.person));
+    // one disc per direction: its size is how much it moved in the window, its colour its theme (or the stance it
+    // mostly got), grey when nothing came in; a navy ring marks the agent's 前瞻窗口 (研究圈 moving, 外部 quiet)
+    const nodeR = (n, zz) => (n ? 5 + 3.6 * Math.sqrt(n) : 3.5) * Math.min(1.5, Math.max(0.85, Math.sqrt(zz)));
+    function paintNodes(zz) {
+      const H = heatNow();
+      const order = hubs.filter((h) => h.s0 <= st.step).sort((a, b) => H[a.oi].n - H[b.oi].n);
+      for (const h of order) {
+        const hv = H[h.oi], o = O[h.oi], dim = hubDim(h), picked = st.sel === h.oi;
+        const [sx, sy] = toS(h.x, h.y), r = nodeR(hv.n, zz);
+        ctx.globalAlpha = dim ? 0.2 : picked ? 0.22 : hv.n ? 0.92 : 0.45;
+        ctx.fillStyle = hv.n ? (st.color === "stance" ? colors.st[hv.stance] : famColor(FAM_OF[h.oi])) : colors.none;
+        ctx.beginPath(); ctx.arc(sx, sy, r, 0, Math.PI * 2); ctx.fill();
+        ctx.globalAlpha = dim ? 0.3 : 1;
+        ctx.strokeStyle = colors.bg; ctx.lineWidth = 1.5; ctx.stroke();
+        if (hv.n && hot(o.state, o.outside)) { ctx.strokeStyle = colors.brand; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(sx, sy, r + 3.5, 0, Math.PI * 2); ctx.stroke(); }
+        if (picked || (st.hover && st.hover.h === h)) { ctx.strokeStyle = colors.ink; ctx.lineWidth = picked ? 2 : 1.5; ctx.beginPath(); ctx.arc(sx, sy, r + 7, 0, Math.PI * 2); ctx.stroke(); }
+        h.sr = r;
+      }
+      ctx.globalAlpha = 1;
+    }
     function paint() {
       raf = 0;
       if (!colors) readColors();
@@ -1900,7 +1947,7 @@
         if (h.s0 > st.step) continue;
         const [sx, sy] = toS(h.x, h.y), rr = (h.r + 18) * cam.k;
         const g = ctx.createRadialGradient(sx, sy, 0, sx, sy, rr);
-        ctx.globalAlpha = (st.color === "stance" ? 0.07 : 0.14) * (hubDim(h) ? 0.35 : 1);
+        ctx.globalAlpha = (st.color === "stance" ? 0.05 : mini ? 0.14 : 0.09) * (hubDim(h) ? 0.35 : 1);
         g.addColorStop(0, st.color === "stance" ? colors.none : famColor(FAM_OF[h.oi])); g.addColorStop(1, "rgba(0,0,0,0)");
         ctx.fillStyle = g; ctx.beginPath(); ctx.arc(sx, sy, rr, 0, Math.PI * 2); ctx.fill();
       }
@@ -1915,7 +1962,10 @@
         ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(bx, by); ctx.stroke();
       }
       // timeline entries: older first so new ones sit on top; hollow = title only
+      const zz = cam.k / baseK, ptShown = (p) => mini || p.oi === st.sel || zz > 2.6;
+      if (!mini) paintNodes(zz);
       for (const p of PTS) {
+        if (!ptShown(p)) continue;
         const a = alphaOf(p); if (a <= 0) continue;
         const [sx, sy] = toS(p.x, p.y); if (sx < -10 || sy < -10 || sx > W + 10 || sy > H + 10) continue;
         const r = Math.max(1.6, p.r * ks), c = ptColor(p);
@@ -1962,38 +2012,47 @@
       }
       // direction names at the hubs; the selected one first, then the larger ones. On the full map only as many
       // as the zoom leaves room for, as pills, so the names read as names and not as more marks on the dots
-      const order = hubs.filter((h) => h.s0 <= st.step).sort((a, b) => (b.oi === st.sel) - (a.oi === st.sel) || (st.hover && st.hover.h ? (b === st.hover.h) - (a === st.hover.h) : 0) || O[b.oi].timeline.length - O[a.oi].timeline.length);
+      const HN = mini ? null : heatNow();
+      const order = hubs.filter((h) => h.s0 <= st.step).sort((a, b) => (b.oi === st.sel) - (a.oi === st.sel) || (st.hover && st.hover.h ? (b === st.hover.h) - (a === st.hover.h) : 0) || (HN ? HN[b.oi].n - HN[a.oi].n : 0) || O[b.oi].timeline.length - O[a.oi].timeline.length);
       // at the whole-map zoom the six theme names are the landmarks, set large over their territory, and only a
       // handful of direction names show; zooming in hands the space over to the direction names
       const z = cam.k / baseK, wide = !mini && z < 1.6 && st.sel === null && !st.person;
-      if (wide && st.color === "group") for (const fc of famC) {
-        if (st.fam !== null && st.fam !== fc.fi) continue;
-        const [sx, sy] = toS(fc.x, fc.y);
-        ctx.globalAlpha = 1; label(fc.label, sx, sy, boxes, { bold: true, size: 17, cands: [[0, 0, "center"], [0, -26, "center"], [0, 26, "center"]] });
-      }
-      const room = mini ? Infinity : wide ? 5 : Math.round(Math.max(8, Math.min(order.length, 6 * z * z * (W * H) / (900 * 520))));
+      const room = mini ? Infinity : wide ? 9 : Math.round(Math.max(10, Math.min(order.length, 7 * z * z * (W * H) / (900 * 520))));
       let shown = 0;
       for (const h of order) {
         if (mini && st.sel !== null && h.oi !== st.sel && Math.hypot(h.x - hubs[st.sel].x, h.y - hubs[st.sel].y) > 260) continue;
         const pinned = h.oi === st.sel || (st.hover && st.hover.h === h);
-        if (!mini && !pinned && (shown >= room || hubDim(h))) continue;
+        if (!mini && !pinned && (shown >= room || hubDim(h) || !HN[h.oi].n)) continue;
         const [sx, sy] = toS(h.x, h.y);
         ctx.globalAlpha = mini && hubDim(h) ? 0.5 : 1;
         const ok = mini
           ? label(short(O[h.oi]), sx, sy, boxes, { bold: st.sel === h.oi, size: st.sel === h.oi ? 13 : 12, cands: [[0, 0, "center"], [0, -(h.r * cam.k) - 8, "center"], [0, h.r * cam.k + 8, "center"]] })
-          : label(cut(short(O[h.oi]), 22), sx, sy, boxes, { pill: true, on: h.oi === st.sel, bold: h.oi === st.sel, size: 13, cands: [[0, 0, "center"], [0, -(h.r * cam.k) - 12, "center"], [0, h.r * cam.k + 12, "center"]] });
+          : label(cut(short(O[h.oi]), 22) + (HN[h.oi].n ? `  ${HN[h.oi].n}` : ""), sx, sy, boxes, { pill: true, on: h.oi === st.sel, bold: h.oi === st.sel, size: 13, cands: [[0, -(h.sr || 8) - 14, "center"], [0, (h.sr || 8) + 14, "center"], [(h.sr || 8) + 10, 0, "left"], [-(h.sr || 8) - 10, 0, "right"]] });
         if (ok) shown++;
         ctx.globalAlpha = 1;
+      }
+      // the theme names, quiet and last, only where they still fit: landmarks, not the message
+      if (wide && st.color === "group") for (const fc of famC) {
+        if (st.fam !== null && st.fam !== fc.fi) continue;
+        const [sx, sy] = toS(fc.x, fc.y);
+        ctx.globalAlpha = 1; label(fc.label, sx, sy, boxes, { bold: true, size: 14, color: colors.faint, cands: [[0, 0, "center"], [0, -30, "center"], [0, 30, "center"]] });
       }
       if (opts.onPaint) opts.onPaint(st);
     }
     function hit(sx, sy) {
       for (const an of anchors) { if (an.s > st.step || (!mini && !anchorShown(an))) continue; const [ax, ay] = toS(an.x, an.y); if (Math.hypot(ax - sx, ay - sy) <= 11) return { an }; }
+      if (!mini) {  // a direction's disc wins over the entries under it, except inside the picked direction
+        const zz = cam.k / baseK;
+        let hb = null, hd = Infinity;
+        for (const q of hubs) { if (q.s0 > st.step || q.oi === st.sel) continue; const [qx, qy] = toS(q.x, q.y), d = Math.hypot(qx - sx, qy - sy); if (d <= Math.max(10, (q.sr || 6) + 4) && d < hd) { hd = d; hb = q; } }
+        if (hb) return { h: hb };
+        if (!(st.sel !== null || zz > 2.6)) return null;
+      }
       const [wx, wy] = toW(sx, sy), ks = Math.sqrt(cam.k);
       let best = null, bd = Infinity;
       const cx = Math.floor(wx / GC), cy = Math.floor(wy / GC);
       for (let dx = -1; dx <= 1; dx++) for (let dy = -1; dy <= 1; dy++) for (const p of grid.get(cx + dx + "," + (cy + dy)) || []) {
-        if (alphaOf(p) < 0.2) continue;
+        if (alphaOf(p) < 0.2 || (!mini && p.oi !== st.sel && cam.k / baseK <= 2.6)) continue;
         const [px, py] = toS(p.x, p.y), d = Math.hypot(px - sx, py - sy);
         if (d < Math.max(7, p.r * ks + 3) && d < bd) { bd = d; best = p; }
       }
@@ -2004,7 +2063,8 @@
     function tipFor(h) {
       if (h.an) { const w = h.an.kind === "watch" ? WL[+h.an.key] : null; return `<b>${esc(w ? "观察 " + w.num : "正式信号")}：${esc(cut(w ? wTitle(w) : h.an.title, 60))}</b>${w && wSum(w) ? `<br><span class="tm">${esc(cut(wSum(w), 110))}</span>` : ""}`; }
       if (h.p) { const e = h.p.e; return `<b>${esc(e.date || "")} · ${esc(cut(e.who, 40))}</b><br>${esc(cut(noIt(e.text), 150))}<br><span class="tm">${esc(short(O[h.p.oi]))}${e.depth ? " · " + esc(e.depth) : ""}${e.stances[0] ? " · " + esc(e.stances[0]) : ""}${e.title_only ? " · 只有题名" : ""}</span>`; }
-      const o = O[h.h.oi]; return `<b>${esc(short(o))}</b><br><span class="tm">${o.state ? esc(inText(o.state)) + " · " : ""}${o.outside ? esc(outText(o.outside)) + " · " : ""}时间线 ${o.timeline.length} 条</span>`;
+      const o = O[h.h.oi], hv = mini ? null : heatNow()[h.h.oi];
+      return `<b>${esc(short(o))}</b>${hv ? `<br>${winName(st.win)} ${hv.n} 条${hv.prev !== hv.n ? `（之前 ${st.win} 天 ${hv.prev} 条）` : ""}${hv.last ? `<br><span class="tm">最新：${esc(hv.last.date)} · ${esc(cut(plain(hv.last.who), 30))}</span>` : ""}` : ""}<br><span class="tm">${o.state ? esc(inText(o.state)) + " · " : ""}${o.outside ? esc(outText(o.outside)) + " · " : ""}时间线 ${o.timeline.length} 条</span>`;
     }
     const ptrs = new Map(); let drag = null, moved = false, pinch = null;
     cv.addEventListener("pointerdown", (e) => {
@@ -2050,6 +2110,7 @@
       setStep(i) { st.step = Math.max(0, Math.min(LAST_STEP, i)); draw(); },
       zoom(f) { cam.k = Math.max(0.3, Math.min(8, cam.k * f)); draw(); },
       recolor() { colors = null; draw(); },
+      heat: () => heatNow(),
       destroy() { ro.disconnect(); cancelAnimationFrame(raf); },
     };
   }
