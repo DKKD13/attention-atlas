@@ -1,0 +1,21 @@
+{
+ "slug": "ai-adoption-rate-question-change",
+ "source_sha": "56fada82093621f6",
+ "model": "gemini-4-neon",
+ "model_version": "gemini-4-neon",
+ "backend": "openai",
+ "units": 30,
+ "status": {
+  "polished": 30
+ },
+ "seconds": 170.6,
+ "tokens": {
+  "in": 4979,
+  "out": 3896,
+  "think": 0
+ },
+ "chars_before": 6369,
+ "chars_after": 6402,
+ "fallbacks": {},
+ "polished_at": "2026-12-20T08:30:38+0800"
+}
