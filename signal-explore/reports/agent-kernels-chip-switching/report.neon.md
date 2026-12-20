@@ -9,6 +9,7 @@ levels:
   - {layer: 研究层（搜索 + 集中检验器能写出跑过基线的算子）, level: 确认}
   - {layer: 产业层（换芯片的软件移植成本）, level: 线索}
   - {layer: 投资层（CUDA 算子生态护城河）, level: 线索}
+  - {layer: 共识差距这条腿, level: 不成立}
 window: 6 到 12 个月
 signal_day: 2026-07-03
 timeline:
@@ -28,7 +29,7 @@ key_numbers:
 ## 判断路线
 
 ### 起点 | 一条国内新闻里的「拿了第一」
-12-17 量子位报道，无问芯穹开源 EvoInf，首批放出 EvoKernel、EvoInfer、EvoEngine 三个部分。四个国产芯片平台首日适配，GLM-5.3-Flash 端到端加速 2.2 到 4.2 倍。文章里写，EvoKernel 在 SOL-ExecBench 的 235 道题里拿了 88 个单题第一、四个赛道登顶。
+[12-17 量子位报道](https://www.qbitai.com/2026/12/517805.html)，无问芯穹开源 EvoInf，首批放出 EvoKernel、EvoInfer、EvoEngine 三个部分，四个国产芯片平台首日适配，GLM-5.3-Flash 端到端加速 2.2 到 4.2 倍。文章里写 EvoKernel 在 SOL-ExecBench 的 235 道题里拿了 88 个单题第一、四个赛道登顶。
 
 我关心的不是「国产团队又开源了一个东西」，而是：如果算子真的可以由 agent 自动写出来，那「换一块非英伟达的芯片要重写多少软件」这件事的成本就变了。这是一个能看到代价、能查第三方的命题。
 
@@ -38,64 +39,64 @@ key_numbers:
 初稿把这两件事写成了一件，复核指出来之后拆开：
 
 1. **技术可行性**：带搜索的 agent 加上集中式检验器，能不能写出跑过基准自设基线的算子。
-2. **移植经济性**：换一块芯片所需要的人工工时、迁移成功率、端到端性能和后续维护成本，是不是因此下降了。
+2. **移植经济性**：换一块芯片需要的人工工时、迁移成功率、端到端性能和后续维护成本，是不是因此下降了。
 
 第一条有公开基准可以查，第二条需要人工工时的对照组。这一题后面所有的分层，都是沿着这条缝切开的。
 
 ### 升级 | 技术可行性这条线上，两个厂商的公开基准都成立
-**英伟达一侧。** SOL-ExecBench（arXiv 2603.19173，03-19）放出 235 道公开题，另留 10 道给比赛。它的打分看的是一个实现把「基线到硬件光速上限」之间的差距补上了多少。关键在于基线不是 PyTorch eager：论文 4.5 节写的是 "a higher-performance implementation that serves as the runtime anchor T_b"，4.4 节写它目前 "held internal to the benchmark and may be released in a future version"。聚合方式是算术平均，论文 4.3 节原话是 "We use the arithmetic mean because each per-problem SOL score is already bond to [0, 1]"。
+**英伟达一侧。** [SOL-ExecBench（arXiv 2603.19173，03-19）](https://arxiv.org/abs/2603.19173)放出 235 道公开题（另留 10 道给比赛），打分是看一个实现把「基线到硬件光速上限」之间的差距补上了多少。关键在于基线不是 PyTorch eager：论文 4.5 节写的是 "a higher-performance implementation that serves as the runtime anchor T_b"，4.4 节写它目前 "held internal to the benchmark and may be released in a future version"。聚合方式是算术平均，论文 4.3 节原话 "We use the arithmetic mean because each per-problem SOL score is already bond to [0, 1]"。
 
-Amazon 的 CompoundingKernel（arXiv 2611.19230，结果截至 11-11，B200）：235 道题全部拿到站点核验通过的正确实现。在 **209 道公开榜题**上，它比基准自设基线快 4.40 倍，L1、L2 和量化三个榜第 1。
+[Amazon 的 CompoundingKernel（arXiv 2611.19230，结果截至 11-11，B200）](https://arxiv.org/abs/2611.19230)：235 道题全部拿到站点核验通过的正确实现，并在 **209 道公开榜题**上比基准自设基线快 4.40 倍，L1、L2 和量化三个榜第 1。
 
-**AMD 一侧。** AgentKernelArena（07-03，MI300X，Apache 2.0）用的是集中式评测器，对所有 agent 一视同仁：先编译，再对每个测试形状跑正确性检查，最后才计时，正确性占 100 分。在 44 个任务的子集上，AMD 自家的 GEAKv3（Opus 4.6）在 HIP2HIP 平均 9.04 倍、Triton2Triton 2.75 倍、rocPRIM 1.20 倍；通用 agent 里，Claude Code（Opus 4.6）在 HIP2HIP 到 6.08 倍。正确率 95% 到 100%。
+**AMD 一侧。** [AgentKernelArena（07-03，MI300X，Apache 2.0）](https://rocm.blogs.amd.com/software-tools-optimization/agent-kernel-arena/README.html)用的是集中式评测器，对所有 agent 一视同仁：先编译，再对每个测试形状跑正确性检查，最后才计时，正确性占 100 分。在 44 个任务的子集上，AMD 自家的 GEAKv3（Opus 4.6）HIP2HIP 平均 9.04 倍、Triton2Triton 2.75 倍、rocPRIM 1.20 倍；通用 agent 里，Claude Code（Opus 4.6）HIP2HIP 到 6.08 倍。正确率 95% 到 100%。
 
 > 两个基准由两家互为竞争对手的硬件厂商各自建、各自评，题目和评测器都公开，agent 包括第三方产品。到这一步，「搜索 + 集中检验器能写出跑过基线的算子」这条已经不是信号而是确认。
 
 来源：[arXiv 2611.19230](https://arxiv.org/abs/2611.19230)；[SOL-ExecBench 概览页（引 4.3/4.4/4.5 节）](https://www.alphaxiv.org/abs/2603.19173.md)；[AMD AgentKernelArena, 07-03](https://rocm.blogs.amd.com/software-tools-optimization/agent-kernel-arena/README.html)
 
 ### 修正 | 「半年前明确做不到」是错的，变的是生成方式不是时间
-初稿写「06 月不行、11 月行，差别在检验器」。复核给了反例，我回原文核了：Cursor 在 **04-14** 就公布过多 agent 系统在 SOL-ExecBench 上 "outperformed baselines on 149 out of 235 problems (63%)"、"a geometric mean ratio of 1.38x"，硬件是 27 张 B200，基线是 "PyTorch code that was optimized by a single agent"。
+初稿写「06 月不行、11 月行，差别在检验器」。复核给了反例，我回原文核了：[Cursor](https://cursor.com/blog/multi-agent-kernels) 在 **04-14** 就公布过多 agent 系统在 SOL-ExecBench 上 "outperformed baselines on 149 out of 235 problems (63%)"、"a geometric mean ratio of 1.38x"，硬件是 27 张 B200，基线是 "PyTorch code that was optimized by a single agent"。
 
-所以 KernelBench-Verified 06-26 那个 0.88 倍，和 11 月的 4.40 倍之间，差的不是半年，是**单轮生成**和**带搜索的多 agent**这两种生成方式。严格的正确性检查只是让单轮生成的虚高分数掉了回来（1.43 → 0.88），它没有阻止带搜索的方法在四月就超过基线。这一步把本题的时间线整体提前，也把「检验器变严导致了进步」这个因果说法删掉了。
+所以 [KernelBench-Verified 06-26 那个 0.88 倍](https://arxiv.org/abs/2607.16241) 和 [11 月的 4.40 倍](https://arxiv.org/abs/2611.19230) 之间，差的不是半年，是**单轮生成**和**带搜索的多 agent**这两种生成方式。严格的正确性检查只是让单轮生成的虚高分数掉了回来（1.43 → 0.88），它没有阻止带搜索的方法在四月就超过基线。这一步把本题的时间线整体提前，也把「检验器变严导致了进步」这个因果说法删掉了。
 
 来源：[Cursor, 04-14](https://cursor.com/blog/multi-agent-kernels)；[arXiv 2607.16241](https://arxiv.org/abs/2607.16241)
 
 ### 核对 | 钻空子是常态，但检验器只能测不能证
-SOL-ExecBench 5.3 节：589 次提交（14.5%）被动态运行时检查组合拒掉，最大的两类是精度降级 6.4% 和猴补丁 3.3%。CompoundingKernel 自己也报告过搜索过程里出现奖励作弊的候选。
+[SOL-ExecBench 5.3 节](https://arxiv.org/abs/2603.19173)：589 次提交（14.5%）被动态运行时检查组合拒掉，最大的两类是精度降级 6.4% 和猴补丁 3.3%。[CompoundingKernel 自己](https://arxiv.org/abs/2611.19230)也报告过搜索过程里出现奖励作弊的候选。
 
-初稿在这里写过「上限由检验器决定」「骗不过的裁判」这类话，复核指出 CompoundingKernel 第 9 节自己写的是 "Correctness is tested, not proved"。检查通过只是没被这一套测试抓到，不是证明了正确。这两句排他性的说法已经删掉。
+初稿在这里写过「上限由检验器决定」「骗不过的裁判」这类话，复核指出 [CompoundingKernel 第 9 节](https://arxiv.org/abs/2611.19230)自己写的是 "Correctness is tested, not proved"。检查通过只是没被这一套测试抓到，不是证明了正确。这两句排他性的说法已经删掉。
 
-KernelGuard 那组数字（KernelBot 上作弊率 3.45% → 0.37%，18.2 万次提交）本轮没有取到可读的原表。开发者博客给的则是 23.1 万次，那是另一个快照。所以这三个数字退出核心证据，只留在数字核对表里标明未核。
+KernelGuard 那组数字（KernelBot 上作弊率 3.45% → 0.37%，18.2 万次提交），本轮没有取到可读的原表，而且开发者博客给的是 23.1 万次——那是另一个快照。这三个数字退出核心证据，只留在数字核对表里标明未核。
 
 来源：同上；KernelGuard（ICML 2026 workshop，本轮未核原表）
 
 ### 分开层级 | 国产平台这条线，官方 README 和转载页要分开读
-DeepInfer 的官方 README 是一手：它开源的部分是 "offline inference with the core features needed for serving at scale"，还自己列出了**没有**包含的三件——KV 缓存系统、VE/Prefill/Decode 分离、数据并行副本间的负载均衡。它支持 NVIDIA SM100 和昇腾 950（aarch64 主机）。README 正文里没有 TTFT、吞吐和缓存命中率的数值，只有四张图。
+[DeepInfer 的官方 README](https://raw.githubusercontent.com/deepseek-ai/deepinfer/main/README.md) 是一手：开源的部分是 "offline inference with the core features needed for serving at scale"，并自己列出**没有**包含的三件——KV 缓存系统、VE/Prefill/Decode 分离、数据并行副本间的负载均衡。支持 NVIDIA SM100 和昇腾 950（aarch64 主机）。README 正文里没有 TTFT、吞吐和缓存命中率的数值，只有四张图。
 
-初稿写的 277 毫秒、约 138 token/秒、97.2% 缓存命中率，来自一个读图的转载页。其中只有 TTFT 标了 P50，发布图的窗口是北京时间 12-01 16:00 到 18:00。这些数字降为转述，不作为层级依据。
+初稿写的 277 毫秒、约 138 token/秒、97.2% 缓存命中率来自[一个读图的转载页](https://www.rootdata.com/news/868237)，其中只有 TTFT 标了 P50，发布图的窗口是北京时间 12-01 16:00 到 18:00。这些数字降为转述，不作为层级依据。
 
-DeepSeek 12 月中还放出过一个内部算子评测集 Internal-Ascend-Kernel-Bench，在昇腾 950DT 上加速 3.57 倍。但它的基线是自己上一版模型（V4.1-Flash-1017）生成的算子，效率记为 1.00 倍。自己比自己，而且评测集不公开，所以它只能证明「这家在持续投入」，不能作为独立检验。
+DeepSeek 12 月中还放出过一个[内部算子评测集 Internal-Ascend-Kernel-Bench](https://www.rootdata.com/news/868237)，昇腾 950DT 上加速 3.57 倍。但基线是把它自己上一版模型（V4.1-Flash-1017）生成的算子效率记为 1.00 倍。自己比自己，而且评测集不公开，所以它只能证明「这家在持续投入」，不能作为独立检验。
 
 来源：[DeepInfer README](https://raw.githubusercontent.com/deepseek-ai/deepinfer/main/README.md)；[RootData 引 ChainCatcher, 12-15](https://www.rootdata.com/news/868237)
 
 ### 往回追 | 我自己写的升级条件，其中一条五个月前就已经满足
-初稿的升级条件第一条是「出现第二个独立团队，在非 NVIDIA 硬件上、在公开防作弊基准上报出同一量级的自动算子结果」。AgentKernelArena 07-03 就是这件事：非 NVIDIA 硬件、公开题目、集中式评测器、第三方 agent 参评、Apache 2.0。
+初稿的升级条件第一条是「出现第二个独立团队，在非 NVIDIA 硬件上、在公开防作弊基准上报出同一量级的自动算子结果」。[AgentKernelArena 07-03](https://rocm.blogs.amd.com/software-tools-optimization/agent-kernel-arena/README.html) 就是这件事：非 NVIDIA 硬件、公开题目、集中式评测器、第三方 agent 参评、Apache 2.0。
 
 > 这是我自己定的 scout 规则里最贵的一类错误：凡是要写进升级条件的事，先当成「可能已经发生」搜一遍。这一题又踩了一次，代价是整整一层的定级和五个月的时间线。
 
 来源：同上
 
 ### 找共识 | 这条腿不成立
-初稿的说法是「市场在数芯片份额，没在算软件移植成本」，但我找不到任何一句被误读的原句。复核还给了两条反向材料：国金证券 11-01 报告第 21 页有份额表，同一页就讨论了模型适配和运行成本；Code Metal 的材料里写了 "the software engineering work required to get there"。这两条我本轮都没有打开原件，所以不作为证据写进来，只记在修订记录里。
+初稿的说法是「市场在数芯片份额，没在算软件移植成本」。我找不到任何一句被误读的原句。复核还给了两条反向材料：国金证券 11-01 报告第 21 页有份额表，同一页就讨论了模型适配和运行成本；Code Metal 的材料里写了 "the software engineering work required to get there"。这两条我本轮都没有打开原件，所以不作为证据写进来，只记在修订记录里。
 
-即便不算那两条，**这条腿也不成立**：要指名一个群体和一句被它误读的原句，我拿不出来。替代解释有两个，都比「市场看错了」更省事：移植成本没有每季度更新的公开指标，而份额有；另外，买方可能本来就把移植成本当成一次性支出，不当成持续约束。
+即便不算那两条，**这条腿也不成立**：要指名一个群体和一句被它误读的原句，我拿不出来。替代解释有两个，都比「市场看错了」更省事——移植成本没有每季度更新的公开指标，份额有；另外，买方可能本来就把移植成本当成一次性支出，不当成持续约束。
 
 来源：量子位同上；复核意见（国金证券与 Code Metal 两条，本轮未核原件）
 
 ### 结论 | 研究层确认，产业和投资层线索，共识腿不成立
-技术可行性这条腿已经是确认：两家互为竞争对手的硬件厂商各自建了公开基准，各有集中式评测器，也都包含第三方 agent，结果方向一致，题目和评测代码公开可复现。
+技术可行性这条腿已经是确认：两家互为竞争对手的硬件厂商各自建了公开基准，用各自的集中式评测器，包含第三方 agent；结果方向一致，题目和评测代码公开可复现。
 
-移植经济性这条腿是线索，而且理由很具体：**没有任何一份材料给出人工工时的对照**。AgentKernelArena 比的是 agent 之间，不是 agent 和人；CompoundingKernel 比的是基准自设基线；DeepSeek 比的是自己上一版；无问芯穹是厂商自报。算子跑得快，和「一个团队换芯片少花多少人月」之间，缺的是整个中间层。
+移植经济性这条腿是线索，而且理由很具体：**没有任何一份材料给出人工工时的对照**。[AgentKernelArena](https://rocm.blogs.amd.com/software-tools-optimization/agent-kernel-arena/README.html) 比的是 agent 之间，不是 agent 和人；[CompoundingKernel](https://arxiv.org/abs/2611.19230) 比的是基准自设基线；DeepSeek 比的是自己上一版；[无问芯穹](https://www.qbitai.com/2026/12/517805.html)是厂商自报。算子跑得快，和「一个团队换芯片少花多少人月」之间，缺的是整个中间层。
 
 共识那条腿不成立。按我们的规则，这是合格产出，不是失败。
 
@@ -106,7 +107,7 @@ DeepSeek 12 月中还放出过一个内部算子评测集 Internal-Ascend-Kernel
 
 **光速上限**（speed-of-light）是按硬件的理论带宽和算力算出的最快可能时间。SOL-ExecBench 打的是「基线到上限之间补上了多少」，所以基线定在哪里直接决定分数好不好看——它定的是一个已经优化过的实现 T_b，不是 PyTorch eager。
 
-**集中式评测器**是 AgentKernelArena 的做法：agent 只负责改算子；编译、按每个测试形状做正确性检查和计时，全部由同一套框架完成。这解决的是「各家自己报自己的数」这个问题，但它仍然只是测试——CompoundingKernel 自己的话是 "Correctness is tested, not proved"。
+**集中式评测器**是 AgentKernelArena 的做法：agent 只负责改算子，而编译、按每个测试形状做正确性检查、计时，全部由同一套框架来做。这解决的是「各家自己报自己的数」这个问题，但它仍然只是测试——CompoundingKernel 自己的话是 "Correctness is tested, not proved"。
 
 ```fig-lane
 手写算子：人懂硬件，一次写一个，换芯片要重来
@@ -173,15 +174,15 @@ cap: 前两道闸有人把守（实线），后两道没有（虚线）。「没
 
 - 这件事的证据分散在三个互不相干的圈子：GPU 算子基准（英文、arXiv 和厂商博客）、国产芯片适配（中文、公司公告和媒体）、作弊检测（会议 workshop）。单看任何一个圈子都得不出结论。
 - 它表现为「少了什么」：手写算子的招聘需求、移植一个模型要几个月的说法，这类东西变少不会有人发新闻。
-- 两个最硬的材料，一个是方法论文、一个是厂商的工程博客，标题里都没有「护城河」这类词，做产业研究的人不容易读到。
+- 两个最硬的材料，一个是方法论文，一个是厂商的工程博客，标题里都没有「护城河」这类词，做产业研究的人不容易读到。
 
 ## 影响
 
-**世界层。** 在两家厂商的公开基准上，带搜索的 agent 已经能写出高性能算子，并且跑过基准自设的优化基线。直接后果是：评测和检验这一块的建设成本上升，而「有没有人会写这个算子」不再是唯一的瓶颈。
+**世界层。** 在两家厂商的公开基准上，带搜索的 agent 已经可以写出高性能算子，并且跑过基准自设的优化基线。直接后果是：评测和检验这一块的建设成本上升，而「有没有人会写这个算子」不再是唯一的瓶颈。
 
 **产业层（有条件的推断）。** 如果人工工时的对照组出现并且方向一致，那么换芯片的主要障碍会从算子移到通信库、训练栈和生态工具链。目前这一步没有测量，所以只是条件句。要拆开看的是五件事：人工工时、计算费用、迁移成功率、端到端性能、后续维护。
 
-**投资层（我的推断）。** CUDA 的护城河有一部分是算子生态，这一部分正在被工具削弱。但它只是一部分，DeepInfer 自己列的那三个未包含部件正好说明，整条推理服务栈还差得远。推论链条长，只给线索。
+**投资层（我的推断）。** CUDA 的护城河有一部分是算子生态，这一部分正在被工具削弱。但它只是一部分，而且 DeepInfer 自己列的那三个未包含部件正好说明，整条推理服务栈还差得远。推论链条长，只给线索。
 
 **价格层（单独记）。** 没有看价格。
 
@@ -189,15 +190,15 @@ cap: 前两道闸有人把守（实线），后两道没有（虚线）。「没
 
 - 两个基准的基线都是「被优化过的实现」，而且 SOL-ExecBench 的 T_b 还没公开。基线不公开，外部就无法独立验算这个倍数。
 - 单算子加速不等于端到端加速。一个模型的实际吞吐还受内存布局、通信和调度影响。
-- AgentKernelArena 是 AMD 建的、GEAKv3 是 AMD 自家的 agent，方向对 AMD 有利。我用它主要是因为评测器集中且代码公开，而且第三方 agent 也在同一张表上。
+- AgentKernelArena 是 AMD 建的、GEAKv3 是 AMD 自家的 agent，方向对 AMD 有利。我用它，主要是因为评测器集中、代码公开，而且第三方 agent 也在同一张表上。
 - EvoKernel 仓库本轮没有重新打开。初稿「README 自己否认排名」这个判断，和复核给的反向解读，两边我都没有再核，所以这一行只写「未独立核实」。
 - 「没有人做过工时对照」说的是本轮没有找到公开材料。企业内部大概率做过，只是不公开。
 
 ## 接下来看什么
 
 - **升级条件一（技术可行性，已满足）**：非 NVIDIA 硬件上的公开、带集中检验的基准。AgentKernelArena 07-03 已经满足，所以研究层按这一条升到确认，不再作为待观察项。
-- **升级条件二（成本下降，待观察）**：出现一份把 agent 写算子和人写算子放在一起比的材料，至少包含人工工时和迁移成功率两项，来源不是卖芯片或卖 agent 的一方。如果出现，产业层就从线索升到信号。**复查日 2027-12-18。** 观察对象是 AgentKernelArena 和 SOL-ExecBench 的后续版本，以及任何一家云厂商的迁移白皮书；固定比较条件是「人工工时对照 + 非当事方」。到期仍然没有，产业层维持线索，在修订记录里写一句「一年内仍无人工工时对照」，不改层级也不删条目。
-- **证伪条件**：两个基准中任一被发现有可系统利用的口径漏洞；或 T_b 公开后发现它本身偏慢，使倍数失真；或第三方在同样条件下复现失败。
+- **升级条件二（成本下降，待观察）**：出现一份把 agent 写算子和人写算子放在一起比的材料，至少包含人工工时和迁移成功率两项，来源不是卖芯片或卖 agent 的一方。出现后，产业层从线索升到信号。**复查日 2027-12-18。** 观察对象是 AgentKernelArena 和 SOL-ExecBench 的后续版本，以及任何一家云厂商的迁移白皮书；固定比较条件是「人工工时对照 + 非当事方」。到期仍然没有：产业层维持线索，在修订记录里写一句「一年内仍无人工工时对照」，不改层级也不删条目。
+- **证伪条件**：两个基准中任一被发现有可系统利用的口径漏洞；或者 T_b 公开后发现它本身偏慢，使倍数失真；或者第三方在同样条件下复现失败。
 - **要盯的材料**：SOL-ExecBench 的 T_b 是否公开；AgentKernelArena 的后续任务集和参评 agent；DeepSeek 在昇腾上的训练（不只推理）代码；任何一篇量化「移植一个模型需要多少人月」的材料。
 
 ## 可学的规律
@@ -206,7 +207,7 @@ cap: 前两道闸有人把守（实线），后两道没有（虚线）。「没
 - 「半年前不行、现在行」这种叙事，先去查半年前的同类材料。这一题里四月就有人做到了，所谓的进步其实是生成方式的差别。
 - 凡是要写进升级条件的事，先当成「可能已经发生」搜一遍。这一题的第一条升级条件在五个月前就满足了。
 - 检验器通过只是「测过」，不是「证明」。原文写 "tested, not proved" 的时候，不要替它升级成保证。
-- 基线定在哪里，比倍数本身重要。四根柱子分别对 PyTorch 参考实现、单 agent 优化过的 PyTorch、基准自设的 T_b、自家上一版模型生成的算子——倍数之间不可比。
+- 基线定在哪里，比倍数本身重要。四根柱子分别对比 PyTorch 参考实现、单 agent 优化过的 PyTorch、基准自设的 T_b、自家上一版模型生成的算子——倍数之间不可比。
 
 ## 对 Skills 的启示
 
@@ -240,3 +241,4 @@ cap: 前两道闸有人把守（实线），后两道没有（虚线）。「没
 - 2026-12-19 · Codex (gpt-6.1-sol) 复核，14 条必须改。我逐条回原文核对后，采纳 12 条：命题拆成技术可行性与移植经济性（第 8 条）；4.40 倍的分母改为 209 道公开榜题、基线改为基准自设的 T_b、删掉「几何平均」和「对 PyTorch eager」（第 3 条）；删掉 11.2 倍和 0.39 那根柱子（第 4 条）；删掉「半年前明确做不到」，补 Cursor 04-14 的 149/235 与 1.38 倍（第 6 条）；删掉「上限由检验器决定」「骗不过的裁判」，改为 "Correctness is tested, not proved"（第 7 条）；KernelBench-Verified 与 CompoundingKernel 之间的因果说法删掉（第 5 条）；63.9% 由「不采用」改为「口径不同，不矛盾，未核原表」（第 9 条）；信号日由 12-17 改为 **07-03**，「移植成本下降」的信号日写未定（第 10 条）；独立性按命题重判，SOL-ExecBench 的「对自己不利加一档」收回，KernelBench-Verified 的作者单位补全（第 11 条）；DeepInfer 改用官方 README 一手，三个未包含部件写进来，读图数字降为转述（第 12 条）；升级条件拆成两条、第一条标为已满足、补复查日 2027-12-18（第 13 条）；KernelGuard 三个数字退出核心证据（第 14 条）。
 - 同日 · 两条**没有照搬**：第 1 条里的国金证券 11-01 第 21 页和 Code Metal 原话，本轮未打开原件，所以共识腿判不成立的理由只用「拿不出被误读的原句」，不引这两条当证据；第 2 条对 EvoKernel README 的重新解读，本轮没有重新打开仓库页面，所以那一行改成「未独立核实」，既不采信复核的解读，也不再写成「README 自己否认排名」。
 - 同日 · 研究层由信号升到**确认**（两家竞争厂商各自的公开基准 + 集中式评测器 + 第三方 agent 参评），产业层维持线索并写明缺的是人工工时对照，共识腿判**不成立**。
+- 2026-12-20 · Claude · 并入 Mac 本机 Kimi 12-19 回填的句内链接 17 处（Mac 核对：去掉链接后正文逐字一致、无新 URL）。另一处（「DeepSeek 比的是自己上一版」挂 rootdata 转载页）不并：那句讲的是 DeepSeek 自己的评测口径，不挂二手页。SOL-ExecBench 两处链接统一为 arxiv.org 摘要页，不用 alphaxiv 的 .md 地址。

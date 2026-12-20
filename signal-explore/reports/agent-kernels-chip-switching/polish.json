@@ -1,6 +1,6 @@
 {
  "slug": "agent-kernels-chip-switching",
- "source_sha": "0517f79d7ecbfd93",
+ "source_sha": "2817f58d5747cbbf",
  "model": "gemini-4-neon",
  "model_version": "gemini-4-neon",
  "backend": "openai",
@@ -8,14 +8,14 @@
  "status": {
   "polished": 34
  },
- "seconds": 122.3,
+ "seconds": 140.6,
  "tokens": {
-  "in": 3875,
-  "out": 3666,
+  "in": 3747,
+  "out": 3203,
   "think": 0
  },
- "chars_before": 5620,
- "chars_after": 5640,
+ "chars_before": 6468,
+ "chars_after": 6481,
  "fallbacks": {},
- "polished_at": "2026-12-20T03:21:34+0800"
+ "polished_at": "2026-12-20T08:24:27+0800"
 }
