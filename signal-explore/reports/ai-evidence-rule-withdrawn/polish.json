@@ -1,0 +1,22 @@
+{
+ "slug": "ai-evidence-rule-withdrawn",
+ "source_sha": "4d5dbccd9049d09c",
+ "model": "gemini-4-neon",
+ "model_version": "gemini-4-neon",
+ "backend": "openai",
+ "units": 25,
+ "status": {
+  "polished": 24,
+  "polished_on_retry": 1
+ },
+ "seconds": 102.4,
+ "tokens": {
+  "in": 4581,
+  "out": 3446,
+  "think": 0
+ },
+ "chars_before": 5632,
+ "chars_after": 5666,
+ "fallbacks": {},
+ "polished_at": "2026-12-20T08:58:03+0800"
+}
