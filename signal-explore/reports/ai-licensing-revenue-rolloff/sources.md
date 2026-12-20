@@ -28,3 +28,15 @@
 - Wiley 一季报（存档 2026-12-18）：只有取整数 14 / 29 / 16 / 4 / 8 / 5，未见 13.7 / 28.9 等精确值；该页无「recurring」字样。
 - Informa 半年报（存档 2026-12-18）：「Informa delivered 5.1% underlying revenue growth (6.8% growth excluding non-recurring data contracts) in the first half.」（集团）；T&F「First half underlying revenue growth of 5.4% (excluding non-recurring data contracts) was ahead of plan.」，分部表 Underlying revenue growth/(decline) 为 (4.4)%。**初稿把 5.1%/6.8% 挂在 T&F 名下，错。**
 - 复核核到、我未自开：4,910 万与 1,940 万的一手来源；分部精确金额；经常性 AI 金额最晚 2025-09-04 电话会已公开。
+
+## 第二轮终审（2026-12-20，Kimi 复核 5 条必改 + 2 条建议 + 1 条待核，改后发布）
+
+复核者 Kimi 在 Mac 上逐条写明本轮是否自己打开原件。以下 Mac 本机文件**由复核打开、我未自开**，路径均在 Mac 的 reviews/evidence/ai-licensing-revenue-rolloff-20261220/ 下；复核文件 sha256 62427eae…。
+
+- web4-readable.txt：Wiley FY2026 10-K Item 7 → Revenue（印刷 p.29）原句 “The AI license revenue ... includes $19.4 million of revenue related to content which Wiley has licensed from other publishers.” → 1,940 万是**收入**构成，不是「需付版税部分」；版税是同页 Cost of Sales 的成本项。同一文件第 39 行起：FY2027 Q1 10-Q 精确值 13.7／28.9，当季 Research Publishing 10.1＋Solutions 3.6，上年 Publishing 0.1＋Solutions 15.7＋Learning Academic 7.8＋Professional 5.3＝28.9。
+- web7-readable.txt：FY2027 Q2 10-Q Item 2 → Revenue 直接使用 “AI license revenue”，给 25.9／6.0，半年约 39.6／34.9（约 +13.5%）。取整相加 14＋26＝40 只证明**数值相容**，不证明两种名称各期同口径。
+- web9-readable.txt：10-K Note 3（印刷 p.66、p.68）。Research 的 AI 许可 “at a point in time or a combination of point in time and over time”；Learning Academic AI 训练许可 “at a point in time” → 机制段改为分部写确认方式，删去「签在哪季进哪季」。
+- talika.txt（Talika 页 “The ceiling, shown so it can be checked” 段）：194.95 百万＝七个入选宽科目之和，四家 “add nothing” 是缺科目、不是零 → 不是十一家或全行业的上界。
+- wiley-q1-2026-call.txt：2025-09-04 电话会 p.5 原句 “early-stage recurring revenue totaling $1 million in fiscal '25.” → 改为直接引 p.5，不再写「以复核所说为准」，也不称最早。
+- 待核：12-08 电话会的历年原句与全年 AI 收入 6,000 万。Nasdaq 全文对复核返回 403，Mac 只存了经常性收入段；幻灯片（wiley-q1-2027-8k-p22.png）可核 23／40／49 但不能替代该引句。正文已把 6,000 万标为待核，不据此下判断。
+- 建议二采纳：「第二家上市公司单列」（检验披露扩散）与「全行业总额」（需固定样本、期间、纳入规则）拆成两个等待目标。
