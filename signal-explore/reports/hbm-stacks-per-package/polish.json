@@ -1,0 +1,22 @@
+{
+ "slug": "hbm-stacks-per-package",
+ "source_sha": "bc29f4b06960a29a",
+ "model": "gemini-4-neon",
+ "model_version": "gemini-4-neon",
+ "backend": "openai",
+ "units": 44,
+ "status": {
+  "polished": 43,
+  "polished_on_retry": 1
+ },
+ "seconds": 210.5,
+ "tokens": {
+  "in": 6909,
+  "out": 5268,
+  "think": 0
+ },
+ "chars_before": 7193,
+ "chars_after": 7216,
+ "fallbacks": {},
+ "polished_at": "2026-12-20T10:02:46+0800"
+}
