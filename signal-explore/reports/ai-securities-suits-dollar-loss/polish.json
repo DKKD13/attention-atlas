@@ -1,0 +1,21 @@
+{
+ "slug": "ai-securities-suits-dollar-loss",
+ "source_sha": "d4e503a30a6e14dd",
+ "model": "gemini-4-neon",
+ "model_version": "gemini-4-neon",
+ "backend": "openai",
+ "units": 26,
+ "status": {
+  "polished": 26
+ },
+ "seconds": 82.0,
+ "tokens": {
+  "in": 3313,
+  "out": 2774,
+  "think": 0
+ },
+ "chars_before": 4293,
+ "chars_after": 4307,
+ "fallbacks": {},
+ "polished_at": "2026-12-20T09:17:25+0800"
+}
