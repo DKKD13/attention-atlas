@@ -1,0 +1,21 @@
+{
+ "slug": "provenance-labels-survival",
+ "source_sha": "f349af3d71985496",
+ "model": "gemini-4-neon",
+ "model_version": "gemini-4-neon",
+ "backend": "openai",
+ "units": 23,
+ "status": {
+  "polished": 23
+ },
+ "seconds": 106.3,
+ "tokens": {
+  "in": 3168,
+  "out": 2628,
+  "think": 0
+ },
+ "chars_before": 5163,
+ "chars_after": 5170,
+ "fallbacks": {},
+ "polished_at": "2026-12-20T10:24:23+0800"
+}
