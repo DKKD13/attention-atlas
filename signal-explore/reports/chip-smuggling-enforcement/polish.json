@@ -1,0 +1,21 @@
+{
+ "slug": "chip-smuggling-enforcement",
+ "source_sha": "2e234e6218b56ca8",
+ "model": "gemini-4-neon",
+ "model_version": "gemini-4-neon",
+ "backend": "openai",
+ "units": 28,
+ "status": {
+  "polished": 28
+ },
+ "seconds": 125.9,
+ "tokens": {
+  "in": 3551,
+  "out": 3003,
+  "think": 0
+ },
+ "chars_before": 4934,
+ "chars_after": 4938,
+ "fallbacks": {},
+ "polished_at": "2026-12-20T09:28:34+0800"
+}
