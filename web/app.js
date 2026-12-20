@@ -930,6 +930,10 @@
         if (hubPinned !== mine) return;
         const hp = it.person_id ? HUB.personBy.get(normName(it.person_id)) : null;
         mine.it = Object.assign({ person_name_zh: hp ? hp.name_zh : "" }, it); hubFull.set(uid, it); hubPaint("pin");
+        // beside the text: the same person's latest and the same topic's latest, asked for once the item is known
+        const topic = ((it.labels || {}).topics || [])[0], ask = (params, key) => hubGet("items", Object.assign({ limit: 6, snippet: 120 }, params)).then((d) => { if (hubPinned !== mine) return; mine[key] = (d.items || []).filter((x) => x.uid !== uid).slice(0, 5); hubPaint("pin"); }, () => {});
+        if (it.person_id) ask({ person: it.person_id }, "byWho"); else if (it.source_id) ask({ source: it.source_id }, "byWho");
+        if (topic) { mine.topic = topic; ask({ topic }, "byTopic"); }
       }, (e) => { if (hubPinned === mine) { mine.err = e && e.status === 404 ? "gone" : "down"; hubPaint("pin"); } });
     }
     return hubPinned;
@@ -982,6 +986,7 @@
     const where = m.channel_labels[it.channel] || it.channel;
     // one line under the title, always in the same order: where it was published, what kind of thing it is, then how the source is ranked
     const tags = it.person_id ? [where, it.source_name] : [where, it.role, it.tier ? it.tier + " 级" : ""];
+    const reading = !!(st && st.pin === it.uid);  // this row is the one open in the reading view
     const kline = `<div class="it-k"><span class="k">${esc(kindName(it.kind))}</span><time datetime="${esc(it.published_at || "")}">${esc(hubTime(it.published_at))}</time></div>`;
     const url = safeUrl(it.url), text = String(it.text || ""), long = it.truncated || (it.length || text.length) > 400;
     const lead = it.title && text && text !== it.title ? text.replace(/\s+/g, " ") : "";  // a titled item: the start of its text under the title
@@ -990,11 +995,10 @@
     const sameAsPar = !!parT && parT.trim() === text.trim();
     const parWord = it.kind === "quote" ? "引用" : it.kind === "repost" ? "转发" : "回复";
     const par = parT ? `<p class="it-par${sameAsPar ? "" : " clamp"}">${parWord}${it.parent.author ? " @" + esc(it.parent.author) : ""}${sameAsPar ? "" : `：${hl(cut(parT, 280), words)}`}</p>` : "";
-    const body = full ? `<div class="it-x full">${hubText(full.text, words)}</div>`
+    const body = full ? `${reading ? hubDigest(full) : ""}<div class="it-x full">${reading ? hubKeyed(hubText(full.text, words), full) : hubText(full.text, words)}</div>`
       : it.title ? (lead ? `<p class="it-x pre clamp">${hl(cut(lead, 200), words)}</p>` : "")
         : `<div class="it-x${long ? " clip" : ""}">${hubText(text, words)}</div>`;
     const runs = it.agent_runs || [], cites = (it.agent_cites || []).map(citeLink).filter(Boolean);
-    const reading = !!(st && st.pin === it.uid);  // this row is the one open in the reading view
     const meta = [url ? `<span class="act"><a href="${esc(url)}" target="_blank" rel="noopener noreferrer">原文</a></span>` : "",
       !reading && !it.title ? `<span class="act"><a href="${pinHref(it.uid)}">单独打开</a></span>` : "",
       it.title && it.length ? `<span class="num">${fmt(it.length)} 字</span>` : "",
@@ -1008,6 +1012,20 @@
     return `<li class="it${it.title ? " has-t" : ""}" data-uid="${esc(it.uid)}">${kline}${it.title ? (reading ? `<h3 class="it-t">${hl(it.title, words)}</h3>` : `<a class="it-t" href="${pinHref(it.uid)}">${hl(it.title, words)}</a>`) : ""}
       ${top}${par}${body}${hubLabels(it, !!full, st)}<div class="it-m">${meta.filter(Boolean).sort((a, b) => a.startsWith('<span class="act"') - b.startsWith('<span class="act"')).join("")}</div></li>`;
   }
+  // the reading view. What a model wrote about the item (a summary, points, sentences worth marking, related items)
+  // is shown when the store has it; the keys are the store's, and an item without them simply reads as its text.
+  const hubWritten = (it) => { const L = it.labels || {}, pick = (k) => it[k] || L[k]; return { summary: str(pick("summary")) || str(L.note), points: (pick("points") || []).map((x) => str(x && x.text ? x.text : x)).filter(Boolean), marks: (pick("highlights") || []).map((x) => (x && x.text ? x : { text: x })).filter((x) => str(x.text)), related: (pick("related") || []).filter((x) => x && x.uid), by: str(L.by) }; };
+  function hubDigest(it) {
+    const w = hubWritten(it);
+    if (!w.summary && !w.points.length) return "";
+    return `<section class="rdr-sum" aria-label="摘要"><h4 class="rdr-h">摘要</h4>${w.summary ? `<p>${esc(w.summary)}</p>` : ""}${w.points.length ? `<ul class="pts">${w.points.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}<p class="note">摘要和重点是模型写的${w.by ? "（" + esc(w.by) + "）" : ""}，以正文为准。</p></section>`;
+  }
+  // mark the sentences the store picked out, where they can be found word for word in the text as drawn
+  function hubKeyed(html, it) {
+    for (const m of hubWritten(it).marks) { const t = esc(String(m.text).trim()); if (t.length < 6) continue; const i = html.indexOf(t); if (i >= 0) html = html.slice(0, i) + `<mark class="key"${m.why ? tipAttr(m.why) : ""}>${t}</mark>` + html.slice(i + t.length); }
+    return html;
+  }
+  const relRow = (x, why) => `<li><a href="${pinHref(x.uid)}"><span class="rel-t">${esc(cut(String(x.title || x.text || x.uid).replace(/\s+/g, " "), 64))}</span><span class="rel-m">${esc([x.person_name || x.source_name, hubTime(x.published_at).slice(0, 10)].filter(Boolean).join(" · "))}${why ? " · " + esc(why) : ""}</span></a></li>`;
   // beside the text in the reading view: what the store knows about this item, and questions to put to the agent
   const ASK_PRESETS = ["这一条的要点是什么？", "这里面哪些说法有一手依据，哪些只是转述？", "资料库里还有谁讲过同一件事？"];
   function hubAside(it) {
@@ -1017,10 +1035,13 @@
       (L.topics || []).length ? ["话题", L.topics.map((t) => esc(t)).join("、")] : null,
       it.length ? ["篇幅", `<span class="num">${fmt(it.length)} 字</span>`] : null,
       ["研究 agent", runs.length ? `在 ${runs.length} 次运行里读过${cites.length ? "，用在 " + cites.slice(0, 3).join("、") : ""}` : "没读过"]].filter((x) => x && x[1]);
+    const P0 = hubPinned && hubPinned.uid === it.uid ? hubPinned : {}, src = safeUrl(it.url), rel = hubWritten(it).related;
     const ask = DSH_AGENT ? `<section class="rdr-sec"><h4 class="rdr-h">就这一条提问</h4><ul class="rdr-ask">${ASK_PRESETS.map((q) => `<li><button type="button" data-act="ask-dsh" data-fk="ask:${esc(it.uid)}" data-q="${esc(q)}">${esc(q)}</button></li>`).join("")}</ul><p class="note">点一个问题，它会连同这一条放进对话的输入框，你可以改了再发。</p></section>` : "";
-    return `<aside class="rdr-side" aria-label="这一条的要点">
-      ${L.note ? `<section class="rdr-sec"><h4 class="rdr-h">要点</h4><p>${esc(L.note)}</p></section>` : ""}
-      <section class="rdr-sec"><h4 class="rdr-h">这一条</h4><dl class="kv">${facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl></section>${ask}</aside>`;
+    return `<aside class="rdr-side" aria-label="这一条的归类和相关材料">
+      <section class="rdr-sec"><h4 class="rdr-h">这一条</h4><dl class="kv">${facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl>${src ? `<a class="btn pill-btn rdr-src" href="${esc(src)}" target="_blank" rel="noopener noreferrer">打开原始链接 ↗</a>` : ""}</section>
+      ${rel.length ? `<section class="rdr-sec"><h4 class="rdr-h">相关材料</h4><ul class="rel">${rel.map((x) => relRow(x.it || x, x.why)).join("")}</ul></section>` : ""}
+      ${P0.byWho && P0.byWho.length ? `<section class="rdr-sec"><h4 class="rdr-h">${esc(it.person_name || it.source_name || "同一来源")}最近的</h4><ul class="rel">${P0.byWho.map((x) => relRow(x)).join("")}</ul></section>` : ""}
+      ${P0.byTopic && P0.byTopic.length ? `<section class="rdr-sec"><h4 class="rdr-h">同话题：${esc(P0.topic)}</h4><ul class="rel">${P0.byTopic.map((x) => relRow(x)).join("")}</ul></section>` : ""}${ask}</aside>`;
   }
   // 知识归类 under a row: what kind of content it is, and its topics. Three things are left off:
   // the middle step of 信息量 ("有具体信息"), which is the common case and says nothing a reader can act on;

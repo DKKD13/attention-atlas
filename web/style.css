@@ -1095,3 +1095,20 @@ a.pv-b[aria-current="true"] .pv-n span { color: var(--on-brand); }
 .ask { box-shadow: 0 0 0 1px var(--rule-firm); }
 .ask:focus-within { box-shadow: 0 0 0 2px var(--brand); }
 .ask:has(textarea:placeholder-shown) .ask-go { background: var(--paper-well); color: var(--faint); }
+
+/* the reading view: one measure for every kind of material, a digest above the text, what it connects to beside it */
+.pin .it-x.full { max-width: 70ch; }
+.pin .it-x.full p + p { margin-top: 1em; }
+.rdr-sum { max-width: 70ch; margin: 20px 0 4px; padding: 18px 22px; border-radius: 12px; background: var(--brand-soft); }
+.rdr-sum p { line-height: 1.75; }
+.rdr-sum .pts { margin-top: 10px; }
+.rdr-sum .note { margin-top: 10px; font-size: 13px; color: var(--graphite); }
+mark.key { padding: 2px 0; background: linear-gradient(transparent 55%, var(--hit) 55%); color: inherit; }
+.rdr-side { gap: 28px; }
+.rdr-src { margin-top: 14px; width: 100%; justify-content: center; }
+.rel { list-style: none; display: grid; gap: 2px; margin: 0 -10px; }
+.rel a { display: flex; flex-direction: column; gap: 2px; padding: 8px 10px; border-radius: 8px; color: inherit; text-decoration: none; }
+.rel a:hover { background: var(--paper-well); }
+.rel-t { font-size: 14px; font-weight: 600; line-height: 1.45; color: var(--ink); }
+.rel-m { font-size: 12px; color: var(--graphite); }
+.rel-t { font-weight: 500; }
