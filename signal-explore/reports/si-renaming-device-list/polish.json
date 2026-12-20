@@ -1,0 +1,22 @@
+{
+ "slug": "si-renaming-device-list",
+ "source_sha": "2f07a8aca440f2c8",
+ "model": "gemini-4-neon",
+ "model_version": "gemini-4-neon",
+ "backend": "openai",
+ "units": 38,
+ "status": {
+  "polished": 37,
+  "polished_on_retry": 1
+ },
+ "seconds": 185.2,
+ "tokens": {
+  "in": 5885,
+  "out": 4157,
+  "think": 0
+ },
+ "chars_before": 7305,
+ "chars_after": 7321,
+ "fallbacks": {},
+ "polished_at": "2026-12-20T10:37:37+0800"
+}
