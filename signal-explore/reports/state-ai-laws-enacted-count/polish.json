@@ -1,0 +1,21 @@
+{
+ "slug": "state-ai-laws-enacted-count",
+ "source_sha": "07f181872b0e1410",
+ "model": "gemini-4-neon",
+ "model_version": "gemini-4-neon",
+ "backend": "openai",
+ "units": 31,
+ "status": {
+  "polished": 31
+ },
+ "seconds": 115.1,
+ "tokens": {
+  "in": 4018,
+  "out": 3473,
+  "think": 0
+ },
+ "chars_before": 6346,
+ "chars_after": 6353,
+ "fallbacks": {},
+ "polished_at": "2026-12-20T10:43:28+0800"
+}
