@@ -1,0 +1,21 @@
+{
+ "slug": "ai-hallucination-sanctions",
+ "source_sha": "a22eea9dae27ae88",
+ "model": "gemini-4-neon",
+ "model_version": "gemini-4-neon",
+ "backend": "openai",
+ "units": 42,
+ "status": {
+  "polished": 42
+ },
+ "seconds": 172.8,
+ "tokens": {
+  "in": 5549,
+  "out": 4472,
+  "think": 0
+ },
+ "chars_before": 7424,
+ "chars_after": 7423,
+ "fallbacks": {},
+ "polished_at": "2026-12-20T09:06:34+0800"
+}
