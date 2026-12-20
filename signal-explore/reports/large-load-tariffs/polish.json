@@ -1,0 +1,21 @@
+{
+ "slug": "large-load-tariffs",
+ "source_sha": "dbe24918880477e8",
+ "model": "gemini-4-neon",
+ "model_version": "gemini-4-neon",
+ "backend": "openai",
+ "units": 28,
+ "status": {
+  "polished": 28
+ },
+ "seconds": 98.5,
+ "tokens": {
+  "in": 3479,
+  "out": 3196,
+  "think": 0
+ },
+ "chars_before": 5405,
+ "chars_after": 5408,
+ "fallbacks": {},
+ "polished_at": "2026-12-20T10:10:21+0800"
+}
