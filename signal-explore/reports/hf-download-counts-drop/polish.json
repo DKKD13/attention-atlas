@@ -1,0 +1,21 @@
+{
+ "slug": "hf-download-counts-drop",
+ "source_sha": "e122d0c368237f3f",
+ "model": "gemini-4-neon",
+ "model_version": "gemini-4-neon",
+ "backend": "openai",
+ "units": 36,
+ "status": {
+  "polished": 36
+ },
+ "seconds": 101.4,
+ "tokens": {
+  "in": 4046,
+  "out": 3503,
+  "think": 0
+ },
+ "chars_before": 7056,
+ "chars_after": 7064,
+ "fallbacks": {},
+ "polished_at": "2026-12-20T10:04:30+0800"
+}
