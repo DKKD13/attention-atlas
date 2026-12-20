@@ -1,0 +1,22 @@
+{
+ "slug": "reasoning-leaves-cot",
+ "source_sha": "ec021029e22d729b",
+ "model": "gemini-4-neon",
+ "model_version": "gemini-4-neon",
+ "backend": "openai",
+ "units": 32,
+ "status": {
+  "polished": 30,
+  "polished_on_retry": 2
+ },
+ "seconds": 205.1,
+ "tokens": {
+  "in": 6089,
+  "out": 3863,
+  "think": 0
+ },
+ "chars_before": 6990,
+ "chars_after": 6997,
+ "fallbacks": {},
+ "polished_at": "2026-12-20T10:27:50+0800"
+}
