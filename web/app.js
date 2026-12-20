@@ -438,6 +438,8 @@
     return `<div class="page ov" data-block="overview"><div class="ov-main">${head}${list}${browse}${facts}</div><div class="ov-side">${piv}${mov}${mineSec}${runs}</div></div>`;
   }
 
+  // 资料库下面的四个查看方式：材料、信息源、技术方向、agent 引用过的链接。技术方向是给材料和观察归类的名词，不单独占导航
+  const libTabs = (cur, nItems, nSrc) => tabs("资料库的查看方式", [[hashFor("people"), "逐条看", nItems, cur === "items"], [hashFor("people", null, { view: "sources" }), "信息源", nSrc, cur === "sources"], [hashFor("objects"), "技术方向", O.length, cur === "topics"], [hashFor("people", null, { view: "cited" }), "agent 引用过的链接", SRC.length, cur === "cited"]]);
   // ---------- 技术方向 ----------
   const stateKey = (o) => (o.state ? STATES.indexOf(o.state) : STATES.length);
   function vObjects() {
@@ -452,7 +454,8 @@
       <span class="t-m"><span${o.outside === "未见" ? ' class="hot"' : ""}>${o.outside ? "外部" + esc(OUT_NAME[o.outside] || o.outside) : "外部没写"}</span><span class="num">${o.timeline.length} 条时间线</span>${o.last ? `<span class="num">最近 ${esc(o.last.slice(5))}</span>` : ""}${o.people.length ? `<span class="num">${o.people.length} 位名单内研究者</span>` : ""}</span></a></li>`;
     const groups = [...STATES, null].map((st) => [st, list.filter((o) => (o.state || null) === st)]).filter(([, xs]) => xs.length)
       .map(([st, xs]) => `<section class="tgrp"><h2 class="h-sec">${st ? esc(IN_NAME[st] || st) : "没写阶段"}<small>${xs.length} 个</small></h2><ul class="tlist">${xs.map(row).join("")}</ul></section>`).join("");
-    return `<div class="page" data-block="topics"><header class="pg-head"><h1 class="h-page">技术方向</h1><p class="sub">研究 agent 在跟的 ${O.length} 个技术方向，每个都具体到工程做法。按研究圈走到哪一步分组，组里新的在前。</p></header>
+    return `<div class="page" data-block="topics"><header class="pg-head"><h1 class="h-page">资料库</h1><p class="sub">技术方向是给材料和观察归类用的名词，本身不带判断。研究 agent 在跟的 ${O.length} 个技术方向，每个都具体到工程做法。按研究圈走到哪一步分组，组里新的在前。</p></header>
+      ${libTabs("topics", HUB.on && HUB.meta ? HUB.meta.n_items : null, null)}
       <div class="sec">${seg}
       <div data-block="topics.table">${groups}</div>
       <p class="note">名字前的颜色点是图谱上的主题分组：${FAMS.map((fm, fi) => `${famDot(fi)} ${esc(fm.label)}`).join("、")}。分组是 Atlas 定的。鼠标停在一个方向上能看到 agent 对它的一句速记。</p></div></div>`;
@@ -472,7 +475,7 @@
     const rel = o.related.filter((id) => OI[id] !== undefined).map((id) => `<li>${objLink(O[OI[id]])}</li>`).join("");
     const nSt = o.timeline.length - o.counts.none;
     return `<div class="page item-page" data-block="topic"><div class="main">
-      <nav class="crumbs" aria-label="位置"><a href="${hashFor("objects")}">技术方向</a><span aria-hidden="true">/</span><span aria-current="page">${esc(short(o))}</span></nav>
+      <nav class="crumbs" aria-label="位置"><a href="${hashFor("people")}">资料库</a><span aria-hidden="true">/</span><a href="${hashFor("objects")}">技术方向</a><span aria-hidden="true">/</span><span aria-current="page">${esc(short(o))}</span></nav>
       <header class="sec">
         ${itemBar(`${famDot(o.fam)}技术方向<span class="num">${esc(o.id)}</span>`, mineBtn("o", o.id) + citeBtn("direction", o.id, short(o), hO(o)))}
         <h1 class="h-page">${esc(o.title)}</h1>
@@ -668,7 +671,7 @@
       list: `${nPicked ? `<p class="chips">${chips.join("")}<a class="more" href="${libHref(Object.fromEntries(FACETS.map((f) => [f.k, ""])))}">全部清除</a></p>` : ""}${list}`, nPicked };
   }
   function libItems(st) {
-    if (!items()) return empty("条目没有载入", "这一版数据里没有逐条的清单，可以先按来源看。");
+    if (!items()) return empty("条目没有载入", "这一版数据里没有逐条的清单，可以先信息源。");
     const p = libParts(st);
     const sorts = [["new", "新的在前"], ["old", "旧的在前"], ["long", "长的在前"]];
     return `<div class="lib${facetsOpen ? " f-open" : ""}">
@@ -723,7 +726,7 @@
     return `<div class="page" data-block="library"><header class="pg-head"><h1 class="h-page">资料库</h1>
       <p class="sub">研究 agent 读过的全部材料。${LIB ? `${LIB.runs.length} 次运行一共读入 ${fmt(sum)} 条：研究者 ${fmt(n3("researchers"))}、研究圈 ${fmt(n3("field"))}、外部 ${fmt(n3("outside"))}。` : ""}</p>
       ${HUB.off || HUB.gone ? `<p class="note">${HUB.off ? "现在显示的是 agent 读过的静态条目。" : "连不上这台电脑上的资料库，现在只显示 agent 读过的静态条目。地址里只有本机资料库才有的筛选没有生效。"}</p><p class="acts"><button type="button" class="btn" data-act="hub-again">重新连接</button></p>` : ""}</header>
-      ${tabs("资料库的三种查看方式", [[hashFor("people"), "逐条看", sum || null, st.view === "items"], [hashFor("people", null, { view: "sources" }), "按来源看", nSrc, st.view === "sources"], [hashFor("people", null, { view: "cited" }), "agent 引用过的链接", SRC.length, st.view === "cited"]])}
+      ${libTabs(st.view, sum || null, nSrc)}
       ${st.view === "sources" ? `<div class="lib-secs">${libSources()}</div>` : st.view === "cited" ? `<div class="lib-secs">${libCited()}</div>` : libItems(st)}</div>`;
   }
 
@@ -1286,7 +1289,7 @@
     return `<div class="page" data-block="library"><header class="pg-head"><div class="pg-row"><h1 class="h-page">资料库</h1>
       ${DSH_AGENT ? `<button type="button" class="btn" data-act="ask-dsh"${tipAttr("把现在的筛选放进对话输入框，问 DSH 里的 agent，它能查整个资料库")}>问 agent</button>` : AS.ok ? `<button type="button" class="btn" data-act="assist" aria-expanded="${AS.open}" aria-controls="assist"${tipAttr("就着现在筛出来的内容提问，助理只读这个资料库")}>问助理</button>` : ""}</div>
       <p class="sub">资料库的全部内容：${fmt(m.n_items)} 条，来自 ${fmt(HUB.people.length)} 位研究者和 ${fmt(HUB.sources.length)} 个来源。研究 agent 在运行里读到过的，条目下面写着「agent 读过」。</p></header>
-      ${tabs("资料库的三种查看方式", [[hashFor("people"), "逐条看", m.n_items, st.view === "items"], [hashFor("people", null, { view: "sources" }), "按来源看", HUB.people.length + HUB.sources.length, st.view === "sources"], [hashFor("people", null, { view: "cited" }), "agent 引用过的链接", SRC.length, st.view === "cited"]])}
+      ${libTabs(st.view, m.n_items, HUB.people.length + HUB.sources.length)}
       ${st.view === "sources" ? `<div class="lib-secs">${hubSourcesView()}</div>` : st.view === "cited" ? `<div class="lib-secs">${libCited()}</div>` : st.view === "portrait" ? hubPortrait(st) : hubItemsView(st)}</div>`;
   }
   // ---------- 研究助理: the library's own assistant, beside the page ----------
@@ -1361,7 +1364,7 @@
     if (S.v !== "people") return { main: "Atlas 的其他页面", extra: [] };
     const st = hubState(), p = asOne(st.sel.person), ab = asOne(st.about);
     const main = ab ? personLabel(ab) + " · 报道与访谈" : p ? personLabel(p) + (st.view === "portrait" ? " · 画像" : " · 本人发的")
-      : st.view === "sources" ? "按来源看" : st.view === "cited" ? "agent 引用过的链接" : "全部内容";
+      : st.view === "sources" ? "信息源" : st.view === "cited" ? "agent 引用过的链接" : "全部内容";
     const extra = [];
     HFACETS.forEach((f) => { if (f.k !== "person" && st.sel[f.k].length) extra.push(st.sel[f.k].map((v) => hubLabel(f, v)).join("、")); });
     if (st.text) extra.push(`含「${st.text}」`);
@@ -2209,7 +2212,7 @@
   }
   function renderChrome() {
     // the link's own address says which page it is, so there is no second set of names to keep in step
-    const here = "#" + (PLAIN[S.v] || S.v);
+    const here = "#" + (S.v === "objects" ? PLAIN.people || "library" : PLAIN[S.v] || S.v);  // 技术方向收在资料库下面
     document.querySelectorAll(".nav a").forEach((a) => { if (a.getAttribute("href") === here) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
     document.title = pageTitle();
     const set = (id, t) => { const el = $(id); if (el) el.textContent = t; };
