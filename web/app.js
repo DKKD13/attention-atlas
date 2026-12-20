@@ -1798,33 +1798,36 @@
     const mini = opts.mode === "mini";
     let W = 0, H = 0, dpr = 1, raf = 0, colors = null;
     const cam = { x: 0, y: 0, k: 1 };
+    let baseK = 1;  // the zoom at which the whole map fits: names come in as the reader zooms past it
     const st = { step: LAST_STEP, sel: opts.object ?? null, anchor: null, person: opts.person || null, fam: null, hover: null, pick: null, playing: 0, color: opts.color || "group" };
     const hubs = M.hubs.map(([x, y, r], oi) => ({ oi, x, y, r, s0: Math.min(LAST_STEP, ...PTS.filter((p) => p.oi === oi).map((p) => p.s)) }));
     const anchors = M.anchors.map(([kind, key, oi, x, y]) => {
       const sig = kind === "signal" ? SG.find((s) => s.id === key) : null;
-      return { kind, key, oi, x, y, s: sig ? stepOfDate(sig.date) : RUN_STEP, title: sig ? sig.title : WL[+key] ? wTitle(WL[+key]) : "" };
+      return { kind, key, oi, x, y, s: sig ? stepOfDate(sig.date) : RUN_STEP, title: sig ? sig.title : WL[+key] ? wTitle(WL[+key]) : "", hi: !!sig || (WL[+key] && WL[+key].pri === "high") };
     });
+    const famC = FAMS.map((f, fi) => { const hs = hubs.filter((h) => FAM_OF[h.oi] === fi); return hs.length ? { fi, label: f.label, x: hs.reduce((a, h) => a + h.x, 0) / hs.length, y: hs.reduce((a, h) => a + h.y, 0) / hs.length } : null; }).filter(Boolean);
     const GC = 24, grid = new Map();
     for (const p of PTS) { const g = Math.floor(p.x / GC) + "," + Math.floor(p.y / GC); if (!grid.has(g)) grid.set(g, []); grid.get(g).push(p); }
     const readColors = () => {
       const cs = getComputedStyle(document.documentElement), g = (n) => cs.getPropertyValue(n).trim();
       colors = { f: FAMS.map((_, fi) => g("--f" + fi)), none: g("--fam-none"), st: Object.fromEntries(["sup", "neu", "dbt", "neg", "off", "none"].map((k) => [k, g("--st-" + k)])),
-        bg: g("--map-bg"), ink: g("--map-ink"), halo: g("--map-halo"), edge: g("--map-edge"), dim: parseFloat(g("--map-dim")) || 0.16, font: getComputedStyle(document.body).fontFamily };
+        bg: g("--map-bg"), ink: g("--map-ink"), halo: g("--map-halo"), edge: g("--map-edge"), mark: g("--mark"), pill: g("--paper"), pillRule: g("--rule-firm"), brand: g("--brand"), dim: parseFloat(g("--map-dim")) || 0.16, font: getComputedStyle(document.body).fontFamily };
     };
     const famColor = (fi) => (fi >= 0 ? colors.f[fi] : colors.none);
     const ptColor = (p) => (st.color === "stance" ? colors.st[p.sc] : famColor(p.f));
     const toS = (x, y) => [(x - cam.x) * cam.k + W / 2, (y - cam.y) * cam.k + H / 2];
     const toW = (sx, sy) => [(sx - W / 2) / cam.k + cam.x, (sy - H / 2) / cam.k + cam.y];
     function fit(box, pad = 40) {
-      const [x0, y0, x1, y1] = box, bottom = mini ? 0 : 84;
+      const [x0, y0, x1, y1] = box, bottom = 0;
       cam.k = Math.max(0.3, Math.min(6, Math.min((W - pad * 2) / Math.max(40, x1 - x0), (H - pad * 2 - bottom) / Math.max(40, y1 - y0))));
       cam.x = (x0 + x1) / 2; cam.y = (y0 + y1) / 2 + bottom / 2 / cam.k;
     }
     const bboxOf = (list) => list.length ? [Math.min(...list.map((p) => p[0])) - 24, Math.min(...list.map((p) => p[1])) - 24, Math.max(...list.map((p) => p[0])) + 24, Math.max(...list.map((p) => p[1])) + 24] : M.bounds;
     function home() {
-      if (st.sel !== null) { const h = hubs[st.sel]; return fit([h.x - h.r - 70, h.y - h.r - 50, h.x + h.r + 70, h.y + h.r + 50], 16); }
+      // on the full map a picked direction is brought to the middle at a zoom that still shows its neighbours
+      if (st.sel !== null) { const h = hubs[st.sel]; if (mini) return fit([h.x - h.r - 70, h.y - h.r - 50, h.x + h.r + 70, h.y + h.r + 50], 16); const R = Math.max(h.r * 4, 240); return fit([h.x - R, h.y - R, h.x + R, h.y + R], 24); }
       if (st.person) { const list = PTS.filter((p) => p.ppl.includes(st.person)); if (list.length) return fit(bboxOf(list.flatMap((p) => { const h = hubs[p.oi]; return [[h.x - h.r, h.y - h.r], [h.x + h.r, h.y + h.r]]; })), mini ? 14 : 40); }
-      fit(M.bounds, mini ? 10 : 24);
+      fit(M.bounds, mini ? 10 : 24); baseK = cam.k;
     }
     function resize() {
       const r = host.getBoundingClientRect();
@@ -1835,7 +1838,7 @@
     const draw = () => { if (!raf) raf = requestAnimationFrame(paint); };
     function alphaOf(p) {
       if (p.s > st.step) return 0;
-      let a = mini || p.s === st.step || p.at >= addDays(STEPS[st.step].at, -28) ? 1 : 0.3;
+      let a = mini || p.s === st.step || p.at >= addDays(STEPS[st.step].at, -28) ? 1 : st.playing ? 0.3 : 0.6;  // older entries step back only a little, so the map does not read as washed out
       if (st.sel !== null && p.oi !== st.sel) a *= mini ? 0.25 : colors.dim;
       if (st.fam !== null && p.f !== st.fam) a *= colors.dim;
       if (st.person && !p.ppl.includes(st.person)) a *= colors.dim;
@@ -1846,16 +1849,25 @@
       const w = ctx.measureText(text).width, h = (o.size || 12) + 4;
       for (const [dx, dy, al] of o.cands || [[0, 0, "center"]]) {
         const lx = al === "left" ? x + dx : al === "right" ? x + dx - w : x + dx - w / 2, ly = y + dy - h / 2;
-        const b = [lx - 3, ly - 1, lx + w + 3, ly + h + 1];
+        const b = o.pill ? [lx - 12, ly - 5, lx + w + 12, ly + h + 5] : [lx - 3, ly - 1, lx + w + 3, ly + h + 1];
         if (b[0] < 2 || b[2] > W - 2 || b[1] < 2 || b[3] > H - 2) continue;
         if (boxes.some((q) => !(b[2] < q[0] || b[0] > q[2] || b[3] < q[1] || b[1] > q[3]))) continue;
         boxes.push(b);
+        if (o.pill) {
+          const px = lx - 8, py = ly - 3, pw = w + 16, ph = h + 6;
+          ctx.globalAlpha = Math.max(ctx.globalAlpha, 0.001);
+          ctx.fillStyle = colors.pill; ctx.strokeStyle = o.on ? colors.ink : colors.pillRule; ctx.lineWidth = o.on ? 1.5 : 1;
+          ctx.beginPath(); ctx.roundRect(px, py, pw, ph, ph / 2); ctx.fill(); ctx.stroke();
+          ctx.textBaseline = "middle"; ctx.textAlign = "left"; ctx.fillStyle = o.color || colors.ink; ctx.fillText(text, lx, ly + h / 2);
+          return true;
+        }
         ctx.lineWidth = 3.5; ctx.strokeStyle = colors.halo; ctx.lineJoin = "round"; ctx.textBaseline = "middle"; ctx.textAlign = "left";
         ctx.strokeText(text, lx, ly + h / 2); ctx.fillStyle = o.color || colors.ink; ctx.fillText(text, lx, ly + h / 2);
         return true;
       }
       return false;
     }
+    const anchorShown = (an) => an.s <= st.step && (an.hi || st.sel === an.oi || st.anchor === an.kind + an.key || !!(st.hover && st.hover.an === an));
     const hubDim = (h) => (st.sel !== null && h.oi !== st.sel) || (st.fam !== null && FAM_OF[h.oi] !== st.fam) || (st.person && !O[h.oi].people.includes(st.person));
     function paint() {
       raf = 0;
@@ -1877,7 +1889,8 @@
       for (const [i, j] of M.edges || []) {
         if (hubs[i].s0 > st.step || hubs[j].s0 > st.step) continue;
         const on = st.sel === i || st.sel === j;
-        ctx.globalAlpha = st.sel !== null && !on ? 0.25 : on ? 1 : 0.7;
+        ctx.globalAlpha = mini ? (st.sel !== null && !on ? 0.25 : on ? 1 : 0.7) : st.sel !== null ? (on ? 0.55 : 0.1) : 0.45;
+        ctx.strokeStyle = on && !mini ? colors.brand : colors.edge; ctx.lineWidth = on && !mini ? 1.4 : 1;
         const [ax, ay] = toS(hubs[i].x, hubs[i].y), [bx, by] = toS(hubs[j].x, hubs[j].y);
         ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(bx, by); ctx.stroke();
       }
@@ -1895,41 +1908,67 @@
       const ring = (p, w, extra) => { const [sx, sy] = toS(p.x, p.y); ctx.strokeStyle = colors.ink; ctx.lineWidth = w; ctx.beginPath(); ctx.arc(sx, sy, p.r * ks + extra, 0, Math.PI * 2); ctx.stroke(); };
       if (st.hover && st.hover.p) ring(st.hover.p, 1.5, 3);
       if (st.pick !== null) ring(PTS[st.pick], 2, 4);
-      // anchors: dashed ring = watchlist item (观察中), solid ring = signal, filled once its date is reached
       const boxes = [];
-      for (const an of anchors) {
-        if (an.s > st.step) continue;
-        if (mini && st.sel !== null && an.oi !== st.sel) continue;
-        const [sx, sy] = toS(an.x, an.y), on = st.anchor === an.kind + an.key, faded = (st.sel !== null && an.oi !== st.sel) || (st.anchor && !on);
-        ctx.globalAlpha = faded ? 0.35 : 1;
-        if (on || (st.hover && st.hover.an === an)) { const [hx, hy] = toS(hubs[an.oi].x, hubs[an.oi].y); ctx.strokeStyle = colors.ink; ctx.lineWidth = 1; ctx.setLineDash([3, 3]); ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(hx, hy); ctx.stroke(); ctx.setLineDash([]); }
-        // 41 dashed rings with a question mark each drowned the map: a watch ring is small and plain until it is pointed at or picked
-        const loud = an.kind === "signal" || on || !!(st.hover && st.hover.an === an), rr = loud ? 8 : 5;
-        ctx.fillStyle = colors.bg; ctx.beginPath(); ctx.arc(sx, sy, rr, 0, Math.PI * 2); ctx.fill();
-        ctx.strokeStyle = colors.ink; ctx.lineWidth = loud ? 1.6 : 1.2;
-        if (an.kind === "watch") ctx.setLineDash(loud ? [3, 2.5] : [2, 2]);
-        ctx.beginPath(); ctx.arc(sx, sy, rr, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]);
-        if (!loud) { /* nothing inside */ }
-        else if (an.kind === "signal") { ctx.fillStyle = colors.ink; ctx.beginPath(); ctx.arc(sx, sy, 5, 0, Math.PI * 2); ctx.fill(); }
-        else { ctx.fillStyle = colors.ink; ctx.font = `600 10px ${colors.font}`; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText("?", sx, sy + 0.5); }
-        if (on) { ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(sx, sy, 12.5, 0, Math.PI * 2); ctx.stroke(); }
-        if (on && !mini) label(cut(an.title, 26), sx, sy, boxes, { bold: true, cands: [[14, 0, "left"], [-14, 0, "right"], [0, -18, "center"], [0, 18, "center"]] });
-        ctx.globalAlpha = 1;
+      if (mini) {
+        // the small maps on item pages keep their rings: dashed = watchlist item (观察中), solid = signal
+        for (const an of anchors) {
+          if (an.s > st.step) continue;
+          if (st.sel !== null && an.oi !== st.sel) continue;
+          const [sx, sy] = toS(an.x, an.y), loud = an.kind === "signal", rr = loud ? 8 : 5;
+          ctx.globalAlpha = 1; ctx.fillStyle = colors.bg; ctx.beginPath(); ctx.arc(sx, sy, rr, 0, Math.PI * 2); ctx.fill();
+          ctx.strokeStyle = colors.ink; ctx.lineWidth = loud ? 1.6 : 1.2;
+          if (an.kind === "watch") ctx.setLineDash([2, 2]);
+          ctx.beginPath(); ctx.arc(sx, sy, rr, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]);
+          if (loud) { ctx.fillStyle = colors.ink; ctx.beginPath(); ctx.arc(sx, sy, 5, 0, Math.PI * 2); ctx.fill(); }
+        }
+        for (const an of anchors) { if (an.s > st.step) continue; const [sx, sy] = toS(an.x, an.y); boxes.push([sx - 10, sy - 10, sx + 10, sy + 10]); }
+      } else {
+        // the agent's own flags (formal signals, 高优先) are the only orange on the map; the rest of the watchlist
+        // stays out of sight until its direction is picked, so 41 rings no longer sit on top of the clusters
+        for (const an of anchors) {
+          if (!anchorShown(an)) continue;
+          const [sx, sy] = toS(an.x, an.y), on = st.anchor === an.kind + an.key, hov = !!(st.hover && st.hover.an === an);
+          ctx.globalAlpha = st.anchor && !on ? 0.4 : st.sel !== null && an.oi !== st.sel ? 0.35 : 1;
+          if (on || hov) { const [hx, hy] = toS(hubs[an.oi].x, hubs[an.oi].y); ctx.strokeStyle = colors.ink; ctx.lineWidth = 1; ctx.setLineDash([3, 3]); ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(hx, hy); ctx.stroke(); ctx.setLineDash([]); }
+          const rr = on || hov ? 6.5 : 5;
+          ctx.fillStyle = colors.bg; ctx.beginPath(); ctx.arc(sx, sy, rr + 2.5, 0, Math.PI * 2); ctx.fill();
+          if (an.hi) { ctx.fillStyle = colors.mark; ctx.beginPath(); ctx.arc(sx, sy, rr, 0, Math.PI * 2); ctx.fill(); if (an.kind === "signal") { ctx.fillStyle = colors.bg; ctx.beginPath(); ctx.arc(sx, sy, 2, 0, Math.PI * 2); ctx.fill(); } }
+          else { ctx.strokeStyle = colors.ink; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.arc(sx, sy, rr - 0.8, 0, Math.PI * 2); ctx.stroke(); }
+          if (on) { ctx.strokeStyle = colors.ink; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(sx, sy, rr + 5, 0, Math.PI * 2); ctx.stroke(); }
+          ctx.globalAlpha = 1;
+        }
+        for (const an of anchors) if (anchorShown(an)) { const [sx, sy] = toS(an.x, an.y); boxes.push([sx - 9, sy - 9, sx + 9, sy + 9]); }
+        for (const an of anchors) if (anchorShown(an) && st.anchor === an.kind + an.key) { const [sx, sy] = toS(an.x, an.y); label(cut(an.title, 24), sx, sy, boxes, { pill: true, on: true, size: 13, bold: true, cands: [[20, 0, "left"], [-20, 0, "right"], [0, -24, "center"], [0, 24, "center"]] }); }
       }
-      for (const an of anchors) { if (an.s > st.step) continue; const [sx, sy] = toS(an.x, an.y); boxes.push([sx - 10, sy - 10, sx + 10, sy + 10]); }
-      // object labels at the hubs; the selected one first, then the larger ones
-      const order = hubs.filter((h) => h.s0 <= st.step).sort((a, b) => (b.oi === st.sel) - (a.oi === st.sel) || O[b.oi].timeline.length - O[a.oi].timeline.length);
+      // direction names at the hubs; the selected one first, then the larger ones. On the full map only as many
+      // as the zoom leaves room for, as pills, so the names read as names and not as more marks on the dots
+      const order = hubs.filter((h) => h.s0 <= st.step).sort((a, b) => (b.oi === st.sel) - (a.oi === st.sel) || (st.hover && st.hover.h ? (b === st.hover.h) - (a === st.hover.h) : 0) || O[b.oi].timeline.length - O[a.oi].timeline.length);
+      // at the whole-map zoom the six theme names are the landmarks, set large over their territory, and only a
+      // handful of direction names show; zooming in hands the space over to the direction names
+      const z = cam.k / baseK, wide = !mini && z < 1.6 && st.sel === null && !st.person;
+      if (wide && st.color === "group") for (const fc of famC) {
+        if (st.fam !== null && st.fam !== fc.fi) continue;
+        const [sx, sy] = toS(fc.x, fc.y);
+        ctx.globalAlpha = 1; label(fc.label, sx, sy, boxes, { bold: true, size: 17, cands: [[0, 0, "center"], [0, -26, "center"], [0, 26, "center"]] });
+      }
+      const room = mini ? Infinity : wide ? 5 : Math.round(Math.max(8, Math.min(order.length, 6 * z * z * (W * H) / (900 * 520))));
+      let shown = 0;
       for (const h of order) {
         if (mini && st.sel !== null && h.oi !== st.sel && Math.hypot(h.x - hubs[st.sel].x, h.y - hubs[st.sel].y) > 260) continue;
+        const pinned = h.oi === st.sel || (st.hover && st.hover.h === h);
+        if (!mini && !pinned && (shown >= room || hubDim(h))) continue;
         const [sx, sy] = toS(h.x, h.y);
-        ctx.globalAlpha = hubDim(h) ? 0.5 : 1;
-        label(short(O[h.oi]), sx, sy, boxes, { bold: st.sel === h.oi, size: st.sel === h.oi ? 13 : 12, cands: [[0, 0, "center"], [0, -(h.r * cam.k) - 8, "center"], [0, h.r * cam.k + 8, "center"]] });
+        ctx.globalAlpha = mini && hubDim(h) ? 0.5 : 1;
+        const ok = mini
+          ? label(short(O[h.oi]), sx, sy, boxes, { bold: st.sel === h.oi, size: st.sel === h.oi ? 13 : 12, cands: [[0, 0, "center"], [0, -(h.r * cam.k) - 8, "center"], [0, h.r * cam.k + 8, "center"]] })
+          : label(cut(short(O[h.oi]), 22), sx, sy, boxes, { pill: true, on: h.oi === st.sel, bold: h.oi === st.sel, size: 13, cands: [[0, 0, "center"], [0, -(h.r * cam.k) - 12, "center"], [0, h.r * cam.k + 12, "center"]] });
+        if (ok) shown++;
         ctx.globalAlpha = 1;
       }
       if (opts.onPaint) opts.onPaint(st);
     }
     function hit(sx, sy) {
-      for (const an of anchors) { if (an.s > st.step) continue; const [ax, ay] = toS(an.x, an.y); if (Math.hypot(ax - sx, ay - sy) <= 11) return { an }; }
+      for (const an of anchors) { if (an.s > st.step || (!mini && !anchorShown(an))) continue; const [ax, ay] = toS(an.x, an.y); if (Math.hypot(ax - sx, ay - sy) <= 11) return { an }; }
       const [wx, wy] = toW(sx, sy), ks = Math.sqrt(cam.k);
       let best = null, bd = Infinity;
       const cx = Math.floor(wx / GC), cy = Math.floor(wy / GC);
@@ -2001,32 +2040,56 @@
   function vMap() {
     if (NO_MAP) return `<div class="page" data-block="map"><h1 class="h-page">图谱</h1>${empty("图谱没有载入", "这一版数据里的图谱部分没读到，刷新页面再试一次。其他页面照常看。")}</div>`;
     const famCounts = FAMS.map((_, fi) => O.filter((o) => o.fam === fi).length);
-    const fam = FAMS.map((f, fi) => famCounts[fi] ? `<li><button type="button" data-act="mfam" data-fi="${fi}" aria-pressed="false"${tipAttr(f.desc)}>${famDot(fi)}<span>${esc(f.label)}</span><span class="c">${famCounts[fi]}</span></button></li>` : "").join("");
-    const stanceLeg = STANCE_KEYS.map(([k, l]) => `<li><span class="sw-dot s-${k}"></span>${esc(l)}</li>`).join("");
-    const watch = M.anchors.filter(([kind, key]) => (kind === "watch" ? WL[+key] : SG.find((s) => s.id === key))).map(([kind, key]) => `<li><button type="button" data-act="manchor" data-key="${esc(kind + key)}" aria-pressed="false"><span class="ring${kind === "watch" ? " dash" : ""}"></span><span>${esc(kind === "watch" ? (WL[+key] ? wTitle(WL[+key]) : "") : (SG.find((s) => s.id === key) || {}).title)}</span></button></li>`).join("");
-    const people = [...P].sort((a, b) => a.name.localeCompare(b.name)).filter((p) => p.onTimeline.length).map((p) => `<option value="${esc(p.id)}">${esc(p.name)}（${p.onTimeline.length}）</option>`).join("");
+    const fam = FAMS.map((f, fi) => famCounts[fi] ? `<li><button type="button" class="gm-chip" data-act="mfam" data-fi="${fi}" aria-pressed="false"${tipAttr(f.desc)}>${famDot(fi)}<span>${esc(f.label)}</span><span class="c num">${famCounts[fi]}</span></button></li>` : "").join("");
+    const stanceLeg = STANCE_KEYS.map(([k, l]) => `<li class="gm-chip still"><span class="sw-dot s-${k}"></span>${esc(l)}</li>`).join("");
+    // the agent's own flags first: formal signals, then 高优先, then the rest of what it is watching
+    const anchorRows = M.anchors.map(([kind, key]) => {
+      const w = kind === "watch" ? WL[+key] : null, s = kind === "signal" ? SG.find((x) => x.id === key) : null;
+      if (!w && !s) return null;
+      return { kind, key, rank: s ? 0 : w.pri === "high" ? 1 : w.pri === "mid" ? 2 : 3, title: s ? s.title : wTitle(w), mark: s ? `<i class="pri sig" aria-hidden="true"></i>` : priMark(w), sub: s ? "正式信号" : `观察 ${w.num} · ${priOf(w)}` };
+    }).filter(Boolean).sort((a, b) => a.rank - b.rank);
+    const watch = anchorRows.map((r) => `<li><button type="button" data-act="manchor" data-key="${esc(r.kind + r.key)}" aria-pressed="false"><span class="gm-pm">${r.mark}</span><span class="gm-wt"><span class="t">${esc(r.title)}</span><span class="s">${esc(r.sub)}</span></span></button></li>`).join("");
+    const nHigh = anchorRows.filter((r) => r.rank <= 1).length;
+    const people = [...P].sort((a, b) => a.name.localeCompare(b.name)).filter((p) => p.onTimeline.length).map((p) => `<option value="${esc(p.id)}">${esc(p.name)}（${p.onTimeline.length} 条）</option>`).join("");
     const bars = STEP_COUNTS.map((n, i) => `<rect x="${i}" y="${20 - Math.min(20, 3 + n * 1.4)}" width="0.72" height="${Math.min(20, 3 + n * 1.4)}" class="${i <= RUN_STEP && i >= STEP_OF[keyOf(DAYCUT)] ? "rec" : ""}"></rect>`).join("");
-    return `<div class="map-page" data-block="map"><h1 class="sr">图谱</h1><div class="map-col">
-      <div class="map-stage" id="mapStage">
-        <div class="map-top"><p class="map-title" id="mapTitle"><b>语义图谱</b></p>
-          <div class="zoom"><button type="button" class="icon-btn" data-act="zin" aria-label="放大">${ICON.plus}</button><button type="button" class="icon-btn" data-act="zout" aria-label="缩小">${ICON.minus}</button><button type="button" class="icon-btn" data-act="zfit" aria-label="回到全图">${ICON.fit}</button></div></div>
-        <div class="replay"><button type="button" class="play" data-act="mplay" aria-label="回放"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" id="playIcon">${PLAY_ICON}</svg></button>
-          <span class="day" id="mapDay" aria-live="polite"></span>
-          <div class="track"><svg class="hist" viewBox="0 0 ${STEPS.length} 20" preserveAspectRatio="none" aria-hidden="true">${bars}</svg><input type="range" id="mapRange" min="0" max="${LAST_STEP}" value="${LAST_STEP}" aria-label="回放到哪一步"></div>
-          <span class="hint">远处按年，近两年按月，最近 45 天按天</span></div>
-      </div>
-      ${progress()}</div>
-      <aside class="map-rail" aria-label="选中的内容和图例">
-        <section id="mapPick" aria-label="选中的内容"></section>
-        <p class="note" id="mapIntro">点一个圆盘，这里显示这个技术方向写了什么，下面的进展会跳到它那一行。虚线圈是观察项，实线圈是正式信号，点它看是哪一条。</p>
-        <section class="sec"><h2 class="h-sec">颜色表示什么</h2><div class="tabs" role="radiogroup" aria-label="圆盘上色方式"><button type="button" data-act="mcolor" data-c="group" role="radio" aria-checked="true" tabindex="0">主题分组</button><button type="button" data-act="mcolor" data-c="stance" role="radio" aria-checked="false" tabindex="-1">立场</button></div>
-          <ul class="fam-list" id="legGroup">${fam}</ul><ul class="st-leg" id="legStance" hidden>${stanceLeg}</ul>
-          <p class="note" id="legNote">按主题分组上色。点一个分组只看它。</p></section>
-        <section class="sec"><h2 class="h-sec">观察与信号<small>点一条，看它关联哪个方向</small></h2><ul class="rail-sigs">${watch || `<li class="note">还没有观察项</li>`}</ul></section>
-        <section class="sec"><h2 class="h-sec">只看一个人</h2><select id="mapPerson" class="sel" aria-label="只看一位研究者出现的地方"><option value="">全部研究者</option>${people}</select></section>
-        <details class="sec-d"><summary>这张图怎么画的</summary><p class="note">每个圆盘是研究 agent 的一个技术方向页。圆盘里的每个点是这个方向时间线上的一条：大小是深度，空心是只有题名。灰线是 agent 在技术方向页里写的上位和相关链接。虚线圈是 agent 还在跟的观察项，实线圈是它正式发出的信号。研究者不是节点。</p>
-          <p class="note">位置由 agent 写的链接、同一批研究者、共同证据、名称和定义的用词决定，再加同一颜色分组的轻微吸引，用 SMACOF 这种把相近的东西摆近的算法排一次，回放时不动。颜色分组是 Atlas 定的。</p></details>
-      </aside></div>`;
+    return `<div class="gm map-page" data-block="map">
+      <header class="gm-head">
+        <div class="gm-hl"><p class="gm-kick">图谱 · 截至 <span class="num">${esc(LASTD)}</span></p><h1 class="h-page">技术方向地图</h1>
+          <p class="gm-lead">上面看方向之间离得多近、怎么连在一起；下面看每个方向在时间上走到了哪一步。</p></div>
+        <div class="gm-tools">
+          <div class="gm-seg" role="radiogroup" aria-label="圆盘上色方式"><button type="button" data-act="mcolor" data-c="group" role="radio" aria-checked="true" tabindex="0">按主题</button><button type="button" data-act="mcolor" data-c="stance" role="radio" aria-checked="false" tabindex="-1">按立场</button></div>
+          <select id="mapPerson" class="sel gm-sel" aria-label="只看一位研究者出现的地方"><option value="">全部研究者</option>${people}</select>
+        </div>
+      </header>
+      <div class="gm-body"><div class="map-col">
+        <section class="gm-card gm-mapc" aria-labelledby="mapH">
+          <div class="gm-ch"><h2 class="gm-ct" id="mapH">概念地图</h2>
+            <ul class="gm-chips" id="legGroup" aria-label="主题分组，点一个只看它">${fam}</ul><ul class="gm-chips" id="legStance" hidden aria-label="立场的颜色">${stanceLeg}</ul></div>
+          <p class="sr" id="legNote" aria-live="polite"></p>
+          <div class="map-stage" id="mapStage">
+            <div class="zoom" role="group" aria-label="缩放"><button type="button" class="icon-btn" data-act="zin" aria-label="放大">${ICON.plus}</button><button type="button" class="icon-btn" data-act="zout" aria-label="缩小">${ICON.minus}</button><button type="button" class="icon-btn" data-act="zfit" aria-label="回到全图">${ICON.fit}</button></div>
+          </div>
+          <div class="replay"><button type="button" class="play" data-act="mplay" aria-label="回放"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" id="playIcon">${PLAY_ICON}</svg></button>
+            <span class="day num" id="mapDay" aria-live="polite"></span>
+            <div class="track"><svg class="hist" viewBox="0 0 ${STEPS.length} 20" preserveAspectRatio="none" aria-hidden="true">${bars}</svg><input type="range" id="mapRange" min="0" max="${LAST_STEP}" value="${LAST_STEP}" aria-label="回放到哪一步"></div>
+            <span class="hint map-title" id="mapTitle"${tipAttr("回放的刻度：远处按年，近两年按月，最近 45 天按天")}></span></div>
+        </section>
+        ${progress()}</div>
+        <aside class="gm-card map-rail" aria-label="选中的内容">
+          <section id="mapPick" aria-label="选中的内容"></section>
+          <div id="mapIntro">
+            <h2 class="gm-ct">怎么读</h2>
+            <ul class="gm-key">
+              <li><span class="k"><i class="d1"></i><i class="d2"></i><i class="d3"></i></span><span>一个色团是一个技术方向，里面每个点是它时间线上的一条，点越大投入越深</span></li>
+              <li><span class="k"><i class="ln"></i></span><span>灰线是 agent 在方向页里写的上位、相关链接</span></li>
+              <li><span class="k"><i class="pri sig"></i></span><span>橙点是 agent 自己标的：正式信号和高优先观察</span></li>
+            </ul>
+            <h2 class="gm-ct gm-wh">图上的观察与信号<span class="pill num">${anchorRows.length}</span></h2>
+            <p class="gm-cs">${nHigh ? `${nHigh} 条是 agent 标的高优先或正式信号，排在前面。` : ""}点一条，地图转到它所在的方向。</p>
+            <ul class="rail-sigs">${watch || `<li class="note">还没有观察项</li>`}</ul>
+            <details class="sec-d gm-how"><summary>这张图怎么画的</summary><p class="note">每个色团是研究 agent 的一个技术方向页，研究者不是节点。位置由 agent 写的链接、同一批研究者、共同证据、名称和定义的用词决定，再加同一主题分组的轻微吸引，用 SMACOF（把相近的东西摆近的算法）排一次，回放时不动。主题分组是 Atlas 定的。</p></details>
+          </div>
+        </aside></div></div>`;
   }
   // ---------- 图谱: progress lanes under the map. One row per direction, one dot per timeline entry.
   // Three time segments so the busy last 90 days get room: before 2024 / 2024 up to 90 days ago / the last 90 days.
@@ -2066,17 +2129,19 @@
     const ticks = [["2024", "2024-01-01"], ["2025", "2025-01-01"], ["2026", "2026-01-01"]].filter(([, d]) => PT(d) < P_MID)
       .concat([0, 1, 2, 3].map((k) => { const t = new Date(P_MID + k * 30 * DAY); return [`${t.getMonth() + 1} 月`, t.toISOString().slice(0, 10)]; }));
     const dot = (o, t, ti) => {
-      const di = DEPTHS.indexOf(t.depth), r = 6 + Math.max(0, di) * 1.5;
+      const di = DEPTHS.indexOf(t.depth), r = 7 + Math.max(0, di) * 1.5;
       return `<button type="button" class="pd${t.title_only ? " hollow" : ""}" data-act="mdot" tabindex="-1" data-oi="${o.i}" data-ti="${ti}" data-s="${stepOfDate(t.date)}" aria-label="${esc(t.date)} ${esc(cut(plain(t.who), 40))}${t.depth ? "，" + esc(t.depth) : "，深度没写"}${t.title_only ? "，只有题名" : ""}" style="left:${PX(t.date).toFixed(2)}%;width:${r}px;height:${r}px"${tipAttr(`${t.date} · ${plain(t.who)}${t.depth ? " · " + t.depth : ""}：${plain(t.text).slice(0, 90)}`)}></button>`;
     };
-    const row = (o) => `<li data-oi="${o.i}"><button type="button" class="pl" data-act="mrow" data-oi="${o.i}">${famDot(o.fam)}<span>${esc(short(o))}</span></button>
-      <div class="pt" style="--c:${o.fam >= 0 ? `var(--f${o.fam})` : "var(--fam-none)"}">${hot(o.state, o.outside) ? `<span class="pw" style="left:60%"></span>` : ""}${o.timeline.map((t, ti) => (t.date ? dot(o, t, ti) : "")).join("")}</div>
+    const row = (o) => `<li data-oi="${o.i}"${hot(o.state, o.outside) ? ' class="hot"' : ""}><button type="button" class="pl" data-act="mrow" data-oi="${o.i}">${famDot(o.fam)}<span>${esc(short(o))}</span></button>
+      <div class="pt" style="--c:${o.fam >= 0 ? `var(--f${o.fam})` : "var(--fam-none)"}">${hot(o.state, o.outside) ? `<span class="pw" style="left:60%"${tipAttr("前瞻窗口：agent 判断研究圈已经在动，外部还很少讲")}></span>` : ""}${o.timeline.map((t, ti) => (t.date ? dot(o, t, ti) : "")).join("")}</div>
       <span class="pn num">${recent(o) || ""}</span></li>`;
-    return `<section class="prog" aria-labelledby="progH" data-block="map.progress">
-      <div class="prog-head"><h2 class="h-sec" id="progH">进展<small>每行一个技术方向，每个点是它时间线上的一条，点越大投入越深，方框是前瞻窗口；按近 90 天的动静排</small></h2></div>
+    const nHot = O.filter((o) => hot(o.state, o.outside)).length;
+    return `<section class="gm-card prog" aria-labelledby="progH" data-block="map.progress">
+      <div class="prog-head gm-ch"><h2 class="gm-ct" id="progH">时间进展</h2><p class="gm-cs">每行一个方向，按近 90 天的条数排${nHot ? ` · <span class="gm-pwk"></span>浅蓝底是前瞻窗口（${nHot} 个方向）` : ""}</p></div>
+      <div class="prog-scroll">
       <div class="prog-axis"><span></span><div class="pt">${ticks.map(([l, d], i) => `<span class="tk${/^\d{4}$/.test(l) ? " yr" : ""}${l === "2024" ? " old" : ""}${i === ticks.length - 1 ? " end" : i === ticks.length - 2 ? " pen" : ""}" style="left:${PX(d).toFixed(2)}%">${l}</span>`).join("")}<span class="tk old" style="left:0">更早</span><i class="pnow" id="progNow"></i></div><span class="pn">近 90 天</span></div>
-      <ul class="prog-rows">${rows.map(row).join("")}</ul>
-      <p class="note">点一行，上面的图会转到这个方向；点那一行上离鼠标最近的点，右边显示这一条写了什么。带框的那一段表示这个方向在前瞻窗口里：研究圈已经在动，外部还很少讲。竖线跟着上面的回放走。</p></section>`;
+      <ul class="prog-rows">${rows.map(row).join("")}</ul></div>
+      <p class="sr">点一行，地图会转到这个方向；点那一行上离鼠标最近的点，右边显示这一条写了什么。竖线跟着上面的回放走。</p></section>`;
   }
   function stopPlay() {
     if (playTimer) { clearInterval(playTimer); playTimer = 0; }
@@ -2112,17 +2177,17 @@
     if (pk) { const d = document.querySelector(`.pd[data-oi="${pk.oi}"][data-ti="${pk.ti}"]`); if (d) d.classList.add("on"); }
     if (st.sel !== progSel) {
       progSel = st.sel;
-      const li = st.sel !== null ? document.querySelector(`.prog-rows li[data-oi="${st.sel}"]`) : null, box = $(".prog");
+      const li = st.sel !== null ? document.querySelector(`.prog-rows li[data-oi="${st.sel}"]`) : null, box = $(".prog-scroll");
       if (li && box && box.scrollHeight > box.clientHeight + 1) { const a = li.getBoundingClientRect(), b = box.getBoundingClientRect(); if (a.top < b.top + 44 || a.bottom > b.bottom) box.scrollTop += a.top - b.top - 64; }
     }
-    let t = `<b>语义图谱</b> · ${O.length} 个技术方向 · 时间线 ${fmt(n)} 条 · 到 ${esc(STEPS[st.step].label)}`;
-    if (st.sel !== null) t = `<b>${esc(short(O[st.sel]))}</b> · 时间线 ${PTS.filter((p) => p.oi === st.sel && p.s <= st.step).length} 条`;
+    let t = `<b class="num">${O.length}</b> 个方向 · <b class="num">${fmt(n)}</b> 条`;
+    if (st.sel !== null) t = `已选 <b>${esc(short(O[st.sel]))}</b> · 时间线 <span class="num">${PTS.filter((p) => p.oi === st.sel && p.s <= st.step).length}</span> 条`;
     $("#mapTitle").innerHTML = t;
     document.querySelectorAll('[data-act="mfam"]').forEach((b) => b.setAttribute("aria-pressed", String(+b.dataset.fi === st.fam)));
     document.querySelectorAll('[data-act="manchor"]').forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.key === st.anchor)));
     document.querySelectorAll('[data-act="mcolor"]').forEach((b) => { const on = b.dataset.c === st.color; b.setAttribute("aria-checked", String(on)); b.tabIndex = on ? 0 : -1; });
     const lg = $("#legGroup"), ls = $("#legStance"), ln = $("#legNote");
-    if (lg) { lg.hidden = st.color !== "group"; ls.hidden = st.color !== "stance"; ln.textContent = st.color === "group" ? "按主题分组上色。点一个分组只看它。" : "立场是 agent 在每一条上写的词，没写的是浅灰。"; }
+    if (lg) { lg.hidden = st.color !== "group"; ls.hidden = st.color !== "stance"; ln.textContent = st.color === "group" ? "按主题分组上色。点一个分组只看它。" : "按立场上色：立场是 agent 在每一条上写的词，没写的是浅灰。"; }
   }
   function pickCard(h, quiet) {
     const box = $("#mapPick"); if (!box) return;
@@ -2130,27 +2195,35 @@
     if (!h) { box.innerHTML = ""; if (intro) intro.hidden = false; return; }
     if (intro) intro.hidden = true;
     let body = "";
+    const kick = (html) => `<p class="gm-pk">${html}</p>`;
     if (h.p) {
       const e = h.p.e, o = O[h.p.oi];
-      body = `<p class="by">时间线上的一条 · <span class="num">${esc(e.date || "日期不明")}</span></p><h2 class="pick-t">${esc(cut(e.who, 60))}</h2><div class="meta">${objLink(o)}${ladder(e.depth, e.depth_raw)}${stanceChip(e.stances, e.stance_raw)}</div><p class="x">${itx(e.text)}</p>${e.links.length ? `<p class="links">${e.links.map((l) => linkHtml(l.text, l.url, "objects")).join(" ")}</p>` : ""}`;
+      body = `${kick(`${famDot(o.fam)}<a href="${hO(o)}">${esc(short(o))}</a><span class="num">${esc(e.date || "日期不明")}</span>`)}<h2 class="pick-t">${esc(cut(e.who, 60))}</h2>
+        <div class="gm-tags">${ladder(e.depth, e.depth_raw)}${stanceChip(e.stances, e.stance_raw)}${e.title_only ? `<span class="tag quiet">只有题名</span>` : ""}</div>
+        <p class="x">${itx(e.text)}</p>${e.links.length ? `<p class="links">${e.links.map((l) => linkHtml(l.text, l.url, "objects")).join(" ")}</p>` : ""}
+        <div class="gm-acts"><a class="btn ink" href="${hO(o)}">打开方向页</a></div>`;
     } else if (h.an) {
       const w = h.an.kind === "watch" ? WL[+h.an.key] : null, s = h.an.kind === "signal" ? SG.find((x) => x.id === h.an.key) : null;
-      const c = w && rdOf(w);
-      body = w ? `<p class="by">观察 <span class="num">${esc(w.num)}</span> · ${esc(priOf(w))}</p><h2 class="pick-t">${esc(wTitle(w))}</h2>${c ? `<p class="x">${esc(str(c.summary))}</p>${str(c.why) ? `<h3 class="rd-h">为什么值得关注</h3><p class="x">${esc(c.why)}</p>` : ""}` : w.fields["当前"] ? md(w.fields["当前"], "") : ""}<p><a class="btn ink" href="${hW(w)}">读全文</a></p>`
-        : `<p class="by">agent 正式发出的信号</p><h2 class="pick-t">${esc(s.title)}</h2><p><a class="btn ink" href="${hashFor("watch", s.id)}">读全文</a></p>`;
+      const c = w && rdOf(w), o = O[h.an.oi];
+      body = w ? `${kick(`${w.pri === "other" ? "" : priMark(w)}<span>观察 <span class="num">${esc(w.num)}</span></span><span>${esc(priOf(w))}</span>`)}<h2 class="pick-t">${esc(wTitle(w))}</h2>
+          ${o ? `<div class="gm-tags">${objLink(o)}</div>` : ""}
+          ${c ? `<p class="x">${esc(str(c.summary))}</p>${str(c.why) ? `<h3 class="rd-h">为什么值得关注</h3><p class="x">${esc(c.why)}</p>` : ""}` : w.fields["当前"] ? md(w.fields["当前"], "") : ""}
+          <div class="gm-acts"><a class="btn ink" href="${hW(w)}">读全文</a>${citeBtn("signal", w.num, wTitle(w), hW(w))}</div>`
+        : `${kick(`<i class="pri sig" aria-hidden="true"></i><span>agent 正式发出的信号</span>${s.date ? `<span class="num">${esc(s.date)}</span>` : ""}`)}<h2 class="pick-t">${esc(s.title)}</h2>${o ? `<div class="gm-tags">${objLink(o)}</div>` : ""}
+          <div class="gm-acts"><a class="btn ink" href="${hashFor("watch", s.id)}">读全文</a>${citeBtn("formal", s.id, s.title, hashFor("watch", s.id))}</div>`;
     } else {
       const o = O[h.h.oi];
       const ws = o.watch.map((k) => WL[k]).filter((w) => w.active);
-      const recent = o.timeline.filter((t) => t.date).sort((a, b) => b.date.localeCompare(a.date)).slice(0, 3);
-      const stage = (word, names, text) => `${stageWord(word, "", names)}${text ? `<span class="q">${inline(text, "objects")}</span>` : ""}`;
-      body = `<p class="by">技术方向</p><h2 class="pick-t">${esc(short(o))}</h2>${short(o) !== o.title ? `<p class="note">${esc(o.title)}</p>` : ""}
+      const recent = o.timeline.filter((t) => t.date).sort((a, b) => b.date.localeCompare(a.date)).slice(0, 4);
+      const stage = (word, names, text) => `<dd><b>${stageWord(word, "", names)}</b>${text ? `<span class="q">${inline(text, "objects")}</span>` : ""}</dd>`;
+      body = `${kick(`${famDot(o.fam)}<span>技术方向</span>${o.fam >= 0 && FAMS[o.fam] ? `<span>${esc(FAMS[o.fam].label)}</span>` : ""}<span>时间线 <span class="num">${o.timeline.length}</span> 条</span>`)}<h2 class="pick-t">${esc(short(o))}</h2>${short(o) !== o.title ? `<p class="gm-sub">${esc(o.title)}</p>` : ""}
         ${oLine(o) ? `<p class="x">${inline(oLine(o), "objects")}</p>` : ""}
-        ${o.state || o.outside ? `<dl class="kv"><div><dt>研究圈</dt><dd>${stage(o.state, IN_NAME, o.state_text)}</dd></div><div><dt>外部</dt><dd>${stage(o.outside, OUT_NAME, o.outside_text)}</dd></div></dl>` : ""}
-        ${ws.length ? `<h3 class="rd-h">这个方向上在观察的</h3><ul class="plain">${ws.map((w) => `<li><a href="${hW(w)}">${esc(wTitle(w))}</a></li>`).join("")}</ul>` : ""}
-        ${recent.length ? `<h3 class="rd-h">最近几条</h3><ul class="plain recent">${recent.map((t) => `<li><span class="num muted">${esc(t.date)}</span> ${esc(cut(t.who, 40))}：${esc(cut(noIt(t.text), 90))}</li>`).join("")}</ul>` : ""}
-        <p><a class="btn ink" href="${hO(o)}">打开方向页</a></p>`;
+        ${o.state || o.outside ? `<dl class="gm-st"><div><dt>研究圈</dt>${stage(o.state, IN_NAME, o.state_text)}</div><div><dt>外部</dt>${stage(o.outside, OUT_NAME, o.outside_text)}</div></dl>` : ""}
+        ${ws.length ? `<h3 class="rd-h">在观察的</h3><ul class="gm-ws">${ws.map((w) => `<li><a href="${hW(w)}">${w.pri === "other" ? "" : priMark(w)}<span>${esc(wTitle(w))}</span></a></li>`).join("")}</ul>` : ""}
+        ${recent.length ? `<h3 class="rd-h">最近几条</h3><ol class="gm-rc">${recent.map((t) => `<li><span class="d num">${esc(t.date)}</span><span class="w">${esc(cut(t.who, 40))}</span><span class="t">${esc(cut(noIt(t.text), 90))}</span></li>`).join("")}</ol>` : ""}
+        <div class="gm-acts"><a class="btn ink" href="${hO(o)}">打开方向页</a>${citeBtn("direction", o.id, short(o), hO(o))}</div>`;
     }
-    box.innerHTML = `<div class="pick"><button type="button" class="icon-btn close" data-act="mclose" aria-label="关闭">${ICON.x}</button>${body}</div>`;
+    box.innerHTML = `<div class="pick"><button type="button" class="icon-btn close" data-act="mclose" aria-label="关闭，回到怎么读">${ICON.x}</button>${body}</div>`;
     const rail = $(".map-rail");
     if (rail) rail.scrollTop = 0;
     if (!quiet && view.clientWidth <= 859) {  // one column: bring the card up, keep a strip of the map above it
@@ -2331,7 +2404,7 @@
       else if (act === "manchor" && st) {
         const an = mapApi.anchors.find((a) => a.kind + a.key === b.dataset.key);
         st.anchor = st.anchor === b.dataset.key ? null : b.dataset.key; st.pick = null;
-        if (an && st.anchor) { st.sel = null; mapApi.home(); setMapStep(LAST_STEP); }
+        if (an && st.anchor) { st.sel = an.oi; mapApi.home(); setMapStep(LAST_STEP); }
         pickCard(st.anchor && an ? { an } : null); mapApi.draw(); updateMapChrome();
       }
       else if (act === "zin" && st) mapApi.zoom(1.35);
