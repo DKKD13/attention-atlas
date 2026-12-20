@@ -2066,9 +2066,9 @@
     const anchorRows = M.anchors.map(([kind, key]) => {
       const w = kind === "watch" ? WL[+key] : null, s = kind === "signal" ? SG.find((x) => x.id === key) : null;
       if (!w && !s) return null;
-      return { kind, key, rank: s ? 0 : w.pri === "high" ? 1 : w.pri === "mid" ? 2 : 3, title: s ? s.title : wTitle(w), mark: s ? `<i class="pri sig" aria-hidden="true"></i>` : priMark(w), sub: s ? "正式信号" : `观察 ${w.num} · ${priOf(w)}` };
+      return { kind, key, rank: s ? 0 : w.pri === "high" ? 1 : w.pri === "mid" ? 2 : 3, title: s ? s.title : wTitle(w), tag: s ? `<span class="pri-p high">正式信号</span>` : `<span class="pri-p ${w.pri}">${esc(priOf(w))}</span>`, sub: s ? (s.date || "") : `观察 ${w.num}` };
     }).filter(Boolean).sort((a, b) => a.rank - b.rank);
-    const watch = anchorRows.map((r) => `<li><button type="button" data-act="manchor" data-key="${esc(r.kind + r.key)}" aria-pressed="false"><span class="gm-pm">${r.mark}</span><span class="gm-wt"><span class="t">${esc(r.title)}</span><span class="s">${esc(r.sub)}</span></span></button></li>`).join("");
+    const watch = anchorRows.map((r) => `<li><button type="button" data-act="manchor" data-key="${esc(r.kind + r.key)}" aria-pressed="false"><span class="gm-wt"><span class="s">${r.tag}<span class="num">${esc(r.sub)}</span></span><span class="t">${esc(r.title)}</span></span></button></li>`).join("");
     const nHigh = anchorRows.filter((r) => r.rank <= 1).length;
     const people = [...P].sort((a, b) => a.name.localeCompare(b.name)).filter((p) => p.onTimeline.length).map((p) => `<option value="${esc(p.id)}">${esc(p.name)}（${p.onTimeline.length} 条）</option>`).join("");
     const bars = STEP_COUNTS.map((n, i) => `<rect x="${i}" y="${20 - Math.min(20, 3 + n * 1.4)}" width="0.72" height="${Math.min(20, 3 + n * 1.4)}" class="${i <= RUN_STEP && i >= STEP_OF[keyOf(DAYCUT)] ? "rec" : ""}"></rect>`).join("");
@@ -2102,7 +2102,7 @@
             <ul class="gm-key">
               <li><span class="k"><i class="d1"></i><i class="d2"></i><i class="d3"></i></span><span>一个色团是一个技术方向，里面每个点是它时间线上的一条，点越大投入越深</span></li>
               <li><span class="k"><i class="ln"></i></span><span>灰线是 agent 在方向页里写的上位、相关链接</span></li>
-              <li><span class="k"><i class="pri sig"></i></span><span>橙点是 agent 自己标的：正式信号和高优先观察</span></li>
+              <li><span class="k"><i class="pri sig"></i></span><span>橙点是 agent 自己标的正式信号和高优先观察，其余观察选中方向后才出现</span></li>
             </ul>
             <h2 class="gm-ct gm-wh">图上的观察与信号<span class="pill num">${anchorRows.length}</span></h2>
             <p class="gm-cs">${nHigh ? `${nHigh} 条是 agent 标的高优先或正式信号，排在前面。` : ""}点一条，地图转到它所在的方向。</p>
@@ -2225,11 +2225,11 @@
     } else if (h.an) {
       const w = h.an.kind === "watch" ? WL[+h.an.key] : null, s = h.an.kind === "signal" ? SG.find((x) => x.id === h.an.key) : null;
       const c = w && rdOf(w), o = O[h.an.oi];
-      body = w ? `${kick(`${w.pri === "other" ? "" : priMark(w)}<span>观察 <span class="num">${esc(w.num)}</span></span><span>${esc(priOf(w))}</span>`)}<h2 class="pick-t">${esc(wTitle(w))}</h2>
+      body = w ? `${kick(`<span class="pri-p ${w.pri}">${esc(priOf(w))}</span><span>观察 <span class="num">${esc(w.num)}</span></span>`)}<h2 class="pick-t">${esc(wTitle(w))}</h2>
           ${o ? `<div class="gm-tags">${objLink(o)}</div>` : ""}
           ${c ? `<p class="x">${esc(str(c.summary))}</p>${str(c.why) ? `<h3 class="rd-h">为什么值得关注</h3><p class="x">${esc(c.why)}</p>` : ""}` : w.fields["当前"] ? md(w.fields["当前"], "") : ""}
           <div class="gm-acts"><a class="btn ink" href="${hW(w)}">读全文</a>${citeBtn("signal", w.num, wTitle(w), hW(w))}</div>`
-        : `${kick(`<i class="pri sig" aria-hidden="true"></i><span>agent 正式发出的信号</span>${s.date ? `<span class="num">${esc(s.date)}</span>` : ""}`)}<h2 class="pick-t">${esc(s.title)}</h2>${o ? `<div class="gm-tags">${objLink(o)}</div>` : ""}
+        : `${kick(`<span class="pri-p high">正式信号</span><span>agent 正式发出</span>${s.date ? `<span class="num">${esc(s.date)}</span>` : ""}`)}<h2 class="pick-t">${esc(s.title)}</h2>${o ? `<div class="gm-tags">${objLink(o)}</div>` : ""}
           <div class="gm-acts"><a class="btn ink" href="${hashFor("watch", s.id)}">读全文</a>${citeBtn("formal", s.id, s.title, hashFor("watch", s.id))}</div>`;
     } else {
       const o = O[h.h.oi];
@@ -2239,7 +2239,7 @@
       body = `${kick(`${famDot(o.fam)}<span>技术方向</span>${o.fam >= 0 && FAMS[o.fam] ? `<span>${esc(FAMS[o.fam].label)}</span>` : ""}<span>时间线 <span class="num">${o.timeline.length}</span> 条</span>`)}<h2 class="pick-t">${esc(short(o))}</h2>${short(o) !== o.title ? `<p class="gm-sub">${esc(o.title)}</p>` : ""}
         ${oLine(o) ? `<p class="x">${inline(oLine(o), "objects")}</p>` : ""}
         ${o.state || o.outside ? `<dl class="gm-st"><div><dt>研究圈</dt>${stage(o.state, IN_NAME, o.state_text)}</div><div><dt>外部</dt>${stage(o.outside, OUT_NAME, o.outside_text)}</div></dl>` : ""}
-        ${ws.length ? `<h3 class="rd-h">在观察的</h3><ul class="gm-ws">${ws.map((w) => `<li><a href="${hW(w)}">${w.pri === "other" ? "" : priMark(w)}<span>${esc(wTitle(w))}</span></a></li>`).join("")}</ul>` : ""}
+        ${ws.length ? `<h3 class="rd-h">在观察的</h3><ul class="gm-ws">${ws.map((w) => `<li><a href="${hW(w)}"><span class="pri-p ${w.pri}">${esc(priOf(w))}</span><span>${esc(wTitle(w))}</span></a></li>`).join("")}</ul>` : ""}
         ${recent.length ? `<h3 class="rd-h">最近几条</h3><ol class="gm-rc">${recent.map((t) => `<li><span class="d num">${esc(t.date)}</span><span class="w">${esc(cut(t.who, 40))}</span><span class="t">${esc(cut(noIt(t.text), 90))}</span></li>`).join("")}</ol>` : ""}
         <div class="gm-acts"><a class="btn ink" href="${hO(o)}">打开方向页</a>${citeBtn("direction", o.id, short(o), hO(o))}</div>`;
     }
