@@ -1,0 +1,21 @@
+{
+ "slug": "retractions-and-ai-text",
+ "source_sha": "81f408c83e26f3f6",
+ "model": "gemini-4-neon",
+ "model_version": "gemini-4-neon",
+ "backend": "openai",
+ "units": 42,
+ "status": {
+  "polished": 42
+ },
+ "seconds": 138.4,
+ "tokens": {
+  "in": 5236,
+  "out": 4178,
+  "think": 0
+ },
+ "chars_before": 6810,
+ "chars_after": 6829,
+ "fallbacks": {},
+ "polished_at": "2026-12-20T10:30:11+0800"
+}
