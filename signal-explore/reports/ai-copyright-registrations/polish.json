@@ -1,0 +1,22 @@
+{
+ "slug": "ai-copyright-registrations",
+ "source_sha": "9996a8bcc5974887",
+ "model": "gemini-4-neon",
+ "model_version": "gemini-4-neon",
+ "backend": "openai",
+ "units": 29,
+ "status": {
+  "polished": 28,
+  "polished_on_retry": 1
+ },
+ "seconds": 144.2,
+ "tokens": {
+  "in": 4181,
+  "out": 3313,
+  "think": 0
+ },
+ "chars_before": 4875,
+ "chars_after": 4889,
+ "fallbacks": {},
+ "polished_at": "2026-12-20T08:48:48+0800"
+}
