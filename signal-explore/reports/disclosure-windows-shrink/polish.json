@@ -1,0 +1,21 @@
+{
+ "slug": "disclosure-windows-shrink",
+ "source_sha": "f01caa1451882ebc",
+ "model": "gemini-4-neon",
+ "model_version": "gemini-4-neon",
+ "backend": "openai",
+ "units": 38,
+ "status": {
+  "polished": 38
+ },
+ "seconds": 84.9,
+ "tokens": {
+  "in": 3810,
+  "out": 3263,
+  "think": 0
+ },
+ "chars_before": 5523,
+ "chars_after": 5525,
+ "fallbacks": {},
+ "polished_at": "2026-12-20T09:43:09+0800"
+}
