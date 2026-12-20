@@ -1,0 +1,21 @@
+{
+ "slug": "companion-chatbot-crisis-duty",
+ "source_sha": "217a5a501eeb3e81",
+ "model": "gemini-4-neon",
+ "model_version": "gemini-4-neon",
+ "backend": "openai",
+ "units": 27,
+ "status": {
+  "polished": 27
+ },
+ "seconds": 117.8,
+ "tokens": {
+  "in": 3336,
+  "out": 3069,
+  "think": 0
+ },
+ "chars_before": 5540,
+ "chars_after": 5580,
+ "fallbacks": {},
+ "polished_at": "2026-12-20T09:36:44+0800"
+}
