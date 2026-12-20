@@ -1,0 +1,21 @@
+{
+ "slug": "verifier-domains-first",
+ "source_sha": "114bad95511aec17",
+ "model": "gemini-4-neon",
+ "model_version": "gemini-4-neon",
+ "backend": "openai",
+ "units": 34,
+ "status": {
+  "polished": 34
+ },
+ "seconds": 100.1,
+ "tokens": {
+  "in": 3753,
+  "out": 3219,
+  "think": 0
+ },
+ "chars_before": 5065,
+ "chars_after": 5064,
+ "fallbacks": {},
+ "polished_at": "2026-12-20T10:47:43+0800"
+}
