@@ -1,0 +1,21 @@
+{
+ "slug": "compute-leasing-under-export-control",
+ "source_sha": "c7b176cdf9c736a9",
+ "model": "gemini-4-neon",
+ "model_version": "gemini-4-neon",
+ "backend": "openai",
+ "units": 36,
+ "status": {
+  "polished": 36
+ },
+ "seconds": 63.0,
+ "tokens": {
+  "in": 4044,
+  "out": 3518,
+  "think": 0
+ },
+ "chars_before": 5466,
+ "chars_after": 5479,
+ "fallbacks": {},
+ "polished_at": "2026-12-20T09:37:49+0800"
+}
