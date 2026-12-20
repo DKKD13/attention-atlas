@@ -1,0 +1,22 @@
+{
+ "slug": "gas-turbine-queue-gw",
+ "source_sha": "c709804c678a3647",
+ "model": "gemini-4-neon",
+ "model_version": "gemini-4-neon",
+ "backend": "openai",
+ "units": 28,
+ "status": {
+  "polished": 27,
+  "polished_on_retry": 1
+ },
+ "seconds": 150.7,
+ "tokens": {
+  "in": 4402,
+  "out": 3509,
+  "think": 0
+ },
+ "chars_before": 4772,
+ "chars_after": 4763,
+ "fallbacks": {},
+ "polished_at": "2026-12-20T09:55:06+0800"
+}
