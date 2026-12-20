@@ -1,0 +1,22 @@
+{
+ "slug": "ai-job-cuts-not-in-filings",
+ "source_sha": "6c7706309c98fe26",
+ "model": "gemini-4-neon",
+ "model_version": "gemini-4-neon",
+ "backend": "openai",
+ "units": 31,
+ "status": {
+  "polished": 30,
+  "polished_on_retry": 1
+ },
+ "seconds": 120.2,
+ "tokens": {
+  "in": 3736,
+  "out": 2614,
+  "think": 0
+ },
+ "chars_before": 4162,
+ "chars_after": 4175,
+ "fallbacks": {},
+ "polished_at": "2026-12-20T09:08:37+0800"
+}
