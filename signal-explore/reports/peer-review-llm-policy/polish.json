@@ -1,0 +1,21 @@
+{
+ "slug": "peer-review-llm-policy",
+ "source_sha": "91d1be4fa32c7721",
+ "model": "gemini-4-neon",
+ "model_version": "gemini-4-neon",
+ "backend": "openai",
+ "units": 42,
+ "status": {
+  "polished": 42
+ },
+ "seconds": 148.3,
+ "tokens": {
+  "in": 5260,
+  "out": 4191,
+  "think": 0
+ },
+ "chars_before": 6494,
+ "chars_after": 6535,
+ "fallbacks": {},
+ "polished_at": "2026-12-20T10:22:34+0800"
+}
