@@ -1,0 +1,21 @@
+{
+ "slug": "ai-licensing-revenue-rolloff",
+ "source_sha": "eae522b1bf49a7e6",
+ "model": "gemini-4-neon",
+ "model_version": "gemini-4-neon",
+ "backend": "openai",
+ "units": 23,
+ "status": {
+  "polished": 23
+ },
+ "seconds": 112.1,
+ "tokens": {
+  "in": 3100,
+  "out": 2783,
+  "think": 0
+ },
+ "chars_before": 4837,
+ "chars_after": 4855,
+ "fallbacks": {},
+ "polished_at": "2026-12-20T09:10:32+0800"
+}
