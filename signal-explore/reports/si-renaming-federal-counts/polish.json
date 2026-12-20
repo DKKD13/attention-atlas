@@ -1,0 +1,21 @@
+{
+ "slug": "si-renaming-federal-counts",
+ "source_sha": "833744c4a309d492",
+ "model": "gemini-4-neon",
+ "model_version": "gemini-4-neon",
+ "backend": "openai",
+ "units": 23,
+ "status": {
+  "polished": 23
+ },
+ "seconds": 74.5,
+ "tokens": {
+  "in": 3286,
+  "out": 2745,
+  "think": 0
+ },
+ "chars_before": 4700,
+ "chars_after": 4700,
+ "fallbacks": {},
+ "polished_at": "2026-12-20T10:38:54+0800"
+}
