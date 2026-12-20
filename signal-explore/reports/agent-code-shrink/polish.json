@@ -1,0 +1,22 @@
+{
+ "slug": "agent-code-shrink",
+ "source_sha": "1e4b3638fcff0c19",
+ "model": "gemini-4-neon",
+ "model_version": "gemini-4-neon",
+ "backend": "openai",
+ "units": 28,
+ "status": {
+  "polished": 27,
+  "polished_on_retry": 1
+ },
+ "seconds": 82.5,
+ "tokens": {
+  "in": 3805,
+  "out": 2669,
+  "think": 0
+ },
+ "chars_before": 4764,
+ "chars_after": 4757,
+ "fallbacks": {},
+ "polished_at": "2026-12-20T08:22:03+0800"
+}
