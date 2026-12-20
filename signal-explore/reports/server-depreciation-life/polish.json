@@ -1,0 +1,21 @@
+{
+ "slug": "server-depreciation-life",
+ "source_sha": "a4efc4d54c6697f9",
+ "model": "gemini-4-neon",
+ "model_version": "gemini-4-neon",
+ "backend": "openai",
+ "units": 33,
+ "status": {
+  "polished": 33
+ },
+ "seconds": 121.2,
+ "tokens": {
+  "in": 4174,
+  "out": 3640,
+  "think": 0
+ },
+ "chars_before": 6098,
+ "chars_after": 6102,
+ "fallbacks": {},
+ "polished_at": "2026-12-20T10:34:29+0800"
+}
