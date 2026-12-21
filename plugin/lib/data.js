@@ -32,7 +32,7 @@ export function alertLevelOf(card) {
 export function gradeOf(card, priText = '') {
   const p = asObj(card?.priority), a = asObj(card?.alert)
   const why = str(p?.why).trim() || str(a?.why).trim()
-  const own = str(p?.level).trim().replace(/优先$/, '')
+  const own = (str(p?.level).trim() || str(card?.priority).trim()).replace(/优先$/, '')
   if (GRADES.includes(own)) return { level: own, why, from: 'priority' }
   const w = str(priText).trim()
   if (w) return { level: w === '高优先' ? '高' : /^中/.test(w) ? '中' : '低', why, from: 'agent' }
@@ -129,7 +129,11 @@ export function deriveModel({ graph, reader, runs, library, libraryItems, explor
   const lib = library && library.graph_label === graph.label ? library : null
   const items = libraryItems && libraryItems.graph_label === graph.label ? libraryRows(libraryItems, lib) : null
   const ex = explore && Array.isArray(explore.reports) ? explore : null
-  return { label: graph.label, objects: O, OI, signals, formal, run, runs: runList, day, library: lib, items, people: graph.people ?? [], explore: ex }
+  // a full report named by its id (summary.json "id", no observation number): graded by its own priority, newest first
+  const byId = signalV3 && typeof signalV3 === 'object' ? Object.entries(signalV3).filter(([k, r]) => !/^\d+$/.test(k) && r && typeof r === 'object' && r.id === k && str(r.title).trim())
+    .map(([k, r]) => ({ num: k, address: `signal-${k}`, title: str(r.title), v3: r, grade: gradeOf(r), day: str(r.signal_date) || (Array.isArray(r.timeline) ? r.timeline.filter(t => t && typeof t === 'object') : []).map(t => str(t.date)).reduce((a, d) => (d > a ? d : a), '') || str(r.as_of) }))
+    .sort((a, b) => b.day.localeCompare(a.day) || a.num.localeCompare(b.num)) : []
+  return { label: graph.label, objects: O, OI, signals, formal, run, runs: runList, day, library: lib, items, people: graph.people ?? [], explore: ex, byId }
 }
 
 /** Atlas data from one folder, cached by file mtime and size. */
@@ -188,11 +192,11 @@ export function overview(m) {
 
 export function signal(m, num) {
   const key = String(num ?? '').replace(/^#?signal-/, '').trim()
-  const s = m.signals.find(x => x.num === key)
+  const s = m.signals.find(x => x.num === key) ?? (m.byId ?? []).find(x => x.num === key)
   if (!s) {
     const f = m.formal.find(x => String(x.id) === key)
     if (f) return `正式信号 ${f.id}：${f.title}（${f.date}）\n地址：${f.address}\n技术方向：${f.objects.join('、') || '无'}`
-    return `没有编号为 ${key || '（空）'} 的观察或信号。现有编号：${m.signals.map(x => x.num).join('、')}`
+    return `没有编号为 ${key || '（空）'} 的观察或信号。现有编号：${[...m.signals, ...(m.byId ?? [])].map(x => x.num).join('、')}`
   }
   if (s.v3) return signalV3(s)
   if (s.v2) return signalV2(s)
@@ -240,12 +244,13 @@ function signalV3(s) {
   const src = r.sources && typeof r.sources === 'object' ? r.sources : {}
   const body = v3Body(r)
   const lines = [
-    `观察 ${s.num}：${r.title}`,
+    r.id === s.num ? `信号 ${s.num}${str(r.eyebrow) ? `（${str(r.eyebrow)}）` : ''}：${r.title}` : `观察 ${s.num}：${r.title}`,
     `地址：${s.address}；在面板里打开：atlas_open address=${s.address}`,
     r.lede ? `导语：${r.lede}` : null,
     objs(r.tiers).length ? `结论：\n${objs(r.tiers).map(t => `- ${str(t.status)}：${str(t.label)}`).join('\n')}` : null,
     [r.signal_date && `信号日 ${r.signal_date}`, r.first_seen && `最早可见 ${r.first_seen}`, r.as_of && `截至 ${r.as_of}`, r.window && `等结果的窗口 ${r.window}`, r.author && `作者 ${r.author}`, r.reviewer && `复核 ${r.reviewer}`,
-      Number.isInteger(src.opened) ? `来源 ${src.opened} 条打开过，${src.unopened ?? 0} 条没打开` : null].filter(Boolean).join('；') || null,
+      (r.id === s.num || r.format === 'v4') && objs(src.groups).some(g => Number.isInteger(g.count) && g.count > 0) ? `来源 ${objs(src.groups).filter(g => Number.isInteger(g.count) && g.count > 0).map(g => `${str(g.kind)} ${g.count}`).join(' · ')}`
+        : Number.isInteger(src.opened) ? `来源 ${src.opened} 条打开过，${src.unopened ?? 0} 条没打开` : null].filter(Boolean).join('；') || null,
     objs(r.key_numbers).length ? `关键数字：\n${objs(r.key_numbers).map(k => `- ${str(k.big)}：${str(k.text)}`).join('\n')}` : null,
     objs(r.timeline).length ? `时间线：\n${objs(r.timeline).map(t => `- ${str(t.date)} ${str(t.label)}${str(t.url) ? ` ${t.url}` : ''}`).join('\n')}` : null,
     body ? `报告正文：\n${body.length > V3_BODY_CAP ? body.slice(0, V3_BODY_CAP) + '\n……（正文较长，这里截到 ' + V3_BODY_CAP + ' 字）' : body}` : null,
@@ -326,10 +331,14 @@ export function listSignals(m, { priority, stage, limit = 50 } = {}) {
     else return `不认识的阶段 ${st}。分组：${GROUPS.map(([id, n]) => `${id}（${n}）`).join(' / ')}；圈内原词：${INSIDE.join(' / ')}；外部原词：${OUTSIDE.join(' / ')}；或 unplaced（未定）`
     notes.push(`阶段 ${st}`)
   }
-  const head = `${notes.length ? notes.join('，') + '：' : '全部观察：'}共 ${rows.length} 条`
+  // reports named by an id come first, newest first; a stage filter keeps them only for unplaced (they have no stage)
+  const ids = (m.byId ?? []).filter(s => !priority || s.grade.level === { high: '高', mid: '中', other: '低' }[priority]).filter(() => !stage || ['unplaced', '未定'].includes(String(stage).trim()))
+  const idLines = ids.map(s => `- ${s.num}. ${s.title} · 优先级 ${s.grade.level} · 地址 ${s.address}`)
+  const head = `${notes.length ? notes.join('，') + '：' : '全部观察：'}共 ${rows.length + ids.length} 条`
   const tail = s => (s.v2 || s.v3 ? '' : s.rewrite === 'skipped' ? ` · 12-14 版，这轮没有重写${s.rewriteWhy ? `（${s.rewriteWhy}）` : ''}` : ' · 12-14 版，重写中')
   const body = rows.slice(0, limit).map(s => `- ${s.num}. ${s.title} · 优先级 ${s.grade.level}${s.v3?.main_tier ? ` · ${s.v3.main_tier}` : ''} · ${groupName(s.group)} · ${stageLine(s)}${tail(s)}`)
-  return [head, ...body.map(noCodes), rows.length > limit ? `……还有 ${rows.length - limit} 条` : null].filter(Boolean).join('\n')
+  const all = [...idLines, ...body.map(noCodes)], more = rows.length + ids.length - Math.min(limit, all.length)
+  return [head, ...all.slice(0, limit), more > 0 ? `……还有 ${more} 条` : null].filter(Boolean).join('\n')
 }
 
 export function topic(m, id) {

@@ -82,7 +82,7 @@ export function createTools({ defineTool, data, hub, runner, webDir, overlayFile
       'source=一个信息源的分析（id 写 source-semianalysis 或 semianalysis）：类型、分级、属于研究者一手 / 研究圈 / 外部、库里条数和时间、讲得最多的方向、agent 在哪些观察和方向上引用了它、几条代表性条目；要接了本机资料库。',
       'person=一位研究员的介绍（id 写 person-lucas-beyer 或 lucas-beyer）：中文简介、机构、agent 在跟的方向、最近的一手工作、哪些观察引用了他们的材料。',
       '只读，不改任何文件。数据是哪一版、资料库服务连没连上用 atlas_status。',
-      '回答用户时，复测走到哪一步、外面知道多少都用面板上的大白话（如「另一个团队用同样方法复测过」「收录的外部来源都没提」），不写 R0–R5、E0–E5 这类代号；提醒级别各有几条以 atlas_status 为准，不要自己数，也不要去读面板的数据文件来数。',
+      '回答用户时，复测走到哪一步、外面知道多少都用面板上的大白话（如「另一个团队用同样方法复测过」「收录的外部来源都没提」），不写 R0–R5、E0–E5 这类代号；各优先级有几条以 atlas_status 为准，不要自己数，也不要去读面板的数据文件来数。',
     ].join(''),
     parameters: {
       op: { type: 'string', enum: ['overview', 'signal', 'signals', 'topic', 'library', 'explore', 'source', 'person'], required: true, description: '查什么。' },
@@ -325,7 +325,7 @@ export function createTools({ defineTool, data, hub, runner, webDir, overlayFile
     name: 'atlas_status',
     description: [
       '查 Atlas 面板此刻用的是哪一版数据：运行日期、面板源码目录（webDir）、各数据文件的修改时间、资料库服务（libraryHub）连不连得上以及它的条数和精读数、面板当前所在页面。',
-      '也给出观察卡的提醒级别计数（立即提醒、进周报、存档、放下各几条，所有观察都算，包括概览上不显示的）：用户问「有几条立即提醒」「各级别各几条」时，就用这里的数。用户问「数据是不是最新的」「资料库有多少条」「面板为什么没更新」或你怀疑数据和面板对不上时用。和 atlas_view 的区别：atlas_view 只回答用户正在看哪一页哪一条；atlas_status 回答数据本身是哪一版、从哪来、齐不齐。只读，不改任何文件。',
+      '也给出优先级计数（高、中、低各几条，所有信号都算，包括概览上不显示的）：用户问「有几条高优先」「各级别各几条」时，就用这里的数。用户问「数据是不是最新的」「资料库有多少条」「面板为什么没更新」或你怀疑数据和面板对不上时用。和 atlas_view 的区别：atlas_view 只回答用户正在看哪一页哪一条；atlas_status 回答数据本身是哪一版、从哪来、齐不齐。只读，不改任何文件。',
     ].join(''),
     parameters: {},
     isConcurrencySafe: () => true,
@@ -351,7 +351,7 @@ export function createTools({ defineTool, data, hub, runner, webDir, overlayFile
       }
       const v = hub.view
       lines.push(v ? `面板当前页面：${v.state.view ?? '未知'}${v.state.item ? ` · ${v.state.item}` : ''}（${ago(Date.now() - v.at)}汇报），面板读的数据是 ${v.state.run ?? '?'}${label && v.state.run && v.state.run !== label ? `，和磁盘上的 ${label} 不一致，面板可能还没重新载入` : ''}。` : '面板当前页面：还没有面板汇报过（用户可能没打开 Atlas）。')
-      try { const sg = model().signals, nv = sg.filter(x => x.v2).length, rest = [[sg.filter(x => !x.v2 && x.rewrite !== 'skipped').length, '还在重写'], [sg.filter(x => !x.v2 && x.rewrite === 'skipped').length, '这轮没有重写']].filter(([k]) => k); if (sg.length) lines.push(`观察卡：新卡 ${nv} / ${sg.length}（已有 ${nv} 条换成新写法${rest.map(([k, l]) => `，${k} 条${l}`).join('')}${rest.length ? '，这些暂时显示 12-14 的版本' : ''}）。`); const lvl = ['立即提醒', '进周报', '存档', '放下'], withLv = sg.filter(x => x.v2?.alert?.level), other = withLv.filter(x => !lvl.includes(x.v2.alert.level)).length, hidden = withLv.filter(x => x.v2.overview_hide).map(x => x.num), none = sg.length - withLv.length; if (withLv.length) lines.push(`提醒级别（${withLv.length} 条新卡都算${hidden.length ? `，含概览上不显示的 ${hidden.join('、')}` : ''}）：${lvl.map(l => `${l} ${withLv.filter(x => x.v2.alert.level === l).length}`).join(' · ')}${other ? ` · 其他 ${other}` : ''}${none ? `；另有 ${none} 条还是 12-14 版，没有提醒级别` : ''}。回答提醒级别的条数时以这一行为准。`) } catch {}
+      try { const sg = model().signals, nv = sg.filter(x => x.v2).length, rest = [[sg.filter(x => !x.v2 && x.rewrite !== 'skipped').length, '还在重写'], [sg.filter(x => !x.v2 && x.rewrite === 'skipped').length, '这轮没有重写']].filter(([k]) => k); if (sg.length) lines.push(`观察卡：新卡 ${nv} / ${sg.length}（已有 ${nv} 条换成新写法${rest.map(([k, l]) => `，${k} 条${l}`).join('')}${rest.length ? '，这些暂时显示 12-14 的版本' : ''}）。`); const hidden = sg.filter(x => x.v2?.overview_hide).map(x => x.num); if (sg.length) lines.push(`优先级（全部 ${sg.length} 条信号都算${hidden.length ? `，含概览上不显示的 ${hidden.join('、')}` : ''}）：${['高', '中', '低'].map(l => `${l} ${sg.filter(x => x.grade?.level === l).length}`).join(' · ')}。回答各优先级条数时以这一行为准。`) } catch {}
       if (notes) { const { notes: ns, thinks } = notes.list(); lines.push(`批注 ${ns.length} 条，思考卡 ${thinks.length} 张。`) }
       return lines.join('\n')
     },

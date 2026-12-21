@@ -62,4 +62,90 @@ def _api_get(self, ep, qs):
     return send(code, body, *a, **k)
 
 hub.H._api_get = _api_get
+
+# ---- atlas-hidden: display rule (begin) ----
+# Items on the hidden list stay in the store as raw material, but the Atlas page does not show them. Only requests
+# that carry view=shown (the Atlas page's hubGet and its two meta reads; the @ menu's search_items with body view=shown)
+# run on a connection where items / item_labels / item_keys are read-only views without the hidden uids, so lists,
+# search, people and source pages and every count agree. Everything else (the agent's /api/tool, /api/item, /api/chat,
+# atlas_read's profile reads, the hub's own /library/ page) is unchanged and still sees every item.
+# The list: ATLAS_HIDDEN_DB (default ~/atlas-dev/atlas-hidden/hidden.db), table hidden(uid PRIMARY KEY, reason, why).
+# No file = no filtering. Edits to the file take effect on the next request (the cache key carries its mtime).
+import sqlite3 as _sq, threading as _th, urllib.parse as _up, time as _time, traceback as _tb
+HIDDEN_DB = os.path.expanduser(os.environ.get("ATLAS_HIDDEN_DB", "~/atlas-dev/atlas-hidden/hidden.db"))
+_SHOWN = _th.local()
+_SHOWN_GET = {"meta", "facets", "items", "people", "people_facets", "person", "sources", "source"}
+_db0, _cached0, _get0, _post0 = hub.db, hub.cached, hub.H._api_get, hub.H._api_post
+
+def _hidden_stamp():
+    try:
+        return os.stat(HIDDEN_DB).st_mtime_ns
+    except OSError:
+        return None
+
+def _shown_db():
+    if not getattr(_SHOWN, "on", False):
+        return _db0()
+    uri = lambda p: "file:" + _up.quote(os.path.abspath(p)) + "?mode=ro"
+    con = _sq.connect(uri(hub.importer.DB), uri=True, timeout=30)  # the page's reads never write
+    con.execute("PRAGMA busy_timeout=30000")
+    con.execute("ATTACH DATABASE ? AS hid", (uri(HIDDEN_DB),))
+    con.executescript(
+        "CREATE TEMP VIEW items AS SELECT rowid AS rowid, * FROM main.items WHERE uid NOT IN (SELECT uid FROM hid.hidden);"
+        "CREATE TEMP VIEW item_labels AS SELECT * FROM main.item_labels WHERE uid NOT IN (SELECT uid FROM hid.hidden);"
+        "CREATE TEMP VIEW item_keys AS SELECT * FROM main.item_keys WHERE uid NOT IN (SELECT uid FROM hid.hidden);")
+    return con
+
+def _shown_cached(con, key, compute):
+    if getattr(_SHOWN, "on", False):
+        key = ("view=shown", _SHOWN.stamp) + tuple(key)
+    return _cached0(con, key, compute)
+
+def _shown_get(self, ep, qs):
+    want = qs.pop("view", None) == "shown"
+    _SHOWN.stamp = _hidden_stamp()
+    _SHOWN.on = want and ep in _SHOWN_GET and _SHOWN.stamp is not None
+    try:
+        return _get0(self, ep, qs)
+    finally:
+        _SHOWN.on = False
+
+def _shown_post(self, ep, body):
+    want = isinstance(body, dict) and body.pop("view", None) == "shown"
+    _SHOWN.stamp = _hidden_stamp()
+    _SHOWN.on = want and ep == "tool" and _SHOWN.stamp is not None
+    try:
+        return _post0(self, ep, body)
+    finally:
+        _SHOWN.on = False
+
+hub.db, hub.cached = _shown_db, _shown_cached
+
+def _shown_warm():
+    """The page's first screen (meta, unfiltered facets) is computed ahead for view=shown too, as warm_loop does."""
+    seen = None
+    while True:
+        _time.sleep(25)
+        stamp = _hidden_stamp()
+        if stamp is None:
+            continue
+        _SHOWN.on, _SHOWN.stamp = True, stamp
+        try:
+            con = hub.db()
+            try:
+                now = (hub._stamp(con), stamp)
+                if now != seen:
+                    hub.cached(con, ("meta",), lambda: hub.queries.meta(con))
+                    hub.cached(con, ("facets", ()), lambda: hub._facets(con, {}))
+                    seen = now
+            finally:
+                con.close()
+        except Exception:
+            _tb.print_exc()
+        finally:
+            _SHOWN.on = False
+
+_th.Thread(target=_shown_warm, daemon=True).start()
+hub.H._api_get, hub.H._api_post = _shown_get, _shown_post
+# ---- atlas-hidden: display rule (end) ----
 hub.main()

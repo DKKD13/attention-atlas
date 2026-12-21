@@ -39,13 +39,18 @@
 .v3-fn button { position: relative; padding: 0 1px; border: 0; background: none; color: var(--brand); font: inherit; font-size: var(--fs-label); font-variant-numeric: tabular-nums; text-decoration: none; cursor: pointer; }
 .v3-fn button::before { content: ""; position: absolute; inset: -6px -4px; }
 .v3-fn button:hover { color: var(--brand-deep); }
+.v3-fn a.v3-a { text-decoration: none; }
+/* ++underline++: the point a paragraph lands on; Atlas's accent (--mark), 2px, set apart from the blue links */
+.v3 u.v3-u { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; text-decoration-color: var(--mark); }
+.v3 u.v3-u a.v3-a { text-decoration: none; }
 
 /* tags: Atlas's .tag, coloured by tier */
 .v3-tag { flex: none; justify-content: center; min-width: 52px; }
 .v3-tag.t-sig { border-color: var(--mark); background: var(--mark); color: var(--paper); font-weight: var(--fw-strong); }
 .v3-tag.t-ok { border-color: transparent; background: var(--brand-soft); color: var(--brand-deep); }
 .v3-tag.t-lead { border-color: var(--rule-ctl); color: var(--ink-soft); }
-.v3-tag.t-other { border-color: transparent; background: var(--paper-well); color: var(--graphite); }
+.v3-tag.t-other, .v3-tag.t-none { border-color: transparent; background: var(--paper-well); color: var(--graphite); }
+.v3-tag.t-diff { border-color: var(--mark); background: transparent; color: var(--mark-ink); }
 .watch-row .v3-tag { height: 18px; min-width: 0; padding: 0 6px; }
 .v3-tiers { list-style: none; display: flex; flex-direction: column; }
 .v3-tiers li { display: flex; align-items: flex-start; gap: 12px; padding: 10px 0; border-top: 1px solid var(--rule); line-height: 1.7; }
@@ -135,3 +140,61 @@
 @container sdet (max-width: 759px) { .v3-toc { display: none; } }
 .v3-tl a.v3-a { white-space: nowrap; }
 .v3-fig-flow .v3-box { padding: 8px 10px; }
+
+/* the signal-page spec v0.6 (tiers with basis, class v3-v4): 要点, 变了多少, the 材料 table, quotes.
+   Grey small text only for chart subtitles and sources, quote source lines and dates; everything else is body text. */
+.v3-keys { padding-left: 1.2em; display: flex; flex-direction: column; gap: 10px; }
+.v3-main .v3-keys li { line-height: 1.8; }
+.v3-main p.v3-ft { margin: 0 0 2px; font-size: var(--fs-body); font-weight: var(--fw-strong); color: var(--ink); }
+.v3-main p.v3-fs { margin: 0 0 14px; font-size: var(--fs-label); color: var(--graphite); }
+.v3-fig figcaption .v3-fcap, .v3-fig figcaption .v3-fsrc { display: block; }
+.v3-v4 .v3-fig figcaption .v3-fcap { font-size: var(--fs-body); color: var(--ink); }
+.v3-v4 .v3-fig figcaption .v3-fsrc { margin-top: 4px; font-size: var(--fs-label); color: var(--graphite); }
+.v3-quote.v3-cq { border-left-color: var(--brand); }
+.v3-main .v3-cq p { margin: 0 0 4px; }
+.v3-main .v3-cq p.v3-orig { color: var(--ink); }
+.v3-main .v3-cq p.v3-by, .v3-main .v3-mat p.v3-by { margin: 0; font-size: var(--fs-label); color: var(--graphite); }
+.v3-mat { table-layout: fixed; font-size: var(--fs-body); }
+.v3-mat th:nth-child(1) { width: 5.5em; }
+.v3-mat th:nth-child(2) { width: 31%; }
+.v3-mat th:nth-child(3) { width: 31%; padding-left: 16px; }
+.v3-mat td { padding: 14px 16px 14px 0; line-height: 1.7; }
+.v3-main .v3-mat td p { font-size: var(--fs-body); line-height: 1.7; }
+.v3-main .v3-mat td p + p, .v3-main .v3-mat td p + .v3-mq { margin-top: 8px; }
+.v3-mat td.v3-md-d { white-space: nowrap; font-size: var(--fs-label); color: var(--graphite); }
+.v3-mat td.v3-mqc { border-left: 2px solid var(--brand); padding-left: 14px; }
+.v3-mq + .v3-mq { margin-top: 12px; }
+.v3-main .v3-mat .v3-mq p { margin: 0 0 2px; }
+.v3-main .v3-mat .v3-mq p.v3-orig { color: var(--ink); }
+@container v3mat (max-width: 699px) {
+  .v3-mat, .v3-mat tbody, .v3-mat tr, .v3-mat td { display: block; width: auto !important; }
+  .v3-mat thead { display: none; }
+  .v3-mat tr { padding: 12px 0; border-bottom: 1px solid var(--rule); }
+  .v3-mat td { padding: 4px 0; border-bottom: 0; }
+  .v3-mat td.v3-mqc { margin: 6px 0; padding-left: 14px; }
+}
+.v3-v4 .v3-t th, .v3-v4 .v3-h4 small, .v3-v4 .v3-kv dt, .v3-v4 .v3-srcline, .v3-v4 .v3-main p.v3-srcline { font-size: var(--fs-body); color: var(--ink); }
+.v3-v4 .v3-t th { font-weight: var(--fw-strong); }
+.v3-main p.v3-foot { margin-top: -12px; }
+.v3-v4 .v3-kv dd { font-size: var(--fs-body); padding-top: 8px; }
+
+/* 表题 (spec v0.6): the line above a table, 16px / 600, without the 「表题：」 prefix */
+.v3-main p.v3-tt { margin: 20px 0 6px; font-size: 16px; font-weight: 600; line-height: 1.6; color: var(--ink); }
+.v3-main p.v3-tt + .v3-tw, .v3-main p.v3-tt + .v3-fig { margin-top: 0; }
+/* the 材料 table (with its title) breaks out of the reading column to the full content width on wide panes, so the
+   four columns fit; every other block keeps the reading width. The rail column sits right after the reading column,
+   so full width = reading column + gap + rail. It paints over the sticky contents list while it scrolls past.
+   Below 700px of its own width it stacks (container v3mat). */
+.v3-matx { container: v3mat / inline-size; position: relative; z-index: 1; background: var(--paper); }
+@container sdet (min-width: 760px) {
+  .v3-v4 .v3-grid { grid-template-columns: minmax(0, 46em) 240px; }
+  .v3-v4 .v3-matx { width: calc(100% + 36px + 240px); }
+}
+
+/* spec v1.0: every signal page in one layout; a 材料 table with no 这说明什么 column; old key numbers in the body;
+   the 信号 list's one line (two at most) and its date */
+.v3-mat3 th:nth-child(2) { width: 45%; }
+.v3-mat3 th:nth-child(3) { width: auto; }
+.v3-main .v3-numl strong { font-variant-numeric: tabular-nums; }
+.sig-row .x.clamp { -webkit-line-clamp: 2; }
+.sig-row .m .num { font-size: var(--fs-label); color: var(--graphite); }

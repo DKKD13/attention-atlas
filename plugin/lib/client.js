@@ -237,6 +237,25 @@ window.__ModuleLoader__.load({
 			if (!wrap) return [];
 			return [...wrap.querySelectorAll("[data-block^='panel.']")].map((n) => n.dataset.block);
 		}
+		// what a quote from the page reads like in the input: where it is from, its title and the words picked;
+		// no ids, no markdown quote marks, no instructions for the agent (the agent finds the record by its title)
+		const IDISH = /\b(?:arxiv|x|github|substack|huggingface|hf|rss|youtube|web)(?::[^\s，。、；)）]+)+/gi;
+		function cleanCite(d) {
+			const text = String(d.text || ""), ref = d.ref || {};
+			const first = text.split("\n")[0], head = (first.match(/^\[([^\]]*)\]/) || [])[1] || "";
+			const where = head.split("·").map((x) => x.trim().replace(/^Atlas\s*/, "")).filter((x) => x && !/^[\d-]+$/.test(x) && !/^\d{1,2}-\d{2}$/.test(x) && !/^(uid|资料)\s/.test(x)).join(" · ");
+			let title = typeof ref.title === "string" && ref.title && ref.title[0] !== "[" ? ref.title : "";
+			if (!title) {
+				let rest = head ? first.slice(head.length + 2).trim() : first.trim();
+				if (rest.indexOf("：") >= 0) rest = rest.slice(rest.indexOf("：") + 1);
+				title = rest.split(/\s{2,}| 请| 这条| 回放批次/)[0];
+			}
+			title = title.replace(IDISH, "").replace(/\s+/g, " ").trim();
+			if (title.length > 90) title = title.slice(0, 89) + "…";
+			const body = text.split("\n").filter((l) => /^>\s?/.test(l)).map((l) => l.replace(/^>\s?/, "").trim()).filter(Boolean).join(" ").replace(IDISH, "").trim();
+			const words = body.length > 600 ? body.slice(0, 599) + "…" : body;
+			return "Atlas" + (where ? " · " + where : "") + (title ? "｜" + title : "") + (words ? "\n「" + words + "」" : "");
+		}
 		function onMessage(e) {
 			// A frame's window object survives navigation, so e.source alone does not say that the page in it is
 			// still ours: without this check a document navigated into the frame could pass itself off as the page
@@ -271,7 +290,7 @@ window.__ModuleLoader__.load({
 					.catch(() => (cite ? cite(text, frame.sessionId).then(() => say("已放进对话输入框，回车发送")) : Promise.reject(new Error("这个 DSH 没有对话输入接口"))))
 					.catch((err) => say("没能发到对话：" + (err && err.message ? err.message : err), true));
 			} else if (d.type === "atlas.cite" && typeof d.text === "string" && cite) {
-				cite(d.text, frame.sessionId).then(
+				cite(cleanCite(d), frame.sessionId).then(
 					(status) => (status === "blocked" ? say("对话正在发送，引用没有放进输入框", true) : say("已放进对话输入框，改好后再发")),
 					(err) => say("没能放进输入框：" + (err && err.message ? err.message : err), true),
 				);
@@ -586,9 +605,9 @@ window.__ModuleLoader__.load({
 		}
 		function addressName(a) {
 			const m = String(a || "").match(/^(signal|topic|person|explore)-(.+)$/);
-			if (m) return (m[1] === "signal" ? "观察 " : m[1] === "topic" ? "技术方向 " : m[1] === "explore" ? "独立挖掘报告 " : "研究者 ") + m[2];
+			if (m) return (m[1] === "signal" ? "信号 " : m[1] === "topic" ? "技术方向 " : m[1] === "explore" ? "独立挖掘报告 " : "研究者 ") + m[2];
 			const v = (String(a || "").match(/(?:^|&)v=([a-z]+)/) || [])[1] || String(a || "").split("-")[0];
-			return { overview: "概览", signals: "观察与信号", topics: "技术方向", library: "资料库", map: "图谱", runs: "运行", explore: "独立挖掘" }[v] || "Atlas";
+			return { overview: "概览", signals: "信号", topics: "技术方向", library: "资料库", map: "图谱", runs: "运行", explore: "独立挖掘" }[v] || "Atlas";
 		}
 		function OpenToolView(props) {
 			const args = toolArgs(props), res = toolResult(props), address = openAddressOf(args);
@@ -601,7 +620,7 @@ window.__ModuleLoader__.load({
 
 		// starter questions above the input of the Atlas conversation; a click writes the draft, the person sends it
 		// plain words, at most 16 characters each; the long two share the second column of the 2x2 grid
-		const STARTERS = ["今天有什么值得看？", "哪些观察还缺第二个来源？", "两周内谁在讲 KV cache？", "哪些方向圈内在讲、外面还没人讲？"];
+		const STARTERS = ["今天有什么值得看？", "哪些信号还缺第二个来源？", "两周内谁在讲 KV cache？", "哪些方向圈内在讲、外面还没人讲？"];
 		let startersOff = false;
 		function StarterDock(props) {
 			const [, set] = useState(0);
@@ -727,7 +746,9 @@ window.__ModuleLoader__.load({
 				chat.open = (id) => cctx.uiWorkspace.openSession(id);
 				chat.draft = (id, text) => cctx.sessions.using(id, { source: "workspaceOperation" }, async (reference) => {
 					const binding = await reference.ready;
-					return cctx.conversation.input.requestDraftInitialization(binding, { prompt: text, whenDraftExists: "append" });
+					const status = cctx.conversation.input.requestDraftInitialization(binding, { prompt: text, whenDraftExists: "append" });
+				try { const sh = typeof cctx.conversation.input.shellFor === "function" && cctx.conversation.input.shellFor(binding); if (status === "applied" && sh && typeof sh.focus === "function") setTimeout(() => sh.focus(), 0); } catch (e) { /* focus is a courtesy */ }
+				return status;
 				});
 				// send as the person: from the page's question box only. Without a conversation beside the page it goes to the Atlas conversation.
 				chat.send = async (sessionId, text) => {

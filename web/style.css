@@ -2184,3 +2184,77 @@ body { text-autospace: ideograph-alpha ideograph-numeric; }
 .page.ov .ov-runs tbody th, .page.ov .ov-runs tbody td { font-size: var(--fs-body); font-weight: var(--fw-normal); color: var(--ink); }
 .page.ov .lkey span { font-size: var(--fs-label); }
 .page.ov .ov-side .ov-browse { flex-wrap: wrap; }
+
+/* ---------- phase 2 (p2-sweep): one button system site-wide. Secondary = the 32px button 概览 already uses: 32 high,
+   radius 8, 1px neutral border, 13 text, 14 icon; primary = the same box filled; icon buttons (.icon-btn, .play) keep
+   their own round shape. Library item actions (原文 / 单独打开 / 放入对话) are .btn and follow. ---------- */
+.btn:not(.icon-btn):not(.play):not(.gm *), .lead-tools .btn, .edge-row button.btn, .topic-route .btn, .compare-head button.btn, .lib .lib-side > .btn {
+  min-height: 32px !important; height: 32px !important; min-width: 0; padding: 0 12px !important; gap: 6px;
+  border: 1px solid var(--rule-firm) !important; border-radius: 8px !important; background: var(--paper); color: var(--ink);
+  font-size: var(--fs-label) !important; font-weight: var(--fw-normal) !important; line-height: 1; }
+.btn:not(.icon-btn):not(.play):not(.gm *) svg { width: 14px; height: 14px; flex: none; }
+.btn:not(.icon-btn):not(.play):not(.gm *):hover { border-color: var(--brand) !important; background: var(--brand-soft); color: var(--brand); }
+.btn.ink:not(.icon-btn):not(.play), .btn.primary:not(.icon-btn):not(.play), .btn[aria-pressed="true"]:not(.icon-btn):not(.play) {
+  background: var(--brand) !important; border-color: var(--brand) !important; color: var(--on-brand) !important; font-weight: var(--fw-strong) !important; }
+/* 资料库 list rows: kind and time one quiet 13px line, author 16/600, text 15/400 clamped to 2 lines, actions small */
+.its .it .it-k, .its .it .it-k .k { font-size: var(--fs-label); font-weight: var(--fw-normal); color: var(--graphite); }
+.its .it .it-src { font-size: var(--fs-h3); font-weight: var(--fw-strong); }
+.its .it .it-top .dim { font-size: var(--fs-label); color: var(--graphite); }
+.its .it:not(:has(.it-x.full)) .it-x { font-size: var(--fs-body); font-weight: var(--fw-normal); line-height: 1.6; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.its .it .it-m { gap: 8px; }
+/* 资料库 reading view: one 720px column, body 16 / 1.75, meta quiet */
+#oneArticle .rdr { max-width: 1120px; }
+#oneArticle .rdr .its { max-width: 720px; }
+#oneArticle .it-x.full { font-size: var(--fs-h3); font-weight: var(--fw-normal); line-height: 1.75; max-width: 720px; }
+#oneArticle .it-top .it-src { font-size: var(--fs-h2); }
+#oneArticle .source-line, #oneArticle .note, #oneArticle .it-k { font-size: var(--fs-label); color: var(--graphite); }
+#oneArticle .source-line b, #oneArticle .it-k .k { font-weight: var(--fw-normal); }
+#oneArticle .rdr-h { font-size: var(--fs-label); font-weight: var(--fw-strong); color: var(--graphite); }
+/* a count next to a title is plain meta text, not a pill */
+.page.ov .h-sec .pill { padding: 0; background: none; border: 0; font-size: var(--fs-label); font-weight: var(--fw-normal); color: var(--graphite); }
+
+/* wrap-quick: reading text wraps at word boundaries; long URLs still break */
+.md, .it-x { overflow-wrap: break-word; hyphens: auto; }
+.md a, .it-x a { overflow-wrap: anywhere; }
+/* /wrap-quick */
+
+/* ---- graph-ui: 回放条、柱形、说明按钮 ---- */
+.gm .replay { grid-template-columns: auto auto auto minmax(0, 1fr) auto; gap: 8px 12px; padding: 12px 24px 12px; }
+.gm .replay .play, .gm .replay .map-q { position: relative; display: inline-grid; place-items: center; width: 32px !important; height: 32px !important; min-width: 32px; padding: 0;
+  border: 1px solid var(--rule-firm) !important; border-radius: 8px !important; background: var(--paper) !important; color: var(--ink) !important;
+  font: var(--fw-normal) var(--fs-label)/1 inherit; cursor: pointer; transition: background-color .15s, border-color .15s, color .15s; }
+.gm .replay .play svg { width: 12px; height: 12px; }
+.gm .replay .play:hover, .gm .replay .map-q:hover, .gm .replay .map-q[aria-expanded="true"] { border-color: var(--brand) !important; background: var(--brand-soft) !important; color: var(--brand) !important; }
+.gm .replay .play::before { inset: -6px; }
+.gm .replay .play:focus-visible, .gm .replay .map-q:focus-visible { outline: 2px solid var(--brand) !important; outline-offset: 2px !important; }
+.gm .replay .map-bin { margin-left: 4px; }
+.gm .replay .day { font-size: var(--fs-body); font-weight: var(--fw-strong); }
+.gm .replay #mapStepN { font-size: var(--fs-label); font-weight: var(--fw-normal); color: var(--graphite); white-space: nowrap; }
+.gm .replay .hint { font-size: var(--fs-label); font-weight: var(--fw-normal); color: var(--graphite); }
+.gm .replay .hint b { font-weight: var(--fw-strong); color: var(--ink); }
+.gm .track { height: 56px !important; }
+.gm .track .hist { left: 6px; top: 0; width: calc(100% - 12px); height: 28px; }
+.gm .track .hist rect { fill: color-mix(in srgb, var(--ink-soft) 38%, transparent); }
+.gm .track .hist rect.sel { fill: var(--brand); }
+.gm .track .hist rect.later { fill: color-mix(in srgb, var(--ink-soft) 16%, transparent); }
+.gm .track input[type=range] { -webkit-appearance: none; appearance: none; top: 22px; height: 16px !important; background: transparent; cursor: pointer; }
+.gm .track input[type=range]::-webkit-slider-runnable-track { height: 2px; border-radius: 1px; background: var(--rule-firm); }
+.gm .track input[type=range]::-moz-range-track { height: 2px; border-radius: 1px; background: var(--rule-firm); }
+.gm .track input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 12px; height: 12px; margin-top: -5px; border-radius: 50%; background: var(--brand); border: 2px solid var(--paper); box-shadow: 0 0 0 1px var(--brand); }
+.gm .track input[type=range]::-moz-range-thumb { width: 10px; height: 10px; border-radius: 50%; background: var(--brand); border: 2px solid var(--paper); }
+.gm .track input[type=range]:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+.gm .hist-axis { position: absolute; left: 6px; right: 6px; top: 38px; height: 16px; pointer-events: none; font-size: var(--fs-label); line-height: 16px; color: var(--graphite); }
+.gm .hist-axis .ax { position: absolute; top: 0; transform: translateX(-50%); white-space: nowrap; }
+.gm .hist-axis .ax[hidden] { display: none; }
+.gm .hist-axis .ax.now { transform: none; color: var(--brand); font-weight: var(--fw-normal); }
+.gm .hist-axis .ax.now.r { transform: translateX(-100%); }
+.gm .map-key:not(:has(> span:not(:empty):not([hidden]))) { display: none; }
+.gm .map-help { margin: 0 24px; padding: 10px 12px; border: 1px solid var(--rule-firm); border-radius: 8px; background: var(--paper); color: var(--ink-soft); font-size: var(--fs-label); line-height: 1.5; }
+.gm .map-help[hidden] { display: none; }
+@media (max-width: 900px) {
+  .gm .replay { grid-template-columns: auto auto minmax(0, 1fr); padding: 8px 16px 12px; }
+  .gm .replay .track { grid-column: 1 / -1; }
+  .gm .replay .hint { display: block; grid-column: 1 / -1; white-space: normal; }
+  .gm .map-help { margin: 0 16px; }
+}
+/* ---- /graph-ui ---- */
