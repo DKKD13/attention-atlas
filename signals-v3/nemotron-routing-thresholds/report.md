@@ -30,8 +30,7 @@ cap: 橙色两行合计 77 单。答案改变又转回本地的有 0 单。按 9
 
 为了分别展示工单转出和转回的情况，表 1 挑选了[一封查包裹的德语来信和一封问门店的波兰语来信](https://raw.githubusercontent.com/michalwolinski/nemotron-decision-model-dgx-spark/4a1d80d7790e5ebf1c75ed4083cdb9cc6ce5f91d/bench/tickets.jsonl)。这两单的类别和语言在[原版](https://raw.githubusercontent.com/michalwolinski/nemotron-decision-model-dgx-spark/4a1d80d7790e5ebf1c75ed4083cdb9cc6ce5f91d/runs/bf16-default-c1.jsonl)和[压缩版](https://raw.githubusercontent.com/michalwolinski/nemotron-decision-model-dgx-spark/4a1d80d7790e5ebf1c75ed4083cdb9cc6ce5f91d/runs/nvfp4-default-c1.jsonl)都已过线，因此它们的去向只取决于优先级。
 
-表 1　两个版本都选了普通优先级，结果包裹单被转出，门店单留了下来
-
+表题：表 1　两个版本都选了普通优先级，结果包裹单被转出，门店单留了下来
 | 工单 | 原版普通得分 | 压缩版普通得分 | 按九成线处理 |
 |---|---:|---:|---|
 | 包裹没收到 | 93.12% | 72.97% | 本地转大模型 |
@@ -55,8 +54,7 @@ cap: 橙色两行合计 77 单。答案改变又转回本地的有 0 单。按 9
 
 逐单查看[原版](https://raw.githubusercontent.com/michalwolinski/nemotron-decision-model-dgx-spark/4a1d80d7790e5ebf1c75ed4083cdb9cc6ce5f91d/runs/bf16-default-c1.jsonl)和[压缩版](https://raw.githubusercontent.com/michalwolinski/nemotron-decision-model-dgx-spark/4a1d80d7790e5ebf1c75ed4083cdb9cc6ce5f91d/runs/nvfp4-default-c1.jsonl)中需要转出的那一侧，这 77 单里有 58 单的最低分都落在优先级上，而且全都选了“普通”。[原题把普通写成其余情况](https://raw.githubusercontent.com/michalwolinski/nemotron-decision-model-dgx-spark/4a1d80d7790e5ebf1c75ed4083cdb9cc6ce5f91d/bench/nd_run.py)，改写后的要求是顾客没提截止日期，也没说不着急。如果“普通”的边界模糊会放大分数波动，那么把边界写清楚之后，因为优先级而改道的工单就应该先减少。表 2 用另一种改写方式作为对照。（推断）
 
-表 2　两次改写之后，被改过的那一问都不再是答案相同却改道时的最低分
-
+表题：表 2　两次改写之后，被改过的那一问都不再是答案相同却改道时的最低分
 | 按原理应该看到什么 | 实际数据，单位为单 | 对上了吗 |
 |---|---|---|
 | 保持版本与运行条件，改道应少 | 逐单重跑，[原版](https://raw.githubusercontent.com/michalwolinski/nemotron-decision-model-dgx-spark/4a1d80d7790e5ebf1c75ed4083cdb9cc6ce5f91d/runs/bf16-default-c1.jsonl)对[第二遍](https://raw.githubusercontent.com/michalwolinski/nemotron-decision-model-dgx-spark/4a1d80d7790e5ebf1c75ed4083cdb9cc6ce5f91d/runs/bf16-default-c1-repeat.jsonl)和[压缩版](https://raw.githubusercontent.com/michalwolinski/nemotron-decision-model-dgx-spark/4a1d80d7790e5ebf1c75ed4083cdb9cc6ce5f91d/runs/nvfp4-default-c1.jsonl)对[第二遍](https://raw.githubusercontent.com/michalwolinski/nemotron-decision-model-dgx-spark/4a1d80d7790e5ebf1c75ed4083cdb9cc6ce5f91d/runs/nvfp4-default-c1-repeat.jsonl)各 0/1,000 改道 | 对，压缩版仍有 2 单改答案 |
@@ -202,6 +200,7 @@ pratikgx 在 Mac 上[自行转换模型](https://huggingface.co/datasets/pratikg
 
 ## 数字核对表
 
+表题：页面上每个数字的出处和算法
 | 统计对象 | 结果 | 计算与出处 |
 |---|---|---|
 | 全部千单 | 51 出、35 回，净增 16 单 | [原版](https://raw.githubusercontent.com/michalwolinski/nemotron-decision-model-dgx-spark/4a1d80d7790e5ebf1c75ed4083cdb9cc6ce5f91d/runs/bf16-default-c1.jsonl)与[压缩版](https://raw.githubusercontent.com/michalwolinski/nemotron-decision-model-dgx-spark/4a1d80d7790e5ebf1c75ed4083cdb9cc6ce5f91d/runs/nvfp4-default-c1.jsonl)按编号配对，51 + 35 = 86 |
@@ -213,6 +212,7 @@ pratikgx 在 Mac 上[自行转换模型](https://huggingface.co/datasets/pratikg
 
 ## 独立来源
 
+表题：哪些来源彼此独立，各自能说明什么
 | 实验 | 方法和关系 | 能说明的范围 |
 |---|---|---|
 | [Woliński](https://wolinski.com/blog/nemotron-decision-model-dgx-spark.html) | 自己写题、定答案并跑两版，另写题与重跑均同源 | 仅这一家量过这批千单 |

@@ -33,8 +33,7 @@ Sébastien Bessot 用一台 M5 Max 电脑运行 [Qwen4-35B-A3B 的 4 位压缩�
 
 表 1 按[每段结束时的成绩](https://raw.githubusercontent.com/effeuteha/qwen4-apple-silicon-benchmarks/fcb0c24c046288fab8cf6eab6180a5c825b80e09/results/per-question/4e.main+more.livecode.graded-official.json)拆开了各部分的输出量。第一段里仍旧没写完的 22 题，每题都把 49,152 个 token 用满了，加起来占了这段总输出的 1,081,344/1,628,384，占比约 **66.4%**。这批草稿进入下一段后，又有 15 份通过了。（推算）
 
-表 1　在第二段，近一半输出都花在了最后没过的 7 题上
-
+表题：表 1　在第二段，近一半输出都花在了最后没过的 7 题上
 | 段末结果 | 第一次续写，题数与新增 token | 第二次续写，题数与新增 token |
 |---|---:|---:|
 | 通过 | 19 题，431,189 | 15 题，1,095,437 |
@@ -50,8 +49,7 @@ Sébastien Bessot 用一台 M5 Max 电脑运行 [Qwen4-35B-A3B 的 4 位压缩�
 
 如果篇幅是唯一障碍，模型只要把代码写完，就应该得分。表 2 将这个猜想与实际结果做了对比。（推断）
 
-表 2　第二段中，有 6 题写到自然结束仍没通过
-
+表题：表 2　第二段中，有 6 题写到自然结束仍没通过
 | 按机制推想 | 实际结果 | 怎么理解 |
 |---|---|---|
 | 原先已交卷的答案不受影响 | 首轮提前结束的 103 题，最终对错都没变 | 符合续写规则 |
@@ -199,8 +197,7 @@ Qwen 团队对这些成绩的回应，在 [PU197](https://huggingface.co/Qwen/Qw
 
 表 3 把[同一批 150 题](https://raw.githubusercontent.com/effeuteha/qwen4-apple-silicon-benchmarks/fcb0c24c046288fab8cf6eab6180a5c825b80e09/README.md)的三档成绩放在一起。每题上限和累计输出的单位都是 token。[·](https://raw.githubusercontent.com/effeuteha/qwen4-apple-silicon-benchmarks/fcb0c24c046288fab8cf6eab6180a5c825b80e09/README.md)
 
-表 3　完整测试下两段各多过 19 题和 15 题
-
+表题：表 3　完整测试下两段各多过 19 题和 15 题
 | 每题累计上限 | 通过题数，快速检查 / 完整测试 | 写满上限的题数 | 累计输出 |
 |---|---:|---:|---:|
 | [16,384](https://raw.githubusercontent.com/effeuteha/qwen4-apple-silicon-benchmarks/fcb0c24c046288fab8cf6eab6180a5c825b80e09/results/per-question/4e.main.livecode.graded-official.json) | 89 / 82 | 47 | 1,075,634 |
