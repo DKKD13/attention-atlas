@@ -127,18 +127,20 @@ test('skills ship with the plugin and are offered only in the 投研 workspace',
   assert.throws(() => parseSkill('---\nname: Bad Name\ndescription: x\n---\n', 'x'), /name/)
 })
 
-test('atlas_status: alert-level counts cover every new card, overview-hidden ones included; descriptions ask for plain words', async () => {
+test('atlas_status: priority counts cover every signal, overview-hidden ones included; descriptions ask for plain words', async () => {
   const { web, tools } = setup()
   const sg = new AtlasData(join(web, 'data')).get().signals
   const card = (n, level, hide) => ({ num: String(n), src_title: sg.find(s => s.num === String(n)).title, title: `卡 ${n}`, judgment: '判断', alert: { level }, ...(hide ? { overview_hide: true } : {}) })
   const cards = Object.fromEntries(sg.slice(0, 3).map((s, i) => [s.num, card(s.num, ['立即提醒', '进周报', '存档'][i], i === 0)]))
   const fresh = setup(); writeFileSync(join(fresh.web, 'data', 'obs-v2.js'), `window.ATLAS_OBS_V2 = ${JSON.stringify(cards)};\n`)
   const out = await fresh.tools.atlas_status.execute({})
-  const m = out.match(/提醒级别（(\d+) 条新卡都算，含概览上不显示的 (\S+?)）：立即提醒 1 · 进周报 \d · 存档 1 · 放下 0(；另有 (\d+) 条还是 12-14 版，没有提醒级别)?。回答提醒级别的条数时以这一行为准/)
+  const m = out.match(/优先级（全部 (\d+) 条信号都算，含概览上不显示的 (\S+?)）：高 (\d+) · 中 (\d+) · 低 (\d+)。回答各优先级条数时以这一行为准/)
   assert.ok(m, out)
   assert.equal(m[2], sg[0].num)
-  assert.equal(Number(m[1]) + Number(m[4] ?? 0), sg.length)
-  assert.match(fresh.tools.atlas_status.description, /有几条立即提醒/)
+  assert.equal(Number(m[1]), sg.length)
+  assert.equal(Number(m[3]) + Number(m[4]) + Number(m[5]), sg.length)
+  assert.doesNotMatch(out, /提醒级别|立即提醒|进周报/)
+  assert.match(fresh.tools.atlas_status.description, /有几条高优先/)
   assert.match(fresh.tools.atlas_read.description, /不写 R0–R5、E0–E5 这类代号/)
   assert.match(fresh.tools.atlas_read.description, /以 atlas_status 为准/)
 })

@@ -97,11 +97,11 @@ async function passage(base, { uid, offset, quote }, fetchImpl = fetch) {
   return JSON.stringify({ uid, length, ...found, offset: start, nextOffset: end < length ? end : null, text: chars.slice(start, end).join('') })
 }
 
-export async function runHubTool({ base, name, args, fetchImpl = fetch, timeoutMs = 60_000 }) {
+export async function runHubTool({ base, name, args, view, fetchImpl = fetch, timeoutMs = 60_000 }) {
   const ctl = new AbortController()
   const timer = setTimeout(() => ctl.abort(), timeoutMs)
   try {
-    const r = await fetchImpl(`${base}/api/tool`, { method: 'POST', signal: ctl.signal, headers: { 'content-type': 'application/json' }, body: JSON.stringify({ name, args }) })
+    const r = await fetchImpl(`${base}/api/tool`, { method: 'POST', signal: ctl.signal, headers: { 'content-type': 'application/json' }, body: JSON.stringify(view ? { name, args, view } : { name, args }) })
     const text = await r.text()
     if (!r.ok) {
       let msg = text

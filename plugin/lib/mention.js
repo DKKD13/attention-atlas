@@ -33,7 +33,7 @@ export function mentionCandidates(m, q = '', limit = 12) {
 export async function mentionLibrary({ base, q, fetchImpl, limit = 6 }) {
   if (!base || !String(q).trim()) return []
   try {
-    const res = await runHubTool({ base, name: 'search_items', args: { q: String(q).trim(), limit }, fetchImpl, timeoutMs: 8000 })
+    const res = await runHubTool({ base, name: 'search_items', args: { q: String(q).trim(), limit }, view: 'shown', fetchImpl, timeoutMs: 8000 })
     return (res?.items ?? []).map(it => ({
       ref: `lib:${it.uid}`, section: '资料',
       label: cut(it.title || it.text, 48),
