@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>训练人形机器人全身跟踪器的算力，公开记录里已从两万 GPU 小时降到个位数</title><style>
+:root{--paper:#fff;--sunk:#f4f4f7;--ink:#070723;--soft:#3a3a4f;--graphite:#69696c;--rule:rgba(7,7,35,.08);--firm:rgba(7,7,35,.2);--brand:#255a97;--brand-soft:#eaf1f9;--mark:#e8480c;--mark-ink:#b03907;
+--font:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--paper:#181b20;--sunk:#1e2228;--ink:#e9ebef;--soft:#c3c8d1;--graphite:#9aa2af;--rule:rgba(233,235,239,.1);--firm:rgba(233,235,239,.2);--brand:#8ab4f8;--brand-soft:rgba(138,180,248,.16);--mark:#ff6b2c;--mark-ink:#ff9363;color-scheme:dark}}
+:root[data-theme=dark]{--paper:#181b20;--sunk:#1e2228;--ink:#e9ebef;--soft:#c3c8d1;--graphite:#9aa2af;--rule:rgba(233,235,239,.1);--firm:rgba(233,235,239,.2);--brand:#8ab4f8;--brand-soft:rgba(138,180,248,.16);--mark:#ff6b2c;--mark-ink:#ff9363;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.7 var(--font);-webkit-font-smoothing:antialiased;overflow-wrap:anywhere}
+a{color:var(--brand);text-decoration:underline;text-decoration-color:var(--firm);text-decoration-thickness:1px;text-underline-offset:4px}
+a:hover{text-decoration-color:currentColor}
+strong,b{font-weight:600}
+.page{max-width:1240px;margin:0 auto;padding:32px 40px 80px;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:56px}
+@media(max-width:1000px){.page{grid-template-columns:1fr;gap:24px;padding:24px 20px 64px}}
+.eyebrow{font-size:13px;color:var(--graphite);margin:0 0 8px}
+h1{font-size:28px;line-height:1.35;font-weight:600;margin:0 0 12px;text-wrap:balance}
+h2{font-size:20px;line-height:1.4;font-weight:600;margin:40px 0 12px;padding-top:24px;border-top:1px solid var(--firm)}
+h3{font-size:16px;line-height:1.5;font-weight:600;margin:24px 0 8px}
+p{margin:0 0 12px}
+ul,ol{margin:0 0 12px;padding-left:20px}li{margin-bottom:6px}
+.lede{font-size:16px;color:var(--soft);margin:0 0 20px}
+.small,.cap,.src,.note{font-size:13px;color:var(--graphite)}
+.src{margin-top:4px}
+/* 结论表 */
+.verdict{list-style:none;padding:0;margin:0 0 8px;border-top:1px solid var(--rule)}
+.verdict li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;align-items:baseline;padding:8px 0;margin:0;border-bottom:1px solid var(--rule)}
+.tag{display:inline-block;font-size:13px;line-height:22px;height:22px;padding:0 8px;border-radius:4px;background:var(--sunk);color:var(--graphite);text-align:center;white-space:nowrap}
+.tag.ok{background:var(--brand-soft);color:var(--brand);font-weight:600}
+.tag.sig{background:var(--mark);color:#fff;font-weight:600}
+.tag.lead{border:1px solid var(--firm);background:none;color:var(--ink)}
+/* 时间线 */
+.tl{list-style:none;padding:0;margin:0;border-left:1px solid var(--firm)}
+.tl li{position:relative;display:grid;grid-template-columns:56px minmax(0,1fr);gap:8px;padding:0 0 12px 16px;margin:0}
+.tl li::before{content:"";position:absolute;left:-5px;top:9px;width:9px;height:9px;border-radius:50%;background:var(--paper);border:2px solid var(--graphite)}
+.tl li.sig::before{background:var(--mark);border-color:var(--mark)}
+.tl li.start::before{background:var(--brand);border-color:var(--brand)}
+.tl li.us::before{border-style:dashed}
+.tl .d{font-size:13px;color:var(--graphite);font-variant-numeric:tabular-nums;line-height:25.5px}
+.tl li.sig .t{font-weight:600}
+/* 判断路线 */
+ol.route{list-style:none;padding:0;margin:0}
+ol.route>li{padding:16px 0;margin:0;border-top:1px solid var(--rule)}
+ol.route>li:first-child{border-top:0;padding-top:0}
+.stp{margin:0 0 8px}.stp .mv{display:inline-block;width:1.6em;color:var(--graphite);font-weight:400;font-variant-numeric:tabular-nums}
+sup.ref{line-height:0;margin-left:2px}sup.ref a{color:var(--brand);text-decoration:none;font-size:13px}tr:target{background:var(--brand-soft)}
+.st{font-weight:600}
+blockquote{margin:8px 0 12px;padding:8px 16px;border-left:2px solid var(--brand);background:var(--sunk);color:var(--soft)}
+blockquote p{margin:0}
+/* 表 */
+.tw{overflow-x:auto;margin:0 0 16px}
+.twhint{display:none}
+table{border-collapse:collapse;width:100%;min-width:600px;font-size:15px;line-height:1.6;font-variant-numeric:tabular-nums}
+th,td{text-align:left;vertical-align:top;padding:8px 12px 8px 0;border-bottom:1px solid var(--rule)}
+th{font-size:13px;font-weight:400;color:var(--graphite);border-bottom:1px solid var(--firm);white-space:nowrap}
+/* 图 */
+.fig{margin:12px 0 20px;padding:16px 20px;background:var(--sunk);border-radius:6px}
+.fig .cap{margin:12px 0 0}
+.bars div{display:grid;grid-template-columns:15em minmax(0,1fr) 13em;gap:12px;align-items:center;font-size:13px;margin:6px 0}
+.bars span.b{display:block;height:12px;border-radius:2px;background:var(--brand);min-width:2px}
+.bars span.b.h{background:var(--mark)}
+@media(max-width:700px){.bars div{grid-template-columns:1fr;gap:2px;margin:10px 0}}
+.lane{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:8px 0}
+.lane .tag{width:100%;background:none;text-align:left;padding:0;font-weight:600;color:var(--ink)}
+.box{border:1px solid var(--firm);border-radius:4px;padding:2px 8px;font-size:13px;background:var(--paper)}
+.box.t{border-color:var(--brand);color:var(--brand)}.box.loop{border-color:var(--mark);color:var(--mark-ink);font-weight:600}
+.arr{color:var(--graphite);font-size:13px}.linkstep{display:inline-flex;align-items:center;gap:6px}
+/* 右栏 */
+.rail{font-size:15px}
+.rail .in{position:sticky;top:24px}
+.rail h2{font-size:13px;font-weight:600;color:var(--graphite);border:0;padding:0;margin:0 0 8px}
+.kv{display:grid;grid-template-columns:max-content minmax(0,1fr);column-gap:16px;margin:0 0 28px}
+.kv>div{display:contents}
+.kv dt,.kv dd{padding:8px 0;margin:0;border-top:1px solid var(--rule)}
+.kv>div:first-child>*{border-top:0;padding-top:0}
+.kv dt{font-size:13px;color:var(--graphite);white-space:nowrap;line-height:25.5px}
+.nums{list-style:none;padding:0;margin:0 0 28px}
+.nums li{padding:8px 0;border-top:1px solid var(--rule);margin:0;font-size:13px;color:var(--graphite)}
+.nums li:first-child{border-top:0;padding-top:0}
+.nums b{display:block;font-size:20px;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
+.toc{list-style:none;padding:0;margin:0}.toc li{margin:0 0 6px}.toc a{color:var(--ink);text-decoration:none}.toc a:hover{color:var(--brand)}
+details{border-top:1px solid var(--firm);margin-top:24px;padding-top:16px}
+details>summary{font-size:20px;font-weight:600;cursor:pointer;list-style:none}
+details>summary::after{content:"展开";font-size:13px;font-weight:400;color:var(--brand);margin-left:12px}
+details[open]>summary::after{content:"收起"}
+details>summary::-webkit-details-marker{display:none}
+details .body{padding-top:12px}
+:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+</style></head><body><div class="page"><main><p class="eyebrow">观察 27</p><h1>训练人形机器人全身跟踪器的算力，公开记录里已从两万 GPU 小时降到个位数</h1><p class="lede">全身跟踪器是人形机器人最底层的控制策略，遥操作和数据采集都靠它。英伟达的 SONIC 训练它用了 21,000 GPU 小时。10-21 伯克利提出用世界模型来训练，单卡 3 小时。11-19 第三方榜单把这类方法重新训练了一遍，单卡不到 2 小时，误差和大厂的在同一档。12-01 亚马逊发布自己的跟踪器，论文里用 36 GPU 小时的实验版本在两项误差上赢了用 6,000 GPU 小时的旗舰。算力不再是门槛之后，门槛转到可商用的动作数据上：亚马逊的训练动作六成以上来自一家动捕公司的非商用数据集，权重因此也只能非商用。</p><h2 id="verdict" style="margin-top:8px">结论</h2><ul class="verdict"><li><span class="tag sig">信号</span><span>训练通用跟踪器的算力门槛在快速下降</span></li><li><span class="tag ok">确认</span><span>发布层（代码、四个权重、评测工具包可下载，哈希一致）</span></li><li><span class="tag ok">确认</span><span>「只用公开数据训练」（仅 Local；语料不分发，六成小时数为非商用许可）</span></li><li><span class="tag lead">线索</span><span>九基线统一评测可由外部验算（工具包只带两个基线）</span></li><li><span class="tag lead">线索</span><span>真机与遥操作优势（一个基线、四段动作、四位操作员）</span></li><li><span class="tag lead">线索</span><span>投资层（价值从算力移向可商用动作数据，属推断）</span></li><li><span class="tag ">待检验</span><span>外部复跑 Holosoma 的成绩</span></li><li><span class="tag ">不成立</span><span>权重可商用</span></li><li><span class="tag ">空白</span><span>数据与配方各贡献多少</span></li><li><span class="tag ">不成立</span><span>共识差距这条腿</span></li><li><span class="tag ">另记</span><span>价格层</span></li></ul><p class="small">一件事拆成几个可以分开判断的说法，各定各的。「确认」是已成公开事实或被第二方证实，「信号」是世界在变、有两个独立来源、还有一条能等到结果的路，「线索」是只有一家在说。</p><h2 id="timeline">时间线</h2><ul class="tl"><li class="start"><span class="d">10-21</span><span class="t">SuperMimic 论文提交 arXiv：单卡 3 小时训出通用跟踪器（最早能看到的一天） <a href="https://arxiv.org/abs/2610.28480" target="_blank" rel="noopener">原文</a><sup class="ref"><a href="#s20" aria-label="来源 20">20</a></sup></span></li><li class="ev"><span class="d">11-07</span><span class="t">PartyMimic 仓库首个提交：自述单卡约 30 分钟 <a href="https://github.com/Roboparty/PartyMimic" target="_blank" rel="noopener">原文</a><sup class="ref"><a href="#s21" aria-label="来源 21">21</a></sup></span></li><li class="sig"><span class="d">11-19</span><span class="t">榜单方重训 SuperMimic 等四个方法并上榜，最长 120 分钟（信号日：第二个独立方测出） <a href="https://github.com/EGalahad/sim2real/commit/d703bef" target="_blank" rel="noopener">原文</a><sup class="ref"><a href="#s16" aria-label="来源 16">16</a></sup></span></li><li class="ev"><span class="d">11-30</span><span class="t">Holosoma-Tracker 打发布标签，放出四个权重 <a href="https://github.com/amazon-far/holosoma/releases/tag/holosoma-tracker-v1.0" target="_blank" rel="noopener">原文</a><sup class="ref"><a href="#s12" aria-label="来源 12">12</a></sup></span></li><li class="ev"><span class="d">12-01</span><span class="t">论文 arXiv v1；凤凰网转载报道；Local 权重被替换 <a href="https://arxiv.org/abs/2611.40248" target="_blank" rel="noopener">原文</a><sup class="ref"><a href="#s1" aria-label="来源 1">1</a></sup></span></li><li class="ev"><span class="d">12-10</span><span class="t">两个 Global 权重重新发布 <a href="https://github.com/amazon-far/holosoma/commit/caf7fe46" target="_blank" rel="noopener">原文</a><sup class="ref"><a href="#s6" aria-label="来源 6">6</a></sup></span></li><li class="ev"><span class="d">12-16</span><span class="t">权重许可写明 CC BY-NC 4.0；CartanMimic 五行上榜 <a href="https://github.com/amazon-far/holosoma/commit/f03a6a12" target="_blank" rel="noopener">原文</a><sup class="ref"><a href="#s4" aria-label="来源 4">4</a></sup></span></li></ul><h2 id="route">推导过程</h2><ol class="route"><li class=""><h3 class="stp"><span class="mv">1</span>线头：同一篇论文里，便宜的做法赢了贵的。</h3><p>亚马逊的 <a href="https://arxiv.org/html/2611.40248v1" target="_blank" rel="noopener">Holosoma-Tracker 论文</a><sup class="ref"><a href="#s2" aria-label="来源 2">2</a></sup>发布了一个人形机器人的<strong>全身跟踪器</strong>。这是机器人最底层的控制策略：每秒 50 次读入机器人自身状态和一段参考动作，输出 29 个关节的目标位置。遥操作、动作数据采集、上层的大模型，都要先经过它。</p>
+<p>论文的旗舰版本用了 64 块 GPU、约 6,000 GPU 小时。同一篇论文里还有一个标着「实验性」的版本，只用 1 块 GPU、36 GPU 小时。便宜的这个在行走类动作上的全身误差是 24.94 毫米，旗舰是 26.81 毫米。操作类是 24.38 对 33.85 毫米。</p>
+<blockquote>
+<p>一个团队公布了对自己旗舰不利的数字：不到 1% 的算力，两项主要误差更低。这种数字造假没有好处，分量高。</p>
+</blockquote>
+<p class="src">来源：<a href="https://arxiv.org/html/2611.40248v1" target="_blank" rel="noopener">Holosoma-Tracker 论文全文</a><sup class="ref"><a href="#s2" aria-label="来源 2">2</a></sup></p></li>
+<li class=""><h3 class="stp"><span class="mv">2</span>往回追：便宜的做法是谁先提出的。</h3><p>它来自伯克利 10-21 的 <a href="https://arxiv.org/abs/2610.28480" target="_blank" rel="noopener">SuperMimic 论文</a><sup class="ref"><a href="#s20" aria-label="来源 20">20</a></sup>。摘要写「In 3 hours on a single GPU」，超过了一个用 128 块 GPU 训练 7 天的基线。这比亚马逊的论文早 40 天。</p>
+<p>到这一步只有提出方自己的说法，算线索。</p>
+<p class="src">来源：<a href="https://arxiv.org/abs/2610.28480" target="_blank" rel="noopener">SuperMimic 摘要</a><sup class="ref"><a href="#s20" aria-label="来源 20">20</a></sup></p></li>
+<li class=""><h3 class="stp"><span class="mv">3</span>找第二个人：有没有不相干的团队重新量过。</h3><p>有。全身跟踪器有一张第三方维护的<a href="https://github.com/EGalahad/sim2real/blob/main/docs/src/data/leaderboard.json" target="_blank" rel="noopener">公开榜单</a><sup class="ref"><a href="#s14" aria-label="来源 14">14</a></sup>，由 RoboParty 实验室用同一套评测程序跑各家公开的模型。11-19，<a href="https://github.com/EGalahad/sim2real/commit/d703bef" target="_blank" rel="noopener">榜单方把 SuperMimic 等四个同类方法各自重新训练了一遍</a><sup class="ref"><a href="#s16" aria-label="来源 16">16</a></sup>，记下了实测时间：最短 50 分钟，最长 120 分钟，都是单卡。它自己的 <a href="https://github.com/Roboparty/PartyMimic" target="_blank" rel="noopener">PartyMimic</a><sup class="ref"><a href="#s21" aria-label="来源 21">21</a></sup> 是 31 分钟。</p>
+<blockquote>
+<p>不同机构，用自己的评测程序，量出了同一件事。信号日定在 11-19。</p>
+</blockquote>
+<p class="src">来源：<a href="https://github.com/EGalahad/sim2real/blob/main/docs/src/data/gpu_hours_provenance.json" target="_blank" rel="noopener">榜单的 GPU 小时出处文件</a><sup class="ref"><a href="#s15" aria-label="来源 15">15</a></sup>；<a href="https://github.com/EGalahad/sim2real/commit/d703bef" target="_blank" rel="noopener">11-19 的提交</a><sup class="ref"><a href="#s16" aria-label="来源 16">16</a></sup></p></li>
+<li class=""><h3 class="stp"><span class="mv">4</span>排在一起看：算力差了四个数量级，误差在同一档。</h3><div class="fig"><div class="bars" style="--w:1"><div><span>SONIC（英伟达）</span><span class="b" style="width:100.0%"></span><span>21,000 GPU 小时 · 28.73 毫米</span></div><div><span>Humanoid-GPT（银河通用）</span><span class="b" style="width:97.0%"></span><span>15,000 GPU 小时 · 42.71 毫米</span></div><div><span>HoloMotion（地平线）</span><span class="b" style="width:92.6%"></span><span>9,200 GPU 小时 · 32.97 毫米</span></div><div><span>Holosoma-Local（亚马逊，旗舰）</span><span class="b h" style="width:88.8%"></span><span>6,000 GPU 小时 · 26.81 毫米</span></div><div><span>TeleopIT</span><span class="b" style="width:64.5%"></span><span>400 GPU 小时 · 36.25 毫米</span></div><div><span>HEFT</span><span class="b" style="width:53.4%"></span><span>116 GPU 小时 · 32.23 毫米</span></div><div><span>Mimic Lite v1.1（RoboParty）</span><span class="b" style="width:45.9%"></span><span>50.1 GPU 小时 · 25.11 毫米</span></div><div><span>Holosoma-SM（亚马逊，实验变体）</span><span class="b h" style="width:42.9%"></span><span>36.0 GPU 小时 · 24.94 毫米</span></div><div><span>CartanMimic</span><span class="b" style="width:24.6%"></span><span>4.67 GPU 小时 · 24.93 毫米</span></div><div><span>SuperMimic（榜单方重训）</span><span class="b" style="width:15.3%"></span><span>1.65 GPU 小时 · 40.54 毫米</span></div><div><span>PartyMimic（RoboParty）</span><span class="b" style="width:4.9%"></span><span>0.52 GPU 小时 · 26.39 毫米</span></div></div><p class="cap">条的长度是训练所用 GPU 小时，<strong>对数刻度</strong>，每长一截是十倍。右边的毫米数是行走类（Locomotion-80）全身位置误差，越小越好。红色两行来自 Holosoma 论文，用的是它自己的评测协议，和其余各行差约 1 毫米，不能排名次。GPU 小时的出处强度不一：前三行是榜单引用对方报告的总数，最后两行是榜单方实测。数字来自 sim2real 榜单数据文件（12-16 提交）和 Holosoma 论文。</p></div>
+<p>英伟达的 SONIC 是 21,000 GPU 小时。亚马逊的旗舰是 6,000。榜单 9-15 那一版最省的一行是 50。12-16 这一版已经有 5 行不超过 2 GPU 小时。行走类误差大多落在 25 到 33 毫米之间。</p>
+<p class="src">来源：<a href="https://github.com/EGalahad/sim2real/blob/main/docs/src/data/leaderboard.json" target="_blank" rel="noopener">榜单数据</a><sup class="ref"><a href="#s14" aria-label="来源 14">14</a></sup>；<a href="https://arxiv.org/html/2611.40248v1" target="_blank" rel="noopener">Holosoma-Tracker 论文全文</a><sup class="ref"><a href="#s2" aria-label="来源 2">2</a></sup></p></li>
+<li class=""><h3 class="stp"><span class="mv">5</span>验尺子：这些数靠不靠得住。</h3><p>同一个对照模型，被不同的人量出了同一个数。地平线的 <a href="https://arxiv.org/pdf/2611.41643" target="_blank" rel="noopener">HoloMotion-2 报告</a><sup class="ref"><a href="#s19" aria-label="来源 19">19</a></sup>在另一个基准 HumanTracker 上测 SONIC，总成功率是 89.40%。亚马逊的<a href="https://github.com/amazon-far/holosoma/blob/release/holosoma-tracker/src/holosoma_tracker/holosoma_tracker/eval/README.md" target="_blank" rel="noopener">评测工具包</a><sup class="ref"><a href="#s9" aria-label="来源 9">9</a></sup>里钉住的是 89.4%。<a href="https://github.com/GalaxyGeneralRobotics/HumanTracker" target="_blank" rel="noopener">HumanTracker 仓库</a><sup class="ref"><a href="#s18" aria-label="来源 18">18</a></sup>自己公布的日常类成功率是 93.7%，亚马逊量出来是 93.6%。</p>
+<p>榜单和亚马逊用的评测设置略有不同。同一个 SONIC 在榜单上是 28.73 毫米，在亚马逊那边是 29.73 毫米，差 1 毫米。所以上面那张图能看出各家在同一档，不能用来排名次。</p>
+<p class="src">来源：<a href="https://arxiv.org/pdf/2611.41643" target="_blank" rel="noopener">HoloMotion-2 表 2</a><sup class="ref"><a href="#s19" aria-label="来源 19">19</a></sup>；<a href="https://github.com/GalaxyGeneralRobotics/HumanTracker" target="_blank" rel="noopener">HumanTracker 仓库</a><sup class="ref"><a href="#s18" aria-label="来源 18">18</a></sup></p></li>
+<li class=""><h3 class="stp"><span class="mv">6</span>找反面：哪里还撑不住「确认」。</h3><ul>
+<li><strong>语料大小不同。</strong> PartyMimic 的训练动作是 41 小时，亚马逊是 851 小时。小语料上训得快，不等于大语料上也快。</li>
+<li><strong>难的动作上差距还在。</strong> 亚马逊的便宜版本在 HumanTracker 上总成功率是 84.9%，旗舰是 90.3%。榜单方重训的 SuperMimic 在倒地、翻滚这类动作上误差 167.78 毫米，是榜上最差的一档。</li>
+<li><strong>真机验证很少。</strong> 快方法在真实机器人上的表现，没有第三方量过。</li>
+<li><strong>部分算力数字没有回到原件。</strong> SONIC 的 21,000 是榜单引用对方报告的总数。</li>
+</ul>
+<p>所以定在信号，不到确认。</p>
+<p class="src">来源：<a href="https://github.com/EGalahad/sim2real/blob/main/docs/src/data/leaderboard.json" target="_blank" rel="noopener">榜单数据</a><sup class="ref"><a href="#s14" aria-label="来源 14">14</a></sup>；<a href="https://github.com/Roboparty/PartyMimic" target="_blank" rel="noopener">PartyMimic 仓库</a><sup class="ref"><a href="#s21" aria-label="来源 21">21</a></sup></p></li>
+<li class=""><h3 class="stp"><span class="mv">7</span>顺着问：算力不再是门槛，门槛在哪。</h3><p>在数据的许可上。亚马逊说自己「open」，原话是「trained exclusively on public motion data」。拆开看是四层：</p>
+<p class="twhint">左右滑动看完整表格</p><div class="tw" tabindex="0" role="region" aria-label="表格 6，可横向滚动"><table>
+<thead>
+<tr>
+<th>层</th>
+<th>放出了什么</th>
+<th>许可</th>
+<th>要注意的</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>代码</td>
+<td>训练、推理、重定向、评测，全部在发布分支</td>
+<td>Apache-2.0</td>
+<td>分支没有并入主线</td>
+</tr>
+<tr>
+<td>权重</td>
+<td>四个 ONNX 加三个可续训的 .pt</td>
+<td>CC BY-NC 4.0，非商用</td>
+<td>许可 12-16 才写明；两批文件发布后被替换过</td>
+</tr>
+<tr>
+<td>训练语料</td>
+<td>只有目录和每段的哈希。数据卡原话「The release carries no clips」</td>
+<td>各来源自己的条款</td>
+<td>持有各来源许可的人才能重建。HiPHI 与 AMASS 仅限非商业研究，OMOMO 没有写数据许可</td>
+</tr>
+<tr>
+<td>评测</td>
+<td>工具包、钉住版本的评测程序补丁、预期数值</td>
+<td>上游各自的条款</td>
+<td>MotionDecode 评测程序的上游仓库没有公布许可</td>
+</tr>
+</tbody>
+</table></div>
+<p>851 小时训练动作里，532 小时来自动捕公司 Noitom 的 HiPHI，约 62.5%。<a href="https://www.eweek.com/news/noitom-hiphi-motion-dataset-humanoid-ai-china-apac/" target="_blank" rel="noopener">HiPHI 只允许非商业研究使用</a><sup class="ref"><a href="#s22" aria-label="来源 22">22</a></sup>。亚马逊的权重因此也是非商用许可，这一条是<a href="https://github.com/amazon-far/holosoma/commit/f03a6a12" target="_blank" rel="noopener">发布 16 天后才写进仓库的</a><sup class="ref"><a href="#s4" aria-label="来源 4">4</a></sup>。四个权重文件可以下载，哈希和<a href="https://github.com/amazon-far/holosoma/blob/release/holosoma-tracker/src/holosoma_tracker/holosoma_tracker/SHA256SUMS" target="_blank" rel="noopener">仓库公布的</a><sup class="ref"><a href="#s11" aria-label="来源 11">11</a></sup>一致。</p>
+<p>亚马逊自己的成绩还没有外人复跑过：</p>
+<p class="twhint">左右滑动看完整表格</p><div class="tw" tabindex="0" role="region" aria-label="表格 7，可横向滚动"><table>
+<thead>
+<tr>
+<th>类别</th>
+<th>结果</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>发布物核对</td>
+<td>通过</td>
+<td>四个权重可下载，哈希、维度、元数据与文档一致</td>
+</tr>
+<tr>
+<td>外人复跑亚马逊的成绩</td>
+<td>没有找到</td>
+<td>榜单截至 12-16 有 27 行，没有亚马逊。HumanTracker 仓库 9-30 之后没有更新。网页检索没有找到复跑报告</td>
+</tr>
+<tr>
+<td>第二方在同一基准上对上了对照行</td>
+<td>1 家</td>
+<td>HoloMotion-2（地平线）在 HumanTracker 上的 SONIC 两行，与 Holosoma 工具包钉住的数一致</td>
+</tr>
+<tr>
+<td>外部集成或完整重训</td>
+<td>0 家</td>
+<td>没有找到。重训旗舰需要约 6,000 GPU 小时和五个来源的数据许可</td>
+</tr>
+</tbody>
+</table></div>
+<p class="src">来源：<a href="https://github.com/amazon-far/holosoma/blob/release/holosoma-tracker/src/holosoma_tracker/holosoma_tracker/data/DATASET_CARD.md" target="_blank" rel="noopener">数据卡</a><sup class="ref"><a href="#s8" aria-label="来源 8">8</a></sup>；<a href="https://github.com/amazon-far/holosoma/blob/release/holosoma-tracker/src/holosoma_tracker/MODEL_CARD.md" target="_blank" rel="noopener">模型卡</a><sup class="ref"><a href="#s7" aria-label="来源 7">7</a></sup></p></li>
+<li class=""><h3 class="stp"><span class="mv">8</span>对照外面的讲法：有没有人讲错。</h3><p>没有找到。<a href="https://tech.ifeng.com/c/8yVHiBDKO5y" target="_blank" rel="noopener">凤凰网 12-01 的报道</a><sup class="ref"><a href="#s24" aria-label="来源 24">24</a></sup>标题是「亚马逊开源人形运动跟踪控制方案」。它写了便宜版本只用约 0.6% 的算力，也写了它的成功率更低。非商用许可当时还没有写进仓库。卖方和价格这一侧，没有找到任何材料在讲底层跟踪器。</p>
+<p>所以「外面讲错了」这一条不成立。能说的只是：外面讲的主角是亚马逊，更早、更大的变化是算力。</p>
+<p class="src">来源：<a href="https://tech.ifeng.com/c/8yVHiBDKO5y" target="_blank" rel="noopener">凤凰网，12-01</a><sup class="ref"><a href="#s24" aria-label="来源 24">24</a></sup></p></li>
+<li class=""><h3 class="stp"><span class="mv">9</span>结论。</h3><p><strong>训练通用跟踪器的算力门槛在快速下降：信号。</strong> 提出方、榜单方重训、亚马逊自己的便宜版本，三处同向。第二个独立方 11-19 测出。</p>
+<p><strong>亚马逊的发布是真的：确认。</strong> 代码、权重、评测工具包都能拿到。</p>
+<p><strong>「只用公开数据」：确认，范围很窄。</strong> 六成以上来自非商用数据集，训练动作本身不随包分发。<strong>权重可商用：不成立。</strong></p>
+<p><strong>亚马逊的成绩被外人复跑：待检验。</strong> 截至 12-21 没有找到。</p>
+<p><strong>数据和训练方法各贡献多少：空白。</strong> 论文写明没有分开测。</p>
+<p><strong>投资含义：线索。</strong> 见「影响」。</p></li></ol><h2 id="principle">原理</h2><h3>跟踪器在整套系统里的位置</h3>
+<p>人形机器人的软件大致分三层。最上层决定做什么，比如一个视觉语言动作模型。中间层把任务变成一段参考动作，可以来自人戴着头显遥操作，也可以来自录好的动作。最底层就是<strong>全身跟踪器</strong>：它不理解任务，只负责让 29 个关节在不摔倒的前提下尽量贴着参考动作走。</p>
+<div class="fig"><div class="lane"><span class="tag">一条指令怎么变成关节动作</span><span class="linkstep"><span class="box">上层：决定做什么</span><span class="arr">→</span></span><span class="linkstep"><span class="box">参考动作：遥操作或录好的动作</span><span class="arr">→</span></span><span class="linkstep"><span class="box loop">全身跟踪器，每秒 50 次</span><span class="arr">→</span></span><span class="box">29 个关节的目标位置</span></div><p class="cap">示意图。红框是这份报告讲的那一层。Holosoma 权重的元数据里写明控制频率 50 Hz、输出 29 维。</p></div>
+<p>底层跟不准，上面两层采到的数据就是脏的。这就是为什么 2024 年的 HumanPlus、2025 年的 SONIC 到今年的十几个发布，都在做同一个东西。</p>
+<h3>为什么算力能差出三个数量级</h3>
+<p>旗舰 Holosoma-Local 用的是 <strong>PPO</strong>，一种靠大量试错来学的强化学习算法。它不知道物理规律，只能在仿真里让 262,144 个机器人同时试，试 40,000 轮，从结果里慢慢找出哪些动作更好。算下来是 64 块 GPU、约 6,000 GPU 小时。</p>
+<p>SuperMimic 一类的做法多了一步：先用仿真里记下的数据训练一个<strong>可微分的世界模型</strong>，也就是一个能预测「这个动作做下去，下一刻身体会在哪」的神经网络。有了它，策略可以在这个模型里往前想象几步，然后把误差直接沿着模型反向传回来，算出每个关节该往哪边改。试错变成了求导，需要的仿真步数少了几个数量级。</p>
+<div class="fig"><div class="lane"><span class="tag">PPO：靠试错</span><span class="linkstep"><span class="box">26 万个仿真机器人同时试</span><span class="arr">→</span></span><span class="linkstep"><span class="box">看哪些动作得分高</span><span class="arr">→</span></span><span class="linkstep"><span class="box">小步调整策略</span><span class="arr">→</span></span><span class="box">重复 4 万轮，约 6,000 GPU 小时</span></div><div class="lane"><span class="tag">世界模型：靠求导</span><span class="linkstep"><span class="box t">用仿真数据学一个能预测下一刻的模型</span><span class="arr">→</span></span><span class="linkstep"><span class="box t">在模型里往前想象几步</span><span class="arr">→</span></span><span class="linkstep"><span class="box t">把误差沿模型反传，直接算出怎么改</span><span class="arr">→</span></span><span class="box loop">36 GPU 小时到不足 1 GPU 小时</span></div><p class="cap">示意图。两行的算力数字出自 Holosoma 论文（6,000 与 36）和 sim2real 榜单的实测记录（不足 1）。三组数的语料大小不同，不是同一条件下的对照。</p></div>
+<p>代价是世界模型只在它见过的状态附近准。倒地、翻滚这类和地面有大量接触的动作，模型最容易预测错。这和上面看到的现象对得上：快的方法在行走和操作上追平甚至超过旗舰，在地面类动作上落后。这一句是推断，没有人专门测过原因。</p>
+<h3>Local 和 Global 差在哪</h3>
+<p>Holosoma-Local 只看自己身体坐标系里的参考动作。每一步的小误差会累积，走远了位置就漂。Holosoma-Global 额外读入机器人在房间里的真实位置，来自动作捕捉或激光雷达里程计，所以能把漂移拉回来。</p>
+<div class="fig"><div class="bars"><div><span>SONIC v1.1</span><span class="b" style="width:100%"></span><span>0.65 米</span></div><div><span>Holosoma-Local</span><span class="b" style="width:90.8%"></span><span>0.59 米</span></div><div><span>Global＋激光里程计</span><span class="b h" style="width:20%"></span><span>0.13 米</span></div><div><span>Global＋动作捕捉</span><span class="b h" style="width:9.2%"></span><span>0.06 米</span></div></div><p class="cap">真机上根部位置的平均漂移，Holosoma 论文自报。分母是四段动作，每段 13.5 到 32 秒，对比的基线只有 SONIC v1.1 一个。它不是长时间作业的漂移，也没有第二方量过。</p></div><h2 id="impact">影响</h2><p><strong>世界层。</strong> 训练一个第一梯队的通用跟踪器，公开记录里的算力从万级 GPU 小时降到个位数。榜单 9-15 那一版最省的一行是 50 GPU 小时，12-16 这一版已经有 5 行不超过 2 GPU 小时。这一条有三处同向测量，可以当真到信号这一级。</p>
+<p><strong>对产业（推断）。</strong> 底层跟踪器正在变成谁都训得出来的东西。算力不再是门槛之后，剩下的门槛是两样：有许可的高质量动作数据，和真机上的验证。亚马逊这次发布的许可条款正好指向前一样：Holosoma 语料里六成以上的小时数来自一家动捕公司的非商用数据集，权重因此也只能非商用。</p>
+<p><strong>对投资（推断，线索级）。</strong> 如果上一条成立，「谁有最大的集群来训底层控制」这个叙事的分量会下降，「谁手里有可商用的动作数据」的分量会上升。没有找到任何卖方材料在讲这件事，所以不知道它是不是已经在价格里。</p><h2 id="wrong">可能看错的地方</h2><ul>
+<li>榜单的 GPU 小时出处强度不一。SONIC 的 21,000 没有回到原文核对。CartanMimic 那五行来自外部提交，提交方和所用数据没有查到。如果这些数有错，图的两端会变。</li>
+<li>快的方法用的语料小得多。41 小时上 30 分钟训完，不等于 851 小时上也能个位数小时训完。SuperMimic 摘要说增长慢，但没有第二方在大语料上验证。</li>
+<li>榜单方 RoboParty 自己也是参赛者，PartyMimic 和 Mimic Lite 都是它的。它重训别人的方法时成绩偏低（SuperMimic 重训 40.54 毫米），不排除没调到位。</li>
+<li>「没有找到外部复跑」的范围是榜单数据、HumanTracker 仓库和网页检索。Holosoma 仓库的 issue 列表没有读到，里面可能已经有人报告了结果。</li>
+<li>真机证据很薄。漂移对比只有一个基线、四段 13.5 到 32 秒的动作。遥操作对比是四位操作员、三项任务。</li>
+<li>12-01 和 12-10 权重被换过。论文表格里的数是哪一版权重跑出来的，没有核到。</li>
+<li>「数据和配方分不开」意味着 Holosoma-Local 比 SONIC 好的那 3 毫米，可能全部来自多出来的 532 小时 HiPHI。</li>
+</ul><h2 id="next">接下来看什么</h2><ul>
+<li><strong>升级条件（外部复跑，待检验 → 确认）：</strong> sim2real 榜单的数据文件里出现 Holosoma 的行，或 HumanTracker 仓库更新结果表加入 Holosoma。观察对象是这两个仓库的提交记录。复查日 2027-01-31。兑现只抬「Holosoma 的仿真成绩」这一层。</li>
+<li><strong>升级条件（算力门槛，信号 → 确认）：</strong> 有和 SuperMimic 作者、RoboParty 都无关的团队，在不少于 500 小时的语料上用世界模型方法训出跟踪器，公布实测 GPU 小时，并且在 HumanTracker 上总成功率不低于 88%。阈值事先写死：GPU 小时不超过 100。复查日 2027-03-31。</li>
+<li><strong>升级条件（数据与配方，空白 → 有数）：</strong> 任何一方公布同一份语料上 PPO 与世界模型方法的对照，或同一配方去掉 HiPHI 的消融。</li>
+<li><strong>升级条件（投资层）：</strong> 有动捕数据公司公布面向机器人训练的商用授权价格或合同，或有机器人公司在公开文件里把动作数据授权列为成本项。这是商业类条件，前三条兑现不能顶替它。</li>
+<li><strong>证伪条件：</strong> 有人在大语料上复现世界模型方法失败并给出对照。或者快方法在真机上的失败率被独立测出明显高于 PPO 训练的同级跟踪器。</li>
+<li>到期没发生的，在修订记录里写一句「到期未发生」，不改层级也不删条目。</li>
+</ul><h2 id="check">数字核对表</h2><p>快照日期：2026-12-21。</p>
+<p class="twhint">左右滑动看完整表格</p><div class="tw" tabindex="0" role="region" aria-label="表格 8，可横向滚动"><table>
+<thead>
+<tr>
+<th>数字</th>
+<th>数值类型</th>
+<th>谁说的</th>
+<th>原文怎么写</th>
+<th>条件</th>
+<th>我们怎么用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>851.1 小时；174,753 段</td>
+<td>语料总量</td>
+<td>Holosoma 数据卡</td>
+<td>「174,753 clips, 851.1 hours at 50 Hz」</td>
+<td>含左右镜像段</td>
+<td>采用</td>
+</tr>
+<tr>
+<td>532 小时；30,652 段</td>
+<td>其中一个来源</td>
+<td>数据卡</td>
+<td>「HiPHI contributes 30,652 of the 174,753 clips (532 of the 851.1 hours)」</td>
+<td>含镜像；重定向后</td>
+<td>采用</td>
+</tr>
+<tr>
+<td>62.5%</td>
+<td><strong>推算</strong></td>
+<td>532 ÷ 851.1</td>
+<td>论文写「more than 60% of the hours」</td>
+<td>按小时</td>
+<td>采用，属推算</td>
+</tr>
+<tr>
+<td>617.5 小时</td>
+<td>上游数据集规模</td>
+<td>eWeek 转述 Noitom</td>
+<td>617.5 小时动捕，132 位表演者</td>
+<td>人体动作原始时长，不含镜像</td>
+<td>只作背景。它和 532 不是一个口径，不相减</td>
+</tr>
+<tr>
+<td>288 小时</td>
+<td>上游数据集规模</td>
+<td>SONIC 数据说明页</td>
+<td>约 288 小时，142,220 段含镜像</td>
+<td>BONES-SEED 全集</td>
+<td>采用为 Bones 部分的量级</td>
+</tr>
+<tr>
+<td>26.81 对 29.73 毫米</td>
+<td>平均误差</td>
+<td>Holosoma 论文表 1 与 expected.json</td>
+<td>Locomotion-80 全身位置误差</td>
+<td>MuJoCo，Model 15，种子 0，只用骨盆高度失败规则</td>
+<td>采用。只有作者自己量过</td>
+</tr>
+<tr>
+<td>90.3% 对 90.7%</td>
+<td>成功率</td>
+<td>论文表 2</td>
+<td>HumanTracker 2,500 段总成功率，Holosoma-Local 对 Humanoid-GPT</td>
+<td>Humanoid-GPT 与 HumanTracker 出自同一机构</td>
+<td>采用。写明这一项 Holosoma 不是第一</td>
+</tr>
+<tr>
+<td>78.3% 对 85.0%</td>
+<td>成功率</td>
+<td>论文表 1</td>
+<td>Ground-60，Holosoma-Local 对 ScaleBFM-XL</td>
+<td>60 段地面类动作</td>
+<td>采用。写明这一项 Holosoma 不是第一</td>
+</tr>
+<tr>
+<td>约 6,000 GPU 小时</td>
+<td>训练算力</td>
+<td>论文</td>
+<td>64 块 L40S，262,144 个环境，40,000 轮</td>
+<td>Holosoma-Local，PPO</td>
+<td>采用</td>
+</tr>
+<tr>
+<td>36 GPU 小时</td>
+<td>训练算力</td>
+<td>论文</td>
+<td>1 块 L40S，4,096 个环境，100,000 轮；「less than 1% of the GPU-hours」</td>
+<td>Holosoma-SM（MJWarp），论文称 experimental</td>
+<td>采用。这是对自己旗舰不利的数</td>
+</tr>
+<tr>
+<td>24.94 对 26.81；24.38 对 33.85 毫米</td>
+<td>平均误差</td>
+<td>论文</td>
+<td>SM 变体对旗舰，行走类与操作类全身误差</td>
+<td>同一协议</td>
+<td>采用</td>
+</tr>
+<tr>
+<td>84.9% 对 90.3%</td>
+<td>成功率</td>
+<td>论文表 2</td>
+<td>SM 变体对旗舰，HumanTracker 总成功率</td>
+<td>同一协议</td>
+<td>采用。和上一行必须一起摘</td>
+</tr>
+<tr>
+<td>21,000 GPU 小时</td>
+<td>训练算力</td>
+<td>sim2real 榜单出处文件</td>
+<td>status: direct_reported，三个 SONIC 版本共用一个总数</td>
+<td>榜单引用对方报告</td>
+<td>采用为量级。没有回到 SONIC 原文核对</td>
+</tr>
+<tr>
+<td>0.52、1.65、2.0、0.98、0.83 GPU 小时</td>
+<td>训练算力</td>
+<td>榜单出处文件</td>
+<td>「31 min x 1 GPU」「99 min x 1 GPU」等</td>
+<td>榜单方实测；PartyMimic 是自家模型，其余四个是重训别人的方法</td>
+<td>采用</td>
+</tr>
+<tr>
+<td>89.4% 与 89.5% 对 89.40% 与 89.52%</td>
+<td>对照行</td>
+<td>Holosoma 工具包对 HoloMotion-2 表 2</td>
+<td>SONIC 与 SONIC v1.1 的 HumanTracker 总成功率</td>
+<td>两个机构各自跑</td>
+<td>采用。只证明基准可重复</td>
+</tr>
+<tr>
+<td>28.73 对 29.73 毫米</td>
+<td>同一模型两套协议</td>
+<td>榜单对 Holosoma 工具包</td>
+<td>SONIC 的 Locomotion-80 全身误差</td>
+<td>机器人模型与失败规则不同</td>
+<td>采用为两套协议之间的差，约 1 毫米</td>
+</tr>
+<tr>
+<td>0.06 对 0.59 对 0.65 米</td>
+<td>真机平均根部漂移</td>
+<td>论文</td>
+<td>Global、Local、SONIC v1.1，动作捕捉定位</td>
+<td>四段动作，每段 13.5 到 32 秒</td>
+<td>采用，标明样本只有四段</td>
+</tr>
+<tr>
+<td>72.6% 对 12.2%</td>
+<td>遥操作成功率</td>
+<td>论文</td>
+<td>跪地取放任务，Holosoma-Local 对 SONIC 最好的一种模式</td>
+<td>四位操作员，每任务两班</td>
+<td>采用为线索。另一项任务上 SONIC 更快（38.0 对 60.7 秒）</td>
+</tr>
+<tr>
+<td>「1 厘米」</td>
+<td>真机演示</td>
+<td>项目页与凤凰网</td>
+<td>放瓶子的落点误差约 1 厘米</td>
+<td>单个演示</td>
+<td>不用。它不是统计量</td>
+</tr>
+<tr>
+<td>Holosoma-Local 在榜上排第几</td>
+<td>没有人说过</td>
+<td>读者容易自己排</td>
+<td>把 26.81 插进榜单的 Locomotion 列</td>
+<td>两套协议差约 1 毫米，榜上前六名之间也只差 3 毫米</td>
+<td>不能这么排。只能说在同一档</td>
+</tr>
+</tbody>
+</table></div><h2 id="indep">独立来源</h2><p class="twhint">左右滑动看完整表格</p><div class="tw" tabindex="0" role="region" aria-label="表格 9，可横向滚动"><table>
+<thead>
+<tr>
+<th>来源</th>
+<th>方法</th>
+<th>利益关系</th>
+<th>日期</th>
+<th>证明了什么</th>
+<th>分量</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Holosoma-Tracker 论文与仓库（Amazon FAR）</td>
+<td>自训、自测，放出权重与评测工具包</td>
+<td>作者即发布方</td>
+<td>2026-11-30 起</td>
+<td>发布物存在；仿真与真机成绩（自报）；SM 变体的算力与成绩</td>
+<td>中。SM 那一组对自己旗舰不利，分量加一档</td>
+</tr>
+<tr>
+<td>下载核对</td>
+<td>下载、算哈希、读文件结构</td>
+<td>无</td>
+<td>2026-12-21</td>
+<td>四个权重完整并与文档一致</td>
+<td>高，但只覆盖这一件事</td>
+</tr>
+<tr>
+<td>SuperMimic 论文（伯克利）</td>
+<td>提出世界模型训练法，自测</td>
+<td>方法提出方；与 Holosoma 共享一位作者</td>
+<td>2026-10-21</td>
+<td>单卡小时级可训出通用跟踪器（自报）</td>
+<td>中</td>
+</tr>
+<tr>
+<td>sim2real 榜单（RoboParty Lab）</td>
+<td>同一评测程序跑二十多个公开模型，重训四个方法并记时</td>
+<td>榜单方自己也有参赛模型</td>
+<td>2026-09-15 起，11-19 加入重训</td>
+<td>小时级训练可复现；各家 GPU 小时并排</td>
+<td>中高。重训别人的方法这部分是独立测量</td>
+</tr>
+<tr>
+<td>HoloMotion-2 技术报告（地平线）</td>
+<td>在 HumanTracker 上自测并跑 SONIC 对照</td>
+<td>自家模型的发布方</td>
+<td>2026-12 初</td>
+<td>HumanTracker 上 SONIC 两行可被第二方重复</td>
+<td>中。只抬基准这一层</td>
+</tr>
+<tr>
+<td>HumanTracker 仓库（银河通用等）</td>
+<td>基准发布方，公布各模型结果</td>
+<td>基准方同时是 Humanoid-GPT 的发布方</td>
+<td>2026-08-14 起</td>
+<td>基准定义与 SONIC 的公布值</td>
+<td>中</td>
+</tr>
+<tr>
+<td>Holosoma 数据卡引用的各数据许可</td>
+<td>许可文本</td>
+<td>数据方</td>
+<td>多个日期</td>
+<td>语料的可用范围</td>
+<td>高</td>
+</tr>
+<tr>
+<td>凤凰网转载机器人前瞻</td>
+<td>转述</td>
+<td>媒体</td>
+<td>2026-12-01</td>
+<td>只作共识材料</td>
+<td>低</td>
+</tr>
+</tbody>
+</table></div>
+<p>Holosoma 自己的成绩只有作者一组测量。这是来源数量的上限，不是对结果质量的评价。</p><details id=""><summary>为什么大家可能没注意到，以及可学的规律</summary><div class="body"><ul>
+<li>发布物在一条没有并入主线的分支上。只看仓库首页的人看不到模型卡、数据卡和评测工具包。</li>
+<li>权重的许可是发布 16 天后才补的一次文档提交，没有公告。</li>
+<li>算力那一列不在论文的主结果表里。它在第三方榜单的一个 JSON 文件和论文讲训练配置的部分，要把两处拼起来才看得出趋势。</li>
+<li>这个领域的方法名字极像：SuperMimic、PartyMimic、XMimic、BlinkMimic、NablaMimic、CartanMimic、Mimic Lite。不逐个核对机构，很容易把它们当成一家的几个版本。</li>
+<li>中文报道的标题是瓶子放得准不准，这是真机演示里最好懂的一个数，但它只来自四段动作。</li>
+</ul><h3>可学的规律</h3><ul>
+<li>「开放」至少拆四层：代码、权重、数据、评测。每层再问三件事：能不能下载、什么许可、哪天定下来的。</li>
+<li>评测工具包里钉住的对照行，是找第二方验证的现成入口。拿它去别人的论文里对同一个模型的数，对上了就说明尺子稳。</li>
+<li>一篇论文里如果有一个标着「实验性」的便宜做法赢了旗舰，先去查这个便宜做法是谁提出的、哪天提出的。真正的变化常常在那里。</li>
+<li>榜单的原始数据文件比榜单页面有用。页面是某一天的快照，数据文件有提交记录，能看出每一行是哪天、谁加的。</li>
+<li>发布物能下载就下载下来核一遍哈希，几分钟就能把「声称开放」变成「确认」。</li>
+</ul></div></details><details id=""><summary>数据口径</summary><div class="body"><p class="twhint">左右滑动看完整表格</p><div class="tw" tabindex="0" role="region" aria-label="表格 10，可横向滚动"><table>
+<thead>
+<tr>
+<th>这个数</th>
+<th>覆盖什么</th>
+<th>不覆盖什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>851.1 小时</td>
+<td>Holosoma-Local 的训练语料，重定向到 G1 之后，含镜像</td>
+<td>不是五个上游数据集的原始时长之和。Global 的语料论文没有重述</td>
+</tr>
+<tr>
+<td>全身位置误差（毫米）</td>
+<td>仿真里各身体部位相对参考动作的平均位置偏差</td>
+<td>不是真机误差；不含摔倒之后的帧</td>
+</tr>
+<tr>
+<td>MotionDecode 成功率</td>
+<td>全程骨盆高度误差不超过 0.30 米的片段占比（Holosoma 工具包口径）</td>
+<td>榜单口径还多一条重力方向规则，两者不能互换</td>
+</tr>
+<tr>
+<td>HumanTracker 成功率</td>
+<td>跑到片段末尾的有效片段占全部片段的比例</td>
+<td>不衡量跟得准不准，那是 MPJPE</td>
+</tr>
+<tr>
+<td>GPU 小时</td>
+<td>训练所用 GPU 数乘以时长</td>
+<td>不同来源的显卡型号不同（L40S、RTX 4090、H100）；不含调参、失败的尝试和数据处理</td>
+</tr>
+<tr>
+<td>「九个基线」</td>
+<td>论文表里的九行</td>
+<td>工具包可直接重跑的只有其中两行</td>
+</tr>
+<tr>
+<td>「未检出外部复跑」</td>
+<td>榜单数据文件、HumanTracker 仓库、两轮网页检索</td>
+<td>不含 Holosoma 仓库的 issue、Discord、X</td>
+</tr>
+</tbody>
+</table></div></div></details><details id="ledger"><summary>来源台账</summary><div class="body"><h3>打开过的</h3>
+<table>
+<thead>
+<tr>
+<th>日期</th>
+<th>链接</th>
+<th>用来证明什么</th>
+<th>原文里的关键一句</th>
+</tr>
+</thead>
+<tbody>
+<tr id="s1">
+<td><span class="small">1</span> 2026-12-01</td>
+<td><a href="https://arxiv.org/abs/2611.40248" target="_blank" rel="noopener">arXiv 2611.40248 摘要页</a></td>
+<td>标题、八位作者、提交日、只有 v1</td>
+<td>工具返回的是摘要转述，页面标 Submitted 2026-12-01</td>
+</tr>
+<tr id="s2">
+<td><span class="small">2</span> 2026-12-01</td>
+<td><a href="https://arxiv.org/html/2611.40248v1" target="_blank" rel="noopener">论文 HTML 全文</a></td>
+<td>机构、五个数据来源、九个基线、主表、算力、真机、限定</td>
+<td>「our comparisons do not separate the contribution of the training data from that of the training recipe」</td>
+</tr>
+<tr>
+<td>2026-12-01</td>
+<td>同上</td>
+<td>「开放」的原话</td>
+<td>「Holosoma-Tracker is open, as it is trained exclusively on public motion data」</td>
+</tr>
+<tr>
+<td>2026-12-01</td>
+<td>同上</td>
+<td>SM 变体的算力</td>
+<td>「less than 1% of the GPU-hours」</td>
+</tr>
+<tr id="s3">
+<td><span class="small">3</span> 2026-11-30</td>
+<td><a href="https://github.com/amazon-far/holosoma/tree/release/holosoma-tracker" target="_blank" rel="noopener">amazon-far/holosoma 发布分支</a></td>
+<td>发布物的位置与四次后续提交</td>
+<td>提交说明「feat: Holosoma-Tracker release」，2026-11-30 12:46:44 -0800</td>
+</tr>
+<tr id="s4">
+<td><span class="small">4</span> 2026-12-16</td>
+<td><a href="https://github.com/amazon-far/holosoma/commit/f03a6a12" target="_blank" rel="noopener">提交 f03a6a12</a></td>
+<td>权重许可写明的日期</td>
+<td>「docs(tracker): the checkpoints are released under CC BY-NC 4.0」</td>
+</tr>
+<tr id="s5">
+<td><span class="small">5</span> 2026-12-01</td>
+<td><a href="https://github.com/amazon-far/holosoma/commit/7f6bfc28" target="_blank" rel="noopener">提交 7f6bfc28</a></td>
+<td>Local 权重发布后被替换</td>
+<td>「fix(tracker): pin the updated holosoma_local.onnx; drop checkpoint checksums from the docs」</td>
+</tr>
+<tr id="s6">
+<td><span class="small">6</span> 2026-12-10</td>
+<td><a href="https://github.com/amazon-far/holosoma/commit/caf7fe46" target="_blank" rel="noopener">提交 caf7fe46</a></td>
+<td>Global 权重重新发布</td>
+<td>「fix(tracker): pin the re-published Holosoma-Global checkpoints」</td>
+</tr>
+<tr id="s7">
+<td><span class="small">7</span> 2026-12-16</td>
+<td><a href="https://github.com/amazon-far/holosoma/blob/release/holosoma-tracker/src/holosoma_tracker/MODEL_CARD.md" target="_blank" rel="noopener">模型卡</a></td>
+<td>四个文件的维度、许可、各数据来源的条款</td>
+<td>「The code is released under Apache-2.0. The checkpoints are released under CC BY-NC 4.0」</td>
+</tr>
+<tr id="s8">
+<td><span class="small">8</span> 2026-11-30</td>
+<td><a href="https://github.com/amazon-far/holosoma/blob/release/holosoma-tracker/src/holosoma_tracker/holosoma_tracker/data/DATASET_CARD.md" target="_blank" rel="noopener">数据卡</a></td>
+<td>语料不分发；HiPHI 占比</td>
+<td>「The release carries no clips.」「HiPHI contributes 30,652 of the 174,753 clips (532 of the 851.1 hours)」</td>
+</tr>
+<tr id="s9">
+<td><span class="small">9</span> 2026-11-30</td>
+<td><a href="https://github.com/amazon-far/holosoma/blob/release/holosoma-tracker/src/holosoma_tracker/holosoma_tracker/eval/README.md" target="_blank" rel="noopener">评测工具包说明</a></td>
+<td>工具包覆盖范围、协议、预期数值</td>
+<td>「default: the SONIC release control only」「Held-out audit artifacts ... are not part of the kit」</td>
+</tr>
+<tr id="s10">
+<td><span class="small">10</span> 2026-11-30</td>
+<td><a href="https://github.com/amazon-far/holosoma/blob/release/holosoma-tracker/src/holosoma_tracker/holosoma_tracker/eval/motiondecode/baselines.json" target="_blank" rel="noopener">baselines.json</a></td>
+<td>只打包两个基线</td>
+<td>bundles 下只有 sonic_release 与 sonic_v1_1</td>
+</tr>
+<tr id="s11">
+<td><span class="small">11</span> 2026-11-30</td>
+<td><a href="https://github.com/amazon-far/holosoma/blob/release/holosoma-tracker/src/holosoma_tracker/holosoma_tracker/SHA256SUMS" target="_blank" rel="noopener">SHA256SUMS</a></td>
+<td>四个文件下载后哈希一致</td>
+<td>「21554e94…5b46  holosoma_local.onnx」等四行</td>
+</tr>
+<tr id="s12">
+<td><span class="small">12</span> 2026-11-30</td>
+<td><a href="https://github.com/amazon-far/holosoma/releases/tag/holosoma-tracker-v1.0" target="_blank" rel="noopener">发布页 holosoma-tracker-v1.0</a></td>
+<td>四个 ONNX 的下载地址。资产列表没有加载出来，下载量未取到</td>
+<td>「Holosoma-Tracker v1.0 checkpoints」</td>
+</tr>
+<tr id="s13">
+<td><span class="small">13</span> 未标</td>
+<td><a href="https://amazon-far.github.io/holosoma-tracker/" target="_blank" rel="noopener">项目页</a></td>
+<td>机构、放出了什么、「1 厘米」演示</td>
+<td>页面没有写许可，也没有日期</td>
+</tr>
+<tr id="s14">
+<td><span class="small">14</span> 2026-12-16</td>
+<td><a href="https://github.com/EGalahad/sim2real/blob/main/docs/src/data/leaderboard.json" target="_blank" rel="noopener">sim2real 榜单数据 leaderboard.json</a></td>
+<td>27 行、无 Holosoma、各行误差</td>
+<td>末次提交「Add HEFT-Harness and Anchor 1 to leaderboard and observation support」，2026-12-16</td>
+</tr>
+<tr id="s15">
+<td><span class="small">15</span> 2026-12-16</td>
+<td><a href="https://github.com/EGalahad/sim2real/blob/main/docs/src/data/gpu_hours_provenance.json" target="_blank" rel="noopener">gpu_hours_provenance.json</a></td>
+<td>各行 GPU 小时与出处类型</td>
+<td>「31 min x 1 GPU / 60 = 0.5167 GPU hours.」「99 min x 1 GPU / 60 = 1.6500 GPU hours.」</td>
+</tr>
+<tr id="s16">
+<td><span class="small">16</span> 2026-11-19</td>
+<td><a href="https://github.com/EGalahad/sim2real/commit/d703bef" target="_blank" rel="noopener">sim2real 提交 d703bef</a></td>
+<td>信号日：榜单方重训四个方法并上榜</td>
+<td>「Add PartyMimic and reproduced baselines to the G1 leaderboard」</td>
+</tr>
+<tr id="s17">
+<td><span class="small">17</span> 2026-09-15</td>
+<td><a href="https://egalahad.github.io/sim2real/leaderboard" target="_blank" rel="noopener">sim2real 榜单页面</a></td>
+<td>榜单协议。工具返回的是 9-15 的存档</td>
+<td>「Matched G1 motion-tracking results across released policies」</td>
+</tr>
+<tr id="s18">
+<td><span class="small">18</span> 2026-09-30</td>
+<td><a href="https://github.com/GalaxyGeneralRobotics/HumanTracker" target="_blank" rel="noopener">HumanTracker 仓库</a></td>
+<td>基准方、SONIC 日常类 93.7%、无 Holosoma、末次提交 9-30</td>
+<td>「Evaluate nine released G1 trackers on HumanTracker」（9-28 提交）</td>
+</tr>
+<tr id="s19">
+<td><span class="small">19</span> 2026-12 初</td>
+<td><a href="https://arxiv.org/pdf/2611.41643" target="_blank" rel="noopener">HoloMotion-2 技术报告</a></td>
+<td>第二方在 HumanTracker 上的 SONIC 对照行</td>
+<td>表 2：SONIC 89.40，SONIC 1.1 89.52</td>
+</tr>
+<tr id="s20">
+<td><span class="small">20</span> 2026-10-21</td>
+<td><a href="https://arxiv.org/abs/2610.28480" target="_blank" rel="noopener">SuperMimic 摘要页</a></td>
+<td>起点：世界模型训练法</td>
+<td>「In 3 hours on a single GPU」</td>
+</tr>
+<tr id="s21">
+<td><span class="small">21</span> 2026-11-07</td>
+<td><a href="https://github.com/Roboparty/PartyMimic" target="_blank" rel="noopener">PartyMimic 仓库</a></td>
+<td>首个提交日、自述的训练时间与语料</td>
+<td>「trained in about 30 min on a single RTX 4090」</td>
+</tr>
+<tr id="s22">
+<td><span class="small">22</span> 2026-08-20</td>
+<td><a href="https://www.eweek.com/news/noitom-hiphi-motion-dataset-humanoid-ai-china-apac/" target="_blank" rel="noopener">eWeek 对 HiPHI 发布的报道</a></td>
+<td>HiPHI 的规模与非商用条款。转述，不是许可原文</td>
+<td>文章转述为非商业研究免费，没有直接引语</td>
+</tr>
+<tr id="s23">
+<td><span class="small">23</span> 2026-11-03</td>
+<td><a href="https://nvlabs.github.io/GR00T-WholeBodyControl/user_guide/training_data.html" target="_blank" rel="noopener">SONIC 训练数据说明页</a></td>
+<td>BONES-SEED 的规模</td>
+<td>「a large subset of SONIC training data」</td>
+</tr>
+<tr id="s24">
+<td><span class="small">24</span> 2026-12-01</td>
+<td><a href="https://tech.ifeng.com/c/8yVHiBDKO5y" target="_blank" rel="noopener">凤凰网转载机器人前瞻</a></td>
+<td>共识材料</td>
+<td>「亚马逊开源人形运动跟踪控制方案，让G1不靠视觉放瓶子，误差仅1厘米」</td>
+</tr>
+<tr id="s25">
+<td><span class="small">25</span> 2026-10-01</td>
+<td><a href="https://github.com/strands-labs/robots/pull/4249" target="_blank" rel="noopener">strands-labs/robots 合并请求 4249</a></td>
+<td>看过但没采用：接的是旧的行走权重</td>
+<td>「acceptance ran in MuJoCo on a Mac (CPU)」</td>
+</tr>
+<tr id="s26">
+<td><span class="small">26</span> 2026-11</td>
+<td><a href="https://github.com/nico-bohlinger/xsoma" target="_blank" rel="noopener">nico-bohlinger/xsoma</a></td>
+<td>看过但没采用：行走任务，不是跟踪器</td>
+<td>仓库简介「12.3x faster than FastSAC on four H100s」</td>
+</tr>
+</tbody>
+</table>
+<h3>早先打开过、这次没有重开</h3>
+<table>
+<thead>
+<tr>
+<th>日期</th>
+<th>链接</th>
+<th>用来证明什么</th>
+<th>原文里的关键一句</th>
+</tr>
+</thead>
+<tbody>
+<tr id="s27">
+<td><span class="small">27</span> 2024-06-15</td>
+<td><a href="https://arxiv.org/abs/2406.10454" target="_blank" rel="noopener">HumanPlus，arXiv 2406.10454</a></td>
+<td>用跟踪器支撑遥操作的先例。早先引用，这次没有重开</td>
+<td>无</td>
+</tr>
+</tbody>
+</table>
+<h3>打不开或未打开</h3>
+<table>
+<thead>
+<tr>
+<th>日期</th>
+<th>链接</th>
+<th>用来证明什么</th>
+<th>原文里的关键一句</th>
+</tr>
+</thead>
+<tbody>
+<tr id="s28">
+<td><span class="small">28</span> 2026-12-21</td>
+<td><a href="https://github.com/amazon-far/holosoma/issues?q=tracker" target="_blank" rel="noopener">Holosoma 仓库 issue 列表</a></td>
+<td>想查有没有人报告复跑结果。页面不允许抓取</td>
+<td>无</td>
+</tr>
+<tr id="s29">
+<td><span class="small">29</span> 2026-12-21</td>
+<td><a href="https://github.com/EGalahad/sim2real/pull/19" target="_blank" rel="noopener">sim2real 合并请求 19</a></td>
+<td>想查 CartanMimic 的提交方与语料。抓取服务对该站限流</td>
+<td>无</td>
+</tr>
+<tr id="s30">
+<td><span class="small">30</span> 2026-12-21</td>
+<td><a href="https://huggingface.co/datasets/noitomrobotics/HiPHI" target="_blank" rel="noopener">HiPHI 在 Hugging Face 的页面</a></td>
+<td>许可原文。需要申请访问，没有打开</td>
+<td>无</td>
+</tr>
+<tr>
+<td>2026-12-21</td>
+<td>MotionDecode 评测数据（Hugging Face）与 SONIC 对照文件（Google Drive）</td>
+<td>评测数据与对照文件所在的两个站点没能访问，评测没有重跑</td>
+<td>无</td>
+</tr>
+</tbody>
+</table></div></details><details id=""><summary>用到的和没用到的信息源，修订记录</summary><div class="body"><h3>用到的信息源</h3><ul>
+<li>论文一手：Holosoma-Tracker 全文（arXiv 2611.40248 v1），逐表核了数据集、基线、主表、算力、真机和限定。</li>
+<li>仓库一手：克隆 amazon-far/holosoma，读发布分支的提交记录、模型卡、数据卡、评测工具包说明、baselines.json、expected.json、SHA256SUMS。</li>
+<li>权重一手：下载四个 ONNX，核 sha256，读输入输出维度、参数量和元数据。</li>
+<li>基准方一手：克隆 EGalahad/sim2real 读榜单数据文件、GPU 小时出处文件和提交记录。克隆 GalaxyGeneralRobotics/HumanTracker 读提交记录。</li>
+<li>同期论文：HoloMotion-2 技术报告、SuperMimic 摘要。</li>
+<li>数据方：SONIC 训练数据说明页、eWeek 对 HiPHI 发布的报道。</li>
+<li>转述：凤凰网 12-01。</li>
+</ul><h3>没用到的</h3><ul>
+<li>Holosoma 仓库的 issue 列表：页面不允许抓取，没读到。</li>
+<li>sim2real 的第 19 号合并请求（CartanMimic）：抓取服务对 GitHub 限流，没读到。</li>
+<li>HiPHI 在 Hugging Face 的许可原文：需要申请访问，只读了 eWeek 的转述和 Holosoma 模型卡的引用。</li>
+<li>评测没有重跑：评测数据所在的两个站点没能访问。</li>
+<li>X 上作者和同行的帖子：没有打开。</li>
+</ul><h3>看过但没采用</h3><ul>
+<li>strands-labs/robots 第 4249 号合并请求：9-29 把 Holosoma 的行走权重接进另一个框架，做了哈希校验。它接的是旧的行走策略，不是跟踪器，而且 strands-labs 是亚马逊系的项目，不算独立。</li>
+<li>nico-bohlinger/xsoma：用世界模型重做 Holosoma 的行走任务，自述比 FastSAC 快 12.3 倍。方向一致，但它是速度跟踪任务，不是全身动作跟踪，不计入。</li>
+<li>几家论文聚合站的条目：全部是摘要转述。</li>
+</ul><h3>修订记录</h3><ul>
+<li>2026-12-21 · Claude · 初稿。尚未经过第二个模型复核。</li>
+<li>2026-12-21 · Claude · 按读者批注把「判断路线」改写成「推导过程」，主语从亚马逊的发布换成算力门槛。</li>
+</ul></div></details></main><aside class="rail"><div class="in"><h2>基本信息</h2><dl class="kv"><div><dt>信号日</dt><dd>2026-11-19</dd></div><div><dt>最早可见</dt><dd>2026-10-21</dd></div><div><dt>截至</dt><dd>2026-12-21</dd></div><div><dt>等结果的窗口</dt><dd>3 到 9 个月</dd></div><div><dt>作者</dt><dd>Claude</dd></div><div><dt>复核</dt><dd>待复核</dd></div><div><dt>来源</dt><dd>28 条打开过，4 条没打开</dd></div></dl><h2>关键数字</h2><ul class="nums"><li><b>21,000 → 0.5</b>榜单上训练同级跟踪器的 GPU 小时，从最多的一行到最少的一行</li><li><b>6,000 → 36</b>亚马逊旗舰与实验版本的 GPU 小时，后者在行走与操作误差上更低</li><li><b>11-19</b>第二个独立方测出的日子，比亚马逊的论文早 12 天</li><li><b>62.5%</b>亚马逊 851 小时训练动作里，来自非商用数据集 HiPHI 的比例</li></ul><h2>本页</h2><ul class="toc"><li><a href="#verdict">结论</a></li><li><a href="#timeline">时间线</a></li><li><a href="#route">推导过程</a></li><li><a href="#principle">原理</a></li><li><a href="#impact">影响</a></li><li><a href="#next">接下来看什么</a></li><li><a href="#check">数字核对表</a></li><li><a href="#ledger">来源台账</a></li></ul></div></aside></div><script>function go(){if(!location.hash)return;var e=document.querySelector(location.hash);if(!e)return;var d=e.closest("details");if(d&&!d.open){d.open=true;e.scrollIntoView({block:"center"})}}go();addEventListener("hashchange",go)</script></body></html>
