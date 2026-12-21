@@ -114,7 +114,6 @@ sqlite3 -readonly ~/Documents/researcher-hub/data/hub.db "select text from items
   "resolve_by": {"date": "YYYY-MM-DD", "right_if": "看到什么算对", "wrong_if": "看到什么算错"},
   "comes_back_if": "优先级为低时：出现什么会让它回来；其他情况空字符串",
   "priority": {"level": "高|中|低", "why": "一句理由，按上面的优先级标准"},
-  "alert": {"level": "立即提醒|进周报|存档|放下", "why": "同 priority.why"},
   "background": "更早的事，2 到 4 句",
   "terms": [{"term": "名词", "explain": "一句中文解释"}],
   "timeline": [{"date": "YYYY-MM-DD", "label": "发生了什么，15 字内", "kind": "start|sig|ok|us|ev", "url": "原文链接"}],
@@ -128,7 +127,7 @@ sqlite3 -readonly ~/Documents/researcher-hub/data/hub.db "select text from items
 }
 ```
 
-`alert` 页面已经不读了，留着只是因为本目录的 `tools/check.py` 和 `tools/polish_card.py` 还按它检查卡片；这两个脚本改成读 `priority` 之后这个字段就删掉。现在只按固定对应填：优先级高填「立即提醒」，中填「进周报」，低填「存档」，建议移出的填「放下」。不要单独判断它，报告正文里也不出现这四个词。
+卡片里不再写 `alert` 字段。页面和 `tools/check.py` 都只读 `priority`（2026-12-22 起）。
 
 数量：levels 最多 4 条，和报告「要点」一一对应，status 只用于筛选、不印在页面上；「待检验」「空白」不放这里，写进 resolve_by 或「可能看错的地方」；voices 深挖至少 3 条、短卡可空；new_actions 0–3；counter 2–4；terms 0–4；timeline 3–10（短卡可 2）；evidence 深挖 4–10、短卡 2–5。某个字段没有材料就留空字符串或空数组，绝不编。stance 是这条证据对你的主判断的态度。
 
