@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>大客户的 token 用量在涨、账单不涨，省下的钱流向了开放权重模型</title><style>
+:root{--paper:#fff;--sunk:#f4f4f7;--ink:#070723;--soft:#3a3a4f;--graphite:#69696c;--rule:rgba(7,7,35,.08);--firm:rgba(7,7,35,.2);--brand:#255a97;--brand-soft:#eaf1f9;--mark:#e8480c;--mark-ink:#b03907;
+--font:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--paper:#181b20;--sunk:#1e2228;--ink:#e9ebef;--soft:#c3c8d1;--graphite:#9aa2af;--rule:rgba(233,235,239,.1);--firm:rgba(233,235,239,.2);--brand:#8ab4f8;--brand-soft:rgba(138,180,248,.16);--mark:#ff6b2c;--mark-ink:#ff9363;color-scheme:dark}}
+:root[data-theme=dark]{--paper:#181b20;--sunk:#1e2228;--ink:#e9ebef;--soft:#c3c8d1;--graphite:#9aa2af;--rule:rgba(233,235,239,.1);--firm:rgba(233,235,239,.2);--brand:#8ab4f8;--brand-soft:rgba(138,180,248,.16);--mark:#ff6b2c;--mark-ink:#ff9363;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.7 var(--font);-webkit-font-smoothing:antialiased;overflow-wrap:anywhere}
+a{color:var(--brand);text-decoration:underline;text-decoration-color:var(--firm);text-decoration-thickness:1px;text-underline-offset:4px}
+a:hover{text-decoration-color:currentColor}
+strong,b{font-weight:600}
+.page{max-width:1240px;margin:0 auto;padding:32px 40px 80px;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:56px}
+@media(max-width:1000px){.page{grid-template-columns:1fr;gap:24px;padding:24px 20px 64px}}
+.eyebrow{font-size:13px;color:var(--graphite);margin:0 0 8px}
+h1{font-size:28px;line-height:1.35;font-weight:600;margin:0 0 12px;text-wrap:balance}
+h2{font-size:20px;line-height:1.4;font-weight:600;margin:40px 0 12px;padding-top:24px;border-top:1px solid var(--firm)}
+h3{font-size:16px;line-height:1.5;font-weight:600;margin:24px 0 8px}
+p{margin:0 0 12px}
+ul,ol{margin:0 0 12px;padding-left:20px}li{margin-bottom:6px}
+.lede{font-size:16px;color:var(--soft);margin:0 0 20px}
+.small,.cap,.src,.note{font-size:13px;color:var(--graphite)}
+.src{margin-top:4px}
+/* 结论表 */
+.verdict{list-style:none;padding:0;margin:0 0 8px;border-top:1px solid var(--rule)}
+.verdict li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;align-items:baseline;padding:8px 0;margin:0;border-bottom:1px solid var(--rule)}
+.tag{display:inline-block;font-size:13px;line-height:22px;height:22px;padding:0 8px;border-radius:4px;background:var(--sunk);color:var(--graphite);text-align:center;white-space:nowrap}
+.tag.ok{background:var(--brand-soft);color:var(--brand);font-weight:600}
+.tag.sig{background:var(--mark);color:#fff;font-weight:600}
+.tag.lead{border:1px solid var(--firm);background:none;color:var(--ink)}
+/* 时间线 */
+.tl{list-style:none;padding:0;margin:0;border-left:1px solid var(--firm)}
+.tl li{position:relative;display:grid;grid-template-columns:56px minmax(0,1fr);gap:8px;padding:0 0 12px 16px;margin:0}
+.tl li::before{content:"";position:absolute;left:-5px;top:9px;width:9px;height:9px;border-radius:50%;background:var(--paper);border:2px solid var(--graphite)}
+.tl li.sig::before{background:var(--mark);border-color:var(--mark)}
+.tl li.start::before{background:var(--brand);border-color:var(--brand)}
+.tl li.us::before{border-style:dashed}
+.tl .d{font-size:13px;color:var(--graphite);font-variant-numeric:tabular-nums;line-height:25.5px}
+.tl li.sig .t{font-weight:600}
+/* 判断路线 */
+ol.route{list-style:none;padding:0;margin:0}
+ol.route>li{padding:16px 0;margin:0;border-top:1px solid var(--rule)}
+ol.route>li:first-child{border-top:0;padding-top:0}
+.stp{margin:0 0 8px}.stp .mv{display:inline-block;width:1.6em;color:var(--graphite);font-weight:400;font-variant-numeric:tabular-nums}
+sup.ref{line-height:0;margin-left:2px}sup.ref a{color:var(--brand);text-decoration:none;font-size:13px}tr:target{background:var(--brand-soft)}
+.st{font-weight:600}
+blockquote{margin:8px 0 12px;padding:8px 16px;border-left:2px solid var(--brand);background:var(--sunk);color:var(--soft)}
+blockquote p{margin:0}
+/* 表 */
+.tw{overflow-x:auto;margin:0 0 16px}
+.twhint{display:none}
+table{border-collapse:collapse;width:100%;min-width:600px;font-size:15px;line-height:1.6;font-variant-numeric:tabular-nums}
+th,td{text-align:left;vertical-align:top;padding:8px 12px 8px 0;border-bottom:1px solid var(--rule)}
+th{font-size:13px;font-weight:400;color:var(--graphite);border-bottom:1px solid var(--firm);white-space:nowrap}
+/* 图 */
+.fig{margin:12px 0 20px;padding:16px 20px;background:var(--sunk);border-radius:6px}
+.fig .cap{margin:12px 0 0}
+.bars div{display:grid;grid-template-columns:15em minmax(0,1fr) 13em;gap:12px;align-items:center;font-size:13px;margin:6px 0}
+.bars span.b{display:block;height:12px;border-radius:2px;background:var(--brand);min-width:2px}
+.bars span.b.h{background:var(--mark)}
+@media(max-width:700px){.bars div{grid-template-columns:1fr;gap:2px;margin:10px 0}}
+.lane{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:8px 0}
+.lane .tag{width:100%;background:none;text-align:left;padding:0;font-weight:600;color:var(--ink)}
+.box{border:1px solid var(--firm);border-radius:4px;padding:2px 8px;font-size:13px;background:var(--paper)}
+.box.t{border-color:var(--brand);color:var(--brand)}.box.loop{border-color:var(--mark);color:var(--mark-ink);font-weight:600}
+.arr{color:var(--graphite);font-size:13px}.linkstep{display:inline-flex;align-items:center;gap:6px}
+/* 右栏 */
+.rail{font-size:15px}
+.rail .in{position:sticky;top:24px}
+.rail h2{font-size:13px;font-weight:600;color:var(--graphite);border:0;padding:0;margin:0 0 8px}
+.kv{display:grid;grid-template-columns:max-content minmax(0,1fr);column-gap:16px;margin:0 0 28px}
+.kv>div{display:contents}
+.kv dt,.kv dd{padding:8px 0;margin:0;border-top:1px solid var(--rule)}
+.kv>div:first-child>*{border-top:0;padding-top:0}
+.kv dt{font-size:13px;color:var(--graphite);white-space:nowrap;line-height:25.5px}
+.nums{list-style:none;padding:0;margin:0 0 28px}
+.nums li{padding:8px 0;border-top:1px solid var(--rule);margin:0;font-size:13px;color:var(--graphite)}
+.nums li:first-child{border-top:0;padding-top:0}
+.nums b{display:block;font-size:20px;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
+.toc{list-style:none;padding:0;margin:0}.toc li{margin:0 0 6px}.toc a{color:var(--ink);text-decoration:none}.toc a:hover{color:var(--brand)}
+details{border-top:1px solid var(--firm);margin-top:24px;padding-top:16px}
+details>summary{font-size:20px;font-weight:600;cursor:pointer;list-style:none}
+details>summary::after{content:"展开";font-size:13px;font-weight:400;color:var(--brand);margin-left:12px}
+details[open]>summary::after{content:"收起"}
+details>summary::-webkit-details-marker{display:none}
+details .body{padding-top:12px}
+:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+</style>
+</head><body><div class="page"><main><p class="eyebrow">拾象纪要第 6、7 条 · 核验并加深</p><h1>大客户的 token 用量在涨、账单不涨，省下的钱流向了开放权重模型</h1><p class="lede">拾象纪要引 Ramp 和 Vercel 说，大企业的 token 用量在涨而支出走平。两份原件都核到了，方向成立，并且比纪要写的更具体。Vercel 网关上月用量超过 10 亿 token 的团队，一年里请求多了约 40%，按列表价估算的支出基本没变；它们平均用 21 个模型、6 家实验室，63.7% 的 token 走开放权重模型。开放权重模型占网关全部 token 的比例 11 个月里从 7% 升到 62%，智谱与月之暗面合计占支出从不到 2% 升到 25%。Ramp 的数据里，8、9 两个月 token 支出只涨 1.5%，10 月回升到 8.9%，同期用量涨 37.1%。纪要第 6 条说中国开源模型的成本优势已被抹平，这和网关上的实际选择相反。</p><h2 id="verdict" style="margin-top:8px">结论</h2><ul class="verdict"><li><span class="tag sig">信号</span><span>高用量团队的用量增长明显快于支出增长</span></li><li><span class="tag ok">确认</span><span>Vercel：月用量超 10 亿 token 的团队请求约增 40%、估算支出持平；最小一档请求 6 倍、支出 5 倍</span></li><li><span class="tag ok">确认</span><span>Ramp：8、9 月 token 支出合计只涨 1.5%，10 月回升 8.9%，同期用量涨 37.1%</span></li><li><span class="tag sig">信号</span><span>降本的主要手段是多模型路由和把工作量搬到开放权重模型</span></li><li><span class="tag lead">线索</span><span>投资层（闭源实验室在高用量客户处的定价权下降，受益方是开放权重模型的托管与推理，属推断）</span></li><li><span class="tag ">有出入</span><span>「8 月起企业 AI 支出基本走平」（拾象）：10 月已回升</span></li><li><span class="tag ">有出入</span><span>「大团队总账单基本没有增长」（拾象）：Vercel 的支出是按列表价估算，不是账单</span></li><li><span class="tag ">与数据相反</span><span>「中国开源模型的成本优势被完全抹平」（拾象）</span></li><li><span class="tag ">待检验</span><span>「国产模型单任务 token 是海外 Flash 级的好几倍」（拾象）</span></li><li><span class="tag ">未见出处</span><span>国内 80% 到 90% 的简单任务已被 500B 左右的 MoE 与 Flash 模型接手（拾象）</span></li></ul><p class="small">一件事拆成几个可以分开判断的说法，各定各的。「确认」是已成公开事实或被第二方证实，「信号」是世界在变、有两个独立来源、还有一条能等到结果的路，「线索」是只有一家在说。</p><h2 id="timeline">时间线</h2><ul class="tl"><li class="start"><span class="d">09-09</span><span class="t">Ramp 9 月指数：头部 1% 公司 8 月人均 AI 支出下降 9.7%，每百万 token 实际价格较 3 月高点降 41%（最早能看到的一天） <a href="https://ramp.com/data/ai-index-sept-2026" target="_blank" rel="noopener">原文</a><sup class="ref"><a href="#s2" aria-label="来源 2">2</a></sup></span></li><li class="ev"><span class="d">10-14</span><span class="t">Ramp 10 月指数：7 到 9 月 token 用量上升而支出下降；1% 的公司贡献两家实验室 80% 的支出 <a href="https://ramp.com/data/ai-index-oct-2026" target="_blank" rel="noopener">原文</a><sup class="ref"><a href="#s3" aria-label="来源 3">3</a></sup></span></li><li class="ev"><span class="d">11-06</span><span class="t">TechCrunch 报道 Ramp 数据：8、9 月 token 支出合计只涨 1.5%，10 月回升 8.9% <a href="https://techcrunch.com/2026/11/06/ramp-data-shows-ai-spending-stalling-just-as-anthropic-nears-its-ipo" target="_blank" rel="noopener">原文</a><sup class="ref"><a href="#s4" aria-label="来源 4">4</a></sup></span></li><li class="ev"><span class="d">11-26</span><span class="t">SemiAnalysis GDPx：同分数下各前沿模型单任务输出 token 最多差 12 倍 <a href="https://newsletter.semianalysis.com/p/evaluating-recent-model-releases" target="_blank" rel="noopener">原文</a><sup class="ref"><a href="#s6" aria-label="来源 6">6</a></sup></span></li><li class="sig"><span class="d">12-09</span><span class="t">Vercel《2026 生产环境 AI 状况》：高用量团队请求增 40%、估算支出持平（信号日） <a href="https://vercel.com/blog/the-state-of-production-ai-in-2026" target="_blank" rel="noopener">原文</a><sup class="ref"><a href="#s1" aria-label="来源 1">1</a></sup></span></li></ul><h2 id="route">推导过程</h2><ol class="route"><li><h3 class="stp"><span class="mv">1</span>线头：纪要引了两份数据，没有给口径。</h3><p>拾象纪要第 7 条写：Ramp 的统计显示，8 月开始企业 token 用量仍在快速攀升而整体 AI 支出基本走平；Vercel 的统计显示，小团队请求量一年涨 6 倍、账单涨 5 倍，月消耗超过 10 亿 token 的大团队请求量涨约 40%、总账单基本没涨。</p>
+<p>两份数据都是公开的。先核数字，再看纪要没有写的部分。</p></li>
+<li><h3 class="stp"><span class="mv">2</span>核 Vercel：数字对，口径要补三条。</h3><p>原件是 Vercel 12-09 的<a href="https://vercel.com/blog/the-state-of-production-ai-in-2026" target="_blank" rel="noopener">《The State of Production AI in 2026》</a><sup class="ref"><a href="#s1" aria-label="来源 1">1</a></sup>。数据是 Vercel AI Gateway 上付费团队的匿名汇总流量，2025-12-01 到 2026-11-30。</p>
+<p>纪要的四个数都对：最小一档请求 6 倍、支出 5 倍；最大一档请求约多 40%、支出大致不变。要补的口径：</p>
+<ul>
+<li><strong>「账单」不是账单。</strong> 原文写明支出是按公开列表价估算的，「not billing data」。大客户通常有折扣，实付只会更低。</li>
+<li><strong>「小团队」是月用量不到 1,000 万 token 的团队</strong>，「大团队」是超过 10 亿的。中间还有三档。</li>
+<li><strong>比的是同一批团队</strong>：2025 年 12 月和 2026 年 11 月都在付费的那些。新来的团队不在这组对比里。</li>
+</ul>
+<p>纪要说小团队所选模型的平均单价约为大团队的 2 倍。原文没有写「2 倍」，给的是两个数：最小一档平均每百万输出 token 列表价 8.57 美元，最大一档 4.36 美元。</p>
+<p class="src">来源：<a href="https://vercel.com/blog/the-state-of-production-ai-in-2026" target="_blank" rel="noopener">Vercel，12-09</a><sup class="ref"><a href="#s1" aria-label="来源 1">1</a></sup></p></li>
+<li><h3 class="stp"><span class="mv">3</span>往下读同一张表：大团队到底做了什么。</h3><p>纪要把原因归为「模型路由和混用开源模型」。原文的分档表把这句话量化了。</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>团队月用量</th>
+<th style="text-align: right;">用几家实验室</th>
+<th style="text-align: right;">用几个模型</th>
+<th style="text-align: right;">开放权重占 token</th>
+<th style="text-align: right;">平均列表价（美元 / 百万输出 token）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>不到 1,000 万</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">9.3%</td>
+<td style="text-align: right;">8.57</td>
+</tr>
+<tr>
+<td>1,000 万到 1 亿</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">16.5%</td>
+<td style="text-align: right;">6.97</td>
+</tr>
+<tr>
+<td>1 亿到 10 亿</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">26.3%</td>
+<td style="text-align: right;">6.00</td>
+</tr>
+<tr>
+<td>10 亿到 100 亿</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">31.7%</td>
+<td style="text-align: right;">5.91</td>
+</tr>
+<tr>
+<td>超过 100 亿</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">21</td>
+<td style="text-align: right;">63.7%</td>
+<td style="text-align: right;">4.36</td>
+</tr>
+</tbody>
+</table></div>
+<p class="cap">Vercel 2026 年 11 月的分档数据，中位数团队。</p>
+<div class="fig"><div class="bars"><div><span>不到 1,000 万</span><span class="b" style="width:14.6%"></span><span>9.3%</span></div><div><span>1,000 万到 1 亿</span><span class="b" style="width:25.9%"></span><span>16.5%</span></div><div><span>1 亿到 10 亿</span><span class="b" style="width:41.3%"></span><span>26.3%</span></div><div><span>10 亿到 100 亿</span><span class="b" style="width:49.8%"></span><span>31.7%</span></div><div><span>超过 100 亿</span><span class="b h" style="width:100.0%"></span><span>63.7%</span></div></div><p class="cap">各档团队的 token 里走开放权重模型的比例。用量每上一档，开放权重占比就高一截，最大一档跳到六成以上。</p></div>
+<p>最小的团队用 1 家实验室的 2 个模型。最大的团队用 6 家实验室的 21 个模型，近三分之二的 token 走开放权重。原文的归因是：「Most of the year's growth came from high-volume teams moving substantial workloads to open-weight models.」对中位数团队，闭源模型每 token 的价格约是开放权重模型的 3 倍。</p>
+<blockquote>
+<p>用量越大，越有人手去做逐任务选模型这件事。省钱靠的是把大部分流量换到便宜三分之二的模型上，压价只是其次。</p>
+</blockquote>
+<p class="src">来源：<a href="https://vercel.com/blog/the-state-of-production-ai-in-2026" target="_blank" rel="noopener">Vercel，12-09</a><sup class="ref"><a href="#s1" aria-label="来源 1">1</a></sup></p></li>
+<li><h3 class="stp"><span class="mv">4</span>看钱从谁那里流走。</h3><p>同一份报告给了按实验室的份额变化。</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>指标</th>
+<th style="text-align: right;">2025-12</th>
+<th style="text-align: right;">2026-11</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>开放权重模型占网关 token</td>
+<td style="text-align: right;">7%</td>
+<td style="text-align: right;">62%</td>
+</tr>
+<tr>
+<td>开放权重模型占估算支出</td>
+<td style="text-align: right;">未给</td>
+<td style="text-align: right;">31%</td>
+</tr>
+<tr>
+<td>Anthropic 占估算支出</td>
+<td style="text-align: right;">69%</td>
+<td style="text-align: right;">40%</td>
+</tr>
+<tr>
+<td>OpenAI 占估算支出</td>
+<td style="text-align: right;">9%</td>
+<td style="text-align: right;">13%</td>
+</tr>
+<tr>
+<td>Google 占估算支出</td>
+<td style="text-align: right;">14%</td>
+<td style="text-align: right;">8%</td>
+</tr>
+<tr>
+<td>智谱（Z.ai）与月之暗面合计占估算支出</td>
+<td style="text-align: right;">不到 2%</td>
+<td style="text-align: right;">25%</td>
+</tr>
+</tbody>
+</table></div>
+<p>开放权重模型拿了 62% 的 token，只拿 31% 的支出。Anthropic 一年里少了 29 个百分点的支出份额，智谱加月之暗面多了 23 个以上。</p>
+<p>这是一个开发者网关的口径，不是全市场。但它是少数能同时看到用量和模型选择的公开数据。</p>
+<p class="src">来源：<a href="https://vercel.com/blog/the-state-of-production-ai-in-2026" target="_blank" rel="noopener">Vercel，12-09</a><sup class="ref"><a href="#s1" aria-label="来源 1">1</a></sup></p></li>
+<li><h3 class="stp"><span class="mv">5</span>核 Ramp：8、9 月走平是对的，10 月已经回升。</h3><p>纪要写「从今年 8 月开始……整体 AI 支出基本走平」。Ramp 的原件分三次发布。</p>
+<ul>
+<li><a href="https://ramp.com/data/ai-index-sept-2026" target="_blank" rel="noopener">9 月指数</a><sup class="ref"><a href="#s2" aria-label="来源 2">2</a></sup>（09-09）：头部 1% 公司的人均月 AI 支出 8 月下降 9.7%；每百万 token 的实际价格从 3 月的高点 1.15 美元降到 0.68 美元，降 41%；前沿模型占 token 的比例从 53% 的高点降到 45%。</li>
+<li><a href="https://ramp.com/data/ai-index-oct-2026" target="_blank" rel="noopener">10 月指数</a><sup class="ref"><a href="#s3" aria-label="来源 3">3</a></sup>（10-14）：7 到 9 月 token 用量上升、token 支出下降；两家实验室 80% 的支出来自 1% 的公司；头部 1% 公司 9 月人均 9,568 美元，比 7 月高点低 3.1%。</li>
+<li><a href="https://techcrunch.com/2026/11/06/ramp-data-shows-ai-spending-stalling-just-as-anthropic-nears-its-ipo" target="_blank" rel="noopener">TechCrunch 11-06 报道的 Ramp 数据</a><sup class="ref"><a href="#s4" aria-label="来源 4">4</a></sup>：token 支出 7 月环比涨 42%，8、9 两个月合计只涨 1.5%。10 月回升：9 月 25 日那一周到 10 月 23 日那一周，支出涨 8.9%，用量涨 37.1%。两家实验室的混合单价从每百万 token 0.76 美元降到 0.56 美元，降 26.8%，其中 OpenAI 降 42.4%，Anthropic 降 15.7%。</li>
+</ul>
+<p>Ramp 首席经济学家的归因是降价、企业折扣、换更便宜的模型和公司更会控制支出，「不是需求问题」。</p>
+<p>所以纪要的说法要改一个字：8、9 月走平，10 月支出重新在涨，只是涨幅仍只有用量涨幅的四分之一。</p>
+<p class="src">来源：<a href="https://ramp.com/data/ai-index-sept-2026" target="_blank" rel="noopener">Ramp 9 月指数</a><sup class="ref"><a href="#s2" aria-label="来源 2">2</a></sup>；<a href="https://ramp.com/data/ai-index-oct-2026" target="_blank" rel="noopener">Ramp 10 月指数</a><sup class="ref"><a href="#s3" aria-label="来源 3">3</a></sup>；<a href="https://techcrunch.com/2026/11/06/ramp-data-shows-ai-spending-stalling-just-as-anthropic-nears-its-ipo" target="_blank" rel="noopener">TechCrunch，11-06</a><sup class="ref"><a href="#s4" aria-label="来源 4">4</a></sup>；<a href="https://unite.ai/ramp-data-shows-business-ai-token-use-outpacing-spending-growth" target="_blank" rel="noopener">Unite.AI 对同一组数据的转述，11-06</a><sup class="ref"><a href="#s5" aria-label="来源 5">5</a></sup></p></li>
+<li><h3 class="stp"><span class="mv">6</span>两份数据是不是独立的。</h3><p>是。Ramp 看的是 85,000 多家美国企业的公司卡与付款记录，token 指标来自其中接入了用量与账单数据的一个子集。Vercel 看的是自家网关的请求流量。前者从钱的一侧量，后者从请求的一侧量，样本也不重合。</p>
+<blockquote>
+<p>两个不相干的数据源，各用自己的口径，量出了同一件事：用量涨得比钱快得多。信号日定在 12-09，第二份数据发布那天。</p>
+</blockquote>
+<p>两者也有共同的偏向：样本都偏美国、偏科技公司。Ramp 自己说几乎全部 AI 支出来自风投支持的高增长科技公司。</p>
+<p class="src">来源：<a href="https://unite.ai/ramp-data-shows-business-ai-token-use-outpacing-spending-growth" target="_blank" rel="noopener">Unite.AI，11-06</a><sup class="ref"><a href="#s5" aria-label="来源 5">5</a></sup>；<a href="https://vercel.com/blog/the-state-of-production-ai-in-2026" target="_blank" rel="noopener">Vercel，12-09</a><sup class="ref"><a href="#s1" aria-label="来源 1">1</a></sup></p></li>
+<li><h3 class="stp"><span class="mv">7</span>找反面：纪要第 6 条和这组数据对不上。</h3><p>纪要第 6 条写：海外模型在 token 效率上的优化「把中国开源模型原有的成本优势完全抹平了」，国内开源模型完成单个任务消耗的 token 是海外 Flash 级模型的好几倍。</p>
+<p>如果成本优势已经被抹平，最会算账的那批客户应该在离开这些模型。Vercel 的数据是反过来的：最大一档团队 63.7% 的 token 走开放权重，智谱与月之暗面一年里从不到 2% 涨到 25% 的支出份额。</p>
+<p>单任务 token 数这一条有一处公开测量可以参考，测的是前沿模型之间：<a href="https://newsletter.semianalysis.com/p/evaluating-recent-model-releases" target="_blank" rel="noopener">SemiAnalysis 的 GDPx 评测</a><sup class="ref"><a href="#s6" aria-label="来源 6">6</a></sup>（11-26）里，Fable 5.2 平均每个任务 1.23M 输出 token、88 美元，输出 token 是 GPT-6.2 Astra 的 3.9 倍，成本是 1.9 倍，分数更低。金融类任务上两者分数持平，Fable 5.2 的输出 token 是 Astra 的 12 倍。同一篇评测对 Qwen4-Max 的评语是比 Claude Sonnet 5.5 略差，「though significantly cheaper」。</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>对比（GDPx）</th>
+<th>分数</th>
+<th>单任务输出 token</th>
+<th>单任务成本</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fable 5.2 对 GPT-6.2 Astra，全部任务</td>
+<td>16.4% 对 19.3%</td>
+<td>3.9 倍</td>
+<td>1.9 倍</td>
+</tr>
+<tr>
+<td>同上，金融类（部分计分）</td>
+<td>53.6% 对 53.5%</td>
+<td>12 倍</td>
+<td>6.6 倍</td>
+</tr>
+<tr>
+<td>同上，材料科学</td>
+<td>21.8% 对 41.3%</td>
+<td>3.7 倍</td>
+<td>2 倍</td>
+</tr>
+</tbody>
+</table></div>
+<p>所以「单任务 token 数差好几倍」这种现象是真的存在的，连前沿模型之间都有。但纪要说的那一对比较，也就是国产开源模型对海外 Flash 级模型，没有找到公开测量。而在实际采用上，数据指向的是成本优势还在。</p>
+<p class="src">来源：<a href="https://newsletter.semianalysis.com/p/evaluating-recent-model-releases" target="_blank" rel="noopener">SemiAnalysis GDPx，11-26</a><sup class="ref"><a href="#s6" aria-label="来源 6">6</a></sup>；<a href="https://vercel.com/blog/the-state-of-production-ai-in-2026" target="_blank" rel="noopener">Vercel，12-09</a><sup class="ref"><a href="#s1" aria-label="来源 1">1</a></sup></p></li>
+<li><h3 class="stp"><span class="mv">8</span>结论。</h3><p><strong>高用量客户的用量增长明显快于支出增长：信号。</strong> Ramp 与 Vercel 两处独立数据同向。</p>
+<p><strong>Vercel 与 Ramp 的各个数字：确认。</strong> 口径按上面补齐。</p>
+<p><strong>降本靠多模型路由和开放权重模型：信号。</strong> Vercel 有分档数据，Ramp 的归因相近但没有给模型构成。</p>
+<p><strong>「8 月起支出走平」：有出入。</strong> 10 月已回升 8.9%。</p>
+<p><strong>「中国开源模型的成本优势被抹平」：与采用数据相反。</strong></p>
+<p><strong>国内 80% 到 90% 的简单任务被小模型接手：未见出处。</strong></p></li></ol><h2 id="shixiang">拾象纪要怎么说，核下来差在哪</h2><div class="tw"><table>
+<thead>
+<tr>
+<th>纪要的说法</th>
+<th>核到的原件</th>
+<th>判定</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ramp：8 月开始 token 用量攀升，AI 支出基本走平</td>
+<td>8、9 月 token 支出合计涨 1.5%；10 月涨 8.9%，用量涨 37.1%</td>
+<td>8、9 月成立，10 月已回升</td>
+</tr>
+<tr>
+<td>Vercel：小团队请求 6 倍、账单 5 倍</td>
+<td>原文一致。小团队指月用量不到 1,000 万 token</td>
+<td>成立</td>
+</tr>
+<tr>
+<td>小团队所选模型平均单价约为大团队 2 倍</td>
+<td>8.57 对 4.36 美元每百万输出 token</td>
+<td>成立，2 倍是推算</td>
+</tr>
+<tr>
+<td>大团队中位数请求增约 40%，总账单基本没涨</td>
+<td>原文一致。支出按列表价估算，不是账单</td>
+<td>成立，口径要改</td>
+</tr>
+<tr>
+<td>原因是模型路由和混用开源模型</td>
+<td>最大一档 6 家实验室、21 个模型、63.7% 的 token 走开放权重</td>
+<td>成立，并且有分档数据</td>
+</tr>
+<tr>
+<td>中国开源模型的成本优势被完全抹平</td>
+<td>智谱加月之暗面占 Vercel 估算支出从不到 2% 到 25%</td>
+<td>与数据相反</td>
+</tr>
+<tr>
+<td>国产模型单任务 token 是海外 Flash 级的好几倍</td>
+<td>没有找到这一对比较的公开测量</td>
+<td>待检验</td>
+</tr>
+</tbody>
+</table></div><h2 id="impact">影响</h2><p><strong>世界层。</strong> 最大的那批 API 客户已经把「选哪个模型」做成了逐任务的工程问题。用量继续涨，但每多用一个 token 付的钱在快速变少。两处独立数据同向，可以当真到信号这一级。</p>
+<p><strong>对产业（推断）。</strong> 对闭源实验室，最大的客户恰好是议价和迁移能力最强的客户。Ramp 说 1% 的公司贡献了两家实验室 80% 的支出，Vercel 说正是这批高用量团队把工作量搬去了开放权重模型。两句话合在一起，收入最集中的地方就是份额流失最快的地方。小团队仍然用量和支出同步涨，但它们在总盘子里占比小。</p>
+<p><strong>对投资（推断，线索级）。</strong> 这组数据里的受益方是开放权重模型的提供者和托管推理的一方。如果高用量客户六成 token 走开放权重成为常态，推理算力的需求不会少，但这部分需求对应的收入不再记在闭源实验室的 API 上。拾象第 9 条说两家实验室合计单季新增 ARR 停在 300 亿美元上下，和这里的方向一致；那个数字本身这次没有核到季度末原件。</p><h2 id="counter">可能看错的地方</h2><ul>
+<li>Vercel 的客户是用 Vercel 网关的开发团队，天然偏向愿意多模型路由的人。只用一家实验室直连 API 的大企业不在样本里。</li>
+<li>Vercel 的支出是列表价估算。闭源实验室给大客户的折扣如果很深，Anthropic 的实际份额下降会比 69% 到 40% 小；开放权重模型的托管价也常低于列表价，方向不确定。</li>
+<li>Ramp 的 token 指标来自一个子集，Ramp 自己说这个子集不代表它的全部 AI 支出。</li>
+<li>Ramp 10 月的回升只有一个月的数据。如果 11、12 月继续回升，「走平」就只是夏天的一段。</li>
+<li>智谱与月之暗面的 25% 是支出份额。它们在网关上的 token 份额、主要是哪几个团队贡献的，报告没有拆。少数超大团队的迁移就能造成这个数。</li>
+<li>GDPx 的单任务 token 对比全部在最高推理强度下跑，日常使用的差距可能更小。</li>
+</ul><h2 id="next">接下来看什么</h2><ul>
+<li><strong>升级条件（信号 → 确认）：</strong>Ramp 11 月与 12 月指数里，token 用量增幅继续明显高于 token 支出增幅。出处是 Ramp AI Index 的 token-spend 页。复查日 2027-01-20。</li>
+<li><strong>升级条件（降本手段）：</strong>第二个网关或云厂商公布按客户规模分档的模型构成，开放权重占比同样随用量上升。候选是 OpenRouter 与各云的季度披露。复查日 2027-02-28。</li>
+<li><strong>观察点：</strong>Anthropic 与 OpenAI 上市后的季度披露里，API 收入增速与 token 量增速的差。</li>
+<li><strong>观察点：</strong>有没有人公布国产开放权重模型对海外 Flash 级模型的单任务 token 与成本对照。这是纪要第 6 条能不能成立的直接证据。</li>
+<li><strong>证伪条件：</strong>Ramp 的支出增幅连续两个月追上用量增幅；或 Vercel 的月度指数里开放权重 token 占比回落到 50% 以下。</li>
+<li>到期没发生的，在修订记录里写「到期未发生」，不改层级。</li>
+</ul><h2 id="scope">数据口径</h2><div class="tw"><table>
+<thead>
+<tr>
+<th>这个数</th>
+<th>覆盖什么</th>
+<th>不覆盖什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Vercel 的「支出」</td>
+<td>AI Gateway 流量按公开列表价估算的金额</td>
+<td>不是实付账单；不含折扣；不含不走网关的直连调用</td>
+</tr>
+<tr>
+<td>Vercel 的分档</td>
+<td>团队当月的 token 用量；「典型」指中位数团队</td>
+<td>不是公司规模，一家大公司可以有很多小团队</td>
+</tr>
+<tr>
+<td>Vercel 的同批对比</td>
+<td>2025-12 与 2026-11 都在付费的团队</td>
+<td>新增团队；报告另外剔除了 11 月下旬一周的新团队激增</td>
+</tr>
+<tr>
+<td>Ramp 的 token 支出与用量</td>
+<td>接入了供应商用量与账单数据的子集</td>
+<td>Ramp 称该子集不代表其全部 AI 支出，方向相近</td>
+</tr>
+<tr>
+<td>Ramp 的采用率</td>
+<td>85,000 多家美国企业的付费记录</td>
+<td>免费工具、员工个人账号</td>
+</tr>
+<tr>
+<td>GDPx 的单任务 token</td>
+<td>206 个任务，最高推理强度，SemiAnalysis 自测</td>
+<td>日常推理强度；国产模型对 Flash 级模型的对照</td>
+</tr>
+</tbody>
+</table></div><details id="ledger"><summary>来源台账</summary><div class="body"><h3>打开过的</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>日期</th>
+<th>链接</th>
+<th>用来证明什么</th>
+<th>原文里的关键一句</th>
+</tr>
+</thead>
+<tbody>
+<tr id="s1">
+<td><span class="small">1</span> 2026-12-09</td>
+<td><a href="https://vercel.com/blog/the-state-of-production-ai-in-2026" target="_blank" rel="noopener">Vercel《The State of Production AI in 2026》</a></td>
+<td>分档表、同批团队的请求与支出、各实验室份额、开放权重占比、口径</td>
+<td>「Open-weight models went from 7% of AI Gateway tokens to 62% in 11 months.」；支出「not billing data」</td>
+</tr>
+<tr>
+<td>2026-12-09</td>
+<td>同上</td>
+<td>智谱与月之暗面的份额</td>
+<td>「Z.ai and Moonshot went from under 2% of spend to 25% in 2026.」</td>
+</tr>
+<tr>
+<td>2026-12-09</td>
+<td>同上</td>
+<td>归因</td>
+<td>「Most of the year's growth came from high-volume teams moving substantial workloads to open-weight models.」</td>
+</tr>
+<tr id="s2">
+<td><span class="small">2</span> 2026-09-09</td>
+<td><a href="https://ramp.com/data/ai-index-sept-2026" target="_blank" rel="noopener">Ramp 9 月 AI 指数《Cracks in the AI thesis, part 2》</a></td>
+<td>头部 1% 人均支出 8 月降 9.7%；实际价格降 41%；前沿模型 token 占比</td>
+<td>「the price of AI is coming down」</td>
+</tr>
+<tr id="s3">
+<td><span class="small">3</span> 2026-10-14</td>
+<td><a href="https://ramp.com/data/ai-index-oct-2026" target="_blank" rel="noopener">Ramp 10 月 AI 指数《Cracks in the AI thesis, part 3》</a></td>
+<td>7 到 9 月用量升、支出降；1% 的公司贡献 80% 支出；头部 1% 人均 9,568 美元</td>
+<td>「80% of spend on OpenAI and Anthropic is driven by 1% of firms.」</td>
+</tr>
+<tr id="s4">
+<td><span class="small">4</span> 2026-11-06</td>
+<td><a href="https://techcrunch.com/2026/11/06/ramp-data-shows-ai-spending-stalling-just-as-anthropic-nears-its-ipo" target="_blank" rel="noopener">TechCrunch：Ramp 数据显示 AI 支出停滞</a></td>
+<td>8、9 月合计 1.5%；7 月 42%；10 月 8.9%；首席经济学家的归因</td>
+<td>「Almost the entire spend on AI is from venture-backed, high-growth tech companies」</td>
+</tr>
+<tr id="s5">
+<td><span class="small">5</span> 2026-11-06</td>
+<td><a href="https://unite.ai/ramp-data-shows-business-ai-token-use-outpacing-spending-growth" target="_blank" rel="noopener">Unite.AI 对同一组 Ramp 数据的转述</a></td>
+<td>10 月用量 37.1%；混合单价 0.76 到 0.56 美元；样本 85,000 多家；子集说明</td>
+<td>转述：token 子集不代表 Ramp 全部 AI 支出，结果「directionally similar」</td>
+</tr>
+<tr id="s6">
+<td><span class="small">6</span> 2026-11-26</td>
+<td><a href="https://newsletter.semianalysis.com/p/evaluating-recent-model-releases" target="_blank" rel="noopener">SemiAnalysis《Evaluating Recent Model Releases on GDPx》</a></td>
+<td>前沿模型之间单任务输出 token 与成本的差；对 Qwen4-Max 的评语。全文经资料库读到</td>
+<td>「At $88 and 1.23M output tokens per task, Fable 5.2 costs 1.9x as much as 6.2 Astra and uses 3.9x as many output tokens, for a lower score.」</td>
+</tr>
+</tbody>
+</table></div>
+<h3>检索到但没有打开</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>日期</th>
+<th>链接</th>
+<th>用来证明什么</th>
+<th>备注</th>
+</tr>
+</thead>
+<tbody>
+<tr id="s7">
+<td><span class="small">7</span> 持续更新</td>
+<td><a href="https://ramp.com/data/ai-index?metric=token-spend&amp;detail=maker&amp;mode=volume" target="_blank" rel="noopener">Ramp AI Index token-spend 页</a></td>
+<td>后续月份的复查入口</td>
+<td>交互图表，没有读数</td>
+</tr>
+<tr id="s8">
+<td><span class="small">8</span> 2026-12-15</td>
+<td><a href="https://yage.ai/share/vercel-production-ai-2026-cost-split-en-20261215.html" target="_blank" rel="noopener">yage.ai 对 Vercel 报告的解读</a></td>
+<td>二手解读</td>
+<td>没有采用</td>
+</tr>
+</tbody>
+</table></div></div></details></main><aside class="rail"><div class="in"><h2>基本信息</h2><dl class="kv"><div><dt>信号日</dt><dd>2026-12-09</dd></div><div><dt>最早可见</dt><dd>2026-09-09</dd></div><div><dt>截至</dt><dd>2026-12-21</dd></div><div><dt>等结果的窗口</dt><dd>1 到 2 个季度</dd></div><div><dt>作者</dt><dd>Claude</dd></div><div><dt>复核</dt><dd>待复核</dd></div><div><dt>来源</dt><dd>8 条打开过</dd></div></dl><h2>关键数字</h2><ul class="nums"><li><b>+40% 对 持平</b>Vercel 上月用量超 10 亿 token 的同一批团队，一年里的请求数与估算支出</li><li><b>7% → 62%</b>开放权重模型占 Vercel 网关全部 token 的比例，11 个月</li><li><b>69% → 40%</b>Anthropic 占 Vercel 网关估算支出的比例，2025-12 到 2026-11</li><li><b>+37.1% 对 +8.9%</b>Ramp 样本一个月里的 token 用量与 token 支出增幅（9 月下旬到 10 月下旬）</li></ul><h2>本页</h2><ul class="toc"><li><a href="#verdict">结论</a></li><li><a href="#timeline">时间线</a></li><li><a href="#route">推导过程</a></li><li><a href="#shixiang">拾象纪要怎么说，核下来差在哪</a></li><li><a href="#impact">影响</a></li><li><a href="#counter">可能看错的地方</a></li><li><a href="#next">接下来看什么</a></li><li><a href="#scope">数据口径</a></li><li><a href="#ledger">来源台账</a></li></ul></div></aside></div><script>function go(){if(!location.hash)return;var e=document.querySelector(location.hash);if(!e)return;var d=e.closest("details");if(d&&!d.open){d.open=true;e.scrollIntoView({block:"center"})}}go();addEventListener("hashchange",go)</script></body></html>

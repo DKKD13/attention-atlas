@@ -1,0 +1,110 @@
+{
+ "id": "sx-02",
+ "eyebrow": "拾象纪要第 6、7 条 · 核验并加深",
+ "slug": "big-teams-tokens-up-bill-flat",
+ "title": "大客户的 token 用量在涨、账单不涨，省下的钱流向了开放权重模型",
+ "lede": "拾象纪要引 Ramp 和 Vercel 说，大企业的 token 用量在涨而支出走平。两份原件都核到了，方向成立，并且比纪要写的更具体。Vercel 网关上月用量超过 10 亿 token 的团队，一年里请求多了约 40%，按列表价估算的支出基本没变；它们平均用 21 个模型、6 家实验室，63.7% 的 token 走开放权重模型。开放权重模型占网关全部 token 的比例 11 个月里从 7% 升到 62%，智谱与月之暗面合计占支出从不到 2% 升到 25%。Ramp 的数据里，8、9 两个月 token 支出只涨 1.5%，10 月回升到 8.9%，同期用量涨 37.1%。纪要第 6 条说中国开源模型的成本优势已被抹平，这和网关上的实际选择相反。",
+ "tiers": [
+  {
+   "label": "高用量团队的用量增长明显快于支出增长",
+   "status": "信号"
+  },
+  {
+   "label": "Vercel：月用量超 10 亿 token 的团队请求约增 40%、估算支出持平；最小一档请求 6 倍、支出 5 倍",
+   "status": "确认"
+  },
+  {
+   "label": "Ramp：8、9 月 token 支出合计只涨 1.5%，10 月回升 8.9%，同期用量涨 37.1%",
+   "status": "确认"
+  },
+  {
+   "label": "降本的主要手段是多模型路由和把工作量搬到开放权重模型",
+   "status": "信号"
+  },
+  {
+   "label": "投资层（闭源实验室在高用量客户处的定价权下降，受益方是开放权重模型的托管与推理，属推断）",
+   "status": "线索"
+  },
+  {
+   "label": "「8 月起企业 AI 支出基本走平」（拾象）：10 月已回升",
+   "status": "有出入"
+  },
+  {
+   "label": "「大团队总账单基本没有增长」（拾象）：Vercel 的支出是按列表价估算，不是账单",
+   "status": "有出入"
+  },
+  {
+   "label": "「中国开源模型的成本优势被完全抹平」（拾象）",
+   "status": "与数据相反"
+  },
+  {
+   "label": "「国产模型单任务 token 是海外 Flash 级的好几倍」（拾象）",
+   "status": "待检验"
+  },
+  {
+   "label": "国内 80% 到 90% 的简单任务已被 500B 左右的 MoE 与 Flash 模型接手（拾象）",
+   "status": "未见出处"
+  }
+ ],
+ "as_of": "2026-12-21",
+ "signal_date": "2026-12-09",
+ "window": "1 到 2 个季度",
+ "author": "Claude",
+ "reviewer": "待复核",
+ "timeline": [
+  {
+   "date": "2026-09-09",
+   "label": "Ramp 9 月指数：头部 1% 公司 8 月人均 AI 支出下降 9.7%，每百万 token 实际价格较 3 月高点降 41%",
+   "url": "https://ramp.com/data/ai-index-sept-2026",
+   "kind": "start"
+  },
+  {
+   "date": "2026-10-14",
+   "label": "Ramp 10 月指数：7 到 9 月 token 用量上升而支出下降；1% 的公司贡献两家实验室 80% 的支出",
+   "url": "https://ramp.com/data/ai-index-oct-2026",
+   "kind": "ev"
+  },
+  {
+   "date": "2026-11-06",
+   "label": "TechCrunch 报道 Ramp 数据：8、9 月 token 支出合计只涨 1.5%，10 月回升 8.9%",
+   "url": "https://techcrunch.com/2026/11/06/ramp-data-shows-ai-spending-stalling-just-as-anthropic-nears-its-ipo",
+   "kind": "ev"
+  },
+  {
+   "date": "2026-11-26",
+   "label": "SemiAnalysis GDPx：同分数下各前沿模型单任务输出 token 最多差 12 倍",
+   "url": "https://newsletter.semianalysis.com/p/evaluating-recent-model-releases",
+   "kind": "ev"
+  },
+  {
+   "date": "2026-12-09",
+   "label": "Vercel《2026 生产环境 AI 状况》：高用量团队请求增 40%、估算支出持平",
+   "url": "https://vercel.com/blog/the-state-of-production-ai-in-2026",
+   "kind": "sig"
+  }
+ ],
+ "key_numbers": [
+  {
+   "big": "+40% 对 持平",
+   "text": "Vercel 上月用量超 10 亿 token 的同一批团队，一年里的请求数与估算支出"
+  },
+  {
+   "big": "7% → 62%",
+   "text": "开放权重模型占 Vercel 网关全部 token 的比例，11 个月"
+  },
+  {
+   "big": "69% → 40%",
+   "text": "Anthropic 占 Vercel 网关估算支出的比例，2025-12 到 2026-11"
+  },
+  {
+   "big": "+37.1% 对 +8.9%",
+   "text": "Ramp 样本一个月里的 token 用量与 token 支出增幅（9 月下旬到 10 月下旬）"
+  }
+ ],
+ "files": {
+  "report_md": "report.md",
+  "sources_md": "sources.md"
+ },
+ "alert": null,
+ "neon": false
+}

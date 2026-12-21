@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>OpenAI 自己公布的曲线：预训练损失 2023 到 2025 年几乎没动，2026 年重新下降</title><style>
+:root{--paper:#fff;--sunk:#f4f4f7;--ink:#070723;--soft:#3a3a4f;--graphite:#69696c;--rule:rgba(7,7,35,.08);--firm:rgba(7,7,35,.2);--brand:#255a97;--brand-soft:#eaf1f9;--mark:#e8480c;--mark-ink:#b03907;
+--font:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--paper:#181b20;--sunk:#1e2228;--ink:#e9ebef;--soft:#c3c8d1;--graphite:#9aa2af;--rule:rgba(233,235,239,.1);--firm:rgba(233,235,239,.2);--brand:#8ab4f8;--brand-soft:rgba(138,180,248,.16);--mark:#ff6b2c;--mark-ink:#ff9363;color-scheme:dark}}
+:root[data-theme=dark]{--paper:#181b20;--sunk:#1e2228;--ink:#e9ebef;--soft:#c3c8d1;--graphite:#9aa2af;--rule:rgba(233,235,239,.1);--firm:rgba(233,235,239,.2);--brand:#8ab4f8;--brand-soft:rgba(138,180,248,.16);--mark:#ff6b2c;--mark-ink:#ff9363;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.7 var(--font);-webkit-font-smoothing:antialiased;overflow-wrap:anywhere}
+a{color:var(--brand);text-decoration:underline;text-decoration-color:var(--firm);text-decoration-thickness:1px;text-underline-offset:4px}
+a:hover{text-decoration-color:currentColor}
+strong,b{font-weight:600}
+.page{max-width:1240px;margin:0 auto;padding:32px 40px 80px;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:56px}
+@media(max-width:1000px){.page{grid-template-columns:1fr;gap:24px;padding:24px 20px 64px}}
+.eyebrow{font-size:13px;color:var(--graphite);margin:0 0 8px}
+h1{font-size:28px;line-height:1.35;font-weight:600;margin:0 0 12px;text-wrap:balance}
+h2{font-size:20px;line-height:1.4;font-weight:600;margin:40px 0 12px;padding-top:24px;border-top:1px solid var(--firm)}
+h3{font-size:16px;line-height:1.5;font-weight:600;margin:24px 0 8px}
+p{margin:0 0 12px}
+ul,ol{margin:0 0 12px;padding-left:20px}li{margin-bottom:6px}
+.lede{font-size:16px;color:var(--soft);margin:0 0 20px}
+.small,.cap,.src,.note{font-size:13px;color:var(--graphite)}
+.src{margin-top:4px}
+/* 结论表 */
+.verdict{list-style:none;padding:0;margin:0 0 8px;border-top:1px solid var(--rule)}
+.verdict li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;align-items:baseline;padding:8px 0;margin:0;border-bottom:1px solid var(--rule)}
+.tag{display:inline-block;font-size:13px;line-height:22px;height:22px;padding:0 8px;border-radius:4px;background:var(--sunk);color:var(--graphite);text-align:center;white-space:nowrap}
+.tag.ok{background:var(--brand-soft);color:var(--brand);font-weight:600}
+.tag.sig{background:var(--mark);color:#fff;font-weight:600}
+.tag.lead{border:1px solid var(--firm);background:none;color:var(--ink)}
+/* 时间线 */
+.tl{list-style:none;padding:0;margin:0;border-left:1px solid var(--firm)}
+.tl li{position:relative;display:grid;grid-template-columns:56px minmax(0,1fr);gap:8px;padding:0 0 12px 16px;margin:0}
+.tl li::before{content:"";position:absolute;left:-5px;top:9px;width:9px;height:9px;border-radius:50%;background:var(--paper);border:2px solid var(--graphite)}
+.tl li.sig::before{background:var(--mark);border-color:var(--mark)}
+.tl li.start::before{background:var(--brand);border-color:var(--brand)}
+.tl li.us::before{border-style:dashed}
+.tl .d{font-size:13px;color:var(--graphite);font-variant-numeric:tabular-nums;line-height:25.5px}
+.tl li.sig .t{font-weight:600}
+/* 判断路线 */
+ol.route{list-style:none;padding:0;margin:0}
+ol.route>li{padding:16px 0;margin:0;border-top:1px solid var(--rule)}
+ol.route>li:first-child{border-top:0;padding-top:0}
+.stp{margin:0 0 8px}.stp .mv{display:inline-block;width:1.6em;color:var(--graphite);font-weight:400;font-variant-numeric:tabular-nums}
+sup.ref{line-height:0;margin-left:2px}sup.ref a{color:var(--brand);text-decoration:none;font-size:13px}tr:target{background:var(--brand-soft)}
+.st{font-weight:600}
+blockquote{margin:8px 0 12px;padding:8px 16px;border-left:2px solid var(--brand);background:var(--sunk);color:var(--soft)}
+blockquote p{margin:0}
+/* 表 */
+.tw{overflow-x:auto;margin:0 0 16px}
+.twhint{display:none}
+table{border-collapse:collapse;width:100%;min-width:600px;font-size:15px;line-height:1.6;font-variant-numeric:tabular-nums}
+th,td{text-align:left;vertical-align:top;padding:8px 12px 8px 0;border-bottom:1px solid var(--rule)}
+th{font-size:13px;font-weight:400;color:var(--graphite);border-bottom:1px solid var(--firm);white-space:nowrap}
+/* 图 */
+.fig{margin:12px 0 20px;padding:16px 20px;background:var(--sunk);border-radius:6px}
+.fig .cap{margin:12px 0 0}
+.bars div{display:grid;grid-template-columns:15em minmax(0,1fr) 13em;gap:12px;align-items:center;font-size:13px;margin:6px 0}
+.bars span.b{display:block;height:12px;border-radius:2px;background:var(--brand);min-width:2px}
+.bars span.b.h{background:var(--mark)}
+@media(max-width:700px){.bars div{grid-template-columns:1fr;gap:2px;margin:10px 0}}
+.lane{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:8px 0}
+.lane .tag{width:100%;background:none;text-align:left;padding:0;font-weight:600;color:var(--ink)}
+.box{border:1px solid var(--firm);border-radius:4px;padding:2px 8px;font-size:13px;background:var(--paper)}
+.box.t{border-color:var(--brand);color:var(--brand)}.box.loop{border-color:var(--mark);color:var(--mark-ink);font-weight:600}
+.arr{color:var(--graphite);font-size:13px}.linkstep{display:inline-flex;align-items:center;gap:6px}
+/* 右栏 */
+.rail{font-size:15px}
+.rail .in{position:sticky;top:24px}
+.rail h2{font-size:13px;font-weight:600;color:var(--graphite);border:0;padding:0;margin:0 0 8px}
+.kv{display:grid;grid-template-columns:max-content minmax(0,1fr);column-gap:16px;margin:0 0 28px}
+.kv>div{display:contents}
+.kv dt,.kv dd{padding:8px 0;margin:0;border-top:1px solid var(--rule)}
+.kv>div:first-child>*{border-top:0;padding-top:0}
+.kv dt{font-size:13px;color:var(--graphite);white-space:nowrap;line-height:25.5px}
+.nums{list-style:none;padding:0;margin:0 0 28px}
+.nums li{padding:8px 0;border-top:1px solid var(--rule);margin:0;font-size:13px;color:var(--graphite)}
+.nums li:first-child{border-top:0;padding-top:0}
+.nums b{display:block;font-size:20px;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
+.toc{list-style:none;padding:0;margin:0}.toc li{margin:0 0 6px}.toc a{color:var(--ink);text-decoration:none}.toc a:hover{color:var(--brand)}
+details{border-top:1px solid var(--firm);margin-top:24px;padding-top:16px}
+details>summary{font-size:20px;font-weight:600;cursor:pointer;list-style:none}
+details>summary::after{content:"展开";font-size:13px;font-weight:400;color:var(--brand);margin-left:12px}
+details[open]>summary::after{content:"收起"}
+details>summary::-webkit-details-marker{display:none}
+details .body{padding-top:12px}
+:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+</style>
+</head><body><div class="page"><main><p class="eyebrow">拾象纪要第 1、37 条 · 核验并加深</p><h1>OpenAI 自己公布的曲线：预训练损失 2023 到 2025 年几乎没动，2026 年重新下降</h1><p class="lede">拾象纪要说今年头部实验室最核心的提升来自预训练，OpenAI 前两年不顺、今年跑通，出处是内部人士的体感。这件事有公开原件。11-22 OpenAI 首席科学家公布了历代基座模型在同一份留出代码上的对数困惑度：GPT-4 约 0.91，此后的 GPT-4o、o1、o3 都在 0.90 上下，直到 2026 年才明显下降，一个内部模型已到约 0.76。11-30 微软在同一份数据上报出自家基座 0.819。12-04 Anthropic 公布自己的曲线，同时指出损失下降不等于能力同步加速：强化学习带来过大幅能力提升而损失几乎不变。12-10 与 12-18 Anthropic 先后宣布推迟下一次前沿预训练、从下一代 Opus 起拦截预训练类请求。「预训练重新在涨」有三处原件，「预训练的收益超过强化学习」没有公开出处。</p><h2 id="verdict" style="margin-top:8px">结论</h2><ul class="verdict"><li><span class="tag sig">信号</span><span>OpenAI 的预训练损失在 2023 到 2025 年基本持平，2026 年重新下降</span></li><li><span class="tag ok">确认</span><span>OpenAI 公布了历代基座模型的对数困惑度，含内部模型</span></li><li><span class="tag ok">确认</span><span>Anthropic 公布自家损失曲线，并称 2026 年多数模型训练算力低于 10²⁶ FLOPs</span></li><li><span class="tag ok">确认</span><span>Anthropic 把下一次前沿预训练推迟到 1 月；从下一代 Opus 起默认拦截预训练类请求</span></li><li><span class="tag lead">线索</span><span>微软基座在 OpenAI 同一份数据上测得 0.819（经转引，原帖未打开）</span></li><li><span class="tag lead">线索</span><span>投资层（训练算力需求的支撑从「后训练」回到「更大的预训练」，属推断）</span></li><li><span class="tag ">未见出处</span><span>「今年预训练带来的收益超过后训练和强化学习」（拾象）</span></li><li><span class="tag ">有出入</span><span>「Anthropic 迭代节奏一直很稳」（拾象）：其曲线上 3.5、3.6、3.7 Sonnet 损失几乎相同</span></li><li><span class="tag ">不成立</span><span>损失下降等于能力同步加速</span></li><li><span class="tag ">待检验</span><span>Google 夏天把算力收拢到 Koray 团队后 Gemini 4 上了台阶（拾象）</span></li></ul><p class="small">一件事拆成几个可以分开判断的说法，各定各的。「确认」是已成公开事实或被第二方证实，「信号」是世界在变、有两个独立来源、还有一条能等到结果的路，「线索」是只有一家在说。</p><h2 id="timeline">时间线</h2><ul class="tl"><li class="start"><span class="d">11-22</span><span class="t">OpenAI 首席科学家发表《Perplexity and Intelligence》，首次公布内部困惑度（最早能看到的一天） <a href="https://openai.com/index/perplexity-and-intelligence" target="_blank" rel="noopener">原文</a><sup class="ref"><a href="#s1" aria-label="来源 1">1</a></sup></span></li><li class="ev"><span class="d">11-22</span><span class="t">Raschka：这是闭源实验室第一次拿出数据说明预训练没有到头 <a href="https://sebastianraschka.com/blog/2026/pretraining-is-still-not-plateauing.html" target="_blank" rel="noopener">原文</a><sup class="ref"><a href="#s5" aria-label="来源 5">5</a></sup></span></li><li class="ev"><span class="d">11-23</span><span class="t">Lucas Beyer 质疑：不同时期的留出代码里，智能体写的代码比例不同，会混进曲线 <a href="https://x.com/giffmana/status/2124765224334934187" target="_blank" rel="noopener">原文</a><sup class="ref"><a href="#s6" aria-label="来源 6">6</a></sup></span></li><li class="ev"><span class="d">11-24</span><span class="t">Jason Wei 用六个公开选择题基准拟合出同样的排序 <a href="https://www.mercor.com/blog/a-simple-proxy-for-perplexity/" target="_blank" rel="noopener">原文</a><sup class="ref"><a href="#s7" aria-label="来源 7">7</a></sup></span></li><li class="ev"><span class="d">11-30</span><span class="t">微软称经 OpenAI 许可在同一份数据上测得 MAI-2 Base 为 0.819</span></li><li class="sig"><span class="d">12-04</span><span class="t">Anthropic 首席科学官公布 Claude 历代预训练损失曲线（信号日） <a href="https://www.anthropic.com/research/measuring-capabilities-pacing-frontier" target="_blank" rel="noopener">原文</a><sup class="ref"><a href="#s2" aria-label="来源 2">2</a></sup></span></li><li class="ev"><span class="d">12-10</span><span class="t">Anthropic 风险报告更新：下一次前沿预训练推迟到 1 月 <a href="https://www.anthropic.com/news/risk-report-updates" target="_blank" rel="noopener">原文</a><sup class="ref"><a href="#s3" aria-label="来源 3">3</a></sup></span></li><li class="ev"><span class="d">12-18</span><span class="t">Anthropic 宣布下一代 Opus 起默认拦截预训练数据、分词器、架构、优化器与扩展研究类请求 <a href="https://www.anthropic.com/news/expanding-safeguards-ai-research" target="_blank" rel="noopener">原文</a><sup class="ref"><a href="#s4" aria-label="来源 4">4</a></sup></span></li></ul><h2 id="route">推导过程</h2><ol class="route"><li><h3 class="stp"><span class="mv">1</span>线头：纪要里一句没有出处的话。</h3><p>拾象纪要第 1 条写：今年头部实验室最核心的提升来自预训练的扩展；OpenAI 前两年遇到不少挑战，今年终于跑通，「按内部人士的体感，今年预训练带来的收益超过了后训练和强化学习」。</p>
+<p>这句话拆开是三个说法：预训练今年重新在进步；前两年没怎么进步；预训练的贡献大于强化学习。前两个可以量，第三个要看有没有人量过。</p></li>
+<li><h3 class="stp"><span class="mv">2</span>找原件：OpenAI 自己公布了曲线。</h3><p>11-22，OpenAI 首席科学家 Jakub Pachocki 发表<a href="https://openai.com/index/perplexity-and-intelligence" target="_blank" rel="noopener">《Perplexity and Intelligence》</a><sup class="ref"><a href="#s1" aria-label="来源 1">1</a></sup>。文章公布了历代<strong>基座模型</strong>在同一份留出数据上的<strong>对数困惑度</strong>。留出数据取自 OpenAI 内部代码库的一个固定快照。对数困惑度就是预训练的交叉熵损失：模型预测下一个词元时平均错多少，越低越好。它量的是后训练之前的底座。</p>
+<p>文中给出的读数：GPT-3.5 约 0.99，GPT-4 约 0.91；跌破 0.8 之后出现网络安全与数学能力；一个内部模型约 0.76，文中称它「开始产出突破性成果」。作者预期 0.68 到 0.70 这一段会再出现新的能力。</p>
+<blockquote>
+<p>公布这些数对 OpenAI 自己不利。原文写明这「让竞争对手更清楚我们的位置」。对自己不利还公布的数字，分量高。</p>
+</blockquote>
+<p class="src">来源：<a href="https://openai.com/index/perplexity-and-intelligence" target="_blank" rel="noopener">OpenAI，11-22</a><sup class="ref"><a href="#s1" aria-label="来源 1">1</a></sup></p></li>
+<li><h3 class="stp"><span class="mv">3</span>读曲线的中段：两年多几乎没动。</h3><p><a href="https://www.anthropic.com/research/measuring-capabilities-pacing-frontier" target="_blank" rel="noopener">Anthropic 12-04 的回应文章</a><sup class="ref"><a href="#s2" aria-label="来源 2">2</a></sup>把 OpenAI 曲线的中段读了出来：GPT-4o 与 o1 都约 0.904，o3 约 0.902，GPT-4.5 约 0.876。也就是从 2023 年的 GPT-4（0.91）到 2025 年的 o3，损失只动了 0.01。唯一明显的下降是靠加大规模的 GPT-4.5。</p>
+<p>Zvi 11-30 对原图的逐点解读一致：GPT-4 到 GPT-5.2 之间预训练差别很小，从 GPT-5.3 起重新下降，GPT-5.2 到 GPT-6.2 是一大步，到下一个内部模型还有一段。</p>
+<div class="fig"><div class="bars"><div><span>GPT-3.5</span><span class="b" style="width:100.0%"></span><span>约 0.99</span></div><div><span>GPT-4（2023）</span><span class="b" style="width:91.9%"></span><span>约 0.91</span></div><div><span>GPT-4o</span><span class="b" style="width:91.3%"></span><span>约 0.904</span></div><div><span>o1</span><span class="b" style="width:91.3%"></span><span>约 0.904</span></div><div><span>o3（2025）</span><span class="b" style="width:91.1%"></span><span>约 0.902</span></div><div><span>GPT-4.5</span><span class="b" style="width:88.5%"></span><span>约 0.876</span></div><div><span>微软 MAI-2 Base（同集，转引）</span><span class="b" style="width:82.7%"></span><span>0.819</span></div><div><span>OpenAI 内部模型</span><span class="b h" style="width:76.8%"></span><span>约 0.76</span></div><div><span>预期出现新能力的区间</span><span class="b h" style="width:69.7%"></span><span>0.68 到 0.70</span></div></div><p class="cap">基座模型在 OpenAI 留出代码上的对数困惑度，越短越好。前两行与内部模型出自 OpenAI 原文，中间四行出自 Anthropic 文章对 OpenAI 图的读数，微软一行经 Zvi 转引。</p></div>
+<p>所以「前两年不顺、今年跑通」对得上 OpenAI 自己的图。这一段是确认过的公开数据，不再只是体感。</p>
+<p class="src">来源：<a href="https://www.anthropic.com/research/measuring-capabilities-pacing-frontier" target="_blank" rel="noopener">Anthropic，12-04</a><sup class="ref"><a href="#s2" aria-label="来源 2">2</a></sup>；Zvi《OpenAI Shares Perplexity As Measure of Intelligence》，11-30（资料库条目 a:13fff7672570）</p></li>
+<li><h3 class="stp"><span class="mv">4</span>找第二个人：别的实验室量出了什么。</h3><p>三处。</p>
+<p><strong>微软。</strong> 11-30，微软 AI 负责人 Mustafa Suleyman 称经 OpenAI 许可，在同一份数据上测得 MAI-2 Base 为 0.819，分词器相同，所以可以直接比，和 GPT-5.6 Sol 的基座在同一档。这条只在 Zvi 的转引里读到，原帖没有打开。</p>
+<p><strong>Anthropic。</strong> 12-04，首席科学官 Jared Kaplan 公布了 Claude 从 2022 年到内部模型的损失曲线，量的是 Anthropic 自己的代码库，纵轴大约 0.22 到 0.32，不能和 OpenAI 的数直接比。文中写明能比的只有曲线的形状。量子位 12-05 的转述里，Fable 5.2 前后还有三个未公开模型的点，损失最低的是内部在用的最强模型。</p>
+<p><strong>METR。</strong> Anthropic 的文章引了 METR 对 OpenAI 数据的重新拟合：2026 年初以来损失下降的速度是此前的「大约 4 到 10 倍」。</p>
+<blockquote>
+<p>两家前沿实验室各自公布曲线，方向一致：2026 年预训练损失在明显下降。信号日定在 12-04，第二家拿出自己的曲线那天。</p>
+</blockquote>
+<p class="src">来源：<a href="https://www.anthropic.com/research/measuring-capabilities-pacing-frontier" target="_blank" rel="noopener">Anthropic，12-04</a><sup class="ref"><a href="#s2" aria-label="来源 2">2</a></sup>；Zvi，11-30（资料库条目 a:13fff7672570）；量子位，12-05（资料库条目 a:5e637bc432df）</p></li>
+<li><h3 class="stp"><span class="mv">5</span>研究员怎么看这把尺子。</h3><p>资料库里三位研究员在 48 小时内给了三个角度。</p>
+<ul>
+<li><strong>Sebastian Raschka，11-22：</strong><a href="https://sebastianraschka.com/blog/2026/pretraining-is-still-not-plateauing.html" target="_blank" rel="noopener">预训练没有到头</a><sup class="ref"><a href="#s5" aria-label="来源 5">5</a></sup>，只是不热闹。他要求再看一张横轴是训练算力的图，因为损失下降可能来自更多算力，也可能来自更好的数据配比。</li>
+<li><strong>Lucas Beyer，11-23：</strong><a href="https://x.com/giffmana/status/2124765224334934187" target="_blank" rel="noopener">不同时期的留出代码不是同一种代码</a><sup class="ref"><a href="#s6" aria-label="来源 6">6</a></sup>。近期的代码里智能体写的比例更高，而智能体写的代码对模型来说更好预测，这会让近期的点显得更低。这一条是推测，没有人实测。</li>
+<li><strong>Jason Wei，11-24：</strong>用<a href="https://www.mercor.com/blog/a-simple-proxy-for-perplexity/" target="_blank" rel="noopener">六个公开选择题基准的均值</a><sup class="ref"><a href="#s7" aria-label="来源 7">7</a></sup>拟合 OpenAI 报的排序，排序对得上。他自己补了限定：各家训练数据和这些题目的重合程度不同，部分基准接近饱和。</li>
+</ul>
+<p>OpenAI 原文也承认留出数据量小，代码上的困惑度是通用能力的粗糙代理。纵轴的绝对值不能跨公司比，曲线在同一家内部的走势可以看。</p>
+<p class="src">来源：<a href="https://sebastianraschka.com/blog/2026/pretraining-is-still-not-plateauing.html" target="_blank" rel="noopener">Raschka</a><sup class="ref"><a href="#s5" aria-label="来源 5">5</a></sup>；<a href="https://x.com/giffmana/status/2124765224334934187" target="_blank" rel="noopener">Lucas Beyer</a><sup class="ref"><a href="#s6" aria-label="来源 6">6</a></sup>；<a href="https://www.mercor.com/blog/a-simple-proxy-for-perplexity/" target="_blank" rel="noopener">Jason Wei / Mercor</a><sup class="ref"><a href="#s7" aria-label="来源 7">7</a></sup></p></li>
+<li><h3 class="stp"><span class="mv">6</span>找反面：损失在降，不等于能力的提升主要来自预训练。</h3><p>拾象的第三个说法是「预训练的收益超过了后训练和强化学习」。公开材料指向相反的方向。</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>模型</th>
+<th style="text-align: right;">预训练损失</th>
+<th style="text-align: right;">综合能力分（AECI）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GPT-4o</td>
+<td style="text-align: right;">约 0.904</td>
+<td style="text-align: right;">127</td>
+</tr>
+<tr>
+<td>o1</td>
+<td style="text-align: right;">约 0.904</td>
+<td style="text-align: right;">142.5</td>
+</tr>
+<tr>
+<td>o3</td>
+<td style="text-align: right;">约 0.902</td>
+<td style="text-align: right;">149</td>
+</tr>
+<tr>
+<td>GPT-4.5</td>
+<td style="text-align: right;">约 0.876</td>
+<td style="text-align: right;">137</td>
+</tr>
+<tr>
+<td>Claude 3.5 / 3.6 / 3.7 Sonnet</td>
+<td style="text-align: right;">三者几乎相同</td>
+<td style="text-align: right;">130 / 133 / 140</td>
+</tr>
+</tbody>
+</table></div>
+<p class="cap">Anthropic 文章的数据。AECI 是 Anthropic 版的综合能力指数，把多个基准汇到一个尺度上。OpenAI 的模型用公开设置测，Claude 用内部最佳设置测，两边不是同条件。</p>
+<p>GPT-4o 到 o3，损失几乎没变，能力分涨了 22。GPT-4.5 的损失更低，能力分反而比 o3 低 12。Kaplan 的原话是大规模强化学习带来了「large gains in capability」而损失「almost no change」。METR 的拟合也指出，2026 年损失下降加快了，综合能力指数没有同步加快。</p>
+<p>OpenAI 自己的文章没有说预训练的贡献超过强化学习。它的脚注只说 2026 年的加速「主要来自长期研究与算力投入的结果，较小部分来自自动化」。</p>
+<p>所以这一条的判定是：预训练重新在涨，成立；它的贡献大于强化学习，没有任何公开数据支持，只能留作一家之言。</p>
+<p class="src">来源：<a href="https://www.anthropic.com/research/measuring-capabilities-pacing-frontier" target="_blank" rel="noopener">Anthropic，12-04</a><sup class="ref"><a href="#s2" aria-label="来源 2">2</a></sup>；<a href="https://openai.com/index/perplexity-and-intelligence" target="_blank" rel="noopener">OpenAI，11-22</a><sup class="ref"><a href="#s1" aria-label="来源 1">1</a></sup></p></li>
+<li><h3 class="stp"><span class="mv">7</span>顺着问：实验室自己把预训练当成什么。</h3><p>看动作。三周内 Anthropic 有三个动作都指向预训练。</p>
+<ul>
+<li><strong>12-04：</strong>公布曲线时顺带披露，2026 年发布的多数 Claude 模型训练算力低于 10²⁶ FLOPs，「很多远低于」。这个量级是美国多项监管方案里的审查门槛。</li>
+<li><strong>12-10：</strong><a href="https://www.anthropic.com/news/risk-report-updates" target="_blank" rel="noopener">风险报告更新</a><sup class="ref"><a href="#s3" aria-label="来源 3">3</a></sup>写明，下一个前沿模型的预训练推迟到 1 月，用来加强权重安全与对齐质量；小规模研发、实验性预训练和对现有基座的后训练不停。</li>
+<li><strong>12-18：</strong><a href="https://www.anthropic.com/news/expanding-safeguards-ai-research" target="_blank" rel="noopener">宣布从下一代 Opus 起</a><sup class="ref"><a href="#s4" aria-label="来源 4">4</a></sup>，对所有用户默认拦截大模型预训练数据、分词器、模型架构、优化器与扩展研究五类请求，被拦的请求在应用里自动退回到较早的 Claude 模型。强化学习与算子优化类工作「大多不拦」。原文同时写明「我们内部的研究模型没有这些限制」。</li>
+</ul>
+<blockquote>
+<p>推迟的是预训练，对外封锁的也是预训练，强化学习暂时不封。一家公司愿意付商业代价去保护的环节，就是它认为最值钱的环节。</p>
+</blockquote>
+<p>拾象第 37 条对 12-18 新规的转述基本准确。两处要补：被拦的请求不是直接拒绝，而是退回旧模型；Anthropic 自己的内部模型不受限。</p>
+<p class="src">来源：<a href="https://www.anthropic.com/news/risk-report-updates" target="_blank" rel="noopener">Anthropic 风险报告更新，12-10</a><sup class="ref"><a href="#s3" aria-label="来源 3">3</a></sup>；<a href="https://www.anthropic.com/news/expanding-safeguards-ai-research" target="_blank" rel="noopener">Anthropic 研究类请求新规，12-18</a><sup class="ref"><a href="#s4" aria-label="来源 4">4</a></sup></p></li>
+<li><h3 class="stp"><span class="mv">8</span>结论。</h3><p><strong>OpenAI 的预训练在 2023 到 2025 年基本持平、2026 年重新下降：信号。</strong> OpenAI 自己的曲线，Anthropic 与 Zvi 各自读出同样的中段，METR 给出 4 到 10 倍的斜率变化。留出数据量小、可能混入智能体代码的影响，还没有人排除，所以不到确认。</p>
+<p><strong>两家实验室公布了曲线：确认。</strong></p>
+<p><strong>Anthropic 推迟预训练、拦截预训练类请求：确认。</strong></p>
+<p><strong>预训练的贡献大于强化学习：未见出处。</strong> 公开数据显示强化学习带来过损失不变的大幅提升。</p>
+<p><strong>「Anthropic 节奏一直很稳」：有出入。</strong> 它自己的曲线上，3.5 到 3.7 Sonnet 三代损失几乎相同。</p>
+<p><strong>Google 的部分：待检验。</strong> 8 月的组织调整有多家媒体报道，这次只核到标题；Gemini 4 的基座变化没有找到一手材料。</p></li></ol><h2 id="shixiang">拾象纪要怎么说，核下来差在哪</h2><div class="tw"><table>
+<thead>
+<tr>
+<th>纪要的说法</th>
+<th>核到的原件</th>
+<th>判定</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>今年头部实验室最核心的提升来自预训练扩展</td>
+<td>OpenAI 与 Anthropic 各自的损失曲线都显示 2026 年在下降</td>
+<td>方向成立。「最核心」没有数据</td>
+</tr>
+<tr>
+<td>OpenAI 前两年不顺，今年跑通</td>
+<td>OpenAI 的图：GPT-4 约 0.91，o3 约 0.902，2026 年的内部模型约 0.76</td>
+<td>成立，且是 OpenAI 自己公布的</td>
+</tr>
+<tr>
+<td>预训练的收益超过后训练和强化学习</td>
+<td>Anthropic：强化学习带来大幅能力提升而损失几乎不变</td>
+<td>未见出处，公开数据方向相反</td>
+</tr>
+<tr>
+<td>年初定的强化学习目标 6 个月提前完成</td>
+<td>没有公开材料</td>
+<td>无法核验</td>
+</tr>
+<tr>
+<td>Anthropic 一直最重视扩展，节奏很稳</td>
+<td>Claude 3.5、3.6、3.7 Sonnet 损失几乎相同；2026 年多数模型不到 10²⁶ FLOPs</td>
+<td>有出入</td>
+</tr>
+<tr>
+<td>12-18 Anthropic 默认拒绝并拦截预训练类请求</td>
+<td>官方公告，五类请求与纪要一致</td>
+<td>成立。漏了两点：退回旧模型、内部模型豁免</td>
+</tr>
+</tbody>
+</table></div><h2 id="impact">影响</h2><p><strong>世界层。</strong> 2025 年流行的说法是预训练见顶、进步靠强化学习和推理时算力。两家最前沿的实验室现在各自拿出曲线说明，预训练在 2026 年重新成为在动的变量。这一条可以当真到信号这一级。</p>
+<p><strong>对产业（推断）。</strong> 预训练是最吃单次大集群的环节。如果下一段能力（OpenAI 说的 0.68 到 0.70）要靠继续压低损失来拿，对超大训练集群的需求就有了后训练之外的第二根支柱。反过来，Anthropic 披露多数模型不到 10²⁶ FLOPs，说明损失下降有一部分来自算法效率，不全是堆算力。两股力量各占多少，没有公开数据。</p>
+<p><strong>对追赶者（推断）。</strong> 拾象第 36 条说部分国内团队曾相信预训练已经到头。如果这条曲线是对的，停掉预训练投入的团队落后的是底座，后训练补不回来。12-18 的新规又把「用最强模型帮自己做预训练研究」这条路收窄。</p>
+<p><strong>对投资（推断，线索级）。</strong> 两家都在讨论把预训练指标当作行业共同的限速依据。一旦成真，损失读数会变成和算力一样被监管盯住的量，训练节奏会带上政策变量。这一层只有倡议，没有任何约束性安排。</p><h2 id="counter">可能看错的地方</h2><ul>
+<li>整条曲线只有一个量法：OpenAI 内部代码库的一个快照。Lucas Beyer 指出的智能体代码比例问题如果成立，2026 年的下降会被高估。</li>
+<li>GPT-5.2、GPT-5.3、GPT-6.2 这几个点只在 Zvi 的转述里读到，OpenAI 原文的正文没有逐点列出，图没有读到。</li>
+<li>微软的 0.819 是二手转引。</li>
+<li>Anthropic 的曲线没有给出数值，只给了纵轴范围；「2026 年下降加快」对 Anthropic 是否同样成立，文章没有给斜率。</li>
+<li>两家公布曲线都带着推动行业限速的目的，公布什么、不公布什么有选择。</li>
+<li>分词器在 GPT-4 与 GPT-4o 之间换过，原图是否校正没有说明。</li>
+</ul><h2 id="next">接下来看什么</h2><ul>
+<li><strong>升级条件（信号 → 确认）：</strong>OpenAI 或第三方放出可下载的逐模型点表，或有实验室在公开的固定留出集上报出跨公司可比的读数。复查日 2027-02-28。</li>
+<li><strong>观察点：</strong>Anthropic 的前沿预训练是否在 1 月重启，是否再次推迟。出处是它的风险报告更新页。复查日 2027-01-31。</li>
+<li><strong>观察点：</strong>OpenAI 下一个公开模型的基座读数是否进入 0.70 到 0.76 之间，以及随之出现的能力是否和文章预告的一致。</li>
+<li><strong>观察点：</strong>Google 是否跟进公布。METR 的 Ajeya Cotra 11 月底公开呼吁过。</li>
+<li><strong>证伪条件：</strong>有人用更大的、去掉智能体代码的留出集重测，2026 年的下降明显变小。</li>
+<li>到期没发生的，在修订记录里写「到期未发生」，不改层级。</li>
+</ul><h2 id="scope">数据口径</h2><div class="tw"><table>
+<thead>
+<tr>
+<th>这个数</th>
+<th>覆盖什么</th>
+<th>不覆盖什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>对数困惑度</td>
+<td>基座模型在留出代码上的交叉熵损失</td>
+<td>后训练、强化学习、推理时算力带来的能力；非代码文本</td>
+</tr>
+<tr>
+<td>OpenAI 的读数</td>
+<td>OpenAI 内部代码库固定快照，OpenAI 的分词器</td>
+<td>不能和 Anthropic 的纵轴直接比</td>
+</tr>
+<tr>
+<td>0.819</td>
+<td>微软 MAI-2 Base 在 OpenAI 同一份数据上，分词器相同</td>
+<td>只此一对模型可比，属特许访问</td>
+</tr>
+<tr>
+<td>AECI</td>
+<td>Anthropic 把多个基准汇成的综合能力分</td>
+<td>Claude 用内部最佳设置，OpenAI 模型用公开设置</td>
+</tr>
+<tr>
+<td>10²⁶ FLOPs</td>
+<td>单次模型训练的计算量</td>
+<td>不含算法研究、实验性训练与强化学习环节消耗的算力</td>
+</tr>
+</tbody>
+</table></div><details id="ledger"><summary>来源台账</summary><div class="body"><h3>打开过的</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>日期</th>
+<th>链接</th>
+<th>用来证明什么</th>
+<th>原文里的关键一句</th>
+</tr>
+</thead>
+<tbody>
+<tr id="s1">
+<td><span class="small">1</span> 2026-11-22</td>
+<td><a href="https://openai.com/index/perplexity-and-intelligence" target="_blank" rel="noopener">OpenAI《Perplexity and Intelligence》</a></td>
+<td>量的是什么、GPT-3.5 与 GPT-4 的读数、0.8 与 0.76 的节点、0.68 到 0.70 的预期</td>
+<td>「sourced from our internal codebase」；公布内部读数「gives competitors a clearer picture of where we stand」</td>
+</tr>
+<tr id="s2">
+<td><span class="small">2</span> 2026-12-04</td>
+<td><a href="https://www.anthropic.com/research/measuring-capabilities-pacing-frontier" target="_blank" rel="noopener">Anthropic《Measuring model capabilities for pacing the frontier》</a></td>
+<td>Claude 曲线、对 OpenAI 中段的读数、AECI 对照、10²⁶ FLOPs、METR 的 4 到 10 倍</td>
+<td>强化学习带来「large gains in capability」而损失「almost no change」；「Each lab measures loss on its own codebase.」</td>
+</tr>
+<tr id="s3">
+<td><span class="small">3</span> 2026-12-10</td>
+<td><a href="https://www.anthropic.com/news/risk-report-updates" target="_blank" rel="noopener">Anthropic 风险报告更新</a></td>
+<td>下一次前沿预训练推迟到 1 月</td>
+<td>工具返回的是转述：推迟到 1 月以加强权重安全与对齐质量，小规模研发与后训练不停</td>
+</tr>
+<tr id="s4">
+<td><span class="small">4</span> 2026-12-18</td>
+<td><a href="https://www.anthropic.com/news/expanding-safeguards-ai-research" target="_blank" rel="noopener">Anthropic《Expanding our safeguards on AI research》</a></td>
+<td>五类被拦请求、适用范围、退回旧模型、内部豁免</td>
+<td>「will apply to all users by default」；「Our internal research models do not have these limits」</td>
+</tr>
+<tr id="s5">
+<td><span class="small">5</span> 2026-11-22</td>
+<td><a href="https://sebastianraschka.com/blog/2026/pretraining-is-still-not-plateauing.html" target="_blank" rel="noopener">Raschka《Pre-training is (still) not plateauing》</a></td>
+<td>研究员对尺子的解释与要求</td>
+<td>「log-perplexity, which is a next-token prediction metric (not a task-solving success metric)」</td>
+</tr>
+<tr id="s6">
+<td><span class="small">6</span> 2026-11-23</td>
+<td><a href="https://x.com/giffmana/status/2124765224334934187" target="_blank" rel="noopener">Lucas Beyer 的帖子</a></td>
+<td>留出代码里智能体代码比例的质疑。经资料库读到，原帖没有另行打开</td>
+<td>资料库图谱转述：不同留出代码库的智能体与人写比例可能是混杂因素</td>
+</tr>
+<tr id="s7">
+<td><span class="small">7</span> 2026-11-24</td>
+<td><a href="https://www.mercor.com/blog/a-simple-proxy-for-perplexity/" target="_blank" rel="noopener">Mercor《A simple proxy for perplexity》</a></td>
+<td>Jason Wei 的六基准代理。链接来自检索结果，正文经资料库的原帖读到</td>
+<td>资料库图谱转述：1,700 题子集跑 GPT-6.2 Astra 自报成本 7 美元</td>
+</tr>
+<tr>
+<td>2026-12-04</td>
+<td><a href="https://www.anthropic.com/research/measuring-capabilities-pacing-frontier" target="_blank" rel="noopener">Anthropic 发布帖（Sasha Rush、Lucas Beyer 转发）</a></td>
+<td>研究员层在当天看到</td>
+<td>「OpenAI's @merettm recently shared the pretraining loss trend for their models. Now our Chief Science Officer, Jared Kaplan, is sharing ours.」</td>
+</tr>
+</tbody>
+</table></div>
+<h3>资料库条目（没有外链）</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>日期</th>
+<th>条目</th>
+<th>用来证明什么</th>
+<th>原文里的关键一句</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2026-11-30</td>
+<td>Zvi《OpenAI Shares Perplexity As Measure of Intelligence》，a:13fff7672570</td>
+<td>对 OpenAI 原图的逐点解读；微软 0.819 的转引</td>
+<td>「there was little difference in pretraining between GPT-4 and GPT-5.2, almost three years later」；「Its log-perplexity is 0.819」</td>
+</tr>
+<tr>
+<td>2026-12-09</td>
+<td>Zvi《Exploring Perplexity and How to Pace the Frontier》，a:0a4a7a62903d</td>
+<td>Kaplan 原话的英文转引</td>
+<td>「What is meaningful are the shapes of the graphs.」</td>
+</tr>
+<tr>
+<td>2026-12-05</td>
+<td>量子位《Claude预训练loss曲线公开！烧掉的算力远低预期》，a:5e637bc432df</td>
+<td>Fable 5.2 前后三个未公开模型的点</td>
+<td>「至少两款未公开模型的预训练Loss低于Fable 5.2」</td>
+</tr>
+<tr>
+<td>2026-12-14</td>
+<td>资料库图谱对象「跨实验室 base-model perplexity 评测协议」</td>
+<td>11-22 到 12-09 的逐日记录与各方立场</td>
+<td>无</td>
+</tr>
+</tbody>
+</table></div>
+<h3>只看到标题、没有打开正文</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>日期</th>
+<th>链接</th>
+<th>用来证明什么</th>
+<th>备注</th>
+</tr>
+</thead>
+<tbody>
+<tr id="s8">
+<td><span class="small">8</span> 2026-08</td>
+<td><a href="https://thenextweb.com/news/google-ai-power-london-california-kavukcuoglu-hassabis" target="_blank" rel="noopener">The Next Web：Google 把 AI 的重心从伦敦移到加州</a></td>
+<td>拾象关于 Google 组织调整的说法有公开报道</td>
+<td>只核到标题</td>
+</tr>
+<tr id="s9">
+<td><span class="small">9</span> 2026-08</td>
+<td><a href="https://www.computerworld.com/article/2093631/google-consolidates-ai-teams-into-deepmind-to-scale-capacity.html" target="_blank" rel="noopener">Computerworld：Google 把 AI 团队并入 DeepMind 以扩大算力</a></td>
+<td>同上</td>
+<td>只核到标题</td>
+</tr>
+</tbody>
+</table></div></div></details></main><aside class="rail"><div class="in"><h2>基本信息</h2><dl class="kv"><div><dt>信号日</dt><dd>2026-12-04</dd></div><div><dt>最早可见</dt><dd>2026-11-22</dd></div><div><dt>截至</dt><dd>2026-12-21</dd></div><div><dt>等结果的窗口</dt><dd>3 到 6 个月</dd></div><div><dt>作者</dt><dd>Claude</dd></div><div><dt>复核</dt><dd>待复核</dd></div><div><dt>来源</dt><dd>9 条打开过</dd></div></dl><h2>关键数字</h2><ul class="nums"><li><b>0.91 → 0.90</b>GPT-4 到 o3 的对数困惑度，两年多几乎没动</li><li><b>约 0.76</b>OpenAI 一个内部模型的读数，文中称此时开始产出数学研究成果</li><li><b>4 到 10 倍</b>METR 估算 2026 年初以来 OpenAI 损失下降的速度，相对 2022 到 2025 年</li><li><b>127 → 149</b>GPT-4o 到 o3 的综合能力分，同期损失只从 0.904 到 0.902</li></ul><h2>本页</h2><ul class="toc"><li><a href="#verdict">结论</a></li><li><a href="#timeline">时间线</a></li><li><a href="#route">推导过程</a></li><li><a href="#shixiang">拾象纪要怎么说，核下来差在哪</a></li><li><a href="#impact">影响</a></li><li><a href="#counter">可能看错的地方</a></li><li><a href="#next">接下来看什么</a></li><li><a href="#scope">数据口径</a></li><li><a href="#ledger">来源台账</a></li></ul></div></aside></div><script>function go(){if(!location.hash)return;var e=document.querySelector(location.hash);if(!e)return;var d=e.closest("details");if(d&&!d.open){d.open=true;e.scrollIntoView({block:"center"})}}go();addEventListener("hashchange",go)</script></body></html>

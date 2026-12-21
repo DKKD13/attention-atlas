@@ -1,0 +1,128 @@
+{
+ "id": "sx-01",
+ "eyebrow": "拾象纪要第 1、37 条 · 核验并加深",
+ "slug": "pretraining-loss-back-to-falling",
+ "title": "OpenAI 自己公布的曲线：预训练损失 2023 到 2025 年几乎没动，2026 年重新下降",
+ "lede": "拾象纪要说今年头部实验室最核心的提升来自预训练，OpenAI 前两年不顺、今年跑通，出处是内部人士的体感。这件事有公开原件。11-22 OpenAI 首席科学家公布了历代基座模型在同一份留出代码上的对数困惑度：GPT-4 约 0.91，此后的 GPT-4o、o1、o3 都在 0.90 上下，直到 2026 年才明显下降，一个内部模型已到约 0.76。11-30 微软在同一份数据上报出自家基座 0.819。12-04 Anthropic 公布自己的曲线，同时指出损失下降不等于能力同步加速：强化学习带来过大幅能力提升而损失几乎不变。12-10 与 12-18 Anthropic 先后宣布推迟下一次前沿预训练、从下一代 Opus 起拦截预训练类请求。「预训练重新在涨」有三处原件，「预训练的收益超过强化学习」没有公开出处。",
+ "tiers": [
+  {
+   "label": "OpenAI 的预训练损失在 2023 到 2025 年基本持平，2026 年重新下降",
+   "status": "信号"
+  },
+  {
+   "label": "OpenAI 公布了历代基座模型的对数困惑度，含内部模型",
+   "status": "确认"
+  },
+  {
+   "label": "Anthropic 公布自家损失曲线，并称 2026 年多数模型训练算力低于 10²⁶ FLOPs",
+   "status": "确认"
+  },
+  {
+   "label": "Anthropic 把下一次前沿预训练推迟到 1 月；从下一代 Opus 起默认拦截预训练类请求",
+   "status": "确认"
+  },
+  {
+   "label": "微软基座在 OpenAI 同一份数据上测得 0.819（经转引，原帖未打开）",
+   "status": "线索"
+  },
+  {
+   "label": "投资层（训练算力需求的支撑从「后训练」回到「更大的预训练」，属推断）",
+   "status": "线索"
+  },
+  {
+   "label": "「今年预训练带来的收益超过后训练和强化学习」（拾象）",
+   "status": "未见出处"
+  },
+  {
+   "label": "「Anthropic 迭代节奏一直很稳」（拾象）：其曲线上 3.5、3.6、3.7 Sonnet 损失几乎相同",
+   "status": "有出入"
+  },
+  {
+   "label": "损失下降等于能力同步加速",
+   "status": "不成立"
+  },
+  {
+   "label": "Google 夏天把算力收拢到 Koray 团队后 Gemini 4 上了台阶（拾象）",
+   "status": "待检验"
+  }
+ ],
+ "as_of": "2026-12-21",
+ "signal_date": "2026-12-04",
+ "window": "3 到 6 个月",
+ "author": "Claude",
+ "reviewer": "待复核",
+ "timeline": [
+  {
+   "date": "2026-11-22",
+   "label": "OpenAI 首席科学家发表《Perplexity and Intelligence》，首次公布内部困惑度",
+   "url": "https://openai.com/index/perplexity-and-intelligence",
+   "kind": "start"
+  },
+  {
+   "date": "2026-11-22",
+   "label": "Raschka：这是闭源实验室第一次拿出数据说明预训练没有到头",
+   "url": "https://sebastianraschka.com/blog/2026/pretraining-is-still-not-plateauing.html",
+   "kind": "ev"
+  },
+  {
+   "date": "2026-11-23",
+   "label": "Lucas Beyer 质疑：不同时期的留出代码里，智能体写的代码比例不同，会混进曲线",
+   "url": "https://x.com/giffmana/status/2124765224334934187",
+   "kind": "ev"
+  },
+  {
+   "date": "2026-11-24",
+   "label": "Jason Wei 用六个公开选择题基准拟合出同样的排序",
+   "url": "https://www.mercor.com/blog/a-simple-proxy-for-perplexity/",
+   "kind": "ev"
+  },
+  {
+   "date": "2026-11-30",
+   "label": "微软称经 OpenAI 许可在同一份数据上测得 MAI-2 Base 为 0.819",
+   "url": "",
+   "kind": "ev"
+  },
+  {
+   "date": "2026-12-04",
+   "label": "Anthropic 首席科学官公布 Claude 历代预训练损失曲线",
+   "url": "https://www.anthropic.com/research/measuring-capabilities-pacing-frontier",
+   "kind": "sig"
+  },
+  {
+   "date": "2026-12-10",
+   "label": "Anthropic 风险报告更新：下一次前沿预训练推迟到 1 月",
+   "url": "https://www.anthropic.com/news/risk-report-updates",
+   "kind": "ev"
+  },
+  {
+   "date": "2026-12-18",
+   "label": "Anthropic 宣布下一代 Opus 起默认拦截预训练数据、分词器、架构、优化器与扩展研究类请求",
+   "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research",
+   "kind": "ev"
+  }
+ ],
+ "key_numbers": [
+  {
+   "big": "0.91 → 0.90",
+   "text": "GPT-4 到 o3 的对数困惑度，两年多几乎没动"
+  },
+  {
+   "big": "约 0.76",
+   "text": "OpenAI 一个内部模型的读数，文中称此时开始产出数学研究成果"
+  },
+  {
+   "big": "4 到 10 倍",
+   "text": "METR 估算 2026 年初以来 OpenAI 损失下降的速度，相对 2022 到 2025 年"
+  },
+  {
+   "big": "127 → 149",
+   "text": "GPT-4o 到 o3 的综合能力分，同期损失只从 0.904 到 0.902"
+  }
+ ],
+ "files": {
+  "report_md": "report.md",
+  "sources_md": "sources.md"
+ },
+ "alert": null,
+ "neon": false
+}

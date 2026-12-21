@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>通用推理模型只在仿真里训练就能上真机：两个团队各自做到六到七成，代价是每步要想 1 到 4 秒</title><style>
+:root{--paper:#fff;--sunk:#f4f4f7;--ink:#070723;--soft:#3a3a4f;--graphite:#69696c;--rule:rgba(7,7,35,.08);--firm:rgba(7,7,35,.2);--brand:#255a97;--brand-soft:#eaf1f9;--mark:#e8480c;--mark-ink:#b03907;
+--font:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--paper:#181b20;--sunk:#1e2228;--ink:#e9ebef;--soft:#c3c8d1;--graphite:#9aa2af;--rule:rgba(233,235,239,.1);--firm:rgba(233,235,239,.2);--brand:#8ab4f8;--brand-soft:rgba(138,180,248,.16);--mark:#ff6b2c;--mark-ink:#ff9363;color-scheme:dark}}
+:root[data-theme=dark]{--paper:#181b20;--sunk:#1e2228;--ink:#e9ebef;--soft:#c3c8d1;--graphite:#9aa2af;--rule:rgba(233,235,239,.1);--firm:rgba(233,235,239,.2);--brand:#8ab4f8;--brand-soft:rgba(138,180,248,.16);--mark:#ff6b2c;--mark-ink:#ff9363;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.7 var(--font);-webkit-font-smoothing:antialiased;overflow-wrap:anywhere}
+a{color:var(--brand);text-decoration:underline;text-decoration-color:var(--firm);text-decoration-thickness:1px;text-underline-offset:4px}
+a:hover{text-decoration-color:currentColor}
+strong,b{font-weight:600}
+.page{max-width:1240px;margin:0 auto;padding:32px 40px 80px;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:56px}
+@media(max-width:1000px){.page{grid-template-columns:1fr;gap:24px;padding:24px 20px 64px}}
+.eyebrow{font-size:13px;color:var(--graphite);margin:0 0 8px}
+h1{font-size:28px;line-height:1.35;font-weight:600;margin:0 0 12px;text-wrap:balance}
+h2{font-size:20px;line-height:1.4;font-weight:600;margin:40px 0 12px;padding-top:24px;border-top:1px solid var(--firm)}
+h3{font-size:16px;line-height:1.5;font-weight:600;margin:24px 0 8px}
+p{margin:0 0 12px}
+ul,ol{margin:0 0 12px;padding-left:20px}li{margin-bottom:6px}
+.lede{font-size:16px;color:var(--soft);margin:0 0 20px}
+.small,.cap,.src,.note{font-size:13px;color:var(--graphite)}
+.src{margin-top:4px}
+/* 结论表 */
+.verdict{list-style:none;padding:0;margin:0 0 8px;border-top:1px solid var(--rule)}
+.verdict li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;align-items:baseline;padding:8px 0;margin:0;border-bottom:1px solid var(--rule)}
+.tag{display:inline-block;font-size:13px;line-height:22px;height:22px;padding:0 8px;border-radius:4px;background:var(--sunk);color:var(--graphite);text-align:center;white-space:nowrap}
+.tag.ok{background:var(--brand-soft);color:var(--brand);font-weight:600}
+.tag.sig{background:var(--mark);color:#fff;font-weight:600}
+.tag.lead{border:1px solid var(--firm);background:none;color:var(--ink)}
+/* 时间线 */
+.tl{list-style:none;padding:0;margin:0;border-left:1px solid var(--firm)}
+.tl li{position:relative;display:grid;grid-template-columns:56px minmax(0,1fr);gap:8px;padding:0 0 12px 16px;margin:0}
+.tl li::before{content:"";position:absolute;left:-5px;top:9px;width:9px;height:9px;border-radius:50%;background:var(--paper);border:2px solid var(--graphite)}
+.tl li.sig::before{background:var(--mark);border-color:var(--mark)}
+.tl li.start::before{background:var(--brand);border-color:var(--brand)}
+.tl li.us::before{border-style:dashed}
+.tl .d{font-size:13px;color:var(--graphite);font-variant-numeric:tabular-nums;line-height:25.5px}
+.tl li.sig .t{font-weight:600}
+/* 判断路线 */
+ol.route{list-style:none;padding:0;margin:0}
+ol.route>li{padding:16px 0;margin:0;border-top:1px solid var(--rule)}
+ol.route>li:first-child{border-top:0;padding-top:0}
+.stp{margin:0 0 8px}.stp .mv{display:inline-block;width:1.6em;color:var(--graphite);font-weight:400;font-variant-numeric:tabular-nums}
+sup.ref{line-height:0;margin-left:2px}sup.ref a{color:var(--brand);text-decoration:none;font-size:13px}tr:target{background:var(--brand-soft)}
+.st{font-weight:600}
+blockquote{margin:8px 0 12px;padding:8px 16px;border-left:2px solid var(--brand);background:var(--sunk);color:var(--soft)}
+blockquote p{margin:0}
+/* 表 */
+.tw{overflow-x:auto;margin:0 0 16px}
+.twhint{display:none}
+table{border-collapse:collapse;width:100%;min-width:600px;font-size:15px;line-height:1.6;font-variant-numeric:tabular-nums}
+th,td{text-align:left;vertical-align:top;padding:8px 12px 8px 0;border-bottom:1px solid var(--rule)}
+th{font-size:13px;font-weight:400;color:var(--graphite);border-bottom:1px solid var(--firm);white-space:nowrap}
+/* 图 */
+.fig{margin:12px 0 20px;padding:16px 20px;background:var(--sunk);border-radius:6px}
+.fig .cap{margin:12px 0 0}
+.bars div{display:grid;grid-template-columns:15em minmax(0,1fr) 13em;gap:12px;align-items:center;font-size:13px;margin:6px 0}
+.bars span.b{display:block;height:12px;border-radius:2px;background:var(--brand);min-width:2px}
+.bars span.b.h{background:var(--mark)}
+@media(max-width:700px){.bars div{grid-template-columns:1fr;gap:2px;margin:10px 0}}
+.lane{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:8px 0}
+.lane .tag{width:100%;background:none;text-align:left;padding:0;font-weight:600;color:var(--ink)}
+.box{border:1px solid var(--firm);border-radius:4px;padding:2px 8px;font-size:13px;background:var(--paper)}
+.box.t{border-color:var(--brand);color:var(--brand)}.box.loop{border-color:var(--mark);color:var(--mark-ink);font-weight:600}
+.arr{color:var(--graphite);font-size:13px}.linkstep{display:inline-flex;align-items:center;gap:6px}
+/* 右栏 */
+.rail{font-size:15px}
+.rail .in{position:sticky;top:24px}
+.rail h2{font-size:13px;font-weight:600;color:var(--graphite);border:0;padding:0;margin:0 0 8px}
+.kv{display:grid;grid-template-columns:max-content minmax(0,1fr);column-gap:16px;margin:0 0 28px}
+.kv>div{display:contents}
+.kv dt,.kv dd{padding:8px 0;margin:0;border-top:1px solid var(--rule)}
+.kv>div:first-child>*{border-top:0;padding-top:0}
+.kv dt{font-size:13px;color:var(--graphite);white-space:nowrap;line-height:25.5px}
+.nums{list-style:none;padding:0;margin:0 0 28px}
+.nums li{padding:8px 0;border-top:1px solid var(--rule);margin:0;font-size:13px;color:var(--graphite)}
+.nums li:first-child{border-top:0;padding-top:0}
+.nums b{display:block;font-size:20px;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
+.toc{list-style:none;padding:0;margin:0}.toc li{margin:0 0 6px}.toc a{color:var(--ink);text-decoration:none}.toc a:hover{color:var(--brand)}
+details{border-top:1px solid var(--firm);margin-top:24px;padding-top:16px}
+details>summary{font-size:20px;font-weight:600;cursor:pointer;list-style:none}
+details>summary::after{content:"展开";font-size:13px;font-weight:400;color:var(--brand);margin-left:12px}
+details[open]>summary::after{content:"收起"}
+details>summary::-webkit-details-marker{display:none}
+details .body{padding-top:12px}
+:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+</style>
+</head><body><div class="page"><main><p class="eyebrow">拾象纪要第 33 条 · 核验并加深</p><h1>通用推理模型只在仿真里训练就能上真机：两个团队各自做到六到七成，代价是每步要想 1 到 4 秒</h1><p class="lede">拾象纪要用 MIT 的 PEAR 论证「基模越强，越不依赖真机数据」，数字引对了，条件没有写。PEAR 把 27B 的千问推理模型放进仿真做强化学习，不用任何真机数据，LIBERO 成功率从 1.6% 到 74.4%，真机双臂从 0 到 60%。60% 是两项桌面任务上的 18/30；训练用了约 3 到 5 万 H100 GPU 小时；模型每一轮决策要想约 4.3 秒。十天后清华与星动纪元的 Fast-RUA 用同一个基座把单轮决策压到 1 秒以内、训练压到约 650 GPU 小时，真机 35/50。同一周伯克利的 Cléo 提出另一条路：让模型在开发期推理，部署时跑快策略。纪要里「灵巧手和人形没跑通主要是探索不够」这句话，论文里没有。</p><h2 id="verdict" style="margin-top:8px">结论</h2><ul class="verdict"><li><span class="tag sig">信号</span><span>不用真机数据、只靠仿真训练，通用推理模型能零样本完成真机桌面抓放</span></li><li><span class="tag ok">确认</span><span>PEAR 的数字：LIBERO 1.6% → 74.4%，真机 0/30 → 18/30</span></li><li><span class="tag lead">线索</span><span>Fast-RUA 的数字：LIBERO 88.76%，真机 35/50，单轮决策 1 秒以内，约 650 GPU 小时</span></li><li><span class="tag lead">线索</span><span>训练算力与决策延迟的门槛在快速下降（两篇设定不同，不是同条件对照）</span></li><li><span class="tag lead">线索</span><span>投资层（桌面抓放类任务的数据壁垒下降，整机侧更难守住算法差异，属推断）</span></li><li><span class="tag ok">确认</span><span>「全程不用任何真机数据」（拾象）</span></li><li><span class="tag ">未见出处</span><span>「灵巧手和双足人形没跑通，主要是线上强化学习探索不够」（拾象）</span></li><li><span class="tag ">不成立</span><span>因此模型训练不再需要真机数据</span></li><li><span class="tag ">不成立</span><span>这条路线已经胜过专用的视觉语言动作模型</span></li><li><span class="tag ">空白</span><span>第三方复现 PEAR 或 Fast-RUA</span></li></ul><p class="small">一件事拆成几个可以分开判断的说法，各定各的。「确认」是已成公开事实或被第二方证实，「信号」是世界在变、有两个独立来源、还有一条能等到结果的路，「线索」是只有一家在说。</p><h2 id="timeline">时间线</h2><ul class="tl"><li class="start"><span class="d">11-23</span><span class="t">PEAR 预印本：27B 千问推理模型纯仿真强化学习，零样本上真机（最早能看到的一天） <a href="https://arxiv.org/pdf/2611.18562" target="_blank" rel="noopener">原文</a><sup class="ref"><a href="#s1" aria-label="来源 1">1</a></sup></span></li><li class="ev"><span class="d">11-24</span><span class="t">RUIBench 上 Hugging Face 每日论文榜：什么样的接口适合让模型用机器人 <a href="https://arxiv.org/abs/2611.31115" target="_blank" rel="noopener">原文</a><sup class="ref"><a href="#s4" aria-label="来源 4">4</a></sup></span></li><li class="sig"><span class="d">12-04</span><span class="t">Fast-RUA（清华、星动纪元等）与 Cléo（伯克利）在同一周出现（信号日） <a href="https://arxiv.org/pdf/2612.06021" target="_blank" rel="noopener">原文</a><sup class="ref"><a href="#s2" aria-label="来源 2">2</a></sup></span></li><li class="ev"><span class="d">12-04</span><span class="t">Cléo：模型在开发期推理、搭环境、训策略，部署时跑快策略 <a href="https://arxiv.org/abs/2612.07934" target="_blank" rel="noopener">原文</a><sup class="ref"><a href="#s3" aria-label="来源 3">3</a></sup></span></li><li class="ev"><span class="d">12-14</span><span class="t">OpenAI 发布 Skydive：让 ChatGPT 实时看并操作 Mac</span></li></ul><h2 id="route">推导过程</h2><ol class="route"><li><h3 class="stp"><span class="mv">1</span>线头：纪要用一篇论文支撑了一个很大的判断。</h3><p>拾象纪要第 32、33 条摆了两种声音。一派说美国头部实验室在大量采购真机数据。另一派说基模越强，仿真到真机的差距越小，训练越不依赖真机数据，例证是 MIT 韩松实验室的 PEAR：27B 的千问推理模型，全程不用真机数据，纯仿真强化学习，LIBERO 从 1.6% 到 74.4%，真机双臂从 0% 到 60.0%。</p>
+<p>这四个数字决定了第二派站不站得住，值得回到论文逐个核。</p></li>
+<li><h3 class="stp"><span class="mv">2</span>核 PEAR：四个数字都对。</h3><p>原件是 <a href="https://arxiv.org/pdf/2611.18562" target="_blank" rel="noopener">《Training Reasoning Models in Simulation to Natively Use Real Robots》</a><sup class="ref"><a href="#s1" aria-label="来源 1">1</a></sup>，预印本日期 2026-11-23，作者来自 MIT、伯克利、UCSD、英伟达和 Inco AI，通讯作者韩松。</p>
+<p>做法是把机器人当成工具交给一个<strong>通用推理模型</strong>。模型看图、用文字推理、输出机械臂末端的目标位姿，逆运动学和机械臂自带的控制器去执行。没有示范数据，没有额外的外挂程序。训练分三段课程：先在 LIBERO 的三个子集，再到四个子集，最后加两项 RoboDojo 任务，一共 340 步强化学习。</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>纪要的数字</th>
+<th>论文怎么写</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>27B 的千问推理基模</td>
+<td>Qwen3.8-27B，开放权重</td>
+</tr>
+<tr>
+<td>全程不用真机数据</td>
+<td>「no real-robot data」</td>
+</tr>
+<tr>
+<td>LIBERO 1.6% → 74.4%</td>
+<td>一致。最高推理档，2,000 个回合的平均</td>
+</tr>
+<tr>
+<td>真机 0% → 60.0%</td>
+<td>一致。基座 0/30，训练后 18/30</td>
+</tr>
+</tbody>
+</table></div>
+<p class="src">来源：<a href="https://arxiv.org/pdf/2611.18562" target="_blank" rel="noopener">PEAR 论文</a><sup class="ref"><a href="#s1" aria-label="来源 1">1</a></sup></p></li>
+<li><h3 class="stp"><span class="mv">3</span>读纪要没有写的条件：60% 是什么的 60%。</h3><ul>
+<li><strong>两项任务，30 次试验。</strong> 真机是一台双臂 YAM。任务是对齐积木（5 个场景各 2 次）和通用抓取（10 个物体各 2 次）。这两项正是训练最后一段在仿真里练过的两项。</li>
+<li><strong>课程的最后一段是关键。</strong> 只在 LIBERO 上训练的中间版本，真机是 7/30。加上两项与真机对应的仿真任务之后才到 18/30。</li>
+<li><strong>训练不便宜。</strong> 论文写早期版本用了约 5 万 H100 当量 GPU 小时，估计当前版本约 3 万。</li>
+<li><strong>每一步要想很久。</strong> 在 GB300 上解码速度 747 token 每秒，最高推理档一轮约 4.3 秒，最低档约 1.1 秒，单轮最多 32,000 个 token。</li>
+<li><strong>对手没有被打败。</strong> 专用的视觉语言动作模型 π0.5 在标准 LIBERO 上是 96.9%，它用示范数据微调过。PEAR 赢在扰动测试上：LIBERO-Pro 的平均是 62.1% 对 53.3%，任务被改写时是 57.4% 对 0.75%。</li>
+</ul>
+<div class="fig"><div class="bars"><div><span>π0.5（专用模型，示范微调）</span><span class="b" style="width:100.0%"></span><span>96.9%</span></div><div><span>GPT-6 Astra（最高推理档）</span><span class="b" style="width:83.2%"></span><span>80.6%</span></div><div><span>GPT-6.1 Sol（最高推理档）</span><span class="b" style="width:78.6%"></span><span>76.2%</span></div><div><span>PEAR（Qwen3.8-27B，最高档）</span><span class="b h" style="width:76.8%"></span><span>74.4%</span></div><div><span>GPT-6 Astra（中档）</span><span class="b" style="width:50.9%"></span><span>49.3%</span></div><div><span>Qwen3.8-27B 基座</span><span class="b" style="width:1.7%"></span><span>1.6%</span></div></div><p class="cap">标准 LIBERO 平均成功率，PEAR 论文自报。闭源前沿模型不经训练、只靠最高推理档就在 76% 到 81%。</p></div>
+<blockquote>
+<p>这张图里最值得注意的是第二、三行。闭源前沿模型没有为机器人做过任何训练，开到最高推理档就比 PEAR 训练后的结果高。PEAR 证明的是开放的小模型可以追到这个水平。</p>
+</blockquote>
+<p class="src">来源：<a href="https://arxiv.org/pdf/2611.18562" target="_blank" rel="noopener">PEAR 论文</a><sup class="ref"><a href="#s1" aria-label="来源 1">1</a></sup></p></li>
+<li><h3 class="stp"><span class="mv">4</span>纪要多出来的一句话。</h3><p>纪要写「灵巧手和双足人形目前没跑通，主要是高自由度下的线上强化学习探索还不够，未必非靠堆真机数据不可」。</p>
+<p>PEAR 论文的局限部分列的是：规模有限（两个仿真器、任务少、27B 基座）、没有做监督微调、推理慢、对提示词敏感、不能可靠地一次输出多步动作。没有提到灵巧手，也没有提到人形。</p>
+<p>这句话可能是与会者的看法，但不是论文的结论。后面的 Fast-RUA 在局限里写的方向正相反：离散的工具调用不适合连续力控和灵巧操作。</p>
+<p class="src">来源：<a href="https://arxiv.org/pdf/2611.18562" target="_blank" rel="noopener">PEAR 论文</a><sup class="ref"><a href="#s1" aria-label="来源 1">1</a></sup>；<a href="https://arxiv.org/pdf/2612.06021" target="_blank" rel="noopener">Fast-RUA 论文</a><sup class="ref"><a href="#s2" aria-label="来源 2">2</a></sup></p></li>
+<li><h3 class="stp"><span class="mv">5</span>找第二个人：十天后同一基座上的另一支团队。</h3><p><a href="https://arxiv.org/pdf/2612.06021" target="_blank" rel="noopener">Fast-RUA</a><sup class="ref"><a href="#s2" aria-label="来源 2">2</a></sup> 来自清华、港科大（广州）、北大、上海交大和星动纪元，指导老师陈建宇。它把 PEAR 当作主要的前人工作，用同一个 Qwen3.8-27B，目标是砍掉 PEAR 的算力和延迟。</p>
+<p>做法多了两步：先给模型配一套三维感知与控制的外挂程序，再用专家轨迹做监督微调，并且让模型不走长推理、每次只输出 100 到 300 个 token，最后才做强化学习。</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th></th>
+<th>PEAR</th>
+<th>Fast-RUA</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>基座</td>
+<td>Qwen3.8-27B</td>
+<td>Qwen3.8-27B</td>
+</tr>
+<tr>
+<td>外挂程序</td>
+<td>无</td>
+<td>三维感知与控制</td>
+</tr>
+<tr>
+<td>示范数据</td>
+<td>无</td>
+<td>仿真里的专家轨迹</td>
+</tr>
+<tr>
+<td>真机训练数据</td>
+<td>无</td>
+<td>无</td>
+</tr>
+<tr>
+<td>训练算力（自报）</td>
+<td>约 3 万 H100 当量 GPU 小时</td>
+<td>约 650 GPU 小时</td>
+</tr>
+<tr>
+<td>单轮决策</td>
+<td>最高档约 4.3 秒</td>
+<td>1 秒以内</td>
+</tr>
+<tr>
+<td>LIBERO</td>
+<td>74.4%</td>
+<td>88.76%</td>
+</tr>
+<tr>
+<td>RoboDojo 通用抓取</td>
+<td>71.2%（Fast-RUA 引用）</td>
+<td>45/50</td>
+</tr>
+<tr>
+<td>真机</td>
+<td>双臂 YAM，2 项任务，18/30</td>
+<td>Franka，5 项任务，35/50</td>
+</tr>
+</tbody>
+</table></div>
+<p>Fast-RUA 自述算力比 PEAR 少「约 30 倍」。按两篇各自报的数算是 46 倍左右，论文内部不完全一致。它的真机对照是只配外挂程序、不训练的基座：9/50。</p>
+<blockquote>
+<p>第二支不相干的团队，换了一种机械臂、五项任务，同样不用真机训练数据，同样做到六到七成。「纯仿真训练可以零样本上真机」从一家之言升到信号。</p>
+</blockquote>
+<p>Fast-RUA 的页面没有标日期，arXiv 编号落在 12-01 与 12-04 的两篇之间，信号日记为 12-04。</p>
+<p class="src">来源：<a href="https://arxiv.org/pdf/2612.06021" target="_blank" rel="noopener">Fast-RUA 论文</a><sup class="ref"><a href="#s2" aria-label="来源 2">2</a></sup></p></li>
+<li><h3 class="stp"><span class="mv">6</span>第三条路：让模型在开发期想，部署时不想。</h3><p>同一周，伯克利的 <a href="https://arxiv.org/abs/2612.07934" target="_blank" rel="noopener">Cléo</a><sup class="ref"><a href="#s3" aria-label="来源 3">3</a></sup>（作者含 Pieter Abbeel、Guanya Shi、Trevor Darrell、Angjoo Kanazawa）给这类做法起了名字并指出它的毛病。摘要原话：「existing robot-use agents rely on slow, deliberative System 2 reasoning, often at the expense of real-time responsiveness」。</p>
+<p>它的方案是让智能体做完整的机器人开发：自己搭环境、在里面生成数据、训练一个策略、反复迭代，最后部署到真机上的是那个快策略。摘要称不需要任何针对任务的人类示范。资料库里只有摘要，没有数字。</p>
+<p>三篇放在一起，分歧已经从「要不要真机数据」移到「推理放在哪」：</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>路线</th>
+<th>推理放在哪</th>
+<th>部署时的速度</th>
+<th>代表</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>模型直接用机器人，带长推理</td>
+<td>每一步</td>
+<td>每轮 1 到 4 秒</td>
+<td>PEAR</td>
+</tr>
+<tr>
+<td>模型直接用机器人，短输出加外挂</td>
+<td>每一步，但很短</td>
+<td>每轮 1 秒以内</td>
+<td>Fast-RUA</td>
+</tr>
+<tr>
+<td>模型当开发者</td>
+<td>只在开发期</td>
+<td>快策略，高频</td>
+<td>Cléo</td>
+</tr>
+</tbody>
+</table></div>
+<p class="src">来源：<a href="https://arxiv.org/abs/2612.07934" target="_blank" rel="noopener">Cléo 摘要</a><sup class="ref"><a href="#s3" aria-label="来源 3">3</a></sup></p></li>
+<li><h3 class="stp"><span class="mv">7</span>找反面：这还撑不住「训练不再需要真机数据」。</h3><ul>
+<li><strong>任务都是桌面抓放，夹爪都是平行夹爪。</strong> 两篇加起来 7 项真机任务、80 次试验。没有灵巧手、没有双足、没有接触丰富的操作。</li>
+<li><strong>真机任务与仿真任务是对应的。</strong> PEAR 只练 LIBERO 的版本真机只有 7/30。能迁移的前提是仿真里有相近的任务。Fast-RUA 也写明一部分轨迹是在与真机 Franka 设置一致的仿真里采的。</li>
+<li><strong>速度离闭环控制还远。</strong> 1 秒一步可以做慢速抓放。纪要第 31 条自己也说短板在高频、柔性接触的任务。</li>
+<li><strong>没有第三方复现。</strong> 两篇的数字都是作者自报。</li>
+<li><strong>采购真机数据的一派没有被反驳。</strong> 纪要第 32 条说美国头部实验室在加大真机数据采购，这次没有找到可核的公开材料，也没有找到反例。两派说的可能是不同的任务层。</li>
+</ul>
+<p class="src">来源：<a href="https://arxiv.org/pdf/2611.18562" target="_blank" rel="noopener">PEAR 论文</a><sup class="ref"><a href="#s1" aria-label="来源 1">1</a></sup>；<a href="https://arxiv.org/pdf/2612.06021" target="_blank" rel="noopener">Fast-RUA 论文</a><sup class="ref"><a href="#s2" aria-label="来源 2">2</a></sup></p></li>
+<li><h3 class="stp"><span class="mv">8</span>结论。</h3><p><strong>不用真机数据、只靠仿真训练，通用推理模型能零样本完成真机桌面抓放：信号。</strong> 两支团队、两种机械臂、同一个开放基座。范围限于平行夹爪的慢速抓放。</p>
+<p><strong>PEAR 的四个数字：确认。</strong></p>
+<p><strong>算力与延迟门槛在降：线索。</strong> 两篇的设定不同，Fast-RUA 多了外挂程序和监督微调，不能算同条件下降了 30 倍。</p>
+<p><strong>「训练不再需要真机数据」：不成立。</strong> 证据只覆盖一类任务。</p>
+<p><strong>「灵巧手和人形没跑通是因为探索不够」：未见出处。</strong></p>
+<p><strong>第三方复现：空白。</strong></p></li></ol><h2 id="shixiang">拾象纪要怎么说，核下来差在哪</h2><div class="tw"><table>
+<thead>
+<tr>
+<th>纪要的说法</th>
+<th>核到的原件</th>
+<th>判定</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MIT 韩松实验室近期很火的开源工作 PEAR</td>
+<td>预印本 11-23，五个机构合作，代码仓库在 mit-han-lab/pear；权重与许可论文没有写</td>
+<td>成立。「开源」只核到代码仓库地址</td>
+</tr>
+<tr>
+<td>27B 千问推理基模，基座几乎不含真机数据</td>
+<td>Qwen3.8-27B；论文只说训练没用真机数据，没有说基座见没见过</td>
+<td>后半句论文没有写</td>
+</tr>
+<tr>
+<td>全程不用真机数据，课程由易到难，纯仿真强化学习</td>
+<td>三段课程，340 步，约 3 到 5 万 H100 GPU 小时</td>
+<td>成立。算力没有提</td>
+</tr>
+<tr>
+<td>LIBERO 1.6% → 74.4%</td>
+<td>一致。专用模型 π0.5 是 96.9%</td>
+<td>成立。对手的数没有提</td>
+</tr>
+<tr>
+<td>零样本到真实双臂 0% → 60.0%</td>
+<td>0/30 → 18/30，两项任务；只练 LIBERO 的版本 7/30</td>
+<td>成立。样本量与任务对应关系没有提</td>
+</tr>
+<tr>
+<td>灵巧手和人形没跑通，主要是探索不够</td>
+<td>论文没有这句话</td>
+<td>未见出处</td>
+</tr>
+</tbody>
+</table></div><h2 id="impact">影响</h2><p><strong>世界层。</strong> 一个 27B 的开放权重推理模型，不看任何真机数据，能在真实机械臂上完成六到七成的桌面抓放。三周内出现了两支独立团队的结果和第三条相邻路线。这一条可以当真到信号这一级，范围要写窄。</p>
+<p><strong>对产业（推断）。</strong> 桌面抓放这一类任务，原先的壁垒是遥操作采来的真机示范数据。如果仿真加通用基座就够，这一类数据的稀缺性会下降。稀缺性没有下降的是这两篇都没碰的部分：灵巧手、力控、高频接触。纪要第 46 条把灵巧手比作明年的瓶颈，和这里的边界是一致的。</p>
+<p><strong>对整机厂（推断）。</strong> 两篇用的是 YAM 和 Franka 两种不同的臂，同一个基座都能上手。这支持纪要第 34 条的担心：基座的跨本体适应力强，硬件侧难有不可替代的标品。但证据只有两种臂、一类任务。</p>
+<p><strong>对投资（推断，线索级）。</strong> 闭源前沿模型不经训练就在 LIBERO 上到 76% 到 81%，说明这项能力主要长在基座上。做机器人「大脑」的公司如果只有抓放类的数据优势，位置会变弱。受益的是仿真环境与任务生成的提供方，以及做部署期快策略的一方。</p><h2 id="counter">可能看错的地方</h2><ul>
+<li>两篇论文都只读了工具返回的摘要式提取，没有逐页读全文和附录。算力、延迟这些数是提取结果，页码没有核。</li>
+<li>Fast-RUA 的日期是按 arXiv 编号推的。</li>
+<li>Fast-RUA 的「约 30 倍」与按 3 万除以 650 得到的 46 倍不一致，说明其中一个基数与这里理解的不同。</li>
+<li>PEAR 的 GPU 小时是「H100 当量」，Fast-RUA 没有写卡型。</li>
+<li>Cléo 只有摘要，没有任何数字可以对照。</li>
+<li>LIBERO 已经是被反复优化的基准，在它上面的进步不一定能外推。</li>
+<li>没有检索美国实验室真机数据采购的公开材料，纪要第 32 条的另一派这次没有核。</li>
+</ul><h2 id="next">接下来看什么</h2><ul>
+<li><strong>升级条件（信号 → 确认）：</strong>有与两篇作者都无关的团队复现任一结果，或在第三种机械臂上报出不低于 50% 的真机成功率、试验不少于 50 次。复查日 2027-03-31。</li>
+<li><strong>升级条件（范围扩大）：</strong>同类方法在灵巧手或双足人形上报出真机结果。这是纪要那句「未必非靠真机数据」的直接检验。</li>
+<li><strong>观察点：</strong>PEAR 是否放出权重和许可；Cléo 正文里的真机任务与控制频率。</li>
+<li><strong>观察点：</strong>Skydive 这类实时连续操作的模型是否被接到机械臂上并报出延迟数字。纪要第 30、31 条的说法目前没有公开材料。</li>
+<li><strong>证伪条件：</strong>独立复现的真机成功率明显低于论文；或有人指出真机任务的物体、场景在仿真训练里出现过而不算零样本。</li>
+<li>到期没发生的，在修订记录里写「到期未发生」，不改层级。</li>
+</ul><h2 id="scope">数据口径</h2><div class="tw"><table>
+<thead>
+<tr>
+<th>这个数</th>
+<th>覆盖什么</th>
+<th>不覆盖什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>LIBERO 成功率</td>
+<td>仿真基准的平均成功率，PEAR 为 2,000 个回合</td>
+<td>真机；扰动后的任务（那是 LIBERO-Pro）</td>
+</tr>
+<tr>
+<td>PEAR 真机 18/30</td>
+<td>双臂 YAM，两项任务，各自多个场景或物体，每个 2 次</td>
+<td>其他任务；统计显著性</td>
+</tr>
+<tr>
+<td>Fast-RUA 真机 35/50</td>
+<td>Franka，五项任务，每项 10 次</td>
+<td>与 PEAR 的任务不同，不能直接比高低</td>
+</tr>
+<tr>
+<td>GPU 小时</td>
+<td>各自论文自报的强化学习训练消耗</td>
+<td>调参、失败的尝试；Fast-RUA 的监督微调与数据生成是否计入没有核</td>
+</tr>
+<tr>
+<td>单轮决策时间</td>
+<td>模型生成一轮输出的时间</td>
+<td>机械臂执行时间；感知外挂的耗时</td>
+</tr>
+</tbody>
+</table></div><details id="ledger"><summary>来源台账</summary><div class="body"><h3>打开过的</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>日期</th>
+<th>链接</th>
+<th>用来证明什么</th>
+<th>原文里的关键一句</th>
+</tr>
+</thead>
+<tbody>
+<tr id="s1">
+<td><span class="small">1</span> 2026-11-23</td>
+<td><a href="https://arxiv.org/pdf/2611.18562" target="_blank" rel="noopener">PEAR 论文，arXiv 2611.18562</a></td>
+<td>作者机构、基座、方法、课程、算力、LIBERO 与真机数字、对照、局限</td>
+<td>页面标「Preprint. November 23, 2026.」；训练后的模型用「no real-robot data」</td>
+</tr>
+<tr>
+<td>2026-11-23</td>
+<td>同上</td>
+<td>真机试验的分母</td>
+<td>基座 0/30，最终模型 18/30，只练 LIBERO 的版本 7/30</td>
+</tr>
+<tr>
+<td>2026-11-23</td>
+<td>同上</td>
+<td>推理速度</td>
+<td>GB300 上 747 token 每秒，最高档一轮约 4.3 秒</td>
+</tr>
+<tr id="s2">
+<td><span class="small">2</span> 2026-12 初</td>
+<td><a href="https://arxiv.org/pdf/2612.06021" target="_blank" rel="noopener">Fast-RUA 论文，arXiv 2612.06021</a></td>
+<td>作者机构、方法、延迟、LIBERO、RoboLab、真机、算力、局限</td>
+<td>局限第二条：离散的 Python 工具调用不适合连续力控与灵巧技能</td>
+</tr>
+<tr id="s3">
+<td><span class="small">3</span> 2026-12-04</td>
+<td><a href="https://arxiv.org/abs/2612.07934" target="_blank" rel="noopener">Cléo 摘要，arXiv 2612.07934</a></td>
+<td>第三条路线；对这类做法的批评。经资料库 Pieter Abbeel 名下条目读到</td>
+<td>「existing robot-use agents rely on slow, deliberative System 2 reasoning, often at the expense of real-time responsiveness」</td>
+</tr>
+<tr id="s4">
+<td><span class="small">4</span> 2026-11-24</td>
+<td><a href="https://arxiv.org/abs/2611.31115" target="_blank" rel="noopener">RUIBench，arXiv 2611.31115</a></td>
+<td>相邻题名。只有标题，来自资料库的 Hugging Face 每日论文榜</td>
+<td>「RUIBench: What Makes a Good Robot-Use Interface?」</td>
+</tr>
+</tbody>
+</table></div>
+<h3>资料库条目（没有外链）</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>日期</th>
+<th>条目</th>
+<th>用来证明什么</th>
+<th>原文里的关键一句</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2026-12-14</td>
+<td>OpenAI News《Meet Skydive》，a:250fe17bbcbb</td>
+<td>Skydive 的发布与一句话定位</td>
+<td>「Skydive lets ChatGPT see and operate your Mac in real time.」</td>
+</tr>
+<tr>
+<td>2026-12-14</td>
+<td>资料库图谱对象「Cléo：开发期 System 2 全栈 robot-dev → 部署期 fast policy」</td>
+<td>圈内状态：单团队、摘要级，未见第二团队复现</td>
+<td>无</td>
+</tr>
+</tbody>
+</table></div>
+<h3>检索到但没有打开</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>日期</th>
+<th>链接</th>
+<th>用来证明什么</th>
+<th>备注</th>
+</tr>
+</thead>
+<tbody>
+<tr id="s5">
+<td><span class="small">5</span> 2026-11</td>
+<td><a href="https://tech.ifeng.com/c/8y4bDF9RJJ1" target="_blank" rel="noopener">凤凰网：韩松团队让 Qwen3.8-27B 在 5090 上操作机械臂</a></td>
+<td>中文报道的讲法</td>
+<td>只看到标题</td>
+</tr>
+</tbody>
+</table></div></div></details></main><aside class="rail"><div class="in"><h2>基本信息</h2><dl class="kv"><div><dt>信号日</dt><dd>2026-12-04</dd></div><div><dt>最早可见</dt><dd>2026-11-23</dd></div><div><dt>截至</dt><dd>2026-12-21</dd></div><div><dt>等结果的窗口</dt><dd>3 到 6 个月</dd></div><div><dt>作者</dt><dd>Claude</dd></div><div><dt>复核</dt><dd>待复核</dd></div><div><dt>来源</dt><dd>5 条打开过</dd></div></dl><h2>关键数字</h2><ul class="nums"><li><b>18/30 与 35/50</b>PEAR 与 Fast-RUA 的真机成功次数，都没有用真机训练数据</li><li><b>4.3 秒 → 1 秒内</b>单轮决策时间，PEAR 最高推理档对 Fast-RUA</li><li><b>约 3 万 → 650</b>训练所用 GPU 小时，PEAR 对 Fast-RUA，各自自报</li><li><b>96.9% 对 74.4%</b>专用模型 π0.5 与 PEAR 在标准 LIBERO 上的成功率</li></ul><h2>本页</h2><ul class="toc"><li><a href="#verdict">结论</a></li><li><a href="#timeline">时间线</a></li><li><a href="#route">推导过程</a></li><li><a href="#shixiang">拾象纪要怎么说，核下来差在哪</a></li><li><a href="#impact">影响</a></li><li><a href="#counter">可能看错的地方</a></li><li><a href="#next">接下来看什么</a></li><li><a href="#scope">数据口径</a></li><li><a href="#ledger">来源台账</a></li></ul></div></aside></div><script>function go(){if(!location.hash)return;var e=document.querySelector(location.hash);if(!e)return;var d=e.closest("details");if(d&&!d.open){d.open=true;e.scrollIntoView({block:"center"})}}go();addEventListener("hashchange",go)</script></body></html>
