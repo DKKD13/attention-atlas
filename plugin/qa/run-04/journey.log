@@ -1,9 +1,0 @@
-00:28:58 [S0 左侧导航打开 Atlas] OK 主区 iframe hash=#overview
-00:29:31 [S0b 新对话 + 右侧 Atlas 标签] OK 对话标题=null; 右侧 iframe hash=#overview
-00:29:40 [S12a 能跑哪些日期、有哪些运行线（list）] OK 回答里提到缺研究者层=true
-00:29:46 [S12b 现在有没有在跑（status）] OK 回答见 reply
-00:29:54 [S12c 出计划（--dry-run）：日期、模型、谁的额度、规模、启动器提醒；面板顶部同样显示；不换模型] OK 回答齐全=true; 顶部齐全且没有路径=true; 没换模型=true; strip=待确认 | 2026-12-08 · kimi-k3.1-pro-highspeed（公司 free tokens（免费接口）） · 从 主线 2026-12-07 的日终快照 · 一天约 20–60 分钟，约 1700 万–6400 万 prompt tokens | 提醒：现在还有 2 条线在跑（coding-model-pro-1216、gemini-4-neon-free），共用接口时会互相拖慢 | 确认启动 | 取消
-00:30:00 [S12d 审计主线（audit）] OK 回答见 reply
-00:30:32 [S12e 点「取消」收起计划（不点「确认启动」）] OK plan=null; strip=
-00:30:32 [S12f 守卫日志：这次只有 list / status / audit / 带 --dry-run 的 start] OK 新增 5 行；不该有的 0 行
-00:30:33 done; evidence in /private/tmp/claude-501/s/190732108390/scratchpad/aa-p4/plugin/qa/run-04
