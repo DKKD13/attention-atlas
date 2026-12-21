@@ -103,11 +103,11 @@ button:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid var
   <h1>运行中的全部 Skills</h1>
   <p class="lede">这套系统现在跑着 29 份文件：三条线各一份任务说明，22 个 Skill，一份共用的来源分级，观察卡写法和润色提示词各一份，一份夜里深挖观察用的任务说明。另有 1 个 Skill 准备新增。下面逐个写明它做什么、对照你最新的要求差在哪、准备怎么改。每一份都能展开全文。</p>
   <div class="counts" id="counts"></div>
-  <p class="small">现行版已经和你 Mac 上正在跑的文件逐个核对过校验值，29 份全部一致。研究 agent 的 Skills 最后一次改动在 12-17，信息探索在 12-19，资料库在 12-18 到 12-19，深挖观察的任务说明在 12-20。要改的 15 份和新增的 1 份已经在 12-21 14:41 写进 Mac 上的运行文件，旧版备份在「文稿」下的 skills-backup-20261221-1440。</p>
+  <p class="small">现行版已经和你 Mac 上正在跑的文件逐个核对过校验值，29 份全部一致。研究 agent 的 Skills 最后一次改动在 12-17，信息探索在 12-19，资料库在 12-18 到 12-19，深挖观察的任务说明在 12-20。第一轮改动（15 份加新增 1 份）已经在 12-21 14:41 写进 Mac 上的运行文件，旧版备份在「文稿」下的 skills-backup-20261221-1440。第二轮是你 15:06 的要求：观察和信号凝练成一个，只按优先级高、中、低分，每次运行写一段摘要，不再单列「复测走到哪一步」。这一轮涉及 10 份，标着「第二轮待写入」，等 Astra 正在跑的那一轮结束后再写，免得它前后读到两套规则。</p>
 </header>
 
 <section class="verdict" aria-labelledby="v">
-  <h2 id="v">旧版 Skills 写不出你要的信号页，所以改了 15 份、新增 1 个</h2>
+  <h2 id="v">旧版 Skills 写不出你要的信号页，所以改了 16 份、新增 1 个</h2>
   <p>现行的 Skills 把功夫花在「这句话能不能说」上：追原件、数独立来源、核口径，这部分很扎实，保留。缺的是把话说深的那一半，有五处。</p>
   <ul>
     <li><strong>没有一步专门挖一手材料。</strong>你说信号要从最懂的人当中发现，但找题和核验的入口几乎全是公开文件。新增「挖材料」，并让找题和全圈定位都先查研究员资料库。</li>
@@ -162,6 +162,7 @@ function card(s, i) {
   const el = $('article', 'skill'); el.id = 's' + i;
   const head = $('div', 'head');
   head.append($('h3', '', s.name), $('span', 'sid', s.id), $('span', 'pill ' + CLS[s.status], s.status));
+  if (s.pending) head.append($('span', 'pill new', '第二轮待写入'));
   el.append(head, $('p', '', s.what));
   const kv = $('dl', 'kv');
   const row = (k, v) => { if (v) kv.append($('dt', '', k), $('dd', '', v)); };
