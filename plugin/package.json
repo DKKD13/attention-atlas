@@ -9,7 +9,7 @@
     "./client": "./lib/client.js",
     "./package.json": "./package.json"
   },
-  "files": ["lib", "ui", "dev", "cordis.patch.yml", "README.md"],
+  "files": ["lib", "ui", "dev", "skills", "cordis.patch.yml", "README.md"],
   "engines": { "dsh": ">=0.2.0 <0.3.0" },
   "dsh": {
     "bundle": { "patch": "./cordis.patch.yml" },

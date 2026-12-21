@@ -45,3 +45,14 @@ test('content types and the overlay link in index.html', async () => {
   assert.equal(serveApp({ webDir: web, rel: '../x', version: 1 }).status, 404)
   assert.ok((await serveApp({ webDir: web, rel: 'data/runs.js', version: 1 }).text()).startsWith('window.ATLAS_RUNS'))
 })
+
+test('说明 page files under help/ are routable and served as text', () => {
+  for (const rel of ['help/body.md', 'help/orig/agent-lead-run.md', 'help/orig/card-v2-diagnosis.md', 'help/orig/explore-explore-round.md'])
+    assert.equal(routable(rel), true, rel)
+  assert.equal(contentType('help/body.md'), 'text/plain; charset=utf-8')
+  const web = fixtureWeb()
+  mkdirSync(join(web, 'help', 'orig'), { recursive: true })
+  writeFileSync(join(web, 'help', 'orig', 'agent-goal.md'), '# x')
+  assert.ok(scan(web).files.includes('help/orig/agent-goal.md'))
+  assert.ok(resolveInside(web, 'help/orig/agent-goal.md'))
+})
