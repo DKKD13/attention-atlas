@@ -1,0 +1,223 @@
+{
+ "id": "nemotron-routing-thresholds",
+ "eyebrow": "模型部署 · 客服分流",
+ "slug": "nemotron-routing-thresholds",
+ "title": "Nemotron 换版后，千张合成工单中有 77 张答案不变却改道",
+ "lede": "英伟达的 Nemotron 3.5 Decision 8B 给工单分类，三问中有一问得分低于九成，就转给大模型。Michał Woliński 在同一台电脑上逐单测试，换成压缩版后，每千单要转的从 160 单增到 176 单。把公开记录逐单配对，发现 42 单新增转出、35 单转回本地，两组的三个答案都没变。森茂洋另测出，同一版本混入其他请求也会改道。要估算客服工时，还得看哪些单由人接手。",
+ "tiers": [
+  {
+   "label": "1,000 单里有 86 单换了处理方，净增转交 16 单",
+   "basis": "按原实验的九成线重算，51 单改为转出，35 单改为留下。86 单中有 77 单三项答案全同，且都符合出题人的标签。",
+   "status": "已核实"
+  },
+  {
+   "label": "首选不变，分数也能跨过九成线",
+   "basis": "Woliński 的客服工单和 pratikgx 在 Mac 上跑的数学题都出现过。两组用的压缩版不同，只有第一组能算出千单里的改道数。",
+   "status": "两方独立"
+  },
+  {
+   "label": "压缩版沿用原版的 84% 门槛，后半批有 4 单与标签不符却留在本地",
+   "basis": "后 500 单里，原版留下的 453 单都符合标签，压缩版留下的 439 单中有 4 单把改邮箱归为技术问题。单独为压缩版选九成线后，留下的 417 单都符合标签。",
+   "status": "已核实"
+  },
+  {
+   "label": "客服排班要按新增和省下的复核时间重算",
+   "basis": "这一条是推断。原实验只模拟转给大模型，没测人工复核、返工和结案时间。",
+   "status": "推断"
+  }
+ ],
+ "as_of": "2026-12-20",
+ "signal_date": "",
+ "window": "至 2027-01-20",
+ "author": "gpt-6.3-astra",
+ "reviewer": "gpt-6.3-astra（独立会话）",
+ "timeline": [
+  {
+   "date": "2026-12-01",
+   "label": "英伟达在大会上预告 Nemotron 3.5 Decision",
+   "url": "https://blogs.nvidia.com/blog/gtc-washington-dc-kari-briski-open-models/",
+   "kind": "start"
+  },
+  {
+   "date": "2026-12-15",
+   "label": "英伟达发布模型，提出把低分请求交给大模型或人",
+   "url": "https://developer.nvidia.com/blog/?p=126405",
+   "kind": "ev"
+  },
+  {
+   "date": "2026-12-15",
+   "label": "MrKingLollipop 公布两种苹果电脑转换版",
+   "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16/discussions/1",
+   "kind": "voice"
+  },
+  {
+   "date": "2026-12-16",
+   "label": "pratikgx 按世界时上传 Mac 逐题结果，测试在当地 15 日完成",
+   "url": "https://huggingface.co/api/datasets/pratikgx/nemotron-3.5-decision-8b-m5-pro-mac-mini-bench/commits/main",
+   "kind": "ev"
+  },
+  {
+   "date": "2026-12-16",
+   "label": "JP Caparas 发表 88 题的选项顺序测试",
+   "url": "https://news.sulat.com/2026/12/16/nemotron-3-5-decision/",
+   "kind": "ev"
+  },
+  {
+   "date": "2026-12-16",
+   "label": "Developers Codex 用假设算例解释同答也会转人",
+   "url": "https://developerscodex.com/nemotron-3-5-decision/",
+   "kind": "voice"
+  },
+  {
+   "date": "2026-12-17",
+   "label": "Woliński 公开千单实测和两版逐单输出",
+   "url": "https://wolinski.com/blog/nemotron-decision-model-dgx-spark.html",
+   "kind": "ev"
+  },
+  {
+   "date": "2026-12-17",
+   "label": "森茂洋公布 16 日的压缩版实验，同一题混入其他请求后改变去向",
+   "url": "https://dev.classmethod.jp/articles/nemotron-3-5-decision-8b-dgx-spark/",
+   "kind": "ev"
+  }
+ ],
+ "key_numbers": [
+  {
+   "big": "77 / 1,000",
+   "text": "三项答案相同、去向改变的合成工单"
+  },
+  {
+   "big": "51 出 · 35 回",
+   "text": "全部千单中两个方向的改道数"
+  },
+  {
+   "big": "160 → 176",
+   "text": "九成线下每千单模拟转给大模型的数量"
+  },
+  {
+   "big": "75 / 1,000",
+   "text": "同一压缩版从逐单改为同时处理 32 单，答案相同却改道"
+  }
+ ],
+ "charts": {
+  "routing_changes": {
+   "type": "bar",
+   "note": "每千张合成工单，原版换成压缩版，九成门槛，单位为单。",
+   "rows": [
+    {
+     "name": "答案相同，改为转出",
+     "v": 42,
+     "highlight": true
+    },
+    {
+     "name": "答案相同，改为留下",
+     "v": 35,
+     "highlight": true
+    },
+    {
+     "name": "答案改变，改为转出",
+     "v": 9,
+     "highlight": false
+    }
+   ]
+  }
+ },
+ "files": {
+  "report_md": "report.md",
+  "sources_md": "sources.md",
+  "trajectory_html": "r/trajectory.html"
+ },
+ "alert": null,
+ "neon": true,
+ "principle": {
+  "one_line": "每问只要排第一就能当选，整单留在本地却要三问得分都达到门槛。",
+  "breaks_where": "只要还有一问低于门槛，另一问跨线也未必改变整单去向。",
+  "ceiling": "真实工时取决于两个方向各有多少单交给人、每单花多久。"
+ },
+ "voices": [
+  {
+   "date": "2026-12-15",
+   "who": "MrKingLollipop",
+   "role": "Mac 移植程序作者",
+   "did": "MrKingLollipop 为苹果电脑发布两种转换版和读取程序。4 位版说明列出一组对照。",
+   "quote": "0.9977 vs 0.9975 BF16 on sanity check",
+   "quote_zh": "基本检查中，4 位版为 0.9977，16 位版为 0.9975。",
+   "means": "这两个数离九成线都很远。仅凭这道题，没法估计原本就贴着门槛的请求会怎样。（推断）",
+   "related_to": [],
+   "url": "https://huggingface.co/MrKingLollipop/NVIDIA-Nemotron-3.5-Decision-8B-MLX-4bit/raw/main/README.md"
+  },
+  {
+   "date": "2026-12-16",
+   "who": "pratikgx",
+   "role": "自制 Mac 转换版和测试题的开发者",
+   "did": "pratikgx 在 Mac 上自行转换模型，当地 15 日测完，按世界时 16 日上传。数学题要求证明根号二为无理数并推广到任意素数。大模型选项在16 位版得 77.48%，在4 位版得 96.30%。",
+   "quote": "No community quants.",
+   "quote_zh": "没有使用社区提供的压缩版。",
+   "means": "四组输出在 36 题上的首选逐题一致。若另加一条低于九成转人工的规则，这道题才会从人工改交大模型。实验没有实际转人。（推断）",
+   "related_to": [],
+   "url": "https://huggingface.co/datasets/pratikgx/nemotron-3.5-decision-8b-m5-pro-mac-mini-bench/raw/main/README.md"
+  },
+  {
+   "date": "2026-12-16",
+   "who": "JP Caparas",
+   "role": "Sulat 测试作者",
+   "did": "Sulat 的 JP Caparas 把 88 道题各换三种选项顺序，原版在 264 次作答里答对 221 次。",
+   "quote": "On mine, 22 of its 43 wrong reads came back at 90% or higher, and 23 of the right ones came back under it.",
+   "quote_zh": "我的测试里，43 次错答有 22 次达到九成，答对的也有 23 次不到九成。",
+   "means": "他只测了 Nemotron 原版。换一批题，九成线就未必能拦住所有错答。（推断）",
+   "related_to": [],
+   "url": "https://news.sulat.com/2026/12/16/nemotron-3-5-decision/"
+  },
+  {
+   "date": "2026-12-17",
+   "who": "Michał Woliński",
+   "role": "在 DGX Spark 上跑两个官方版本的开发者",
+   "did": "独立开发者 Michał Woliński 在一台 DGX Spark 上测试两个官方版本，公开题目、答案和重跑记录。用九成线，原版留下 840/1,000 单，压缩版留下 824/1,000 单，两组留下的单都符合他给的标签。实测文章",
+   "quote": "I picked 0.9 after looking at the whole set",
+   "quote_zh": "我看完整套题才选了 0.9。",
+   "means": "他看过错例后又写了另外 60 单。统一用九成线，原版转出 13 单，压缩版转出 12 单。换版后少转的那一单是退款请求，方向与千单样本相反。（推算）",
+   "related_to": [],
+   "url": "https://wolinski.com/blog/nemotron-decision-model-dgx-spark.html"
+  },
+  {
+   "date": "2026-12-17",
+   "who": "vinnj",
+   "role": "OROCHI 移植开发者",
+   "did": "OROCHI 的移植开发者 vinnj 用另一套显卡程序比对 11 个判断。逐问记录里有 7 份输入各问一次，还有 1 份连问四次。其中紧急一问从 94.97% 升到 97.20%，是否需要人工值班却从 70.58% 降到 68.86%。",
+   "quote": "Decision Agreement: 11/11 (100.0%) exact match vs. PyTorch BF16",
+   "quote_zh": "和 PyTorch 运行的原版相比，11 个判断的首选全部相同。",
+   "means": "假设每问都要达到 95%，四问那份请求两次都得转交。按这条规则，8 份输入中没有一份改道。（推算）",
+   "related_to": [],
+   "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16/discussions/4"
+  },
+  {
+   "date": "2026-12-17",
+   "who": "森茂洋",
+   "role": "Classmethod 工程师",
+   "did": "Classmethod 工程师森茂洋在 16 日测了压缩版，次日公布重复发送的结果。只有小模型得分达到九成才交给它，否则交给大模型。同一题混入其他请求后，30 次首选全是小模型，按规则分给它的只有 5 次。",
+   "quote": "単発では 0.8872 で strong だった 1 件が、混在では 30 回中 5 回 0.9149 になり、weak に流れています。",
+   "quote_zh": "单独发送时，这一题得 0.8872，交给大模型。混合发送时，30 次里有 5 次得 0.9149，交给了小模型。",
+   "means": "他又启用让计算结果不随请求组合改变的设置，重复测量时分数不再波动。不过计算方法也变了，所选 16 次试验中有 2 次按九成线得出的去向与默认设置不同。",
+   "related_to": [],
+   "url": "https://dev.classmethod.jp/articles/nemotron-3-5-decision-8b-dgx-spark/"
+  }
+ ],
+ "trail": {
+  "first_seen": "2026-12-01",
+  "via": "从英伟达预告及 Mac 和显卡移植讨论，沿数学题的分数找到库外千单记录。",
+  "outside": "12 月 16 日已有报道建议双向计数，17 日实测给出两版总数。未找到市场普遍错估人力的证据。"
+ },
+ "watch": [
+  {
+   "date": "2027-01-20",
+   "right_if": "两家独立客服团队各自用同批真实请求，固定原门槛、读法、措辞与并发量，以全部工单为分母，跨版同答改道率减去两版中较高的同版重跑率，差值的 95% 置信区间均高于零。",
+   "wrong_if": "两家差值区间上限均不高于零，撤回对真实分流的外推。结果不一致、跨零或缺记录则未定。"
+  },
+  {
+   "date": "2027-01-20",
+   "right_if": "两家每千单新增减省下的人工实付分钟数计入返工后，95% 置信区间均高于零。",
+   "wrong_if": "两家区间上限都不高于零，撤回复核用时增加的判断。结果不一致、跨零或缺记录则未定。"
+  }
+ ],
+ "priority": "低"
+}
