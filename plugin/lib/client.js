@@ -22,8 +22,9 @@ window.__ModuleLoader__.load({
 		const ACTION_URL = "/api/atlas/action";
 		const APP_URL = "/api/atlas/app/index.html";
 		const PANEL_CSS_URL = "/api/atlas/ui/panel.css";
-		const zh = { panel: "Atlas", tab: "Atlas", guide: "Atlas 研究面板", guideDesc: "信号、技术方向、资料库，边聊边看" };
-		const en = { panel: "Atlas", tab: "Atlas", guide: "Atlas research panel", guideDesc: "Signals, directions and sources beside the chat" };
+		const ASK_ID = "atlas-ask";
+		const zh = { panel: "Atlas", ask: "问 Atlas", tab: "Atlas", guide: "Atlas 研究面板", guideDesc: "信号、技术方向、资料库，边聊边看", opening: "正在打开 Atlas 对话…" };
+		const en = { panel: "Atlas", ask: "Ask Atlas", tab: "Atlas", guide: "Atlas research panel", guideDesc: "Signals, directions and sources beside the chat", opening: "Opening the Atlas conversation…" };
 
 		// ------------------------------------------------------------------ shared store
 		const store = {
@@ -55,8 +56,8 @@ window.__ModuleLoader__.load({
 			const hash = address ? "#" + String(address).replace(/^#/, "") : "";
 			// in a frame the page asks nothing of its own accord; with a library address configured it reads the whole
 			// store on this machine instead of the rows the agent read (the host checked that it is a loopback address)
-			const lib = store.snap && store.snap.libraryHub;
-			return APP_URL + "?embed=1&v=" + version + (lib ? "&hub=" + encodeURIComponent(lib) : "") + hash;
+			const lib = store.snap && (store.snap.libraryPath || store.snap.libraryHub);
+			return APP_URL + "?embed=1&agent=dsh&v=" + version + (lib ? "&hub=" + encodeURIComponent(lib) : "") + hash;
 		}
 		function lastAddress() {
 			const v = store.snap.view;
@@ -98,10 +99,94 @@ window.__ModuleLoader__.load({
 				for (const f of store.frames) if (sendTo(f, cmd)) n++;
 				post({ op: "ack", id: cmd.id, panels: n });
 			} else if (cmd.kind === "layout") {
-				if (ui) { if (cmd.layout === "full") ui.openFull(); else ui.openSide(); }
+				if (ui) {
+					if (cmd.layout === "full") ui.openFull();
+					else if (cmd.layout === "wide") { ui.openSide(); setTimeout(() => chatFold.set(true), 300); }
+					else { ui.openSide(); chatFold.set(false); }
+				}
 				setTimeout(() => post({ op: "ack", id: cmd.id, panels: Math.max(1, store.frames.size) }), 800);
 			}
 		}
+
+		// a change the page fetches by itself (notes, thinking cards, marks): no reload, the reader keeps their place
+		function tellFrames(msg) {
+			for (const f of store.frames) { try { f.el.contentWindow.postMessage(msg, window.location.origin); } catch (e) { /* ignore */ } }
+		}
+
+		// ------------------------------------------------------------------ 收起对话 / 展开对话
+		// DSH's right pane has two presentations: beside the conversation ("push") and covering it ("fullscreen", the same
+		// switch as the pane's own button and ⌥⌘↵). Collapsing the chat is the fullscreen presentation with Atlas in front;
+		// the choice is remembered in this browser and put back when Atlas is opened again. DSH itself is not changed.
+		const FOLD_KEY = "dsh-atlas-chat-folded";
+		const chatFold = {
+			right: null,
+			remembered() { try { return localStorage.getItem(FOLD_KEY) === "1"; } catch (e) { return false; } },
+			remember(on) { try { localStorage.setItem(FOLD_KEY, on ? "1" : "0"); } catch (e) { /* private mode */ } },
+			// below 768px DSH already covers the conversation by itself, so there is nothing to fold
+			available() {
+				const r = this.right;
+				try { return !!(r && typeof r.toggleFullscreen === "function" && typeof r.commandTarget === "function" && !(r.host && typeof r.host.autoFullscreen === "function" && r.host.autoFullscreen())); } catch (e) { return false; }
+			},
+			folded() {
+				const r = this.right;
+				try { if (!r || !r.isExpanded()) return false; const surface = r.mountedSurface && r.mountedSurface(); return !!(surface && surface.layout && surface.layout.mode === "fullscreen"); } catch (e) { return false; }
+			},
+			set(on, keep) {
+				if (!keep) this.remember(on);
+				if (!this.available() || this.folded() === on) { store.emit(); return this.folded() === on; }
+				try {
+					const r = this.right;
+					if (on && !r.isExpanded()) r.toggleExpanded();
+					const target = r.commandTarget(null);
+					if (target) r.toggleFullscreen(target);
+				} catch (e) { console.warn("dsh-atlas: fold chat", e); }
+				store.emit();
+				return this.folded() === on;
+			},
+		};
+
+		// ------------------------------------------------------------------ 右栏宽度 35% / 50% / 65%
+		// DSH gives plugins no way to set the right pane's width and no CSS variable for it. Its frame draws a drag handle
+		// on the pane's left edge ([data-side="rightbar"], 300 px to 70 % of the window) and keeps the dragged width while
+		// DSH is open. A preset moves that same handle by the distance to the preset, the way a drag does: a press and a
+		// release on the handle. The handle asks to capture the pointer, which a scripted press cannot have, so capture
+		// is a no-op on that element for the two events. Where there is no handle (chat folded away, narrow window, a DSH
+		// without it) the switch is not shown. The choice is remembered in this browser and put back when Atlas opens.
+		const WIDTH_KEY = "dsh-atlas-pane-width";
+		const WIDTHS = [["35", 0.35], ["50", 0.5], ["65", 0.65]];
+		const paneWidth = {
+			remembered() { try { const v = localStorage.getItem(WIDTH_KEY); return WIDTHS.some((w) => w[0] === v) ? v : null; } catch (e) { return null; } },
+			remember(key) { try { localStorage.setItem(WIDTH_KEY, key); } catch (e) { /* private mode */ } },
+			handle() { try { return document.querySelector('[data-side="rightbar"]'); } catch (e) { return null; } },
+			// the pane's width now and the frame's: the handle sits at frame width minus pane width
+			measure() {
+				const hd = this.handle(), fr = hd && hd.parentElement;
+				if (!hd || !fr) return null;
+				const W = fr.getBoundingClientRect().width, left = parseFloat(hd.style.left);
+				return W > 0 && Number.isFinite(left) ? { hd, W, now: W - left } : null;
+			},
+			available() { return !chatFold.folded() && !!this.measure(); },
+			// which preset the pane is at now (within 3 % of the window), or null after a hand drag
+			current() { const m = this.measure(); if (!m) return null; const hit = WIDTHS.find((w) => Math.abs(m.now / m.W - w[1]) < 0.03); return hit ? hit[0] : null; },
+			set(key, keep) {
+				const w = WIDTHS.find((x) => x[0] === key);
+				if (!w) return false;
+				if (!keep) this.remember(key);
+				const m = this.measure();
+				if (!m) { store.emit(); return false; }
+				const target = Math.max(300, Math.min(m.W * 0.7, Math.round(m.W * w[1]))), dx = Math.round(m.now - target);
+				if (Math.abs(dx) >= 2) {
+					const hd = m.hd, r = hd.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + Math.min(40, r.height / 2);
+					const ev = (type, cx) => new PointerEvent(type, { bubbles: true, cancelable: true, composed: true, pointerId: 1, pointerType: "mouse", isPrimary: true, button: 0, buttons: type === "pointerdown" ? 1 : 0, clientX: cx, clientY: y });
+					hd.setPointerCapture = () => {}; hd.releasePointerCapture = () => {}; hd.hasPointerCapture = () => false;
+					try { hd.dispatchEvent(ev("pointerdown", x)); hd.dispatchEvent(ev("pointerup", x + dx)); }
+					catch (e) { console.warn("dsh-atlas: pane width", e); }
+					finally { delete hd.setPointerCapture; delete hd.releasePointerCapture; delete hd.hasPointerCapture; }
+				}
+				store.emit();
+				return true;
+			},
+		};
 
 		function reloadFrames(version) {
 			for (const f of store.frames) {
@@ -130,6 +215,7 @@ window.__ModuleLoader__.load({
 					} else {
 						for (const c of s.commands) if (c.id > cmdSeen) applyCommand(c);
 						if (s.version !== prev.version) reloadFrames(s.version);
+						else if (s.notesRev !== prev.notesRev) tellFrames({ type: "atlas.notes" });
 					}
 					cmdSeen = Math.max(cmdSeen, s.lastCommand || 0);
 					ensurePanelCss(s.version);
@@ -177,6 +263,13 @@ window.__ModuleLoader__.load({
 					if (mine.length) blocks = [...new Set([...(blocks || []), ...mine])];
 					post({ op: "view", panel: frame.panel, state: Object.assign({}, st, { hash: frameHash(frame), blocks }) });
 				}, 300);
+			} else if (d.type === "atlas.ask" && typeof d.text === "string" && d.text.trim()) {
+				// the question box on the page: the person pressed send there, so it is sent, into the conversation
+				// beside the page; if this DSH cannot send for a plugin it lands as a draft instead
+				const text = d.text.trim().slice(0, 4000);
+				Promise.resolve().then(() => (chat.send ? chat.send(frame.sessionId, text) : Promise.reject(new Error("no send"))))
+					.catch(() => (cite ? cite(text, frame.sessionId).then(() => say("已放进对话输入框，回车发送")) : Promise.reject(new Error("这个 DSH 没有对话输入接口"))))
+					.catch((err) => say("没能发到对话：" + (err && err.message ? err.message : err), true));
 			} else if (d.type === "atlas.cite" && typeof d.text === "string" && cite) {
 				cite(d.text, frame.sessionId).then(
 					(status) => (status === "blocked" ? say("对话正在发送，引用没有放进输入框", true) : say("已放进对话输入框，改好后再发")),
@@ -323,6 +416,35 @@ window.__ModuleLoader__.load({
 				body);
 		}
 
+		// the panel's top strip: one switch that folds the conversation away and brings it back; while folded, a slim
+		// edge on the left brings it back too
+		function FoldBar() {
+			useStore();
+			const [, tick] = useState(0);
+			// the pane's own button can change the presentation too: look again now and then
+			useEffect(() => { const t = setInterval(() => tick((n) => n + 1), 1000); return () => clearInterval(t); }, []);
+			const restored = useRef(false);
+			useEffect(() => {
+				if (restored.current) return;
+				const want = paneWidth.remembered();
+				if (!want) { restored.current = true; return; }
+				if (paneWidth.available()) { restored.current = true; if (paneWidth.current() !== want) paneWidth.set(want, true); }
+			});
+			if (!chatFold.available()) return null;
+			const folded = chatFold.folded();
+			const widthOn = !folded && paneWidth.available(), at = widthOn ? paneWidth.current() : null;
+			return h(React.Fragment, null,
+				h("div", { className: "atlas-bar", "data-block": "panel.bar" },
+					widthOn ? h("div", { className: "atlas-bar-seg", role: "group", "aria-label": "Atlas 占窗口的宽度" },
+						h("span", { className: "atlas-bar-k", "aria-hidden": true }, "宽度"),
+						WIDTHS.map(([key]) => h("button", { key, type: "button", className: "atlas-bar-btn", "aria-pressed": at === key, title: "Atlas 占窗口约 " + key + "%", onClick: () => { paneWidth.set(key); tick((n) => n + 1); } }, key + "%"))) : null,
+					h("button", { type: "button", className: "atlas-bar-btn", "aria-pressed": folded, title: folded ? "把对话放回左边" : "收起左边的对话，Atlas 占满", onClick: () => chatFold.set(!folded) },
+						h("svg", { width: 14, height: 14, viewBox: "0 0 14 14", fill: "none", stroke: "currentColor", strokeWidth: 1.4, strokeLinecap: "round", strokeLinejoin: "round", "aria-hidden": true },
+							h("rect", { x: 1.5, y: 2, width: 11, height: 10, rx: 1.5 }), h("path", { d: "M5.5 2v10" }), h("path", { d: folded ? "M8 5.5L9.5 7 8 8.5" : "M9.5 5.5L8 7l1.5 1.5" })),
+						h("span", null, folded ? "展开对话" : "收起对话"))),
+				folded ? h("button", { type: "button", className: "atlas-edge", "aria-label": "展开对话", title: "展开对话", onClick: () => chatFold.set(false) }, h("span", null, "对话")) : null);
+		}
+
 		function AtlasFrame(props) {
 			const ref = useRef(null);
 			const [src] = useState(() => {
@@ -335,13 +457,13 @@ window.__ModuleLoader__.load({
 				const p = store.pending;
 				const onLoad = () => {
 					// the page reads its own hash on load; a filter or a note still has to be sent
-					if (store.pending && store.pending === p) { setTimeout(() => { sendTo(f, p); post({ op: "ack", id: p.id, panels: 1 }); }, 400); store.pending = null; }
+					if (store.pending && store.pending === p) { setTimeout(() => { sendTo(f, p); if (p.id) post({ op: "ack", id: p.id, panels: 1 }); }, 400); store.pending = null; }
 				};
 				f.el.addEventListener("load", onLoad, { once: true });
 				// the panel can mount before the host's first answer; if the library address arrives after it, load the
 				// frame once more, so the page reads the whole store on this machine instead of the rows the agent read
 				const catchUp = store.subscribe(() => {
-					if (!store.snap.libraryHub || !f.el || f.el.src.indexOf("hub=") >= 0) return;
+					if (!(store.snap.libraryPath || store.snap.libraryHub) || !f.el || f.el.src.indexOf("hub=") >= 0) return;
 					try { f.el.src = srcFor(frameHash(f).replace(/^#/, "") || lastAddress(), store.snap.version || 0); } catch (e) { /* ignore */ }
 				});
 				return () => { catchUp(); store.frames.delete(f); f.el.removeEventListener("load", onLoad); };
@@ -350,6 +472,7 @@ window.__ModuleLoader__.load({
 			const runsBtn = useRef(null);
 			const sheetId = "atlas-runs-" + props.panel;
 			return h("div", { className: "atlas-wrap", "data-atlas-panel": props.panel },
+				props.panel === "side" ? h(FoldBar) : null,
 				h(Strip),
 				h("button", { type: "button", className: "atlas-runs-btn", ref: runsBtn, onClick: () => setSheet(!sheet), "aria-expanded": sheet, "aria-haspopup": "dialog", "aria-controls": sheetId }, "运行"),
 				sheet ? h(RunSheet, { id: sheetId, back: runsBtn, onClose: () => setSheet(false) }) : null,
@@ -364,7 +487,15 @@ window.__ModuleLoader__.load({
 				}));
 		}
 
-		function AtlasPage() { return h(AtlasFrame, { panel: "full" }); }
+		// The one Atlas entry. It has no page of its own: it opens the Atlas conversation (a real DSH session) in the
+		// main area and puts the Atlas page in the pane on the right, the way a browser tab sits beside a chat.
+		// Only a DSH without conversations (or a failed open) falls back to the page filling the main area.
+		function AtlasPage() {
+			const [mode, setMode] = useState("opening");
+			useEffect(() => { askAtlas("").then(() => setMode("opened"), (e) => { console.warn("dsh-atlas: open chat", e); setMode("full"); }); }, []);
+			if (mode === "full") return h(AtlasFrame, { panel: "full" });
+			return h("div", { className: "atlas-wrap", style: { padding: 24 } }, chat.t ? chat.t("opening") : "");
+		}
 		function AtlasTab(props) { return h(AtlasFrame, { panel: "side", sessionId: props.sessionId }); }
 
 		function AtlasIcon({ size }) {
@@ -374,17 +505,149 @@ window.__ModuleLoader__.load({
 				h("path", { d: "M3.5 12h17M12 3.5c2.4 2.3 3.6 5.1 3.6 8.5s-1.2 6.2-3.6 8.5M12 3.5C9.6 5.8 8.4 8.6 8.4 12s1.2 6.2 3.6 8.5" }));
 		}
 
+		// ------------------------------------------------------------------ the Atlas conversation
+		// Like DSH Projects: the server finds or creates one real DSH session for Atlas, the client opens it in the
+		// main area (DSH's own conversation UI, on phones too) and puts the Atlas tab beside it.
+		const chat = { open: null, reveal: null, draft: null, send: null, t: null, sessionId: null };
+		async function askAtlas(text) {
+			if (!chat.open) throw new Error("DSH 无会话界面");
+			const r = await fetch(ACTION_URL, { method: "POST", credentials: "same-origin", headers: { "content-type": "application/json" }, body: JSON.stringify({ op: "openChat" }) }).then((x) => x.json());
+			if (!r || !r.ok) throw new Error((r && (r.detail || r.error)) || "没有拿到 Atlas 对话");
+			chat.sessionId = r.sessionId;
+			chat.open(r.sessionId);
+			if (chat.reveal) chat.reveal(r.sessionId);
+			if (text && chat.draft) return chat.draft(r.sessionId, text);
+			return "opened";
+		}
+
+		// ------------------------------------------------------------------ Atlas inside the conversation itself
+		// Three places DSH already has, so Atlas does not grow a chat of its own: a card for what the library tools
+		// found, the @ menu, and a row of starter questions above the input. Each opens the Atlas tab on the right.
+		const MENTION_URL = "/api/atlas/mention";
+		// a click in the conversation, not a command from the agent: same path to the page, no acknowledgement owed
+		function openAddress(address) {
+			const cmd = { kind: "open", address: String(address || "overview").replace(/^#/, "") };
+			if (ui) ui.openSide();
+			if (store.frames.size === 0) { store.pending = cmd; return; }
+			for (const f of store.frames) sendTo(f, cmd);
+		}
+		const refAddress = (ref) => {
+			const r = String(ref || "");
+			if (r.startsWith("lib:")) return "v=library&pin=" + encodeURIComponent(r.slice(4));
+			return /^(signal|topic)-[\w.:-]+$/.test(r) ? r : null;
+		};
+		const day = (iso) => String(iso || "").slice(0, 10);
+		const clip = (text, n) => { const x = String(text || "").replace(/\s+/g, " ").trim(); return x.length > n ? x.slice(0, n - 1) + "…" : x; };
+		const KIND = { post: "帖子", reply: "回复", quote: "引用帖", repost: "转发", article: "文章", paper: "论文", release: "发版", video: "视频", podcast: "播客" };
+		const TOOL_WORD = { library_search: "检索资料库", library_list: "列出资料", library_read: "读原文" };
+		function toolArgs(props) {
+			const b = props.block || {};
+			const raw = "kind" in b ? (b.call && b.call.argsRaw) : b.argsRaw;
+			try { return typeof raw === "string" && raw ? JSON.parse(raw) : (raw && typeof raw === "object" ? raw : {}); } catch (e) { return {}; }
+		}
+		function toolResult(props) {
+			const b = props.block || {};
+			if (!("kind" in b) && props.phase !== "result") return null;
+			const text = (b.content || []).filter((c) => c && c.type === "text").map((c) => c.text).join("");
+			let data = null;
+			try { data = JSON.parse(text); } catch (e) { /* truncated or a sentence: shown as text */ }
+			return { text, data, isError: !!b.isError };
+		}
+		// what library_search / library_list / library_read found, written the way the library writes a row
+		function LibraryToolView(props) {
+			const args = toolArgs(props), res = toolResult(props), name = props.toolName || "";
+			const asked = [args.q ? "「" + args.q + "」" : "", args.person, args.channel, args.uid].filter(Boolean).join(" · ");
+			const head = h("div", { className: "atlas-tc-head" }, h(AtlasIcon, { size: 14 }), h("b", null, TOOL_WORD[name] || name), asked ? h("span", null, asked) : null,
+				res && res.data && typeof res.data.total === "number" ? h("span", { className: "atlas-tc-n" }, "共 " + res.data.total + " 条") : null);
+			if (!res) return h("div", { className: "atlas-tc", "data-state": "running" }, head);
+			const items = res.data ? (Array.isArray(res.data.items) ? res.data.items : res.data.uid ? [res.data] : null) : null;
+			if (!items) return h("div", { className: "atlas-tc", "data-state": res.isError ? "error" : "text" }, head, h("p", { className: "atlas-tc-text" }, clip(res.text, 600)));
+			const more = typeof res.data.total === "number" ? res.data.total - items.length : 0;
+			const listAddress = "v=library" + (args.q ? "&q=" + encodeURIComponent(args.q) : "") + (args.person ? "&person=" + encodeURIComponent(args.person) : "") + (args.channel ? "&channel=" + encodeURIComponent(args.channel) : "");
+			return h("div", { className: "atlas-tc", "data-state": "result" }, head,
+				h("ul", { className: "atlas-tc-list" }, items.slice(0, 8).map((it) => h("li", { key: it.uid },
+					h("button", { type: "button", className: "atlas-tc-row", onClick: () => openAddress("v=library&pin=" + encodeURIComponent(it.uid)), title: "在右侧 Atlas 打开这条" },
+						h("span", { className: "atlas-tc-k" }, [KIND[it.kind] || it.kind || "", day(it.published_at)].filter(Boolean).join(" · ")),
+						h("span", { className: "atlas-tc-t" }, clip(it.title || it.text, 96)),
+						h("span", { className: "atlas-tc-w" }, [it.person_name || it.source_name, it.channel, it.role].filter(Boolean).join(" · ")))))),
+				items.length > 8 || more > 0 ? h("button", { type: "button", className: "atlas-tc-more", onClick: () => openAddress(listAddress) }, "在 Atlas 里看全部" + (res.data.total ? " " + res.data.total + " 条" : "") + " ›") : null);
+		}
+
+		// atlas_open in the conversation: what the agent opened on the right, as a line with a button that opens it again,
+		// so a reply that says 「已打开观察 47」 can be followed back to the page after the person has moved elsewhere
+		function openAddressOf(args) {
+			if (args.address) return String(args.address).replace(/^#/, "");
+			if (!args.view) return null;
+			let f = {};
+			try { f = typeof args.filters === "string" && args.filters ? JSON.parse(args.filters) : (args.filters && typeof args.filters === "object" ? args.filters : {}); } catch (e) { f = {}; }
+			const q = new URLSearchParams({ v: args.view });
+			for (const [k, v] of Object.entries(f || {})) if (v !== null && v !== undefined && v !== "") q.set(k, Array.isArray(v) ? v.join(",") : String(v));
+			return q.toString();
+		}
+		function addressName(a) {
+			const m = String(a || "").match(/^(signal|topic|person|explore)-(.+)$/);
+			if (m) return (m[1] === "signal" ? "观察 " : m[1] === "topic" ? "技术方向 " : m[1] === "explore" ? "独立挖掘报告 " : "研究者 ") + m[2];
+			const v = (String(a || "").match(/(?:^|&)v=([a-z]+)/) || [])[1] || String(a || "").split("-")[0];
+			return { overview: "概览", signals: "观察与信号", topics: "技术方向", library: "资料库", map: "图谱", runs: "运行", explore: "独立挖掘" }[v] || "Atlas";
+		}
+		function OpenToolView(props) {
+			const args = toolArgs(props), res = toolResult(props), address = openAddressOf(args);
+			const head = h("div", { className: "atlas-tc-head" }, h(AtlasIcon, { size: 14 }), h("b", null, "在 Atlas 里打开"), address ? h("span", null, addressName(address)) : null);
+			if (!res) return h("div", { className: "atlas-tc", "data-state": "running" }, head);
+			return h("div", { className: "atlas-tc", "data-state": res.isError ? "error" : "result" }, head,
+				args.note ? h("p", { className: "atlas-tc-text" }, clip(args.note, 300)) : null,
+				address && !res.isError ? h("button", { type: "button", className: "atlas-tc-more", onClick: () => openAddress(address) }, "在右边看" + addressName(address) + " ›") : h("p", { className: "atlas-tc-text" }, clip(res.text, 300)));
+		}
+
+		// starter questions above the input of the Atlas conversation; a click writes the draft, the person sends it
+		// plain words, at most 16 characters each; the long two share the second column of the 2x2 grid
+		const STARTERS = ["今天有什么值得看？", "哪些观察还缺第二个来源？", "两周内谁在讲 KV cache？", "哪些方向圈内在讲、外面还没人讲？"];
+		let startersOff = false;
+		function StarterDock(props) {
+			const [, set] = useState(0);
+			const sid = props.sessionId;
+			if (startersOff || !sid || sid !== chat.sessionId || !chat.draft) return null;
+			// .atlas-starters is the size container (as wide as the input card); .atlas-starters-in lays out one row or 2x2
+			return h("div", { className: "atlas-starters", role: "group", "aria-label": "可以这样问 Atlas" },
+				h("div", { className: "atlas-starters-in" },
+					STARTERS.map((q) => h("button", { key: q, type: "button", className: "atlas-starter", onClick: () => { chat.draft(sid, q).catch((e) => say("没能放进输入框：" + (e && e.message ? e.message : e), true)); } }, q)),
+					h("button", { type: "button", className: "atlas-starter-x", "aria-label": "收起建议问题", title: "收起建议问题", onClick: () => { startersOff = true; set((n) => n + 1); } },
+						h("svg", { width: 16, height: 16, viewBox: "0 0 16 16", fill: "none", stroke: "currentColor", strokeWidth: 1.5, strokeLinecap: "round", "aria-hidden": "true" }, h("path", { d: "M4 4l8 8M12 4l-8 8" })))));
+		}
+
+		// the @ menu: signals, directions and library rows; the chip opens the record on the right, the model reads the record itself
+		const mentionSource = {
+			trigger: "@", name: "atlas", order: 40,
+			async candidates(session, q) {
+				const query = (q && q.query) || "";
+				try {
+					const r = await fetch(MENTION_URL + "?q=" + encodeURIComponent(query), { credentials: "same-origin", cache: "no-store", signal: q && q.signal }).then((x) => x.json());
+					return ((r && r.items) || []).map((it) => ({ name: it.ref, label: it.label, description: it.description, section: "Atlas · " + it.section, value: it }));
+				} catch (e) { return []; }
+			},
+			onPick(pick) {
+				const it = pick && pick.candidate && pick.candidate.value;
+				if (!it || !it.ref) return undefined;
+				return { insert: { source: "atlas", ref: it.ref, label: it.label, appearance: "file", clipboardText: "[Atlas " + it.ref + "] " + it.label } };
+			},
+			openReference(session, o) {
+				const address = refAddress(o && o.ref && (o.ref.ref || o.ref));
+				if (!address) return false;
+				openAddress(address); return true;
+			},
+			codec: {
+				clipboardText: (ref) => "[Atlas " + ((ref && ref.ref) || ref) + "]",
+				async serialize(ref, signal) {
+					const id = (ref && ref.ref) || ref;
+					try { const r = await fetch(MENTION_URL + "?ref=" + encodeURIComponent(id), { credentials: "same-origin", cache: "no-store", signal }).then((x) => x.json()); return (r && r.text) || "[Atlas " + id + "]"; }
+					catch (e) { return "[Atlas " + id + "]"; }
+				},
+			},
+		};
+
 		// ------------------------------------------------------------------ plugin
 		const inject = ["slots", "locale"];
 
-		function currentSessionId(sessions) {
-			const snap = sessions.list.getSnapshot();
-			const all = Object.values(snap.byId || {});
-			const main = all.find((x) => x && x.retainedBy && (x.retainedBy.mainView || 0) > 0 && x.origin !== "subagent");
-			if (main) return main.id;
-			const list = all.filter((x) => x && !x.blank && x.origin !== "subagent").sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
-			return list.length ? list[0].id : null;
-		}
 
 		function apply(ctx) {
 			ctx.effect(() => ctx.locale.register(NS, { zh, en }), "dsh-atlas: dictionaries");
@@ -397,6 +660,7 @@ window.__ModuleLoader__.load({
 			ctx.effect(() => ctx.slots.inject("sidebar.panellist", () => ctx.slots.register({
 				name: "sidebar.panellist", id: PANEL_ID, order: 30, locale: NS, label: () => t("panel"),
 			}, AtlasIcon)), "dsh-atlas: panel entry");
+			chat.t = t;
 
 			const layout = { openSide: () => {}, openFull: () => {} };
 			ui = layout;
@@ -415,6 +679,27 @@ window.__ModuleLoader__.load({
 					name: "sidebar.right.pane.tab", key: TAB_ID, locale: NS,
 					inject: (sessionId) => ({ sessionId }),
 				}, AtlasTab)), "dsh-atlas: right tab body");
+				// after openSession the right pane belongs to that session only once it is on screen: try for ~4.5 s
+				chat.reveal = (sessionId) => {
+					const right = rctx.sidebarRight, mounted = right && right.mounted;
+					let tries = 0;
+					const attempt = () => {
+						tries += 1;
+						try {
+							if (!mounted || mounted.getSnapshot() === sessionId) {
+								right.openTab(TAB_KIND, { revealIfOpened: true });
+								if (chatFold.remembered()) setTimeout(() => chatFold.set(true, true), 200);
+								if (typeof right.isExpanded === "function" && !right.isExpanded()) right.toggleExpanded();
+								return;
+							}
+						} catch (e) { /* not ready yet */ }
+						if (tries < 30) setTimeout(attempt, 150);
+					};
+					attempt();
+				};
+				rctx.effect(() => () => { chat.reveal = null; }, "dsh-atlas: reveal");
+				chatFold.right = rctx.sidebarRight;
+				rctx.effect(() => () => { chatFold.right = null; }, "dsh-atlas: fold chat");
 				layout.openSide = () => {
 					try { rctx.sidebarRight.openTab(TAB_KIND); }
 					catch (e) { console.warn("dsh-atlas: openTab", e); layout.openFull(); }
@@ -422,24 +707,50 @@ window.__ModuleLoader__.load({
 				rctx.effect(() => () => { layout.openSide = () => layout.openFull(); }, "dsh-atlas: right tab opener");
 			});
 
+			// Inside the conversation. Every one of these is optional: a DSH without the slot or the service simply
+			// does not get that piece, and the panel beside the chat works as before.
+			const optional = (what, fn) => { try { fn(); } catch (e) { console.warn("dsh-atlas: " + what, e); } };
+			optional("tool cards", () => {
+				for (const name of Object.keys(TOOL_WORD)) ctx.effect(() => ctx.slots.inject("tool.call.toolview", () => ctx.slots.register({ name: "tool.call.toolview", key: name, locale: NS }, LibraryToolView)), "dsh-atlas: card for " + name);
+				ctx.effect(() => ctx.slots.inject("tool.call.toolview", () => ctx.slots.register({ name: "tool.call.toolview", key: "atlas_open", locale: NS }, OpenToolView)), "dsh-atlas: card for atlas_open");
+			});
+			optional("starters", () => ctx.effect(() => ctx.slots.inject("conversation.input.dock", () => ctx.slots.register({
+				name: "conversation.input.dock", id: "atlas-starters", order: 40, locale: NS, inject: (sessionId) => ({ sessionId }),
+			}, StarterDock)), "dsh-atlas: starter questions"));
+			optional("@ source", () => ctx.inject(["inputTriggers"], (ictx) => {
+				ictx.effect(() => ictx.inputTriggers.registerSource(mentionSource), "dsh-atlas: @ source");
+			}));
+
 			// 交给 agent: the cite text goes into the conversation input as a draft, never sent.
 			cite = () => Promise.reject(new Error("这个 DSH 没有对话输入接口"));
 			ctx.inject(["sessions", "conversation", "uiWorkspace"], (cctx) => {
-				cite = async (text, sessionId) => {
-					const id = sessionId || currentSessionId(cctx.sessions);
-					if (!id) throw new Error("没有可用的对话，先开一个对话");
+				chat.open = (id) => cctx.uiWorkspace.openSession(id);
+				chat.draft = (id, text) => cctx.sessions.using(id, { source: "workspaceOperation" }, async (reference) => {
+					const binding = await reference.ready;
+					return cctx.conversation.input.requestDraftInitialization(binding, { prompt: text, whenDraftExists: "append" });
+				});
+				// send as the person: from the page's question box only. Without a conversation beside the page it goes to the Atlas conversation.
+				chat.send = async (sessionId, text) => {
+					let id = sessionId;
+					if (!id) { await askAtlas(""); id = chat.sessionId; }
 					return cctx.sessions.using(id, { source: "workspaceOperation" }, async (reference) => {
-						const binding = await reference.ready;
-						const status = cctx.conversation.input.requestDraftInitialization(binding, { prompt: text, whenDraftExists: "append" });
-						if (status !== "blocked" && !sessionId) cctx.uiWorkspace.openSession(id);
-						return status;
+						const binding = (await reference.ready) || reference.binding;
+						return binding.session.prompt([{ type: "text", text }], "queue");
 					});
+				};
+				cctx.effect(() => () => { chat.open = null; chat.draft = null; chat.send = null; }, "dsh-atlas: chat");
+				cite = async (text, sessionId) => {
+					// from the full Atlas page (no conversation beside it): the Atlas conversation, opened with the panel
+					if (!sessionId) return askAtlas(text);
+					// from the Atlas tab beside a conversation: that conversation
+					return chat.draft(sessionId, text);
 				};
 				cctx.effect(() => () => { cite = () => Promise.reject(new Error("对话接口已卸载")); }, "dsh-atlas: cite");
 			});
 		}
 
 		exports.apply = apply;
+		exports._paneWidth = paneWidth;  // for the tests only
 		exports.inject = inject;
 		return module.exports;
 	}

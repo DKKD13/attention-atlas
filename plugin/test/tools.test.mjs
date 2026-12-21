@@ -17,12 +17,15 @@ function setup() {
   return { web, overlayFile, hub, tools }
 }
 
-test('five tools with Chinese descriptions; the agent has no way to start a run', () => {
+test('the atlas tools with Chinese descriptions; the agent has no way to start a run', () => {
   const { tools } = setup()
   assert.ok(!tools.atlas_run.parameters.op.enum.includes('start'))
   assert.ok(!('confirmed' in tools.atlas_run.parameters))
   assert.ok(tools.atlas_run.parameters.op.enum.includes('merge'))
-  assert.deepEqual(Object.keys(tools).sort(), ['atlas_open', 'atlas_read', 'atlas_run', 'atlas_ui', 'atlas_view'])
+  assert.deepEqual(Object.keys(tools).sort(), ['atlas_open', 'atlas_read', 'atlas_run', 'atlas_status', 'atlas_ui', 'atlas_view'])
+  assert.match(tools.atlas_run.description, /只有主人在面板上点「确认启动」才会启动/)
+  for (const n of ['atlas_read', 'atlas_status']) assert.match(tools[n].description, /只读/)
+  assert.match(tools.atlas_ui.description, /不改 Atlas 的数据文件/)
   for (const t of Object.values(tools)) assert.match(t.description, /[\u4e00-\u9fff]/)
 })
 
@@ -59,7 +62,7 @@ test('atlas_open reports whether a panel got it; atlas_view names the item', asy
   assert.match(tools.atlas_open.description, /role=投资分析/)
   assert.match(await tools.atlas_view.execute({}), /还没有/)
   hub.setView({ view: 'signals', item: 'signal-13', run: '2026-12-07' }, 'side')
-  assert.match(await tools.atlas_view.execute({}), /信号 13：得分中心化能否修正异步 RL/)
+  assert.match(await tools.atlas_view.execute({}), /观察 13：得分中心化能否修正异步 RL/)
   assert.match(await tools.atlas_view.execute({}), /没有筛选/)
   hub.setView({ view: 'library', run: '2026-12-07', filters: { layer: ['outside'], role: ['投资分析'] } }, 'side')
   assert.match(await tools.atlas_view.execute({}), /筛选：layer=outside；role=投资分析/)

@@ -213,7 +213,7 @@ export class Runner {
    */
   async confirm(id) {
     const p = this.plan
-    if (!p || p.id !== id) return { ok: false, error: 'no_plan', detail: '这份计划已经不在了，请让 agent 重新出计划' }
+    if (!p || p.id !== id) return { ok: false, error: 'no_plan', detail: '这份计划已不存在，请让 agent 重新出计划' }
     if (Date.now() - p.at > PLAN_TTL) { this.cancelPlan(id); return { ok: false, error: 'plan_expired', detail: '计划超过 15 分钟没确认，已作废，请重新出计划' } }
     if (!this.allowStart) return { ok: false, error: 'not_enabled', detail: '真正启动还没有开放（allowStart 没打开）。' }
     this.plan = null
@@ -285,7 +285,7 @@ export class Runner {
       const ex = await this.call(['export', '--label', String(label)], { timeoutMs: 120_000 })
       if (!ex?.ok) return this.noteMerge({ label, ok: false, step: 'export', error: ex?.error ?? 'export_failed', detail: ex?.detail ?? '导出失败', auto })
       const first = ex.files?.[0]?.path
-      if (!first) return this.noteMerge({ label, ok: false, step: 'export', error: 'export_empty', detail: '启动器的导出里没有文件', auto })
+      if (!first) return this.noteMerge({ label, ok: false, step: 'export', error: 'export_empty', detail: '启动器未导出文件', auto })
       const folder = dirname(first)
       const { error, stdout, stderr } = await exec([...this.appendArgv, folder], { cwd: this.appendCwd, env: {}, timeoutMs: this.appendTimeoutMs })
       const r = parseLauncherOutput(stdout)
