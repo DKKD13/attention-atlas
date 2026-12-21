@@ -14,9 +14,12 @@ const SPACING_OK = new Set([0, 1, 2, 4, 8, 12, 16, 20, 24, 28, 32, 36, 40, 44, 4
 // a button gets its box, colour and type in the 「buttons:」 block only; elsewhere it may be placed
 const BUTTON = /\.(btn|icon-btn|ask-go|map-full|map-q|play|compare-add)(?![\w-])[^\s>+~]*$/;
 const BUTTON_BOX = /^(width|height|min-width|min-height|padding.*|border.*|background.*|color|box-shadow|font.*|line-height|gap)$/;
+// the same for tags: one height, no border
+const TAG = /\.(tag|pill|pri-p|ex-tier|v3-tag)(?![\w-])[^\s>+~]*$/;
+const TAG_BOX = /^(height|min-height|padding.*|border.*|box-shadow)$/;
 const RADIUS_OK = new Set(["0", "2px", "4px", "8px", "12px", "16px", "20px", "999px", "50%", "inherit"]);
 // off-scale spacing left over from before the rules, per file. It may only go down: lower the number when it does.
-export const SPACING_DEBT = { "web/style.css": 374, "web/signal-v3.css": 28, "plugin/ui/panel.css": 8 };
+export const SPACING_DEBT = { "web/style.css": 369, "web/signal-v3.css": 27, "plugin/ui/panel.css": 8 };
 
 /* every rule as {selectors, decls, line, ok}; nested at-rules are walked through */
 export function rules(css) {
@@ -35,6 +38,7 @@ export function check(name, css, debt = SPACING_DEBT[name] ?? 0) {
   const bad = [], panel = name.endsWith("panel.css");
   const roles = css.indexOf("type roles:"), rolesEnd = roles < 0 ? -1 : css.indexOf("/* ----------", roles);
   const buttons = css.indexOf("- buttons:"), buttonsEnd = buttons < 0 ? -1 : css.indexOf("/* ----------", buttons);
+  const tags = css.indexOf("- tags: the only"), tagsEnd = tags < 0 ? -1 : css.indexOf("/* ----------", tags);
   const lineOf = (i) => css.slice(0, i).split("\n").length;
   let off = 0;
   for (const r of rules(css)) {
@@ -47,6 +51,10 @@ export function check(name, css, debt = SPACING_DEBT[name] ?? 0) {
     if (!panel && !(buttons >= 0 && r.line >= lineOf(buttons) && r.line < lineOf(buttonsEnd))) {
       const again = r.selectors.find((s) => BUTTON.test(s.replace(/:(not|has|is)\([^)]*\)/g, ""))), box = r.decls.find((d) => BUTTON_BOX.test(d.prop));
       if (again && box) say(`${again} sets ${box.prop}: a button's look belongs in the 「buttons」 block`);
+    }
+    if (!panel && !(tags >= 0 && r.line >= lineOf(tags) && r.line < lineOf(tagsEnd))) {
+      const again = r.selectors.find((s) => TAG.test(s.replace(/:(not|has|is)\([^)]*\)/g, ""))), box = r.decls.find((d) => TAG_BOX.test(d.prop));
+      if (again && box) say(`${again} sets ${box.prop}: a tag's box belongs in the 「tags」 block`);
     }
     const size = get("font-size"), weight = get("font-weight"), lh = get("line-height"), font = get("font");
     const key = size?.match(/^var\(--fs-(\w+)\)$/)?.[1];

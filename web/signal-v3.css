@@ -46,16 +46,15 @@
 
 /* tags: Atlas's .tag, coloured by tier */
 .v3-tag { flex: none; justify-content: center; min-width: 52px; }
-.v3-tag.t-sig { border-color: var(--mark); background: var(--mark); color: var(--paper); font-weight: var(--fw-strong); }
-.v3-tag.t-ok { border-color: transparent; background: var(--brand-soft); color: var(--brand-deep); }
-.v3-tag.t-lead { border-color: var(--rule-ctl); color: var(--ink-soft); }
-.v3-tag.t-other, .v3-tag.t-none { border-color: transparent; background: var(--paper-well); color: var(--graphite); }
-.v3-tag.t-diff { border-color: var(--mark); background: transparent; color: var(--mark-ink); }
-.watch-row .v3-tag { height: 18px; min-width: 0; padding: 0 6px; }
+.v3-tag.t-sig { background: var(--mark); color: var(--paper); font-weight: var(--fw-strong); }
+.v3-tag.t-ok { background: color-mix(in srgb, var(--brand) 13%, transparent); color: var(--brand-deep); }
+.v3-tag.t-other, .v3-tag.t-none { background: var(--touch); color: var(--graphite); }
+.v3-tag.t-diff { background: color-mix(in srgb, var(--mark) 13%, transparent); color: var(--mark-ink); }
+.watch-row .v3-tag { min-width: 0; }
 .v3-tiers { list-style: none; display: flex; flex-direction: column; }
 .v3-tiers li { display: flex; align-items: flex-start; gap: 12px; padding: 10px 0; border-top: 1px solid var(--rule); line-height: var(--lh-read); }
 .v3-tiers li:first-child { border-top: 0; padding-top: 0; }
-.v3-tiers .tag { margin-top: 3px; }
+.v3-tiers .tag { margin-top: 1px; }
 
 /* timeline: dots on a track that shares the width evenly (re-lays itself out with the pane), then the list */
 .v3-track-w { overflow-x: auto; padding: 4px 0 2px; }
