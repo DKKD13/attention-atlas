@@ -2,7 +2,7 @@
 
 2026-12-19。方向是用户定的：Atlas 嵌在某个 harness（agent 的宿主程序，例如 DSH）里，做成插件，agent 能随时和界面交互；
 界面的配色和形式自己定，不照搬 DSH。这一页写清楚 Atlas 由哪几部分组成、每样东西的地址、宿主和 agent 怎么和它说话、现在做到了哪一步。
-界面自己的规则（颜色、字号、间距、用词）在 [.interface-design/system.md](../.interface-design/system.md)。
+界面自己的规则（颜色、字号、间距、用词）在 [DESIGN.md](DESIGN.md)。
 
 ## 五个部分
 
@@ -81,7 +81,7 @@ map       map.progress
 runs      runs.records   help
 ```
 
-变量的名字和意思见 `.interface-design/system.md`，例如 `--paper`（底色）、`--ink`（正文）、`--mark`（唯一的强调色，只表示 agent 自己的标记）。
+变量的名字和意思见 `docs/DESIGN.md`，例如 `--paper`（底色）、`--ink`（正文）、`--mark`（唯一的强调色，只表示 agent 自己的标记）。
 
 ## 「问 agent」
 
