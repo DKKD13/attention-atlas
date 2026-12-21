@@ -62,7 +62,7 @@ AI 写的运行总结在最上面，下面是按高、中、低排的信号。
 
 | 研究员页：每人近 14 天的话题和变化 | 关注轨迹：近 28 天每天的条数 |
 |---|---|
-| <img src="docs/readme/researchers-list.jpg" width="420"> | <img src="docs/readme/researchers-track.jpg" width="420"> |
+| <img src="docs/readme/researchers.png" width="420"> | <img src="docs/readme/researchers-track.png" width="420"> |
 
 完整名单见 [研究者和信息源库](docs/RESEARCHERS.md)。
 
@@ -75,6 +75,10 @@ AI 写的运行总结在最上面，下面是按高、中、低排的信号。
 ### 5. 在对话里追问
 
 页面上任何一段都能「放入对话」，变成引用卡，改好再发。agent 知道你在看哪一页，能直接替你翻过去。
+
+![在对话里问最值得跟的信号，agent 在右边打开它](docs/readme/agent-chat.gif)
+
+[高清视频](docs/readme/agent-chat.mp4)
 
 | 你说 | 它做什么 |
 | --- | --- |
