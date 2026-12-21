@@ -11,8 +11,12 @@ const LINE_FOR = { h1: ["h1"], h2: ["h2"], h3: ["h3"], body: ["body", "read"], l
 // headings get size, weight and line height in the 「type roles」 block only
 const ROLES = /\.(h-page|h-item|h-sec|h-desk|h-sub|pick-t|it-t|sig-t|t-n|res-n|rail-h|rd-h|rdr-h|grp-h|fct-h)$/;
 const SPACING_OK = new Set([0, 1, 2, 4, 8, 12, 16, 20, 24, 28, 32, 36, 40, 44, 48, 56, 64]);
+// a button gets its box, colour and type in the 「buttons:」 block only; elsewhere it may be placed
+const BUTTON = /\.(btn|icon-btn|ask-go|map-full|map-q|play)(?![\w-])[^\s>+~]*$/;
+const BUTTON_BOX = /^(width|height|min-width|min-height|padding.*|border.*|background.*|color|box-shadow|font.*|line-height|gap)$/;
+const RADIUS_OK = new Set(["0", "2px", "4px", "8px", "12px", "16px", "20px", "999px", "50%", "inherit"]);
 // off-scale spacing left over from before the rules, per file. It may only go down: lower the number when it does.
-export const SPACING_DEBT = { "web/style.css": 399, "web/signal-v3.css": 28, "plugin/ui/panel.css": 8 };
+export const SPACING_DEBT = { "web/style.css": 377, "web/signal-v3.css": 28, "plugin/ui/panel.css": 8 };
 
 /* every rule as {selectors, decls, line, ok}; nested at-rules are walked through */
 export function rules(css) {
@@ -30,6 +34,7 @@ export function rules(css) {
 export function check(name, css, debt = SPACING_DEBT[name] ?? 0) {
   const bad = [], panel = name.endsWith("panel.css");
   const roles = css.indexOf("type roles:"), rolesEnd = roles < 0 ? -1 : css.indexOf("/* ----------", roles);
+  const buttons = css.indexOf("- buttons:"), buttonsEnd = buttons < 0 ? -1 : css.indexOf("/* ----------", buttons);
   const lineOf = (i) => css.slice(0, i).split("\n").length;
   let off = 0;
   for (const r of rules(css)) {
@@ -38,6 +43,11 @@ export function check(name, css, debt = SPACING_DEBT[name] ?? 0) {
     for (const d of r.decls) if (/^(margin|padding|gap|row-gap|column-gap)/.test(d.prop))
       for (const [, n] of d.value.matchAll(/(?<![\w.])-?(\d+(?:\.\d+)?)px/g)) if (!SPACING_OK.has(+n)) off++;
     if (r.ok) continue;
+    for (const d of r.decls) if (/^border-(.*-)?radius$/.test(d.prop) && !d.value.split(/[\s/]+/).every((v) => RADIUS_OK.has(v))) say(`${d.prop} ${d.value} is not one of the corner sizes`);
+    if (!panel && !(buttons >= 0 && r.line >= lineOf(buttons) && r.line < lineOf(buttonsEnd))) {
+      const again = r.selectors.find((s) => BUTTON.test(s.replace(/:(not|has|is)\([^)]*\)/g, ""))), box = r.decls.find((d) => BUTTON_BOX.test(d.prop));
+      if (again && box) say(`${again} sets ${box.prop}: a button's look belongs in the 「buttons」 block`);
+    }
     const size = get("font-size"), weight = get("font-weight"), lh = get("line-height"), font = get("font");
     const key = size?.match(/^var\(--fs-(\w+)\)$/)?.[1];
     const fixed = lh === "1" || lh === "0";

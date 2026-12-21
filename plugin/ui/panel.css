@@ -42,7 +42,7 @@ html[data-theme="dark"] .atlas-wrap, html.dark .atlas-wrap {
 .atlas-warn { flex-basis: 100%; color: var(--atlas-graphite); overflow-wrap: anywhere; }
 .atlas-actions { display: flex; align-items: center; gap: 8px; flex: none; margin-left: auto; }
 
-.atlas-btn { position: relative; font: inherit; font-size: var(--atlas-fs); line-height: var(--atlas-lh); display: inline-flex; align-items: center; height: 32px; padding: 0 12px; border: 1px solid var(--atlas-rule-firm); border-radius: 6px; background: none; color: var(--atlas-ink); cursor: pointer; transition: border-color .15s cubic-bezier(.23, 1, .32, 1); }
+.atlas-btn { position: relative; font: inherit; font-size: var(--atlas-fs); line-height: var(--atlas-lh); display: inline-flex; align-items: center; height: 32px; padding: 0 12px; border: 1px solid var(--atlas-rule-firm); border-radius: 8px; background: none; color: var(--atlas-ink); cursor: pointer; transition: border-color .15s cubic-bezier(.23, 1, .32, 1); }
 .atlas-btn:hover:not([aria-disabled="true"]) { border-color: var(--atlas-graphite); }
 .atlas-btn[aria-disabled="true"] { opacity: .5; cursor: default; }
 .atlas-btn.atlas-go { background: var(--atlas-ink); border-color: var(--atlas-ink); color: var(--atlas-paper); }
@@ -51,7 +51,7 @@ html[data-theme="dark"] .atlas-wrap, html.dark .atlas-wrap {
 .atlas-btn::before { content: ""; position: absolute; inset: -4px 0; }
 
 /* The run sheet floats over the page, so it is the one thing here with a shadow. */
-.atlas-runs-btn { position: absolute; right: 12px; bottom: 12px; z-index: 3; font: inherit; font-size: var(--atlas-fs); line-height: var(--atlas-lh); display: inline-flex; align-items: center; height: 32px; padding: 0 12px; border: 1px solid var(--atlas-rule-firm); border-radius: 6px; background: var(--atlas-paper); color: var(--atlas-ink-soft); cursor: pointer; }
+.atlas-runs-btn { position: absolute; right: 12px; bottom: 12px; z-index: 3; font: inherit; font-size: var(--atlas-fs); line-height: var(--atlas-lh); display: inline-flex; align-items: center; height: 32px; padding: 0 12px; border: 1px solid var(--atlas-rule-firm); border-radius: 8px; background: var(--atlas-paper); color: var(--atlas-ink-soft); cursor: pointer; }
 .atlas-runs-btn::before { content: ""; position: absolute; inset: -4px 0; }
 .atlas-runs-btn:hover { border-color: var(--atlas-graphite); }
 .atlas-runs-btn[aria-expanded="true"] { background: var(--atlas-ink); border-color: var(--atlas-ink); color: var(--atlas-paper); }
@@ -80,7 +80,7 @@ html[data-theme="dark"] .atlas-wrap, html.dark .atlas-wrap {
 .atlas-tc[data-state="running"] .atlas-tc-head { opacity: .6; }
 .atlas-tc-text { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; opacity: .8; }
 .atlas-tc-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
-.atlas-tc-row { display: flex; flex-direction: column; gap: 2px; width: 100%; padding: 10px 12px; border: 0; border-radius: 10px; background: color-mix(in srgb, currentColor 5%, transparent); color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.atlas-tc-row { display: flex; flex-direction: column; gap: 2px; width: 100%; padding: 10px 12px; border: 0; border-radius: 8px; background: color-mix(in srgb, currentColor 5%, transparent); color: inherit; font: inherit; text-align: left; cursor: pointer; }
 .atlas-tc-row:hover { background: color-mix(in srgb, currentColor 9%, transparent); }
 .atlas-tc-k { font-size: var(--atlas-fs); font-weight: 600; color: #255a97; }
 .atlas-tc-t { font-weight: 600; }
@@ -110,7 +110,7 @@ html[data-theme="light"] .atlas-tc-k, html[data-theme="light"] .atlas-tc-more { 
 /* 收起对话 / 展开对话: a slim strip on top with one switch; while the conversation is folded away, a thin edge tab on
    the left brings it back. Words, not colour, say the state. */
 .atlas-bar { display: flex; justify-content: flex-end; align-items: center; flex: none; height: 32px; padding: 0 8px; border-bottom: 1px solid var(--atlas-rule); }
-.atlas-bar-btn { position: relative; font: inherit; font-size: var(--atlas-fs); line-height: var(--atlas-lh); display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 8px; border: 0; border-radius: 6px; background: none; color: var(--atlas-ink-soft); cursor: pointer; }
+.atlas-bar-btn { position: relative; font: inherit; font-size: var(--atlas-fs); line-height: var(--atlas-lh); display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 8px; border: 0; border-radius: 8px; background: none; color: var(--atlas-ink-soft); cursor: pointer; }
 .atlas-bar-btn::before { content: ""; position: absolute; inset: -4px 0; }
 .atlas-bar-btn:hover { background: var(--atlas-rule); color: var(--atlas-ink); }
 /* 宽度 35% / 50% / 65%: beside 收起对话, the pressed one is marked by weight and a filled ground, and by aria-pressed */
