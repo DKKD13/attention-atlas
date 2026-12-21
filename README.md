@@ -49,7 +49,7 @@ dsh plugin --profile <你的 profile> add "$(pwd)"   # 把插件装进 DSH
 dsh --profile <你的 profile>                       # 启动，在浏览器里打开它给的地址
 ```
 
-左侧导航点「Augur」看整页；或者新开一个对话，在右侧栏选「Augur 研究面板」，边聊边看。只想看页面的话，直接打开 `web/index.html` 也行。插件的配置见 [plugin/README.md](plugin/README.md)。
+左侧导航点「Augur」看整页；或者新开一个对话，在右侧栏选「Augur 研究面板」，边聊边看。仓库只有代码，不带数据：资料库原文、运行记录和信号都留在你自己的机器上，按 [开发说明](docs/DEVELOPING.md) 从研究 agent 的输出构建出 `web/data/` 再打开页面。插件的配置见 [plugin/README.md](plugin/README.md)。
 
 ### 1. 先看概览：这次运行读到了什么
 
@@ -234,3 +234,5 @@ dsh --profile <你的 profile>                       # 启动，在浏览器里�
 - 研究 agent 不联网、信息探索联网，两条路还没打通。
 - 付费全文（SemiAnalysis、The Information 等）和私域社群拿不到，只用公开部分；只看到标题的材料不当证据。
 - 界面目前只有中文，只能跑在 DSH 里。
+
+许可证：[MIT](LICENSE)。
