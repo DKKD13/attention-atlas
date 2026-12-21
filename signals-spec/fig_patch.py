@@ -12,3 +12,10 @@ import re
 s=re.sub(r'cap: 横条是训练用的 GPU 小时（对数刻度），右边是行走类动作的全身位置误差。算力差了四个数量级，误差大多在 25 到 33 毫米。','cap: ',s)
 s=s.replace('SONIC（英伟达） | 21000 | 21,000 GPU 小时 · 28.73 毫米','SONIC（英伟达） | 21000 | 21,000 · 28.73')
 open(p,'w',encoding='utf8').write(s)
+s=open(p,encoding='utf8').read()
+for head,title in [('| | PPO（亚马逊旗舰）','表 1　同一个团队的两种训练方法：GPU 小时差 167 倍'),
+                   ('| 按原理应该看到 |','表 2　按原理推出的两条预测，数据都对上了'),
+                   ('| 日期 | 谁做了什么 |','表 3　六件事，按时间排：谁做了什么，原文怎么写')]:
+    i=s.find(head); print(title[:3], i>0)
+    if i>0: s=s[:i]+'表题：'+title+'\n\n'+s[i:]
+open(p,'w',encoding='utf8').write(s)
