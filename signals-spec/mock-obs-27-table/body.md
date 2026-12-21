@@ -18,7 +18,7 @@ Holosoma-SM（亚马逊实验版） | 36 | 36 · 24.94 | h
 CartanMimic | 4.67 | 4.67 · 24.93
 SuperMimic（榜单方重训） | 1.65 | 1.65 · 40.54
 PartyMimic | 0.52 | 0.52 · 26.39
-cap: 亚马逊两行用的是自己的评测设置，和榜单各行差约 1 毫米，只能看出在同一档，不能排名次。
+cap: 亚马逊两行用它自己的评测设置，和榜单各行差约 1 毫米，只能看出在同一档，不能排名次。
 ```
 
 ## 原理
@@ -27,23 +27,25 @@ cap: 亚马逊两行用的是自己的评测设置，和榜单各行差约 1 毫
 
 **全身跟踪器是最底层的控制程序，上面所有东西都要经过它。**
 
-人形机器人的软件大致分三层。最上层决定做什么，比如一个视觉语言动作模型。中间层把任务变成一段参考动作。这段动作可以来自人戴着头显遥操作，也可以来自录好的动作。最底层是**全身跟踪器**。它每秒 50 次读入机器人自身状态和参考动作，输出 29 个关节的目标位置。这样能让机器人在不摔倒的前提下，贴着参考动作走。[·](https://arxiv.org/html/2611.40248v1)
+人形机器人的软件大致分三层。最上层决定机器人做什么，比如一个视觉语言动作模型就在这一层。中间层把任务变成一段参考动作。这段动作可以来自人戴着头显遥操作，也可以来自录好的动作。
 
-底层跟不准，遥操作采到的数据就是脏的，上层模型学到的也是脏的。所以，从 2024 年的 HumanPlus 到今年的十几个发布，都在做这一层。
+最底层就是**全身跟踪器**。它负责让机器人在不摔倒的前提下贴着参考动作走：每秒 50 次读入机器人自身状态和参考动作，输出 29 个关节的目标位置。[·](https://arxiv.org/html/2611.40248v1)
+
+从 2024 年的 HumanPlus 到今年的十几个发布，都在做这一层。因为底层跟不准，遥操作采到的数据就是脏的，上层模型学到的也是脏的。
 
 ### 原来的做法为什么要上万 GPU 小时
 
 **老方法靠试错，每次该往哪边改是估出来的。**
 
-主流做法是一种强化学习算法 **PPO**。这种算法把仿真器当成黑箱：让机器人做一遍动作，看得分，再做一遍，再看得分。它拿不到「第 7 个关节多转一点，得分会变多少」这种信息，只能靠很多次尝试的得分差别去估。机器人有 29 个关节，每秒要决定 50 次。要估的方向非常多，估得又粗，所以只能靠量堆。（这一段是算法的一般性质，不出自这次的材料。）
+主流做法是一种强化学习算法，叫 **PPO**。这种算法把仿真器当黑箱：先让机器人做一遍动作，看得分，再做一遍，再看得分。它拿不到「第 7 个关节多转一点，得分会变多少」这种信息，所以只能靠很多次尝试的得分差别去估。但机器人有 29 个关节，每秒要决定 50 次。这样一来，算法要估的方向非常多，估得又粗，只能靠量堆。（这一段是算法的一般性质，不出自这次的材料。）
 
-从亚马逊[论文](https://arxiv.org/html/2611.40248v1)里旗舰版本的配置，就能看出这个量：262,144 个仿真机器人同时试，一共 40,000 轮，64 块 GPU，约 **6,000 GPU 小时**。[榜单](https://github.com/EGalahad/sim2real/blob/main/docs/src/data/gpu_hours_provenance.json)上，算力最高的一行是英伟达的 SONIC，**21,000 GPU 小时**。
+亚马逊[论文](https://arxiv.org/html/2611.40248v1)里的旗舰版本，用了约 **6,000 GPU 小时**。它的配置能看出这个量有多大：用 64 块 GPU，让 262,144 个仿真机器人同时试，一共 40,000 轮。[榜单](https://github.com/EGalahad/sim2real/blob/main/docs/src/data/gpu_hours_provenance.json)上算力最高的一行是英伟达的 SONIC，用了 **21,000 GPU 小时**。
 
 ### 新做法改了哪一步
 
 **新方法把「估方向」换成了「算方向」。**
 
-伯克利的 [SuperMimic](https://arxiv.org/abs/2610.28480) 多做了一步。它先用仿真器里记下的数据，训练一个**可微分的世界模型**。这是一个神经网络，输入现在的身体状态和动作，输出下一刻的身体状态。然后，它让策略在这个网络里往前想象几步，再把「想象出来的动作和参考动作差多少」沿着网络直接反向传回去。++这样每个关节该往哪边改、改多少，是算出来的。++
+伯克利的 [SuperMimic](https://arxiv.org/abs/2610.28480) 多做了一步。它先用仿真器里记下的数据，训练一个神经网络，输入现在的身体状态和动作，输出下一刻的身体状态；这个网络就是一个**可微分的世界模型**。接着，它让策略在这个网络里往前想象几步，再把「想象出来的动作和参考动作差多少」沿着网络直接反向传回去。++这样每个关节该往哪边改、改多少，是算出来的。++
 
 > 「In 3 hours on a single GPU」
 >
@@ -51,19 +53,19 @@ cap: 亚马逊两行用的是自己的评测设置，和榜单各行差约 1 毫
 >
 > — SuperMimic 论文摘要，10-21 [·](https://arxiv.org/abs/2610.28480)
 
-为什么要另学一个模型，不直接对仿真器求导？因为仿真器里脚一着地，受力就突变，这种地方求不了导。神经网络是平滑的，处处都能求导。（推断，是这类方法的通常理由。）
+为什么要另学一个模型，而不直接对仿真器求导？因为仿真器里脚一着地，受力就会突变，这种地方求不了导；而神经网络是平滑的，处处能求导。（推断，是这类方法的通常理由。）
 
-亚马逊在[自己的论文](https://arxiv.org/html/2611.40248v1)里用这个方法训了一个实验版本。配置是 1 块 GPU、4,096 个仿真机器人、100,000 轮，**36 GPU 小时**。
+亚马逊在[自己的论文](https://arxiv.org/html/2611.40248v1)里用这个方法训了一个实验版本，用时 **36 GPU 小时**。它的配置是 1 块 GPU、4,096 个仿真机器人、100,000 轮。
 
 | | PPO（亚马逊旗舰） | 世界模型（亚马逊实验版） |
 |---|---|---|
-| 怎么知道该往哪改 | 从大量尝试的得分里估算 | 沿着学出来的模型求导，直接算 |
-| 同时尝试的仿真机器人 | 262,144 个 | 4,096 个 |
+| 怎么知道该往哪改 | 从大量尝试的得分里估 | 沿着学出来的模型求导，直接算 |
+| 同时试的仿真机器人 | 262,144 个 | 4,096 个 |
 | 轮数 | 40,000 | 100,000 |
 | 机器人数 × 轮数 | 约 105 亿 | 约 4.1 亿，是前者的 1/26（推算） |
 | GPU 小时 | 约 6,000 | 36，是前者的 **1/167** |
 
-图注：数字出自亚马逊论文的训练配置。两种方法每一轮走的步数没有读到，所以「机器人数 × 轮数」只能说明量级，不能用来精确比较仿真步数。
+图注：这些数字出自亚马逊论文的训练配置。因为两种方法每一轮走的步数没有读到，「机器人数 × 轮数」只能说明量级，不能当成仿真步数的精确比较。
 
 > 「less than 1% of the GPU-hours」
 >
@@ -75,47 +77,47 @@ cap: 亚马逊两行用的是自己的评测设置，和榜单各行差约 1 毫
 
 **新方法应该在接触地面多的动作上不行，数据显示确实如此。**
 
-++新方法的长处和短处是同一个性质。++世界模型是平滑的，所以能求导。但真实物理在接触的瞬间是突变的，平滑的模型在这些地方必然预测不准。另外，模型只见过训练数据附近的状态。它想象的步数一多，误差就会一步步放大，所以只能往前想几步。（推断。）
+++新方法的长处和短处来自同一个性质。++世界模型是平滑的，所以它能求导。但真实的物理在接触的瞬间是突变的，平滑的模型在这些地方必然预测不准。另外，模型只见过训练数据附近的状态。它往前想象的步数一多，误差就会一步步放大，所以它只能往前想几步。（推断。）
 
-按这个原理可以推出两条，再拿数据对照：
+按这个原理可以推出两条结论，拿数据来对照：
 
 | 按原理应该看到 | 实际数据 | 对上了吗 |
 |---|---|---|
-| 行走、操作这类接触简单的动作，快方法追得上 | 亚马逊实验版对比旗舰，实验版误差更低：行走 24.94 对 26.81 毫米，操作 24.38 对 33.85 毫米[·](https://arxiv.org/html/2611.40248v1) | 对上 |
-| 倒地、翻滚这类接触多的动作，快方法落后 | 榜单方重训的 SuperMimic 在这类动作上误差 167.78 毫米，属于榜上最差的一档[·](https://github.com/EGalahad/sim2real/blob/main/docs/src/data/leaderboard.json)；在 HumanTracker 基准上，亚马逊实验版总成功率 84.9%，旗舰是 90.3%[·](https://arxiv.org/html/2611.40248v1) | 对上 |
+| 行走、操作这类接触简单的动作，快方法追得上 | 亚马逊实验版对旗舰：行走 24.94 对 26.81 毫米，操作 24.38 对 33.85 毫米，实验版误差更低[·](https://arxiv.org/html/2611.40248v1) | 对上 |
+| 倒地、翻滚这类接触多的动作，快方法落后 | 榜单方重训的 SuperMimic 在这类动作上误差 167.78 毫米，是榜上最差的一档[·](https://github.com/EGalahad/sim2real/blob/main/docs/src/data/leaderboard.json)；亚马逊实验版在 HumanTracker 基准上总成功率 84.9%，旗舰 90.3%[·](https://arxiv.org/html/2611.40248v1) | 对上 |
 
-「接触多所以预测错」这个原因没有人专门测过。数据只说明现象和原理的预测方向一致。
+不过，「接触多所以预测错」这个原因没有人专门测过。这些数据只说明，现象和原理的预测方向一致。
 
 ### 还能走多远
 
 **能走多远，取决于两件还没有人量过的事。**
 
-- **数据量。** 动作越多，世界模型要覆盖的状态就越多。最快的 PartyMimic 只用了 41 小时动作[·](https://github.com/Roboparty/PartyMimic)，亚马逊用了 851 小时[·](https://github.com/amazon-far/holosoma/blob/release/holosoma-tracker/src/holosoma_tracker/holosoma_tracker/data/DATASET_CARD.md)，差 20 倍。SuperMimic 的摘要说，算力随数据增长得慢。但没有第二方在大数据量上验证过。
-- **真机。** 世界模型是照着仿真器学的。仿真器本身和真实世界有差距，所以世界模型和真实世界等于隔了两层。快方法在真实机器人上的表现，没有第三方量过。
-- **没变的东西。** 新方法省的是算力。但动作数据从哪来、有没有许可、真机验证谁来做，都没有变。++所以算力便宜之后，门槛会落到这几样上。++（推断。）
+- **数据量。** 动作越多，世界模型要覆盖的状态就越多。最快的 PartyMimic 只用了 41 小时动作数据[·](https://github.com/Roboparty/PartyMimic)。相比之下，亚马逊用了 851 小时[·](https://github.com/amazon-far/holosoma/blob/release/holosoma-tracker/src/holosoma_tracker/holosoma_tracker/data/DATASET_CARD.md)，两者差了 20 倍。SuperMimic 的摘要说算力随数据增长得慢，但这件事没有第二方在大数据量上验证过。
+- **真机。** 快方法在真实机器人上的表现，没有第三方量过。因为世界模型是照着仿真器学的，仿真器本身又和真实世界有差距，中间等于隔了两层。
+- **没变的东西。** 新方法省下来的是算力。至于动作数据从哪来、有没有许可、真机验证由谁来做，这几件事都没有变。++所以算力便宜之后，门槛会落到这几样上。++（推断。）
 
 ## 材料：最懂的人做了什么、说了什么
 
 | 日期 | 谁做了什么 | 原文怎么写 | 这说明什么 |
 |---|---|---|---|
-| 10-21 | **伯克利的一个课题组提出新的训练方法 SuperMimic**<br>他们在[论文](https://arxiv.org/abs/2610.28480)摘要里说，用一块 GPU 训练 **3 小时**，成绩超过了一个用 128 块 GPU 训练 7 天的对手。Pieter Abbeel 是作者之一。 | <span class="orig">「In 3 hours on a single GPU」</span><br>一块 GPU，3 小时。<br><span class="by">SuperMimic 论文摘要 [·](https://arxiv.org/abs/2610.28480)</span> | 这时只有他们自己这么说，没有别人验证过。 |
-| 11-07 | **RoboParty 实验室放出自己的模型，说 30 分钟能训完**<br>RoboParty 维护着一张公开榜单，用同一套评测程序来跑各家公开的全身跟踪器。这一天，它放出了自己的模型 [PartyMimic](https://github.com/Roboparty/PartyMimic)。 | <span class="orig">「trained in about 30 min on a single RTX 4090」</span><br>在一块 RTX 4090 上训练约 30 分钟。<br><span class="by">PartyMimic 仓库说明 [·](https://github.com/Roboparty/PartyMimic)</span> | 模型是它自己的，时间也是它自己测的，所以还不能算经过别人验证。 |
-| 11-19 | **RoboParty 把别人的四个方法从头训练了一遍**<br>这是最要紧的一条。RoboParty [把 SuperMimic 等四个别人的方法各自重新训练了一遍](https://github.com/EGalahad/sim2real/commit/d703bef)，记下了实际用时：最短 **50 分钟**，最长 **120 分钟**，都只用一块 GPU。 | <span class="orig">「Add PartyMimic and reproduced baselines to the G1 leaderboard」</span><br>把 PartyMimic 和复现的几个基线加进榜单。<br><span class="by">榜单仓库 11-19 的提交说明 [·](https://github.com/EGalahad/sim2real/commit/d703bef)</span><br><br><span class="orig">「99 min x 1 GPU / 60 = 1.6500 GPU hours.」</span><br>99 分钟，一块 GPU，合 1.65 GPU 小时。<br><span class="by">榜单的算力出处文件 [·](https://github.com/EGalahad/sim2real/blob/main/docs/src/data/gpu_hours_provenance.json)</span> | ++这是第一次有提出方以外的人量出「一两个小时就能训完」。++<br><br>重训出来的成绩一般。SuperMimic 的行走误差是 40.54 毫米，榜上成绩好的几家在 25 毫米上下。它在倒地、翻滚这类动作上的误差是 167.78 毫米，属于榜上最差的一档。[·](https://github.com/EGalahad/sim2real/blob/main/docs/src/data/leaderboard.json) RoboParty 自己也有模型参赛。它训练别人的方法时有没有调到最好，不清楚。 |
-| 12-01 | **亚马逊的论文里，便宜的版本赢了自己的旗舰**<br>亚马逊 FAR 团队发布全身跟踪器 Holosoma，[论文](https://arxiv.org/html/2611.40248v1)主推的旗舰版本用了约 **6,000 GPU 小时**。同一篇论文里还有一个标着「实验性」的版本，用的是 SuperMimic 的方法，只花 **36 GPU 小时**。它的行走误差是 24.94 毫米，旗舰 26.81；操作误差是 24.38 毫米，旗舰 33.85。 | <span class="orig">「less than 1% of the GPU-hours」</span><br>不到 1% 的 GPU 小时。<br><span class="by">Holosoma-Tracker 论文，讲实验版本的一句话 [·](https://arxiv.org/html/2611.40248v1)</span> | 这组数据的可信度高。一个团队公布对自己旗舰不利的数字，造假没有好处。<br><br>论文也写了便宜版本的短处：在 HumanTracker 基准上，它的总成功率是 84.9%，旗舰版本是 90.3%。[·](https://arxiv.org/html/2611.40248v1)<br><br>有一点要注意：亚马逊这组数据和 SuperMimic 出自同一拨人，不能算两家各自验证。因为 Pieter Abbeel 同时是 SuperMimic 和这篇论文的作者。 |
-| 12 月初 | **地平线测了同一个模型，分数和亚马逊的对上了**<br>地平线在[自己的技术报告](https://arxiv.org/pdf/2611.41643)里用 HumanTracker 基准测了英伟达的 SONIC，总成功率是 89.40%。亚马逊的评测工具包里，同一个模型记的是 89.4%。 | 原文没有读到 | 两家各自跑出同一个数，说明这套评测的分数靠得住。但这一条和训练算力无关。 |
-| 12-16 | **亚马逊补写了一句：权重不能商用**<br>发布 16 天后，亚马逊在仓库里[补了一次提交](https://github.com/amazon-far/holosoma/commit/f03a6a12)。 | <span class="orig">「docs(tracker): the checkpoints are released under CC BY-NC 4.0」</span><br>文档：这些权重按 CC BY-NC 4.0 发布，也就是只能非商用。<br><span class="by">Holosoma 仓库 12-16 的提交说明 [·](https://github.com/amazon-far/holosoma/commit/f03a6a12)</span><br><br><span class="orig">「HiPHI contributes 30,652 of the 174,753 clips (532 of the 851.1 hours)」</span><br>174,753 段动作里，有 30,652 段来自 HiPHI；按时长算，是 851.1 小时里的 532 小时。<br><span class="by">Holosoma 数据卡 [·](https://github.com/amazon-far/holosoma/blob/release/holosoma-tracker/src/holosoma_tracker/holosoma_tracker/data/DATASET_CARD.md)</span> | HiPHI 是动捕公司 Noitom 的数据集。按 [eWeek 的报道](https://www.eweek.com/news/noitom-hiphi-motion-dataset-humanoid-ai-china-apac/)，它只允许非商业研究使用。这句是媒体转述，许可原文没有读到。 |
+| 10-21 | **伯克利的一个课题组**（Pieter Abbeel 是作者之一）<br>提出新的训练方法 SuperMimic，在[论文](https://arxiv.org/abs/2610.28480)摘要里说，用一块 GPU 训练 **3 小时**，成绩超过了一个用 128 块 GPU 训练 7 天的对手。 | <span class="orig">「In 3 hours on a single GPU」</span><br>一块 GPU，3 小时。<br><span class="by">SuperMimic 论文摘要 [·](https://arxiv.org/abs/2610.28480)</span> | 这时只有他们自己这么说，没有别人验证过。 |
+| 11-07 | **RoboParty 实验室**（RoboParty 维护着一张公开榜单：用同一套评测程序，去跑各家公开的全身跟踪器）<br>放出自己的模型 [PartyMimic](https://github.com/Roboparty/PartyMimic)，说 30 分钟能训完。 | <span class="orig">「trained in about 30 min on a single RTX 4090」</span><br>在一块 RTX 4090 上训练约 30 分钟。<br><span class="by">PartyMimic 仓库说明 [·](https://github.com/Roboparty/PartyMimic)</span> | 这是它自己的模型、自己量的时间，还不能算别人验证。 |
+| 11-19 | **RoboParty**<br>RoboParty [把 SuperMimic 等四个别人的方法各自从头重新训练了一遍](https://github.com/EGalahad/sim2real/commit/d703bef)，记下实际用时：最短 **50 分钟**，最长 **120 分钟**，都只用一块 GPU。榜单的算力记录里也写了重训 SuperMimic 那一行。 | <span class="orig">「Add PartyMimic and reproduced baselines to the G1 leaderboard」</span><br>把 PartyMimic 和复现的几个基线加进榜单。<br><span class="by">榜单仓库 11-19 的提交说明 [·](https://github.com/EGalahad/sim2real/commit/d703bef)</span><br><br><span class="orig">「99 min x 1 GPU / 60 = 1.6500 GPU hours.」</span><br>99 分钟，一块 GPU，合 1.65 GPU 小时。<br><span class="by">榜单的算力出处文件 [·](https://github.com/EGalahad/sim2real/blob/main/docs/src/data/gpu_hours_provenance.json)</span> | 这是最要紧的一条。++这是第一次有提出方以外的人量出「一两个小时就能训完」。++<br><br>重训出来的成绩一般：SuperMimic 的行走误差是 40.54 毫米，榜上好的几家在 25 毫米上下；倒地、翻滚类动作的误差是 167.78 毫米，是榜上最差的一档。[·](https://github.com/EGalahad/sim2real/blob/main/docs/src/data/leaderboard.json)<br><br>RoboParty 自己也有模型参赛，它训练别人的方法时有没有调到最好，不清楚。 |
+| 12-01 | **亚马逊 FAR 团队**<br>发布全身跟踪器 Holosoma。在亚马逊这篇[论文](https://arxiv.org/html/2611.40248v1)里，便宜的版本赢了自己的旗舰：主推的旗舰版本用了约 **6,000 GPU 小时**；标着「实验性」的版本用 SuperMimic 的方法，只花 **36 GPU 小时**。便宜版本的行走误差是 24.94 毫米，旗舰 26.81；操作误差是 24.38 毫米，旗舰 33.85。 | <span class="orig">「less than 1% of the GPU-hours」</span><br>不到 1% 的 GPU 小时。<br><span class="by">Holosoma-Tracker 论文，讲实验版本的一句 [·](https://arxiv.org/html/2611.40248v1)</span> | 一个团队公布对自己旗舰不利的数字，造假没有好处，所以这组数可信度高。<br><br>论文也写了便宜版本的短处：在 HumanTracker 基准上，它的总成功率是 84.9%，旗舰是 90.3%。[·](https://arxiv.org/html/2611.40248v1)<br><br>要注意一点：Pieter Abbeel 同时是 SuperMimic 和这篇论文的作者。亚马逊这组数和 SuperMimic 出自同一拨人，不能算两家各自验证。 |
+| 12 月初 | **地平线**<br>地平线在[自己的技术报告](https://arxiv.org/pdf/2611.41643)里，用 HumanTracker 基准测了英伟达的 SONIC，总成功率 89.40%，分数和亚马逊的对上了：亚马逊的评测工具包里，同一个模型记的是 89.4%。 | 这一条没有摘到原句 | 两家各自跑出同一个数，说明这套评测的分数靠得住。这一条和训练算力无关。 |
+| 12-16 | **亚马逊**<br>发布 16 天后，亚马逊在仓库里[补了一次提交](https://github.com/amazon-far/holosoma/commit/f03a6a12)，补写了一句：权重不能商用。 | <span class="orig">「docs(tracker): the checkpoints are released under CC BY-NC 4.0」</span><br>文档：这些权重按 CC BY-NC 4.0 发布，也就是只能非商用。<br><span class="by">Holosoma 仓库 12-16 的提交说明 [·](https://github.com/amazon-far/holosoma/commit/f03a6a12)</span><br><br><span class="orig">「HiPHI contributes 30,652 of the 174,753 clips (532 of the 851.1 hours)」</span><br>174,753 段动作里有 30,652 段来自 HiPHI，按时长是 851.1 小时里的 532 小时。<br><span class="by">Holosoma 数据卡 [·](https://github.com/amazon-far/holosoma/blob/release/holosoma-tracker/src/holosoma_tracker/holosoma_tracker/data/DATASET_CARD.md)</span> | 原因在训练数据（见亚马逊的数据说明）。HiPHI 是动捕公司 Noitom 的数据集。按 [eWeek 的报道](https://www.eweek.com/news/noitom-hiphi-motion-dataset-humanoid-ai-china-apac/)，它只允许非商业研究使用。这句是媒体转述，许可原文没有读到。 |
 
 ### 把这几条放在一起看
 
-**三处量出来的结果一致。** 提出方说要 3 小时，RoboParty 实测是 50 到 120 分钟，亚马逊的便宜版本是 36 GPU 小时。大厂旗舰则要 6,000 到 21,000 GPU 小时。
+**三处量出来的结果一致。** 提出方报的是 3 小时，RoboParty 实测用了 50 到 120 分钟，亚马逊的便宜版本用了 36 GPU 小时。相比之下，大厂旗舰需要 6,000 到 21,000 GPU 小时。
 
-**真正独立的验证只有一处。** SuperMimic 和亚马逊的论文有共同作者，算同一拨人。++和他们不相干、又亲手重新训练过的，只有 RoboParty。++
+**真正独立的验证只有一处。** SuperMimic 和亚马逊的论文有共同作者，两边算同一拨人。++和他们不相干、又亲手重新训练过的，只有 RoboParty。++
 
-**有几方还没有说话。** 算力最高的英伟达、银河通用、地平线，没有读到他们对「一两个小时训完」的回应。作者和同行在 X 上的讨论，也没有读到。亚马逊仓库里别人提的问题，同样没有读到。
+**有几方还没有说话。** 算力最高的英伟达、银河通用和地平线，没有读到他们对「一两个小时训完」的回应。作者和同行在 X 上的讨论也没有读到。亚马逊代码仓库里别人提的问题同样没有读到。
 
-**这件事是怎么进入资料库的。** 资料库在 10-06 和 10-20 先后收到 Pieter Abbeel 参与的两篇跟踪器论文。后一篇就是 SuperMimic，当时只有摘要。11-30 又收到他参与的亚马逊论文，摘要里把 SuperMimic 列为可用的训练方法之一。直到读到全文讲训练配置的一节，才看到便宜版本赢了旗舰。
+**这件事是怎么进入资料库的。** 10-06 和 10-20，资料库先后收到 Pieter Abbeel 参与的两篇跟踪器论文。后一篇就是 SuperMimic，但当时只有摘要。11-30，资料库又收到他参与的亚马逊论文，摘要里把 SuperMimic 列为可用的训练方法之一。直到读到全文讲训练配置的那一节，才看到便宜版本赢了旗舰。
 
-**外面的报道讲了什么。** [凤凰网 12-01 的转载](https://tech.ifeng.com/c/8yVHiBDKO5y)讲的是亚马逊的真机演示，也提到便宜版本只用约 0.6% 的算力，但成功率更低。量子位 11-30 的一篇文章提到了 SuperMimic 和 SONIC，但没有提亚马逊这次发布。此外，没有找到券商报告在讲这一层。++没有人把几家的训练算力排在一起看。++
+**外面的报道讲了什么。** ++没有人把几家的训练算力排在一起看。++ 没有找到讲这一层的券商报告。量子位 11-30 的一篇文章提到了 SuperMimic 和 SONIC，但没有提亚马逊这次发布。[凤凰网 12-01 的转载](https://tech.ifeng.com/c/8yVHiBDKO5y)讲的是亚马逊的真机演示，文章也提到便宜版本只用约 0.6% 的算力、成功率更低。
 
 > 「亚马逊开源人形运动跟踪控制方案，让G1不靠视觉放瓶子，误差仅1厘米」
 >
@@ -124,49 +126,53 @@ cap: 亚马逊两行用的是自己的评测设置，和榜单各行差约 1 毫
 ## 推导过程
 
 ### 1. 线头：同一篇论文里，便宜的做法赢了贵的。
-在亚马逊的[论文](https://arxiv.org/html/2611.40248v1)里，旗舰用了约 **6,000 GPU 小时**，实验版本用了 **36**。实验版本的行走误差是 24.94 毫米，旗舰是 26.81。实验版本的操作误差是 24.38，旗舰是 33.85。
+亚马逊的[论文](https://arxiv.org/html/2611.40248v1)里，实验版本用的算力比旗舰少，误差也更低。旗舰用了约 **6,000 GPU 小时**，实验版本用了 **36**。行走误差上，实验版本是 24.94 毫米，旗舰是 26.81。操作误差上，实验版本是 24.38，旗舰是 33.85。
 
 ### 2. 往回追：便宜的做法是谁先提出的。
-伯克利 10-21 的 [SuperMimic](https://arxiv.org/abs/2610.28480) 比亚马逊的论文早 **40 天**。这时只有提出方自己的说法，所以算线索。
+伯克利在 10-21 提出了 [SuperMimic](https://arxiv.org/abs/2610.28480)，时间比亚马逊的论文早 **40 天**。这算线索，因为这时只有提出方自己的说法。
 
 ### 3. 找第二个人：有没有不相干的团队重新量过。
-有。第三方[榜单](https://github.com/EGalahad/sim2real/blob/main/docs/src/data/leaderboard.json) 11-19 把四个同类方法[重训了一遍](https://github.com/EGalahad/sim2real/commit/d703bef)，最长 **120 分钟**。++信号日定在这一天。++
+有。第三方[榜单](https://github.com/EGalahad/sim2real/blob/main/docs/src/data/leaderboard.json)在 11-19 把四个同类方法[重新训练了一遍](https://github.com/EGalahad/sim2real/commit/d703bef)，最长用了 **120 分钟**。因此，++信号日定在这一天。++
 
 ### 4. 验尺子：不同来源的数能不能放在一起。
-同一个 SONIC，[地平线](https://arxiv.org/pdf/2611.41643)量出 89.40%，亚马逊的工具包里则是 89.4%。同一个 SONIC 的行走误差，榜单给的是 28.73 毫米，亚马逊给的是 29.73 毫米，相差 1 毫米。[·](https://github.com/EGalahad/sim2real/blob/main/docs/src/data/leaderboard.json) ++所以能看出各家在同一档，不能排名次。++
+++不同来源的数，能看出各家在同一档，不能排名次。++
+
+拿同一个 SONIC 来核对，[地平线](https://arxiv.org/pdf/2611.41643)量出 89.40%，亚马逊的工具包里是 89.4%，两边对得上。但看同一个 SONIC 的行走误差，榜单上是 28.73 毫米，亚马逊是 29.73 毫米，差 1 毫米。[·](https://github.com/EGalahad/sim2real/blob/main/docs/src/data/leaderboard.json)
 
 ### 5. 找反面：哪里还撑不住确认。
-动作数据量差了 20 倍。在难的动作上，差距也还在。此外，真机没有第三方测量过。至于 SONIC 的 21,000，是榜单引用对方报告里的总数，没有回查原件。[·](https://github.com/EGalahad/sim2real/blob/main/docs/src/data/gpu_hours_provenance.json) ++所以停在信号。++
+++这个判断目前停在信号。++
+
+一方面，两边的动作数据量差了 20 倍。到了难的动作上，差距也还在。另一方面，真机表现没有第三方量过。至于 SONIC 的 21,000，这个数是榜单引用对方报告的总数，没有回到原件核对。[·](https://github.com/EGalahad/sim2real/blob/main/docs/src/data/gpu_hours_provenance.json)
 
 ### 6. 顺着问：算力不再是门槛，门槛在哪。
-在数据的许可上。亚马逊 851 小时训练动作里，532 小时来自动捕公司 Noitom 的 HiPHI，约 **62.5%**。[·](https://github.com/amazon-far/holosoma/blob/release/holosoma-tracker/src/holosoma_tracker/holosoma_tracker/data/DATASET_CARD.md) HiPHI [只允许非商业研究使用](https://www.eweek.com/news/noitom-hiphi-motion-dataset-humanoid-ai-china-apac/)。++亚马逊的权重因此也是[非商用许可](https://github.com/amazon-far/holosoma/commit/f03a6a12)。++
+门槛在数据的使用许可上。亚马逊用于训练的 851 小时动作数据里，有 532 小时来自动作捕捉公司 Noitom 的 HiPHI，占比约 **62.5%**。[·](https://github.com/amazon-far/holosoma/blob/release/holosoma-tracker/src/holosoma_tracker/holosoma_tracker/data/DATASET_CARD.md) 但 HiPHI [只允许非商业研究使用](https://www.eweek.com/news/noitom-hiphi-motion-dataset-humanoid-ai-china-apac/)。++亚马逊的权重因此也是[非商用许可](https://github.com/amazon-far/holosoma/commit/f03a6a12)。++
 
 > 「HiPHI contributes 30,652 of the 174,753 clips (532 of the 851.1 hours)」
 >
-> HiPHI 在 174,753 段中占 30,652 段，在 851.1 小时中占 532 小时。
+> HiPHI 占 174,753 段里的 30,652 段，851.1 小时里的 532 小时。
 >
 > — 亚马逊 Holosoma 数据卡 [·](https://github.com/amazon-far/holosoma/blob/release/holosoma-tracker/src/holosoma_tracker/holosoma_tracker/data/DATASET_CARD.md)
 
 ## 影响
 
-**世界。** 训练一个第一梯队的通用跟踪器，公开记录里的算力从万级 GPU 小时降到个位数。榜单 9-15 那一版里，最省的一行是 50 GPU 小时。到了 12-16 这一版，已经有 5 行不超过 2 GPU 小时。[·](https://github.com/EGalahad/sim2real/blob/main/docs/src/data/gpu_hours_provenance.json)
+**世界。** 在公开记录里，训练一个第一梯队的通用跟踪器，所需算力已经从万级 GPU 小时降到了个位数。9-15 那一版榜单里，最省算力的一条记录是 50 GPU 小时；到了 12-16 这一版，已经有 5 条记录不超过 2 GPU 小时。[·](https://github.com/EGalahad/sim2real/blob/main/docs/src/data/gpu_hours_provenance.json)
 
-**产业（推断）。** 底层跟踪器正在变成谁都训得出来的东西。剩下的门槛是两样：有许可的高质量动作数据，还有真机上的验证。
+**产业（推断）。** 底层跟踪器正在变成谁都训得出来的东西。这样一来，剩下的门槛是两样：一是有许可的高质量动作数据，二是在真机上的验证。
 
-**投资（推断，线索）。** 「谁有最大的集群来训底层控制」的分量会下降，「谁手里有可商用的动作数据」的分量会上升。没有找到讲这件事的卖方材料，所以不知道它是不是已经在价格里。
+**投资（推断，线索）。** 「谁有最大的集群来训底层控制」的分量会下降，「谁手里有可商用的动作数据」的分量会上升。因为没有找到卖方材料在讲这件事，所以不知道它是不是已经反映在价格里。
 
 ## 可能看错的地方
 
-- SONIC 的 21,000 没回原文核对。CartanMimic 那五行来自外部提交，没查到提交方和所用数据。这些数有错的话，主图两端会变。
-- 41 小时语料上 30 分钟训完，不等于 851 小时上也能个位数小时训完。
-- 榜单方自己也是参赛者，重训别人的方法时成绩偏低，不排除没调到位。
+- 下面这些数要是有错，主图的两端就会变。SONIC 的 21,000 没有回到原文核对。CartanMimic 那五行来自外部提交，提交方和所用数据也没有查到。
+- 在 41 小时语料上 30 分钟就能训完，不等于换到 851 小时语料上，也能在个位数小时内训完。
+- 榜单方自己也是参赛者。它重训别人的方法时跑出来的成绩偏低，不排除没有调到位。
 - 亚马逊比 SONIC 好的那 3 毫米，可能全部来自多出来的 532 小时 HiPHI 数据。论文写明没有分开测。
 
 ## 接下来看什么
 
-- **2027-03-31 前：**有和 SuperMimic 作者、RoboParty 都无关的团队，在不少于 500 小时的语料上用世界模型方法训出跟踪器。GPU 小时不超过 100、HumanTracker 总成功率不低于 88% 算对。大语料上复现失败并给出对照算错。
-- **2027-01-31 前：**榜单数据文件或 HumanTracker 仓库里出现亚马逊这一行。出现了，亚马逊的仿真成绩才算有外人复跑。
-- **不设日期：**有动捕数据公司公布面向机器人训练的商用授权价格或合同，或有机器人公司在公开文件里把动作数据授权列为成本项。这一条兑现，投资那一层才能往上走。
+- **2027-03-31 前：**有团队在不少于 500 小时的语料上，用世界模型方法训出跟踪器，而且这个团队和 SuperMimic 作者、RoboParty 都无关。GPU 小时不超过 100，并且 HumanTracker 总成功率不低于 88%，就算对。在大语料上复现失败，并给出对照，就算错。
+- **2027-01-31 前：**榜单的数据文件或 HumanTracker 仓库里，出现亚马逊这一行。这一行出现了，亚马逊的仿真成绩才算有外人复跑。
+- **不设日期：**有动捕数据公司公布面向机器人训练的商用授权价格或合同；或者，有机器人公司在公开文件里把动作数据授权列为成本项。只有这一条兑现，投资那一层才能往上走。
 
 ## 数字核对表
 
