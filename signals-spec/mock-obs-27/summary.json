@@ -1,0 +1,264 @@
+{
+ "obs": 27,
+ "slug": "tracker-compute-collapse",
+ "title": "训练人形机器人全身跟踪器的算力，公开记录里已从两万 GPU 小时降到个位数",
+ "lede": "全身跟踪器是人形机器人最底层的控制策略，遥操作和数据采集都靠它。英伟达的 SONIC 训练它用了 21,000 GPU 小时。10-21 伯克利提出用世界模型来训练，单卡 3 小时。11-19 第三方榜单把这类方法重新训练了一遍，单卡不到 2 小时，误差和大厂的在同一档。12-01 亚马逊发布自己的跟踪器，论文里用 36 GPU 小时的实验版本在两项误差上赢了用 6,000 GPU 小时的旗舰。算力不再是门槛之后，门槛转到可商用的动作数据上：亚马逊的训练动作六成以上来自一家动捕公司的非商用数据集，权重因此也只能非商用。",
+ "tiers": [
+  {
+   "label": "训练通用跟踪器需要的算力在快速下降",
+   "status": "信号",
+   "basis": "两方独立量过：提出方之外，第三方榜单亲手重训了一遍。大数据量和真机上还没有人验证。"
+  },
+  {
+   "label": "亚马逊这次发布的东西是真的",
+   "status": "确认",
+   "basis": "已核实：代码、四个权重和评测工具包都下载过，哈希一致。"
+  },
+  {
+   "label": "亚马逊的权重不能商用",
+   "status": "确认",
+   "basis": "已核实：仓库 12-16 写明许可是 CC BY-NC 4.0。"
+  },
+  {
+   "label": "门槛正在从算力转到可商用的动作数据",
+   "status": "线索",
+   "basis": "这是推断：目前只有亚马逊一家的许可条款指向这一点。"
+  }
+ ],
+ "as_of": "2026-12-21",
+ "signal_date": "2026-11-19",
+ "window": "3 到 9 个月",
+ "author": "Claude",
+ "reviewer": "待复核",
+ "timeline": [
+  {
+   "date": "2026-10-21",
+   "label": "SuperMimic 论文提交 arXiv：单卡 3 小时训出通用跟踪器",
+   "url": "https://arxiv.org/abs/2610.28480",
+   "kind": "start"
+  },
+  {
+   "date": "2026-11-07",
+   "label": "PartyMimic 仓库首个提交：自述单卡约 30 分钟",
+   "url": "https://github.com/Roboparty/PartyMimic",
+   "kind": "ev"
+  },
+  {
+   "date": "2026-11-19",
+   "label": "榜单方重训 SuperMimic 等四个方法并上榜，最长 120 分钟",
+   "url": "https://github.com/EGalahad/sim2real/commit/d703bef",
+   "kind": "sig"
+  },
+  {
+   "date": "2026-11-30",
+   "label": "Holosoma-Tracker 打发布标签，放出四个权重",
+   "url": "https://github.com/amazon-far/holosoma/releases/tag/holosoma-tracker-v1.0",
+   "kind": "ev"
+  },
+  {
+   "date": "2026-12-01",
+   "label": "论文 arXiv v1；凤凰网转载报道；Local 权重被替换",
+   "url": "https://arxiv.org/abs/2611.40248",
+   "kind": "ev"
+  },
+  {
+   "date": "2026-12-10",
+   "label": "两个 Global 权重重新发布",
+   "url": "https://github.com/amazon-far/holosoma/commit/caf7fe46",
+   "kind": "ev"
+  },
+  {
+   "date": "2026-12-16",
+   "label": "权重许可写明 CC BY-NC 4.0；CartanMimic 五行上榜",
+   "url": "https://github.com/amazon-far/holosoma/commit/f03a6a12",
+   "kind": "ev"
+  }
+ ],
+ "alert": null,
+ "key_numbers": [
+  {
+   "big": "21,000 → 0.5",
+   "text": "榜单上训练同级跟踪器的 GPU 小时，从最多的一行到最少的一行"
+  },
+  {
+   "big": "6,000 → 36",
+   "text": "亚马逊旗舰与实验版本的 GPU 小时，后者在行走与操作误差上更低"
+  },
+  {
+   "big": "11-19",
+   "text": "第二个独立方测出的日子，比亚马逊的论文早 12 天"
+  },
+  {
+   "big": "62.5%",
+   "text": "亚马逊 851 小时训练动作里，来自非商用数据集 HiPHI 的比例"
+  }
+ ],
+ "charts": {
+  "compute_vs_error": {
+   "type": "bar-log",
+   "x": "训练 GPU 小时（对数）",
+   "y": "Locomotion-80 全身位置误差（毫米）",
+   "note": "Holosoma 两行用它自己的评测协议，与榜单各行差约 1 毫米，不能排名次。",
+   "rows": [
+    {
+     "name": "SONIC（英伟达）",
+     "gpu_hours": 21000,
+     "loco_body_mm": 28.73,
+     "provenance": "对方报告的总数，榜单引用",
+     "highlight": false
+    },
+    {
+     "name": "Humanoid-GPT（银河通用）",
+     "gpu_hours": 15000,
+     "loco_body_mm": 42.71,
+     "provenance": "对方报告的总数，榜单引用",
+     "highlight": false
+    },
+    {
+     "name": "HoloMotion（地平线）",
+     "gpu_hours": 9200,
+     "loco_body_mm": 32.97,
+     "provenance": "对方报告的总数，榜单引用",
+     "highlight": false
+    },
+    {
+     "name": "Holosoma-Local（亚马逊，旗舰）",
+     "gpu_hours": 6000,
+     "loco_body_mm": 26.81,
+     "provenance": "论文自报；误差出自它自己的工具包，协议不同",
+     "highlight": true
+    },
+    {
+     "name": "TeleopIT",
+     "gpu_hours": 400,
+     "loco_body_mm": 36.25,
+     "provenance": "榜单按 8 卡 × 50 小时推算",
+     "highlight": false
+    },
+    {
+     "name": "HEFT",
+     "gpu_hours": 116.01,
+     "loco_body_mm": 32.23,
+     "provenance": "作者提供的训练台账",
+     "highlight": false
+    },
+    {
+     "name": "Mimic Lite v1.1（RoboParty）",
+     "gpu_hours": 50.1,
+     "loco_body_mm": 25.11,
+     "provenance": "榜单方实测，自家模型",
+     "highlight": false
+    },
+    {
+     "name": "Holosoma-SM（亚马逊，实验变体）",
+     "gpu_hours": 36,
+     "loco_body_mm": 24.94,
+     "provenance": "论文自报；协议同旗舰",
+     "highlight": true
+    },
+    {
+     "name": "CartanMimic",
+     "gpu_hours": 4.67,
+     "loco_body_mm": 24.93,
+     "provenance": "12-16 外部合并请求加入",
+     "highlight": false
+    },
+    {
+     "name": "SuperMimic（榜单方重训）",
+     "gpu_hours": 1.65,
+     "loco_body_mm": 40.54,
+     "provenance": "榜单方实测 99 分钟",
+     "highlight": false
+    },
+    {
+     "name": "PartyMimic（RoboParty）",
+     "gpu_hours": 0.52,
+     "loco_body_mm": 26.39,
+     "provenance": "榜单方实测 31 分钟，自家模型",
+     "highlight": false
+    }
+   ]
+  },
+  "real_robot_drift_m": {
+   "type": "bar",
+   "note": "Holosoma 论文自报，四段动作，每段 13.5 到 32 秒",
+   "rows": [
+    {
+     "name": "SONIC v1.1",
+     "v": 0.65
+    },
+    {
+     "name": "Holosoma-Local",
+     "v": 0.59
+    },
+    {
+     "name": "Global＋激光里程计",
+     "v": 0.13
+    },
+    {
+     "name": "Global＋动作捕捉",
+     "v": 0.06
+    }
+   ]
+  },
+  "openness_layers": [
+   {
+    "layer": "代码",
+    "license": "Apache-2.0",
+    "status": "开放"
+   },
+   {
+    "layer": "权重",
+    "license": "CC BY-NC 4.0",
+    "status": "可下载，非商用"
+   },
+   {
+    "layer": "训练语料",
+    "license": "各来源自己的条款",
+    "status": "不分发，只给目录和哈希"
+   },
+   {
+    "layer": "评测",
+    "license": "上游各自的条款",
+    "status": "只打包 2 / 9 个基线"
+   }
+  ]
+ },
+ "files": {
+  "report_html": "r/tracker-compute-collapse.html",
+  "report_md": "report.md",
+  "sources_md": "sources.md",
+  "atlas_html": "atlas/tracker-compute-collapse.html"
+ },
+ "neon": false,
+ "principle": {
+  "one_line": "原来靠大量试错找改进方向，现在先学一个能预测下一刻的模型，方向直接算出来，仿真步数少了几个数量级。",
+  "breaks_where": "和地面接触多的动作（倒地、翻滚），模型最容易预测错；数据对得上。",
+  "ceiling": "大语料上是否还是小时级、真机表现如何，都没有第三方量过。"
+ },
+ "voices": [
+  {
+   "date": "2026-11-19",
+   "who": "RoboParty 实验室",
+   "role": "第三方榜单维护方，自己也有参赛模型",
+   "did_or_said": "重训 SuperMimic 等四个方法，单卡 50 到 120 分钟",
+   "adds": "独立测量",
+   "stance": "支持",
+   "related_to": null,
+   "url": "https://github.com/EGalahad/sim2real/commit/d703bef"
+  }
+ ],
+ "trail": {
+  "first_seen": "2026-10-20",
+  "via": "Pieter Abbeel 参与的跟踪器论文",
+  "outside": "媒体讲了亚马逊的发布，没有人把几家的算力排在一起看"
+ },
+ "watch": [
+  {
+   "date": "2027-03-31",
+   "right_if": "无关团队在不少于 500 小时语料上用世界模型方法训出跟踪器，GPU 小时不超过 100，成功率不低于 88%",
+   "wrong_if": "大语料上复现失败并给出对照"
+  }
+ ],
+ "eyebrow": "信号 · 样稿"
+}
