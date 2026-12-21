@@ -50,9 +50,9 @@ sqlite3 -readonly ~/Documents/researcher-hub/data/hub.db "select text from items
    如果有 `crawl/obs-{{NUM}}.md`，也读：那是一个便宜模型先铺的一手材料线索（资料库和网上检索结果）。它只是线索，引句和日期你要自己回原文核对后才能用。
 2. `ref/观察卡v2-诊断模板与样例.md`：卡片结构、R0–R5 和 E0–E5 两把尺子、自检六问，以及观察 1、11、21、6 的改写前后样例。这是标准答案的样子。里面的提醒级别已经作废，换成上面的优先级。
 3. `ref/观察卡v2-提示词改法.md` 的 A、B、C 三节。
-3.5. `ref/信号页规范.md`：报告页面的规范（v0.6）。和上面两份文档不一致的地方以它为准。
+3.5. `ref/信号页规范.md`：报告页面的规范（v1.0 定稿）。和上面两份文档不一致的地方以它为准。
 4. `ref/signal-explore-GOAL.md`：信号定义、三档层级、信号日、九条硬规则。全部适用。
-5. `ref/report-template.md`：报告源文件的写法（v0.6）。`ref/sample-report.md` 是旧版章节顺序的样板，只看它的语气和细致程度，章节顺序不要照它。`ref/sample-sources.md`：台账的格式。
+5. `ref/report-template.md`：报告源文件的写法。`ref/sample-report.md` 是旧版章节顺序的样板，只看它的语气和细致程度，章节顺序不要照它。`ref/sample-sources.md`：台账的格式。
 6. `ref/signal-explore-LESSONS.md` 只读前 250 行，里面是前几十轮踩过的坑。
 
 ## 三个已知的坑
@@ -133,7 +133,7 @@ sqlite3 -readonly ~/Documents/researcher-hub/data/hub.db "select text from items
 ### 2. report.md（纯 Markdown，不嵌 HTML）
 
 按 `ref/report-template.md` 的 front matter（slug 写 obs-{{NUM}}，author 写「GPT-6.3 Astra（Codex）」，title 和 card.json 的 title 逐字相同，reviewer 写「待复核」，levels、timeline、key_numbers 与 card.json 一致），正文按这个顺序：
-先读 `ref/信号页规范.md`（v0.6）。模块、顺序、字数、引用格式、加粗和下划线、禁用项都以它为准，源文件的写法照 `ref/report-template.md`。要点：
+先读 `ref/信号页规范.md`。模块、顺序、字数、引用格式、加粗和下划线、禁用项都以它为准，源文件的写法照 `ref/report-template.md`。要点：
 1. 导语（250 字以内，4 到 6 句），写在 front matter 的 one_line：原来是怎样，现在变成怎样（数字成对），谁先做到、谁验证的，门槛或者钱因此移到哪。
 2. `## 要点`：3 到 4 个圆点，不编号。每个圆点开头一句加粗，直接说事实，后面接凭什么、还差什么。不印「信号、确认、线索」这类标签；是推断的直接写「这一条是推断」。
 3. `## 变了多少`：先一段话说图里要看什么并点到「图 1」，再放图。图带编号、说结论的图题、说明单位的副题、图注和来源。表格上方写一行 `表题：表 1　……`。
