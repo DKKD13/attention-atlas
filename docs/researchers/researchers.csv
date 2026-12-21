@@ -1,0 +1,755 @@
+name,affiliation,directions,public homepages
+Ryan Moulton,moultano.wordpress.com,推理系统；训练效率、优化器与内核,https://moultano.wordpress.com/ | https://bsky.app/profile/moultano.bsky.social
+David Marx,独立研究者,评测；数据,https://bsky.app/profile/digthatdata.bsky.social | https://dmarx.github.io/papers-feed/
+Simon Willison,Independent (Datasette),智能体与编程；评测,https://simonwillison.net/ | https://bsky.app/profile/simonwillison.net | https://github.com/simonw | https://news.ycombinator.com/user?id=simonw | https://fedi.simonwillison.net/@simon | https://simonw.substack.com/ | https://x.com/simonw
+Ben Recht,UC Berkeley,训练效率、优化器与内核；推理、后训练与语言,https://bsky.app/profile/beenwrekt.bsky.social | https://people.eecs.berkeley.edu/~brecht/ | https://argmin.substack.com/
+Maxim Raginsky,University of Illinois Urbana-Champaign,推理、后训练与语言；可解释性与安全,https://bsky.app/profile/mraginsky.bsky.social | http://maxim.ece.illinois.edu | https://realizable.substack.com
+Naomi Saphra,Harvard University（Kempner Institute）,可解释性与安全；推理、后训练与语言,https://bsky.app/profile/nsaphra.bsky.social | https://github.com/nsaphra
+Thomas Dietterich,Oregon State University,可解释性与安全；评测,https://bsky.app/profile/tdietterich.bsky.social | https://web.engr.oregonstate.edu/~tgd/
+Jeremy Lewi,runme.dev,智能体与编程；训练、系统与效率,https://bsky.app/profile/jeremy.lewi.us | https://jeremy.lewi.us
+Sara Hooker,Adaption Labs (Adaption AI),训练效率、优化器与内核；多模态与生成,https://bsky.app/profile/sarahooker.bsky.social | https://github.com/sarahooker | https://x.com/sarahookr
+Daniel van Strien,Hugging Face,数据,https://bsky.app/profile/danielvanstrien.bsky.social | https://github.com/davanstrien | https://danielvanstrien.xyz/ | https://huggingface.co/davanstrien
+Nathan Lambert,Trillium Labs,推理、后训练与语言,https://www.interconnects.ai | https://bsky.app/profile/natolambert.bsky.social | https://github.com/natolambert | https://natolambert.com/ | https://sigmoid.social/@natolambert | https://scholar.google.com/citations?user=O4jW7BsAAAAJ | https://www.interconnects.ai/ | https://x.com/natolambert | https://www.youtube.com/@natolambert
+Jack Morris,Cornell University,可解释性与安全；推理、后训练与语言,https://jxmo.io/ | https://github.com/jxmorris12 | https://huggingface.co/jxm | https://blog.jxmo.io/ | https://x.com/jxmnop
+Chris Paxton,It Can Think / RoboPapers,世界模型、视觉与机器人；智能体与编程,https://bsky.app/profile/cpaxton.bsky.social | https://github.com/cpaxton | https://itcanthink.substack.com/
+Leandro von Werra,Hugging Face,推理、后训练与语言；数据,https://github.com/lvwerra
+Qiming Teng,BAAI（智源研究院）FlagOpen,AI 芯片与硬件；训练效率、优化器与内核,https://github.com/tengqm
+Iwan Kawrakow,Independent,推理系统；训练效率、优化器与内核,https://github.com/ikawrakow
+Kim Morrison,Lean FRO,评测；可解释性与安全,https://github.com/kim-em | https://tqft.net
+Xuehai Pan,Peking University（CFCS）,可解释性与安全；推理、后训练与语言,https://github.com/XuehaiPan
+Haozhe Wu,The University of Hong Kong,智能体与编程；推理、后训练与语言,https://github.com/warren618 | https://warren618.github.io
+Kobe Chen,Harbor Framework,智能体与编程；评测,https://github.com/kobe0938
+Huazhong (ji-huazhong),Zhejiang University,训练、系统与效率；AI 芯片与硬件,https://github.com/ji-huazhong
+Oliver König,NVIDIA,训练、系统与效率；训练效率、优化器与内核,https://github.com/ko3n1g
+Nick Hill,Inferact,推理系统；训练效率、优化器与内核,https://github.com/njhill
+Carlos Toledo,独立研究者,评测；可解释性与安全,https://github.com/carlostoledo1891 | https://www.carlostoledo.co/
+Sami Jaghouar,Prime Intellect,推理、后训练与语言；训练、系统与效率,https://github.com/samsja
+Bojie Li,19PINE-AI / 独立研究者,训练效率、优化器与内核；推理系统,https://01.me/ | https://github.com/bojieli
+Alexis Duburcq,Genesis Embodied AI,世界模型、视觉与机器人,https://github.com/duburcqa
+Mick,RadixArk,推理系统；多模态与生成,https://mickqian.github.io | https://github.com/mickqian
+Vignesh Kothapalli,Stanford University,新架构；推理、后训练与语言,https://github.com/kvignesh1420 | https://kvignesh1420.github.io/
+Adnan El Assadi,独立/高校研究者,评测；多模态与生成,https://github.com/AdnanElAssadi | https://adnanelassadi.github.io/
+Lucas Maes,Mila,世界模型、视觉与机器人；评测,https://github.com/lucas-maes
+cherry77-cloud,fla-org 贡献者,新架构；训练效率、优化器与内核,https://taking-lying-flat.github.io/blog/ | https://github.com/taking-lying-flat
+Chengshu Li,Stanford University（Palo Alto）,世界模型、视觉与机器人,https://github.com/ChengshuLi
+Neel Nanda,Google DeepMind,可解释性与安全,https://www.neelnanda.io/blog | https://bsky.app/profile/neelnanda.bsky.social | https://github.com/neelnanda-io | https://www.neelnanda.io/ | https://www.lesswrong.com/users/neel-nanda-1 | https://x.com/NeelNanda5 | https://www.youtube.com/channel/UCBMJ0D-omcRay8dh4QT0doQ
+Peng Xia,UNC-Chapel Hill,智能体与编程；推理、后训练与语言,https://github.com/richard-peng-xia | https://richard-peng-xia.github.io/
+Kilian Lieret,Meta,智能体与编程；评测,https://github.com/klieret | https://www.lieret.net
+Cheng Wan,RadixArk,推理系统；训练效率、优化器与内核,https://github.com/ch-wan
+Georgi Gerganov,Hugging Face,推理系统,https://github.com/ggerganov | https://ggerganov.com/ | https://social.vivaldi.net/@ggerganov | https://x.com/ggerganov | https://www.youtube.com/user/ggerganov
+Jane Xu,Meta（PyTorch）,训练效率、优化器与内核,https://github.com/janeyx99
+kacper-daftcode,独立开发者,AI 芯片与硬件；推理系统,https://github.com/kacper-daftcode
+Kashu Yamazaki,Carnegie Mellon University,世界模型、视觉与机器人,https://github.com/Kashu7100 | https://Kashu7100.github.io/
+Mika Senghaas,Prime Intellect,推理、后训练与语言；训练、系统与效率,https://github.com/mikasenghaas | https://mikasenghaas.de
+Luke Sernau,Anthropic,推理、后训练与语言,https://github.com/lsernau
+Xingyao Wang,OpenHands / All Hands AI,智能体与编程；推理、后训练与语言,https://github.com/xingyaoww | https://xwang.dev
+Joseph Bloom,Decode Research,可解释性与安全,https://github.com/jbloomAus
+Johnson (Johnsonms),Dao-AILab / FlashAttention,AI 芯片与硬件；训练效率、优化器与内核,https://github.com/Johnsonms
+Bryce Adelstein Lelbach,NVIDIA,AI 芯片与硬件；训练效率、优化器与内核,https://github.com/brycelelbach | https://x.com/blelbach
+Lawrence Feng,Carnegie Mellon University,可解释性与安全；评测,https://github.com/lawrencefeng17 | https://lawrencefeng17.github.io/ | https://www.lesswrong.com/users/lawrence-feng
+Quentin Gallouédec,Hugging Face,推理、后训练与语言,https://github.com/qgallouedec | https://x.com/QGallouedec
+Alex Shaw,Laude Institute,智能体与编程；评测,https://github.com/alexgshaw | https://www.alexgshaw.com/
+Anjie Hou,Shanghai Jiao Tong University,AI 芯片与硬件；训练、系统与效率,https://github.com/specture724
+Max Woolf,独立数据科学家,数据；评测,https://minimaxir.com | https://github.com/minimaxir
+Joshua Snyder,Gradiated,推理、后训练与语言；训练、系统与效率,https://github.com/joshsny
+Thomas Viehmann,MathInf / Lightning AI,AI 芯片与硬件；训练效率、优化器与内核,https://github.com/t-vi | https://lernapparat.de/
+Oriol Vinyals,Discovery Loop、224 Ventures,推理、后训练与语言,https://github.com/OriolVinyals | https://x.com/OriolVinyalsML
+Lewis Tunstall,Hugging Face,推理、后训练与语言,https://bsky.app/profile/lewtun.bsky.social | https://github.com/lewtun | https://lewtun.com/ | https://huggingface.co/lewtun | https://scholar.google.com/citations?user=Hc6MI0QAAAAJ | https://x.com/_lewtun
+Rui Yang,redai-studio（小红书）,推理、后训练与语言；训练、系统与效率,https://github.com/Yangruipis
+Albert Villanova del Moral,Hugging Face,推理、后训练与语言；数据,https://github.com/albertvillanova | https://albertvillanova.github.io/ | https://x.com/avillanovamoral
+Xiaoyu Zhang,RadixArk（SGLang）,推理系统；训练效率、优化器与内核,https://space.bilibili.com/30455390 | https://github.com/BBuf | https://www.zhihu.com/column/giantpandacv | https://www.zhihu.com/people/zhang-xiao-yu-45-67-74
+Aviv Bick,Carnegie Mellon University,新架构,https://github.com/AvivBick | https://avivbick.github.io
+Sebastian Raschka,Independent (RAIR Lab / 独立研究工程师与作者)、University of Wisconsin–Madison,推理、后训练与语言；新架构,https://magazine.sebastianraschka.com | https://sebastianraschka.com/blog/ | https://bsky.app/profile/rasbt.bsky.social | https://github.com/rasbt | https://sebastianraschka.com/ | https://scholar.google.com/citations?user=X4RCC0IAAAAJ | https://magazine.sebastianraschka.com/ | https://www.threads.net/@sebastianraschka | https://x.com/rasbt | https://www.youtube.com/c/SebastianRaschka
+Daniel Han,Unsloth AI,训练效率、优化器与内核；推理、后训练与语言,https://github.com/danielhanchen | https://x.com/danielhanchen
+Fergus Finn,Doubleword,AI 芯片与硬件；新架构,https://fergusfinn.com | https://github.com/fergusfinn
+Conor Hoekstra,NVIDIA,AI 芯片与硬件；训练效率、优化器与内核,https://github.com/codereport | https://codereport.ca/ | https://x.com/code_report
+Johnny Lin,Neuronpedia,可解释性与安全,https://github.com/hijohnnylin | https://johnnylin.co/
+ykwd,Approaching.AI,推理系统；训练、系统与效率,https://github.com/ykwd | https://ykwd.github.io/
+杜一帆 (EvanDuuu),datajuicer/data-juicer,数据；智能体与编程,https://github.com/EvanDuuu
+Feng Ren,kvcache-ai/Mooncake,推理系统；AI 芯片与硬件,https://github.com/alogfans | https://renfeng.org
+Teng Ma,Alibaba Group,推理系统；训练、系统与效率,https://github.com/stmatengss | https://stmatengss.github.io
+Songlin Yang,Thinking Machines Lab,新架构；训练效率、优化器与内核,https://github.com/sustcsonglin | https://sustcsonglin.github.io/ | https://scholar.google.com/citations?user=1chlis0AAAAJ | https://x.com/SonglinYang4
+Jingze (LoserCheems),FlagGems / KernelGen,AI 芯片与硬件；训练效率、优化器与内核,https://github.com/LoserCheems
+Lucia Quirke,Labyrinth Research,可解释性与安全；数据,https://github.com/luciaquirke
+Awni Hannun,Anthropic,训练效率、优化器与内核；AI 芯片与硬件,https://github.com/awni | https://awnihannun.com/ | https://huggingface.co/awni
+Stary (staryxchen),Tencent,推理系统；训练、系统与效率,https://github.com/staryxchen
+Ryan Huang,"Institute of Information Engineering, Chinese Academy of Sciences",训练、系统与效率；推理、后训练与语言,https://github.com/DrRyanHuang
+Alban Desmaison,PyTorch（Meta）,训练效率、优化器与内核；AI 芯片与硬件,https://github.com/albanD
+Yuyang Ding,veRL,智能体与编程；推理、后训练与语言,https://github.com/yyDing1
+Aroun Demeure,Independent,AI 芯片与硬件,https://github.com/ademeure
+Xiaomeng Zhao,Shanghai AI Laboratory（OpenDataLab）,数据,https://github.com/myhloli | https://myhloli.com
+Sergey Levine,UC Berkeley (EECS)、Physical Intelligence,世界模型、视觉与机器人,https://sergeylevine.substack.com | https://github.com/svlevine | https://people.eecs.berkeley.edu/~svlevine/ | https://sergeylevine.substack.com/ | https://x.com/svlevine
+Niklas Muennighoff,Cursor (Anysphere)、Stanford University,评测；数据,https://bsky.app/profile/muennighoff.bsky.social | https://github.com/Muennighoff | https://muennighoff.com | https://x.com/Muennighoff
+Wenjie Xu,kvcache-ai/Mooncake,推理系统；训练、系统与效率,https://github.com/Aionw
+MeiXin Chen,Alimama（阿里妈妈，HangZhou）,数据,https://github.com/cmgzn
+Yuxuan Zhang (TIGER-AI-Lab),TIGER-AI-Lab,智能体与编程；评测,https://github.com/reacher-z | https://yuxuan.world
+sunyi0505,fla-org 贡献者（杭州）,新架构；AI 芯片与硬件,https://github.com/sunyi0505
+LU Xinbo,verl Ascend 生态,训练、系统与效率；AI 芯片与硬件,https://lxb007981.github.io/ | https://github.com/lxb007981
+Shayne Longpre,MIT / EleutherAI,数据；评测,https://github.com/shayne-longpre | https://www.shaynelongpre.com/
+Keith Adler,Independent（Lean 4 形式化核验工程师）,推理、后训练与语言,https://github.com/keithadler | https://x.com/keithadler
+Yukun Cui,Renmin University of China,AI 芯片与硬件；训练效率、优化器与内核,https://github.com/Yukun-Cui | https://yukun-cui.github.io
+Sanbu,walkinglabs,推理、后训练与语言；训练效率、优化器与内核,https://www.aispacewalk.cn/ | https://github.com/sanbuphy
+Jee Jee Li,Inferact / vLLM-project,推理系统；训练效率、优化器与内核,https://github.com/jeejeelee
+Horace He,Thinking Machines Lab,训练、系统与效率；训练效率、优化器与内核,https://bsky.app/profile/chhillee.bsky.social | https://github.com/Chillee | https://horace.io/ | https://scholar.google.com/citations?user=exzHWOwAAAAJ | https://www.thonking.ai/ | https://x.com/cHHillee
+Dan Hendrycks,Center for AI Safety (CAIS),可解释性与安全；评测,https://github.com/hendrycks | https://danhendrycks.com/ | https://scholar.google.com/citations?user=czyretsAAAAJ | https://x.com/hendrycks
+Vaibhav Jindal,LinkedIn,训练效率、优化器与内核；AI 芯片与硬件,https://github.com/vaibhavjindal
+Thomas Wolf,Hugging Face,推理、后训练与语言；世界模型、视觉与机器人,https://bsky.app/profile/thomwolf.bsky.social | https://github.com/thomwolf | https://thomwolf.io/ | https://huggingface.co/thomwolf | https://x.com/Thom_Wolf
+Tim Moon,NVIDIA,训练、系统与效率；AI 芯片与硬件,https://github.com/timmoon10
+Perry Z.,TIGER-AI-Lab,智能体与编程；评测,https://github.com/Perry2004 | https://perryz.net
+Bingxiang He,Tsinghua University,数据；推理、后训练与语言,https://github.com/HBX-hbx | https://hbx-hbx.github.io/
+Cheng Qian,University of Illinois Urbana-Champaign（UIUC Blender Lab，清华计算机本科）,智能体与编程；世界模型、视觉与机器人,https://github.com/qiancheng0
+Huan-ang Gao,Tsinghua University（北京，AIR / THUNLP 合作圈）,推理、后训练与语言；世界模型、视觉与机器人,https://github.com/c7w
+Chelsea Finn,"Stanford University (CS & EE, IRIS Lab)、Physical Intelligence",世界模型、视觉与机器人,https://github.com/cbfinn | https://ai.stanford.edu/~cbfinn/ | https://scholar.google.com/citations?user=vfPE6hgAAAAJ | https://x.com/chelseabfinn
+Daquan Zhou,Tencent Hunyuan,多模态与生成；中国实验室基座模型,https://github.com/zhoudaquan
+Eric Jang,Google Brain / Robotics,世界模型、视觉与机器人,https://evjang.com/ | https://github.com/ericjang | https://x.com/ericjang11
+Kirthi Shankar Sivamani,NVIDIA,AI 芯片与硬件；训练、系统与效率,https://github.com/ksivaman | https://ksivaman.github.io
+Valérian Rey,NVIDIA,训练效率、优化器与内核,https://github.com/ValerianRey
+Adam Paszke,Google DeepMind,AI 芯片与硬件；训练、系统与效率,https://github.com/apaszke | https://apaszke.github.io
+Yuhong Sun,Onyx,数据；评测,https://github.com/yuhongsun96
+Hicham Badri,Mobius Labs（GitHub 公司字段写 Dropbox）,AI 芯片与硬件；推理系统,https://github.com/mobicham
+Hangjie Yuan,Alibaba DAMO / ZJU / MMLab@NTU（杭州、新加坡）,多模态与生成,https://github.com/JacobYuan7
+Loubna Ben Allal,Hugging Face,数据；推理、后训练与语言,https://github.com/loubnabnl | https://loubnabnl.github.io/
+Youquan Liu,（据 OmniLiDAR / La La LiDAR 论文合作圈）,世界模型、视觉与机器人,https://github.com/youquanl
+tastelikefeet,ModelScope / ms-swift,训练、系统与效率；中国实验室基座模型,https://github.com/tastelikefeet
+Nyakku Shigure,redai-studio（小红书）,训练、系统与效率；推理、后训练与语言,https://nyakku.moe | https://github.com/SigureMo
+Yunlin Mao,"Tongyi Lab, Alibaba Group",评测；中国实验室基座模型,https://github.com/Yunnglin
+Suhas Kotha,Stanford University,数据,https://github.com/kothasuhas | https://kothasuhas.github.io/
+Percy Liang,"Stanford University (CS, CRFM)、Together AI",评测；训练、系统与效率,https://github.com/percyliang | https://cs.stanford.edu/~pliang/ | https://scholar.google.com/citations?user=pouyVyUAAAAJ | https://x.com/percyliang
+Sayak Paul,Hugging Face,多模态与生成；训练效率、优化器与内核,https://github.com/sayakpaul | https://sayak.dev | https://huggingface.co/sayakpaul
+Bartosz Naskręcki,"Adam Mickiewicz University, Poznań",推理、后训练与语言；数据,https://github.com/nasqret | https://bnaskrecki.faculty.wmi.amu.edu.pl | https://scholar.google.com/citations?user=CdSaCfYAAAAJ
+Jiang Zhuosong,National University of Singapore,训练、系统与效率,https://github.com/JazyJiang
+bhsueh_NV,NVIDIA,AI 芯片与硬件；推理系统,https://github.com/byshiue
+Jianlin Su,Moonshot AI（月之暗面）,训练效率、优化器与内核；中国实验室基座模型；新架构,https://kexue.fm/ | https://github.com/bojone | https://www.zhihu.com/people/su-jian-lin-22
+DefTruth,唯品会（Vipshop）/ xlite-dev,训练效率、优化器与内核；推理系统,https://github.com/DefTruth | https://deftruth.github.io
+Claas Voelcker,cvoelcker.de,世界模型、视觉与机器人；推理、后训练与语言,https://bsky.app/profile/cvoelcker.bsky.social | https://github.com/cvoelcker | https://cvoelcker.de
+Yann LeCun,AMI Labs、New York University,世界模型、视觉与机器人,https://bsky.app/profile/yann-lecun.bsky.social | https://github.com/ylecun | http://yann.lecun.com/ | https://openreview.net/profile?id=~Yann_LeCun1 | https://scholar.google.com/citations?user=WLN3QrAAAAAJ | https://www.threads.net/@yannlecun | https://x.com/ylecun
+Jian Hu,NVIDIA Research,推理、后训练与语言；训练、系统与效率,https://github.com/hijkzzz | https://hijkzzz.github.io/ | https://scholar.google.com/citations?user=-xt5vGkAAAAJ | https://x.com/hijkzzz | https://www.zhihu.com/people/chu-qi-6-41
+Joel,ByteDance,训练、系统与效率；推理、后训练与语言,https://github.com/wuxibin89
+David Chanin,University College London（UCL）,可解释性与安全,https://github.com/chanind | https://chanind.github.io/
+Leng Yue,Fish Audio（39 AI）,多模态与生成,https://github.com/leng-yue | https://lengyue.me
+Stella Biderman,EleutherAI、Booz Allen Hamilton,评测；可解释性与安全,https://github.com/StellaAthena | https://www.stellabiderman.com/ | https://x.com/blancheminerva
+Hamel Husain,Parlance Labs、GitHub,评测；智能体与编程,https://hamel.dev/ | https://bsky.app/profile/hamel.bsky.social | https://github.com/hamelsmu | https://x.com/HamelHusain
+Yao Mu,The University of Hong Kong / Shanghai AI Laboratory,世界模型、视觉与机器人,https://github.com/yaomarkmu | https://yaomarkmu.github.io/
+Danfei Xu,Georgia Tech / NVIDIA Research（Stanford PhD）,世界模型、视觉与机器人,https://github.com/danfeix
+Yuke Zhu,UT Austin / NVIDIA（GEAR）,世界模型、视觉与机器人,https://github.com/yukezhu | https://yukezhu.me/
+Zihao Ye,University of Washington,训练效率、优化器与内核；推理系统,https://expye.com/ | https://github.com/yzh119
+Baber Abbasi,EleutherAI,评测；推理、后训练与语言,https://github.com/baberabb
+Ranjay Krishna,University of Washington / Ai2,多模态与生成；世界模型、视觉与机器人,https://github.com/ranjaykrishna
+Byron Hsu,Periodic Labs（前 xAI）,训练效率、优化器与内核；AI 芯片与硬件,https://github.com/ByronHsu
+Yujie Wei,Fudan University（上海）,多模态与生成；训练效率、优化器与内核,https://github.com/weilllllls
+Shaohan Huang,Microsoft Research,中国实验室基座模型；新架构,https://github.com/buaahsh
+Li Dong,Microsoft Research,新架构；推理、后训练与语言,https://github.com/donglixp | http://dong.li
+Furu Wei,Microsoft Research Asia,推理、后训练与语言；新架构,https://www.microsoft.com/en-us/research/people/fuwei/
+Zhihao Zhan,Microsoft Research Asia,智能体与编程；推理、后训练与语言,https://github.com/zhan8855
+Yutao Sun,Tsinghua University,新架构；训练效率、优化器与内核,https://github.com/sunyt32 | https://sunyt32.github.io/
+Weilin Zhao,Tsinghua University（THUNLP / OpenBMB）,新架构；推理系统,https://github.com/Achazwl
+Jiazhao Zhang,Peking University（Center on Frontiers of Computing Studies）,世界模型、视觉与机器人；智能体与编程,https://github.com/jzhzhang | https://jzhzhang.github.io/
+Quentin Lhoest,Hugging Face（Paris）,数据,https://github.com/lhoestq
+Graham Neubig,Carnegie Mellon University、All Hands AI (OpenHands),智能体与编程；推理、后训练与语言,https://bsky.app/profile/gneubig.bsky.social | https://github.com/neubig | https://www.phontron.com/ | https://x.com/gneubig
+Charles Hernandez,vLLM / Neural Magic（前 Meta）,训练效率、优化器与内核；推理系统,https://github.com/HDCharles
+Andrew V. Sutherland,Massachusetts Institute of Technology,推理、后训练与语言,https://github.com/AndrewVSutherland | https://math.mit.edu/~drew/ | https://scholar.google.com/citations?user=WrmZwKkAAAAJ
+Zhifu Gao,Alibaba（通义语音 / FunASR）,多模态与生成；中国实验室基座模型,https://github.com/LauraGPT
+Isotr0py,Inferact / vLLM-project,推理系统；多模态与生成,https://github.com/Isotr0py | https://isotr0py.github.io/
+Hongyu Jia,Sand.ai / Tsinghua University,多模态与生成；训练效率、优化器与内核,https://github.com/jiahy0825
+Hongxin Liu,HPC-AI Tech（潞晨科技 ColossalAI）,训练、系统与效率,https://github.com/ver217
+Gonçalo Paulo,EleutherAI,可解释性与安全；训练效率、优化器与内核,https://github.com/SrGonao
+Thomas Fel,Goodfire（前 Thales / ANITI）,可解释性与安全,https://github.com/fel-thomas | https://thomasfel.me
+Kaiwen Liu,Shanghai AI Laboratory（OpenDataLab）,数据,https://github.com/papayalove
+Binhang Yuan,Hong Kong University of Science and Technology (HKUST),训练、系统与效率；推理、后训练与语言,https://github.com/BinhangYuan | https://binhangyuan.github.io/
+Hantao Lou,Peking University,可解释性与安全；推理、后训练与语言,https://github.com/htlou | https://htlou.github.io
+Sizhou Chen,Datawhale,智能体与编程；多模态与生成,https://github.com/jjyaoao
+Tri Dao,Princeton University (CS)、Together AI,训练效率、优化器与内核；新架构；推理系统,https://tridao.me/ | https://github.com/tridao | https://scholar.google.com/citations?user=NQRw0bQAAAAJ | https://x.com/tri_dao
+Jim Fan,NVIDIA、Stanford University,世界模型、视觉与机器人；智能体与编程,https://jimfan.me/index.xml | https://github.com/DrJimFan | https://jimfan.me/ | https://scholar.google.com/citations?user=sljtWIUAAAAJ | https://x.com/DrJimFan
+Song Han,Massachusetts Institute of Technology（MIT EECS）/ NVIDIA,训练效率、优化器与内核；推理系统,https://github.com/songhan
+Ying Shuangshuang,Beihang University,AI 芯片与硬件；训练效率、优化器与内核,https://github.com/ShawnsYing
+Peilin Li,Tsinghua University,训练效率、优化器与内核；推理系统,https://github.com/JimmyPeilinLi
+ycjcl868 (Charles),ByteDance Seed,智能体与编程,https://rustc.cloud/ | https://github.com/ycjcl868 | https://rustc.cloud | https://x.com/ycjcl
+Kaiyan Zhang,FrontisAI（北京；清华大学 C3I 博士）,推理、后训练与语言；中国实验室基座模型,https://github.com/iseesaw
+Yaowei Zheng,Beihang University,推理、后训练与语言,https://github.com/hiyouga | https://x.com/code_hiyouga
+Zhangchi Feng,Beihang University,推理、后训练与语言；多模态与生成,https://github.com/BUAADreamer | https://scholar.google.com/citations?user=28WobD8AAAAJ | https://www.zhihu.com/people/brownsearch
+RunningLeon,OpenMMLab,推理系统,https://github.com/RunningLeon | https://runningleon.github.io
+Yuxin Wu,Moonshot AI,中国实验室基座模型；训练、系统与效率,https://github.com/ppwwyyxx | http://ppwwyyxx.com/
+Wentao Ye,vLLM,推理系统；训练效率、优化器与内核,https://github.com/yewentao256 | https://wentao.site
+Baizhou Zhang,RadixArk,推理系统；训练效率、优化器与内核,https://github.com/Fridge003
+Jianhong Tu,阿里巴巴 Qwen 团队,智能体与编程；中国实验室基座模型,https://github.com/tuhahaha
+Bo Peng (Princeton),Princeton University（本科北大图灵班）,AI 芯片与硬件；可解释性与安全,https://github.com/builtin-pb | https://p-b-p-b.github.io/
+George Hotz,tiny corp（tinygrad）、comma.ai,AI 芯片与硬件；训练效率、优化器与内核,https://github.com/geohot | https://geohot.com
+Jan Leike,Anthropic,可解释性与安全,https://bsky.app/profile/janleike.bsky.social | https://jan.leike.name/ | https://scholar.google.com/citations?user=beiWcokAAAAJ | https://aligned.substack.com/ | https://x.com/janleike
+Yoshitomo Matsubara,Yahoo,训练效率、优化器与内核；推理系统,https://bsky.app/profile/yoshitomo-matsubara.net | https://github.com/yoshitomo-matsubara | https://yoshitomo-matsubara.net/
+Mingyu Ding,University of North Carolina at Chapel Hill（IDEAL@UNC）,世界模型、视觉与机器人,https://github.com/dingmyu
+Chaofan Yu,inclusionAI / Ant Group 生态,新架构；AI 芯片与硬件,https://github.com/icavan
+Hongyang Li,The University of Hong Kong（OpenDriveLab）,世界模型、视觉与机器人,https://github.com/hli2020 | https://lihongyang.info | https://x.com/francislee2020
+Xiaosong Jia,Shanghai Jiao Tong University / OpenDriveLab（上海）,世界模型、视觉与机器人,https://github.com/jiaxiaosong1002
+Jian Yang,QwenLM/Qwen3-Coder,智能体与编程；中国实验室基座模型,https://github.com/CSJianYang
+Manling Li,Northwestern University / UIUC 合作圈（据 Embodied Agent Interface 论文与 GitHub）,世界模型、视觉与机器人；智能体与编程,https://github.com/limanling
+Ruohan Zhang,Stanford University（CA）,世界模型、视觉与机器人,https://github.com/corgiTrax
+penguin_wwy,编译器 / 静态分析,AI 芯片与硬件；训练效率、优化器与内核,https://penguin-wenyang.wang | https://github.com/penguin-wwy
+Liangsheng Yin,RadixArk,推理系统,https://github.com/hnyls2002 | https://x.com/lsyincs
+Joel Niklaus,Hugging Face,数据；评测,https://bsky.app/profile/joelniklaus.bsky.social | https://github.com/JoelNiklaus | https://niklaus.ai | https://huggingface.co/joelniklaus
+Jinghan Hu,ModelScope,训练、系统与效率；中国实验室基座模型,https://github.com/hjh0119
+Kaichen Zhang,HKU / NTU,评测；多模态与生成,https://github.com/kcz358 | https://kcz358.github.io
+Zhixuan Liang,The University of Hong Kong（HKU-MMLab）,世界模型、视觉与机器人,https://github.com/Liang-ZX
+Shiwei Zhang,Alibaba Group（通义万相 Wan）,多模态与生成,https://github.com/Steven-SWZhang
+Gaël Varoquaux,Inria,数据；评测,https://gael-varoquaux.info | https://bsky.app/profile/gaelvaroquaux.bsky.social | https://github.com/GaelVaroquaux
+Xinlong Chen,Tencent / Zhejiang University（Shenzhen）,多模态与生成；世界模型、视觉与机器人,https://github.com/Xinlong-Chen
+Pieter Abbeel,UC Berkeley (EECS)、Covariant,世界模型、视觉与机器人,https://people.eecs.berkeley.edu/~pabbeel/ | https://x.com/pabbeel
+Shuaizhi Cheng,Harbin Institute of Technology,可解释性与安全；评测,https://github.com/koriyoshi2041 | https://parafee.me/
+Erle Zhu,Tsinghua University,数据；推理、后训练与语言,https://github.com/Lez-3f
+Xin Huang,Fudan University（博士生，HUST 硕士）,推理系统；训练效率、优化器与内核,https://github.com/isHuangXin
+Yilun Chen,The Chinese University of Hong Kong / Shanghai AI Laboratory,世界模型、视觉与机器人,https://github.com/chenyilun95 | https://yilunchen.com/about
+KMnO4-zx,Datawhale,推理、后训练与语言；数据,https://github.com/KMnO4-zx
+Wei Chow,Zhejiang University / ByteDance（据 MERIT 项目页作者单位）,世界模型、视觉与机器人；多模态与生成,https://github.com/weichow23
+Rishi Bommasani,Stanford University（CRFM / NLP）,评测；数据,https://github.com/rishibommasani
+Beren Millidge,Zyphra,新架构；推理、后训练与语言,https://beren.io/ | https://github.com/BerenMillidge
+Wenbo Hu,The Chinese University of Hong Kong,世界模型、视觉与机器人；多模态与生成,https://github.com/wbhu | https://wbhu.github.io/
+Dimitris Papailiopoulos,Microsoft Research、University of Wisconsin–Madison,推理、后训练与语言,https://bsky.app/profile/dimitrisp.bsky.social | https://github.com/anadim | https://papail.io/ | https://scholar.google.com/citations?user=hYi6i9sAAAAJ | https://dimitrisp.substack.com/ | https://x.com/DimitrisPapail
+Runji Wang,DeepSeek / smallpond,数据；训练、系统与效率,https://github.com/wangrunji0408
+Hollow Man,Aalto University,训练、系统与效率；推理、后训练与语言,https://github.com/HollowMan6 | https://hollowman6.github.io/resume
+Zhenjie Yang,Fudan University / OpenDriveLab（上海、香港）,世界模型、视觉与机器人,https://github.com/jayyoung0802
+Lingdong Kong,National University of Singapore,世界模型、视觉与机器人；评测,https://github.com/ldkong1205 | https://ldkong.com
+Ziwei Liu,Nanyang Technological University（Singapore）,世界模型、视觉与机器人；多模态与生成,https://github.com/liuziwei7
+Xipeng Qiu,Fudan University,中国实验室基座模型；数据,https://github.com/xpqiu | https://xpqiu.github.io/
+Michael Rubinstein,University of Waterloo,推理、后训练与语言,https://github.com/mrubinst | https://www.math.uwaterloo.ca/~mrubinst/
+Maarten Grootendorst,Google DeepMind,推理、后训练与语言；可解释性与安全,https://github.com/MaartenGr | https://newsletter.maartengrootendorst.com/
+Yuekai Zhang,NVIDIA（上海）,多模态与生成；推理系统,https://github.com/yuekaizhang | https://scholar.google.com/citations?user=YGmuq3UAAAAJ&hl=en
+Joseph E. Gonzalez,UC Berkeley EECS（Sky Computing Lab）,训练、系统与效率；推理系统,https://github.com/jegonzal | http://eecs.berkeley.edu/~jegonzal
+Cameron R. Wolfe,Netflix（Rice University PhD）,推理、后训练与语言,https://cameronrwolfe.substack.com/ | https://cwolferesearch.substack.com/ | https://x.com/cwolferesearch
+Lei Wang,Peking University（tile-ai 社区）,AI 芯片与硬件；训练效率、优化器与内核,https://github.com/LeiWang1999
+Qixiu Li,Tsinghua University / Microsoft,世界模型、视觉与机器人,https://github.com/arnoldland
+Jaden Fiotto-Kaufman,National Deep Inference Fabric（NDIF）,可解释性与安全,https://github.com/JadenFiotto-Kaufman | https://ndif.us/
+Zhengyi Luo,NVIDIA GEAR（CMU PhD）,世界模型、视觉与机器人,https://github.com/zhengyiluo
+Jesse Cai,Meta（PyTorch）,训练效率、优化器与内核；AI 芯片与硬件,https://github.com/jcaip | https://jcaip.github.io
+Keren Zhou,George Mason University,训练效率、优化器与内核；训练、系统与效率,https://github.com/Jokeren | https://www.jokeren.tech/ | https://scholar.google.com/citations?user=5qCK-R0AAAAJ | https://x.com/ZhouKeren
+Elliot Arledge,独立研究者,AI 芯片与硬件；评测,https://elliotarledge.com | https://github.com/Infatoshi
+Lyra C,独立研究者,可解释性与安全；新架构,https://github.com/lyramakesmusic | https://lyraaaa.dev/
+François Chollet,Ndea、ARC Prize Foundation,评测；推理、后训练与语言,https://fchollet.substack.com | https://github.com/fchollet | https://fchollet.com/ | https://fchollet.substack.com/ | https://x.com/fchollet
+Yang Fan,"Tongyi Lab, Alibaba Group",推理、后训练与语言；中国实验室基座模型,https://github.com/fyabc
+Lucas Beyer,Meta Superintelligence Labs (MSL) Zürich、OpenAI,多模态与生成；评测,https://bsky.app/profile/giffmana.ai | https://github.com/lucasb-eyer | https://lucasb.eyer.be/ | https://scholar.google.com/citations?user=p2gwhK4AAAAJ | https://x.com/giffmana
+Zhiyuan Li,fla-org / Kimi Linear 合作者,新架构；训练效率、优化器与内核,https://zhiyuan1i.github.io/ | https://github.com/zhiyuan1i
+Siqiao Huang,Tsinghua University,世界模型、视觉与机器人；评测,https://github.com/knightnemo | https://knightnemo.github.io
+Jack Merullo,Brown University,可解释性与安全,https://bsky.app/profile/jackmerullo.bsky.social | https://github.com/jmerullo | https://jmerullo.github.io
+Noam Brown,OpenAI,推理、后训练与语言,https://bsky.app/profile/polynoamial.bsky.social | https://github.com/noambrown | https://noambrown.com/ | https://scholar.google.com/citations?user=RLDbLcUAAAAJ | https://x.com/polynoamial
+Sabri Eyuboglu,Stanford University（Hazy Research 合作圈）,新架构；推理系统,https://github.com/seyuboglu
+Driss Guessous,Meta (PyTorch),训练效率、优化器与内核,https://github.com/drisspg
+Jason Wei,Mercor,推理、后训练与语言；智能体与编程,https://www.jasonwei.net/blog | https://github.com/jasonwei20 | https://www.jasonwei.net/ | https://scholar.google.com/citations?user=wA5TK_0AAAAJ | https://x.com/_jasonwei
+Chunran Zheng,The University of Hong Kong（MaRS Lab）/ 西安交通大学,世界模型、视觉与机器人,https://github.com/xuankuzcr | https://zhengchunran.com/
+Jinyang Su,kvcache-ai/Mooncake,推理系统；训练、系统与效率,https://github.com/xiaguan
+Yoav Goldberg,Bar-Ilan University、Allen Institute for AI (Ai2),推理、后训练与语言,https://bsky.app/profile/yoavgo.bsky.social | https://github.com/yoavg | https://yoavg.github.io/ | https://x.com/yoavgo
+Lilian Weng,OpenAI,可解释性与安全；智能体与编程,https://lilianweng.github.io/ | https://github.com/lilianweng | https://scholar.google.com/citations?user=dCa-pW8AAAAJ | https://x.com/lilianweng
+Yining Hong,"University of California, Los Angeles（UCLA）",世界模型、视觉与机器人,https://github.com/evelinehong
+Fei-Fei Li,AMD、Stanford University,世界模型、视觉与机器人,https://bsky.app/profile/drfeifei.bsky.social | https://profiles.stanford.edu/fei-fei-li | https://x.com/drfeifei
+Alan Cooney,UK AI Safety Institute,可解释性与安全,https://github.com/alan-cooney
+An Yang,Alibaba Qwen Team（阿里通义千问）,中国实验室基座模型,
+Bo Zheng,Alibaba Qwen Team（阿里通义千问）,中国实验室基座模型,
+Chenfei Wu,"Tongyi Lab, Alibaba（Qwen）",多模态与生成；中国实验室基座模型,https://github.com/chenfei-wu | https://chenfei-wu.github.io/
+Dayiheng Liu,阿里巴巴 ATH 事业群 Token Foundry（Qwen LLM）,中国实验室基座模型；推理、后训练与语言,https://github.com/dayihengliu | https://dayihengliu.github.io/
+Shengming Yin,Alibaba Qwen（据 Qwen-Image-Layered / Qwen-SVG 论文合作圈）,多模态与生成；世界模型、视觉与机器人,https://github.com/shengming-yin
+Andrej Karpathy,Eureka Labs,训练、系统与效率；智能体与编程,https://karpathy.bearblog.dev/ | https://github.com/karpathy | https://news.ycombinator.com/user?id=karpathy | https://karpathy.ai/ | https://scholar.google.com/citations?user=l8WuQJgAAAAJ | https://x.com/karpathy | https://www.youtube.com/@AndrejKarpathy
+Fanyi Pu,Nanyang Technological University,评测；多模态与生成,https://github.com/pufanyi | https://pufanyi.com
+Ziwei Yuan,Tsinghua University（KVCache.AI / ktransformers 团队）,推理系统,https://github.com/KMSorSMS | https://kmsorsms.github.io/
+Fareed Khan,独立研究者,推理系统；训练效率、优化器与内核,https://github.com/FareedKhan-dev
+Tao Sun,Eigent.AI,智能体与编程；多模态与生成,https://github.com/fengju0213
+Andrew Ng,DeepLearning.AI、AI Fund,智能体与编程；推理、后训练与语言,https://github.com/andrewyng | https://www.andrewng.org/ | https://x.com/AndrewYNg
+Yu Zhang,Moonshot AI（月之暗面）,新架构；训练效率、优化器与内核,https://github.com/yzhangcs | https://yzhang.site/ | https://scholar.google.com/citations?user=y3JK-1oAAAAJ | https://x.com/yzhang_cs
+Zhenjia Xu,Columbia University（Bay Area）,世界模型、视觉与机器人,https://github.com/zhenjia-xu | https://zhenjiaxu.com/
+Jiajun Wu,Stanford University,世界模型、视觉与机器人,https://github.com/jiajunwu | http://jiajunwu.com
+Axi404,Xi'an Jiaotong University,世界模型、视觉与机器人,https://github.com/Axi404 | https://axi404.top
+Remi Cadene,Hugging Face,世界模型、视觉与机器人,https://bsky.app/profile/remicadene.bsky.social | https://github.com/Cadene | http://remicadene.com | https://huggingface.co/cadene
+Peiyuan Zhang,LMMs-Lab,评测；多模态与生成,https://github.com/jzhang38 | https://jzhang38.github.io/
+Xiangyu Zhao,Shanghai Jiao Tong University / Kimi（此前 ByteDance Seed、Shanghai AI Lab）,评测；多模态与生成,https://github.com/PhoenixZ810
+Xiaochen Ma,HKUST,数据；多模态与生成,https://github.com/SunnyHaze | https://ma.xiaochen.world
+Yuxuan Tong,ByteDance Seed、Tsinghua University,推理、后训练与语言；智能体与编程,https://github.com/tongyx361 | https://tongyx361.github.io/ | https://huggingface.co/tongyx361 | https://scholar.google.com/citations?user=6E0O8LcAAAAJ | https://x.com/tongyx361
+Hynek Kydlíček,Hugging Face,数据,https://bsky.app/profile/hynky.bsky.social | https://github.com/hynky1999
+Rulin Shao,University of Washington / Meta AI,推理、后训练与语言；评测,https://github.com/RulinShao | https://rulinshao.github.io/
+nihui,Tencent/ncnn（以 ID 公开活动）,AI 芯片与硬件；推理系统,https://github.com/nihui | https://x.com/nihui
+Ce Ge,ByteDance Seed（此前阿里巴巴通义实验室）,数据,https://github.com/drcege | https://sites.google.com/view/drcege
+Shunyu Yao,OpenAI,智能体与编程；推理、后训练与语言,https://ysymyth.github.io/feed.xml | https://github.com/ysymyth | https://ysymyth.github.io/ | https://scholar.google.com/citations?user=qJBXk9cAAAAJ | https://x.com/ShunyuYao12
+Tom Sarihan,Harrisburg University of Science and Technology,评测；推理系统,https://github.com/tsarihan
+Sasha Rush,Cursor (Anysphere)、Cornell Tech,训练效率、优化器与内核；智能体与编程,https://bsky.app/profile/srushnlp.bsky.social | https://github.com/srush | https://rush-nlp.com/ | https://x.com/srush_nlp | https://www.youtube.com/@srush_nlp
+Hao Zhang,UC San Diego (HDSI & CSE)、UC Berkeley,推理系统；训练、系统与效率,https://hao-ai-lab.github.io/blogs/ | https://github.com/zhisbug | https://haozhang.ai/ | https://x.com/haozhangml
+Harry Mellor,Hugging Face,推理系统；训练、系统与效率,https://github.com/hmellor
+Peiji Li,Fudan University / Shanghai AI Laboratory（上海）,推理、后训练与语言,https://github.com/FlyingDutchman26
+Benedikt Stroebl,Princeton University（CITP）,评测；智能体与编程,https://github.com/benediktstroebl
+Sayash Kapoor,Princeton University,评测；智能体与编程,https://github.com/ksayash
+Adam Belfki,National Deep Inference Fabric（NDIF）,可解释性与安全,https://github.com/AdamBelfki3 | https://adambelfki.com/ | https://x.com/adambelfki
+Stas Bekman,Stasosphere Online Inc.、Hugging Face,训练、系统与效率；训练效率、优化器与内核,https://stasosphere.com/machine-learning/ | https://github.com/stas00 | https://x.com/StasBekman
+Ao Liang,National University of Singapore (NUS),世界模型、视觉与机器人,https://github.com/AlanLiangC | https://alanliangc.github.io/
+Amrith Setlur,Carnegie Mellon University（Machine Learning Department）,推理、后训练与语言,https://github.com/ars22
+Aviral Kumar,Carnegie Mellon University（UC Berkeley PhD）,推理、后训练与语言；世界模型、视觉与机器人,https://github.com/aviralkumar2907
+Piotr Bialecki,NVIDIA,训练效率、优化器与内核；AI 芯片与硬件,https://github.com/ptrblck | https://discuss.pytorch.org/u/ptrblck
+Jiarui Fang,ByteDance（前腾讯混元 / 潞晨科技 ColossalAI）,多模态与生成；推理系统,https://github.com/feifeibear | https://fangjiarui.github.io/ | https://www.zhihu.com/people/feifeibear
+Jonathan Frankle,Databricks,训练、系统与效率；数据,https://bsky.app/profile/jfrankle.com | https://github.com/jfrankle | https://www.jfrankle.com/ | https://scholar.google.com/citations?user=MlLJapIAAAAJ | https://x.com/jefrankle
+Juntao Dai,Physis,可解释性与安全；推理、后训练与语言,https://github.com/calico-1226
+Boyuan Chen,Peking University / Physis-AI,可解释性与安全；世界模型、视觉与机器人,https://github.com/cby-pku | https://cby-pku.github.io/
+Jiaming Ji,Peking University,可解释性与安全；推理、后训练与语言,https://github.com/zmsn-2077
+Jiayi Zhou,Peking University,可解释性与安全；多模态与生成,https://github.com/Gaiejj | https://gaiejj.github.io/
+Tivadar Danka,The Palindrome,可解释性与安全；新架构,https://tivadardanka.com | https://github.com/cosmic-cortex | https://thepalindrome.org
+Woosuk Kwon,Inferact、UC Berkeley,推理系统,https://github.com/WoosukKwon | https://woosuk.me/ | https://scholar.google.com/citations?user=_AT3eUcAAAAJ | https://x.com/woosuk_k
+Huaxiu Yao,UNC-Chapel Hill,智能体与编程；推理、后训练与语言,https://github.com/huaxiuyao | http://huaxiuyao.strikingly.com/
+Haoqin Tu,UC Santa Cruz,智能体与编程；多模态与生成,https://github.com/ImKeTT | https://haqtu.me
+Yiyang Zhou,UNC（Huaxiu Yao 组）,多模态与生成；智能体与编程,https://github.com/YiyangZhou
+Yuhui Zhang,Stanford University,多模态与生成；数据,https://github.com/yuhui-zh15
+Shengding Hu,Tsinghua University（THUNLP）,智能体与编程；中国实验室基座模型,https://github.com/ShengdingHu | https://shengdinghu.github.io/
+Shiyu Huang,Roban AI（THUDM 公开成员）,推理、后训练与语言；智能体与编程,https://github.com/huangshiyu13 | https://huangshiyu13.github.io/ | https://www.zhihu.com/people/huangshiyu.me
+Linyang Li,Fudan University（FudanNLP，上海）,数据；可解释性与安全,https://github.com/LinyangLee
+Justin Johnson,University of Michigan / World Labs,世界模型、视觉与机器人；多模态与生成,https://github.com/jcjohnson
+Dawei Gao,Alibaba Tongyi（通义实验室）,智能体与编程,https://github.com/DavdGao | https://davdgao.github.io/ | https://x.com/daweigaooooo
+minatoyukinaa,QwenLM/FlashQLA 开源社区,新架构；AI 芯片与硬件,https://github.com/minatoyukinaa
+Albert Gu,Carnegie Mellon University (Machine Learning Department)、Cartesia,新架构；训练效率、优化器与内核,https://github.com/albertfgu | https://x.com/_albertgu
+Hongyi Jin,Carnegie Mellon University,训练、系统与效率；AI 芯片与硬件,https://github.com/jinhongyii
+Bangwei Gong,MiniMax,中国实验室基座模型；新架构,
+Shaobo Wang,Shanghai Jiao Tong University,数据；训练效率、优化器与内核,https://github.com/gszfwsb | https://gszfwsb.github.io
+Jiaqi Wang,Shanghai AI Laboratory / OpenMMLab（Hong Kong）,多模态与生成；评测,https://github.com/myownskyW7
+Sarah Wiegreffe,University of Maryland,可解释性与安全；推理、后训练与语言,https://bsky.app/profile/sarah-nlp.bsky.social | https://github.com/sarahwie | https://sarahwie.github.io
+Thien Tran,Independent（Singapore）,AI 芯片与硬件；训练效率、优化器与内核,https://github.com/gau-nernst | https://gau-nernst.github.io/
+Xu Sun,Peking University（北京）,推理、后训练与语言；数据,https://github.com/xusun26
+Yuntong8888,Tencent Cloud,智能体与编程；数据,https://github.com/Yuntong8888
+Wenhao Xie,Peking University / tile-ai 社区（TileLang 团队）,AI 芯片与硬件；训练效率、优化器与内核,https://github.com/xwhzz
+Tianyu Liu,Meta（PyTorch）,训练、系统与效率,https://github.com/tianyu-l
+Yusheng Su,RadixArk / AMD（清华大学毕业，现居 California）,训练、系统与效率；推理、后训练与语言,https://github.com/yushengsu-thu
+Shenyuan Gao,NVIDIA GEAR,世界模型、视觉与机器人,https://github.com/Little-Podi
+Jintao Huang,Alibaba ModelScope、USTC（中国科学技术大学）,推理、后训练与语言；训练、系统与效率,https://github.com/Jintao-Huang
+Jiazhi Yang,The Chinese University of Hong Kong（MMLab）/ OpenDriveLab,世界模型、视觉与机器人,https://github.com/YTEP-ZHI | https://jiazyang.github.io/ | https://x.com/jiazhi_yang2024
+Tianyu Li,OpenDriveLab（上海）,世界模型、视觉与机器人,https://github.com/sephyli
+Baosong Yang,Alibaba Qwen Team（阿里通义千问）,中国实验室基座模型；推理、后训练与语言,
+dt-yy,OpenDataLab / MinerU,数据；多模态与生成,https://github.com/dt-yy
+Kevin Murphy,Google DeepMind、University of British Columbia,世界模型、视觉与机器人；推理、后训练与语言,https://bsky.app/profile/sirbayes.bsky.social | https://github.com/murphyk | https://murphyk.github.io/ | https://x.com/sirbayes
+Quentin Anthony,Zyphra,训练、系统与效率；新架构,https://github.com/Quentin-Anthony | https://quentin-anthony.github.io/
+Alex Zhang,MIT,智能体与编程；推理、后训练与语言,https://github.com/alexzhang13 | https://alexzhang13.github.io
+Bohan Zeng,Peking University（据与 Wentao Zhang / Hao Liang 合作论文）,世界模型、视觉与机器人；多模态与生成,https://github.com/zengbohan0217
+Hengkai Tan,Shengshu Vidu / Tsinghua University,世界模型、视觉与机器人；多模态与生成,https://github.com/thkkk
+Arthur Conmy,Anthropic,可解释性与安全,https://bsky.app/profile/arthurconmy.bsky.social | https://github.com/ArthurConmy | https://x.com/ArthurConmy
+tc-mb,MiniCPM-V / MiniCPM-o 团队（OpenBMB）,多模态与生成；推理系统,https://github.com/tc-mb
+Lifan Yuan,"UIUC（GitHub 所在地 Urbana-Champaign, IL）",数据；推理、后训练与语言,https://github.com/lifan-yuan
+Henry He,Stanford University,推理系统；训练、系统与效率,https://github.com/zengxiao-he | https://henryhe.ai
+Shenggui Li,Nanyang Technological University（HPC-AI Tech）,训练、系统与效率,https://github.com/FrankLeeeee | https://franklee.xyz/ | https://x.com/frankkklee
+Wei Fu,Tsinghua University / Ant Group（inclusionAI AReaL）,推理、后训练与语言；训练、系统与效率,https://github.com/garrett4wade
+Zhi Cao,University of Michigan / Stanford SVL,世界模型、视觉与机器人；智能体与编程,https://github.com/ExcitedButter | https://excitedbutter.github.io
+Ying Sheng,RadixArk、Stanford University,推理系统,https://github.com/Ying1123 | https://sites.google.com/view/yingsheng
+Zimo Meng,Peking University,数据；多模态与生成,https://github.com/MOLYHECI | https://molyheci.github.io
+Alvaro Bartolome,Hugging Face,数据；推理系统,https://alvarobartt.com | https://github.com/alvarobartt
+François Fleuret,Meta FAIR、University of Geneva,训练、系统与效率；新架构,https://bsky.app/profile/francois.fleuret.org | https://fleuret.org/francois/ | https://x.com/francoisfleuret
+Jeff Dean,Discovery Loop,训练、系统与效率；AI 芯片与硬件,https://bsky.app/profile/jeffdean.bsky.social | https://x.com/JeffDean
+Lysandre Debut,Hugging Face（Paris）,训练、系统与效率；推理系统,https://github.com/LysandreJik
+cher (cherhh),Xiamen University,新架构；AI 芯片与硬件,https://github.com/cherhh
+Michael Goin,Red Hat,推理系统；训练效率、优化器与内核,https://github.com/mgoin | https://mgoin.me/ | https://huggingface.co/mgoin | https://scholar.google.com/citations?user=YfmwSv8AAAAJ | https://x.com/mgoin_
+Akari Asai,Carnegie Mellon University（LTI）/ Allen Institute for AI、University of Washington,评测；推理、后训练与语言,https://github.com/AkariAsai | https://akariasai.github.io/
+Faeze Brahman,Allen Institute for AI / University of Washington,推理、后训练与语言；评测,https://github.com/fabrahman | https://fabrahman.github.io/
+Aakash Lahoti,Carnegie Mellon University,新架构,https://github.com/aakashlahoti
+Randall Balestriero,Brown University,新架构；世界模型、视觉与机器人,https://github.com/RandallBalestriero | https://randallbalestriero.github.io
+Bin Wang,Shanghai AI Laboratory（OpenDataLab）,数据；多模态与生成,https://github.com/wangbinDL | https://wangbindl.github.io/
+Hongzhou Zhu,Tsinghua University,世界模型、视觉与机器人；多模态与生成,https://github.com/zhuhz22 | https://zhuhz22.github.io/
+Yunzhu Li,Columbia University（New York）,世界模型、视觉与机器人,https://github.com/YunzhuLi
+Xu Han,Tsinghua University（THUNLP）,中国实验室基座模型；新架构,https://github.com/THUCSTHanxu13
+Chaojun Xiao,Tsinghua University（THUNLP / OpenBMB）,新架构；中国实验室基座模型,https://github.com/xcjthu
+Jiahao Lu,HKUST,世界模型、视觉与机器人；多模态与生成,https://github.com/jiah-cloud | https://scholar.google.com/citations?user=cRpteW4AAAAJ
+Shuran Song,Princeton University（GitHub 资料；前 Columbia University）,世界模型、视觉与机器人,https://github.com/shurans | https://shurans.github.io/
+Patrick von Platen,Hugging Face,多模态与生成；训练效率、优化器与内核,https://github.com/patrickvonplaten
+BUG1989,Axera（爱芯元智）,AI 芯片与硬件；推理系统,https://github.com/BUG1989
+Shengyu Liu,DeepSeek（深度求索）、Peking University,训练效率、优化器与内核；推理系统,https://github.com/interestingLSY | https://interestinglsy.github.io/
+Zichen Tian,DataML Lab,新架构；训练效率、优化器与内核,https://github.com/doem97 | https://www.doem1997.com
+Hermann Kumbong,Stanford University（CS PhD；CS336 课程助教）,新架构；推理、后训练与语言,https://github.com/Kumbong
+Max Simchowitz,Carnegie Mellon University,世界模型、视觉与机器人；推理、后训练与语言,https://github.com/msimchowitz
+Yilun Du,Harvard University（Embodied Minds Lab）/ NVIDIA Research、MIT EECS,世界模型、视觉与机器人；新架构,https://github.com/yilundu | https://yilundu.github.io/
+Rain (zheliuyu),HIT 机器人技术与系统全国重点实验室 → 杭州硬件公司,AI 芯片与硬件；新架构,https://github.com/zheliuyu
+Yaoyao Ding,NVIDIA（前 CentML；University of Toronto 博士）,推理系统；AI 芯片与硬件,https://github.com/yaoyaoding | https://www.cs.toronto.edu/~yaoyao/
+Pang Wei Koh,University of Washington / Ai2,数据；评测,https://github.com/kohpangwei
+Pete Walsh,Allen Institute for AI（Ai2，Central Oregon）,训练、系统与效率；数据,https://github.com/epwalsh
+Clément Dumas,ENS Paris-Saclay,可解释性与安全,https://github.com/Butanium | https://butanium.github.io/
+Fei Huang,阿里巴巴 Qwen 团队（GitHub @thu-coai）,中国实验室基座模型；推理、后训练与语言,https://github.com/hzhwcmhf
+Qiushi Sun,The University of Hong Kong（HKU）,智能体与编程；评测,https://github.com/qiushisun
+Haoran Geng,UC Berkeley,世界模型、视觉与机器人,https://github.com/geng-haoran | https://geng-haoran.github.io/
+Hao Liang,Peking University,数据；智能体与编程,https://github.com/haolpku | https://haolpku.github.io/
+Edoardo Mosca,Liquid AI / Technical University of Munich,新架构；推理、后训练与语言,https://github.com/EdoardoMosca | https://EdoardoMosca.github.io/
+Guangming Sheng,The University of Hong Kong,推理、后训练与语言；训练、系统与效率,https://github.com/PeterSH6 | https://x.com/PeterSheng66
+Ajay Mandlekar,NVIDIA（Stanford PhD 毕业）,世界模型、视觉与机器人；数据,https://github.com/amandlek
+Yunfan Jiang,Stanford University,世界模型、视觉与机器人,https://github.com/yunfanjiang
+Jared Wen,Inferact,推理系统；中国实验室基座模型,https://github.com/JaredforReal
+Tianxing Chen,The University of Hong Kong（HKU-MMLab）,世界模型、视觉与机器人,https://github.com/TianxingChen
+Aritra Roy Gosthipaty,Hugging Face,多模态与生成；评测,https://github.com/arig23498 | https://arig23498.github.io/ | https://x.com/ariG23498
+Qingwen Bu,The University of Hong Kong（OpenDriveLab）,世界模型、视觉与机器人,https://github.com/retsuh-bqw
+Merve Altunsu,独立开发者,评测；智能体与编程,https://github.com/altunsumerve
+Zhangyue Yin,Fudan University（上海）,推理、后训练与语言；评测,https://github.com/yinzhangyue
+Qiying Yu,Tsinghua University、ByteDance Seed,推理、后训练与语言,
+Jinhui Ye,HKUST,世界模型、视觉与机器人,https://github.com/JinhuiYE
+Jiayuan Mao,University of Pennsylvania（Philadelphia）,世界模型、视觉与机器人；可解释性与安全,https://github.com/vacancy
+Bohan Hou,Carnegie Mellon University,训练、系统与效率；AI 芯片与硬件,https://github.com/spectrometerhbh
+Junming Yang,Southeast University（VLMEvalKit / OpenCompass）,评测；多模态与生成,https://github.com/junming-yang | https://junming-yang.github.io | https://scholar.google.com/citations?user=HaTBXu0AAAAJ | https://x.com/JmyangAI
+Leon Lufkin,Yale University,新架构,https://github.com/leonlufkin
+Kashyap Chitta,ELLIS Institute Tübingen / KE:SAI（Germany）,世界模型、视觉与机器人,https://github.com/kashyap7x
+Enze Xie,NVIDIA Research（HKU 博士，Boston）,多模态与生成；训练效率、优化器与内核,https://github.com/xieenze
+Cyrus Leung,HKUST（香港科技大学）,推理系统；多模态与生成,https://github.com/DarkLight1337
+Zhengju Tang,Peking University,AI 芯片与硬件；训练效率、优化器与内核,https://github.com/tzj-fxz
+Shangyan Zhou,DeepSeek（深度求索）,训练效率、优化器与内核；推理系统,https://github.com/sphish | https://sy-zhou.com
+Yunjia Qi,Tsinghua University（据与 Xiaozhi Wang / Lei Hou / Juanzi Li 合作论文）,智能体与编程；推理、后训练与语言,https://github.com/kijlk
+Dawei Zhu,Peking University (ICL)、Xiaomi LLM-Core,中国实验室基座模型；推理、后训练与语言,https://github.com/dwzhu-pku | https://scholar.google.com/citations?user=RvBDhSwAAAAJ
+Zhean Xu,DeepSeek（深度求索）,训练效率、优化器与内核；AI 芯片与硬件,https://github.com/zheanxu
+Tommaso Salvatori,VERSES AI / University of Oxford 合作圈（据预测编码系列论文）,新架构,https://github.com/salvatomm
+Haoyuan Wang,Tencent Hunyuan,世界模型、视觉与机器人；多模态与生成,https://github.com/onpix | https://whyy.site
+Chips and Cheese,Chips and Cheese,AI 芯片与硬件,https://chipsandcheese.com/
+John Yang,Stanford University、Princeton University,智能体与编程；评测,https://github.com/john-b-yang | https://john-b-yang.github.io/ | https://scholar.google.com/citations?user=71G11ksAAAAJ | https://x.com/jyangballin
+Ofir Press,Princeton University,智能体与编程；推理、后训练与语言,https://github.com/ofirpress | http://ofir.io/about
+Tengfei Wang,Tencent Hunyuan,世界模型、视觉与机器人；多模态与生成,https://github.com/Tengfei-Wang | https://tengfei-wang.github.io/ | https://x.com/DylanTFWang
+Xuhui Zuo,Wuhan University,世界模型、视觉与机器人；多模态与生成,https://github.com/ZuoXuhui
+Michael Hanna,ILLC / University of Amsterdam,可解释性与安全,https://github.com/hannamw | https://hannamw.github.io/
+Qipeng Guo,Shanghai AI Laboratory / Fudan University（上海）,推理、后训练与语言；数据,https://github.com/QipengGuo
+Kanzhi Cheng,HKU / 南京大学合作圈（据 SeeClick / OpenMobile 论文）,智能体与编程；多模态与生成,https://github.com/njucckevin
+Lequn Chen,Perplexity、University of Washington,推理系统,https://github.com/abcdabcd987 | https://abcdabcd987.com/
+Zane Durante,Stanford University,数据；多模态与生成,https://github.com/zanedurante
+Xinhao Cheng,Carnegie Mellon University,AI 芯片与硬件；训练效率、优化器与内核,https://github.com/xinhaoc
+Danyang Zhuo,Duke University,推理系统；训练、系统与效率,https://github.com/danyangz | https://danyangzhuo.com/
+Bo Dai,The University of Hong Kong / FeelingAI（Hong Kong）,推理、后训练与语言；世界模型、视觉与机器人,https://github.com/doubledaibo
+Yawen Duan,Concordia AI,可解释性与安全；评测,https://github.com/yawen-d
+Tianyuan Zhang,Peking University,世界模型、视觉与机器人,https://github.com/tianyuan-zhang
+Zekun Wang,阿里巴巴 Qwen 团队,新架构；中国实验室基座模型,https://github.com/kugwzk | https://kugwzk.github.io/
+Kexing Zhou,DeepSeek,AI 芯片与硬件；训练效率、优化器与内核,https://github.com/kurisu6912
+Aengus Lynch,AI safety,可解释性与安全,https://bsky.app/profile/aengusl.bsky.social | https://github.com/aengusl
+Xuanlei Zhao,National University of Singapore,训练、系统与效率,https://github.com/oahzxl | https://oahzxl.github.io/
+Yuxin Zuo,Tsinghua University,世界模型、视觉与机器人；推理、后训练与语言,https://github.com/yuxinzuo
+Yuan Yao,Tsinghua University（OpenBMB / MiniCPM-V 团队）,多模态与生成,https://github.com/yaoyuanTHU | https://yaoyuanthu.github.io/
+Tianyu Yu,Tsinghua University（OpenBMB / ModelBest MiniCPM-V 团队）,多模态与生成,https://github.com/yiranyyu
+Haodong Duan,ByteDance Seed,评测；多模态与生成,https://github.com/kennymckormick | https://kennymckormick.github.io/ | https://scholar.google.com/citations?user=vi3W-m8AAAAJ | https://x.com/KennyUTC | https://www.zhihu.com/people/kennymckormick
+Yuhang Cao,Shanghai AI Laboratory / CUHK MMLab（Hong Kong）,多模态与生成；评测,https://github.com/yhcao6
+Edward Hu,Mercor（此前 OpenAI）,训练效率、优化器与内核；推理、后训练与语言,https://github.com/edwardjhu | https://edwardjhu.com/ | https://x.com/edwardjhu
+Xiangwen Wang,TileLang / TVM 开源社区,AI 芯片与硬件；训练效率、优化器与内核,https://github.com/LJC00118
+Mo Li,Tsinghua University,评测,https://github.com/Mor-Li | https://mor-li.com/
+Xingtai Lv,Tsinghua University（北京）,推理、后训练与语言；新架构,https://github.com/telxt
+You Liang Tan,NVIDIA,世界模型、视觉与机器人,https://github.com/youliangtan | https://youliangtan.github.io/
+Florian Brand,Prime Intellect,评测,https://florianbrand.com/ | https://github.com/Xeophon | https://xeophon.substack.com/
+阿丹 (adan),OpenBMB,中国实验室基座模型；多模态与生成,https://github.com/LDLINGLINGLING
+Levent Alpöge,Anthropic、Harvard Society of Fellows,推理、后训练与语言,https://alpo.ge
+Younes Belkada,Hugging Face,训练效率、优化器与内核；AI 芯片与硬件,https://github.com/younesbelkada
+Boxuan Li,Microsoft,智能体与编程；多模态与生成,https://github.com/li-boxuan | https://li-boxuan.com
+Ray Wang,NVIDIA,训练效率、优化器与内核；AI 芯片与硬件,https://github.com/RayWang96
+Yilun Kuang,New York University,世界模型、视觉与机器人；新架构,https://github.com/YilunKuang | https://yilunkuang.github.io/
+Guanzhi Wang,NVIDIA GEAR（Caltech PhD）,世界模型、视觉与机器人；智能体与编程,https://github.com/wangguanzhi
+Daoyuan Chen,Alibaba Group,数据；智能体与编程,https://github.com/yxdyc | https://yxdyc.github.io/ | https://scholar.google.com/citations?user=1GdfinUAAAAJ
+Jinde Song,Alibaba（MNN 团队）,AI 芯片与硬件；智能体与编程,https://github.com/Juude | https://x.com/JuudeSong
+Yang Yong,ModelTC,多模态与生成；训练效率、优化器与内核,https://github.com/helloyongyang
+Tong Wu,Peking University（AISYS，导师 Zhi Yang）；Moonshot AI 实习,AI 芯片与硬件；训练效率、优化器与内核,https://github.com/Rachmanino | https://rachmanino.github.io
+Chi Zhang,ByteDance Seed、University of Southern California,推理、后训练与语言；训练、系统与效率,https://github.com/vermouth1992 | https://sites.google.com/view/chizhang-usc/ | https://scholar.google.com/citations?user=z83Itm8AAAAJ
+Bo Li,Advanced Machine Intelligence,评测；多模态与生成,https://github.com/Luodian | https://brianboli.com
+Zihan Wang,ShanghaiTech University,推理、后训练与语言；训练效率、优化器与内核,https://github.com/wangzh12023 | https://wangzh12023.github.io/
+Denny Zhou,Meta Superintelligence,推理、后训练与语言,https://bsky.app/profile/dennyzhou.bsky.social | https://dennyzhou.github.io/ | https://x.com/denny_zhou
+Arnab Sen Sharma,Northeastern University,可解释性与安全,https://github.com/arnab-api | https://arnab-api.github.io/
+Weijie Kong,Tencent（混元视频）,多模态与生成,https://github.com/JacobKong
+Shenghai Yuan,Peking University（PKU-YuanGroup）,多模态与生成；训练效率、优化器与内核,https://github.com/SHYuanBest | https://shyuanbest.github.io/
+Jay Alammar,Cohere,推理、后训练与语言；可解释性与安全,https://jalammar.github.io | https://github.com/jalammar | https://newsletter.languagemodels.co/
+Lixin Gu,Shanghai AI Laboratory（上海人工智能实验室）,多模态与生成,
+Anikait Singh,Stanford University（California）,推理、后训练与语言；世界模型、视觉与机器人,https://github.com/Asap7772
+Dirk Groeneveld,Allen Institute for AI（Ai2，Seattle）,数据；训练、系统与效率,https://github.com/dirkgr
+Lintang Sutawika,Carnegie Mellon University (LTI)、EleutherAI,评测；推理、后训练与语言,https://github.com/lintangsutawika | https://x.com/lintangsutawika
+Hangbo Bao,Harbin Institute of Technology / Microsoft Research Asia（实习，导师 Furu Wei、Li Dong）,新架构；推理、后训练与语言,https://github.com/addf400 | https://addf400.github.io/ | https://x.com/HangboBao
+Tengchao Lv,Microsoft Research Asia,中国实验室基座模型；多模态与生成,https://github.com/Dod-o
+Wenhui Wang,Microsoft Research Asia（据 BEiT 系列论文）,新架构；多模态与生成,https://github.com/wenhui0924
+Zhiliang Peng,Microsoft Research（北京）,多模态与生成；新架构,https://github.com/pengzhiliang
+Chris Olah,Anthropic、Google Brain,可解释性与安全,https://colah.github.io/ | https://bsky.app/profile/colah.bsky.social | https://github.com/colah | https://x.com/ch402
+Yuxuan Zhang,Z.ai（智谱）,中国实验室基座模型；多模态与生成,https://github.com/zRzRzRzRzRzRzR | https://zrbridge.top/
+Elie Bakouch,Prime Intellect,数据；推理、后训练与语言,https://github.com/eliebak | https://huggingface.co/eliebak
+Yufan Dang,Tsinghua University,智能体与编程；推理、后训练与语言,https://github.com/NA-Wen | https://na-wen.github.io/
+Weihan Wang,Tsinghua University（THUDM）,多模态与生成；中国实验室基座模型,https://github.com/mactavish91
+Mithil Vakde,独立研究者,训练效率、优化器与内核；评测,https://mvakde.github.io | https://github.com/mvakde
+Yuchen Zeng,Microsoft AI（此前 Microsoft Research AI Frontiers）,智能体与编程；推理、后训练与语言,https://github.com/yzeng58 | https://yzeng58.github.io/
+Jacob Mitchell Springer,Carnegie Mellon University（据 Overtrained LMs / Echo Embeddings 论文合作圈）,数据；推理、后训练与语言,https://github.com/jakespringer
+Zhuo Zhang,Tencent ncnn 社区（杭州）,AI 芯片与硬件；推理系统,https://github.com/zchrissirhcz
+Tianqi Chen,Carnegie Mellon University、NVIDIA,推理系统；训练、系统与效率,https://github.com/tqchen | https://tqchen.com/ | https://scholar.google.com/citations?user=7nlvOMQAAAAJ | https://x.com/tqchenml
+Hongchen Li,Tongji University（SII）,世界模型、视觉与机器人,https://github.com/lhcstation | https://www.tongji.edu.cn/
+Hamish Ivison,Allen Institute for AI (Ai2)、University of Washington,推理、后训练与语言,https://github.com/hamishivi | https://ivison.id.au/ | https://scholar.google.com/citations?user=SnQnQicAAAAJ | https://x.com/hamishivi
+Siddharth Karamcheti,Georgia Tech,世界模型、视觉与机器人,https://github.com/siddk | http://siddkaramcheti.com/
+Josh Engels,METR,可解释性与安全,https://github.com/joshengels | https://joshengels.com/
+Songyang Zhang,Tencent Hunyuan（腾讯混元）、Shanghai AI Laboratory,评测；多模态与生成,https://github.com/tonysy | https://www.zhangsongyang.com/ | https://scholar.google.com/citations?user=8XQPi7YAAAAJ
+Eugene Cheah,Recursal AI（RWKV 开源生态）,新架构；推理系统,https://github.com/PicoCreator | https://recursal.ai/
+Thomas Ptacek,sockpuppet.org,可解释性与安全；智能体与编程,https://sockpuppet.org | https://github.com/tqbf
+hengm3467,stepfun-ai/Step-3.5-Flash,中国实验室基座模型；推理系统,https://github.com/hengm3467
+Donghu Kim,Holiday Robotics,世界模型、视觉与机器人；推理、后训练与语言,https://github.com/donghukim-holiday | https://i-am-proto.github.io/
+Hojoon Lee,Holiday Robotics,世界模型、视觉与机器人；推理、后训练与语言,https://github.com/hojoon-holiday | https://joonleesky.github.io/
+Colin Raffel,University of Toronto / Vector Institute,数据；推理、后训练与语言,https://github.com/craffel
+Caelan Garrett,NVIDIA Research（Seattle Robotics Lab）,世界模型、视觉与机器人,https://github.com/caelan
+Qinyuan Cheng,Fudan University & Sun Yat-Sen University,多模态与生成；中国实验室基座模型,https://github.com/xiami2019
+Wenwei Zhang,"MMLab, NTU",多模态与生成；评测,https://github.com/ZwwWayne | https://zhangwenwei.cn
+Rohith Kuditipudi,Stanford University,可解释性与安全；数据,https://github.com/RohithKuditipudi
+Tatsunori Hashimoto,Stanford University,数据；推理、后训练与语言,https://github.com/thashim
+Yoav Artzi,Cornell University,智能体与编程；推理、后训练与语言,https://bsky.app/profile/yoavartzi.com | https://github.com/yoavartzi | http://yoavartzi.com/
+Ning Ding,Tsinghua University,数据；智能体与编程,https://github.com/dingn42
+Keshigeyan Chandrasegaran,Stanford University,数据；多模态与生成,https://github.com/keshik6 | https://cs.stanford.edu/~keshik/
+Haoran Jiang,OpenDriveLab / Shanghai Innovation Institute（上海创智学院）,世界模型、视觉与机器人,https://github.com/HRRiver7
+Li Chen,The University of Hong Kong（OpenDriveLab / MMLab）/ Archon Robotics（源策未来）,世界模型、视觉与机器人,https://github.com/ilnehc
+Tian Qi,Tencent Hunyuan,多模态与生成；中国实验室基座模型,https://github.com/TianQi-777
+Quentin Le Lidec,GalilAI Group,世界模型、视觉与机器人；训练效率、优化器与内核,https://github.com/quentinll
+Alex Mallen,Redwood Research,可解释性与安全；评测,https://github.com/AlexTMallen
+Yuzhe Gu,Shanghai AI Laboratory / SJTU,数据；推理、后训练与语言,https://github.com/Liqu1d-G | https://guyuzhe.site
+Lei Li,Xiaomi LLM-Core,中国实验室基座模型；推理、后训练与语言,https://github.com/lilei-xiaomi | https://lilei-nlp.github.io/
+Shicheng Li,Peking University,多模态与生成；评测,https://github.com/lscpku
+Conghui He,Shanghai AI Laboratory（OpenDataLab）,数据,https://github.com/conghui | https://conghui.github.io/
+Penghao Wu,OpenDriveLab（HKU / 上海 AI Lab 合作圈）,世界模型、视觉与机器人,https://github.com/penghao-wu
+Karen Ullrich,FAIR NY（Meta）,可解释性与安全；推理、后训练与语言,https://bsky.app/profile/karen-ullrich.bsky.social | https://github.com/KarenUllrich
+Nicklas Hansen,New York University,世界模型、视觉与机器人；推理、后训练与语言,https://bsky.app/profile/ncklashansen.bsky.social | https://github.com/nicklashansen | https://nicklashansen.com
+Christine Corry,Second Look Fellowship,可解释性与安全；评测,https://github.com/christinecorry | https://www.lesswrong.com/users/christine-corry
+Joshua Lochner,Hugging Face,推理系统；多模态与生成,https://github.com/xenova
+Boxin Wang,NVIDIA,推理、后训练与语言；评测,https://github.com/boxin-wbx | https://boxin.wang/
+Yangyi Chen,NVIDIA,数据；智能体与编程,https://github.com/Yangyi-Chen
+Philippe Tillet,OpenAI,训练效率、优化器与内核,https://github.com/ptillet
+Camila Blank,Stanford University,可解释性与安全；评测,https://github.com/camilablank | https://huggingface.co/camilablank | https://www.lesswrong.com/users/camilablank
+Chengqi Lyu,Shanghai AI Laboratory,多模态与生成；中国实验室基座模型,https://github.com/RangiLyu
+Xinyu Fang,Zhejiang University（VLMEvalKit / OpenCompass）,评测；多模态与生成,https://github.com/FangXinyu-0913
+Ziyuan Gao,ByteDance,推理、后训练与语言,https://github.com/ETOgaosion
+Junlong Li,The Hong Kong University of Science and Technology,推理、后训练与语言,https://github.com/lockon-n | https://lockon-n.github.io/ | https://x.com/lockonlvange
+Bowen Yang,USTC / Shanghai AI Laboratory（上海）,智能体与编程；多模态与生成,https://github.com/YangYzzzz
+Zhenyu Wu,Xi'an Jiaotong University / Shanghai AI Lab 合作圈,智能体与编程；评测,https://github.com/wzy6642
+Laurent Mazare,Kyutai & Gradium（前 Hugging Face）,AI 芯片与硬件；推理系统,https://github.com/LaurentMazare | http://laurentmazare.github.io
+Liam Dugan,University of Pennsylvania,可解释性与安全；评测,https://github.com/liamdugan | http://liamdugan.com/
+Han Guo,MIT CSAIL（据 Log-Linear Attention / CODA 论文与主页 han-guo.info）,新架构；训练效率、优化器与内核,https://github.com/HanGuo97
+Yoon Kim,MIT CSAIL,新架构；推理、后训练与语言,https://github.com/yoonkim | https://people.csail.mit.edu/yoonkim/
+Mark Saroufim,Core Automation、Meta (PyTorch),训练效率、优化器与内核；AI 芯片与硬件,https://www.marksaroufim.com/ | https://github.com/msaroufim | https://marksaroufim.substack.com/ | https://x.com/marksaroufim
+Maksym Andriushchenko,ELLIS Institute Tübingen & Max Planck Institute for Intelligent Systems,可解释性与安全,https://bsky.app/profile/maksym-andr.bsky.social | https://github.com/max-andr | https://andriushchenko.me/
+Jingye Chen,The Hong Kong University of Science and Technology（PhD）,多模态与生成；中国实验室基座模型,https://github.com/JingyeChen | https://jingyechen.github.io/
+Rafael Rafailov,Stanford University,推理、后训练与语言；世界模型、视觉与机器人,https://github.com/rmrafailov
+Gintare Karolina Dziugaite,University of Cambridge / Google DeepMind,数据；推理、后训练与语言,https://github.com/gkdziugaite | https://gkdz.org
+Mahdi Haghifam,University of Toronto / Vector Institute（据信息论泛化界系列论文）,推理、后训练与语言；可解释性与安全,https://github.com/mhaghifam
+Zhiyuan Zhao,Shanghai AI Laboratory,数据；多模态与生成,https://github.com/JulioZhao97
+Bo Peng,RWKV 开源项目,新架构,https://github.com/BlinkDL | https://github.com/builtin-pb | https://p-b-p-b.github.io/ | https://rwkv.com/ | https://x.com/BlinkDL_AI
+Sewon Min,UC Berkeley EECS（BAIR / Berkeley NLP）& Allen Institute for AI,数据；推理、后训练与语言,https://www.sewonmin.com/
+Weijia Shi,University of Washington / Ai2,数据；推理、后训练与语言,https://github.com/swj0419 | https://weijia-shi.netlify.app/
+Yankai Lin,Renmin University of China（高瓴人工智能学院）,推理、后训练与语言；数据,https://github.com/Mrlyk423
+Tianzhu Ye,Microsoft Research Asia,推理、后训练与语言,https://github.com/YTianZHU | https://ytianzhu.github.io/
+Xuyao Wang,PKU-Alignment,可解释性与安全；多模态与生成,https://github.com/XuyaoWang
+Ananya Kumar,Stanford University,数据；可解释性与安全,https://github.com/AnanyaKumar
+Aohan Zeng,Z.ai（智谱）、Tsinghua University,中国实验室基座模型；智能体与编程,https://blog.sengxian.com/ | https://github.com/Sengxian
+Fangzhi Xu,Xi'an Jiaotong University,推理、后训练与语言；评测,https://github.com/xufangzhi
+Xiaozhi Wang,Tsinghua University（THUNLP）,推理、后训练与语言；数据,https://github.com/Bakser
+Chris Alexiuk,NVIDIA（NeMo / Nemotron）,推理、后训练与语言,https://github.com/chrisalexiuk-nvidia
+Junbo Cui,OpenBMB/MiniCPM-V,多模态与生成；中国实验室基座模型,https://github.com/Cuiunbo
+Yunfan Shao,Fudan University（上海）,数据；智能体与编程,https://github.com/choosewhatulike
+Ganqu Cui,Tsinghua University,数据；推理、后训练与语言,https://github.com/cgq15 | https://cgq15.github.io
+Xuekai Zhu,Tsinghua University / FrontisAI 合作圈,推理、后训练与语言；数据,https://github.com/Xuekai-Zhu
+Zhenyu Hou,Z.ai（智谱）、Tsinghua University,中国实验室基座模型；推理、后训练与语言,https://github.com/THINK2TRY
+Wenyi Hong,Tsinghua University（THUDM / Zhipu）,多模态与生成；中国实验室基座模型,https://github.com/wenyihong
+Jianwei Dong,Tsinghua University,推理系统,https://github.com/ovowei
+Ian Magnusson,University of Washington（UW NLP）/ Ai2 合作圈,数据,https://github.com/IanMagnusson
+Léon Bottou,leon.bottou.org,推理、后训练与语言；训练效率、优化器与内核,https://github.com/leonbottou | http://leon.bottou.org
+Curt Tigges,Goodfire AI、Decode Research / Neuronpedia,可解释性与安全,https://curttigges.com/ | https://github.com/curt-tigges
+Dan Braun,Goodfire AI,可解释性与安全；训练效率、优化器与内核,https://github.com/danbraunai-goodfire | https://danbraunai.github.io/
+Oli Clive-Griffin,Goodfire AI,可解释性与安全；新架构,https://github.com/oclivegriffin | https://oclivegriffin.github.io
+Carlos E. Jimenez,Princeton University (Princeton NLP),智能体与编程；评测,https://bsky.app/profile/closji.bsky.social | https://github.com/closji | https://closji.com/ | https://x.com/closji
+Shuai Bai,Alibaba Group,多模态与生成；中国实验室基座模型,https://github.com/ShuaiBai623
+Chenggang Zhao,DeepSeek（深度求索）,训练效率、优化器与内核；训练、系统与效率,https://github.com/LyricZhao
+Christian Szegedy,Math Inc（此前 xAI 创始科学家、Morph Labs 首席科学家、Google Research）,推理、后训练与语言；可解释性与安全,https://github.com/szegedy | https://x.com/ChrSzegedy
+Fanchao Qi,DeepLang AI / 清华大学 THUNLP（北京）,可解释性与安全；推理、后训练与语言,https://github.com/Fanchao-Qi
+David Ha,Sakana AI,智能体与编程；世界模型、视觉与机器人,https://blog.otoro.net/ | https://github.com/hardmaru | https://otoro.net/ | https://www.reddit.com/user/hardmaru/ | https://scholar.google.com/citations?user=N7X-kbUAAAAJ | https://x.com/hardmaru
+Costa Huang,Periodic Labs、Hugging Face,推理、后训练与语言,https://bsky.app/profile/vwxyzjn.bsky.social | https://github.com/vwxyzjn | https://costa.sh/ | https://x.com/vwxyzjn
+Milo Moses,Caltech,评测；推理、后训练与语言,https://milomoses.info/ | https://www.lesswrong.com/users/milo-moses
+Zilin Zhu,Z.ai（智谱）、WeChat AI,推理、后训练与语言；中国实验室基座模型,https://github.com/zhuzilin | https://x.com/zhuzilinallen
+Simran Arora,Stanford University (Hazy Research),训练效率、优化器与内核；新架构,https://github.com/simran-arora | https://arorasimran.com/
+Hongzhe Bi,Tsinghua University,世界模型、视觉与机器人；多模态与生成,https://github.com/HongzheBi | https://hongzhebi.github.io/
+Yuanxin Liu,Peking University（北京）,多模态与生成；推理、后训练与语言,https://github.com/llyx97
+ULIVZ,ByteDance（UI-TARS-desktop 团队）,智能体与编程,https://github.com/ulivz | https://x.com/_ulivz
+Bowen Shen,Xiaomi LLM-Core（小米）、Chinese Academy of Sciences (IIE),中国实验室基座模型；多模态与生成,
+Yu Cheng,Peking University,AI 芯片与硬件；训练效率、优化器与内核,https://github.com/chengyupku | https://chengyupku.github.io/
+Shuhuai Ren,Xiaomi LLM-Core（MiMo-VL）,中国实验室基座模型；多模态与生成,https://github.com/shuhuairen | https://renshuhuai-andy.github.io/
+Weimin Xiong,Peking University（计算机学院）,智能体与编程；推理、后训练与语言,https://github.com/WeiminXiong
+Yifan Song,Peking University,智能体与编程；推理、后训练与语言,https://github.com/Yifan-Song793
+Xingkai Yu,DeepSeek / Nanjing University,中国实验室基座模型；训练、系统与效率,https://github.com/GeeeekExplorer
+Angelos Katharopoulos,Apple,新架构；训练效率、优化器与内核,https://github.com/angeloskath | https://angeloskath.github.io/
+Chaofan Lin,Tsinghua University（tsinghua-ideal；GitHub 亦标注 @deepseek-ai）,AI 芯片与硬件；训练效率、优化器与内核,https://github.com/SiriusNEO | https://x.com/siriusneox
+Kyle Lo,Allen Institute for AI (Ai2)（前）,数据；评测,https://bsky.app/profile/kylelo.bsky.social | https://github.com/kyleclo | https://kyleclo.com
+Wenmeng Zhou,Alibaba Institute for Intelligent Computing,多模态与生成；中国实验室基座模型,https://github.com/wenmengzhou
+Anton Lozhkov,"Hugging Face（Paris, France）",数据；智能体与编程,https://github.com/anton-l
+Stuart Sul,SpaceXAI (xAI)、Stanford University,训练效率、优化器与内核,https://github.com/StuartSul | https://stuartsul.com/ | https://x.com/stuart_sul
+Jiangmiao Pang,Shanghai AI Laboratory（上海）,世界模型、视觉与机器人；多模态与生成,https://github.com/OceanPang
+Matej Sirovatka,Prime Intellect,训练效率、优化器与内核；训练、系统与效率,https://github.com/S1ro1
+Youngdo Lee,KAIST School of Computing,世界模型、视觉与机器人；推理、后训练与语言,https://github.com/leeyngdo | https://leeyngdo.github.io/
+Phuc Nguyen,Nous Research,训练、系统与效率；推理、后训练与语言,https://github.com/xrsrke | https://phuchnguyen.fr
+Ruichen Xu,Stony Brook University,世界模型、视觉与机器人；新架构,https://github.com/ru1ch3n | https://ru1ch3n.github.io/
+Zihan Qiu,Tsinghua University / 阿里巴巴 Qwen 团队,新架构；中国实验室基座模型,https://github.com/qiuzh20
+Nora Belrose,EleutherAI,可解释性与安全,https://huggingface.co/norabelrose | https://www.lesswrong.com/users/nora-belrose
+Benjamin Spector,Stanford University (Hazy Research),训练效率、优化器与内核；推理系统,https://github.com/benjaminfspector
+Zanlin Ni,Tsinghua University（LeapLab）,新架构；推理、后训练与语言,https://github.com/nzl-thu
+Li Zhang (lzhangzz),InternLM/lmdeploy,推理系统；AI 芯片与硬件,https://github.com/lzhangzz
+Starmind (Starmys),QwenLM/FlashQLA,新架构；AI 芯片与硬件,https://github.com/Starmys
+Lyu Han,上海人工智能实验室（InternLM / LMDeploy）,推理系统,https://github.com/lvhan028
+Chonghao Sima,OpenDriveLab（上海 AI Lab / HKU）,世界模型、视觉与机器人,https://github.com/ChonghaoSima | https://x.com/smch_1127
+Aryaman Arora,Stanford NLP,可解释性与安全,https://github.com/aryamanarora | https://aryaman.io/
+Bryan Cantrill,Oxide Computer Company,训练、系统与效率；智能体与编程,https://bcantrill.dtrace.org | https://github.com/bcantrill
+Christopher Manning,Stanford University (CS & Linguistics)、Moonlake,推理、后训练与语言,https://bsky.app/profile/chrmanning.bsky.social | https://github.com/manning | https://nlp.stanford.edu/~manning/ | https://x.com/chrmanning
+Yujin Tang,Sakana AI,世界模型、视觉与机器人；新架构,https://github.com/lerrytang
+Chuang Gan,University of Massachusetts Amherst / MIT-IBM Watson AI Lab,世界模型、视觉与机器人；多模态与生成,https://github.com/chuangg
+Tim Dettmers,Carnegie Mellon University、Allen Institute for AI (Ai2),训练效率、优化器与内核；AI 芯片与硬件,https://timdettmers.com/ | https://github.com/TimDettmers | https://x.com/Tim_Dettmers
+Adam Gleave,FAR.AI,可解释性与安全；评测,https://github.com/AdamGleave | http://gleave.me
+Kevinzz (KevinZeng08),Zhejiang University,新架构；AI 芯片与硬件,https://github.com/KevinZeng08
+Guilherme Penedo,Hugging Face,数据,https://bsky.app/profile/guilherme.hf.co | https://github.com/guipenedo | https://guipenedo.com/ | https://huggingface.co/guipenedo | https://scholar.google.com/citations?user=L-jmoJYAAAAJ | https://x.com/gui_penedo
+Yinger Zhang,Zhejiang University,智能体与编程；评测,https://github.com/zhangyingerjelly
+Zijian Zhang,Tencent（混元视频）,多模态与生成,https://github.com/ckczzj
+Wenkai Yang,Peking University（北京）,推理、后训练与语言；可解释性与安全,https://github.com/keven980716
+Yinmin Zhong,Peking University,推理系统；训练、系统与效率,https://github.com/PKUFlyingPig | https://yinminzhong.com
+Zhihong Shao,DeepSeek（深度求索）、Tsinghua University (CoAI),推理、后训练与语言；中国实验室基座模型,https://github.com/ZhihongShao | https://zhihongshao.github.io/ | https://scholar.google.com/citations?user=PZy4HEIAAAAJ
+Haibin Lin,ByteDance Seed、Amazon / Apache MXNet,训练、系统与效率；推理、后训练与语言,https://github.com/eric-haibin-lin | https://sites.google.com/view/haibinlin/ | https://scholar.google.com/citations?user=jx9u_y4AAAAJ | https://x.com/eric_haibin_lin
+Jason Yosinski,OpenAI / ML Collective,可解释性与安全；世界模型、视觉与机器人,https://bsky.app/profile/jasonyo.bsky.social | https://github.com/yosinski | http://yosinski.com/
+Bangcai Lin,DeepSeek（深度求索）,中国实验室基座模型；推理系统,
+Bing Xue,DeepSeek（深度求索）,中国实验室基座模型,
+Damai Dai,DeepSeek（深度求索）、Peking University,中国实验室基座模型；新架构,
+Xin Cheng,DeepSeek,新架构；中国实验室基座模型,https://github.com/Hannibal046
+Jiashi Li,DeepSeek（深度求索）,训练效率、优化器与内核,https://github.com/Jiashi-Li | https://github.com/beginlner
+Yuxian Gu,DeepSeek（北京；清华博士）,新架构；数据,https://github.com/t1101675
+Zhenda Xie,DeepSeek AI,新架构；中国实验室基座模型,https://github.com/zdaxie | https://zdaxie.github.io/
+Zhengyan Zhang,Tsinghua University（THUNLP）,新架构；训练、系统与效率,https://github.com/zzy14
+Zhibin Gou,DeepSeek（深度求索）,推理、后训练与语言；中国实验室基座模型,https://github.com/ZubinGou | https://zubingou.github.io
+Logan Zou,rednote（小红书）,推理、后训练与语言；数据,https://github.com/logan-zou
+Q.Yao (grimoire),InternLM/lmdeploy,推理系统；训练效率、优化器与内核,https://github.com/grimoire
+Xiang Lv,Alibaba Group（通义实验室 FunAudioLLM）,多模态与生成,https://github.com/aluminumbox
+Xun Wu,Microsoft Research（MSRA，据 BitNet Distillation / MH-MoE 论文）,新架构；推理、后训练与语言,https://github.com/yushuiwx
+Jessica Hamrick,Reflection AI,推理、后训练与语言；世界模型、视觉与机器人,https://bsky.app/profile/jhamrick.bsky.social | https://github.com/jhamrick
+Jianlan Luo,UC Berkeley,世界模型、视觉与机器人,https://github.com/jianlanluo | https://people.eecs.berkeley.edu/~jianlanluo/
+Ruiyang Sun,Peking University,可解释性与安全；评测,https://github.com/ry-sun | https://www.ruiyangsun.com
+Zhaode Wang,Alibaba（MNN 团队）,AI 芯片与硬件；推理系统,https://github.com/wangzhaode
+Lianmin Zheng,Meta,推理系统；评测,https://lmzheng.net/feed.xml | https://github.com/merrymercy | https://lmzheng.net/ | https://scholar.google.com/citations?user=_7Q8uIYAAAAJ | https://x.com/lm_zheng | https://www.youtube.com/channel/UC5t6vMKPy05qFzEVCynBdVA
+zhaochaoxing,DeepLink-org,AI 芯片与硬件；推理系统,https://github.com/zhaochaoxing
+Junyang Lin,Pragmatik Labs,中国实验室基座模型；多模态与生成,https://github.com/JustinLin610 | https://justinlin610.github.io/ | https://scholar.google.com/citations?user=qp6IwtgAAAAJ | https://x.com/JustinLin610
+Binyuan Hui,Alibaba Qwen Team,智能体与编程；中国实验室基座模型,https://github.com/huybery | https://huybery.github.io/ | https://scholar.google.com/citations?user=RBb3ItMAAAAJ | https://x.com/huybery
+Haian Huang,OpenMMLab / Shanghai AI Laboratory,多模态与生成；智能体与编程,https://github.com/hhaAndroid
+Yizhong Wang,University of Washington、Allen Institute for AI (Ai2),推理、后训练与语言；数据,https://github.com/yizhongw | https://yizhongw.github.io/ | https://scholar.google.com/citations?user=y5zpqdAAAAAJ | https://x.com/yizhongwyz
+Senthooran Rajamanoharan,Google DeepMind,可解释性与安全,https://github.com/Sen-R
+Xuancheng Ren,Alibaba Qwen（据 OFASys / Qwen 系列论文；北大博士）,推理、后训练与语言；中国实验室基座模型,https://github.com/jklj077
+Yineng Zhang,SGLang / LightSeek,推理系统,https://github.com/zhyncs | https://zhyncs.com/ | https://scholar.google.com/citations?user=SmZ0KcYAAAAJ | https://x.com/zhyncs42
+Borun Chen,Meituan LongCat（美团）,中国实验室基座模型；推理、后训练与语言,
+Xiao Liu (THUDM),Tsinghua University（THUDM）,智能体与编程；评测,https://github.com/Xiao9905
+Amanda Bertsch,Carnegie Mellon University,可解释性与安全；数据,https://github.com/abertsch72 | https://www.cs.cmu.edu/~abertsch/
+Luca Soldaini,Microsoft AI,数据；推理、后训练与语言,https://bsky.app/profile/soldaini.net | https://github.com/soldni | https://soldaini.net/ | https://scholar.google.com/citations?user=3KPvwcgAAAAJ | https://x.com/soldni
+Jack Lindsey,Anthropic、Columbia University (Zuckerman Institute),可解释性与安全,
+Zhaoyang Liu,Alibaba / Shanghai AI Laboratory 合作圈（上海）,智能体与编程；多模态与生成,https://github.com/ZhaoyangLiu-Leo
+Yilun Huang,Peking University / Alibaba（data-juicer）,数据,https://github.com/HYLcool | https://hylcool.github.io/ | https://scholar.google.com/citations?user=bAWeGQUAAAAJ
+Tony Z. Zhao,Stanford University,世界模型、视觉与机器人,https://github.com/tonyzhaozh
+Sebastian Ruder,Meta,数据；推理、后训练与语言,http://ruder.io | https://www.ruder.io/ | https://github.com/sebastianruder | https://newsletter.ruder.io
+Reuben Stern,Colfax Research,AI 芯片与硬件；训练效率、优化器与内核,https://github.com/reubenconducts | https://www.stern-reuben.com
+Abhay Sheshadri,Georgia Tech,可解释性与安全；评测,https://github.com/abhay-sheshadri
+Yushi Bai,Tsinghua University（THUDM）,中国实验室基座模型；智能体与编程,https://github.com/bys0318 | https://bys0318.github.io/
+Arvind Narayanan,Princeton University（CITP）,评测；可解释性与安全,https://github.com/randomwalker | https://www.cs.princeton.edu/~arvindn/
+Daya Guo,DeepSeek（深度求索）、Sun Yat-sen University & MSRA,推理、后训练与语言；中国实验室基座模型,https://github.com/guoday | https://guoday.github.io/ | https://scholar.google.com/citations?user=gCG4cPYAAAAJ
+Nikhil Kandpal,University of Toronto / Vector Institute 合作圈（据 Common Pile 论文）,数据；评测,https://github.com/nkandpa2
+Jinguo Zhu,Shanghai AI Laboratory（上海人工智能实验室）,多模态与生成,
+Jun Cen,JD Explore Academy / HKUST（北京）,多模态与生成；世界模型、视觉与机器人,https://github.com/Jun-CEN
+Weixiao Huang,moonshotai/checkpoint-engine,训练、系统与效率；推理系统,https://github.com/weixiao-huang | https://weixiao-huang.github.io
+Zhou Xian,Genesis Embodied AI,世界模型、视觉与机器人,https://github.com/zhouxian | https://www.zhou-xian.com/
+Erik Schultheis,GPU MODE,训练效率、优化器与内核；AI 芯片与硬件,https://github.com/ngc92
+Kaichao You,Inferact、Tsinghua University,推理系统；训练、系统与效率,https://github.com/youkaichao | https://x.com/KaichaoYou
+Yichuan Ma,Fudan University & Shanghai AI Lab（上海）,推理、后训练与语言；数据,https://github.com/Entarochuan
+Joshua Batson,Anthropic,可解释性与安全,
+Karl Pertsch,UC Berkeley / Stanford（OpenVLA、π0 合作者）,世界模型、视觉与机器人,https://github.com/kpertsch | https://kpertsch.github.io/
+bigeagle,Moonshot AI（Kimi-K2.5 贡献）,中国实验室基座模型；训练、系统与效率,https://bigeagle.me/ | https://github.com/bigeagle
+千千,Ant Group（inclusionAI Ling）,新架构；中国实验室基座模型,https://www.dreamwings.cn/ | https://github.com/im0qianqian
+Haicheng Wu,NVIDIA,AI 芯片与硬件；训练效率、优化器与内核,https://github.com/hwu36
+Linke Ouyang,Shanghai AI Laboratory（OpenDataLab）,数据；评测,https://github.com/ouyanglinke
+Wenhai Wang,Shanghai AI Laboratory（CUHK 博士；据 InternImage / VisionLLM / InternVL 论文）,多模态与生成；世界模型、视觉与机器人,https://github.com/whai362
+Jiashi Li (ByteDance),ByteDance,多模态与生成；训练效率、优化器与内核,https://github.com/Jiashi-Li
+Dhia Eddine Rhaiem,Technology Innovation Institute（TII，Abu Dhabi）,新架构；推理系统,https://github.com/dhiaEddineRhaiem
+Jingwei Zuo,Technology Innovation Institute（TII，Abu Dhabi）,新架构,https://github.com/JingweiZuo | https://jingweizuo.com/
+Aart Bik,NVIDIA,AI 芯片与硬件；训练效率、优化器与内核,https://github.com/aartbik | https://www.aartbik.com/
+Tianxiang Sun,Analemma AI（复旦大学 NLP 博士毕业）,数据；评测,https://github.com/txsun1997
+David Rein,METR、Cohere,评测；可解释性与安全,https://github.com/idavidrein | https://idavidrein.com/ | https://x.com/idavidrein
+Josiah Wong,"Stanford University（Stanford, CA）",世界模型、视觉与机器人,https://github.com/cremebrule
+Cathy0908,Alibaba,数据；多模态与生成,https://github.com/Cathy0908
+Zeyu Cui,"DAMO Institute, Alibaba Group",智能体与编程；中国实验室基座模型,https://github.com/cyente
+Eric Auld,Baseten,AI 芯片与硬件,https://github.com/ericauld | https://ericauld.github.io
+Dan Fu,Together AI、UC San Diego,训练、系统与效率；训练效率、优化器与内核,https://github.com/DanFu09 | https://danfu.org/ | https://x.com/realDanFu | https://www.youtube.com/channel/UCzz6ructab1U44QPI3HpZEQ
+Chujie Zheng,QwenLM,评测；推理、后训练与语言,https://github.com/chujiezheng | https://chujiezheng.github.io/
+Peter Hase,Schmidt Sciences / Stanford NLP,可解释性与安全,https://bsky.app/profile/peterbhase.bsky.social | https://github.com/peterbhase | https://peterbhase.github.io/
+Quan Vuong,Physical Intelligence / Google DeepMind 合作圈（UCSD，San Diego）,世界模型、视觉与机器人；推理、后训练与语言,https://github.com/quanvuong
+Yujia Qin,Tsinghua University（THUNLP，北京）,智能体与编程；推理、后训练与语言,https://github.com/thuqinyj16
+Fangjing Wang,Robbyant（蚂蚁具身智能）,世界模型、视觉与机器人,https://github.com/Yioutpi
+Zhengxuan Wu,Stanford University,可解释性与安全,https://github.com/frankaging | https://cs.stanford.edu/~wuzhengx/
+Guangxuan Xiao,Thinking Machines Lab（前 MIT）,训练效率、优化器与内核；新架构,https://github.com/Guangxuan-Xiao | https://guangxuanx.com
+Jiaren Cai,MiniMax,中国实验室基座模型；推理、后训练与语言,https://github.com/sriting
+Yann Dubois,OpenAI（San Francisco；Stanford PhD）,评测；数据,https://github.com/YannDubs
+Sirui Hong,DeepWisdom,智能体与编程；推理、后训练与语言,https://github.com/stellaHSR
+Greg Yang,xAI,训练效率、优化器与内核；训练、系统与效率,https://github.com/thegregyang | https://thegregyang.com/ | https://x.com/TheGregYang
+Yimin Jiang,StepFun（阶跃星辰）,中国实验室基座模型；推理系统,https://github.com/ymjiang | https://ymjiang.github.io/
+Caden,NDIF / nnsight 贡献者,可解释性与安全,https://github.com/cadentj | https://cadentj.com/
+Linchen Xiao,Shanghai AI Laboratory,评测,https://github.com/MaiziXiao
+Zhengfu He,Shanghai Innovation Institute（OpenMOSS / FudanNLP）,可解释性与安全；推理、后训练与语言,https://github.com/Hzfinfdu
+Ian Tenney,Google DeepMind,可解释性与安全；推理、后训练与语言,https://bsky.app/profile/iftenney.bsky.social | https://github.com/iftenney | https://iftenney.github.io
+Eric Wallace,OpenAI（UC Berkeley PhD）,可解释性与安全；数据,https://github.com/Eric-Wallace
+Jeremy Howard,Answer.AI、fast.ai,训练、系统与效率；智能体与编程,https://www.answer.ai/ | https://bsky.app/profile/howard.fm | https://github.com/jph00 | https://jeremy.fast.ai/ | https://sigmoid.social/@jh | https://x.com/jeremyphoward
+Soumith Chintala,Thinking Machines Lab、New York University,训练、系统与效率；世界模型、视觉与机器人,https://bsky.app/profile/soumithchintala.bsky.social | https://github.com/soumith | https://soumith.ch/ | https://scholar.google.com/citations?user=36ofBJgAAAAJ | https://x.com/soumithchintala
+Zongqian Li,University of Cambridge,数据；推理、后训练与语言,https://github.com/ZongqianLi
+Mingdao Liu,Tsinghua University（THUDM）,中国实验室基座模型；推理、后训练与语言,https://github.com/Btlmd
+Qinkai Zheng,Z.ai（智谱）、Tsinghua University,中国实验室基座模型；智能体与编程,https://x.com/qinkai1028
+Bingxuan Wang,DeepSeek（深度求索）、Peking University,中国实验室基座模型,https://github.com/DOGEwbx | https://www.bingxuanwang.com/
+Haoran Wei,DeepSeek,多模态与生成；中国实验室基座模型,https://github.com/Ucas-HaoranWei
+Zhen Han,Alibaba Tongyi Lab,多模态与生成；世界模型、视觉与机器人,https://github.com/hanzhn | https://scholar.google.com/citations?user=x2NItzgAAAAJ
+Xinlong Wang,Beijing Academy of Artificial Intelligence（BAAI 智源）,新架构；多模态与生成,https://github.com/WXinlong | https://www.xloong.wang/
+Bokai Xu,Telos Inc.,多模态与生成；中国实验室基座模型,https://github.com/bokesyo | https://bokaixu.site
+Kevin Black,Physical Intelligence (π),世界模型、视觉与机器人,https://github.com/kvablack | https://kevin.black | https://huggingface.co/kvablack
+Suraj Nair,Physical Intelligence（Stanford PhD）,世界模型、视觉与机器人,https://github.com/suraj-nair-1
+Sidney233,East China Normal University,数据；多模态与生成,https://github.com/Sidney233
+Zhiyuan Zeng,University of Washington（Seattle）,推理、后训练与语言,https://github.com/Zhiyuan-Zeng
+Kai Chen,Shanghai AI Laboratory（OpenMMLab / InternLM）,评测；中国实验室基座模型,https://github.com/hellock
+sfk (Focusshang),Shanghai AI Laboratory,数据；多模态与生成,https://github.com/Focusshang
+Andrew Kerr,NVIDIA,AI 芯片与硬件；训练效率、优化器与内核,https://github.com/kerrmudgeon
+S.X.Zhang,Tencent Hunyuan,多模态与生成；中国实验室基座模型,https://github.com/GXYM | https://gxym.github.io/
+Qingxiu Dong,Peking University,推理、后训练与语言；数据,https://github.com/dqxiu
+Zhengxiao Du,Tsinghua University（THUDM）,中国实验室基座模型；推理、后训练与语言,https://github.com/duzx16 | https://duzx16.github.io/
+Xin Lv,Z.ai（智谱）、Tsinghua University,中国实验室基座模型；智能体与编程,https://github.com/davidlvxin | https://davidlvxin.github.io/ | https://scholar.google.com/citations?user=rJzgbYQAAAAJ
+Clémentine Fourrier,Hugging Face,评测,https://github.com/clefourier | https://clefourrier.github.io/ | https://huggingface.co/clefourrier | https://x.com/clefourrier
+Quan Sun,StepFun / BAAI,多模态与生成；中国实验室基座模型,https://github.com/Quan-Sun
+Zewen Chi,Microsoft Research（据 InfoXLM / XNLG / Sparse MoE 论文；GitHub 现居 Canada）,新架构；推理、后训练与语言,https://github.com/CZWin32768
+Chen Qian,Tsinghua University,智能体与编程；推理、后训练与语言,https://github.com/qianc62 | https://qianc62.github.io
+Jay Shah,Colfax Research,训练效率、优化器与内核,
+Weiyun Wang,Shanghai AI Laboratory（上海人工智能实验室）、Fudan University,多模态与生成,
+Lei Zhang,AMD AI Group、Google,训练效率、优化器与内核；AI 芯片与硬件,https://www.lei.chat/ | https://github.com/antiagainst | https://x.com/LeiLMx
+Jiaxi Yang,Qwen（Alibaba）,智能体与编程；数据,https://github.com/Yangjiaxi
+Jifeng Dai,Tsinghua University / Shanghai AI Laboratory,世界模型、视觉与机器人；多模态与生成,https://github.com/daijifeng001 | http://www.jifengdai.org/
+Xizhou Zhu,Shanghai AI Laboratory（据 DCN / InternVL 系列论文合作圈）,多模态与生成；世界模型、视觉与机器人,https://github.com/einsiedler0408
+Zhe Chen,Shanghai AI Laboratory（上海人工智能实验室）、Nanjing University,多模态与生成,https://github.com/czczup | https://czczup.github.io/ | https://scholar.google.com/citations?user=j1rq_lYAAAAJ
+Zhe Chen,Shanghai AI Laboratory / Nanjing University,多模态与生成；世界模型、视觉与机器人,https://github.com/czczup
+Dan Roy,University of Toronto / Vector Institute,推理、后训练与语言；评测,https://bsky.app/profile/roydanroy.bsky.social | http://danroy.org/
+Jeremy Bernstein,Thinking Machines Lab、MIT CSAIL,训练效率、优化器与内核,https://jeremybernste.in/feed.xml | https://bsky.app/profile/jeremybernste.in | https://github.com/jxbz | https://jeremybernste.in/ | https://scholar.google.com/citations?user=Kz5C0p0AAAAJ | https://x.com/jxbz
+Hongji Zhu,OpenBMB/MiniCPM-V,多模态与生成；中国实验室基座模型,https://github.com/iceflame89
+Xinyu You,Alibaba（MNN 团队，GitHub 地区 HangZhou）,AI 芯片与硬件；推理系统,https://github.com/Yogayu | https://x.com/yxydiscovery
+Changyi Wan,StepFun（阶跃星辰）,中国实验室基座模型；训练、系统与效率,https://github.com/WanChangyi
+Yi Tay,Google DeepMind,推理、后训练与语言,https://www.yitay.net/blog | https://www.yitay.net/ | https://x.com/YiTayML
+Weize Chen,Tsinghua University（THUNLP）,数据；推理、后训练与语言,https://github.com/chenweize1998
+Qingsong Lv,Tsinghua University（THUDM）,多模态与生成；中国实验室基座模型,https://github.com/1049451037
+Jiacheng Liu,University of Washington,数据；推理、后训练与语言,https://bsky.app/profile/liujch1998.bsky.social | https://github.com/liujch1998 | https://liujch1998.github.io
+Bingyang Tao,Meituan LongCat（美团）,中国实验室基座模型；推理、后训练与语言,
+Moo Jin Kim,Stanford University（Physical Intelligence 兼职）,世界模型、视觉与机器人,https://github.com/moojink | https://moojink.com/ | https://huggingface.co/moojink
+Isha,Stanford / ETH,可解释性与安全；评测,https://github.com/isha-gpt | https://isha-gpt.github.io
+Mike A. Merrill,Stanford University,智能体与编程；数据,https://github.com/TheMikeMerrill | https://mikemerrill.io
+Mike Knoop,Ndea / ARC Prize Foundation（此前 Zapier 联创）,评测；推理、后训练与语言,https://github.com/mikeknoop | http://mikeknoop.com
+Shiliang Zhang,Alibaba Group（通义实验室语音团队）,多模态与生成,https://github.com/tramphero
+Yaru Hao,Microsoft Research Asia（据 Kosmos / On-Policy RL 系列论文合作圈）,推理、后训练与语言；多模态与生成,https://github.com/YRdddream
+Michael Poli,Radical Numerics,新架构；推理、后训练与语言,https://github.com/Zymrael
+Zhihao Du,Alibaba Group（通义实验室 FunAudioLLM）,多模态与生成,https://github.com/ZhihaoDU | https://zhihaodu.github.io
+Aixin Liu,DeepSeek（深度求索）,中国实验室基座模型；新架构,
+Xingcheng Yao,Moonshot AI,新架构；中国实验室基座模型,https://github.com/yaoxingcheng | https://yaoxingcheng.github.io/
+Weijie Su,Shanghai AI Laboratory（中国）,多模态与生成；世界模型、视觉与机器人,https://github.com/jackroos
+Shuming Ma,Microsoft Research,新架构；推理、后训练与语言,https://github.com/shumingma
+xianyu,OpenLLMAI,推理、后训练与语言；训练、系统与效率,https://github.com/catqaq
+De-An Huang,NVIDIA Research,世界模型、视觉与机器人；多模态与生成,https://github.com/daahuang
+Finbarr Timbers,前 Ai2（Allen Institute for AI）,推理、后训练与语言,https://github.com/finbarrtimbers | http://www.finbarr.ca | https://finbarrtimbers.substack.com/
+Tianyu Gao,Princeton University（Princeton NLP）,新架构；推理、后训练与语言,https://github.com/gaotianyu1350 | https://gaotianyu.xyz/about/
+cloudyang,Skywork AI,多模态与生成；世界模型、视觉与机器人,https://github.com/yjp999
+Chen Wang,Stanford University,世界模型、视觉与机器人,https://github.com/j96w
+Hyung Won Chung,Meta（TBD Lab / 超级智能实验室，此前 OpenAI、Google Brain）,推理、后训练与语言,https://github.com/hwchung27 | https://x.com/hwchung27
+AllentDan,InternLM/lmdeploy,推理系统；多模态与生成,https://github.com/AllentDan
+Hailey Schoelkopf,EleutherAI,评测；推理、后训练与语言,https://github.com/haileyschoelkopf
+Leon Lang,University of Amsterdam,可解释性与安全,https://bsky.app/profile/leon-lang.bsky.social | https://github.com/leonardolang
+Jordan Juravsky,Meta AI Research / Stanford,AI 芯片与硬件；训练效率、优化器与内核,https://jbj.ai | https://github.com/jordan-benjamin | https://jbj.ai/
+Suraj Patil,Black Forest Labs,多模态与生成,https://github.com/patil-suraj
+kq-chen,QwenLM/Qwen3-VL,多模态与生成；中国实验室基座模型,https://github.com/kq-chen
+Frank F. Xu,Microsoft AI（前 CMU PhD）,智能体与编程；评测,https://github.com/frankxu2004 | https://frankxfz.me
+Haibin Wang,Peking University,数据；训练效率、优化器与内核,https://github.com/BeachWang
+Jianxin Ma,Tsinghua University,推理系统；训练、系统与效率,https://github.com/JianxinMa | https://openreview.net/profile?id=%7EJianxin_Ma8
+Keller Jordan,OpenAI,训练效率、优化器与内核,https://kellerjordan.github.io/ | https://github.com/KellerJordan | https://x.com/kellerjordan0
+Feng Liu,University of Chinese Academy of Sciences（UCAS）,多模态与生成；训练效率、优化器与内核,https://github.com/LiewFeng
+Aaryan Singhal,Stanford University,AI 芯片与硬件；训练效率、优化器与内核,https://github.com/Aaryan0404 | https://www.aaryan-singhal.com/
+Cheng Chi,Columbia University（@columbia-ai-robotics）,世界模型、视觉与机器人,https://github.com/cheng-chi | https://cheng-chi.github.io/
+Mitchell Wortsman,University of Washington,数据；多模态与生成,https://github.com/mitchellnw
+Gabriel Ilharco,Microsoft 合作圈（UW PhD，据 Task Arithmetic / OpenCLIP 论文）,数据；多模态与生成,https://github.com/gabrielilharco
+Xuechen Li,OpenAI 合作圈（Stanford PhD，据 Alpaca / DP 微调论文）,数据；可解释性与安全,https://github.com/lxuechen
+Rohan Taori,Anthropic（San Francisco；Stanford PhD）,数据；评测,https://github.com/rtaori
+Sang Michael Xie,OpenAI 合作圈（Stanford PhD，据 DoReMi / DSIR 论文）,数据；推理、后训练与语言,https://github.com/sangmichaelxie
+Haichen Huang,HPC-AI Tech（潞晨科技）,训练、系统与效率,https://github.com/1SAA
+Sylvain Gugger,Hugging Face（前）/ fast.ai（前）,训练、系统与效率,https://github.com/sgugger
+Sm1les,Datawhale,数据；推理、后训练与语言,https://sm1les.com | https://github.com/Sm1les
+Cade Daniel,Anyscale,推理系统,https://github.com/cadedaniel
+Yudi Zhang,Harbin Institute of Technology（Harbin）/ OpenBMB 合作,推理系统；训练效率、优化器与内核,https://github.com/YudiZh
+Ziwei Yuan,Tsinghua University（2026 级 CS 博士生；UESTC 本科）,推理系统,https://github.com/KMSorSMS | https://kmsorsms.github.io/
