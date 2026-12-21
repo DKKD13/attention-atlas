@@ -30,6 +30,10 @@
 
 Atlas 嵌在 agent 对话旁边，一句话就能让 agent 翻页、筛选、打开原文。门槛最低，新能力加一个工具或 Skill 就能接进来；关键决定由你点头。
 
+![Atlas 的架构：信息源、研究员资料库、每天的收件箱、研究 agent、图谱和信息探索，最后作为插件嵌在 DSH 对话旁边](docs/readme/arch.png)
+
+材料从全网进资料库，研究 agent 每天读一遍、更新图谱，Atlas 把图谱做成页面，作为插件嵌在 DSH 对话旁边。图的源文件是 [docs/readme/arch.html](docs/readme/arch.html)。
+
 **快装上 Atlas 试试看吧！**
 
 ## 上手
