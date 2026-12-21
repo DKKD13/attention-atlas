@@ -20,7 +20,7 @@ description: 找候选题：从「最近 30 天里谁付出了代价」入手，
 
 ## 去哪里找
 
-- 项目内部：Atlas 图谱观察清单和研究 agent 的 journal（有些被 agent 降级或漏判，值得重查）；研究员资料库（本机 127.0.0.1:8765）里研究员最近的长文和仓库。
+- 项目内部：Atlas 图谱的信号清单（文件名还是 watchlist）和研究 agent 的 journal（有些被 agent 降级或漏判，值得重查）；研究员资料库（本机 127.0.0.1:8765）里研究员最近的长文和仓库。
 - 研究者自己的地方：arXiv 新论文、GitHub trending 和 release、个人博客和 Substack、Alignment Forum / LessWrong、Hugging Face 模型卡和讨论、OpenReview 评审意见。
 - 实验室一手文件：系统卡、风险报告、技术报告、工程博客、changelog、价格页。
 - 产业：TrendForce、SemiAnalysis 公开部分、公司财报和电话会纪要、供应链媒体（EE Times Japan、DigiTimes、The Elec、MT 新闻）。

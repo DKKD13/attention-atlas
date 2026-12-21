@@ -103,7 +103,7 @@ button:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid var
   <h1>运行中的全部 Skills</h1>
   <p class="lede">这套系统现在跑着 29 份文件：三条线各一份任务说明，22 个 Skill，一份共用的来源分级，观察卡写法和润色提示词各一份，一份夜里深挖信号用的任务说明。另有 1 个 Skill 准备新增。下面逐个写明它做什么、对照你最新的要求差在哪、准备怎么改。每一份都能展开全文。</p>
   <div class="counts" id="counts"></div>
-  <p class="small">现行版已经和你 Mac 上正在跑的文件逐个核对过校验值，29 份全部一致。研究 agent 的 Skills 最后一次改动在 12-17，信息探索在 12-19，资料库在 12-18 到 12-19，深挖信号的任务说明在 12-20。第一轮改动（15 份加新增 1 份）已经在 12-21 14:41 写进 Mac 上的运行文件，旧版备份在「文稿」下的 skills-backup-20261221-1440。第二轮是你 15:06 的要求：观察和信号凝练成一个，只按优先级高、中、低分，每次运行写一段摘要，不再单列「复测走到哪一步」。这一轮涉及 10 份，标着「第二轮待写入」，等 Astra 正在跑的那一轮结束后再写，免得它前后读到两套规则。</p>
+  <p class="small">现行版已经和你 Mac 上正在跑的文件逐个核对过校验值，29 份全部一致。研究 agent 的 Skills 最后一次改动在 12-17，信息探索在 12-19，资料库在 12-18 到 12-19，深挖信号的任务说明在 12-20。第一轮改动（15 份加新增 1 份）已经在 12-21 14:41 写进 Mac 上的运行文件，旧版备份在「文稿」下的 skills-backup-20261221-1440。第二轮是你 15:06 的要求：观察和信号凝练成一个，只按优先级高、中、低分，每次运行写一段摘要，不再单列「复测走到哪一步」。这一轮涉及 10 份，已经在 16:16 写入，写入前的版本备份在 skills-backup-20261221-1615。下面的「新版全文」就是 Mac 上现在跑的版本。</p>
 </header>
 
 <section class="verdict" aria-labelledby="v">
@@ -172,8 +172,8 @@ function card(s, i) {
   el.append(kv);
   const tabs = $('div', 'tabs'), panel = $('div', 'panel'); panel.hidden = true;
   const views = [];
-  if (s.cur_text) views.push(['现行版全文', () => md(s.cur_text)]);
-  if (s.new_text) views.push(['改后版全文', () => md(s.new_text)]);
+  if (s.cur_text) views.push([s.new_text ? '旧版全文' : '全文', () => md(s.cur_text)]);
+  if (s.new_text) views.push(['新版全文', () => md(s.new_text)]);
   if (s.diff) views.push(['改了哪些行', () => diffView(s.diff)]);
   views.forEach(([label, make]) => {
     const b = $('button', 'tab', label); b.type = 'button'; b.setAttribute('aria-expanded', 'false');
