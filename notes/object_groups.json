@@ -1,0 +1,99 @@
+{
+ "note": "图谱的颜色分组：Atlas 暂定，由 Claude 读对象页「工程上是什么」分进 v0.4 的六个主题族。这不是研究 agent 的判断，只决定图上的颜色；没有分组的新对象显示为灰色。是否改用 agent 的上位对象，见 docs/FIELDS.md 待定第 1 条。",
+ "families": [
+  {
+   "id": "train",
+   "label": "训练方法",
+   "desc": "模型怎么学：预训练、后训练、推理与强化学习、学习理论"
+  },
+  {
+   "id": "arch",
+   "label": "架构与效率",
+   "desc": "模型怎么造、怎么跑得更便宜：新架构、算子与系统、长上下文与记忆"
+  },
+  {
+   "id": "eco",
+   "label": "算力与模型生态",
+   "desc": "芯片、算力与产业，前沿模型发布，开源权重模型"
+  },
+  {
+   "id": "app",
+   "label": "智能体与应用",
+   "desc": "模型拿来做什么：智能体与工具调用、AI 编程、AI 用于科学与数学"
+  },
+  {
+   "id": "world",
+   "label": "多模态与具身",
+   "desc": "看、生成和行动：多模态、图像视频生成、世界模型、机器人"
+  },
+  {
+   "id": "eval",
+   "label": "评测与安全",
+   "desc": "怎么衡量和约束模型：评测与基准、安全与对齐、可解释性"
+  }
+ ],
+ "objects": {
+  "post-training-open-problems": "train",
+  "character-training-constitutional-posttraining": "train",
+  "disaggregated-rl-rollout-training": "train",
+  "multi-teacher-on-policy-distillation": "train",
+  "rl-critic-compute-tradeoffs": "train",
+  "looped-transformers-recurrent-depth": "arch",
+  "system-1-typed-decision-models": "arch",
+  "open-weight-architecture-diffusion": "eco",
+  "agent-harness-specialization-optimization": "app",
+  "multi-agent-communication-equal-compute": "app",
+  "ai-rd-automation-rsi": "app",
+  "llm-weight-space-programming": "app",
+  "jepa": "world",
+  "base-model-perplexity-evaluation": "eval",
+  "long-horizon-coding-time-budget-evaluation": "eval",
+  "production-harness-grader-auditing": "eval",
+  "model-specs-as-behavior-contracts": "eval",
+  "hidden-cot-policy-distillation": "train",
+  "synthetic-pre-pretraining-scaling": "train",
+  "atlas-human-video-agentic-whole-body": "world",
+  "code-generated-editable-visual-artifacts": "app",
+  "contrastive-direction-steering-flow-policies": "world",
+  "embodied-spatial-theory-of-mind-eval": "eval",
+  "in-context-value-learning-token-credit": "train",
+  "string-physical-schema-multiphysics": "world",
+  "trainium3-topology-aware-inference": "arch",
+  "vla-single-layer-online-rl": "world",
+  "vrp-value-action-visual-pretraining": "world",
+  "agent-execution-authorization-monitoring": "eval",
+  "aws-p7-vera-rubin-supply-inference-economics": "eco",
+  "embodiverse-open-world-embodiment-evaluation": "eval",
+  "ergo-hyperscaler-open-weight-path": "eco",
+  "fantasticml-expert-verified-ml-research-evaluation": "eval",
+  "gc-llm-generative-html-extraction-filtering": "train",
+  "holosoma-open-whole-body-tracker": "world",
+  "longcontext-vla-visual-history-reasoning": "world",
+  "machine-unlearning-adversarial-recovery": "eval",
+  "platonic-jepa-view-search-reasoning": "world",
+  "pretrained-generator-visual-demonstration-probe": "world",
+  "public-deployment-gated-frontier-pacing": "eval",
+  "safety-framing-covert-underperformance-eval": "eval",
+  "sealkv-sealed-block-trellis-kv-quantization": "arch",
+  "trait-selection-decomposition-rl-dynamics": "train",
+  "agentic-data-curation-privileged-code-loop": "world",
+  "ark-token-routed-softmax-recurrent-memory": "arch",
+  "trainium3sr-local-ddr5-sram-decode": "arch",
+  "irma-observation-forecast-request-tokens": "arch",
+  "dola-delta-observation-latent-actions": "world",
+  "apexio-event-triggered-system2-router": "world",
+  "cleo-development-time-robot-dev-fast-policy": "world",
+  "core-contextual-representations-understanding-generation": "world",
+  "anthropic-structured-lattice-quantum-cryptanalysis": "app",
+  "ai-disclosure-accelerated-pqc-webpki-migration": "eval",
+  "expo2-cross-critic-action-selection": "world",
+  "freehand-native-transcript-minimal-harness": "app",
+  "acting-without-knowing-joint-planning-prediction-transfer": "eval",
+  "cellgemma-perturbation-response-virtual-screening": "app",
+  "cohere-transcribe-2-open-weight-asr": "eco",
+  "dex-dagger-compliant-active-leader-glove": "world",
+  "infigrow-progressive-moe-width-depth-growth": "arch",
+  "rubrics-soft-pi-on-policy-self-distillation": "train",
+  "shoal-distributed-async-lean-collaboration": "app"
+ }
+}

@@ -1,0 +1,13 @@
+.DS_Store
+__pycache__/
+*.db
+panel/web/data/raw/
+
+# 数据不进仓库：资料库原文、运行记录和信号都在你自己的机器上
+web/data/*
+!web/data/.gitkeep
+data/
+notes/reader/*
+!notes/reader/prompt*.md
+!notes/reader/run_*.py
+plugin/qa/

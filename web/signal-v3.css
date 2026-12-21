@@ -1,0 +1,200 @@
+/* Observation page as a full report (web/signal-v3.js). Atlas tokens only: --fs-*, --fw-*, ink / graphite / paper,
+   --brand for links and cites, --mark (Atlas's one accent) for the signal tag and the highlighted chart rows. */
+.detail.v3 { max-width: 1120px; gap: 12px; }
+.v3 .item-bar .handle { font-size: var(--fs-label); color: var(--graphite); }
+.v3-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; align-items: start; }
+.v3-main { min-width: 0; max-width: 46em; display: flex; flex-direction: column; gap: 36px; container: v3main / inline-size; }
+.v3-side { min-width: 0; display: flex; flex-direction: column; gap: 16px; }
+@container sdet (min-width: 760px) {
+  .v3-grid { grid-template-columns: minmax(0, 1fr) 240px; column-gap: 36px; align-items: stretch; }
+  .v3-side { order: 0; }
+  .v3-toc { position: sticky; top: 16px; }
+}
+
+/* head */
+.v3-head { display: flex; flex-direction: column; gap: 12px; padding-bottom: 24px; border-bottom: 1px solid var(--rule); }
+.v3-head .h-page { font-size: var(--fs-h1); line-height: 1.35; text-wrap: pretty; }
+.v3-lede { color: var(--ink); }
+
+/* sections */
+.v3-sec { scroll-margin-top: 16px; }
+.v3-h2 { margin: 0 0 14px; font-size: var(--fs-h2); font-weight: var(--fw-strong); line-height: 1.4; }
+.v3-main h3.v3-h3, .v3-md h3 { margin: 24px 0 8px; font-size: var(--fs-h3); font-weight: var(--fw-strong); }
+.v3-main h4, .v3-main h5, .v3-main h6 { margin: 16px 0 6px; font-size: var(--fs-body); font-weight: var(--fw-strong); }
+.v3-h4 small { margin-left: 8px; font-size: var(--fs-label); font-weight: var(--fw-normal); color: var(--graphite); }
+.v3-main p, .v3-main li { font-size: var(--fs-body); line-height: 1.8; }
+.v3-main p + p, .v3-main p + .v3-list, .v3-main .v3-list + p, .v3-main .v3-tw + p, .v3-main p + .v3-tw, .v3-main .v3-fig + p, .v3-main p + .v3-fig, .v3-main .v3-quote + p { margin-top: 12px; }
+.v3-md > :first-child, .v3-step > h3 + * { margin-top: 0; }
+.v3-list { padding-left: 1.4em; display: flex; flex-direction: column; gap: 4px; }
+.v3-quote { margin: 12px 0; padding: 2px 0 2px 16px; border-left: 2px solid var(--rule-firm); color: var(--ink-soft); }
+.v3-main code { font-family: var(--mono); font-size: .9em; padding: 0 4px; border-radius: 4px; background: var(--paper-sunk); }
+.v3-code { overflow-x: auto; padding: 12px 16px; border-radius: 8px; background: var(--paper-sunk); font: var(--fs-label)/1.6 var(--mono); }
+.v3-hr { border: 0; border-top: 1px solid var(--rule); margin: 20px 0; }
+.v3-srcline, .v3-main p.v3-srcline { margin-top: 10px; font-size: var(--fs-label); line-height: 1.7; color: var(--graphite); }
+
+/* links: brand text, a light 1px underline 4px below that turns brand on hover; source numbers as superscripts */
+.v3 a.v3-a { color: var(--brand); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; text-decoration-color: color-mix(in srgb, var(--brand) 30%, transparent); }
+.v3 a.v3-a:hover { text-decoration-color: var(--brand); }
+.v3-fn { margin-left: 2px; font-size: var(--fs-label); line-height: 0; vertical-align: super; }
+.v3-fn button { position: relative; padding: 0 1px; border: 0; background: none; color: var(--brand); font: inherit; font-size: var(--fs-label); font-variant-numeric: tabular-nums; text-decoration: none; cursor: pointer; }
+.v3-fn button::before { content: ""; position: absolute; inset: -6px -4px; }
+.v3-fn button:hover { color: var(--brand-deep); }
+.v3-fn a.v3-a { text-decoration: none; }
+/* ++underline++: the point a paragraph lands on; Atlas's accent (--mark), 2px, set apart from the blue links */
+.v3 u.v3-u { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; text-decoration-color: var(--mark); }
+.v3 u.v3-u a.v3-a { text-decoration: none; }
+
+/* tags: Atlas's .tag, coloured by tier */
+.v3-tag { flex: none; justify-content: center; min-width: 52px; }
+.v3-tag.t-sig { border-color: var(--mark); background: var(--mark); color: var(--paper); font-weight: var(--fw-strong); }
+.v3-tag.t-ok { border-color: transparent; background: var(--brand-soft); color: var(--brand-deep); }
+.v3-tag.t-lead { border-color: var(--rule-ctl); color: var(--ink-soft); }
+.v3-tag.t-other, .v3-tag.t-none { border-color: transparent; background: var(--paper-well); color: var(--graphite); }
+.v3-tag.t-diff { border-color: var(--mark); background: transparent; color: var(--mark-ink); }
+.watch-row .v3-tag { height: 18px; min-width: 0; padding: 0 6px; }
+.v3-tiers { list-style: none; display: flex; flex-direction: column; }
+.v3-tiers li { display: flex; align-items: flex-start; gap: 12px; padding: 10px 0; border-top: 1px solid var(--rule); line-height: 1.7; }
+.v3-tiers li:first-child { border-top: 0; padding-top: 0; }
+.v3-tiers .tag { margin-top: 3px; }
+
+/* timeline: dots on a track that shares the width evenly (re-lays itself out with the pane), then the list */
+.v3-track-w { overflow-x: auto; padding: 4px 0 2px; }
+.v3-track { list-style: none; display: flex; min-width: 100%; }
+.v3-track li { position: relative; flex: 1 1 0; min-width: 52px; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.v3-track li::before { content: ""; position: absolute; top: 7px; left: 0; right: 0; height: 2px; background: var(--rule-firm); }
+.v3-track li:first-child::before { left: 50%; }
+.v3-track li:last-child::before { right: 50%; }
+.v3-track i { position: relative; z-index: 1; width: 10px; height: 10px; margin-top: 3px; border-radius: 50%; background: var(--graphite); box-shadow: 0 0 0 3px var(--paper); }
+.v3-track .k-start i { background: var(--ink); }
+.v3-track .k-ev i { background: var(--brand); }
+.v3-track .k-sig i { width: 16px; height: 16px; margin-top: 0; background: var(--mark); }
+.v3-track .k-us i { background: var(--paper); border: 1.5px dashed var(--graphite); }
+.v3-track span { font-size: var(--fs-label); color: var(--graphite); white-space: nowrap; }
+.v3-track .k-sig span { color: var(--mark-ink); font-weight: var(--fw-strong); }
+.v3-tl { list-style: none; margin-top: 16px; display: flex; flex-direction: column; }
+.v3-tl li { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 12px; padding: 8px 0; border-top: 1px solid var(--rule); line-height: 1.7; }
+.v3-tl time { font-size: var(--fs-label); color: var(--graphite); padding-top: 2px; }
+.v3-tl .k-sig time { color: var(--mark-ink); font-weight: var(--fw-strong); }
+.v3-tl .k-sig span { font-weight: var(--fw-strong); }
+
+/* the derivation: numbered steps, the heading is the step's one-sentence conclusion */
+.v3-steps { list-style: none; display: flex; flex-direction: column; gap: 28px; counter-reset: none; }
+.v3-step { padding-left: 16px; border-left: 2px solid var(--rule); }
+.v3-step-h { margin: 0 0 8px; font-size: var(--fs-h3); font-weight: var(--fw-strong); line-height: 1.55; }
+
+/* tables */
+.v3-tw { overflow-x: auto; margin: 12px 0; }
+.v3-t { width: 100%; border-collapse: collapse; font-size: var(--fs-label); line-height: 1.6; }
+.v3-t th { text-align: left; font-weight: var(--fw-strong); color: var(--graphite); padding: 8px 12px 8px 0; border-bottom: 1px solid var(--rule-firm); vertical-align: bottom; }
+.v3-t td { padding: 8px 12px 8px 0; border-bottom: 1px solid var(--rule); vertical-align: top; overflow-wrap: anywhere; min-width: 4em; }
+.v3-ledger tr { scroll-margin: 80px; transition: background-color .6s var(--ease); }
+.v3-ledger tr.v3-hit { background: var(--brand-soft); }
+.v3-rn { display: inline-block; min-width: 1.6em; margin-right: 4px; font-size: var(--fs-label); color: var(--brand); }
+
+/* figures */
+.v3-fig { margin: 16px 0; padding: 16px 18px; border-radius: 12px; background: var(--paper-sunk); }
+.v3-fig figcaption { margin-top: 14px; font-size: var(--fs-label); line-height: 1.7; color: var(--graphite); }
+.v3-fig figcaption strong { color: var(--ink-soft); }
+.v3-bars { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+.v3-bar { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "n v" "t t"; gap: 2px 12px; }
+.v3-main .v3-bar { line-height: 1.5; }
+.v3-bar-n { grid-area: n; font-size: var(--fs-label); color: var(--ink); }
+.v3-bar-v { grid-area: v; font-size: var(--fs-label); color: var(--graphite); white-space: nowrap; }
+.v3-bar-t { grid-area: t; display: block; height: 8px; border-radius: 2px; background: var(--paper-well); }
+.v3-bar-t i { display: block; height: 100%; border-radius: 2px; background: var(--brand); }
+.v3-bar.hl .v3-bar-t i { background: var(--mark); }
+.v3-bar.hl .v3-bar-n { color: var(--mark-ink); font-weight: var(--fw-strong); }
+.v3-axis { position: relative; height: 18px; margin-top: 6px; border-top: 1px solid var(--rule-firm); }
+.v3-axis span { position: absolute; top: 2px; transform: translateX(-50%); font-size: 12px; color: var(--graphite); }
+.v3-flow-row + .v3-flow-row { margin-top: 14px; }
+.v3-main .v3-flow-l { margin-bottom: 6px; font-size: var(--fs-label); font-weight: var(--fw-strong); color: var(--ink-soft); }
+.v3-flow { list-style: none; display: flex; align-items: stretch; gap: 6px; }
+.v3-main .v3-flow li { line-height: 1.55; }
+.v3-box { flex: 1 1 0; min-width: 0; display: flex; align-items: center; padding: 10px 12px; border: 1px solid var(--rule-firm); border-radius: 8px; background: var(--paper); font-size: var(--fs-label); color: var(--ink); }
+.v3-box.outline { border-color: var(--brand); }
+.v3-box.accent { border: 2px solid var(--mark); font-weight: var(--fw-strong); }
+.v3-arr { flex: none; align-self: center; font-size: var(--fs-label); color: var(--graphite); }
+@container v3main (max-width: 400px) {
+  .v3-flow { flex-direction: column; }
+  .v3-arr { transform: rotate(90deg); }
+}
+
+/* folds: Atlas's .sec-d details */
+.v3-fold { scroll-margin-top: 16px; }
+.v3-main details.v3-fold + details.v3-fold { margin-top: -24px; }
+.v3-fold > .v3-md { padding: 4px 0 16px; }
+
+/* right column */
+.v3-card { padding: 16px 18px; border-radius: 12px; background: var(--paper-sunk); }
+.v3-side-h { margin: 0 0 10px; font-size: var(--fs-body); font-weight: var(--fw-strong); }
+.v3-kv dt { font-size: var(--fs-label); }
+.v3-kv dd { font-size: var(--fs-label); line-height: 1.6; padding-top: 8px; }
+.v3-nums { display: flex; flex-direction: column; gap: 12px; }
+.v3-nums div + div { padding-top: 12px; border-top: 1px solid var(--rule); }
+.v3-nums dt { font-size: var(--fs-h2); font-weight: var(--fw-strong); line-height: 1.3; }
+.v3-nums dd { margin-top: 4px; font-size: var(--fs-label); line-height: 1.6; color: var(--graphite); }
+.v3-toc { padding: 4px 2px; }
+.v3-toc ol { list-style: none; display: flex; flex-direction: column; border-left: 1px solid var(--rule-firm); }
+.v3-toc button { display: block; width: 100%; padding: 5px 0 5px 12px; border: 0; background: none; color: var(--ink-soft); font-size: var(--fs-label); line-height: 1.5; text-align: left; }
+.v3-toc button:hover { color: var(--brand); }
+@container sdet (max-width: 759px) { .v3-toc { display: none; } }
+.v3-tl a.v3-a { white-space: nowrap; }
+.v3-fig-flow .v3-box { padding: 8px 10px; }
+
+/* the signal-page spec v0.6 (tiers with basis, class v3-v4): 要点, 变了多少, the 材料 table, quotes.
+   Grey small text only for chart subtitles and sources, quote source lines and dates; everything else is body text. */
+.v3-keys { padding-left: 1.2em; display: flex; flex-direction: column; gap: 10px; }
+.v3-main .v3-keys li { line-height: 1.8; }
+.v3-main p.v3-ft { margin: 0 0 2px; font-size: var(--fs-body); font-weight: var(--fw-strong); color: var(--ink); }
+.v3-main p.v3-fs { margin: 0 0 14px; font-size: var(--fs-label); color: var(--graphite); }
+.v3-fig figcaption .v3-fcap, .v3-fig figcaption .v3-fsrc { display: block; }
+.v3-v4 .v3-fig figcaption .v3-fcap { font-size: var(--fs-body); color: var(--ink); }
+.v3-v4 .v3-fig figcaption .v3-fsrc { margin-top: 4px; font-size: var(--fs-label); color: var(--graphite); }
+.v3-quote.v3-cq { border-left-color: var(--brand); }
+.v3-main .v3-cq p { margin: 0 0 4px; }
+.v3-main .v3-cq p.v3-orig { color: var(--ink); }
+.v3-main .v3-cq p.v3-by, .v3-main .v3-mat p.v3-by { margin: 0; font-size: var(--fs-label); color: var(--graphite); }
+.v3-mat { table-layout: fixed; font-size: var(--fs-body); }
+.v3-mat th:nth-child(1) { width: 5.5em; }
+.v3-mat th:nth-child(2) { width: 31%; }
+.v3-mat th:nth-child(3) { width: 31%; padding-left: 16px; }
+.v3-mat td { padding: 14px 16px 14px 0; line-height: 1.7; }
+.v3-main .v3-mat td p { font-size: var(--fs-body); line-height: 1.7; }
+.v3-main .v3-mat td p + p, .v3-main .v3-mat td p + .v3-mq { margin-top: 8px; }
+.v3-mat td.v3-md-d { white-space: nowrap; font-size: var(--fs-label); color: var(--graphite); }
+.v3-mat td.v3-mqc { border-left: 2px solid var(--brand); padding-left: 14px; }
+.v3-mq + .v3-mq { margin-top: 12px; }
+.v3-main .v3-mat .v3-mq p { margin: 0 0 2px; }
+.v3-main .v3-mat .v3-mq p.v3-orig { color: var(--ink); }
+@container v3mat (max-width: 699px) {
+  .v3-mat, .v3-mat tbody, .v3-mat tr, .v3-mat td { display: block; width: auto !important; }
+  .v3-mat thead { display: none; }
+  .v3-mat tr { padding: 12px 0; border-bottom: 1px solid var(--rule); }
+  .v3-mat td { padding: 4px 0; border-bottom: 0; }
+  .v3-mat td.v3-mqc { margin: 6px 0; padding-left: 14px; }
+}
+.v3-v4 .v3-t th, .v3-v4 .v3-h4 small, .v3-v4 .v3-kv dt, .v3-v4 .v3-srcline, .v3-v4 .v3-main p.v3-srcline { font-size: var(--fs-body); color: var(--ink); }
+.v3-v4 .v3-t th { font-weight: var(--fw-strong); }
+.v3-main p.v3-foot { margin-top: -12px; }
+.v3-v4 .v3-kv dd { font-size: var(--fs-body); padding-top: 8px; }
+
+/* 表题 (spec v0.6): the line above a table, 16px / 600, without the 「表题：」 prefix */
+.v3-main p.v3-tt { margin: 20px 0 6px; font-size: 16px; font-weight: 600; line-height: 1.6; color: var(--ink); }
+.v3-main p.v3-tt + .v3-tw, .v3-main p.v3-tt + .v3-fig { margin-top: 0; }
+/* the 材料 table (with its title) breaks out of the reading column to the full content width on wide panes, so the
+   four columns fit; every other block keeps the reading width. The rail column sits right after the reading column,
+   so full width = reading column + gap + rail. It paints over the sticky contents list while it scrolls past.
+   Below 700px of its own width it stacks (container v3mat). */
+.v3-matx { container: v3mat / inline-size; position: relative; z-index: 1; background: var(--paper); }
+@container sdet (min-width: 760px) {
+  .v3-v4 .v3-grid { grid-template-columns: minmax(0, 46em) 240px; }
+  .v3-v4 .v3-matx { width: calc(100% + 36px + 240px); }
+}
+
+/* spec v1.0: every signal page in one layout; a 材料 table with no 这说明什么 column; old key numbers in the body;
+   the 信号 list's one line (two at most) and its date */
+.v3-mat3 th:nth-child(2) { width: 45%; }
+.v3-mat3 th:nth-child(3) { width: auto; }
+.v3-main .v3-numl strong { font-variant-numeric: tabular-nums; }
+.sig-row .x.clamp { -webkit-line-clamp: 2; }
+.sig-row .m .num { font-size: var(--fs-label); color: var(--graphite); }

@@ -1,0 +1,26 @@
+# Layer applied when a dsh profile lists this bundle (dsh plugin add).
+# Config keys (all optional), set them in your profile's cordis.patch.yml under `- id: dsh-atlas`:
+#   webDir: Atlas web folder (default ../web next to this plugin)
+#   dataDir: run records and logs (default $DSH_HOME/dsh-atlas)
+#   overlayFile: CSS overlay the agent may write (default ui/overlay.css in this plugin)
+#   runCommand: the backtest launcher, an argv list; or "fake" for dev/fake-run.mjs (tests). Unset: atlas_run refuses.
+#     The real launcher (documented, not run by this plugin's tests):
+#       runCommand: [python3, bench/goal_agent/launch.py]
+#       runCwd: ~/Documents/ai-researcher-tracker   (write the absolute path)
+#     A real start or stop needs allowStart: true as well; without it they answer "not enabled yet".
+#   allowStart: true lets the owner's 「确认启动」 click and the 「停止」 button reach a real launcher (default false;
+#     the fake launcher always may). The agent can only make a plan; a run starts only from the click.
+#   runCwd: working folder for runCommand
+#   runEnv: extra environment for runCommand (fake: ATLAS_FAKE_SECONDS)
+#   appendCwd: the Atlas repo root. When set, a run that reaches done is merged into the Atlas data: launcher
+#     `export --label L`, then `python3 -I scripts/atlas_data.py append <folder of files[0]>` run there; the panels
+#     reload after a merge. Unset: nothing is merged. For QA, point it at a throwaway clone, never the owner's copy.
+#   appendCommand: argv of the merge script, the export folder is added at the end
+#     (default [/usr/bin/python3, -I, scripts/atlas_data.py, append])
+#   libraryHub: the researcher hub on this machine, e.g. http://127.0.0.1:8765. With it the 资料库 page in the panel
+#     reads the whole store instead of the rows the agent read. Only a loopback http origin is taken (127.0.0.1,
+#     localhost, ::1); anything else is refused with a line in the log and the panel stays as it was. The store holds
+#     material gathered with the owner's own logins, so it is never asked for over the network.
+- insert:
+    - id: dsh-atlas
+      name: dsh-atlas
