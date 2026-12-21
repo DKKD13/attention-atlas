@@ -1,7 +1,7 @@
 /* dsh-atlas: the plugin's own panel chrome around the Atlas iframe.
    Served at /api/atlas/ui/panel.css and hot-reloaded: edit this file and open panels restyle themselves.
 
-   Same rules as the page in the frame (.interface-design/system.md): paper and ink, rules instead of boxes,
+   Same rules as the page in the frame (docs/DESIGN.md): paper and ink, rules instead of boxes,
    no colour fills for state (the strip says what it is in words), one shadow and only for a layer that floats.
    The tokens are Atlas's own, repeated here because this chrome lives outside the frame; the panel's background
    still defers to the host's canvas so the plugin sits in DSH without copying its form. */
@@ -9,6 +9,7 @@
   --atlas-paper: #ffffff; --atlas-ink: #070723; --atlas-ink-soft: #3a3a4f; --atlas-graphite: #69696c; --atlas-brand: #255a97; --atlas-on-brand: #ffffff;
   --atlas-rule: rgba(7, 7, 35, .1); --atlas-rule-firm: rgba(7, 7, 35, .22); --atlas-rule-ctl: rgba(7, 7, 35, .45);
   --atlas-float: 0 12px 32px rgba(23, 22, 15, .16);
+  --atlas-fs: 13px; --atlas-lh: 1.55;  /* the page's label size; the chrome outside the frame has no other */
   position: relative; display: flex; flex-direction: column; height: 100%; min-height: 0; width: 100%;
   background: var(--canvas, var(--atlas-paper)); color: var(--atlas-ink);
 }
@@ -34,14 +35,14 @@ html[data-theme="dark"] .atlas-wrap, html.dark .atlas-wrap {
 .atlas-strips { display: flex; flex-direction: column; flex: none; max-height: 50%; overflow-y: auto; overscroll-behavior: contain; }
 
 /* One strip: the state in words, then what it is about, then what can be done. Everything wraps; nothing is cut off. */
-.atlas-strip { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; padding: 8px 12px; font-size: 12px; line-height: 18px; color: var(--atlas-ink-soft); border-bottom: 1px solid var(--atlas-rule); }
+.atlas-strip { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; padding: 8px 12px; font-size: var(--atlas-fs); line-height: var(--atlas-lh); color: var(--atlas-ink-soft); border-bottom: 1px solid var(--atlas-rule); }
 .atlas-strip b { flex: none; font-weight: 600; color: var(--atlas-ink); }
 /* 16em: in a narrow panel the buttons drop to a line of their own instead of squeezing the words into a column */
 .atlas-strip .atlas-step { flex: 1 1 16em; min-width: 0; overflow-wrap: anywhere; }
 .atlas-warn { flex-basis: 100%; color: var(--atlas-graphite); overflow-wrap: anywhere; }
 .atlas-actions { display: flex; align-items: center; gap: 8px; flex: none; margin-left: auto; }
 
-.atlas-btn { position: relative; font: inherit; font-size: 12px; line-height: 18px; display: inline-flex; align-items: center; height: 32px; padding: 0 12px; border: 1px solid var(--atlas-rule-firm); border-radius: 6px; background: none; color: var(--atlas-ink); cursor: pointer; transition: border-color .15s cubic-bezier(.23, 1, .32, 1); }
+.atlas-btn { position: relative; font: inherit; font-size: var(--atlas-fs); line-height: var(--atlas-lh); display: inline-flex; align-items: center; height: 32px; padding: 0 12px; border: 1px solid var(--atlas-rule-firm); border-radius: 8px; background: none; color: var(--atlas-ink); cursor: pointer; transition: border-color .15s cubic-bezier(.23, 1, .32, 1); }
 .atlas-btn:hover:not([aria-disabled="true"]) { border-color: var(--atlas-graphite); }
 .atlas-btn[aria-disabled="true"] { opacity: .5; cursor: default; }
 .atlas-btn.atlas-go { background: var(--atlas-ink); border-color: var(--atlas-ink); color: var(--atlas-paper); }
@@ -50,17 +51,17 @@ html[data-theme="dark"] .atlas-wrap, html.dark .atlas-wrap {
 .atlas-btn::before { content: ""; position: absolute; inset: -4px 0; }
 
 /* The run sheet floats over the page, so it is the one thing here with a shadow. */
-.atlas-runs-btn { position: absolute; right: 12px; bottom: 12px; z-index: 3; font: inherit; font-size: 12px; line-height: 18px; display: inline-flex; align-items: center; height: 32px; padding: 0 12px; border: 1px solid var(--atlas-rule-firm); border-radius: 6px; background: var(--atlas-paper); color: var(--atlas-ink-soft); cursor: pointer; }
+.atlas-runs-btn { position: absolute; right: 12px; bottom: 12px; z-index: 3; font: inherit; font-size: var(--atlas-fs); line-height: var(--atlas-lh); display: inline-flex; align-items: center; height: 32px; padding: 0 12px; border: 1px solid var(--atlas-rule-firm); border-radius: 8px; background: var(--atlas-paper); color: var(--atlas-ink-soft); cursor: pointer; }
 .atlas-runs-btn::before { content: ""; position: absolute; inset: -4px 0; }
 .atlas-runs-btn:hover { border-color: var(--atlas-graphite); }
 .atlas-runs-btn[aria-expanded="true"] { background: var(--atlas-ink); border-color: var(--atlas-ink); color: var(--atlas-paper); }
-.atlas-sheet { position: absolute; right: 12px; bottom: 52px; z-index: 3; width: min(360px, calc(100% - 24px)); max-height: 70%; overflow: auto; padding: 12px 16px 16px; border-radius: 8px; border: 1px solid var(--atlas-rule-firm); background: var(--atlas-paper); color: var(--atlas-ink); font-size: 12px; line-height: 18px; box-shadow: var(--atlas-float); }
+.atlas-sheet { position: absolute; right: 12px; bottom: 52px; z-index: 3; width: min(360px, calc(100% - 24px)); max-height: 70%; overflow: auto; padding: 12px 16px 16px; border-radius: 8px; border: 1px solid var(--atlas-rule-firm); background: var(--atlas-paper); color: var(--atlas-ink); font-size: var(--atlas-fs); line-height: var(--atlas-lh); box-shadow: var(--atlas-float); }
 .atlas-sheet-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
-.atlas-sheet-head h2 { margin: 0; font-size: 12px; line-height: 18px; font-weight: 600; color: var(--atlas-ink); }
-.atlas-sheet-head button { all: unset; position: relative; display: inline-flex; align-items: center; justify-content: center; min-width: 32px; min-height: 32px; cursor: pointer; font-size: 16px; color: var(--atlas-graphite); }
+.atlas-sheet-head h2 { margin: 0; font-size: var(--atlas-fs); line-height: var(--atlas-lh); font-weight: 600; color: var(--atlas-ink); }
+.atlas-sheet-head button { all: unset; position: relative; display: inline-flex; align-items: center; justify-content: center; min-width: 32px; min-height: 32px; cursor: pointer; font-size: 16px /* ds-ok: the × glyph, an icon */; color: var(--atlas-graphite); }
 .atlas-sheet-head button::before { content: ""; position: absolute; inset: -4px; }
 .atlas-sheet-head button:focus-visible { outline: 2px solid var(--atlas-ink); outline-offset: 2px; }
-.atlas-sheet h3 { margin: 12px 0 4px; font-size: 12px; color: var(--atlas-graphite); font-weight: 600; }
+.atlas-sheet h3 { margin: 12px 0 4px; font-size: var(--atlas-fs); color: var(--atlas-graphite); font-weight: 600; }
 .atlas-sheet ul { list-style: none; margin: 0; padding: 0; }
 .atlas-sheet li { display: flex; flex-wrap: wrap; gap: 0 8px; align-items: baseline; padding: 4px 0; border-top: 1px solid var(--atlas-rule); }
 .atlas-sheet li:first-child { border-top: 0; }
@@ -72,21 +73,21 @@ html[data-theme="dark"] .atlas-wrap, html.dark .atlas-wrap {
 .atlas-days li[data-missing] .atlas-day { text-decoration: underline; text-decoration-color: var(--atlas-rule-firm); text-decoration-thickness: 1px; text-underline-offset: 4px; }
 
 /* Atlas inside the conversation: the library tools' card, the starter questions above the input */
-.atlas-tc { display: flex; flex-direction: column; gap: 8px; padding: 12px 14px; border-radius: 12px; border: 1px solid color-mix(in srgb, currentColor 12%, transparent); font-size: 13px; line-height: 1.5; }
+.atlas-tc { display: flex; flex-direction: column; gap: 8px; padding: 12px 14px; border-radius: 12px; border: 1px solid color-mix(in srgb, currentColor 12%, transparent); font-size: var(--atlas-fs); line-height: var(--atlas-lh); }
 .atlas-tc-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; opacity: .85; }
 .atlas-tc-head b { font-weight: 600; }
 .atlas-tc-n { margin-left: auto; opacity: .7; font-variant-numeric: tabular-nums; }
 .atlas-tc[data-state="running"] .atlas-tc-head { opacity: .6; }
 .atlas-tc-text { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; opacity: .8; }
 .atlas-tc-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
-.atlas-tc-row { display: flex; flex-direction: column; gap: 2px; width: 100%; padding: 10px 12px; border: 0; border-radius: 10px; background: color-mix(in srgb, currentColor 5%, transparent); color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.atlas-tc-row { display: flex; flex-direction: column; gap: 2px; width: 100%; padding: 10px 12px; border: 0; border-radius: 8px; background: color-mix(in srgb, currentColor 5%, transparent); color: inherit; font: inherit; text-align: left; cursor: pointer; }
 .atlas-tc-row:hover { background: color-mix(in srgb, currentColor 9%, transparent); }
-.atlas-tc-k { font-size: 12px; font-weight: 600; color: #255a97; }
+.atlas-tc-k { font-size: var(--atlas-fs); font-weight: 600; color: #255a97; }
 .atlas-tc-t { font-weight: 600; }
-.atlas-tc-w { font-size: 12px; opacity: .7; }
+.atlas-tc-w { font-size: var(--atlas-fs); opacity: .7; }
 .atlas-tc-more { align-self: flex-start; padding: 4px 0; border: 0; background: none; color: #255a97; font: inherit; cursor: pointer; }
 .atlas-starters { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 0 4px 8px; }
-.atlas-starter { min-height: 30px; padding: 0 12px; border: 1px solid color-mix(in srgb, currentColor 18%, transparent); border-radius: 999px; background: none; color: inherit; font: inherit; font-size: 13px; cursor: pointer; }
+.atlas-starter { min-height: 30px; padding: 0 12px; border: 1px solid color-mix(in srgb, currentColor 18%, transparent); border-radius: 999px; background: none; color: inherit; font: inherit; font-size: var(--atlas-fs); cursor: pointer; }
 .atlas-starter:hover { border-color: #255a97; color: #255a97; }
 .atlas-starter-x { width: 28px; height: 28px; border: 0; border-radius: 50%; background: none; color: inherit; opacity: .6; cursor: pointer; }
 @media (prefers-color-scheme: dark) { .atlas-tc-k, .atlas-tc-more { color: #8fb8ee; } }
@@ -94,14 +95,14 @@ html[data-theme="dark"] .atlas-wrap, html.dark .atlas-wrap {
 
 /* 2026-12-20 v1.2: the strips read at the page's small size (13), actions are navy pills like the page's buttons,
    and the conversation cards follow the host's own dark switch, not only the system setting */
-.atlas-strip, .atlas-sheet { font-size: 13px; line-height: 20px; }
-.atlas-btn { font-size: 13px; height: 32px; padding: 0 14px; border-radius: 999px; border-color: var(--atlas-brand); color: var(--atlas-brand); font-weight: 500; }
+.atlas-strip, .atlas-sheet { font-size: var(--atlas-fs); line-height: var(--atlas-lh); }
+.atlas-btn { font-size: var(--atlas-fs); height: 32px; padding: 0 14px; border-radius: 999px; border-color: var(--atlas-brand); color: var(--atlas-brand); font-weight: 600; }
 .atlas-btn:hover:not([aria-disabled="true"]) { border-color: var(--atlas-brand); background: color-mix(in srgb, var(--atlas-brand) 10%, transparent); }
 .atlas-btn.atlas-go { background: var(--atlas-brand); border-color: var(--atlas-brand); color: var(--atlas-on-brand); }
 .atlas-btn:focus-visible { outline-color: var(--atlas-brand); }
-.atlas-tc-k { font-size: 13px; }
-.atlas-tc-w { font-size: 13px; }
-.atlas-tc-more { min-height: 32px; font-weight: 500; }
+.atlas-tc-k { font-size: var(--atlas-fs); }
+.atlas-tc-w { font-size: var(--atlas-fs); }
+.atlas-tc-more { min-height: 32px; font-weight: 600; }
 html[data-theme="dark"] .atlas-tc-k, html[data-theme="dark"] .atlas-tc-more, html.dark .atlas-tc-k, html.dark .atlas-tc-more { color: #8fb8ee; }
 html[data-theme="dark"] .atlas-starter:hover, html.dark .atlas-starter:hover { border-color: #8fb8ee; color: #8fb8ee; }
 html[data-theme="light"] .atlas-tc-k, html[data-theme="light"] .atlas-tc-more { color: #255a97; }
@@ -109,16 +110,16 @@ html[data-theme="light"] .atlas-tc-k, html[data-theme="light"] .atlas-tc-more { 
 /* 收起对话 / 展开对话: a slim strip on top with one switch; while the conversation is folded away, a thin edge tab on
    the left brings it back. Words, not colour, say the state. */
 .atlas-bar { display: flex; justify-content: flex-end; align-items: center; flex: none; height: 32px; padding: 0 8px; border-bottom: 1px solid var(--atlas-rule); }
-.atlas-bar-btn { position: relative; font: inherit; font-size: 12px; line-height: 18px; display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 8px; border: 0; border-radius: 6px; background: none; color: var(--atlas-ink-soft); cursor: pointer; }
+.atlas-bar-btn { position: relative; font: inherit; font-size: var(--atlas-fs); line-height: var(--atlas-lh); display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 8px; border: 0; border-radius: 8px; background: none; color: var(--atlas-ink-soft); cursor: pointer; }
 .atlas-bar-btn::before { content: ""; position: absolute; inset: -4px 0; }
 .atlas-bar-btn:hover { background: var(--atlas-rule); color: var(--atlas-ink); }
 /* 宽度 35% / 50% / 65%: beside 收起对话, the pressed one is marked by weight and a filled ground, and by aria-pressed */
 .atlas-bar { gap: 4px; }
 .atlas-bar-seg { display: inline-flex; align-items: center; gap: 2px; margin-right: auto; }
-.atlas-bar-k { font-size: 12px; color: var(--atlas-graphite); padding: 0 6px 0 2px; }
+.atlas-bar-k { font-size: var(--atlas-fs); color: var(--atlas-graphite); padding: 0 6px 0 2px; }
 .atlas-bar-btn[aria-pressed="true"] { background: var(--atlas-rule); color: var(--atlas-ink); font-weight: 600; }
 .atlas-bar-btn:focus-visible, .atlas-edge:focus-visible { outline: 2px solid var(--atlas-ink); outline-offset: 2px; }
-.atlas-edge { position: absolute; left: 0; top: 50%; z-index: 3; transform: translateY(-50%); display: flex; align-items: center; justify-content: center; width: 20px; min-height: 72px; padding: 8px 0; border: 1px solid var(--atlas-rule-firm); border-left: 0; border-radius: 0 8px 8px 0; background: var(--atlas-paper); color: var(--atlas-ink-soft); font: inherit; font-size: 12px; line-height: 14px; cursor: pointer; }
+.atlas-edge { position: absolute; left: 0; top: 50%; z-index: 3; transform: translateY(-50%); display: flex; align-items: center; justify-content: center; width: 20px; min-height: 72px; padding: 8px 0; border: 1px solid var(--atlas-rule-firm); border-left: 0; border-radius: 0 8px 8px 0; background: var(--atlas-paper); color: var(--atlas-ink-soft); font: inherit; font-size: var(--atlas-fs); line-height: var(--atlas-lh); cursor: pointer; }
 .atlas-edge span { writing-mode: vertical-rl; letter-spacing: 2px; }
 .atlas-edge:hover { color: var(--atlas-ink); border-color: var(--atlas-graphite); }
 /* one way back while folded: the top strip then holds only a second 「展开对话」, so it goes; the edge is a full-height
@@ -136,7 +137,7 @@ html[data-theme="light"] .atlas-tc-k, html[data-theme="light"] .atlas-tc-more { 
   max-width: calc(var(--dsh-composer-card-max-width, 100%) + 2 * var(--dsh-composer-side-clearance, 16px));
   padding: 0 var(--dsh-composer-side-clearance, 16px) 8px; }
 .atlas-starters-in { display: grid; grid-template-columns: minmax(0, max-content) minmax(0, max-content) minmax(0, 1fr) 32px; gap: 8px; align-items: start; justify-items: start; }
-.atlas-starter { grid-column: 1; max-width: 100%; min-height: 32px; padding: 5px 12px; border-radius: 16px; font-size: 13px; line-height: 20px; text-align: left; white-space: normal; overflow-wrap: anywhere; }
+.atlas-starter { grid-column: 1; max-width: 100%; min-height: 32px; padding: 5px 12px; border-radius: 16px; font-size: var(--atlas-fs); line-height: var(--atlas-lh); text-align: left; white-space: normal; overflow-wrap: anywhere; }
 .atlas-starter:nth-child(2) { grid-column: 2; }
 /* the last one may run on under the close button's column, which row 2 does not use */
 .atlas-starter:nth-child(4) { grid-column: 2 / -1; }

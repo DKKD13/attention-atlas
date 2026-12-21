@@ -1,7 +1,7 @@
 /* Atlas v0.9: reads the research agent's own graph (people pages, direction pages, watchlist, signals, journal).
    Field names and fixed words follow the agent's 「概念和字段」 (v1, tentative); see docs/FIELDS.md.
    Atlas judges nothing itself: every stage, depth, stance and priority shown here is a word the agent wrote.
-   The look is written down in .interface-design/system.md. Blocks a host may restyle carry a data-block name (docs/PLUGIN.md). */
+   The look is written down in docs/DESIGN.md. Blocks a host may restyle carry a data-block name (docs/PLUGIN.md). */
 (() => {
   "use strict";
   const view = document.getElementById("view");

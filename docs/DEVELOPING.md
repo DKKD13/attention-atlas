@@ -3,7 +3,7 @@
 AI 研究者注意力的研究面板。Atlas 读的是**研究 agent 自己维护的图谱和运行记录**，把它整理成能直接读的页面：
 这次运行读了多少、有哪些信号、每条信号在研究圈内外各走到哪一步、每个技术方向怎么推进、agent 在读哪些信息源。
 Atlas 自己不判断：阶段、深度、立场和优先级都是 agent 写下的词，改写卡片只用 agent 原文里的事实。
-从 v0.8 起按插件的样子做：每个页面、每一条、每种筛选都有固定地址，宿主和 agent 可以打开它们、问它们，见 [docs/PLUGIN.md](PLUGIN.md)；放进 DeepSeek Harness 的插件在 [plugin/](../plugin/README.md)。界面的规则在 [.interface-design/system.md](../.interface-design/system.md)。
+从 v0.8 起按插件的样子做：每个页面、每一条、每种筛选都有固定地址，宿主和 agent 可以打开它们、问它们，见 [docs/PLUGIN.md](PLUGIN.md)；放进 DeepSeek Harness 的插件在 [plugin/](../plugin/README.md)。界面的规则在 [DESIGN.md](DESIGN.md)。
 字段对照见 [docs/FIELDS.md](FIELDS.md)，图谱排法见 [docs/GRAPH.md](GRAPH.md)。
 
 ![概览](screenshot-overview.png)
@@ -112,13 +112,13 @@ notes/reader/                  提示词、输入、各模型的卡片、stage-<
 notes/object_groups.json       图上的颜色分组（Atlas 暂定，不是 agent 的判断）
 web/index.html, app.js, style.css
                                面板：七个页面、安全的 markdown 渲染、Canvas 图谱和回放；内容区 860px 以下单栏
-.interface-design/system.md    界面规则：方向、变量、尺寸、版式、部件、用词；改界面之前先读
+docs/DESIGN.md                界面规则：方向、变量、尺寸、版式、部件、用词；改界面之前先读
 scripts/hub_smoke.mjs          资料库读本机全部内容时的对账检查（见「资料库看本机的全部内容」）
 docs/PLUGIN.md                 插件形态：地址、宿主和 agent 能调的接口、改样式用的名字、「问 agent」、在 DSH 里
 plugin/                        DSH 插件 dsh-atlas：把面板放进 DeepSeek Harness，agent 能读它、打开某一页、改样式、出运行计划（见 plugin/README.md）
 docs/FIELDS.md                 和研究 agent 图谱的字段对照（v1，暂定）
 docs/GRAPH.md                  Obsidian、Augur 和 Atlas 的图谱排法
-docs/DESIGN.md                 v0.3 的设计原则 + 40 个同类产品
+docs/DESIGN-v0.3.md            v0.3 的设计原则 + 40 个同类产品
 scripts/export_atlas.py, scripts/build_map.py, notes/atlas_notes.json
                                v0.4 读旧追踪器的流程，保留作对照；build_map.py 的排布函数还在用
 ```
@@ -127,7 +127,7 @@ scripts/export_atlas.py, scripts/build_map.py, notes/atlas_notes.json
 
 ## 版本
 
-- **v0.9**：界面按一套规则重做（纸和墨，细线代替盒子，橙色只给 agent 的标记，见 `.interface-design/system.md`）。概览第一屏是这次运行的结论和「消化到哪一步」的计数表；信号页是列表加阅读卡片；资料库改成逐条看加一列筛选。地址写全名（`#v=library&layer=outside`），宿主接口多了筛选、区块名字和提示条。加了 DSH 插件（`plugin/`）和把一次从 DSH 发起的运行并进数据的脚本（`scripts/atlas_data.py`）。在自己电脑上由研究员资料库托管时，资料库读它的全部内容：每条帖子和报道的正文、全文搜索、每位研究者的三个页签、排序。
+- **v0.9**：界面按一套规则重做（纸和墨，细线代替盒子，橙色只给 agent 的标记，见 `docs/DESIGN.md`）。概览第一屏是这次运行的结论和「消化到哪一步」的计数表；信号页是列表加阅读卡片；资料库改成逐条看加一列筛选。地址写全名（`#v=library&layer=outside`），宿主接口多了筛选、区块名字和提示条。加了 DSH 插件（`plugin/`）和把一次从 DSH 发起的运行并进数据的脚本（`scripts/atlas_data.py`）。在自己电脑上由研究员资料库托管时，资料库读它的全部内容：每条帖子和报道的正文、全文搜索、每位研究者的三个页签、排序。
 - **v0.8**：按插件面板重做。信号合成一个概念并分级；概览改成运行摘要和「消化到哪一步」；对象改名技术方向；资料库按 agent 实际读的信息源重排；图谱下面加进展并和图联动；每个页面和每一条有固定地址，可以直接「问 agent」；改写卡片可以再过一遍润色并和初稿并排比较。
 - **v0.6**：改写卡片（关键名词、背景、为什么值得关注、依据、可能看错的地方），图谱上点节点直接读内容。
 - **v0.5**：改读研究 agent 的图谱。主题换成 agent 的对象页，注意力份额换成深度和立场，五道门拿掉，规则信号撤下；新增圈内 × 外部矩阵、观察清单、日志。图谱的节点换成对象，回放按年、月、日三级推进。v0.4 是提交 `60b2ef9`。
