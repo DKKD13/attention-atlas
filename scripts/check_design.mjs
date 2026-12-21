@@ -12,11 +12,11 @@ const LINE_FOR = { h1: ["h1"], h2: ["h2"], h3: ["h3"], body: ["body", "read"], l
 const ROLES = /\.(h-page|h-item|h-sec|h-desk|h-sub|pick-t|it-t|sig-t|t-n|res-n|rail-h|rd-h|rdr-h|grp-h|fct-h)$/;
 const SPACING_OK = new Set([0, 1, 2, 4, 8, 12, 16, 20, 24, 28, 32, 36, 40, 44, 48, 56, 64]);
 // a button gets its box, colour and type in the 「buttons:」 block only; elsewhere it may be placed
-const BUTTON = /\.(btn|icon-btn|ask-go|map-full|map-q|play)(?![\w-])[^\s>+~]*$/;
+const BUTTON = /\.(btn|icon-btn|ask-go|map-full|map-q|play|compare-add)(?![\w-])[^\s>+~]*$/;
 const BUTTON_BOX = /^(width|height|min-width|min-height|padding.*|border.*|background.*|color|box-shadow|font.*|line-height|gap)$/;
 const RADIUS_OK = new Set(["0", "2px", "4px", "8px", "12px", "16px", "20px", "999px", "50%", "inherit"]);
 // off-scale spacing left over from before the rules, per file. It may only go down: lower the number when it does.
-export const SPACING_DEBT = { "web/style.css": 377, "web/signal-v3.css": 28, "plugin/ui/panel.css": 8 };
+export const SPACING_DEBT = { "web/style.css": 374, "web/signal-v3.css": 28, "plugin/ui/panel.css": 8 };
 
 /* every rule as {selectors, decls, line, ok}; nested at-rules are walked through */
 export function rules(css) {
