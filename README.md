@@ -61,41 +61,24 @@ dsh --profile <你的 profile>                       # 启动，在浏览器里�
 
 ### 2. 读一条信号：先结论，再原理和材料
 
-开头的动画就是一条信号的页面：人形机器人的全身跟踪器，训练算力差了四个数量级，误差却在同一档。下面按页面从上到下，一节一张图。
+每条信号一页：先一句带数字的结论，再讲原理、最懂的人做了什么，以及这条信号怎么一步步确认的。
 
-每条信号一页，回答四个问题：变了什么，从原理上为什么会变、能变到哪，最懂的人做了什么、说了什么，这条信号是怎么一步步确认的。
+| 结论和要点 | 变了多少 |
+|---|---|
+| <img src="docs/readme/signal-head.png" width="400"> | <img src="docs/readme/signal-chart.png" width="400"> |
+| **材料：谁做了什么，原文怎么写** | **推导过程：每一步怎么确认** |
+| <img src="docs/readme/signal-materials.png" width="400"> | <img src="docs/readme/signal-steps.png" width="400"> |
 
-**标题、导语和要点**：一句带数字的结论；导语讲原来怎样、现在怎样、谁先做到、谁验证的；要点每个开头一句加粗的事实，后面接凭什么、还差什么。
+<details>
+<summary>其余各节：时间线、原理、影响、可能看错的地方、接下来看什么</summary>
 
-<img src="docs/readme/signal-head.png" width="720" alt="标题、导语和要点">
-
-**变了多少**：一张主图，带图题、口径和来源。
-
-<img src="docs/readme/signal-chart.png" width="720" alt="变了多少：主图">
-
-**时间线**：标出最早能看到的一天（蓝点）和信号日（橙点），每行都能点回原文。
-
-<img src="docs/readme/signal-timeline.png" width="720" alt="时间线：最早能看到的一天和信号日">
-
-**原理**：讲到机制为止，说清为什么差这么多，再按原理预测它应该在哪里不行，和数据对照。
-
+<img src="docs/readme/signal-timeline.png" width="720" alt="时间线">
 <img src="docs/readme/signal-principle.png" width="720" alt="原理">
-
-**材料**：一张按时间排的表，一行一件事：谁做了什么，原文怎么写（原句一字不改，下面附中文），这说明什么。
-
-<img src="docs/readme/signal-materials.png" width="720" alt="材料：最懂的人做了什么、说了什么">
-
-**推导过程**：从线头到确认的每一步，红线标出每一步的判断，信号日就定在第二个不相干的团队重新量过的那天。
-
-<img src="docs/readme/signal-steps.png" width="720" alt="推导过程">
-
-**影响、可能看错的地方、接下来看什么**：对产业和投资的影响；具体到哪个数会错；到哪天看到什么算对、什么算错。
-
 <img src="docs/readme/signal-impact.png" width="720" alt="影响">
-
 <img src="docs/readme/signal-risks.png" width="720" alt="可能看错的地方">
-
 <img src="docs/readme/signal-next.png" width="720" alt="接下来看什么">
+
+</details>
 
 ### 3. 追到原文：资料库按角色和分级筛
 
