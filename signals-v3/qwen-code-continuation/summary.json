@@ -1,0 +1,217 @@
+{
+ "id": "qwen-code-continuation",
+ "slug": "qwen-code-continuation",
+ "eyebrow": "编程模型 · 续写成本",
+ "title": "Qwen4 做 150 题，第二段续写每多过一题的输出增加 66%",
+ "lede": "Qwen4 的 4 位压缩版 oQ4e 首轮通过 82/150 题，另有 47 题写到上限。Sébastien Bessot 只让没写完的答案继续，第一段后共过 101 题，最终过 116 题，总输出增至首轮的 4.49 倍。每新增通过一题，第一段平均用 8.57 万个输出片段（token），第二段用 14.20 万个。两段来自同一次实验，未见独立复测。编程助手还要比较，同样的预算给旧答案续写和从头重答，哪种能多交出正确代码。",
+ "tiers": [
+  {
+   "label": "首轮被截断的 47 份答案里，34 份续写后通过",
+   "basis": "另外 21 题已经结束但没通过，按规则没有再答。原程序未公开，只能复算记录。",
+   "status": "已核实"
+  },
+  {
+   "label": "第二次续写通过的比例更高，每多过一题用的输出也更多",
+   "basis": "通过比例从 19/47 升到 15/22，平均续写长度增至 2.79 倍。把失败的输出也算进去，每多过一题用量增加 65.7%。",
+   "status": "已核实"
+  },
+  {
+   "label": "同一道题，分段答错后从头写可以答对",
+   "basis": "测试者挑出一道失败题，重答通过 42/42 个测试。单个例子无法判断哪种写法平均更省。",
+   "status": "已核实"
+  },
+  {
+   "label": "编程助手可以先比较续写、催交和从头重答",
+   "basis": "这一条是推断。两段成本只由一人测过，现有成绩没有在相同总输出下比较各个办法。",
+   "status": "推断"
+  }
+ ],
+ "as_of": "2026-12-20",
+ "signal_date": null,
+ "window": "至 2027-01-20",
+ "author": "gpt-6.3-astra",
+ "reviewer": "gpt-6.3-astra（独立会话）",
+ "timeline": [
+  {
+   "date": "2026-12-04",
+   "label": "Jason Titus 首报原版通过 29/60 题，循环版通过 40/60 题，后续重测改变了判断",
+   "url": "https://blog.tiltastech.com/projects/looped-qwen4-35b-recurrent-depth/",
+   "kind": "ev"
+  },
+  {
+   "date": "2026-12-05",
+   "label": "Bojie Li 团队发表三次重跑结果，未重现循环版的优势",
+   "url": "https://01.me/2026/12/looped-adapter-qwen-think-less/",
+   "kind": "voice"
+  },
+  {
+   "date": "2026-12-07",
+   "label": "Titus 发表重测，预留 4,096 个 token 写答案，每题换三个随机初始值",
+   "url": "https://blog.tiltastech.com/projects/looped-qwen4-controlled-reanalysis/",
+   "kind": "voice"
+  },
+  {
+   "date": "2026-12-08",
+   "label": "Qwen 模型卡这一版分别列出思考和最终回答的长度建议",
+   "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B/raw/c93e56b88723044caa5fb44d752795e41f7a0cc8/README.md",
+   "kind": "ev"
+  },
+  {
+   "date": "2026-12-14",
+   "label": "据事后披露的实验日历，Bessot 决定把未完答案续至最多 65,536 个 token",
+   "url": "https://effeuteha.github.io/qwen4-apple-silicon-benchmarks/",
+   "kind": "ev"
+  },
+  {
+   "date": "2026-12-16",
+   "label": "Bessot 把 oQ4e 等五个版本的第三档上限追加到方案中，最高 262,144 个 token",
+   "url": "https://raw.githubusercontent.com/effeuteha/qwen4-apple-silicon-benchmarks/fcb0c24c046288fab8cf6eab6180a5c825b80e09/docs/PLAN.md",
+   "kind": "ev"
+  },
+  {
+   "date": "2026-12-18",
+   "label": "Bessot 公开分段结果，首轮触顶的 47 题中有 34 题后来通过",
+   "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B/discussions/185",
+   "kind": "start"
+  }
+ ],
+ "key_numbers": [
+  {
+   "big": "82 → 101 → 116",
+   "text": "同一批 150 题累计通过数"
+  },
+  {
+   "big": "19/47 → 15/22",
+   "text": "当段通过数占当段续写题数"
+  },
+  {
+   "big": "85,704 → 142,011",
+   "text": "每新增通过一题用掉的输出 token"
+  },
+  {
+   "big": "4.49 倍",
+   "text": "全批最终输出相对首轮的倍数"
+  }
+ ],
+ "charts": {
+  "continuation": {
+   "type": "bar",
+   "title": "图 1　Qwen4 第二次续写每多过一题，平均多用 65.7% 的输出",
+   "unit": "输出 token / 新增通过一题",
+   "note": "包含当段未通过题的输出，按相邻两档逐题相减。",
+   "rows": [
+    {
+     "name": "第一次续写",
+     "v": 85704.42,
+     "new_passes": 19,
+     "resumed": 47
+    },
+    {
+     "name": "第二次续写",
+     "v": 142011.07,
+     "new_passes": 15,
+     "resumed": 22
+    }
+   ],
+   "url": "https://effeuteha.github.io/qwen4-apple-silicon-benchmarks/"
+  }
+ },
+ "files": {
+  "report_md": "report.md",
+  "sources_md": "sources.md",
+  "trajectory_html": "r/trajectory.html"
+ },
+ "alert": null,
+ "neon": true,
+ "principle": {
+  "one_line": "每多过一题的输出量等于平均续写长度除以当段通过比例，第二段的长度涨得更快。",
+  "breaks_where": "已经结束的错题不会再答，第二段也有 6 题自然结束仍未通过。",
+  "ceiling": "只剩 1 题仍被截断，沿用相同判分和续写规则最多从 116/150 到 117/150。"
+ },
+ "voices": [
+  {
+   "date": "2026-12-05",
+   "who": "Bojie Li",
+   "role": "重跑循环版实验的研究者",
+   "did": "开发者 Jason Titus 最初报告，60 道编程题中，原版过 29 题，重复处理中间层后过 40 题。 Bojie Li 团队沿用原程序重跑，两版各答三遍，原版约过 110/180 次，改动版过 108/180 次。（推算）",
+   "quote": "同一个原版模型跑两次，60 道 LiveCodeBench 题中会有 6～12 道结果不同。",
+   "quote_zh": "重答时，对错会变。",
+   "means": "总分相近时也要逐题看。一次作答中多过的题，未必每次都能过。（推断）",
+   "related_to": "与 Titus 同一场争议",
+   "url": "https://01.me/2026/12/looped-adapter-qwen-think-less/"
+  },
+  {
+   "date": "2026-12-07",
+   "who": "Jason Titus",
+   "role": "循环版开发者",
+   "did": "Titus 重新设计测试，在每题 32,768 个 token 里，思考用到 28,672 个就催模型收尾，留 4,096 个写答案。 原版计分表列出两种通过率，计入催交答案和不计入时分别为 65.00% 和 57.78%，各按 60 题乘三次计算。",
+   "quote": "They were right about our initial accuracy headline.",
+   "quote_zh": "他们对我们最初公布的准确率提出的质疑是对的。",
+   "means": "Titus 采纳了 Li 等人的质疑，两人的结果来自同一场争议。 这组实验没在等量输出下比较续写和催交。（推断）",
+   "related_to": "回应 Li 等人的复测",
+   "url": "https://blog.tiltastech.com/projects/looped-qwen4-controlled-reanalysis/"
+  },
+  {
+   "date": "2026-12-08",
+   "who": "Qwen 团队",
+   "role": "模型开发者",
+   "did": "Qwen 团队的模型说明给出了两种长度建议，适用于能分别设上限的系统。思考最多 262,144 个 token，最终回答另有 131,072 个。 日期取这个版本的提交记录。",
+   "quote": "Final Response: Set the maximum output length to 131,072 tokens.",
+   "quote_zh": "最终回答的输出上限设为 131,072 个 token。",
+   "means": "分开设限能给答案留空间，不能直接和共用额度比得分。（推断）",
+   "related_to": null,
+   "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B/raw/c93e56b88723044caa5fb44d752795e41f7a0cc8/README.md"
+  },
+  {
+   "date": "2026-12-18",
+   "who": "PU197",
+   "role": "自报重复作答的社区用户",
+   "did": "PU197自报在 8 张 B300 上测试 1,055 道题，每题答八次，每次预算 64K。按全部 8,440 次作答算，平均通过率为 77.91%。按每题八次里至少过一次算，比例为 92.89%，分母是 1,055 题。",
+   "quote": "这里有任何官方对齐的测试版本吗？",
+   "quote_zh": "他想对齐官方的测试条件。",
+   "means": "帖子没给实际输出量。编程助手看不到隐藏测试，未必能选对答案。（推断）",
+   "related_to": "机构未知，未重复分段实验",
+   "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B/discussions/183"
+  },
+  {
+   "date": "2026-12-18",
+   "who": "Sébastien Bessot",
+   "role": "在 M5 Max 上测试的作者",
+   "did": "Bessot 以 effeuteha 发帖，报告自己让 47 份没写完的答案继续，后来有 34 份通过。 他在实验方案增补记录中说明，看到前面成绩后才陆续提高上限。",
+   "quote": "I chose the higher limits after seeing the earlier scores.",
+   "quote_zh": "我看过前面的分数之后才选定更高的上限。",
+   "means": "原文图 15里，六个版本每多过一题的耗量都在第二段上升。图中 oQ3h 从约 9.8 万到 11.7 万个 token，oQ8e 从约 6.6 万到 16.5 万个。 六版共用一批题，只算一组。（推断）",
+   "related_to": "effeuteha 与实验仓库同源",
+   "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B/discussions/185"
+  },
+  {
+   "date": "2026-12-18",
+   "who": "Sébastien Bessot",
+   "role": "同一实验的作者",
+   "did": "分段成绩里，oQ4e 在 arc184_d 用掉 233,072 个 token，第一个测试就错了。 他单独从头再答，用了 204,467 个 token，通过 42/42 个测试，未计入总分。",
+   "quote": "I assumed a resumed answer equals a one-go answer. It does not.",
+   "quote_zh": "我原以为接着写和一口气写完一样，结果不同。",
+   "means": "作者特意选了一道分段失败的题，和上一条来自同一实验。 这一题能推翻两种写法必然等价的说法，不能推断平均效果。（推断）",
+   "related_to": "同一人挑出的失败个案",
+   "url": "https://effeuteha.github.io/qwen4-apple-silicon-benchmarks/"
+  }
+ ],
+ "trail": {
+  "first_seen": "2026-12-18",
+  "via": "先见 Li 的重跑争议，再沿 Qwen 讨论区从 PU197 找到 effeuteha 的续写成绩。",
+  "outside": "AI.info 和汇智网已讲截断的影响，Bessot 图 15 已列两段耗量。没有足够证据判断行业低估了这笔开销。"
+ },
+ "watch": [
+  {
+   "date": "2027-01-20",
+   "right_if": "另一团队预选新题，固定 oQ4e、提示、三档上限与判分，三个随机初始值下两段均有新增通过且第二段单位用量都更高。",
+   "wrong_if": "任一次打平或反向就不能称三次都成立。缺数据或某段零新增则比值无法比较。"
+  },
+  {
+   "date": "2027-01-20",
+   "right_if": "同批新题、同总输出预算、每题盲选一份提交，三个随机初始值下续写都多过题，胜过连续长答、催交和从头重试。",
+   "wrong_if": "任一次被其他办法追平或超过，就不默认优先续写。缺少可比数据时不作选择。"
+  }
+ ],
+ "priority": "低"
+}
