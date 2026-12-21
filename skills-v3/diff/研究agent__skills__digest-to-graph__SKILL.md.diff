@@ -1,0 +1,8 @@
+--- 现行/研究agent/skills/digest-to-graph/SKILL.md
++++ 改后/研究agent/skills/digest-to-graph/SKILL.md
+@@ -42,4 +42,5 @@
+ - 圈内状态: 刚出现 | 扩散中 | 已成默认 | 退潮 （写依据和日期）
+ - 外部世界: 未见 | 刚开始 | 已广泛 （写最早何时、在哪）
++- 复测级别 / 外部级别: R? / E?（定义见 judge-change；写最高一级的来源和日期）
+ - 涉及机构: ……
+ - 立场分布: 支持 ……；质疑 ……

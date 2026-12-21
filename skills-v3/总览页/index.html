@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>运行中的全部 Skills</title>
+<meta name="claude:search" content="投研系统运行中的全部 Skills 和任务说明的清单。每个 Skill 写明做什么、输入和产出、对照最新要求差在哪、准备怎么改，可以展开现行版全文、改后版全文和逐行改动。按研究 agent、信息探索、研究员资料库、写卡和润色、深挖观察五组排列，可按状态筛选。">
+<style>
+:root{
+  /* 布局：单栏阅读宽度，顶部结论，下面按组列出每个 Skill，全文原地展开 */
+  --bg:#f6f7f8; --surface:#ffffff; --ink:#1b2126; --ink-2:#5b6770; --line:#dfe3e7;
+  --accent:#0f5e6e; --accent-soft:#e3f0f2;
+  --ok:#1f7a4d; --ok-soft:#e4f3ea; --warn:#9a5b00; --warn-soft:#fbefd9; --new:#2b56b3; --new-soft:#e6ecfa;
+  --add:#e4f3ea; --del:#fbe6e4; --code:#f0f2f4;
+  --font:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  color-scheme:dark;
+  --bg:#12171b; --surface:#1a2126; --ink:#e6eaed; --ink-2:#98a4ad; --line:#2c363d;
+  --accent:#6cc3d3; --accent-soft:#17333a;
+  --ok:#6fcf9b; --ok-soft:#16321f; --warn:#e5b15a; --warn-soft:#3a2c12; --new:#8fb0f5; --new-soft:#1b2947;
+  --add:#16321f; --del:#40201d; --code:#222b31;
+}}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#12171b; --surface:#1a2126; --ink:#e6eaed; --ink-2:#98a4ad; --line:#2c363d;
+  --accent:#6cc3d3; --accent-soft:#17333a;
+  --ok:#6fcf9b; --ok-soft:#16321f; --warn:#e5b15a; --warn-soft:#3a2c12; --new:#8fb0f5; --new-soft:#1b2947;
+  --add:#16321f; --del:#40201d; --code:#222b31;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:400 15px/1.7 var(--font);-webkit-text-size-adjust:100%}
+main{max-width:920px;margin:0 auto;padding:40px 20px 80px;display:flex;flex-direction:column;gap:32px}
+h1{font-size:28px;font-weight:600;line-height:1.3;margin:0;text-wrap:balance}
+h2{font-size:20px;font-weight:600;line-height:1.4;margin:0;text-wrap:balance}
+h3{font-size:16px;font-weight:600;line-height:1.5;margin:0}
+p{margin:0}
+.lede{font-size:16px;max-width:42em}
+.small{font-size:13px;color:var(--ink-2)}
+header{display:flex;flex-direction:column;gap:12px}
+.counts{display:flex;flex-wrap:wrap;gap:12px}
+.count{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:10px 16px;display:flex;align-items:baseline;gap:8px}
+.count b{font-size:20px;font-weight:600;font-variant-numeric:tabular-nums}
+.count span{font-size:13px;color:var(--ink-2)}
+section{display:flex;flex-direction:column;gap:12px}
+.verdict{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:8px;padding:20px;gap:12px}
+.verdict ul{margin:0;padding-left:1.3em;display:flex;flex-direction:column;gap:6px}
+.kv{display:grid;grid-template-columns:7.5em 1fr;gap:6px 16px;margin:0}
+.kv dt{font-size:13px;color:var(--ink-2);line-height:1.9}
+.kv dd{margin:0;font-size:15px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button{font:inherit;color:inherit;cursor:pointer}
+.chip,.tab{min-height:40px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--surface);font-size:15px}
+.chip[aria-pressed="true"],.tab[aria-expanded="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent);font-weight:600}
+button:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.group{gap:12px}
+.group>.small{margin-top:-8px}
+.skill{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:20px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.head{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.sid{font:400 13px var(--mono);color:var(--ink-2)}
+.pill{font-size:13px;font-weight:600;padding:2px 10px;border-radius:999px;white-space:nowrap}
+.pill.ok{background:var(--ok-soft);color:var(--ok)}
+.pill.chg{background:var(--warn-soft);color:var(--warn)}
+.pill.new{background:var(--new-soft);color:var(--new)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px}
+.panel{border-top:1px solid var(--line);padding-top:16px;min-width:0}
+.panel[hidden]{display:none}
+.md{overflow-wrap:anywhere}
+.md h1{font-size:20px;margin:20px 0 8px}
+.md h2{font-size:16px;margin:20px 0 6px}
+.md h3,.md h4{font-size:15px;font-weight:600;margin:16px 0 4px}
+.md p,.md ul,.md ol,.md blockquote,.md pre,.md .tw{margin:0 0 10px}
+.md ul,.md ol{padding-left:1.4em}
+.md li{margin:2px 0}
+.md code{font:400 13px var(--mono);background:var(--code);padding:1px 5px;border-radius:4px}
+.md pre{background:var(--code);padding:12px 14px;border-radius:8px;overflow-x:auto}
+.md pre code{background:none;padding:0;white-space:pre}
+.md blockquote{border-left:3px solid var(--line);padding-left:12px;color:var(--ink-2)}
+.md .tw{overflow-x:auto}
+.md table{border-collapse:collapse;font-size:13px;min-width:100%}
+.md th,.md td{border-bottom:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+.md th{font-weight:600}
+.md a{color:var(--accent)}
+.diff{font:400 13px/1.6 var(--mono);background:var(--code);border-radius:8px;padding:8px 0;overflow-x:auto}
+.diff div{padding:0 14px;white-space:pre-wrap;overflow-wrap:anywhere}
+.diff .a{background:var(--add)}
+.diff .d{background:var(--del)}
+.diff .h{color:var(--ink-2);padding-top:8px}
+.empty{color:var(--ink-2)}
+@media (max-width:560px){
+  main{padding:24px 16px 64px}
+  .kv{grid-template-columns:1fr;gap:0 0}
+  .kv dd{margin-bottom:8px}
+}
+@media (prefers-reduced-motion:no-preference){.chip,.tab{transition:background .12s,border-color .12s}}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1>运行中的全部 Skills</h1>
+  <p class="lede">这套系统现在跑着 29 份文件：三条线各一份任务说明，22 个 Skill，一份共用的来源分级，两份写卡提示词，一份夜里深挖观察用的任务说明。另有 1 个 Skill 准备新增。下面逐个写明它做什么、对照你最新的要求差在哪、准备怎么改。每一份都能展开全文。</p>
+  <div class="counts" id="counts"></div>
+  <p class="small">现行版已经和你 Mac 上正在跑的文件逐个核对过校验值，29 份全部一致。研究 agent 的 Skills 最后一次改动在 12-17，信息探索在 12-19，资料库在 12-18 到 12-19，深挖观察的任务说明在 12-20。改后版是提案，没有写进任何运行中的文件。整理于 2026-12-21。</p>
+</header>
+
+<section class="verdict" aria-labelledby="v">
+  <h2 id="v">现在这套 Skills 写不出你要的信号页，改完这 18 份才行</h2>
+  <p>现行的 Skills 把功夫花在「这句话能不能说」上：追原件、数独立来源、核口径，这部分很扎实，保留。缺的是把话说深的那一半，有五处。</p>
+  <ul>
+    <li><strong>没有一步专门挖一手材料。</strong>你说信号要从最懂的人当中发现，但找题和核验的入口几乎全是公开文件。新增「挖材料」，并让找题和全圈定位都先查研究员资料库。</li>
+    <li><strong>讲原理只有四条要求。</strong>它是整套里最短的一个。改成固定回答五问，其中一问是「按这个原理它该在哪里不行，再拿数据对」。</li>
+    <li><strong>昨晚的观察卡新写法没有写回日常运行的 Skills。</strong>48 条观察是用一份单独的任务说明重写的（见最后一组）。「判断有没有变化」和「写信号和观察」还是旧格式，下次日常运行会退回去。</li>
+    <li><strong>写报告的结构和信号页规范相反。</strong>现行版以判断路线为主干，每一步带「升级、降级」标签，页面上还有「对 Skills 的启示」。规范明确不要这三样，并要求原理加材料过半。</li>
+    <li><strong>复核只查说没说错。</strong>两条线的复核都没有查原理讲没讲透、材料够不够、页面上有没有内部记号。</li>
+  </ul>
+  <p class="small">信号页规范还是草稿，你在另一个对话里审。这里的改后版按草稿 v0.1 写，规范定稿后跟着改字数和模块名。</p>
+</section>
+
+<section aria-label="筛选">
+  <div class="filters" id="filters"></div>
+</section>
+
+<div id="list" style="display:flex;flex-direction:column;gap:32px"><p class="empty">正在读取 Skills 全文。</p></div>
+</main>
+
+<script src="marked.min.js"></script>
+<script>
+const GROUP_NOTE = {
+  '研究 agent': '每天读研究员的新动态，维护图谱，判断有没有值得提醒的变化。观察和日常信号从这里出来。',
+  '信息探索': '围绕一个题深挖一轮，写出一个完整的信号页。',
+  '研究员资料库': '把研究员找全，把他们在每个渠道公开发的内容抓全。前两条线的一手材料从这里来。',
+  '写卡和润色': '把研究 agent 的笔记写成 Atlas 上给人读的卡片。',
+  '深挖观察': '12-20 夜里把 48 条观察逐条重写成卡片加完整报告的那一轮。'
+};
+const CLS = {'已跟上':'ok','要改':'chg','新增':'new'};
+let DATA = [], filter = '全部';
+const $ = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
+
+function md(text) {
+  const box = $('div', 'md');
+  if (window.marked) {
+    box.innerHTML = marked.parse(text.replace(/</g, '&lt;'), { gfm: true, breaks: false });
+    box.querySelectorAll('table').forEach(t => { const w = $('div', 'tw'); t.replaceWith(w); w.appendChild(t); });
+    box.querySelectorAll('a').forEach(a => { a.rel = 'noopener'; });
+  } else {
+    const pre = $('pre'); pre.style.whiteSpace = 'pre-wrap'; pre.textContent = text; box.appendChild(pre);
+  }
+  return box;
+}
+function diffView(d) {
+  const box = $('div', 'diff');
+  d.split('\n').forEach(l => {
+    const c = l.startsWith('@@') ? 'h' : l.startsWith('+') ? 'a' : l.startsWith('-') ? 'd' : '';
+    box.appendChild($('div', c, l.startsWith('@@') ? '……' : l || ' '));
+  });
+  return box;
+}
+function card(s, i) {
+  const el = $('article', 'skill'); el.id = 's' + i;
+  const head = $('div', 'head');
+  head.append($('h3', '', s.name), $('span', 'sid', s.id), $('span', 'pill ' + CLS[s.status], s.status));
+  el.append(head, $('p', '', s.what));
+  const kv = $('dl', 'kv');
+  const row = (k, v) => { if (v) kv.append($('dt', '', k), $('dd', '', v)); };
+  row('读什么', s.inp); row('产出什么', s.out);
+  row('对照最新要求', s.gap); row('准备怎么改', s.change);
+  if (s.changed && s.cur_text) row('改动大小', '新增 ' + s.added + ' 行，删去 ' + s.removed + ' 行');
+  el.append(kv);
+  const tabs = $('div', 'tabs'), panel = $('div', 'panel'); panel.hidden = true;
+  const views = [];
+  if (s.cur_text) views.push(['现行版全文', () => md(s.cur_text)]);
+  if (s.new_text) views.push(['改后版全文', () => md(s.new_text)]);
+  if (s.diff) views.push(['改了哪些行', () => diffView(s.diff)]);
+  views.forEach(([label, make]) => {
+    const b = $('button', 'tab', label); b.type = 'button'; b.setAttribute('aria-expanded', 'false');
+    b.addEventListener('click', () => {
+      const open = b.getAttribute('aria-expanded') === 'true';
+      tabs.querySelectorAll('.tab').forEach(t => t.setAttribute('aria-expanded', 'false'));
+      panel.replaceChildren();
+      if (open) { panel.hidden = true; return; }
+      b.setAttribute('aria-expanded', 'true'); panel.hidden = false; panel.appendChild(make());
+    });
+    tabs.appendChild(b);
+  });
+  el.append(tabs, panel);
+  return el;
+}
+function render() {
+  const list = document.getElementById('list'); list.replaceChildren();
+  const groups = [...new Set(DATA.map(s => s.group))];
+  groups.forEach(g => {
+    const items = DATA.map((s, i) => [s, i]).filter(([s]) => s.group === g && (filter === '全部' || s.status === filter));
+    if (!items.length) return;
+    const sec = $('section', 'group');
+    sec.append($('h2', '', g + '（' + items.length + '）'), $('p', 'small', GROUP_NOTE[g] || ''));
+    items.forEach(([s, i]) => sec.appendChild(card(s, i)));
+    list.appendChild(sec);
+  });
+  if (!list.children.length) list.appendChild($('p', 'empty', '这个筛选下没有 Skill。'));
+}
+function setup() {
+  const n = k => DATA.filter(s => s.status === k).length;
+  const counts = document.getElementById('counts');
+  [['全部', DATA.length, '份，其中 29 份在运行'], ['已跟上', n('已跟上'), '份已跟上，不改'], ['要改', n('要改'), '份要改'], ['新增', n('新增'), '个新增']]
+    .forEach(([k, v, t]) => { const c = $('div', 'count'); c.append($('b', '', v), $('span', '', t)); counts.appendChild(c); });
+  const f = document.getElementById('filters');
+  f.appendChild($('span', 'small', '只看'));
+  ['全部', '要改', '新增', '已跟上'].forEach(k => {
+    const b = $('button', 'chip', k); b.type = 'button'; b.setAttribute('aria-pressed', String(k === filter));
+    b.addEventListener('click', () => { filter = k; f.querySelectorAll('.chip').forEach(x => x.setAttribute('aria-pressed', String(x === b))); render(); });
+    f.appendChild(b);
+  });
+  render();
+}
+fetch('skills.json').then(r => r.json()).then(d => { DATA = d; setup(); })
+  .catch(() => { document.getElementById('list').replaceChildren($('p', 'empty', 'Skills 全文没有读到。刷新页面再试一次。')); });
+addEventListener('claude:export', e => e.detail.setRows('#list', DATA.map(s => ({
+  '组': s.group, 'Skill': s.name, '英文名': s.id, '状态': s.status, '做什么': s.what, '对照最新要求': s.gap, '准备怎么改': s.change,
+  '现行版全文': s.cur_text, '改后版全文': s.new_text }))));
+</script>
+</body>
+</html>
