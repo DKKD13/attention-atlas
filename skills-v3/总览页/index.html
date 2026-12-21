@@ -101,13 +101,13 @@ button:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid var
 <main>
 <header>
   <h1>运行中的全部 Skills</h1>
-  <p class="lede">这套系统现在跑着 29 份文件：三条线各一份任务说明，22 个 Skill，一份共用的来源分级，两份写卡提示词，一份夜里深挖观察用的任务说明。另有 1 个 Skill 准备新增。下面逐个写明它做什么、对照你最新的要求差在哪、准备怎么改。每一份都能展开全文。</p>
+  <p class="lede">这套系统现在跑着 29 份文件：三条线各一份任务说明，22 个 Skill，一份共用的来源分级，观察卡写法和润色提示词各一份，一份夜里深挖观察用的任务说明。另有 1 个 Skill 准备新增。下面逐个写明它做什么、对照你最新的要求差在哪、准备怎么改。每一份都能展开全文。</p>
   <div class="counts" id="counts"></div>
-  <p class="small">现行版已经和你 Mac 上正在跑的文件逐个核对过校验值，29 份全部一致。研究 agent 的 Skills 最后一次改动在 12-17，信息探索在 12-19，资料库在 12-18 到 12-19，深挖观察的任务说明在 12-20。改后版是提案，没有写进任何运行中的文件。整理于 2026-12-21。</p>
+  <p class="small">现行版已经和你 Mac 上正在跑的文件逐个核对过校验值，29 份全部一致。研究 agent 的 Skills 最后一次改动在 12-17，信息探索在 12-19，资料库在 12-18 到 12-19，深挖观察的任务说明在 12-20。要改的 15 份和新增的 1 份已经在 12-21 14:41 写进 Mac 上的运行文件，旧版备份在「文稿」下的 skills-backup-20261221-1440。</p>
 </header>
 
 <section class="verdict" aria-labelledby="v">
-  <h2 id="v">现在这套 Skills 写不出你要的信号页，改完这 18 份才行</h2>
+  <h2 id="v">旧版 Skills 写不出你要的信号页，所以改了 15 份、新增 1 个</h2>
   <p>现行的 Skills 把功夫花在「这句话能不能说」上：追原件、数独立来源、核口径，这部分很扎实，保留。缺的是把话说深的那一半，有五处。</p>
   <ul>
     <li><strong>没有一步专门挖一手材料。</strong>你说信号要从最懂的人当中发现，但找题和核验的入口几乎全是公开文件。新增「挖材料」，并让找题和全圈定位都先查研究员资料库。</li>
@@ -116,7 +116,7 @@ button:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid var
     <li><strong>写报告的结构和信号页规范相反。</strong>现行版以判断路线为主干，每一步带「升级、降级」标签，页面上还有「对 Skills 的启示」。规范明确不要这三样，并要求原理加材料过半。</li>
     <li><strong>复核只查说没说错。</strong>两条线的复核都没有查原理讲没讲透、材料够不够、页面上有没有内部记号。</li>
   </ul>
-  <p class="small">信号页规范还是草稿，你在另一个对话里审。这里的改后版按草稿 v0.1 写，规范定稿后跟着改字数和模块名。</p>
+  <p class="small">信号页规范还是草稿，你在另一个对话里审。改后版按草稿 v0.1 写，规范定稿后跟着改字数和模块名。</p>
 </section>
 
 <section aria-label="筛选">
@@ -132,7 +132,7 @@ const GROUP_NOTE = {
   '研究 agent': '每天读研究员的新动态，维护图谱，判断有没有值得提醒的变化。观察和日常信号从这里出来。',
   '信息探索': '围绕一个题深挖一轮，写出一个完整的信号页。',
   '研究员资料库': '把研究员找全，把他们在每个渠道公开发的内容抓全。前两条线的一手材料从这里来。',
-  '写卡和润色': '把研究 agent 的笔记写成 Atlas 上给人读的卡片。',
+  '写卡和润色': '深挖观察那一轮写卡和润色时用的两份规则。',
   '深挖观察': '12-20 夜里把 48 条观察逐条重写成卡片加完整报告的那一轮。'
 };
 const CLS = {'已跟上':'ok','要改':'chg','新增':'new'};
@@ -166,7 +166,7 @@ function card(s, i) {
   const kv = $('dl', 'kv');
   const row = (k, v) => { if (v) kv.append($('dt', '', k), $('dd', '', v)); };
   row('读什么', s.inp); row('产出什么', s.out);
-  row('对照最新要求', s.gap); row('准备怎么改', s.change);
+  row('对照最新要求', s.gap); row('怎么改的', s.change);
   if (s.changed && s.cur_text) row('改动大小', '新增 ' + s.added + ' 行，删去 ' + s.removed + ' 行');
   el.append(kv);
   const tabs = $('div', 'tabs'), panel = $('div', 'panel'); panel.hidden = true;
