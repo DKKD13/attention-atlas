@@ -128,7 +128,7 @@ sqlite3 -readonly ~/Documents/researcher-hub/data/hub.db "select text from items
 }
 ```
 
-`alert` 是给还没升级的旧页面读的，只按固定对应填：优先级高填「立即提醒」，中填「进周报」，低填「存档」，建议移出的填「放下」。不要单独判断它，报告正文里也不出现这四个词。
+`alert` 页面已经不读了，留着只是因为本目录的 `tools/check.py` 和 `tools/polish_card.py` 还按它检查卡片；这两个脚本改成读 `priority` 之后这个字段就删掉。现在只按固定对应填：优先级高填「立即提醒」，中填「进周报」，低填「存档」，建议移出的填「放下」。不要单独判断它，报告正文里也不出现这四个词。
 
 数量：levels 最多 4 条，和报告「要点」一一对应，status 只用于筛选、不印在页面上；「待检验」「空白」不放这里，写进 resolve_by 或「可能看错的地方」；voices 深挖至少 3 条、短卡可空；new_actions 0–3；counter 2–4；terms 0–4；timeline 3–10（短卡可 2）；evidence 深挖 4–10、短卡 2–5。某个字段没有材料就留空字符串或空数组，绝不编。stance 是这条证据对你的主判断的态度。
 
