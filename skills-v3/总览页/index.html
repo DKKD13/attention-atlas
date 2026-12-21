@@ -101,13 +101,13 @@ button:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid var
 <main>
 <header>
   <h1>运行中的全部 Skills</h1>
-  <p class="lede">这套系统现在跑着 29 份文件：三条线各一份任务说明，22 个 Skill，一份共用的来源分级，观察卡写法和润色提示词各一份，一份夜里深挖信号用的任务说明。另有 1 个 Skill 准备新增。下面逐个写明它做什么、对照你最新的要求差在哪、准备怎么改。每一份都能展开全文。</p>
+  <p class="lede">这套系统现在跑着 29 份文件：三条线各一份任务说明，23 个 Skill，一份共用的来源分级，信号页规范和报告模板各一份，信号卡写法和 Neon 重写提示词各一份，一份深挖信号用的任务说明。下面逐个写明它做什么、对照你最新的要求差在哪、准备怎么改。每一份都能展开全文。</p>
   <div class="counts" id="counts"></div>
-  <p class="small">现行版已经和你 Mac 上正在跑的文件逐个核对过校验值，29 份全部一致。研究 agent 的 Skills 最后一次改动在 12-17，信息探索在 12-19，资料库在 12-18 到 12-19，深挖信号的任务说明在 12-20。第一轮改动（15 份加新增 1 份）已经在 12-21 14:41 写进 Mac 上的运行文件，旧版备份在「文稿」下的 skills-backup-20261221-1440。第二轮是你 15:06 的要求：观察和信号凝练成一个，只按优先级高、中、低分，每次运行写一段摘要，不再单列「复测走到哪一步」。这一轮涉及 10 份，已经在 16:16 写入，写入前的版本备份在 skills-backup-20261221-1615。下面的「新版全文」就是 Mac 上现在跑的版本。</p>
+  <p class="small">每次写入前都和你 Mac 上正在跑的文件核对过，没有别人改动。研究 agent 的 Skills 最后一次改动在 12-17，信息探索在 12-19，资料库在 12-18 到 12-19，深挖信号的任务说明在 12-20。第一轮改动（15 份加新增 1 份）已经在 12-21 14:41 写进 Mac 上的运行文件，旧版备份在「文稿」下的 skills-backup-20261221-1440。第二轮是你 15:06 的要求：观察和信号凝练成一个，只按优先级高、中、低分，每次运行写一段摘要，不再单列「复测走到哪一步」。这一轮涉及 10 份，已经在 16:16 写入，写入前的版本备份在 skills-backup-20261221-1615。第三轮在 16:27 写入：信号页规范升到了 v0.6，报告模板、写报告、讲原理、挖材料等 9 份跟着改，润色换成按小节的 Neon 重写，备份在 skills-backup-20261221-1625。下面的「新版全文」就是 Mac 上现在跑的版本。</p>
 </header>
 
 <section class="verdict" aria-labelledby="v">
-  <h2 id="v">旧版 Skills 写不出你要的信号页，所以改了 16 份、新增 1 个</h2>
+  <h2 id="v">旧版 Skills 写不出你要的信号页，所以改了 18 份、新增 1 个</h2>
   <p>现行的 Skills 把功夫花在「这句话能不能说」上：追原件、数独立来源、核口径，这部分很扎实，保留。缺的是把话说深的那一半，有五处。</p>
   <ul>
     <li><strong>没有一步专门挖一手材料。</strong>你说信号要从最懂的人当中发现，但找题和核验的入口几乎全是公开文件。新增「挖材料」，并让找题和全圈定位都先查研究员资料库。</li>
@@ -116,7 +116,7 @@ button:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid var
     <li><strong>写报告的结构和信号页规范相反。</strong>现行版以判断路线为主干，每一步带「升级、降级」标签，页面上还有「对 Skills 的启示」。规范明确不要这三样，并要求原理加材料过半。</li>
     <li><strong>复核只查说没说错。</strong>两条线的复核都没有查原理讲没讲透、材料够不够、页面上有没有内部记号。</li>
   </ul>
-  <p class="small">信号页规范还是草稿，你在另一个对话里审。改后版按草稿 v0.1 写，规范定稿后跟着改字数和模块名。</p>
+  <p class="small">信号页规范还在改，现在是 v0.6。各个 Skill 都写着先读规范、不一致时听规范的，所以规范再改时只要换那一份文件。</p>
 </section>
 
 <section aria-label="筛选">
@@ -205,7 +205,7 @@ function render() {
 function setup() {
   const n = k => DATA.filter(s => s.status === k).length;
   const counts = document.getElementById('counts');
-  [['全部', DATA.length, '份，其中 29 份在运行'], ['已跟上', n('已跟上'), '份已跟上，不改'], ['要改', n('要改'), '份要改'], ['新增', n('新增'), '个新增']]
+  [['全部', DATA.length, '份都在运行'], ['已跟上', n('已跟上'), '份没动'], ['要改', n('要改'), '份改过'], ['新增', n('新增'), '个新增']]
     .forEach(([k, v, t]) => { const c = $('div', 'count'); c.append($('b', '', v), $('span', '', t)); counts.appendChild(c); });
   const f = document.getElementById('filters');
   f.appendChild($('span', 'small', '只看'));
