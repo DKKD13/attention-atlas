@@ -6,6 +6,7 @@
 <web dir> is the folder checkid serves (the one with index.html). A key is what follows #signal- in the page address.
 Screenshots go to a fresh temp folder that is deleted at the end; nothing in <web dir> is written.
 Needs the same Python, playwright and Chrome that checkid.v2.1.py already runs with on this machine.
+Run ONE instance at a time: checkid serves on a fixed port (18797). This script stops if the port is taken.
 Exit code 1 if any page passed v2.1 at a viewport and fails v2.2 there, so that case cannot be overlooked.
 (That is expected for a page that really shows reference-link leftovers: it was wrong before and is now reported.)
 """
@@ -26,7 +27,28 @@ print("python", sys.version.split()[0], "| pages", len(keys), "\n")
 tmp = tempfile.mkdtemp(prefix="checkid-cmp-")
 
 
+PORT = 18797  # checkid hard-codes this port and discards its server's stderr
+
+
+def port_free():
+    import socket
+    s = socket.socket()
+    try:
+        s.bind(("127.0.0.1", PORT)); return True
+    except OSError:
+        return False
+    finally:
+        s.close()
+
+
 def run(script, key, tag):
+    # If another checkid is running, this one's server cannot bind, fails silently, and the browser reads the
+    # OTHER run's pages. The result looks normal and is wrong. So refuse to start rather than report it.
+    for _ in range(20):
+        if port_free(): break
+        import time; time.sleep(0.5)
+    else:
+        sys.exit(f"port {PORT} is in use: another checkid is running. Run one at a time. Nothing was checked for {key}.")
     r = subprocess.run([sys.executable, script, web, key, os.path.join(tmp, tag)], capture_output=True, text=True)
     lines = [l for l in r.stdout.splitlines() if l.strip()]
     verdict = {l.split()[0]: l.split()[1] for l in lines if len(l.split()) > 1 and l.split()[1] in ("PASS", "FAIL")}
