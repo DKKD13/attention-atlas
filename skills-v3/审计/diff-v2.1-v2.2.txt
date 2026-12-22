@@ -1,0 +1,16 @@
+0a1,5
+> // audit.v2.2.js = audit.v2.1.js with ONE change: the 内部编号 check in block h uses internal-codes.js (same folder)
+> // instead of the regex /\bobs-\d|(?<!DeepSeek )\bR[0-5]\b|\bE[0-5]\b/. Nothing else differs; every other rule, threshold and
+> // output line is byte-for-byte v2.1. Each page's JSON gains `codes` = what the old regex and the new rule each found.
+> const IC=require(require('path').join(__dirname,'internal-codes.js'));
+> const OLD_CODE_RX=/\bobs-\d+|(?<!DeepSeek )\bR[0-5]\b|\bE[0-5]\b/g;
+59c64,66
+<   const txt=strip(main); const bad=[/v3-eyebrow/.test(html)&&'eyebrow',/class="tag v3-tag/.test(html)&&'状态标签',/\bobs-\d|(?<!DeepSeek )\bR[0-5]\b|\bE[0-5]\b/.test(txt)&&'内部编号',/(^|[^\u4e00-\u9fff])(起点|支持|限定|反对)[：:]/.test(txt)&&'归类词',/(升级|降级)[：:]/.test(txt)&&'步骤标签'].filter(Boolean);
+---
+>   const txt=strip(main); const icHits=IC.findInternalCodes(txt); const ctx=m=>(txt.slice(Math.max(0,m.index-20),m.index)+'['+m[0]+']'+txt.slice(m.index+m[0].length,m.index+m[0].length+20)).replace(/\s+/g,' ');
+>   const codes={old:[...txt.matchAll(OLD_CODE_RX)].map(m=>({token:m[0],context:ctx(m)})),new:icHits.map(x=>({token:x.token,context:x.context,marked:!!x.marked})),shorthand:icHits.shorthand.map(x=>({token:x.token,context:x.context}))};
+>   const bad=[/v3-eyebrow/.test(html)&&'eyebrow',/class="tag v3-tag/.test(html)&&'状态标签',icHits.length>0&&('内部编号（'+icHits.map(x=>x.token).join('、')+'）'),/(^|[^\u4e00-\u9fff])(起点|支持|限定|反对)[：:]/.test(txt)&&'归类词',/(升级|降级)[：:]/.test(txt)&&'步骤标签'].filter(Boolean);
+74c81
+<   out.push({id,src,title:r.title,R,miss,caps,neon,kind:Object.values(R).every(Boolean)?'pass':content?'content-missing → HIDE':'render-fixable'});
+---
+>   out.push({id,src,title:r.title,R,miss,caps,codes,neon,kind:Object.values(R).every(Boolean)?'pass':content?'content-missing → HIDE':'render-fixable'});
