@@ -90,5 +90,5 @@ console.log('\n上限只报数，不参与成败判定（规范 v1.1：引用块
 for(const o of out) console.log(o.id.padEnd(30),String(o.caps.nQ).padStart(3),String(o.caps.prLen).padStart(6),String(o.caps.bodyLen).padStart(7),o.caps.over.length?'  超：'+o.caps.over.join('、'):'',o.caps.under.length?'  不足：'+o.caps.under.join('、'):'');
 console.log('超上限条数：引用块 '+out.filter(o=>o.caps.nQ>28).length+'，原理 '+out.filter(o=>o.caps.prLen>3400).length+'，正文 '+out.filter(o=>o.caps.bodyLen>16000).length+'，正文不足 5000 的 '+out.filter(o=>o.caps.bodyLen<5000).length+'，共 '+out.length+' 条');
 // 标题句式只报数（规范 v1.1 第二节第 1 条：同一批里同一种句式不超过三分之一）
-{const T=out.map(o=>String(o.title||'')).filter(Boolean),n=T.length||1,c=rx=>T.filter(x=>rx.test(x)).length,pc=k=>k+'/'+T.length+'（'+Math.round(k*100/n)+'%）';
-console.log('\n标题句式只报数：含「开始」'+pc(c(/开始/))+'，冒号分两段 '+pc(c(/[：:]/))+'，后半句转折 '+pc(c(/却|未必|不一定|，但|还没/))+'，超过 40 字 '+pc(T.filter(x=>x.length>40).length)+'。超过三分之一的句式要改写。');}
+{const T=out.filter(o=>o.kind==='pass').map(o=>String(o.title||'')).filter(Boolean),n=T.length||1,c=rx=>T.filter(x=>rx.test(x)).length,pc=k=>k+'/'+T.length+'（'+Math.round(k*100/n)+'%）';
+console.log('\n标题句式只报数（只数判定为 pass 的页）：含「开始」'+pc(c(/开始/))+'，冒号分两段 '+pc(c(/[：:]/))+'，后半句转折 '+pc(c(/却|未必|不一定|，但|还没/))+'，超过 40 字 '+pc(T.filter(x=>x.length>40).length)+'。超过三分之一的句式要改写。');}
