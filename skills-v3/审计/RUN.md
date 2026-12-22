@@ -27,3 +27,14 @@ node compare.js <含 web/ 的根目录> audit.v2.3.js   # v2.1 对 v2.3，再加
 ```
 
 `compare.js` 在系统临时目录里跑两版，不写根目录，也不写真正的 `audit/` 文件夹。它先打印三个文件的 sha256，再逐页打印新旧两版的判定、a 到 j 十项的通过情况、旧正则命中的词、新规则命中的词、按简称放行的词，各带前后 20 个字；最后是汇总和两版的原始输出全文。「原来 pass、现在不 pass」的页数不为零时退出码是 1。
+
+## checkid 的新旧对比怎么跑
+
+`checkid.v2.1.py` 的原件副本是 `orig/checkid.v2.1.py`，sha256 8e4b3832ed79f44861d2249949887f8aea9cd15943eece59449b4a9cd60cada2。它的用法是 `python3 checkid.v2.1.py <web 目录> <信号的 key> <截图目录>`，要 playwright 和本机的 Chrome。
+
+```
+python3 raw_md_test.py                                   # 链接残留规则的 16 条测试，应全过
+python3 compare_checkid.py <web 目录> <key> [<key> ...]    # 或者 @keys.txt，一行一个 key
+```
+
+`compare_checkid.py` 对每个 key 先跑 v2.1 再跑 v2.2，把两版的输出原样逐行打印，截图写到临时目录、跑完删掉。「v2.1 通过、v2.2 不通过」的页数不为零时退出码是 1。这个脚本没有在这里端到端跑过，因为这里没有那套浏览器和页面数据；链接残留规则本身有测试。

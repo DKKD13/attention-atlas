@@ -1,0 +1,10 @@
+0a1,2
+> # checkid.v2.2.py = checkid.v2.1.py with ONE change: raw_md also finds reference-style links and printed link
+> # definitions (see raw_md.py, same folder). v2.1 found only [text](url). Every other check is byte-for-byte v2.1.
+1a4,5
+> sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+> from raw_md import find_raw_md
+39c43
+<         raw_md = re.findall(r"\[[^\]\n]+\]\([^)\n]+\)", t)  # markdown links that survived into the rendered body
+---
+>         raw_md = find_raw_md(t)  # markdown links that survived into the rendered body: inline, reference-style, definitions
