@@ -1,0 +1,419 @@
+old script 5081f7447b254151565e22cc329e94471cf6a53322cf55f35cb790e8a2ad2008 orig/audit.v2.1.js
+new script 2d81d4889fca076286633dfe2de7945cae7c362320dfdf6d4c6810ebf5d5045b audit.v2.3.js
+code rule  58d8703e1a34eeea5fadc0168954da700791602b8eec0970319e3b668fdc661d internal-codes.js
+node v22.11.0 | old exit 0 | new exit 0 
+
+PAGE BY PAGE   (R string a..j: . ok, X fail;   * = has one of our marker words next to it)
+1                              old XXXX....XX content-missing → HIDE   new XXXX....XX content-missing → HIDE   same
+2                              old XXXX....XX content-missing → HIDE   new XXXX....XX content-missing → HIDE   same
+3                              old .......... pass                     new .......... pass                     same
+4                              old XXXX....XX content-missing → HIDE   new XXXX....XX content-missing → HIDE   same
+5                              old XXXX....XX content-missing → HIDE   new XXXX....XX content-missing → HIDE   same
+6                              old XXXX....XX content-missing → HIDE   new XXXX....XX content-missing → HIDE   same
+7                              old XXXX....XX content-missing → HIDE   new XXXX....XX content-missing → HIDE   same
+8                              old XXXX....XX content-missing → HIDE   new XXXX....XX content-missing → HIDE   same
+9                              old XXXX....XX content-missing → HIDE   new XXXX....XX content-missing → HIDE   same
+10                             old .......... pass                     new .......... pass                     same
+11                             old XXXX....XX content-missing → HIDE   new XXXX....XX content-missing → HIDE   same
+12                             old XXXX....XX content-missing → HIDE   new XXXX....XX content-missing → HIDE   same
+13                             old XXXX....XX content-missing → HIDE   new XXXX....XX content-missing → HIDE   same
+14                             old XXXX....XX content-missing → HIDE   new XXXX....XX content-missing → HIDE   same
+15                             old XXXX....XX content-missing → HIDE   new XXXX....XX content-missing → HIDE   same
+16                             old .......... pass                     new .......... pass                     same
+17                             old XXXX....XX content-missing → HIDE   new XXXX....XX content-missing → HIDE   same
+18                             old XXXX....XX content-missing → HIDE   new XXXX....XX content-missing → HIDE   same
+19                             old XXXX....XX content-missing → HIDE   new XXXX....XX content-missing → HIDE   same
+20                             old XXXX.....X content-missing → HIDE   new XXXX.....X content-missing → HIDE   same
+21                             old XXXX....XX content-missing → HIDE   new XXXX....XX content-missing → HIDE   same
+22                             old XXXX.....X content-missing → HIDE   new XXXX.....X content-missing → HIDE   same
+23                             old XXXX.....X content-missing → HIDE   new XXXX.....X content-missing → HIDE   same
+24                             old XXXX....XX content-missing → HIDE   new XXXX....XX content-missing → HIDE   same
+25                             old XXXX....XX content-missing → HIDE   new XXXX....XX content-missing → HIDE   same
+26                             old XXXX....XX content-missing → HIDE   new XXXX....XX content-missing → HIDE   same
+27                             old .......... pass                     new .......... pass                     same
+28                             old XXXX....XX content-missing → HIDE   new XXXX....XX content-missing → HIDE   same
+29                             old XXXX....XX content-missing → HIDE   new XXXX....XX content-missing → HIDE   same
+30                             old XXXX....XX content-missing → HIDE   new XXXX....XX content-missing → HIDE   same
+31                             old XXXX....XX content-missing → HIDE   new XXXX....XX content-missing → HIDE   same
+32                             old XXXX....XX content-missing → HIDE   new XXXX....XX content-missing → HIDE   same
+33                             old XXXX.....X content-missing → HIDE   new XXXX.....X content-missing → HIDE   same
+34                             old .......... pass                     new .......... pass                     same
+35                             old XXXX....XX content-missing → HIDE   new XXXX....XX content-missing → HIDE   same
+36                             old XXXX....XX content-missing → HIDE   new XXXX....XX content-missing → HIDE   same
+37                             old XXXX....XX content-missing → HIDE   new XXXX....XX content-missing → HIDE   same
+38                             old XXXX....XX content-missing → HIDE   new XXXX....XX content-missing → HIDE   same
+39                             old XXXX....XX content-missing → HIDE   new XXXX....XX content-missing → HIDE   same
+40                             old XXXX....XX content-missing → HIDE   new XXXX....XX content-missing → HIDE   same
+41                             old XXXX..X.XX content-missing → HIDE   new XXXX..X.XX content-missing → HIDE   same
+42                             old XXXX....XX content-missing → HIDE   new XXXX....XX content-missing → HIDE   same
+43                             old XXXX....XX content-missing → HIDE   new XXXX....XX content-missing → HIDE   same
+44                             old XXXX....XX content-missing → HIDE   new XXXX....XX content-missing → HIDE   same
+45                             old XXXX....XX content-missing → HIDE   new XXXX....XX content-missing → HIDE   same
+46                             old XXXX....XX content-missing → HIDE   new XXXX....XX content-missing → HIDE   same
+47                             old XXXX....XX content-missing → HIDE   new XXXX....XX content-missing → HIDE   same
+48                             old XXXX....XX content-missing → HIDE   new XXXX....XX content-missing → HIDE   same
+nemotron-routing-thresholds    old .......... pass                     new .......... pass                     same
+qwen-code-continuation         old .......... pass                     new .......... pass                     same
+silent-test-conflicts          old .......... pass                     new .......... pass                     same
+pretraining-loss-back-to-falling old .......... pass                     new .......... pass                     same
+big-teams-tokens-up-bill-flat  old .......... pass                     new .......... pass                     same
+robot-pick-place-no-real-data  old .......... pass                     new .......... pass                     same
+general-model-robot-benchmarks old .......... pass                     new .......... pass                     same
+decision-models-new-category   old .......... pass                     new .......... pass                     same
+looped-transformer-spread-vs-replication old .......... pass                     new .......... pass                     same
+weight-space-programming-what-holds old .......... pass                     new .......... pass                     same
+agent-loops-wait-on-verification old .......... pass                     new .......... pass                     same
+data-vendors-rl-environments   old .......... pass                     new .......... pass                     same
+internal-external-model-gap    old .......... pass                     new .......... pass                     same
+open-weights-share-two-measures old .......... pass                     new .......... pass                     same
+reasoning-without-cot          old .......... pass                     new .......... pass                     same
+remote-access-compute-rule     old .......... pass                     new .......... pass                     same
+ai-cryptanalysis-pqc-migration old .......... pass                     new .......... pass                     same
+per-task-token-deflation       old .......... pass                     new .......... pass                     same
+anthropic-short-term-compute-q3 old .......... pass                     new .......... pass                     same
+dory-kv-concurrency            old .......... pass                     new .......... pass                     same
+robot-minutes-per-completion   old .......... pass                     new .......... pass                     same
+k-evidence-chain-validation    old .......... pass                     new .......... pass                     same
+k-decision-control-economics   old .......... pass                     new .......... pass                     same
+k-opd-offline-student-rollouts old .......... pass                     new .......... pass                     same
+k-opd-privileged-guidance      old .......... pass                     new .......... pass                     same
+k-long-horizon-allocation      old .......... pass                     new .......... pass                     same
+c-lean-statement-trust-gap     old .......... pass                     new .......... pass                     same
+c-pretraining-loss-yardstick   old .......... pass                     new .......... pass                     same
+c-agent-oversight-foundations  old .......... pass                     new .......... pass                     same
+m4-open-weight-hosting         old .......... pass                     new .......... pass                     same
+openai-anthropic-revenue-seesaw old .......... pass                     new .......... pass                     same
+
+SUMMARY  pages 79 | old {"content-missing → HIDE":43,"pass":36} | new {"content-missing → HIDE":43,"pass":36}
+pages where anything matched an internal-code rule: 0
+verdict or R string changed: 0  []
+REGRESSIONS (pass before, not pass after; must be empty): 0  []
+
+===== RAW STDOUT, OLD =====
+1                              obs-v2  XXXX....XX content-missing → HIDE | 要点 5 条，5 条没有凭什么; 没有「变了多少」图; 没有原理; 8/8 条原文缺中文意思或出处行; 13/13 行没有「这说明什么」; §八：引用块 8（要 4+），带数字但无角标的段 8; 深度：原理 0 字
+2                              obs-v2  XXXX....XX content-missing → HIDE | 要点 5 条，5 条没有凭什么; 没有「变了多少」图; 没有原理; 10/10 条原文缺中文意思或出处行; 13/13 行没有「这说明什么」; §八：引用块 10（要 4+），带数字但无角标的段 12; 深度：原理 0 字
+3                              v3      .......... pass | 
+4                              obs-v2  XXXX....XX content-missing → HIDE | 要点 4 条，4 条没有凭什么; 没有「变了多少」图; 没有原理; 9/9 条原文缺中文意思或出处行; 13/13 行没有「这说明什么」; §八：引用块 9（要 4+），带数字但无角标的段 9; 深度：原理 0 字
+5                              obs-v2  XXXX....XX content-missing → HIDE | 要点 3 条，3 条没有凭什么; 没有「变了多少」图; 没有原理; 9/9 条原文缺中文意思或出处行; 13/13 行没有「这说明什么」; §八：引用块 9（要 4+），带数字但无角标的段 5; 深度：原理 0 字
+6                              obs-v2  XXXX....XX content-missing → HIDE | 要点 5 条，5 条没有凭什么; 没有「变了多少」图; 没有原理; 10/10 条原文缺中文意思或出处行; 13/13 行没有「这说明什么」; §八：引用块 10（要 4+），带数字但无角标的段 8; 深度：原理 0 字
+7                              obs-v2  XXXX....XX content-missing → HIDE | 要点 4 条，4 条没有凭什么; 没有「变了多少」图; 没有原理; 7/7 条原文缺中文意思或出处行; 13/13 行没有「这说明什么」; §八：引用块 7（要 4+），带数字但无角标的段 8; 深度：原理 0 字
+8                              obs-v2  XXXX....XX content-missing → HIDE | 要点 5 条，5 条没有凭什么; 没有「变了多少」图; 没有原理; 10/10 条原文缺中文意思或出处行; 13/13 行没有「这说明什么」; §八：引用块 10（要 4+），带数字但无角标的段 9; 深度：原理 0 字
+9                              obs-v2  XXXX....XX content-missing → HIDE | 要点 3 条，3 条没有凭什么; 没有「变了多少」图; 没有原理; 10/10 条原文缺中文意思或出处行; 12/12 行没有「这说明什么」; §八：引用块 10（要 4+），带数字但无角标的段 5; 深度：原理 0 字
+10                             v3      .......... pass | 
+11                             obs-v2  XXXX....XX content-missing → HIDE | 要点 6 条，6 条没有凭什么; 没有「变了多少」图; 没有原理; 9/9 条原文缺中文意思或出处行; 12/12 行没有「这说明什么」; §八：引用块 9（要 4+），带数字但无角标的段 8; 深度：原理 0 字
+12                             obs-v2  XXXX....XX content-missing → HIDE | 要点 4 条，4 条没有凭什么; 没有「变了多少」图; 没有原理; 9/9 条原文缺中文意思或出处行; 11/11 行没有「这说明什么」; §八：引用块 9（要 4+），带数字但无角标的段 5; 深度：原理 0 字
+13                             obs-v2  XXXX....XX content-missing → HIDE | 要点 4 条，4 条没有凭什么; 没有「变了多少」图; 没有原理; 9/9 条原文缺中文意思或出处行; 13/13 行没有「这说明什么」; §八：引用块 9（要 4+），带数字但无角标的段 8; 深度：原理 0 字
+14                             obs-v2  XXXX....XX content-missing → HIDE | 要点 6 条，6 条没有凭什么; 没有「变了多少」图; 没有原理; 10/10 条原文缺中文意思或出处行; 13/13 行没有「这说明什么」; §八：引用块 10（要 4+），带数字但无角标的段 8; 深度：原理 0 字
+15                             obs-v2  XXXX....XX content-missing → HIDE | 要点 3 条，3 条没有凭什么; 没有「变了多少」图; 没有原理; 9/9 条原文缺中文意思或出处行; 11/11 行没有「这说明什么」; §八：引用块 9（要 4+），带数字但无角标的段 7; 深度：原理 0 字
+16                             v3      .......... pass | 
+17                             obs-v2  XXXX....XX content-missing → HIDE | 要点 6 条，6 条没有凭什么; 没有「变了多少」图; 没有原理; 10/10 条原文缺中文意思或出处行; 13/13 行没有「这说明什么」; §八：引用块 10（要 4+），带数字但无角标的段 5; 深度：原理 0 字
+18                             obs-v2  XXXX....XX content-missing → HIDE | 要点 7 条，7 条没有凭什么; 没有「变了多少」图; 没有原理; 6/6 条原文缺中文意思或出处行; 13/13 行没有「这说明什么」; §八：引用块 6（要 4+），带数字但无角标的段 4; 深度：原理 0 字
+19                             obs-v2  XXXX....XX content-missing → HIDE | 要点 3 条，3 条没有凭什么; 没有「变了多少」图; 没有原理; 4/4 条原文缺中文意思或出处行; 5/5 行没有「这说明什么」; §八：引用块 4（要 4+），带数字但无角标的段 3; 深度：原理 0 字
+20                             obs-v2  XXXX.....X content-missing → HIDE | 要点 3 条，3 条没有凭什么; 没有「变了多少」图; 没有原理; 5/5 条原文缺中文意思或出处行; 5/5 行没有「这说明什么」; 深度：原理 0 字
+21                             obs-v2  XXXX....XX content-missing → HIDE | 要点 3 条，3 条没有凭什么; 没有「变了多少」图; 没有原理; 10/10 条原文缺中文意思或出处行; 13/13 行没有「这说明什么」; §八：引用块 10（要 4+），带数字但无角标的段 8; 深度：原理 0 字
+22                             obs-v2  XXXX.....X content-missing → HIDE | 要点 3 条，3 条没有凭什么; 没有「变了多少」图; 没有原理; 5/5 条原文缺中文意思或出处行; 5/5 行没有「这说明什么」; 深度：原理 0 字
+23                             obs-v2  XXXX.....X content-missing → HIDE | 要点 4 条，4 条没有凭什么; 没有「变了多少」图; 没有原理; 5/5 条原文缺中文意思或出处行; 5/5 行没有「这说明什么」; 深度：原理 0 字
+24                             obs-v2  XXXX....XX content-missing → HIDE | 要点 3 条，3 条没有凭什么; 没有「变了多少」图; 没有原理; 4/4 条原文缺中文意思或出处行; 5/5 行没有「这说明什么」; §八：引用块 4（要 4+），带数字但无角标的段 3; 深度：原理 0 字
+25                             obs-v2  XXXX....XX content-missing → HIDE | 要点 3 条，3 条没有凭什么; 没有「变了多少」图; 没有原理; 5/5 条原文缺中文意思或出处行; 5/5 行没有「这说明什么」; §八：引用块 5（要 4+），带数字但无角标的段 4; 深度：原理 0 字
+26                             obs-v2  XXXX....XX content-missing → HIDE | 要点 3 条，3 条没有凭什么; 没有「变了多少」图; 没有原理; 10/10 条原文缺中文意思或出处行; 13/13 行没有「这说明什么」; §八：引用块 10（要 4+），带数字但无角标的段 9; 深度：原理 0 字
+27                             v3      .......... pass | 
+28                             obs-v2  XXXX....XX content-missing → HIDE | 要点 3 条，3 条没有凭什么; 没有「变了多少」图; 没有原理; 5/5 条原文缺中文意思或出处行; 5/5 行没有「这说明什么」; §八：引用块 5（要 4+），带数字但无角标的段 3; 深度：原理 0 字
+29                             obs-v2  XXXX....XX content-missing → HIDE | 要点 4 条，4 条没有凭什么; 没有「变了多少」图; 没有原理; 9/9 条原文缺中文意思或出处行; 13/13 行没有「这说明什么」; §八：引用块 9（要 4+），带数字但无角标的段 11; 深度：原理 0 字
+30                             obs-v2  XXXX....XX content-missing → HIDE | 要点 5 条，5 条没有凭什么; 没有「变了多少」图; 没有原理; 10/10 条原文缺中文意思或出处行; 13/13 行没有「这说明什么」; §八：引用块 10（要 4+），带数字但无角标的段 8; 深度：原理 0 字
+31                             obs-v2  XXXX....XX content-missing → HIDE | 要点 5 条，5 条没有凭什么; 没有「变了多少」图; 没有原理; 8/8 条原文缺中文意思或出处行; 13/13 行没有「这说明什么」; §八：引用块 8（要 4+），带数字但无角标的段 11; 深度：原理 0 字
+32                             obs-v2  XXXX....XX content-missing → HIDE | 要点 4 条，4 条没有凭什么; 没有「变了多少」图; 没有原理; 10/10 条原文缺中文意思或出处行; 12/12 行没有「这说明什么」; §八：引用块 10（要 4+），带数字但无角标的段 6; 深度：原理 0 字
+33                             obs-v2  XXXX.....X content-missing → HIDE | 要点 3 条，3 条没有凭什么; 没有「变了多少」图; 没有原理; 5/5 条原文缺中文意思或出处行; 5/5 行没有「这说明什么」; 深度：原理 0 字
+34                             v3      .......... pass | 
+35                             obs-v2  XXXX....XX content-missing → HIDE | 要点 3 条，3 条没有凭什么; 没有「变了多少」图; 没有原理; 10/10 条原文缺中文意思或出处行; 12/12 行没有「这说明什么」; §八：引用块 10（要 4+），带数字但无角标的段 6; 深度：原理 0 字
+36                             obs-v2  XXXX....XX content-missing → HIDE | 要点 4 条，4 条没有凭什么; 没有「变了多少」图; 没有原理; 9/9 条原文缺中文意思或出处行; 13/13 行没有「这说明什么」; §八：引用块 9（要 4+），带数字但无角标的段 10; 深度：原理 0 字
+37                             obs-v2  XXXX....XX content-missing → HIDE | 要点 5 条，5 条没有凭什么; 没有「变了多少」图; 没有原理; 10/10 条原文缺中文意思或出处行; 13/13 行没有「这说明什么」; §八：引用块 10（要 4+），带数字但无角标的段 10; 深度：原理 0 字
+38                             obs-v2  XXXX....XX content-missing → HIDE | 要点 5 条，5 条没有凭什么; 没有「变了多少」图; 没有原理; 10/10 条原文缺中文意思或出处行; 11/11 行没有「这说明什么」; §八：引用块 10（要 4+），带数字但无角标的段 5; 深度：原理 0 字
+39                             obs-v2  XXXX....XX content-missing → HIDE | 要点 4 条，4 条没有凭什么; 没有「变了多少」图; 没有原理; 8/8 条原文缺中文意思或出处行; 11/11 行没有「这说明什么」; §八：引用块 8（要 4+），带数字但无角标的段 5; 深度：原理 0 字
+40                             obs-v2  XXXX....XX content-missing → HIDE | 要点 3 条，3 条没有凭什么; 没有「变了多少」图; 没有原理; 10/10 条原文缺中文意思或出处行; 11/11 行没有「这说明什么」; §八：引用块 10（要 4+），带数字但无角标的段 10; 深度：原理 0 字
+41                             obs-v2  XXXX..X.XX content-missing → HIDE | 要点 3 条，3 条没有凭什么; 没有「变了多少」图; 没有原理; 10/10 条原文缺中文意思或出处行; 12/12 行没有「这说明什么」; 右栏有多余项; §八：引用块 10（要 4+），带数字但无角标的段 7; 深度：原理 0 字
+42                             obs-v2  XXXX....XX content-missing → HIDE | 要点 3 条，3 条没有凭什么; 没有「变了多少」图; 没有原理; 8/8 条原文缺中文意思或出处行; 10/10 行没有「这说明什么」; §八：引用块 8（要 4+），带数字但无角标的段 5; 深度：原理 0 字
+43                             obs-v2  XXXX....XX content-missing → HIDE | 要点 4 条，4 条没有凭什么; 没有「变了多少」图; 没有原理; 10/10 条原文缺中文意思或出处行; 13/13 行没有「这说明什么」; §八：引用块 10（要 4+），带数字但无角标的段 8; 深度：原理 0 字
+44                             obs-v2  XXXX....XX content-missing → HIDE | 要点 4 条，4 条没有凭什么; 没有「变了多少」图; 没有原理; 9/9 条原文缺中文意思或出处行; 12/12 行没有「这说明什么」; §八：引用块 9（要 4+），带数字但无角标的段 5; 深度：原理 0 字
+45                             obs-v2  XXXX....XX content-missing → HIDE | 要点 4 条，4 条没有凭什么; 没有「变了多少」图; 没有原理; 10/10 条原文缺中文意思或出处行; 13/13 行没有「这说明什么」; §八：引用块 10（要 4+），带数字但无角标的段 6; 深度：原理 0 字
+46                             obs-v2  XXXX....XX content-missing → HIDE | 要点 3 条，3 条没有凭什么; 没有「变了多少」图; 没有原理; 10/10 条原文缺中文意思或出处行; 13/13 行没有「这说明什么」; §八：引用块 10（要 4+），带数字但无角标的段 10; 深度：原理 0 字
+47                             obs-v2  XXXX....XX content-missing → HIDE | 要点 4 条，4 条没有凭什么; 没有「变了多少」图; 没有原理; 10/10 条原文缺中文意思或出处行; 13/13 行没有「这说明什么」; §八：引用块 10（要 4+），带数字但无角标的段 10; 深度：原理 0 字
+48                             obs-v2  XXXX....XX content-missing → HIDE | 要点 3 条，3 条没有凭什么; 没有「变了多少」图; 没有原理; 7/7 条原文缺中文意思或出处行; 12/12 行没有「这说明什么」; §八：引用块 7（要 4+），带数字但无角标的段 7; 深度：原理 0 字
+nemotron-routing-thresholds    by-id   .......... pass | 
+qwen-code-continuation         by-id   .......... pass | 
+silent-test-conflicts          by-id   .......... pass | 
+pretraining-loss-back-to-falling by-id   .......... pass | 
+big-teams-tokens-up-bill-flat  by-id   .......... pass | 
+robot-pick-place-no-real-data  by-id   .......... pass | 
+general-model-robot-benchmarks by-id   .......... pass | 
+decision-models-new-category   by-id   .......... pass | 
+looped-transformer-spread-vs-replication by-id   .......... pass | 
+weight-space-programming-what-holds by-id   .......... pass | 
+agent-loops-wait-on-verification by-id   .......... pass | 
+data-vendors-rl-environments   by-id   .......... pass | 
+internal-external-model-gap    by-id   .......... pass | 
+open-weights-share-two-measures by-id   .......... pass | 
+reasoning-without-cot          by-id   .......... pass | 
+remote-access-compute-rule     by-id   .......... pass | 
+ai-cryptanalysis-pqc-migration by-id   .......... pass | 
+per-task-token-deflation       by-id   .......... pass | 
+anthropic-short-term-compute-q3 by-id   .......... pass | 
+dory-kv-concurrency            by-id   .......... pass | 
+robot-minutes-per-completion   by-id   .......... pass | 
+k-evidence-chain-validation    by-id   .......... pass | 
+k-decision-control-economics   by-id   .......... pass | 
+k-opd-offline-student-rollouts by-id   .......... pass | 
+k-opd-privileged-guidance      by-id   .......... pass | 
+k-long-horizon-allocation      by-id   .......... pass | 
+c-lean-statement-trust-gap     by-id   .......... pass | 
+c-pretraining-loss-yardstick   by-id   .......... pass | 
+c-agent-oversight-foundations  by-id   .......... pass | 
+m4-open-weight-hosting         by-id   .......... pass | 
+openai-anthropic-revenue-seesaw by-id   .......... pass | 
+
+上限只报数，不参与成败判定（引用块≤8、原理≤1800、正文≤6500）：
+1                                8      0    3222 
+2                               10      0    3525   超：引用块 10>8
+3                               13   2998   10056   超：引用块 13>8、原理 2998>1800、正文 10056>6500
+4                                9      0    3888   超：引用块 9>8
+5                                9      0    3368   超：引用块 9>8
+6                               10      0    3266   超：引用块 10>8
+7                                7      0    3385 
+8                               10      0    3447   超：引用块 10>8
+9                               10      0    3515   超：引用块 10>8
+10                              12   3050    9589   超：引用块 12>8、原理 3050>1800、正文 9589>6500
+11                               9      0    3656   超：引用块 9>8
+12                               9      0    2884   超：引用块 9>8
+13                               9      0    3091   超：引用块 9>8
+14                              10      0    3379   超：引用块 10>8
+15                               9      0    3186   超：引用块 9>8
+16                               9   2646    9020   超：引用块 9>8、原理 2646>1800、正文 9020>6500
+17                              10      0    3345   超：引用块 10>8
+18                               6      0    3473 
+19                               4      0    1961 
+20                               5      0    1701 
+21                              10      0    3632   超：引用块 10>8
+22                               5      0    2099 
+23                               5      0    1982 
+24                               4      0    1873 
+25                               5      0    2068 
+26                              10      0    3122   超：引用块 10>8
+27                              16   2044   10484   超：引用块 16>8、原理 2044>1800、正文 10484>6500
+28                               5      0    1945 
+29                               9      0    3705   超：引用块 9>8
+30                              10      0    3385   超：引用块 10>8
+31                               8      0    3404 
+32                              10      0    3230   超：引用块 10>8
+33                               5      0    2043 
+34                              10   2772   10023   超：引用块 10>8、原理 2772>1800、正文 10023>6500
+35                              10      0    3757   超：引用块 10>8
+36                               9      0    3257   超：引用块 9>8
+37                              10      0    3497   超：引用块 10>8
+38                              10      0    3207   超：引用块 10>8
+39                               8      0    3229 
+40                              10      0    3382   超：引用块 10>8
+41                              10      0    3262   超：引用块 10>8
+42                               8      0    2784 
+43                              10      0    3152   超：引用块 10>8
+44                               9      0    2980   超：引用块 9>8
+45                              10      0    3267   超：引用块 10>8
+46                              10      0    3536   超：引用块 10>8
+47                              10      0    3595   超：引用块 10>8
+48                               7      0    3282 
+nemotron-routing-thresholds      6   2153    8450   超：原理 2153>1800、正文 8450>6500
+qwen-code-continuation           6   1972    8047   超：原理 1972>1800、正文 8047>6500
+silent-test-conflicts            6   1786    8403   超：正文 8403>6500
+pretraining-loss-back-to-falling  10   2143    8724   超：引用块 10>8、原理 2143>1800、正文 8724>6500
+big-teams-tokens-up-bill-flat    9   2095    9070   超：引用块 9>8、原理 2095>1800、正文 9070>6500
+robot-pick-place-no-real-data    5   1931    7244   超：原理 1931>1800、正文 7244>6500
+general-model-robot-benchmarks  18   3026   13670   超：引用块 18>8、原理 3026>1800、正文 13670>6500
+decision-models-new-category     7   2226    8902   超：原理 2226>1800、正文 8902>6500
+looped-transformer-spread-vs-replication  25   3024   14934   超：引用块 25>8、原理 3024>1800、正文 14934>6500
+weight-space-programming-what-holds   9   1998    8450   超：引用块 9>8、原理 1998>1800、正文 8450>6500
+agent-loops-wait-on-verification   7   1906    7539   超：原理 1906>1800、正文 7539>6500
+data-vendors-rl-environments    20   2991   12601   超：引用块 20>8、原理 2991>1800、正文 12601>6500
+internal-external-model-gap     18   2343   10864   超：引用块 18>8、原理 2343>1800、正文 10864>6500
+open-weights-share-two-measures  19   2890   12167   超：引用块 19>8、原理 2890>1800、正文 12167>6500
+reasoning-without-cot           21   3014   12501   超：引用块 21>8、原理 3014>1800、正文 12501>6500
+remote-access-compute-rule      16   2464   11320   超：引用块 16>8、原理 2464>1800、正文 11320>6500
+ai-cryptanalysis-pqc-migration   9   2396    9133   超：引用块 9>8、原理 2396>1800、正文 9133>6500
+per-task-token-deflation        26   3271   15206   超：引用块 26>8、原理 3271>1800、正文 15206>6500
+anthropic-short-term-compute-q3  10   1998    9400   超：引用块 10>8、原理 1998>1800、正文 9400>6500
+dory-kv-concurrency              7   1759    7812   超：正文 7812>6500
+robot-minutes-per-completion     6   1558    8180   超：正文 8180>6500
+k-evidence-chain-validation      7   1754    7508   超：正文 7508>6500
+k-decision-control-economics     7   1794    7666   超：正文 7666>6500
+k-opd-offline-student-rollouts   7   1782    7584   超：正文 7584>6500
+k-opd-privileged-guidance        7   1759    7450   超：正文 7450>6500
+k-long-horizon-allocation        6   1751    7245   超：正文 7245>6500
+c-lean-statement-trust-gap       7   1492    8221   超：正文 8221>6500
+c-pretraining-loss-yardstick     5   1698    7612   超：正文 7612>6500
+c-agent-oversight-foundations    5   1667    7431   超：正文 7431>6500
+m4-open-weight-hosting          12   3197   11247   超：引用块 12>8、原理 3197>1800、正文 11247>6500
+openai-anthropic-revenue-seesaw   9   3069   13104   超：引用块 9>8、原理 3069>1800、正文 13104>6500
+超上限条数：引用块 48，原理 25，正文 36，共 79 条
+
+===== RAW STDOUT, NEW =====
+1                              obs-v2  XXXX....XX content-missing → HIDE | 要点 5 条，5 条没有凭什么; 没有「变了多少」图; 没有原理; 8/8 条原文缺中文意思或出处行; 13/13 行没有「这说明什么」; §八：引用块 8（要 4+），带数字但无角标的段 8; 深度：原理 0 字
+2                              obs-v2  XXXX....XX content-missing → HIDE | 要点 5 条，5 条没有凭什么; 没有「变了多少」图; 没有原理; 10/10 条原文缺中文意思或出处行; 13/13 行没有「这说明什么」; §八：引用块 10（要 4+），带数字但无角标的段 12; 深度：原理 0 字
+3                              v3      .......... pass | 
+4                              obs-v2  XXXX....XX content-missing → HIDE | 要点 4 条，4 条没有凭什么; 没有「变了多少」图; 没有原理; 9/9 条原文缺中文意思或出处行; 13/13 行没有「这说明什么」; §八：引用块 9（要 4+），带数字但无角标的段 9; 深度：原理 0 字
+5                              obs-v2  XXXX....XX content-missing → HIDE | 要点 3 条，3 条没有凭什么; 没有「变了多少」图; 没有原理; 9/9 条原文缺中文意思或出处行; 13/13 行没有「这说明什么」; §八：引用块 9（要 4+），带数字但无角标的段 5; 深度：原理 0 字
+6                              obs-v2  XXXX....XX content-missing → HIDE | 要点 5 条，5 条没有凭什么; 没有「变了多少」图; 没有原理; 10/10 条原文缺中文意思或出处行; 13/13 行没有「这说明什么」; §八：引用块 10（要 4+），带数字但无角标的段 8; 深度：原理 0 字
+7                              obs-v2  XXXX....XX content-missing → HIDE | 要点 4 条，4 条没有凭什么; 没有「变了多少」图; 没有原理; 7/7 条原文缺中文意思或出处行; 13/13 行没有「这说明什么」; §八：引用块 7（要 4+），带数字但无角标的段 8; 深度：原理 0 字
+8                              obs-v2  XXXX....XX content-missing → HIDE | 要点 5 条，5 条没有凭什么; 没有「变了多少」图; 没有原理; 10/10 条原文缺中文意思或出处行; 13/13 行没有「这说明什么」; §八：引用块 10（要 4+），带数字但无角标的段 9; 深度：原理 0 字
+9                              obs-v2  XXXX....XX content-missing → HIDE | 要点 3 条，3 条没有凭什么; 没有「变了多少」图; 没有原理; 10/10 条原文缺中文意思或出处行; 12/12 行没有「这说明什么」; §八：引用块 10（要 4+），带数字但无角标的段 5; 深度：原理 0 字
+10                             v3      .......... pass | 
+11                             obs-v2  XXXX....XX content-missing → HIDE | 要点 6 条，6 条没有凭什么; 没有「变了多少」图; 没有原理; 9/9 条原文缺中文意思或出处行; 12/12 行没有「这说明什么」; §八：引用块 9（要 4+），带数字但无角标的段 8; 深度：原理 0 字
+12                             obs-v2  XXXX....XX content-missing → HIDE | 要点 4 条，4 条没有凭什么; 没有「变了多少」图; 没有原理; 9/9 条原文缺中文意思或出处行; 11/11 行没有「这说明什么」; §八：引用块 9（要 4+），带数字但无角标的段 5; 深度：原理 0 字
+13                             obs-v2  XXXX....XX content-missing → HIDE | 要点 4 条，4 条没有凭什么; 没有「变了多少」图; 没有原理; 9/9 条原文缺中文意思或出处行; 13/13 行没有「这说明什么」; §八：引用块 9（要 4+），带数字但无角标的段 8; 深度：原理 0 字
+14                             obs-v2  XXXX....XX content-missing → HIDE | 要点 6 条，6 条没有凭什么; 没有「变了多少」图; 没有原理; 10/10 条原文缺中文意思或出处行; 13/13 行没有「这说明什么」; §八：引用块 10（要 4+），带数字但无角标的段 8; 深度：原理 0 字
+15                             obs-v2  XXXX....XX content-missing → HIDE | 要点 3 条，3 条没有凭什么; 没有「变了多少」图; 没有原理; 9/9 条原文缺中文意思或出处行; 11/11 行没有「这说明什么」; §八：引用块 9（要 4+），带数字但无角标的段 7; 深度：原理 0 字
+16                             v3      .......... pass | 
+17                             obs-v2  XXXX....XX content-missing → HIDE | 要点 6 条，6 条没有凭什么; 没有「变了多少」图; 没有原理; 10/10 条原文缺中文意思或出处行; 13/13 行没有「这说明什么」; §八：引用块 10（要 4+），带数字但无角标的段 5; 深度：原理 0 字
+18                             obs-v2  XXXX....XX content-missing → HIDE | 要点 7 条，7 条没有凭什么; 没有「变了多少」图; 没有原理; 6/6 条原文缺中文意思或出处行; 13/13 行没有「这说明什么」; §八：引用块 6（要 4+），带数字但无角标的段 4; 深度：原理 0 字
+19                             obs-v2  XXXX....XX content-missing → HIDE | 要点 3 条，3 条没有凭什么; 没有「变了多少」图; 没有原理; 4/4 条原文缺中文意思或出处行; 5/5 行没有「这说明什么」; §八：引用块 4（要 4+），带数字但无角标的段 3; 深度：原理 0 字
+20                             obs-v2  XXXX.....X content-missing → HIDE | 要点 3 条，3 条没有凭什么; 没有「变了多少」图; 没有原理; 5/5 条原文缺中文意思或出处行; 5/5 行没有「这说明什么」; 深度：原理 0 字
+21                             obs-v2  XXXX....XX content-missing → HIDE | 要点 3 条，3 条没有凭什么; 没有「变了多少」图; 没有原理; 10/10 条原文缺中文意思或出处行; 13/13 行没有「这说明什么」; §八：引用块 10（要 4+），带数字但无角标的段 8; 深度：原理 0 字
+22                             obs-v2  XXXX.....X content-missing → HIDE | 要点 3 条，3 条没有凭什么; 没有「变了多少」图; 没有原理; 5/5 条原文缺中文意思或出处行; 5/5 行没有「这说明什么」; 深度：原理 0 字
+23                             obs-v2  XXXX.....X content-missing → HIDE | 要点 4 条，4 条没有凭什么; 没有「变了多少」图; 没有原理; 5/5 条原文缺中文意思或出处行; 5/5 行没有「这说明什么」; 深度：原理 0 字
+24                             obs-v2  XXXX....XX content-missing → HIDE | 要点 3 条，3 条没有凭什么; 没有「变了多少」图; 没有原理; 4/4 条原文缺中文意思或出处行; 5/5 行没有「这说明什么」; §八：引用块 4（要 4+），带数字但无角标的段 3; 深度：原理 0 字
+25                             obs-v2  XXXX....XX content-missing → HIDE | 要点 3 条，3 条没有凭什么; 没有「变了多少」图; 没有原理; 5/5 条原文缺中文意思或出处行; 5/5 行没有「这说明什么」; §八：引用块 5（要 4+），带数字但无角标的段 4; 深度：原理 0 字
+26                             obs-v2  XXXX....XX content-missing → HIDE | 要点 3 条，3 条没有凭什么; 没有「变了多少」图; 没有原理; 10/10 条原文缺中文意思或出处行; 13/13 行没有「这说明什么」; §八：引用块 10（要 4+），带数字但无角标的段 9; 深度：原理 0 字
+27                             v3      .......... pass | 
+28                             obs-v2  XXXX....XX content-missing → HIDE | 要点 3 条，3 条没有凭什么; 没有「变了多少」图; 没有原理; 5/5 条原文缺中文意思或出处行; 5/5 行没有「这说明什么」; §八：引用块 5（要 4+），带数字但无角标的段 3; 深度：原理 0 字
+29                             obs-v2  XXXX....XX content-missing → HIDE | 要点 4 条，4 条没有凭什么; 没有「变了多少」图; 没有原理; 9/9 条原文缺中文意思或出处行; 13/13 行没有「这说明什么」; §八：引用块 9（要 4+），带数字但无角标的段 11; 深度：原理 0 字
+30                             obs-v2  XXXX....XX content-missing → HIDE | 要点 5 条，5 条没有凭什么; 没有「变了多少」图; 没有原理; 10/10 条原文缺中文意思或出处行; 13/13 行没有「这说明什么」; §八：引用块 10（要 4+），带数字但无角标的段 8; 深度：原理 0 字
+31                             obs-v2  XXXX....XX content-missing → HIDE | 要点 5 条，5 条没有凭什么; 没有「变了多少」图; 没有原理; 8/8 条原文缺中文意思或出处行; 13/13 行没有「这说明什么」; §八：引用块 8（要 4+），带数字但无角标的段 11; 深度：原理 0 字
+32                             obs-v2  XXXX....XX content-missing → HIDE | 要点 4 条，4 条没有凭什么; 没有「变了多少」图; 没有原理; 10/10 条原文缺中文意思或出处行; 12/12 行没有「这说明什么」; §八：引用块 10（要 4+），带数字但无角标的段 6; 深度：原理 0 字
+33                             obs-v2  XXXX.....X content-missing → HIDE | 要点 3 条，3 条没有凭什么; 没有「变了多少」图; 没有原理; 5/5 条原文缺中文意思或出处行; 5/5 行没有「这说明什么」; 深度：原理 0 字
+34                             v3      .......... pass | 
+35                             obs-v2  XXXX....XX content-missing → HIDE | 要点 3 条，3 条没有凭什么; 没有「变了多少」图; 没有原理; 10/10 条原文缺中文意思或出处行; 12/12 行没有「这说明什么」; §八：引用块 10（要 4+），带数字但无角标的段 6; 深度：原理 0 字
+36                             obs-v2  XXXX....XX content-missing → HIDE | 要点 4 条，4 条没有凭什么; 没有「变了多少」图; 没有原理; 9/9 条原文缺中文意思或出处行; 13/13 行没有「这说明什么」; §八：引用块 9（要 4+），带数字但无角标的段 10; 深度：原理 0 字
+37                             obs-v2  XXXX....XX content-missing → HIDE | 要点 5 条，5 条没有凭什么; 没有「变了多少」图; 没有原理; 10/10 条原文缺中文意思或出处行; 13/13 行没有「这说明什么」; §八：引用块 10（要 4+），带数字但无角标的段 10; 深度：原理 0 字
+38                             obs-v2  XXXX....XX content-missing → HIDE | 要点 5 条，5 条没有凭什么; 没有「变了多少」图; 没有原理; 10/10 条原文缺中文意思或出处行; 11/11 行没有「这说明什么」; §八：引用块 10（要 4+），带数字但无角标的段 5; 深度：原理 0 字
+39                             obs-v2  XXXX....XX content-missing → HIDE | 要点 4 条，4 条没有凭什么; 没有「变了多少」图; 没有原理; 8/8 条原文缺中文意思或出处行; 11/11 行没有「这说明什么」; §八：引用块 8（要 4+），带数字但无角标的段 5; 深度：原理 0 字
+40                             obs-v2  XXXX....XX content-missing → HIDE | 要点 3 条，3 条没有凭什么; 没有「变了多少」图; 没有原理; 10/10 条原文缺中文意思或出处行; 11/11 行没有「这说明什么」; §八：引用块 10（要 4+），带数字但无角标的段 10; 深度：原理 0 字
+41                             obs-v2  XXXX..X.XX content-missing → HIDE | 要点 3 条，3 条没有凭什么; 没有「变了多少」图; 没有原理; 10/10 条原文缺中文意思或出处行; 12/12 行没有「这说明什么」; 右栏有多余项; §八：引用块 10（要 4+），带数字但无角标的段 7; 深度：原理 0 字
+42                             obs-v2  XXXX....XX content-missing → HIDE | 要点 3 条，3 条没有凭什么; 没有「变了多少」图; 没有原理; 8/8 条原文缺中文意思或出处行; 10/10 行没有「这说明什么」; §八：引用块 8（要 4+），带数字但无角标的段 5; 深度：原理 0 字
+43                             obs-v2  XXXX....XX content-missing → HIDE | 要点 4 条，4 条没有凭什么; 没有「变了多少」图; 没有原理; 10/10 条原文缺中文意思或出处行; 13/13 行没有「这说明什么」; §八：引用块 10（要 4+），带数字但无角标的段 8; 深度：原理 0 字
+44                             obs-v2  XXXX....XX content-missing → HIDE | 要点 4 条，4 条没有凭什么; 没有「变了多少」图; 没有原理; 9/9 条原文缺中文意思或出处行; 12/12 行没有「这说明什么」; §八：引用块 9（要 4+），带数字但无角标的段 5; 深度：原理 0 字
+45                             obs-v2  XXXX....XX content-missing → HIDE | 要点 4 条，4 条没有凭什么; 没有「变了多少」图; 没有原理; 10/10 条原文缺中文意思或出处行; 13/13 行没有「这说明什么」; §八：引用块 10（要 4+），带数字但无角标的段 6; 深度：原理 0 字
+46                             obs-v2  XXXX....XX content-missing → HIDE | 要点 3 条，3 条没有凭什么; 没有「变了多少」图; 没有原理; 10/10 条原文缺中文意思或出处行; 13/13 行没有「这说明什么」; §八：引用块 10（要 4+），带数字但无角标的段 10; 深度：原理 0 字
+47                             obs-v2  XXXX....XX content-missing → HIDE | 要点 4 条，4 条没有凭什么; 没有「变了多少」图; 没有原理; 10/10 条原文缺中文意思或出处行; 13/13 行没有「这说明什么」; §八：引用块 10（要 4+），带数字但无角标的段 10; 深度：原理 0 字
+48                             obs-v2  XXXX....XX content-missing → HIDE | 要点 3 条，3 条没有凭什么; 没有「变了多少」图; 没有原理; 7/7 条原文缺中文意思或出处行; 12/12 行没有「这说明什么」; §八：引用块 7（要 4+），带数字但无角标的段 7; 深度：原理 0 字
+nemotron-routing-thresholds    by-id   .......... pass | 
+qwen-code-continuation         by-id   .......... pass | 
+silent-test-conflicts          by-id   .......... pass | 
+pretraining-loss-back-to-falling by-id   .......... pass | 
+big-teams-tokens-up-bill-flat  by-id   .......... pass | 
+robot-pick-place-no-real-data  by-id   .......... pass | 
+general-model-robot-benchmarks by-id   .......... pass | 
+decision-models-new-category   by-id   .......... pass | 
+looped-transformer-spread-vs-replication by-id   .......... pass | 
+weight-space-programming-what-holds by-id   .......... pass | 
+agent-loops-wait-on-verification by-id   .......... pass | 
+data-vendors-rl-environments   by-id   .......... pass | 
+internal-external-model-gap    by-id   .......... pass | 
+open-weights-share-two-measures by-id   .......... pass | 
+reasoning-without-cot          by-id   .......... pass | 
+remote-access-compute-rule     by-id   .......... pass | 
+ai-cryptanalysis-pqc-migration by-id   .......... pass | 
+per-task-token-deflation       by-id   .......... pass | 
+anthropic-short-term-compute-q3 by-id   .......... pass | 
+dory-kv-concurrency            by-id   .......... pass | 
+robot-minutes-per-completion   by-id   .......... pass | 
+k-evidence-chain-validation    by-id   .......... pass | 
+k-decision-control-economics   by-id   .......... pass | 
+k-opd-offline-student-rollouts by-id   .......... pass | 
+k-opd-privileged-guidance      by-id   .......... pass | 
+k-long-horizon-allocation      by-id   .......... pass | 
+c-lean-statement-trust-gap     by-id   .......... pass | 
+c-pretraining-loss-yardstick   by-id   .......... pass | 
+c-agent-oversight-foundations  by-id   .......... pass | 
+m4-open-weight-hosting         by-id   .......... pass | 
+openai-anthropic-revenue-seesaw by-id   .......... pass | 
+
+上限只报数，不参与成败判定（规范 v1.1：引用块≤28、原理≤3400、正文 5000 到 16000）：
+1                                8      0    3222    不足：正文 3222<5000
+2                               10      0    3525    不足：正文 3525<5000
+3                               13   2998   10056  
+4                                9      0    3888    不足：正文 3888<5000
+5                                9      0    3368    不足：正文 3368<5000
+6                               10      0    3266    不足：正文 3266<5000
+7                                7      0    3385    不足：正文 3385<5000
+8                               10      0    3447    不足：正文 3447<5000
+9                               10      0    3515    不足：正文 3515<5000
+10                              12   3050    9589  
+11                               9      0    3656    不足：正文 3656<5000
+12                               9      0    2884    不足：正文 2884<5000
+13                               9      0    3091    不足：正文 3091<5000
+14                              10      0    3379    不足：正文 3379<5000
+15                               9      0    3186    不足：正文 3186<5000
+16                               9   2646    9020  
+17                              10      0    3345    不足：正文 3345<5000
+18                               6      0    3473    不足：正文 3473<5000
+19                               4      0    1961    不足：正文 1961<5000
+20                               5      0    1701    不足：正文 1701<5000
+21                              10      0    3632    不足：正文 3632<5000
+22                               5      0    2099    不足：正文 2099<5000
+23                               5      0    1982    不足：正文 1982<5000
+24                               4      0    1873    不足：正文 1873<5000
+25                               5      0    2068    不足：正文 2068<5000
+26                              10      0    3122    不足：正文 3122<5000
+27                              16   2044   10484  
+28                               5      0    1945    不足：正文 1945<5000
+29                               9      0    3705    不足：正文 3705<5000
+30                              10      0    3385    不足：正文 3385<5000
+31                               8      0    3404    不足：正文 3404<5000
+32                              10      0    3230    不足：正文 3230<5000
+33                               5      0    2043    不足：正文 2043<5000
+34                              10   2772   10023  
+35                              10      0    3757    不足：正文 3757<5000
+36                               9      0    3257    不足：正文 3257<5000
+37                              10      0    3497    不足：正文 3497<5000
+38                              10      0    3207    不足：正文 3207<5000
+39                               8      0    3229    不足：正文 3229<5000
+40                              10      0    3382    不足：正文 3382<5000
+41                              10      0    3262    不足：正文 3262<5000
+42                               8      0    2784    不足：正文 2784<5000
+43                              10      0    3152    不足：正文 3152<5000
+44                               9      0    2980    不足：正文 2980<5000
+45                              10      0    3267    不足：正文 3267<5000
+46                              10      0    3536    不足：正文 3536<5000
+47                              10      0    3595    不足：正文 3595<5000
+48                               7      0    3282    不足：正文 3282<5000
+nemotron-routing-thresholds      6   2153    8450  
+qwen-code-continuation           6   1972    8047  
+silent-test-conflicts            6   1786    8403  
+pretraining-loss-back-to-falling  10   2143    8724  
+big-teams-tokens-up-bill-flat    9   2095    9070  
+robot-pick-place-no-real-data    5   1931    7244  
+general-model-robot-benchmarks  18   3026   13670  
+decision-models-new-category     7   2226    8902  
+looped-transformer-spread-vs-replication  25   3024   14934  
+weight-space-programming-what-holds   9   1998    8450  
+agent-loops-wait-on-verification   7   1906    7539  
+data-vendors-rl-environments    20   2991   12601  
+internal-external-model-gap     18   2343   10864  
+open-weights-share-two-measures  19   2890   12167  
+reasoning-without-cot           21   3014   12501  
+remote-access-compute-rule      16   2464   11320  
+ai-cryptanalysis-pqc-migration   9   2396    9133  
+per-task-token-deflation        26   3271   15206  
+anthropic-short-term-compute-q3  10   1998    9400  
+dory-kv-concurrency              7   1759    7812  
+robot-minutes-per-completion     6   1558    8180  
+k-evidence-chain-validation      7   1754    7508  
+k-decision-control-economics     7   1794    7666  
+k-opd-offline-student-rollouts   7   1782    7584  
+k-opd-privileged-guidance        7   1759    7450  
+k-long-horizon-allocation        6   1751    7245  
+c-lean-statement-trust-gap       7   1492    8221  
+c-pretraining-loss-yardstick     5   1698    7612  
+c-agent-oversight-foundations    5   1667    7431  
+m4-open-weight-hosting          12   3197   11247  
+openai-anthropic-revenue-seesaw   9   3069   13104  
+超上限条数：引用块 0，原理 0，正文 0，正文不足 5000 的 43，共 79 条
+
+标题句式只报数：含「开始」1/79（1%），冒号分两段 13/79（16%），后半句转折 1/79（1%），超过 40 字 6/79（8%）。超过三分之一的句式要改写。
+

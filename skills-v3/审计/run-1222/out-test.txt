@@ -1,0 +1,58 @@
+PASS  new=[] want=[]  old=hit (old wrong)  "DeepSeek-R1 130 天" 连字符型号，旧版误判
+PASS  new=[] want=[]  old=miss  "DeepSeek R1 130 天" 空格，已知产品
+PASS  new=["R1"] want=["R1"]  old=hit  "R1 130 天" 单独出现，是内部编号
+PASS  new=["obs-7"] want=["obs-7"]  old=hit  "obs-7" 观察编号
+PASS  new=[] want=[]  old=hit (old wrong)  "Qwen-R1 发布" 连字符，首字母大写
+PASS  new=[] want=[]  old=hit (old wrong)  "Qwen R1 发布" 空格，在名单里
+PASS  new=[] want=[]  old=hit (old wrong)  "用 deepseek/R1 跑" 斜杠，小写但在名单里
+PASS  new=[] want=[]  old=hit (old wrong)  "deepseek-R1" 小写但在名单里
+PASS  new=[] want=[]  old=hit (old wrong)  "DeepSeek‑R1（不换行连字符）" 
+PASS  new=[] want=[]  old=hit (old wrong)  "Xeon E5-2690 服务器" 左边是已知产品
+PASS  new=[] want=[]  old=hit (old wrong)  "Xeon E5 服务器" 
+PASS  new=[] want=[]  old=hit (old wrong)  "Radeon R5 显卡" 
+PASS  new=[] want=[]  old=hit (old wrong)  "Ryzen R5 5600" 
+PASS  new=[] want=[]  old=hit (old wrong)  "Unitree R1 人形机器人" 
+PASS  new=[] want=[]  old=hit (old wrong)  "Rabbit R1" 
+PASS  new=[] want=[]  old=hit (old wrong)  "Zhipu-E3" 不在名单，连字符加首字母大写
+PASS  new=[] want=[]  old=miss  "R10 和 E50 不是编号" 多位数
+PASS  new=[] want=[]  old=miss  "TR1 和 4R1" 粘连
+PASS  new=[] want=[]  old=miss  "E5b" 粘连
+PASS  new=["R1"] want=["R1"]  old=hit  "see R1 for details" 普通英文词加空格
+PASS  new=["R2"] want=["R2"]  old=hit  "signal R2" 
+PASS  new=["E3"] want=["E3"]  old=hit  "candidate E3" 
+PASS  new=["R2"] want=["R2"]  old=hit  "Signal R2" 大写也不行
+PASS  new=["R3"] want=["R3"]  old=hit  "Acme R3 is new" 不在名单的词加空格，拿不准就拦
+PASS  new=["R2"] want=["R2"]  old=hit  "signal-R2" 连字符但是内部词
+PASS  new=["E1"] want=["E1"]  old=hit  "obs-E1" 
+PASS  new=["R3"] want=["R3"]  old=hit  "Level-R3" 大写的内部词
+PASS  new=["R2"] want=["R2"]  old=hit  "Signal-R2" 
+PASS  new=["R2"] want=["R2"]  old=hit  "foo-R2" 小写且不在名单
+PASS  new=["R1"] want=["R1"]  old=hit  "蒸馏版 R1-distill 的分数" 只有右侧连字符，左边没有产品名，拦下由人看
+PASS  new=["E5"] want=["E5"]  old=hit  "E5-2690 服务器" 同上
+PASS  new=["R3","E2"] want=["R3","E2"]  old=hit  "复测 R3，外部 E2" 
+PASS  new=["R3"] want=["R3"]  old=hit  "复测走到 R3。" 
+PASS  new=["R4","E1"] want=["R4","E1"]  old=hit  "（R4/E1）" 斜杠连接两个编号
+PASS  new=["R3"] want=["R3"]  old=hit  "R3 及以上或两家独立来源" 
+PASS  new=["R0","R2","E3"] want=["R0","R2","E3"]  old=hit  "R0–R2，或外部已 E3 以上" 范围
+PASS  new=["R3","R5"] want=["R3","R5"]  old=hit  "R3-R5" 范围用连字符
+PASS  new=["E0","E2"] want=["E0","E2"]  old=hit  "E0-E2" 
+PASS  new=["R3","E2"] want=["R3","E2"]  old=hit  "replication R3, outside E2" 
+PASS  new=["R2"] want=["R2"]  old=hit  "level R2" 
+PASS  new=["E4"] want=["E4"]  old=hit  "Level E4 以上" 
+PASS  new=["R1"] want=["R1"]  old=hit  "stage R1" 
+PASS  new=["R1","R3"] want=["R1","R3"]  old=hit  "从 R1 升到 R3" 
+PASS  new=["E2"] want=["E2"]  old=hit  "外部级别E2。" 紧跟中文
+PASS  new=["R5"] want=["R5"]  old=hit  "R5\n" 行尾
+PASS  new=["R2"] want=["R2"]  old=hit  "**R2**" 加粗
+PASS  new=["obs-27","obs-3"] want=["obs-27","obs-3"]  old=hit  "见 obs-27 和 obs-3" 
+PASS  new=[] want=[]  old=hit (old wrong)  "R1 是 DeepSeek-R1 的简称" 同页写了全名，简称放行
+PASS  new=["R3"] want=["R3"]  old=hit  "DeepSeek R1 的复测是 R3" 同句里型号放行、编号照拦
+PASS  new=[] want=[]  old=hit (old wrong)  "DeepSeek-R1 在 1 月发布。用 R1 跑的那组结果更好，R1 的那套做法后来被沿用。" 同页写过全名，后面的简称放行
+PASS  new=["R1"] want=["R1"]  old=hit  "用 R1 跑的那组结果更好" 同页没有全名，拦下
+PASS  new=["R1"] want=["R1"]  old=hit  "DeepSeek-R1 在 1 月发布。这条的复测走到 R1。" 同页有全名，但带我们自己的标记词，照拦
+PASS  new=["E2","R1","E2"] want=["E2","R1","E2"]  old=hit  "DeepSeek-R1 发布。外部级别 E2，复测 R1/E2。" 编号成对出现，照拦
+PASS  new=["R3"] want=["R3"]  old=hit  "DeepSeek-R1 发布。R3 的说法没有来源。" 全名是 R1，简称放行不延伸到 R3
+PASS  new=[] want=[]  old=hit (old wrong)  "Qwen-R1 和 Xeon E5。R1 更便宜，E5 是老平台。" 两个产品各自的简称
+
+55/55 pass; old regex page-level verdict wrong on 16
+PASS  message: rsi.html:2 内部编号「R3」 …第一行 复测走到 [R3] 之后… 如果这是产品型号：把全名写出来（如 DeepSeek-R1），或把品牌加进 internal-codes.js 顶部的 PRODUCTS。如果是工作笔记里的阶梯编号：改写成白话。
