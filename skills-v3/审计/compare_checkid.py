@@ -31,20 +31,23 @@ PORT = 18797  # checkid hard-codes this port and discards its server's stderr
 
 
 def port_free():
+    """True when nothing is LISTENING on the port. Tested by connecting, not by binding: after a checkid run the
+    port holds dozens of closed connections in TIME_WAIT for up to 30 s, which makes a plain bind fail although
+    nothing is listening and checkid's own server (which sets SO_REUSEADDR) can start fine."""
     import socket
-    s = socket.socket()
     try:
-        s.bind(("127.0.0.1", PORT)); return True
-    except OSError:
+        socket.create_connection(("127.0.0.1", PORT), timeout=0.5).close()
         return False
-    finally:
-        s.close()
+    except ConnectionRefusedError:
+        return True                              # refused = nobody listening
+    except OSError:
+        return False                             # timeout or anything unclear: treat as busy, do not run
 
 
 def run(script, key, tag):
     # If another checkid is running, this one's server cannot bind, fails silently, and the browser reads the
     # OTHER run's pages. The result looks normal and is wrong. So refuse to start rather than report it.
-    for _ in range(20):
+    for _ in range(80):                      # up to 40 s for a previous server to finish closing
         if port_free(): break
         import time; time.sleep(0.5)
     else:
