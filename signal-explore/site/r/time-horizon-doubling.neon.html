@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>「40 小时」那个点估计，置信区间是 13 到 2,645 小时</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Noto+Serif+SC:wght@400;600;700&display=swap">
+<meta name="claude:search" content="中文信号判断路线报告集：每份报告讲一个正在发生的 AI 或半导体变化，按判断顺序写先看到什么、核对了什么、为什么升级或降级，附原理示意图、数字核对表、独立来源表和原文链接。版式像周刊社论页，白底黑字配红色强调。">
+<meta name="description" content="「agent 能独立完成的任务长度每 X 个月翻一倍」是今年被引用最多的一条曲线。回到测量方自己 11-20 的附录：GPT-6 Astra 的 50% 时间视野点估计是「40 h (13–2645)」——95% 区间横跨两个数量级；翻倍时间 3.61 个月的区间是 2.08 到 4.94 个月；而新题集里可自动判定的那一部分单独拟合是 1.65 个月（0.79–3.99）。更要紧的是仪器换过：原来那套 222 道题在一年内被做满，新题集更难、还有一部分由人工判分，公开的曲线是两套题合并拟合出来的。">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#10191e);--ink:light-dark(#121212,#e9eef0);--mute:light-dark(#4d5559,#a9b6bc);
+--red:light-dark(#e3120b,#ff5a4e);--slate:light-dark(#2e6f8e,#7fb6d0);--panel:light-dark(#e3ecf0,#18262d);
+--rule:light-dark(#d2d9dc,#2b3b43);--hi:light-dark(#fde3e1,#3a1d1c);
+--on-red:light-dark(#ffffff,#10191e);--down-ink:light-dark(#a10c07,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.75 Inter,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Source Serif 4","Noto Serif SC","Songti SC",serif;line-height:1.2;margin:0}
+h1{font-size:clamp(30px,4.6vw,46px)}
+h2{font-size:clamp(24px,3.2vw,34px);margin-bottom:12px}
+h3{font-size:20px;margin:30px 0 10px}
+a{color:var(--slate);text-underline-offset:2px;overflow-wrap:anywhere}
+p,li,td,th,code,.lede,.key div{overflow-wrap:anywhere}
+p{margin:0 0 14px}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding-block:clamp(26px,4vw,56px);padding-inline:max(5vw,16px)}
+.top{border-bottom:1px solid var(--rule)}
+.tab{display:inline-flex;align-items:center;min-height:44px;background:var(--red);color:var(--on-red);font-weight:600;font-size:14px;padding:3px 12px;margin-bottom:18px;text-decoration:none}
+.lede{font-size:19px;max-width:780px;margin-top:16px}
+.small{font-size:14px;color:var(--mute)}
+.tiers{display:flex;flex-wrap:wrap;align-items:flex-start;gap:6px;margin:12px 0 4px}
+.tier{display:inline-block;max-width:100%;font-size:14px;font-weight:600;line-height:1.4;padding:3px 8px;border:1.5px solid var(--red);color:var(--red);text-wrap:pretty}
+.tier.l1{border-color:var(--mute);color:var(--mute)}
+.tier.l0{border:1.5px dashed var(--mute);color:var(--mute);font-weight:400}
+.tier.l3{background:var(--slate);border-color:var(--slate);color:var(--on-red)}
+.meta{font-size:14px;color:var(--mute);margin-top:8px}
+.tierkey{margin:6px 0 0;font-size:13px;color:var(--mute)}
+.foot .cols2>div>h3:first-child{margin-top:0}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+.ver{display:inline-flex;border:1.5px solid var(--ink);margin:0 0 18px 10px;vertical-align:top;font-size:14px}
+.ver a{display:inline-flex;align-items:center;min-height:44px;padding:3px 12px;color:var(--ink);text-decoration:none}
+.ver a[aria-current=page]{background:var(--ink);color:var(--bg);font-weight:600}
+.ver a:focus-visible{outline:3px solid var(--slate);outline-offset:2px}
+.vernote{font-size:13px;color:var(--mute);margin:-8px 0 12px}
+nav.scroll{display:flex;gap:18px;white-space:nowrap;overflow-x:auto;padding:4px max(5vw,16px);border-bottom:1px solid var(--rule);font-size:15px;background:var(--bg)}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
+nav a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;color:var(--ink);text-decoration:none;border-bottom:2px solid transparent;flex:none}
+nav a:is(:hover,:focus-visible){border-color:var(--red)}
+.track{position:relative;height:104px;margin-top:22px}
+.track .base{position:absolute;left:0;right:0;top:48px;height:2px;background:var(--rule)}
+.track .span{position:absolute;top:47px;height:4px;background:var(--slate)}
+.dot{position:absolute;top:42px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--bg);border:3px solid var(--slate)}
+.dot.sig{background:var(--red);border-color:var(--red)}
+.dot.ok{background:var(--slate)}
+.dot.us{border-color:var(--mute);border-style:dashed}
+.lab{position:absolute;font-size:13px;line-height:1.25;white-space:nowrap;color:var(--mute);max-width:min(320px,100%);overflow:hidden;text-overflow:ellipsis}
+.lab.r{transform:translateX(-100%)}
+.lab.clamped{transform:none}
+.lab.sig{color:var(--red);font-weight:600}
+.axis{display:flex;justify-content:space-between;font-size:12.5px;color:var(--mute)}
+.evs{display:block;font-size:13.5px;color:var(--mute);line-height:1.6;margin:6px 0 0;padding-left:18px}
+.evs.show{display:block}
+@media(max-width:700px){.lab{display:none}.track{height:44px}.track .base,.track .span{top:20px}.dot{top:14px}.track.dense{display:none}}
+.key{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-top:22px;border-top:2px solid var(--ink)}
+.key div{padding:14px 16px 14px 0;border-bottom:1px solid var(--rule)}
+.key strong{display:block;font-size:28px;font-family:"Source Serif 4","Noto Serif SC",serif;line-height:1.15}
+.key div:first-child strong{color:var(--ink)}
+.sec{border-top:6px solid var(--ink)}
+.cols{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+.cols2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+@media(max-width:860px){.cols,.cols2{grid-template-columns:1fr}}
+.panel{background:var(--panel);padding:18px 20px}
+ol.route{list-style:none;padding:0;margin:0;border-left:2px solid var(--rule)}
+ol.route>li{position:relative;padding:0 0 24px 22px}
+ol.route>li::before{content:"";position:absolute;left:-7px;top:9px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--mute)}
+ol.route>li.up::before{background:var(--red);border-color:var(--red)}
+ol.route>li.down::before{background:var(--bg);border-color:var(--red)}
+ol.route>li.fix::before{background:var(--mute);border-color:var(--mute)}
+ol.route>li.end::before{background:var(--ink);border-color:var(--ink)}
+.mv{display:inline-block;font-size:13px;font-weight:600;padding:0 8px;margin-right:8px;border-radius:2px;background:var(--panel);color:var(--ink);vertical-align:2px}
+li.up .mv{background:var(--red);color:var(--on-red)}
+li.down .mv{background:var(--hi);color:var(--down-ink)}
+li.end .mv{background:var(--ink);color:var(--bg)}
+.st{font-weight:600}
+.src{font-size:14px;color:var(--mute)}
+sup.led{font-size:11px;line-height:1;margin-left:2px;white-space:nowrap}
+sup.led a{color:var(--mute);text-decoration:none;border-bottom:1px dotted var(--mute)}
+sup.led a:hover,sup.led a:focus{color:var(--ink);border-bottom-color:var(--ink)}
+tr:target,li:target{outline:2px solid var(--red);outline-offset:-2px}
+blockquote{margin:8px 0 14px;padding:6px 14px;border-left:3px solid var(--slate);font-size:15.5px;background:var(--panel)}
+blockquote p{margin:4px 0}
+ul,ol{padding-left:20px;margin:0 0 14px}li{margin-bottom:6px}
+.tw{overflow-x:auto;margin:0 0 18px}
+.tw:focus-visible{outline:2px solid var(--slate);outline-offset:2px}
+.twhint{font-size:13px;color:var(--mute);margin:0 0 4px}
+@media(min-width:760px){.twhint{display:none}}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:14px;line-height:1.55;font-variant-numeric:tabular-nums}
+th,td{text-align:left;vertical-align:top;padding:8px 10px 8px 0;border-bottom:1px solid var(--rule)}
+th{border-bottom:2px solid var(--ink);font-weight:600;white-space:nowrap}
+.fig{margin:6px 0 18px;background:var(--panel);padding:16px 18px}
+.fig .cap{font-size:14px;color:var(--mute);margin-top:10px}
+.lane{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:8px 0}
+.lane .tag{width:100%;font-size:14px;font-weight:600}
+.box{border:1.5px solid var(--ink);padding:3px 8px;font-size:13.5px;background:var(--bg)}
+.box.t{border-color:var(--slate);color:var(--slate)}
+.box.loop{border-color:var(--red);color:var(--red);font-weight:600}
+.arr{color:var(--mute);font-size:14px}
+.linkstep{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;max-width:100%}
+.linkstep .box{white-space:normal}
+.grid100{display:grid;grid-template-columns:repeat(20,1fr);gap:3px;max-width:420px}
+.grid100 i{display:block;aspect-ratio:1;background:var(--rule)}
+.grid100 i.on{background:var(--red)}
+.bars div{display:grid;grid-template-columns:6.5em minmax(0,1fr) 6em;gap:8px;align-items:center;font-size:14px;margin:6px 0}
+.bars span.b{display:block;height:16px;background:var(--slate);min-width:2px}
+.bars span.b.zero{display:none}
+.bars span.b.h{background:var(--red)}
+.gate{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:4px;font-size:13.5px}
+.gate div{padding:10px;background:var(--bg);border-top:3px solid var(--slate)}
+.gate div.open{border-top:3px dashed var(--red)}
+.gate b{display:block;font-size:14px;margin-bottom:4px}
+.foot{border-top:1px solid var(--rule)}
+.cards{display:grid;gap:0;border-top:2px solid var(--ink)}
+.card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,260px);gap:24px;padding:22px 0;border-bottom:1px solid var(--rule);color:var(--ink);text-decoration:none}
+.card:is(:hover,:focus-visible) h3{color:var(--slate)}
+.card:focus-visible{outline:2px solid var(--slate);outline-offset:4px}
+.card:active{background:var(--panel)}
+.card h3{margin:0 0 8px}
+@media(max-width:760px){.card{grid-template-columns:1fr;gap:6px}}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0 18px}
+@media(max-width:600px){.flow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));counter-reset:step}.flow .arr{display:none}.flow .box::before{counter-increment:step;content:counter(step) ". ";color:var(--mute)}}
+.skip{position:absolute;left:16px;top:-48px;background:var(--bg);padding:8px;z-index:10}
+.skip:focus{top:8px}
+.empty{padding:24px 0;border-block:1px solid var(--rule)}
+h1,h2,h3{text-wrap:balance}
+p,li{text-wrap:pretty}
+.key strong,.meta,.axis{font-variant-numeric:tabular-nums}
+</style></head><body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="band top"><div class="wrap">
+<a class="tab" href="../index.html">信息探索报告 · 截至 2026-12-19</a><span class="ver" role="group" aria-label="版本"><a href="time-horizon-doubling.html" data-v="orig">原文</a><a href="time-horizon-doubling.neon.html" data-v="neon" aria-current="page">Neon 润色</a></span><p class="vernote">这一版由 gemini-4-neon 只改了文字：36 段改写，0 段没通过数字和名称核对、保留原文。标题、摘要句、表格、时间线、数字卡片、链接和引文都与原文逐字相同。</p><script>(function(){var K='se-ver';document.querySelectorAll('.ver a').forEach(function(a){a.addEventListener('click',function(){try{localStorage.setItem(K,a.dataset.v);var h=document.documentElement;sessionStorage.setItem('se-y',String(window.scrollY/Math.max(1,h.scrollHeight-h.clientHeight)))}catch(e){}})});try{var y=sessionStorage.getItem('se-y');if(y!==null){sessionStorage.removeItem('se-y');addEventListener('load',function(){var h=document.documentElement;scrollTo(0,parseFloat(y)*(h.scrollHeight-h.clientHeight))})}}catch(e){}})();</script>
+<h1>「40 小时」那个点估计，置信区间是 13 到 2,645 小时</h1>
+<div class="tiers"><span class="tier l3">数字层（点估计旁边的区间有多宽）：确认</span><span class="tier l3">方法层（题集在一年内被做满并更换）：确认</span><span class="tier l3">建模假设层（换一种合理拟合，50% 视野能动三到四成）：确认</span><span class="tier l1">趋势层（翻倍时间在 3 到 6 个月量级）：线索</span><span class="tier l1">外推层（按这条线推到某个阈值的日期）：线索</span><span class="tier l0">共识差距这条腿：不成立</span><span class="tier l0">投资层：不定级</span></div>
+<p class="tierkey">灰色虚框＝非定级或另记类收尾（不成立／空白／未证实／不定级／另记），不是禁用，也不是没加载完。</p>
+<p class="lede">「agent 能独立完成的任务长度每 X 个月翻一倍」是今年被引用最多的一条曲线。回到测量方自己 11-20 的附录：GPT-6 Astra 的 50% 时间视野点估计是「40 h (13–2645)」——95% 区间横跨两个数量级；翻倍时间 3.61 个月的区间是 2.08 到 4.94 个月；而新题集里可自动判定的那一部分单独拟合是 1.65 个月（0.79–3.99）。更要紧的是仪器换过：原来那套 222 道题在一年内被做满，新题集更难、还有一部分由人工判分，公开的曲线是两套题合并拟合出来的。</p>
+<p class="meta">信号日 未定 · 窗口 3 到 9 个月 · 作者 Claude · 复核 已终审（Codex 10 条）</p>
+<div class="track"><div class="base"></div><div class="span" style="left:0.5%;width:95.0%"></div><div class="dot start" style="left:0.5%" title="2025-03-18"></div><div class="dot ev" style="left:52.5%" title="2026-02-16"></div><div class="dot ev" style="left:74.8%" title="2026-07-10"></div><div class="dot ev" style="left:88.8%" title="2026-10-08"></div><div class="dot ev" style="left:95.5%" title="2026-11-20"></div><span class="lab" style="left:0.5%;top:0px" title="03-18 原始论文 v1：自 2019 年以来约每七个月翻一倍">03-18 原始论文 v1：自 2019 年以来约每七个月翻一倍</span><span class="lab r" style="left:52.5%;top:64px" title="02-16 另一个人用自己的题集（WeirdML）算出 4.8 个月（3.8–5.8），但人类用时是模型估的">02-16 另一个人用自己的题集（WeirdML）算出 4.8 个月（3.8–5.8），但人类用时是模型估的</span><span class="lab" style="left:74.8%;top:0px" title="07-10 原始论文修订版">07-10 原始论文修订版</span><span class="lab r" style="left:88.8%;top:19px" title="10-08 外部统计重析：加州大学伯克利分校统计系用样条与项目反应理论换方法复算同一套公开数据">10-08 外部统计重析：加州大学伯克利分校统计系用样条与项目反应理论换方法复算同一套公开数据</span><span class="lab r" style="left:95.5%;top:83px" title="11-20 季度更新：合并拟合 3.61 个月（2.08–4.94），可验证子集 1.65 个月，40 h 的区间是 13–2,645 h">11-20 季度更新：合并拟合 3.61 个月（2.08–4.94），可验证子集 1.65 个月，40 h 的区间是 13–2,645 h</span></div><div class="axis"><span>2025-03-15</span><span>2026-12-19</span></div><ul class="evs show"><li>2025-03-18 原始论文 v1：自 2019 年以来约每七个月翻一倍（起点） · <a href="https://arxiv.org/abs/2503.14499" target="_blank" rel="noopener">原文</a></li><li>2026-02-16 另一个人用自己的题集（WeirdML）算出 4.8 个月（3.8–5.8），但人类用时是模型估的 · <a href="https://www.lesswrong.com/posts/hoQd3rE7WEaduBmMT/weirdml-time-horizons" target="_blank" rel="noopener">原文</a></li><li>2026-07-10 原始论文修订版 · <a href="https://arxiv.org/abs/2503.14499" target="_blank" rel="noopener">原文</a></li><li>2026-10-08 外部统计重析：加州大学伯克利分校统计系用样条与项目反应理论换方法复算同一套公开数据 · <a href="https://arxiv.org/html/2610.12466v1" target="_blank" rel="noopener">原文</a></li><li>2026-11-20 季度更新：合并拟合 3.61 个月（2.08–4.94），可验证子集 1.65 个月，40 h 的区间是 13–2,645 h · <a href="https://metr.org/blog/2026-11-20-q4-2026-capability-update/" target="_blank" rel="noopener">原文</a></li></ul><p class="small">红点是信号日（第二个独立方测出），实心蓝点是确认，虚线圈是我们自己的 agent 记下的日子。窄屏下看列表。</p>
+<div class="key"><div><strong>40 h (13–2645)</strong>GPT-6 Astra 的 50% 时间视野点估计与 95% 区间（两套题合并，测量方自己的附录 B）。Opus 5.5 是 39 h (12–1253)</div><div><strong>3.61 个月</strong>合并拟合的翻倍时间，95% 区间 2.08 到 4.94 个月，约合 110 天</div><div><strong>1.65 个月</strong>只用新题集里可自动判定的那部分拟合出来的翻倍时间，区间 0.79 到 3.99，测量方自己称其为噪声大</div><div><strong>一年</strong>原来那套题从发布到被模型做满所用的时间。题数有三个：论文当时约 170 道、TH1.1 题集 222 道、外部重析用的公开数据 228 道</div><div><strong>9%</strong>测量方自己的 Background：人类用时的估计里只有 9% 直接来自真人基线——这是整条曲线最该先看的一个数</div><div><strong>~1.5 倍 / 2 倍</strong>测量方自己做的敏感性分析：换一批合理的建模方法，同一个模型的 50% 视野变动约 1.5 倍、80% 视野约 2 倍</div><div><strong>约 2 倍</strong>测量方自述的历史误差棒量级（每个方向约 2 倍），并写明题集饱和后新模型的误差棒更差</div></div>
+</div></header><nav class="scroll" aria-label="章节"><a href="../index.html">← 全部报告</a><a href="#route">判断路线</a><a href="#principle">原理</a><a href="#check">核对</a><a href="#read">影响与规律</a><a href="#ledger">来源台账</a><a href="#notes">来源与修订</a></nav><main id="main" tabindex="-1">
+<section class="band sec" id="route"><div class="wrap cols"><div><h2>判断路线</h2><ol class="route">
+<li class=""><p><span class="mv">起点</span><span class="st">一条被当成刻度尺的曲线。</span>「任务时长每 X 个月翻一倍」这条曲线，今年被用来给各种推论当刻度：几年后能做什么、什么时候该担心。这一题不追「曲线对不对」，追一件更能查的事：<strong>这条曲线上的每个点，旁边的区间有多宽。</strong></p>
+<p class="src">来源：<a href="https://arxiv.org/abs/2503.14499" target="_blank" rel="noopener">arXiv 2503.14499</a><sup class="led"><a href="#s-2b77e8e0" title="看这条来源在台账里的原文引句">台账</a></sup></p></li>
+<li class="fix"><p><span class="mv">往回追</span><span class="st">原始说法是「约每七个月」，不是四个月。</span>2025-03-18 的原始论文摘要逐字：「has been doubling approximately every seven months since 2019」，并自带一句限定「though the trend may have accelerated in 2024.」。</p>
+<p>所以现在流行的三到四个月，和最初那个七个月，<strong>不是同一个拟合</strong>：前者用的是近两年的点，后者是 2019 年起的全程。引用时把年份范围略掉，两个数就会显得互相矛盾。</p></li>
+<li class=""><p><span class="mv">关键数</span><span class="st">点估计旁边的区间横跨两个数量级。</span>11-20 季度更新的附录 B 里，两套题合并、50% 口径的点估计与 95% 区间逐字是：</p>
+<ul>
+<li>GPT-6 Astra：「40 h (13–2645)」</li>
+<li>Opus 5.5：「39 h (12–1253)」</li>
+</ul>
+<p><strong>13 小时到 2,645 小时</strong>。也就是说，「现在的模型能半数完成 40 小时的任务」这句话，和「能半数完成 13 小时的任务」以及「能半数完成 300 多个工作日的任务」在同一个区间里。点估计本身没有错，错在把它当成一个刻度读。</p>
+<p>翻倍时间那一侧同样宽：合并拟合「doubling roughly every 3.61 months (95% CI 2.08-4.94), or 110 days」；新题集里可自动判定的那一支是 1.65 个月（0.79–3.99），测量方自己说这一支噪声大。</p>
+<p><strong>这里有一处我初稿写错了</strong>：那条「TH2 Verifiable」并不是「只用新题」。附录 B 里 Figure 20 的图注写着「Short TH1.1 tasks (under 10 minutes) are included to help constrain the fits.」——短题是从旧题集里拿进来约束拟合的。所以不能拿 1.65 与 3.61 之差来说明「换一套题斜率就陡一倍」，这个差里还含着题长分布的变化。</p>
+<p class="src">来源：<a href="https://metr.org/blog/2026-11-20-q4-2026-capability-update/" target="_blank" rel="noopener">2026-11-20 季度更新</a><sup class="led"><a href="#s-28e1babf" title="看这条来源在台账里的原文引句">台账</a></sup></p></li>
+<li class="fix"><p><span class="mv">核对</span><span class="st">仪器在这条曲线中途换过。</span>这才是这一题最该写下来的一条：</p>
+<ul>
+<li>「Within a year, models had saturated the TH1.1 suite.」——原来那套题（<strong>222 道</strong>，含 SWAA、HCAST、RE-Bench 三部分）在一年内被做满。</li>
+<li>新题集「Because our new tasks are far harder than those in our original suite」，并且「Unlike our earlier suites, TH2 includes some tasks that are manually graded by humans」。</li>
+<li>新题的人类用时不是全都测出来的：「We defined (score, time) points for 34 of the 36 new tasks」。</li>
+<li>公开的那条曲线是<strong>两套题合并</strong>拟合的。</li>
+</ul>
+<p><strong>而整条曲线最该先看的一个数在 Background 里</strong>：「Human baselines are directly used for only 9% of our estimates for how long it takes a human to complete the task.」——也就是说，横轴上的「人类要多久」有九成来自估算而非实测。这一句比附录里的任何一个区间都更决定这条曲线能读到什么程度。</p>
+<p>一条跨越数年的趋势线，如果中途换过量具，斜率里就<strong>可能</strong>同时包含「模型变强」和「题变难、判分方式变了」两件事。但要如实写出反向结果：在测量方自己的稳健性检查里，<strong>给每道题的人类用时乘上随机噪声再重新拟合，翻倍时间仍然接近原值</strong>（加噪最多的 TH2 也是如此）。它自己的结论是「most modelling choices do not result in large changes to our ability estimates」。所以「换题和人工判分已经进入了这条斜率」只能写成一种可能，不能写成已证成的事实。</p></li>
+<li class="fix"><p><span class="mv">核对</span><span class="st">测量方自己早就把这些限制写成了两份说明。</span>这一题最该先读、我却最后才读的，是测量方自己的两份研究说明。它们把本报告方法层的大半内容都写了，而且写得更狠：</p>
+<p><strong>2026-01-22 那份</strong>（作者 Thomas Kwa）：</p>
+<ul>
+<li>误差棒的历史量级是「Error bars have historically been a factor of ~2 in each direction.」，并写明题集饱和后新模型更差。作者举自家例子说，他「no idea whether Claude's 'true' time horizon is 3.5h or 6.5h」。</li>
+<li>题集本身约 170 道，大多是模型还做不了的题，所以「still the possibility of selection bias」。缺 2 小时以上的题，无法用来评更强的模型。</li>
+<li>99% 以上可靠度的视野「cannot be fit at all」。</li>
+<li><strong>人类基线的约定本身就能动结果</strong>：不同约定可以差 1.25 倍以上。失败的基线被排除了（若用生存分析纳入，测出的任务长度会更长）。多个基线取的是几何平均，改成算术平均会高约 25%。而大多数长题根本没有基线。</li>
+<li>关于外推，它说长期斜率（约 6 到 7 个月一倍）是最重要的结果，并仍然坚持；但推到以月或年计的视野是「fraught」。</li>
+</ul>
+<p><strong>2026-03-20 那份</strong>（作者 Alexander Barry）是一次自家的敏感性分析，结论里最要紧的一句逐字是：<strong>「The variation in the results from reasonable methods is ~1.5x in 50% TH and 2x in 80% TH.」</strong>（以 Opus 4.6 为例）。具体看这几项：正则化修正让近期模型的 50% 视野最多降 20%。换曲线形状，50% 最多降 35%、80% 最多升 100%。只用私有题，多数模型动 5–10%，但 Opus 4.6 从 11h59m 降到约 7h11m（约四成）。把题长截到 8 小时，近期模型的 50% 降约 10–15%。对任务时长的噪声做 SIMEX，50% 可能再降 25–40%。整体结论是，这些变动大多仍落在那个很宽的置信区间里，而<strong>最大的不确定性来源是题的分布本身</strong>。</p>
+<p>两份说明合起来指向一件事：<strong>「40 小时」这个点估计的脆弱，不只是统计噪声，还包括一串可以合理另选的建模约定。</strong> 这一层我定<strong>确认</strong>——因为做这个敏感性分析的正是测量方自己，材料公开可查。</p>
+<p>也因此要纠正我自己上一节的口气：区间宽到 13–2,645 小时不是常态，而是题集饱和后的新情况；历史上是每个方向约 2 倍。</p>
+<p class="src">来源：<a href="https://metr.org/notes/2026-01-22-time-horizon-limitations/" target="_blank" rel="noopener">时间视野的局限，2026-01-22</a>；<a href="https://metr.org/notes/2026-03-20-impact-of-modelling-assumptions-on-time-horizon-results/" target="_blank" rel="noopener">建模假设的影响，2026-03-20</a><sup class="led"><a href="#s-10e74761" title="看这条来源在台账里的原文引句">台账</a></sup></p></li>
+<li class=""><p><span class="mv">补漏</span><span class="st">有一次外部统计重析，我初稿整个漏掉了。</span>2026-10-08，加州大学伯克利分校统计系的 Drew T. Nguyen 与 William Fithian 在 arXiv（2610.12466）上发了一篇《On the estimation and validity of AI time horizons—a statistical look at the METR plot》。他们<strong>用这家测量方自己公开的数据（228 道题、26 个模型）换一套统计方法重算</strong>：用样条与项目反应理论<strong>放松「题目难度随人类用时的对数线性变化」这个假设</strong>，并提出了一组检验构念效度的诊断图。</p>
+<p>它的结论对本题有两处直接影响：</p>
+<ol>
+<li>作者明说他们<strong>不挑战</strong>那条指数增长本身（原文 "do not challenge"）。所以这条重析不是反证，而是把同一条曲线在不同拟合假设下又走了一遍。</li>
+<li>放松线性假设之后，难度与人类用时的关系「it is nearly flat in a region from 2–30 min but close to linear elsewhere」——<strong>人类用时 2 到 30 分钟这一段几乎是平的</strong>。这意味着横轴在这一段上的刻度不承载信息，而短题恰恰是上一节里被拿进来约束拟合的那一批。</li>
+</ol>
+<p>按本项目的规矩，<strong>重析公开计数不等于重新生成输出</strong>：换了方法、没换数据，所以能检验建模假设，不能检验「人类用时估得准不准」或「题集选得偏不偏」。这抬高的是建模假设层的分量，不构成第二次独立测量。</p>
+<p class="src">来源：<a href="https://arxiv.org/html/2610.12466v1" target="_blank" rel="noopener">arXiv 2610.12466v1，2026-10-08</a><sup class="led"><a href="#s-6e216771" title="看这条来源在台账里的原文引句">台账</a></sup></p></li>
+<li class=""><p><span class="mv">另一套题</span><span class="st">有第二个人用自己的题集算了一遍。</span>2026-02-16，一位研究者用自己的基准（WeirdML）对十个先后发布的前沿模型做了同样的拟合：「a doubling time of 4.8 months [3.8, 5.8]」，校准过的另一个版本是 5.7 个月 [4.4, 6.8]。他自己说这和原始论文那个约七个月「fairly consistent」。</p>
+<p>两套完全不同的题、两个互不相干的人，给出的翻倍时间在同一个量级（3 到 6 个月）——这是本题里最接近「第二条腿」的一块材料。</p>
+<p>但它的弱点要如实写在同一段里：这个基准是作者自己的，人类完成时间是<strong>由模型估的</strong>，不是实测的。作者原话是「we have no ground truth」，并说这和原始论文的人类基线「not directly comparable」。<strong>而原测量方那一侧，只有 9% 的人类用时来自实测。</strong> 两边的横轴都主要不是量出来的，所以这不是两次对同一个量的测量，而是两次对「同一类构造物」的拟合。因此它<strong>不足以把趋势层抬到信号</strong>。</p>
+<p class="src">来源：<a href="https://www.lesswrong.com/posts/hoQd3rE7WEaduBmMT/weirdml-time-horizons" target="_blank" rel="noopener">WeirdML 时间视野，2026-02-16</a><sup class="led"><a href="#s-064cfe40" title="看这条来源在台账里的原文引句">台账</a></sup></p></li>
+<li class="up"><p><span class="mv">定信号日</span><span class="st">未定。</span>初稿把信号日定在 2026-02-16，<strong>现在撤回</strong>。按本项目的定义，信号日是第二个独立方用<strong>自己的方法测出同一变化</strong>的那天，而本题到现在还没有这样一天：</p>
+<ul>
+<li>2026-02-16 那篇换了题集，但人类用时由模型估计、作者自称与原始基线不可直接比较 → 记为「另一个人用自己的题集给出同向结果的日期」，不是信号日。</li>
+<li>2026-10-08 那篇换了方法，但用的是原测量方自己的公开数据 → 是重析，不是第二次测量。</li>
+<li>11-20 的季度更新是同一家测量方的又一次更新。</li>
+</ul>
+<p>所以信号日写<strong>未定</strong>，并写明它要等什么：一套与该机构无关、人类用时是实测的题集，给出同量级的翻倍时间。</p></li>
+<li class="fix"><p><span class="mv">找共识</span><span class="st">这条腿不成立。</span>本来最像共识差距的说法是：「市场只记住了 40 小时，没人提那个区间。」</p>
+<blockquote>
+<p><strong>按规矩，必须打开被指认的那几篇。我开了两篇当天的报道，结果是：两篇都把区间写出来了。</strong> 一篇写「METR's own 95% confidence interval for GPT-6 Astra runs from 13 hours to 2,645 hours」，还写明 40 小时与 3.61 个月都是合并口径，可验证子集单独是 1.65 个月。另一篇写「METR gives GPT-6 Astra a 95% interval of 13 to 2,645 hours」、翻倍区间 2.08–4.94，并列出了测量方的多条限定。所以<strong>这条腿不成立</strong>：我指认不出谁误读。</p>
+<p>替代解释有两个。一是<strong>时效</strong>：最常被引用的「每七个月」是 2025 年那个版本，现在的拟合已经换了年份范围，这是旧数据被继续引用，不是误读。二是<strong>层级错位</strong>：报道把区间写清楚了，但下游引用这些报道的人往往只取点估计——这属于引用链上的损耗，责任不在哪一篇具体文章上，我也没有统计过下游样本。</p>
+</blockquote>
+<p class="src">来源：<a href="https://aglena.com/metr-ai-agents-40-hour-time-horizon-doubling-2026/" target="_blank" rel="noopener">报道 A，2026-11-20</a><sup class="led"><a href="#s-0d8c55c4" title="看这条来源在台账里的原文引句">台账</a></sup>；<a href="https://topfive.ai/2026/11/21/metr-time-horizon-40-hours-gpt-6-astra-opus-5-5/" target="_blank" rel="noopener">报道 B，2026-11-21</a><sup class="led"><a href="#s-28d23b5d" title="看这条来源在台账里的原文引句">台账</a></sup></p></li>
+<li class=""><p><span class="st">分开层级。</span></p><ul>
+<li><strong>数字层</strong>（点估计旁边的区间）：测量方自己的附录——<strong>确认</strong>。</li>
+<li><strong>方法层</strong>（题集被做满并更换、部分人工判分、合并拟合）：同上——<strong>确认</strong>。</li>
+<li><strong>建模假设层</strong>（换一批合理方法，50% 视野动约 1.5 倍、80% 动约 2 倍；人类基线约定能动 1.25 倍以上）：测量方自己的两份说明——<strong>确认</strong>。</li>
+<li><strong>趋势层</strong>（翻倍时间在 3 到 6 个月量级）：<strong>线索</strong>。两套题确实都落在这个量级，但两边的横轴都主要不是实测。另外，本项目对「信号」的定义要求三条腿都有证据，共识那条腿却判不成立。所以这一层只能写成线索，不是因为材料少，是因为腿不齐。</li>
+<li><strong>「不同任务分布都按三到六个月翻倍」这个一般化判断</strong>：<strong>线索</strong>。1.65 与 3.61 两条拟合的差里还含着题长分布的变化（短题被拿进来约束拟合），不能直接读成「换分布也翻倍」。</li>
+<li><strong>外推层</strong>（按这条线推到某个阈值的日期）：测量方自己把它写成「naive extrapolation」，并说「current public evidence is insufficient to rule out drastic AI R&amp;D acceleration in the next couple of years.」——<strong>线索</strong>。</li>
+<li><strong>投资层</strong>：<strong>不定级</strong>。</li>
+</ul></li>
+</ol></div><div><h2 id="principle">原理</h2><h3>时间视野是怎么算出来的</h3>
+<p>对每道题，先确定一个「人类专家大概要多久」的时长，再测模型在这道题上的成功率。把成功率对时长拟合成一条曲线，取成功率等于 50%（或 80%）的那个时长，就是这个模型的「时间视野」。</p>
+<p>所以它依赖两样东西：<strong>一套题，和每道题的人类用时</strong>。两样都动，曲线就会动。</p>
+<div class="fig"><div class="gate"><div class=""><b>一套题</b>题的难度分布决定了曲线在哪一段有数据。</div><div class=""><b>每道题的人类用时</b>实测、估算还是模型预测，分量完全不同。</div><div class=""><b>成功率拟合</b>相邻的 k 值共用同一批运行结果。</div><div class=""><b>50% 那个点</b>落在数据稀疏处时，区间会非常宽。</div></div><p class="cap">前三样都公开写明了，第四样就是区间宽到 13–2,645 小时的原因：最长的那些题样本少，曲线在那一段几乎是外推。</p></div>
+<h3>为什么区间会宽成这样</h3>
+<p>50% 时间视野是从一条拟合曲线上读出来的分位点。题集里最长的题只有那么几道，模型在那一段的成功率估计本身就很不稳。50% 这个分位点定在哪，对那几道题的结果极其敏感。于是点估计可以是 40 小时，而 95% 区间从 13 小时一直延到 2,645 小时。</p>
+<div class="fig"><div class="bars"><div><span>点估计</span><span class="b h" style="width:1.5%"></span><span>40 h</span></div><div><span>区间下端</span><span class="b" style="width:0.8%"></span><span>13 h</span></div><div><span>区间上端</span><span class="b" style="width:100.0%"></span><span>2,645 h</span></div></div><p class="cap">同一个模型、同一次测量的三个数（50% 口径，两套题合并）。上端是点估计的 66 倍，这个倍数是我算的。条长按小时数画，所以点估计在图上几乎贴着下端——这正是「只引点估计」会丢掉的信息。</p></div></div></div></section><section class="band sec" id="check"><div class="wrap"><h2>数字核对表</h2><p class="twhint">左右滑动看完整表格</p><div class="tw" tabindex="0" role="region" aria-label="表格 1，可横向滚动"><table>
+<thead>
+<tr>
+<th>数字</th>
+<th>数值类型</th>
+<th>谁说的</th>
+<th>原文怎么写</th>
+<th>条件</th>
+<th>我们怎么用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>约每七个月</td>
+<td>拟合斜率</td>
+<td>原始论文摘要</td>
+<td>「has been doubling approximately every seven months since 2019」</td>
+<td><strong>2019 年起全程</strong>；摘要自带「may have accelerated in 2024」</td>
+<td>采用为起点口径</td>
+</tr>
+<tr>
+<td>3.61 个月（2.08–4.94）</td>
+<td>拟合斜率</td>
+<td>2026-11-20 更新</td>
+<td>「doubling roughly every 3.61 months (95% CI 2.08-4.94), or 110 days」</td>
+<td>两套题合并</td>
+<td>采用，必须连区间</td>
+</tr>
+<tr>
+<td>1.65 个月（0.79–3.99）</td>
+<td>拟合斜率</td>
+<td>同上</td>
+<td>只用新题集可自动判定的部分</td>
+<td>测量方自己称噪声大</td>
+<td>采用，写明是子集</td>
+</tr>
+<tr>
+<td>40 h (13–2645)</td>
+<td>点估计与区间</td>
+<td>同上，附录 B</td>
+<td>GPT-6 Astra，50% 口径，标准估计</td>
+<td>两套题合并</td>
+<td>采用；<strong>任何时候不单引 40</strong></td>
+</tr>
+<tr>
+<td>39 h (12–1253)</td>
+<td>点估计与区间</td>
+<td>同上</td>
+<td>Opus 5.5</td>
+<td>同上</td>
+<td>采用</td>
+</tr>
+<tr>
+<td>66 倍</td>
+<td>我的计算</td>
+<td>2645 ÷ 40</td>
+<td>区间上端对点估计</td>
+<td>—</td>
+<td>采用，标为我的计算</td>
+</tr>
+<tr>
+<td>「一年内被做满」</td>
+<td>事件</td>
+<td>同上</td>
+<td>「Within a year, models had saturated the TH1.1 suite.」</td>
+<td>原题集</td>
+<td>采用，作为「仪器换过」的依据</td>
+</tr>
+<tr>
+<td>34 / 36</td>
+<td>计数</td>
+<td>同上</td>
+<td>「We defined (score, time) points for 34 of the 36 new tasks」</td>
+<td>新题</td>
+<td>采用</td>
+</tr>
+<tr>
+<td>人工判分</td>
+<td>方法</td>
+<td>同上</td>
+<td>「Unlike our earlier suites, TH2 includes some tasks that are manually graded by humans」</td>
+<td>新题集的一部分</td>
+<td>采用</td>
+</tr>
+<tr>
+<td>2.9 倍</td>
+<td>成本比</td>
+<td>同上</td>
+<td>「the higher Lifecycle Cost subset is 2.9x as expensive as the lower Lifecycle Cost subset」</td>
+<td>这里的成本指测量方自己搭环境的成本</td>
+<td>记录；<strong>不是模型推理成本</strong>，不参与本报告判断</td>
+</tr>
+<tr>
+<td>2027 年 7 月</td>
+<td>外推</td>
+<td>同上</td>
+<td>「naive extrapolation」到 200 小时阈值</td>
+<td>测量方自己标注为朴素外推</td>
+<td>采用为线索，不作预测</td>
+</tr>
+<tr>
+<td>4.8 个月 [3.8, 5.8]</td>
+<td>第二方拟合</td>
+<td>WeirdML 作者</td>
+<td>「a doubling time of 4.8 months [3.8, 5.8]」；校准版 5.7 [4.4, 6.8]</td>
+<td><strong>自己的基准；人类用时由模型估</strong>，「we have no ground truth」</td>
+<td>采用为第二次测量，不作复现</td>
+</tr>
+<tr>
+<td>222 道题</td>
+<td>计数</td>
+<td><strong>测量方自己 11-20 更新的正文</strong></td>
+<td>TH1.1 题集含 SWAA、HCAST、RE-Bench 三部分，共 222 道</td>
+<td>—</td>
+<td><strong>改为采用</strong>；初稿写「没在测量方页面上核到」是错的</td>
+</tr>
+<tr>
+<td>约 170 道</td>
+<td>计数</td>
+<td>测量方 2026-01-22 说明</td>
+<td>「The paper had a small number of tasks (only ~170) because we prioritize quality over quantity.」</td>
+<td>说的是<strong>论文当时</strong>那批题</td>
+<td>采用；与 222 不是打架，是两个时点／两种范围</td>
+</tr>
+<tr>
+<td>228 道题</td>
+<td>计数</td>
+<td>外部重析，2026-10-08</td>
+<td>重析所用的公开数据为 228 道题、26 个模型</td>
+<td>公开数据集口径</td>
+<td>采用；三个数（170 / 222 / 228）各有范围，任何一处引用都要带范围</td>
+</tr>
+<tr>
+<td>9%</td>
+<td>口径</td>
+<td>测量方 11-20 更新 Background</td>
+<td>「Human baselines are directly used for only 9% of our estimates for how long it takes a human to complete the task.」</td>
+<td>整条曲线的横轴</td>
+<td>采用；<strong>这是本报告最该被单独引用的一个数</strong></td>
+</tr>
+<tr>
+<td>29 h (14–946) / 32 h (13–120)</td>
+<td>点估计与区间</td>
+<td>同上，Figure 26 后的表</td>
+<td>同一模型换两种时长估计后的结果</td>
+<td>「把 TH2 里所有 0.5 以上的估计拉长四倍」那一列</td>
+<td>采用；<strong>上下端之比约 9 倍</strong>，我原来写的「区间收窄到 10 倍以内」这个升级条件在同一张表里已经满足</td>
+</tr>
+<tr>
+<td>「人类用时乘随机噪声后翻倍时间仍接近」</td>
+<td>稳健性检查</td>
+<td>同上，稳健性检查第 1 项</td>
+<td>加噪最多的 TH2 也是如此</td>
+<td>—</td>
+<td>采用为<strong>反向限定</strong>；据此把「量具更换已进入斜率」从断言降为可能</td>
+</tr>
+<tr>
+<td>「2–30 分钟那段几乎是平的」</td>
+<td>重析结论</td>
+<td>外部重析，2026-10-08</td>
+<td>「it is nearly flat in a region from 2–30 min but close to linear elsewhere」</td>
+<td>放松对数线性假设之后</td>
+<td>采用；与「短题被拿进来约束拟合」正好互相咬合</td>
+</tr>
+<tr>
+<td>约 2 倍</td>
+<td>误差棒量级</td>
+<td>测量方 2026-01-22 说明</td>
+<td>「Error bars have historically been a factor of ~2 in each direction.」</td>
+<td>并写明题集饱和后新模型更差</td>
+<td>采用；据此说明 13–2,645 是饱和后的新情况</td>
+</tr>
+<tr>
+<td>「3.5h 还是 6.5h 不知道」</td>
+<td>作者自述</td>
+<td>同上</td>
+<td>「no idea whether Claude's 'true' time horizon is 3.5h or 6.5h」</td>
+<td>以 Opus 4.5 为例</td>
+<td>采用</td>
+</tr>
+<tr>
+<td>1.25 倍；25%；排除失败基线</td>
+<td>口径敏感性</td>
+<td>同上</td>
+<td>不同人类基线约定可差 1.25 倍以上；多基线取几何平均，改算术平均高约 25%；失败的基线被排除</td>
+<td>人类基线侧</td>
+<td>采用；这是「人类用时」这一侧的口径清单</td>
+</tr>
+<tr>
+<td>~1.5 倍 / 2 倍</td>
+<td>方法敏感性</td>
+<td>测量方 2026-03-20 说明</td>
+<td>「The variation in the results from reasonable methods is ~1.5x in 50% TH and 2x in 80% TH.」</td>
+<td>以 Opus 4.6 为例</td>
+<td>采用为建模假设层的依据</td>
+</tr>
+<tr>
+<td>20% / 35% / 100% / 40% / 10–15% / 25–40%</td>
+<td>各项变动幅度</td>
+<td>同上</td>
+<td>正则化修正、曲线形状、只用私有题、截断 8 小时、SIMEX</td>
+<td>各自条件不同，<strong>不能相加</strong></td>
+<td>采用，分项记录</td>
+</tr>
+<tr>
+<td>6 到 7 个月</td>
+<td>长期斜率</td>
+<td>测量方 2026-01-22 说明</td>
+<td>它仍然坚持长期斜率约 6–7 个月一倍</td>
+<td>与 11-20 的 3.61 个月是不同年份范围</td>
+<td>采用；<strong>同一家在两份材料里给出两个斜率，口径不同，不是打架</strong></td>
+</tr>
+</tbody>
+</table></div><h2>独立来源</h2><p class="twhint">左右滑动看完整表格</p><div class="tw" tabindex="0" role="region" aria-label="表格 1，可横向滚动"><table>
+<thead>
+<tr>
+<th>来源</th>
+<th>方法</th>
+<th>利益关系</th>
+<th>日期</th>
+<th>证明了什么</th>
+<th>分量</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>原始论文（arXiv 2503.14499）</td>
+<td>自建题集 + 人类基线</td>
+<td>评测机构，不卖模型</td>
+<td>2025-03-18（2026-07-10 修订）</td>
+<td>最初的七个月口径及其限定</td>
+<td>高</td>
+</tr>
+<tr>
+<td>2026-11-20 季度更新</td>
+<td>同一机构的新题集 + 合并拟合</td>
+<td>同上</td>
+<td>2026-11-20</td>
+<td>区间宽度、题集被做满、人工判分、朴素外推</td>
+<td>高（对「它自己怎么测的」是最高）；<strong>与上一行算同一个来源</strong></td>
+</tr>
+<tr>
+<td>WeirdML 时间视野</td>
+<td>作者自己的基准，人类用时由模型预测</td>
+<td>个人研究者，该基准受这家评测机构支持、并被另一家机构的榜单收录</td>
+<td>2026-02-16</td>
+<td>另一套题上翻倍时间同量级</td>
+<td>中（题独立，人类基线不是实测，且与测量方有支持关系）</td>
+</tr>
+<tr>
+<td>外部统计重析（arXiv 2610.12466v1）</td>
+<td>换方法、不换数据：样条 + 项目反应理论，228 道题 26 个模型</td>
+<td>大学统计系，与测量方无资助关系</td>
+<td>2026-10-08</td>
+<td>放松对数线性假设后曲线仍在，但 2–30 分钟那段几乎是平的</td>
+<td>中高（对建模假设层最高；<strong>不是第二次测量</strong>，数据同源）</td>
+</tr>
+<tr>
+<td>两篇当天报道</td>
+<td>转述</td>
+<td>媒体</td>
+<td>2026-11-20 / 11-21</td>
+<td>区间被如实转述了</td>
+<td>低（用于判定共识腿，不作证据）</td>
+</tr>
+</tbody>
+</table></div>
+<p>归并说明：原始论文与 11-20 季度更新是<strong>同一个来源</strong>（同一机构的连续更新）。外部重析用的是这家机构的公开数据，所以它和前两行<strong>共享数据</strong>，独立的只是统计方法；按本项目「重析公开计数 ≠ 重新生成输出」这一条，它不计入独立测量的次数。WeirdML 那篇题集独立但人类用时由模型估计，而原测量方那侧也只有 9% 来自实测。</p>
+<p>缺口因此很清楚：<strong>没有任何一方用实测的人类用时、在一套与测量方无关的题集上复现过这条曲线。</strong> 这就是趋势层只能停在线索的原因。</p></div></section><section class="band sec" id="read"><div class="wrap cols2"><div><h2>为什么大家可能没注意到</h2><ul>
+<li>区间写在附录的表里，点估计写在标题里。</li>
+<li>「每七个月」和「每 3.61 个月」是不同年份范围的拟合，省掉年份就显得矛盾。</li>
+<li>「题集被做满」是一句方法学的话，不像一个结果，很难进摘要。</li>
+<li>可验证子集的斜率陡一倍多，但它同时也更窄、更噪——两个方向的限定要一起说，很占篇幅。</li>
+</ul><h2>可学的规律</h2><ul>
+<li><strong>看到一个点估计，先去附录找它的区间。</strong> 这一题里，区间上端是点估计的 66 倍；只引点估计不算错，但会把一个「量级未知」的结论说成一个刻度。</li>
+<li><strong>一条跨年的趋势线，先问量具换过没有。</strong> 题集被做满、换成更难的一套、还掺了人工判分，这些都会进斜率。</li>
+<li><strong>横轴是不是量出来的，比纵轴的区间更要紧。</strong> 这一题里，只有 9% 的人类用时来自实测。一条曲线的两个轴里，如果有一个主要靠估，那么所有「某某小时」的说法都只是这套估法的产物。</li>
+<li><strong>先读测量方自己的方法说明，再写方法层。</strong> 这一题里，我自己把大半条限制推了一遍，但测量方早在 01-22 和 03-20 两份说明里就写得更细、更狠（包括「不同人类基线约定能差 1.25 倍」「只用私有题某个模型降四成」）。顺序搞反会浪费一整轮，还容易把人家已经说过的话写成自己的发现。</li>
+<li><strong>「每 X 个月翻倍」必须连年份范围一起引</strong>，否则同一条曲线的两个版本会显得互相矛盾。</li>
+<li><strong>第二次测量和复现是两回事</strong>：另一套题、另一个人，可以把趋势层抬到信号；但人类基线不是实测，就到不了确认。</li>
+<li>被指认误读的那几篇，打开之后可能恰恰写得很准。这一题就是：两篇报道都把区间写出来了，所以共识那条腿不成立。</li>
+</ul><h2>对 Skills 的启示</h2><ul>
+<li><code>write-report</code> 可补：<strong>点估计一律连区间一起写进数字核对表</strong>，并在正文里给出上下端之比；区间跨越一个数量级以上时，结论句里不能出现那个点估计的单独形式。</li>
+<li><code>trace-back</code> 可补：引用拟合类数字要抄下<strong>拟合所用的年份范围</strong>；同一条曲线的不同版本常常只差这个。</li>
+<li><code>independent-count</code> 可补：<strong>题集独立、人类基线不独立</strong>，这种情况算第二次测量而不是复现，层级到信号为止；受测量方资助或收录的第三方要在表里写明这层关系。</li>
+<li><code>review</code> 可补：方法学类的限定（量具更换、判分方式改变）要当成与数字同等重要的核对项。</li>
+<li><code>scout</code> 可补：<strong>评测机构常常自己发「局限」和「敏感性分析」类的说明</strong>，这类页面不在新闻里、也不在摘要里，但一页顶一轮推理。查任何评测结论前先在它自己的站点上找 notes / limitations / methodology 这几个词。</li>
+</ul></div><div><h2>影响</h2><p><strong>方法层。</strong> 任何引用这条曲线的推论，都要一起带上三样东西：年份范围、口径（50% 还是 80%）、以及点估计的区间。少一样，结论就可能差一个数量级。</p>
+<p><strong>和其他题的接口。</strong> 和「RL 不会超出基座」那一题是同一类毛病的两面：那边是<strong>没有报告不确定性</strong>，这边是<strong>报告了但被单引点估计</strong>。两题合起来说明，评测类结论的第一道检查不是数字，是数字旁边的那对括号。</p>
+<p><strong>趋势层（我的推断）。</strong> 3 到 6 个月这个量级本身是稳的（两套题都落在这里）；不稳的是任何具体的「几小时」和任何由它外推出来的日期。</p>
+<p><strong>投资层。</strong> 不定级。</p><h2>可能看错的地方</h2><ul>
+<li>我只读了 11-20 更新正文与附录的一部分（页面很长，分段读的）。可能有我没读到的限定或更新。</li>
+<li>初稿把「区间宽到 13–2,645 小时」当成这条曲线的常态，<strong>这一点已改</strong>：测量方自己说历史上误差棒约 2 倍，现在这么宽是题集饱和后的新情况。</li>
+<li>03-20 那份敏感性分析各项的条件不同（不同拟合、不同题子集、不同噪声模型），我没有核它们能不能叠加，报告里也按分项记。</li>
+<li>初稿把「222 道题」判为不采用，理由是没在测量方页面上核到——<strong>这是错的，它就写在 11-20 更新的正文里</strong>（TH1.1 含 SWAA、HCAST、RE-Bench，共 222 道）。本轮三个题数（约 170 / 222 / 228）各自的范围已经分行写明。</li>
+<li>初稿把「只用新题集可自动判定的那部分」当成 TH2 Verifiable 的口径，<strong>也是错的</strong>：图注写明短题（10 分钟以下）是从旧题集拿进来约束拟合的。</li>
+<li>WeirdML 那篇的作者与这家评测机构有支持关系，严格说独立性不是满分；我按「题独立、人不同」计为第二次测量，但在表里写明了这层关系。</li>
+<li>我没有去核两套题的具体重叠情况。合并拟合里确有「down-weighting」这个做法（稳健性检查第 4 项是「移除降权」），但我没有核它具体怎么加权。</li>
+<li>外部重析那篇，我读到的是网页版的前十万字符。关于翻倍时间与不确定性的结论部分落在未读到的那一段里，所以本报告只采用了它的方法、数据范围和那句「2–30 分钟几乎是平的」。</li>
+<li>50% 与 80% 两个口径我只取了 50%；80% 那一侧的区间本轮没有取。</li>
+<li>「2.9 倍」说的是测量方自己搭题环境的成本，和模型推理成本无关，容易被误读成后者。</li>
+</ul><h2>接下来看什么</h2><ul>
+<li><strong>升级条件（趋势层到信号，并同时定出信号日）</strong>：出现一套与这家评测机构无关的题集，人类用时为<strong>实测</strong>（不是模型估计、不是锚点推算），并且给出同量级的翻倍时间。观察对象是新发布的长程任务基准，复查日 2027-06-30。到期没有：维持线索，并写明「两年里没有用实测人类用时的第三方复现」。</li>
+<li><strong>（已满足，写进基线而不是等待条件）</strong> 我初稿写的「区间上下端之比小于 10 倍」这个数字层升级条件，<strong>在同一份附录的同一张表里就已经满足</strong>：把 TH2 里所有 0.5 以上的时长估计拉长四倍，GPT-6 Astra 就是 32 h (13–120)，比值约 9。所以这件事的正确写法不是「等区间收窄」，而是「区间宽度本身对时长估计的约定极其敏感」——这是第十三次在定稿前去搜该搜的升级条件，搜出来已经发生。</li>
+<li><strong>升级条件（人类用时这一侧）</strong>：那个 9% 升到三成以上，或测量方公布一条按实测基线单独拟合的曲线。复查日 2027-06-30。到期没有：在报告里写明横轴仍以估算为主。</li>
+<li><strong>观察而不升级</strong>：按朴素外推，200 小时阈值落在 2027 年 7 月。到期要回看的是<strong>那时候的点估计和区间</strong>，而不是「有没有到 200 小时」。</li>
+<li><strong>证伪条件（锁定对象、口径与不确定性）</strong>：要推翻「翻倍时间在 3 到 6 个月量级」，需要同时满足三件事——(1) 对象是<strong>同一套题集、同一口径</strong>（50% 时间视野、合并拟合）；(2) 连续两次季度更新，点估计都不增长，<strong>且新模型确实被纳入</strong>（只是没加入前沿模型不算）；(3) 新的点估计与旧值的 95% 区间<strong>不重叠</strong>（点估计不涨但区间重叠，只说明测不出来，不说明趋势停了）。另外，不同题分布给出不同斜率<strong>不算互相证伪</strong>——上面 1.65 与 3.61 的例子已经说明，题长分布本身就能造成这种差别。</li>
+<li>到期没发生的，在修订记录里写一句「到期未发生」，不改层级也不删条目。</li>
+</ul></div></div></section><section class="band sec" id="ledger"><div class="wrap"><h2>来源台账</h2><p class="small">正文里每个原文链接后面的「台账」二字，跳到下表对应那一行，那里有逐字引句、打开日期和这条来源用来证明什么。</p><h3>用到的链接（time-horizon-doubling）</h3>
+<h3>本轮打开过</h3>
+<ul>
+<li id="s-2b77e8e0">2025-03-18（v1）/ 2026-07-10（修订）· <a href="https://arxiv.org/abs/2503.14499" target="_blank" rel="noopener">https://arxiv.org/abs/2503.14499</a> · 原始口径，用来核「七个月」的年份范围与限定 · 原文关键一句：「has been doubling approximately every seven months since 2019」「though the trend may have accelerated in 2024.」</li>
+<li id="s-28e1babf">2026-11-20 · <a href="https://metr.org/blog/2026-11-20-q4-2026-capability-update/" target="_blank" rel="noopener">https://metr.org/blog/2026-11-20-q4-2026-capability-update/</a> · 季度更新（正文 + Background + 附录 B + 附录 E，分段读：开头、偏移 20,000、偏移 100,000，合计覆盖约十二万字符的全部两段）· 原文关键一句：「doubling roughly every 3.61 months (95% CI 2.08-4.94), or 110 days」「40 h (13–2645)」（GPT-6 Astra，附录 B）「39 h (12–1253)」（Opus 5.5）「Within a year, models had saturated the TH1.1 suite.」「Unlike our earlier suites, TH2 includes some tasks that are manually graded by humans」「Because our new tasks are far harder than those in our original suite」「We defined (score, time) points for 34 of the 36 new tasks」「Human baselines are directly used for only 9% of our estimates for how long it takes a human to complete the task.」（Background）；TH1.1 题集 <strong>222 道</strong>，含 SWAA、HCAST、RE-Bench；附录 B Figure 20 图注「Short TH1.1 tasks (under 10 minutes) are included to help constrain the fits.」；稳健性检查第 1 项给人类用时乘随机噪声后翻倍时间仍接近，整体结论「most modelling choices do not result in large changes to our ability estimates」；Figure 26 后那张表三列（标准估计 / 改两道题的估计 / 把 TH2 中 0.5 以上估计拉长四倍）对 GPT-6 Astra 给出 40 h (13–2645) / 29 h (14–946) / <strong>32 h (13–120)</strong>，对 Opus 5.5 给出 39 h (12–1253) / 30 h (13–450) / 29 h (12–111)「the higher Lifecycle Cost subset is 2.9x as expensive as the lower Lifecycle Cost subset」「current public evidence is insufficient to rule out drastic AI R&amp;D acceleration in the next couple of years.」；朴素外推到 200 小时落在 2027 年 7 月</li>
+<li id="s-064cfe40">2026-02-16 · <a href="https://www.lesswrong.com/posts/hoQd3rE7WEaduBmMT/weirdml-time-horizons" target="_blank" rel="noopener">https://www.lesswrong.com/posts/hoQd3rE7WEaduBmMT/weirdml-time-horizons</a> · 另一套题上的同向结果（<strong>不是第二次独立测量</strong>：人类用时由模型估计）· 原文关键一句：「a doubling time of 4.8 months [3.8, 5.8]」（校准版 5.7 [4.4, 6.8]）「we have no ground truth」「not directly comparable」；作者自述「WeirdML is my benchmark」，该基准受 METR 支持并被 Epoch AI 的榜单收录</li>
+<li id="s-0d8c55c4">2026-11-20 · <a href="https://aglena.com/metr-ai-agents-40-hour-time-horizon-doubling-2026/" target="_blank" rel="noopener">https://aglena.com/metr-ai-agents-40-hour-time-horizon-doubling-2026/</a> · 共识材料（被指认的第一篇）· 原文关键一句：「METR's own 95% confidence interval for GPT-6 Astra runs from 13 hours to 2,645 hours.」「On the verifiable part of the new suite alone, the doubling time is faster still: 1.65 months.」——区间写得准，所以它不是误读者</li>
+<li id="s-28d23b5d">
+<p>2026-11-21 · <a href="https://topfive.ai/2026/11/21/metr-time-horizon-40-hours-gpt-6-astra-opus-5-5/" target="_blank" rel="noopener">https://topfive.ai/2026/11/21/metr-time-horizon-40-hours-gpt-6-astra-opus-5-5/</a> · 共识材料（被指认的第二篇）· 原文关键一句：「METR gives GPT-6 Astra a 95% interval of 13 to 2,645 hours」；也写了 2.08–4.94、可验证子集 1.65「which it calls noisy」与多条限定——同样不是误读者</p>
+</li>
+<li id="s-10e74761">
+<p>2026-01-22 · <a href="https://metr.org/notes/2026-03-20-impact-of-modelling-assumptions-on-time-horizon-results/" target="_blank" rel="noopener">https://metr.org/notes/2026-03-20-impact-of-modelling-assumptions-on-time-horizon-results/</a> 的同系列前一篇 <a href="https://metr.org/notes/2026-01-22-time-horizon-limitations/" target="_blank" rel="noopener">https://metr.org/notes/2026-01-22-time-horizon-limitations/</a> （作者 Thomas Kwa）· 用来定建模假设层 · 原文关键一句：「The paper had a small number of tasks (only ~170) because we prioritize quality over quantity.」「Error bars have historically been a factor of ~2 in each direction.」「no idea whether Claude's 'true' time horizon is 3.5h or 6.5h」；「Despite these limitations」一节写「The most important numbers to estimate were the slope of the long-run trend」「I think the paper did well here.」</p>
+</li>
+<li id="s-10e74761-2">2026-03-20 · <a href="https://metr.org/notes/2026-03-20-impact-of-modelling-assumptions-on-time-horizon-results/" target="_blank" rel="noopener">https://metr.org/notes/2026-03-20-impact-of-modelling-assumptions-on-time-horizon-results/</a> · 测量方自家的敏感性分析 · 原文关键一句：「The variation in the results from reasonable methods is ~1.5x in 50% TH and 2x in 80% TH.」</li>
+<li id="s-6e216771">2026-10-08 · <a href="https://arxiv.org/html/2610.12466v1" target="_blank" rel="noopener">https://arxiv.org/html/2610.12466v1</a> · 外部统计重析（Drew T. Nguyen、William Fithian，加州大学伯克利分校统计系）· 用来定建模假设层并补上本报告初稿漏掉的一方 · 关键内容：228 道题、26 个模型；用样条与项目反应理论「relax the assumption」（难度随人类用时对数线性）；作者明说「do not challenge」那条指数增长；「it is nearly flat in a region from 2–30 min but close to linear elsewhere」。<strong>本轮只读到网页版前十万字符</strong>，翻倍时间与不确定性的结论段落未读到。</li>
+</ul>
+<h3>未重开</h3>
+<ul>
+<li id="s-305fa795"><a href="https://metr.org/time-horizons/" target="_blank" rel="noopener">https://metr.org/time-horizons/</a> 数据页：未打开。</li>
+<li>80% 口径的那一组数：未取。</li>
+<li>外部重析那篇的后两万字符（含它自己关于翻倍时间与不确定性的结论）：未读到。</li>
+</ul>
+<h3>打不开</h3>
+<ul>
+<li>本轮没有遇到被拒的域名（arxiv.org 走 WebFetch；metr.org、lesswrong.com 正常）。</li>
+</ul></div></section><footer class="band foot" id="notes"><div class="wrap cols2"><div><h3>用到的信息源</h3><ul>
+<li>一手：arXiv 2503.14499 摘要页；2026-11-20 季度更新（正文、Background、附录 B 与附录 E，分段读；本轮读到约十二万字符里的全部两段）；测量方 2026-01-22 与 2026-03-20 两份自家说明。</li>
+<li>外部重析：arXiv 2610.12466v1（2026-10-08，加州大学伯克利分校统计系），读到网页版前十万字符。</li>
+<li>另一套题：WeirdML 时间视野（2026-02-16）。</li>
+<li>共识材料：两篇 11-20／11-21 的报道（用于判定共识腿）。</li>
+</ul><h3>没用到的</h3><ul>
+<li>（已补读）测量方 2026-01-22 的「时间视野的局限」与 2026-03-20 的「建模假设的影响」两份说明：本轮后来读了，并据此新增了「建模假设层」和一处自我纠正。</li>
+<li>80% 口径的那一组数：本轮没有取。</li>
+<li>该机构的 time-horizons 数据页：未打开。</li>
+</ul></div><div><h3>看过但没采用</h3><ul>
+<li>一个以「每四个月翻倍」为名的预测记分页：它是把这条曲线当成待验证的预测来打分，和本题要查的「区间有多宽」不是一回事。</li>
+</ul><h3>修订记录</h3><ul>
+<li>2026-12-19 · Claude · 终审（Codex 10 条必须改，结论「降级后发布」；逐条回原件核过，10 条全部采纳，另自行补正两处）。(1) <strong>趋势层 信号 → 线索</strong>：GOAL 对「信号」的定义要求三条腿都有证据，而共识腿判不成立；另立一层「『不同任务分布都按三到六个月翻倍』这个一般化判断」= 线索。(2) <strong>信号日 2026-02-16 → 未定</strong>，并写明 02-16 只是「另一个人用自己的题集给出同向结果的日期」。(3) <strong>「222 道题」由不采用改为采用</strong>——它就在 11-20 更新正文里（TH1.1 = SWAA + HCAST + RE-Bench，222 道）；约 170 是论文当时那批、228 是外部重析所用公开数据，三个数各有范围。(4) <strong>补入 Background 的 9%</strong>：人类用时的估计里只有 9% 直接来自真人基线。(5) <strong>TH2 Verifiable 不是「只用新题」</strong>：Figure 20 图注写明 10 分钟以下的旧题被拿进来约束拟合，故 1.65 与 3.61 之差不能用来说明换题的影响。(6) <strong>补入反向限定</strong>：稳健性检查第 1 项给人类用时加噪后翻倍时间仍接近，故「量具更换已进入斜率」由断言降为可能。(7) <strong>撤回一条已满足的升级条件</strong>：Figure 26 后那张表里「把 TH2 中 0.5 以上估计拉长四倍」一列给出 32 h (13–120)，上下端之比约 9，我写的「小于 10 倍」已经成立，改写进基线。(8) <strong>补入漏掉的外部统计重析</strong>（arXiv 2610.12466v1，Nguyen 与 Fithian，2026-10-08，样条 + 项目反应理论，228 道题 26 个模型，明说不挑战指数增长），并按「重析 ≠ 重新测量」归类。(9) <strong>补入该篇的构念问题</strong>：人类用时 2–30 分钟那段与难度的关系几乎是平的。(10) <strong>证伪条件重写</strong>，锁定同一套题同一口径、要求新模型确实被纳入、要求新旧 95% 区间不重叠，并写明不同题分布给出不同斜率不算互相证伪。台账同步更新。</li>
+<li>2026-12-19 · Claude · 首版后当轮补读。补读了测量方 2026-01-22 与 2026-03-20 两份自家说明，新增「建模假设层」（确认）：换一批合理方法，50% 视野动约 1.5 倍、80% 约 2 倍；人类基线约定能差 1.25 倍、几何平均改算术平均高约 25%、失败基线被排除。并自我纠正一处：区间宽到 13–2,645 小时是题集饱和后的新情况，历史误差棒约为每个方向 2 倍。「222 道题」改为不采用（它自己的说明里写约 170 道）。</li>
+<li>2026-12-19 · Claude · 首版。查的是「点估计旁边的区间」而不是曲线本身：40 h 的 95% 区间是 13–2,645 h（上端是点估计的 66 倍，我算的）；翻倍时间 3.61 个月的区间是 2.08–4.94，可验证子集 1.65（0.79–3.99）。方法层写明题集一年内被做满、新题更难且部分人工判分、曲线是两套题合并拟合。趋势层因 WeirdML 的第二次测量到信号，信号日定 2026-02-16。共识腿判不成立——我打开的两篇报道都把区间写出来了。</li>
+</ul></div></div></footer>
+</main>
+</body></html>

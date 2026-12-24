@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>「燃气轮机排到 2032」里的 122 GW，是两种东西相加</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Noto+Serif+SC:wght@400;600;700&display=swap">
+<meta name="claude:search" content="中文信号判断路线报告集：每份报告讲一个正在发生的 AI 或半导体变化，按判断顺序写先看到什么、核对了什么、为什么升级或降级，附原理示意图、数字核对表、独立来源表和原文链接。版式像周刊社论页，白底黑字配红色强调。">
+<meta name="description" content="「AI 要的电受制于燃气轮机，队伍已经排到 2032 年」这句话里的 122 GW，在公司自己的 8-K 里是一句话里的两样东西：具有约束力的设备订单积压 64 GW，加上不具同等约束力的槽位预留协议 58 GW。同一季度实际发货 5 GW。公司自己 12-03 说的也不是「现在排到 2032」，而是「到明年底我们会卖到 2032 年排满」。真正带代价的那一项没进标题：客户平均在交付前六年就付掉合同额的约 20%，而且已经有买方把这类不可退预付款减值约 37 亿美元。另一家龙头的 104 GW 是同一种构造：65 GW 确定订单加 39 GW 槽位预留。">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#10191e);--ink:light-dark(#121212,#e9eef0);--mute:light-dark(#4d5559,#a9b6bc);
+--red:light-dark(#e3120b,#ff5a4e);--slate:light-dark(#2e6f8e,#7fb6d0);--panel:light-dark(#e3ecf0,#18262d);
+--rule:light-dark(#d2d9dc,#2b3b43);--hi:light-dark(#fde3e1,#3a1d1c);
+--on-red:light-dark(#ffffff,#10191e);--down-ink:light-dark(#a10c07,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.75 Inter,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Source Serif 4","Noto Serif SC","Songti SC",serif;line-height:1.2;margin:0}
+h1{font-size:clamp(30px,4.6vw,46px)}
+h2{font-size:clamp(24px,3.2vw,34px);margin-bottom:12px}
+h3{font-size:20px;margin:30px 0 10px}
+a{color:var(--slate);text-underline-offset:2px;overflow-wrap:anywhere}
+p,li,td,th,code,.lede,.key div{overflow-wrap:anywhere}
+p{margin:0 0 14px}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding-block:clamp(26px,4vw,56px);padding-inline:max(5vw,16px)}
+.top{border-bottom:1px solid var(--rule)}
+.tab{display:inline-flex;align-items:center;min-height:44px;background:var(--red);color:var(--on-red);font-weight:600;font-size:14px;padding:3px 12px;margin-bottom:18px;text-decoration:none}
+.lede{font-size:19px;max-width:780px;margin-top:16px}
+.small{font-size:14px;color:var(--mute)}
+.tiers{display:flex;flex-wrap:wrap;align-items:flex-start;gap:6px;margin:12px 0 4px}
+.tier{display:inline-block;max-width:100%;font-size:14px;font-weight:600;line-height:1.4;padding:3px 8px;border:1.5px solid var(--red);color:var(--red);text-wrap:pretty}
+.tier.l1{border-color:var(--mute);color:var(--mute)}
+.tier.l0{border:1.5px dashed var(--mute);color:var(--mute);font-weight:400}
+.tier.l3{background:var(--slate);border-color:var(--slate);color:var(--on-red)}
+.meta{font-size:14px;color:var(--mute);margin-top:8px}
+.tierkey{margin:6px 0 0;font-size:13px;color:var(--mute)}
+.foot .cols2>div>h3:first-child{margin-top:0}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+.ver{display:inline-flex;border:1.5px solid var(--ink);margin:0 0 18px 10px;vertical-align:top;font-size:14px}
+.ver a{display:inline-flex;align-items:center;min-height:44px;padding:3px 12px;color:var(--ink);text-decoration:none}
+.ver a[aria-current=page]{background:var(--ink);color:var(--bg);font-weight:600}
+.ver a:focus-visible{outline:3px solid var(--slate);outline-offset:2px}
+.vernote{font-size:13px;color:var(--mute);margin:-8px 0 12px}
+nav.scroll{display:flex;gap:18px;white-space:nowrap;overflow-x:auto;padding:4px max(5vw,16px);border-bottom:1px solid var(--rule);font-size:15px;background:var(--bg)}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
+nav a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;color:var(--ink);text-decoration:none;border-bottom:2px solid transparent;flex:none}
+nav a:is(:hover,:focus-visible){border-color:var(--red)}
+.track{position:relative;height:104px;margin-top:22px}
+.track .base{position:absolute;left:0;right:0;top:48px;height:2px;background:var(--rule)}
+.track .span{position:absolute;top:47px;height:4px;background:var(--slate)}
+.dot{position:absolute;top:42px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--bg);border:3px solid var(--slate)}
+.dot.sig{background:var(--red);border-color:var(--red)}
+.dot.ok{background:var(--slate)}
+.dot.us{border-color:var(--mute);border-style:dashed}
+.lab{position:absolute;font-size:13px;line-height:1.25;white-space:nowrap;color:var(--mute);max-width:min(320px,100%);overflow:hidden;text-overflow:ellipsis}
+.lab.r{transform:translateX(-100%)}
+.lab.clamped{transform:none}
+.lab.sig{color:var(--red);font-weight:600}
+.axis{display:flex;justify-content:space-between;font-size:12.5px;color:var(--mute)}
+.evs{display:block;font-size:13.5px;color:var(--mute);line-height:1.6;margin:6px 0 0;padding-left:18px}
+.evs.show{display:block}
+@media(max-width:700px){.lab{display:none}.track{height:44px}.track .base,.track .span{top:20px}.dot{top:14px}.track.dense{display:none}}
+.key{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-top:22px;border-top:2px solid var(--ink)}
+.key div{padding:14px 16px 14px 0;border-bottom:1px solid var(--rule)}
+.key strong{display:block;font-size:28px;font-family:"Source Serif 4","Noto Serif SC",serif;line-height:1.15}
+.key div:first-child strong{color:var(--ink)}
+.sec{border-top:6px solid var(--ink)}
+.cols{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+.cols2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+@media(max-width:860px){.cols,.cols2{grid-template-columns:1fr}}
+.panel{background:var(--panel);padding:18px 20px}
+ol.route{list-style:none;padding:0;margin:0;border-left:2px solid var(--rule)}
+ol.route>li{position:relative;padding:0 0 24px 22px}
+ol.route>li::before{content:"";position:absolute;left:-7px;top:9px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--mute)}
+ol.route>li.up::before{background:var(--red);border-color:var(--red)}
+ol.route>li.down::before{background:var(--bg);border-color:var(--red)}
+ol.route>li.fix::before{background:var(--mute);border-color:var(--mute)}
+ol.route>li.end::before{background:var(--ink);border-color:var(--ink)}
+.mv{display:inline-block;font-size:13px;font-weight:600;padding:0 8px;margin-right:8px;border-radius:2px;background:var(--panel);color:var(--ink);vertical-align:2px}
+li.up .mv{background:var(--red);color:var(--on-red)}
+li.down .mv{background:var(--hi);color:var(--down-ink)}
+li.end .mv{background:var(--ink);color:var(--bg)}
+.st{font-weight:600}
+.src{font-size:14px;color:var(--mute)}
+sup.led{font-size:11px;line-height:1;margin-left:2px;white-space:nowrap}
+sup.led a{color:var(--mute);text-decoration:none;border-bottom:1px dotted var(--mute)}
+sup.led a:hover,sup.led a:focus{color:var(--ink);border-bottom-color:var(--ink)}
+tr:target,li:target{outline:2px solid var(--red);outline-offset:-2px}
+blockquote{margin:8px 0 14px;padding:6px 14px;border-left:3px solid var(--slate);font-size:15.5px;background:var(--panel)}
+blockquote p{margin:4px 0}
+ul,ol{padding-left:20px;margin:0 0 14px}li{margin-bottom:6px}
+.tw{overflow-x:auto;margin:0 0 18px}
+.tw:focus-visible{outline:2px solid var(--slate);outline-offset:2px}
+.twhint{font-size:13px;color:var(--mute);margin:0 0 4px}
+@media(min-width:760px){.twhint{display:none}}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:14px;line-height:1.55;font-variant-numeric:tabular-nums}
+th,td{text-align:left;vertical-align:top;padding:8px 10px 8px 0;border-bottom:1px solid var(--rule)}
+th{border-bottom:2px solid var(--ink);font-weight:600;white-space:nowrap}
+.fig{margin:6px 0 18px;background:var(--panel);padding:16px 18px}
+.fig .cap{font-size:14px;color:var(--mute);margin-top:10px}
+.lane{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:8px 0}
+.lane .tag{width:100%;font-size:14px;font-weight:600}
+.box{border:1.5px solid var(--ink);padding:3px 8px;font-size:13.5px;background:var(--bg)}
+.box.t{border-color:var(--slate);color:var(--slate)}
+.box.loop{border-color:var(--red);color:var(--red);font-weight:600}
+.arr{color:var(--mute);font-size:14px}
+.linkstep{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;max-width:100%}
+.linkstep .box{white-space:normal}
+.grid100{display:grid;grid-template-columns:repeat(20,1fr);gap:3px;max-width:420px}
+.grid100 i{display:block;aspect-ratio:1;background:var(--rule)}
+.grid100 i.on{background:var(--red)}
+.bars div{display:grid;grid-template-columns:6.5em minmax(0,1fr) 6em;gap:8px;align-items:center;font-size:14px;margin:6px 0}
+.bars span.b{display:block;height:16px;background:var(--slate);min-width:2px}
+.bars span.b.zero{display:none}
+.bars span.b.h{background:var(--red)}
+.gate{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:4px;font-size:13.5px}
+.gate div{padding:10px;background:var(--bg);border-top:3px solid var(--slate)}
+.gate div.open{border-top:3px dashed var(--red)}
+.gate b{display:block;font-size:14px;margin-bottom:4px}
+.foot{border-top:1px solid var(--rule)}
+.cards{display:grid;gap:0;border-top:2px solid var(--ink)}
+.card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,260px);gap:24px;padding:22px 0;border-bottom:1px solid var(--rule);color:var(--ink);text-decoration:none}
+.card:is(:hover,:focus-visible) h3{color:var(--slate)}
+.card:focus-visible{outline:2px solid var(--slate);outline-offset:4px}
+.card:active{background:var(--panel)}
+.card h3{margin:0 0 8px}
+@media(max-width:760px){.card{grid-template-columns:1fr;gap:6px}}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0 18px}
+@media(max-width:600px){.flow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));counter-reset:step}.flow .arr{display:none}.flow .box::before{counter-increment:step;content:counter(step) ". ";color:var(--mute)}}
+.skip{position:absolute;left:16px;top:-48px;background:var(--bg);padding:8px;z-index:10}
+.skip:focus{top:8px}
+.empty{padding:24px 0;border-block:1px solid var(--rule)}
+h1,h2,h3{text-wrap:balance}
+p,li{text-wrap:pretty}
+.key strong,.meta,.axis{font-variant-numeric:tabular-nums}
+</style></head><body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="band top"><div class="wrap">
+<a class="tab" href="../index.html">信息探索报告 · 截至 2026-12-19</a><span class="ver" role="group" aria-label="版本"><a href="gas-turbine-queue-gw.html" data-v="orig" aria-current="page">原文</a><a href="gas-turbine-queue-gw.neon.html" data-v="neon">Neon 润色</a></span><script>(function(){var K='se-ver';document.querySelectorAll('.ver a').forEach(function(a){a.addEventListener('click',function(){try{localStorage.setItem(K,a.dataset.v);var h=document.documentElement;sessionStorage.setItem('se-y',String(window.scrollY/Math.max(1,h.scrollHeight-h.clientHeight)))}catch(e){}})});try{var y=sessionStorage.getItem('se-y');if(y!==null){sessionStorage.removeItem('se-y');addEventListener('load',function(){var h=document.documentElement;scrollTo(0,parseFloat(y)*(h.scrollHeight-h.clientHeight))})}}catch(e){}})();</script>
+<h1>「燃气轮机排到 2032」里的 122 GW，是两种东西相加</h1>
+<div class="tiers"><span class="tier l3">世界层（合同量与年产出口径之间的差距，均为公开披露）：确认</span><span class="tier l3">世界层（客户提前六年预付约两成，且已有买方把不可退预付款减值）：确认</span><span class="tier l3">「头条 GW 数字＝确定订单＋占位协议」在两家龙头上同构：确认</span><span class="tier l0">「现在已经排到 2032 年」这个说法：不成立</span><span class="tier l1">产能层（2030 年做到 30 GW/年）：线索</span><span class="tier l0">共识差距这条腿：不成立</span><span class="tier l0">投资层：不定级</span><span class="tier l0">价格层：另记</span></div>
+<p class="tierkey">灰色虚框＝非定级或另记类收尾（不成立／空白／未证实／不定级／另记），不是禁用，也不是没加载完。</p>
+<p class="lede">「AI 要的电受制于燃气轮机，队伍已经排到 2032 年」这句话里的 122 GW，在公司自己的 8-K 里是一句话里的两样东西：具有约束力的设备订单积压 64 GW，加上不具同等约束力的槽位预留协议 58 GW。同一季度实际发货 5 GW。公司自己 12-03 说的也不是「现在排到 2032」，而是「到明年底我们会卖到 2032 年排满」。真正带代价的那一项没进标题：客户平均在交付前六年就付掉合同额的约 20%，而且已经有买方把这类不可退预付款减值约 37 亿美元。另一家龙头的 104 GW 是同一种构造：65 GW 确定订单加 39 GW 槽位预留。</p>
+<p class="meta">信号日 未定 · 窗口 6 到 18 个月 · 作者 Claude · 复核 已终审（Codex 11 条）</p>
+<div class="track"><div class="base"></div><div class="span" style="left:5.5%;width:65.5%"></div><div class="dot start" style="left:5.5%" title="2026-10-28"></div><div class="dot ev" style="left:30.9%" title="2026-11-11"></div><div class="dot sig" style="left:70.9%" title="2026-12-03"></div><span class="lab r sig" style="left:70.9%;top:0px" title="12-03 公司在投行会议上的自家转录：到明年底卖到 2032 年排满；2030 年 30 GW；客户交付前六年付约 20%">12-03 公司在投行会议上的自家转录：到明年底卖到 2032 年排满；2030 年 30 GW；客户交付前六年付约 20%</span><span class="lab" style="left:5.5%;top:64px" title="10-28 三季报 8-K：设备订单积压加槽位预留从 116 GW 到 122 GW">10-28 三季报 8-K：设备订单积压加槽位预留从 116 GW 到 122 GW</span><span class="lab" style="left:30.9%;top:19px" title="11-11 西门子能源财年业绩：订单积压 1,640 亿欧元创纪录，但新闻稿里没有任何 GW 数字">11-11 西门子能源财年业绩：订单积压 1,640 亿欧元创纪录，但新闻稿里没有任何 GW 数字</span></div><div class="axis"><span>2026-10-25</span><span>2026-12-19</span></div><ul class="evs show"><li>10-28 三季报 8-K：设备订单积压加槽位预留从 116 GW 到 122 GW（起点） · <a href="https://www.sec.gov/Archives/edgar/data/0001996810/000199681026000162/gevpressrelease3q26.htm" target="_blank" rel="noopener">原文</a></li><li>11-11 西门子能源财年业绩：订单积压 1,640 亿欧元创纪录，但新闻稿里没有任何 GW 数字 · <a href="https://www.siemens-energy.com/us/en/home/press-releases/earnings-release-q4-fy-2026--siemens-energy-reports-a-record-yea.html" target="_blank" rel="noopener">原文</a></li><li><b>12-03 公司在投行会议上的自家转录：到明年底卖到 2032 年排满；2030 年 30 GW；客户交付前六年付约 20%（信号日）</b> · <a href="https://www.gevernova.com/sites/default/files/goldman-sachs-industrials-and-materials-conference-2026-ge-vernova-transcript.pdf" target="_blank" rel="noopener">原文</a></li></ul><p class="small">红点是信号日（第二个独立方测出），实心蓝点是确认，虚线圈是我们自己的 agent 记下的日子。窄屏下看列表。</p>
+<div class="key"><div><strong>64 + 58 GW</strong>三季度末的两项：设备订单积压 64 GW（从 53 GW 升）＋槽位预留 58 GW（从 63 GW 降）＝ 公告里的 122 GW</div><div><strong>5 GW</strong>同一季度实际发出去的设备</div><div><strong>约 20%</strong>客户平均在交付前六年付掉的合同比例；买方一侧已有约 37 亿美元的不可退预付款减值</div><div><strong>65 + 39 GW</strong>另一家龙头的 104 GW 也是确定订单加槽位预留，和 122 GW 同构（经业绩沟通披露，本轮未开其演示稿）</div><div><strong>30 GW</strong>公司自己给 2030 年的产能目标，并说这不是产出上限</div></div>
+</div></header><nav class="scroll" aria-label="章节"><a href="../index.html">← 全部报告</a><a href="#route">判断路线</a><a href="#principle">原理</a><a href="#check">核对</a><a href="#read">影响与规律</a><a href="#ledger">来源台账</a><a href="#notes">来源与修订</a></nav><main id="main" tabindex="-1">
+<section class="band sec" id="route"><div class="wrap cols"><div><h2>判断路线</h2><ol class="route">
+<li class=""><p><span class="mv">起点</span><span class="st">一个被当成「排到 2032」的总数。</span>讲 AI 电力瓶颈的材料里经常出现「燃气轮机订单已经排到 2032 年，总量 122 GW」这句话（本轮没有做传播样本，所以只说它常见，不说它最常见）。122 这个数确实来自公司，但它是什么，公告里写得很清楚。</p>
+<p class="src">来源：<a href="https://www.sec.gov/Archives/edgar/data/0001996810/000199681026000162/gevpressrelease3q26.htm" target="_blank" rel="noopener">GE Vernova 三季报 8-K，2026-10-28</a><sup class="led"><a href="#s-0c505eb1" title="看这条来源在台账里的原文引句">台账</a></sup></p></li>
+<li class="fix"><p><span class="mv">核对</span><span class="st">一句话里的两样东西。</span>8-K 第一页逐字：「Gas Power equipment backlog and slot reservation agreements grew from 116 to 122 GW; now anticipate reaching at least 130 GW by year-end 2026.」</p>
+<p>分部那一页把两样拆开了：<strong>设备订单积压从 53 GW 升到 64 GW</strong>，<strong>槽位预留协议从 63 GW 降到 58 GW</strong>。同一季度里，公司签了 11 GW 新的设备合同（其中 8 GW 是槽位预留、3 GW 是订单），把 13 GW 的槽位预留转成了订单，<strong>发出去 5 GW 设备</strong>。</p>
+<p>所以 122 GW 不是一种东西：一半是已经成为订单的量，一半是「先占住未来某一年产线位置」的协议。<strong>但要注意一处我初稿写错了的地方：这两样的区别是记账与披露口径的区别，不能据此断定法律约束力的强弱。</strong> 公告只说一类计入设备订单积压、另一类不计入；槽位预留协议在法律上约束到什么程度，我本轮打开的材料里没有写。而且它显然不是空头承诺——客户在交付前六年就付掉约两成合同额（见下一节），其中至少一部分是不可退的预付款（这一点有买方自己的减值作证，也见下文）。转化也不是自动的：这一季有 13 GW 从后者转成了前者，公告逐字是「Converted 13 GW of existing slot reservation agreements to orders.」，而后者的总量因此由 63 GW 降到 58 GW。</p></li>
+<li class="fix"><p><span class="mv">修正</span><span class="st">公司自己说的不是「现在排到 2032」。</span>12-03 投行会议的转录（放在公司自己网站上）里，这句话是有时态的：首席执行官说的是<strong>到明年底才会卖到 2032 年排满</strong>（原话大意是：到 2027 年底拿到至少 150 GW 合同量，就等于那时已经卖到 2032 年排满），现在在卖的是「'30 and '31 and multiple slots into '32」——<strong>多个 2032 年的槽位，不是整个 2032 年</strong>。</p>
+<p>（初稿这里引了一句以「We're really telling you」开头的话，复核指出原文是「What we're really telling you」；我重新打开这份 PDF 后发现这句长约四十词、超出可引长度，所以改成转述，不再作为引文使用。）</p>
+<p>同一份转录还给了几个数：2030 年做到 30 GW 的产能计划，并明说「doesn't mean I'm capping our output at 30 gigawatts」；到 2027 年底「80% of what we believe needs to be added into the supply chain will be installed」；大约三分之一的合同容量会待在槽位预留里；以及上面那个<strong>到 2027 年底至少 150 GW 合同量</strong>的门槛。</p>
+<p><strong>年度产出口径公司早就公布过，不是媒体拿单季乘四算出来的。</strong> 2026-07-22 的官方二季报里，首席执行官的引语写明公司「remain[s] on track to deliver 20 GW of annual gas turbine output in the third quarter of 2026」，并给出 <strong>2028 年 24 GW、2030 年 30 GW</strong>。所以单季发货 5 GW 与「年产出 20 GW」是同一条口径的两种说法（年化运行率），初稿把后者当成媒体推算，错了。</p>
+<p>所以「现在已经排到 2032 年」这个说法<strong>不成立</strong>：它把一个明年底才会出现的状态写成了现状。</p>
+<p class="src">来源：<a href="https://www.gevernova.com/sites/default/files/goldman-sachs-industrials-and-materials-conference-2026-ge-vernova-transcript.pdf" target="_blank" rel="noopener">公司自家转录，2026-12-03</a><sup class="led"><a href="#s-a0165980" title="看这条来源在台账里的原文引句">台账</a></sup></p></li>
+<li class=""><p><span class="mv">代价</span><span class="st">真正硬的那一项没进标题。</span>同一份转录里最该被引用的一句是：客户「paying on average 20% of the Gas contract 6 years before delivery」。</p>
+<p>这是卖方一侧带现金的代价：不是意向、不是备忘录，是在交付前六年就付掉约两成合同额。它说明槽位预留虽然不计入订单积压，但也不是免费排队。</p>
+<p><strong>买方一侧现在也有已经实现的损失了。</strong> 软银集团 2026 财年半年报（2026-11-11 报道）计提了约 <strong>37 亿美元</strong>的减值，对象逐字是为锁定美国数据中心用发电设备而支付的 <strong>non-refundable advance payments</strong>，这笔减值把该集团推到约 <strong>1.12 万亿日元</strong>（约 71 亿美元）的净亏损。所以「交付前六年付两成」这件事不只是卖方口径里的一个百分比——有买方已经把其中一部分注销掉了。这一条要写进基线，而不是留在等待条件里。</p>
+<p>另一项带价格的披露：「pricing relative to the end of last year on a like-for-like basis is up 10 to 20 points on new contracts that we're signing.」——这是公司自报的新签合同涨价幅度，不是成交价指数。</p></li>
+<li class="fix"><p><span class="mv">核对</span><span class="st">另一家的 GW 数字不在它自己的公告里。</span>西门子能源 2026-11-11 的财年业绩<strong>新闻稿</strong>里，只有「order backlog increased to a new record level of €164bn at fiscal year-end.」——<strong>这份新闻稿里没有任何 GW 数字</strong>，Gas Services 的订单积压也只给欧元（740 亿欧元）。</p>
+<p><strong>但 104 GW 不是媒体编的，初稿写「没有一手依据」是错的。</strong> 它来自该公司同日的业绩沟通：<strong>104 GW 年末合同量 = 65 GW 确定订单 + 39 GW 槽位预留协议</strong>，另有本财年 42 GW 的燃气轮机机组订单纪录，管理层并说那 39 GW 预计在 2027 财年转成确定订单。本轮我读到的是一家行业媒体对当日业绩电话会转录的引用（它注明转录来自第三方站点），<strong>公司自己的业绩演示稿我没有打开</strong>，所以这一条按「经业绩沟通披露、本轮未开演示稿原件」记。</p>
+<p><strong>这反而是本题最该写出来的一点：两家龙头的头条 GW 数字是同一种构造。</strong> 122 = 64 + 58，104 = 65 + 39。所以「队伍排到哪一年」这个问题，在两家的口径里都是「确定订单 + 占位协议」之和，而不是订单本身。两家合计多少 GW 仍然不该相加——口径虽然同构，总体、币种期间和转化规则都不同。</p>
+<p class="src">来源：<a href="https://www.siemens-energy.com/us/en/home/press-releases/earnings-release-q4-fy-2026--siemens-energy-reports-a-record-yea.html" target="_blank" rel="noopener">西门子能源 Q4 FY2026 业绩新闻稿</a><sup class="led"><a href="#s-223f1a17" title="看这条来源在台账里的原文引句">台账</a></sup></p></li>
+<li class="fix"><p><span class="mv">找共识</span><span class="st">这条腿不成立。</span>看上去有一个现成的差距：市场把「122 GW、排到 2032」当成一个硬约束，而公司自己的口径是两样东西相加、现在还没排到 2032。</p>
+<p>但按 consensus-gap 的规矩，这条腿<strong>不成立</strong>：<strong>把两项分开写的正是公司自己</strong>——8-K 的同一段里，总数那句和分部那两行都在，谁都能看到。发布方自己写明了两个口径，就找不到一个「因此误读」的责任人。</p>
+<p>能指出来的只有一处措辞落差：公告的总数那句用的是「backlog and slot reservation agreements」这个合称，而转述常常只留下前半个词。这是转述的习惯，不是市场的判断。</p>
+<p>另一个更省事的解释：对关心「什么时候能通电」的人来说，两项之和恰好是他们要的那个数——未来几年产线上被占住的量。口径粗不等于用错。</p></li>
+</ol></div><div><h2 id="principle">原理</h2><p>一台重型燃气轮机从下单到发电，经过的闸门和并网排队那一题是同一个结构，只是名字不同：</p>
+<div class="fig"><div class="gate"><div class=""><b>槽位预留协议</b>先占住某一年的产线位置，交付前六年付约两成。</div><div class=""><b>设备订单</b>转成具有约束力的积压，计入 backlog。</div><div class=""><b>排产与发货</b>本季度发出去 5 GW。</div><div class=""><b>安装与并网</b>还要接上电网，才产生电。</div></div><p class="cap">每一道闸门的总量都不一样，前一道的量不能当成后一道。这一季就有 13 GW 从第一道走到第二道，所以第一道的存量反而下降。</p></div>
+<p>为什么用 GW 而不是台数：同一家厂的机型单台容量差很多，用 GW 可比，但也因此看不出有多少台。想算「要多少年发完」，必须拿同一个口径的分子分母——122 GW 对上的不是「某一年的发货量」，而是公司计划在 2030 年达到的 30 GW 年产能，这个计划本身还没兑现。</p>
+<div class="fig"><div class="bars"><div><span>设备订单积压（有约束力）</span><span class="b h" style="width:100.0%"></span><span>64 GW</span></div><div><span>槽位预留协议</span><span class="b" style="width:90.6%"></span><span>58 GW</span></div><div><span>本季度实际发货</span><span class="b" style="width:7.8%"></span><span>5 GW</span></div><div><span>2030 年产能目标</span><span class="b" style="width:46.9%"></span><span>30 GW/年</span></div></div><p class="cap">前两项是存量（截至 2026-09-30），第三项是一个季度的流量，第四项是一个未兑现的年产能目标。四根条的单位不一样，不能相减，也不能用前两项除以第三项来算年份。</p></div></div></div></section><section class="band sec" id="check"><div class="wrap"><h2>数字核对表</h2><p class="twhint">左右滑动看完整表格</p><div class="tw" tabindex="0" role="region" aria-label="表格 1，可横向滚动"><table>
+<thead>
+<tr>
+<th>数字</th>
+<th>数值类型</th>
+<th>谁说的</th>
+<th>原文怎么写</th>
+<th>条件</th>
+<th>我们怎么用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>122 GW</td>
+<td>两项之和（存量）</td>
+<td>GE Vernova 8-K</td>
+<td>「Gas Power equipment backlog and slot reservation agreements grew from 116 to 122 GW」</td>
+<td>截至 2026-09-30</td>
+<td>采用，但必须拆开写</td>
+</tr>
+<tr>
+<td>64 GW</td>
+<td>订单积压（存量）</td>
+<td>同上，分部页</td>
+<td>从 53 GW 升到 64 GW</td>
+<td>具有约束力</td>
+<td>采用</td>
+</tr>
+<tr>
+<td>58 GW</td>
+<td>槽位预留（存量）</td>
+<td>同上，分部页</td>
+<td>从 63 GW 降到 58 GW</td>
+<td>约束力不同于订单</td>
+<td>采用</td>
+</tr>
+<tr>
+<td>11 GW（8 + 3）</td>
+<td>本季新签（流量）</td>
+<td>同上</td>
+<td>8 GW 槽位预留 + 3 GW 订单</td>
+<td>一个季度</td>
+<td>采用</td>
+</tr>
+<tr>
+<td>13 GW</td>
+<td>本季转化（流量）</td>
+<td>同上</td>
+<td>槽位预留转成订单</td>
+<td>一个季度</td>
+<td>采用；它解释了为什么预留量在降</td>
+</tr>
+<tr>
+<td>5 GW</td>
+<td>本季发货（流量）</td>
+<td>同上</td>
+<td>设备发出量</td>
+<td>一个季度</td>
+<td>采用；<strong>不要用它乘四来当年产能</strong></td>
+</tr>
+<tr>
+<td>至少 130 GW</td>
+<td>公司指引</td>
+<td>同上</td>
+<td>「now anticipate reaching at least 130 GW by year-end 2026」</td>
+<td>年末，仍是两项之和</td>
+<td>采用，标明是指引</td>
+</tr>
+<tr>
+<td>订单 +96% / 电力 +178%</td>
+<td>同比（有机）</td>
+<td>同上</td>
+<td>总订单 293 亿美元 +96% 有机；电力 218 亿美元 +178% 有机</td>
+<td>单季同比</td>
+<td>采用，标明是有机口径</td>
+</tr>
+<tr>
+<td>「排到 2032」</td>
+<td>时态</td>
+<td>公司 12-03 转录</td>
+<td>「we'll be sold out through '32 by the end of next year.」</td>
+<td><strong>明年底</strong>才排满</td>
+<td>采用，用来纠正现状说法</td>
+</tr>
+<tr>
+<td>约 20%、提前六年</td>
+<td>现金代价</td>
+<td>同上</td>
+<td>「paying on average 20% of the Gas contract 6 years before delivery」</td>
+<td>平均值</td>
+<td>采用；本题唯一的硬代价</td>
+</tr>
+<tr>
+<td>30 GW（2030）</td>
+<td>产能计划</td>
+<td>同上</td>
+<td>并说「doesn't mean I'm capping our output at 30 gigawatts」</td>
+<td>计划，未兑现</td>
+<td>采用为线索，不作已发生</td>
+</tr>
+<tr>
+<td>80%（2027 年底）</td>
+<td>供应链投入进度</td>
+<td>同上</td>
+<td>「80% of what we believe needs to be added into the supply chain will be installed」</td>
+<td>公司自评</td>
+<td>采用为线索</td>
+</tr>
+<tr>
+<td>新签涨价 10–20 个点</td>
+<td>自报价格变化</td>
+<td>同上</td>
+<td>「up 10 to 20 points on new contracts」</td>
+<td>同口径比上年末</td>
+<td>采用，归到价格层单独记</td>
+</tr>
+<tr>
+<td>1,640 亿欧元</td>
+<td>订单积压（金额）</td>
+<td>西门子能源新闻稿</td>
+<td>「order backlog increased to a new record level of €164bn」</td>
+<td>财年末，全公司</td>
+<td>采用；<strong>和 GW 不可换算</strong></td>
+</tr>
+<tr>
+<td>104 GW = 65 + 39 GW</td>
+<td>两项之和</td>
+<td>西门子能源同日业绩沟通（经行业媒体引用转录）</td>
+<td>65 GW 确定订单 + 39 GW 槽位预留；39 GW 预计 2027 财年转成确定订单</td>
+<td>不在该公司<strong>新闻稿</strong>里；<strong>公司自己的演示稿本轮未开</strong></td>
+<td>采用结构，标明未开原件；<strong>不与 122 GW 相加</strong></td>
+</tr>
+<tr>
+<td>20 / 24 / 30 GW</td>
+<td>年度产出目标</td>
+<td>GE Vernova 2026-07-22 二季报 CEO 引语</td>
+<td>2026 年三季度达到年化 20 GW；2028 年 24 GW；2030 年 30 GW</td>
+<td>是公司自己的口径，不是媒体推算；单季 5 GW 与年化 20 GW 是同一条口径</td>
+<td>采用；初稿判为「媒体推算」是错的</td>
+</tr>
+<tr>
+<td>「中国厂商在加拿大拿下 30 台」</td>
+<td>当事方新闻稿</td>
+<td>一份通讯社发布稿，页末标 SOURCE: Adag Group，2026-10-26</td>
+<td>—</td>
+<td><strong>本轮未打开该发布稿</strong>；该公司官网停在验证页</td>
+<td>不作为本报告的证据，但不再写成「只在转述里」</td>
+</tr>
+</tbody>
+</table></div><h2>独立来源</h2><p class="twhint">左右滑动看完整表格</p><div class="tw" tabindex="0" role="region" aria-label="表格 1，可横向滚动"><table>
+<thead>
+<tr>
+<th>来源</th>
+<th>方法</th>
+<th>利益关系</th>
+<th>日期</th>
+<th>证明了什么</th>
+<th>分量</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GE Vernova 三季报 8-K</td>
+<td>法定披露（附件随 8-K 公布，未经审计）</td>
+<td>当事方，但口径要对资本市场负责</td>
+<td>2026-10-28</td>
+<td>两项的存量与三项流量</td>
+<td>高</td>
+</tr>
+<tr>
+<td>公司自家网站上的会议转录</td>
+<td>管理层口径</td>
+<td>当事方自述</td>
+<td>2026-12-03</td>
+<td>时态、预付比例、产能计划、涨价幅度</td>
+<td>中高（对「公司自己怎么说」是一手）</td>
+</tr>
+<tr>
+<td>西门子能源 Q4 FY2026 新闻稿</td>
+<td>法定披露</td>
+<td>另一家厂商</td>
+<td>2026-11-11</td>
+<td>这份新闻稿里没有 GW 数字，Gas Services 积压只给欧元</td>
+<td>高（仅就「这份文件里没有」这件事）</td>
+</tr>
+<tr>
+<td>西门子能源同日业绩沟通（经行业媒体引用其转录）</td>
+<td>管理层口径，二手转述</td>
+<td>另一家厂商</td>
+<td>2026-11-11</td>
+<td>104 GW = 65 GW 确定订单 + 39 GW 槽位预留；本财年 42 GW 机组订单</td>
+<td>中（结构可用，<strong>公司自己的演示稿本轮未开</strong>）</td>
+</tr>
+<tr>
+<td>软银集团 2026 财年半年报（经报道）</td>
+<td>法定披露，二手转述</td>
+<td><strong>买方</strong>，与 GE Vernova 无共同利益</td>
+<td>2026-11-11 报道</td>
+<td>为锁定发电设备支付的不可退预付款减值约 37 亿美元</td>
+<td>中高（对「预付款是真金白银」这一点是反方向的硬证据）</td>
+</tr>
+<tr>
+<td>GE Vernova 2026 年二季报新闻稿</td>
+<td>法定披露</td>
+<td>当事方</td>
+<td>2026-07-22</td>
+<td>年度产出目标：2026 三季度年化 20 GW、2028 年 24 GW、2030 年 30 GW</td>
+<td>高</td>
+</tr>
+</tbody>
+</table></div>
+<p>缺口很明显：<strong>没有任何第三方对「排到哪一年」做过独立核验</strong>。并网排队那一题里，德州是把每一个大负荷逐项核过的；燃气轮机这边没有对应的东西，只有厂商自己的分类。<strong>而且要说清楚归并方式</strong>：8-K、公司网站上的会议转录和业绩电话会都是同一个主体，算一个来源；西门子能源不复核 GE 的 122 GW，它只是用同构的口径报自己的数；买方（软银、电力公司）是交易对手，不是中立核验方。所以世界层那两项「确认」，确认的是<strong>公开披露过这些数和这些条件</strong>，不是「市场上真实的交付能力是多少」。</p>
+<p>唯一一条来自无共同利益一方的硬证据是买方的减值：它不核验 GW，但它确认了预付款这件事本身带现金代价。</p></div></section><section class="band sec" id="read"><div class="wrap cols2"><div><h2>为什么大家可能没注意到</h2><ul>
+<li>合称「backlog and slot reservation agreements」太长，缩成「backlog」就把两样合成了一样。本轮看到过这种缩写，但没有做传播样本，所以不写「一律」。</li>
+<li>两项的方向这一季是反的（订单升、预留降），单看总数看不出来。</li>
+<li>最硬的那个数（提前六年付两成）在会议转录里，不在新闻稿里。</li>
+<li>「排到 2032」听起来像一个事实，公司说的是一个明年底才会到达的状态。</li>
+</ul><h2>可学的规律</h2><ul>
+<li><strong>一句话里出现「A and B」合称的总数，先去分部页把 A 和 B 分开。</strong> 这一题里 A 升 B 降，总数却在涨。</li>
+<li>存量和流量不能互相推导：用一个季度的发货量乘四来当年产能，是本题里最常见的那个错。</li>
+<li>厂商自己的口径只能支撑「它披露过什么」。要支撑「真实能力是多少」，需要一个有权要求对方交证据的第三方——并网排队那一题有，这一题没有。</li>
+<li>最硬的数字经常在会议转录里，不在新闻稿里：提前六年付两成，这是现金，比任何 GW 都实。</li>
+<li>一个数字不在它该在的一手材料里（比如另一家的 GW），就不要让它参与加总。</li>
+</ul><h2>对 Skills 的启示</h2><ul>
+<li><code>trace-back</code> 可补：<strong>一个说法带时态的时候，要把时态抄下来</strong>。「到明年底会排满 2032」和「现在排到 2032」是两个事实，转述几乎一定丢掉前者。</li>
+<li><code>write-report</code> 可补：存量与流量在同一张图里出现时，图注必须写明哪几根条不能相减、不能相除。</li>
+<li><code>independent-count</code> 可补：<strong>用一手材料证明「某个数不在里面」也是一种高分量用法</strong>——西门子能源的新闻稿里没有 GW，这一条本身就否掉了一个流行的加总。</li>
+<li><code>scout</code> 可补：买方在交付前六年先付两成，这是典型的硬代价信号；找这类题先去翻会议转录里关于付款节奏的句子。</li>
+</ul></div><div><h2>影响</h2><p><strong>世界层。</strong> 这一题真正可用的不是 122 GW，而是三件事：两项的构成、一个季度的转化量（13 GW）与发货量（5 GW）、以及客户提前六年付两成。前两者给出速率，后者给出代价。</p>
+<p><strong>和其他题的接口。</strong> 和并网排队、大负载费率两题是同一个结构：每一道闸门有自己的总量，混用任意两道就能把比值做成任何数。区别在于德州那边有逐项核验，这边没有。</p>
+<p><strong>产能层。</strong> 30 GW/年是计划，2027 年底的 80% 是进度自评。两个都还没兑现，只能当线索。</p>
+<p><strong>投资层。</strong> 不定级。</p>
+<p><strong>价格层（单独记）。</strong> 新签合同同口径涨 10–20 个点，是公司自报，不是成交价指数。</p><h2>可能看错的地方</h2><ul>
+<li>转录是投行会议的，经过整理；虽然挂在公司自己网站上，但不是逐字速记的法定文件。</li>
+<li>「提前六年付约 20%」是平均值，不同客户差别可能很大；也没有披露这笔钱在违约时怎么处理。</li>
+<li>8-K 附件未经审计。</li>
+<li>我没有查槽位预留协议的法律条款（是否可撤、违约金多少）。公告只说它和订单不是一回事，没说它有多松。</li>
+<li>本轮没有取任何第三方对交付期的核验，也没有取二手设备价格。</li>
+<li>西门子能源那边我只读了新闻稿，以及一家行业媒体对其业绩电话会转录的引用；<strong>它自己的业绩演示稿和年报我都没有打开</strong>，所以 65 + 39 这个拆分是经二手引用的，口径细节（例如它的槽位预留协议与 GE 的是否同义）我没有核。</li>
+<li>买方减值那一条我读的是报道，不是软银集团半年报原件，所以「不可退预付款」这个对象的措辞只覆盖报道所引。</li>
+</ul><h2>接下来看什么</h2><ul>
+<li><strong>升级条件（产能层）</strong>：公司在季报里披露单季发货量连续四个季度上升，或公布一个按年计的产出口径。观察对象是 8-K 附件里的 Gas Power 分部段落，复查日 2027-04-30；兑现把产能层从线索抬到信号。</li>
+<li><strong>升级条件（约束力）</strong>：有一份披露说明槽位预留的违约条款，或出现第一例公开的取消/转让。复查日 2027-06-30。</li>
+<li><strong>升级条件（第三方核验）</strong>：出现任何对交付排期的独立核验（监管机构、电网运营方或买方的法定文件），哪怕只覆盖一部分项目。复查日 2027-06-30；这一条才能把层级从「公司披露过什么」推到「真实交付能力」。</li>
+<li><strong>证伪条件</strong>（标明证伪哪一层）：要判断「占位在退出」，必须把同一季的三项放在一起看——<strong>转成订单的 GW、新签的 GW、发货的 GW</strong>；只看槽位预留总量下降会把正常转化误判成退出（这一季就是 13 GW 转成订单、总量因此由 63 降到 58，而订单积压由 53 升到 64）。真正的证伪是：槽位预留下降而同期转单量不足以解释，且订单积压没有相应上升。若公司把 2030 年的 30 GW 计划下调，证伪的是<strong>产能层</strong>，不证伪「头条数字是两项之和」这条确认。</li>
+<li><strong>要盯的材料</strong>：GE Vernova 的 8-K 附件与 10-Q（sec.gov 可取）；西门子能源的年报；三菱重工的季度披露；买方（数据中心与公用事业）在自己的法定文件里写的交付年份。</li>
+<li>到期没发生的，在修订记录里写一句「到期未发生」，不改层级也不删条目。</li>
+</ul></div></div></section><section class="band sec" id="ledger"><div class="wrap"><h2>来源台账</h2><p class="small">正文里每个原文链接后面的「台账」二字，跳到下表对应那一行，那里有逐字引句、打开日期和这条来源用来证明什么。</p><h3>用到的链接（gas-turbine-queue-gw）</h3>
+<h3>本轮打开过</h3>
+<ul>
+<li id="s-0c505eb1">2026-10-28 · <a href="https://www.sec.gov/Archives/edgar/data/0001996810/000199681026000162/gevpressrelease3q26.htm" target="_blank" rel="noopener">https://www.sec.gov/Archives/edgar/data/0001996810/000199681026000162/gevpressrelease3q26.htm</a> · GE Vernova 三季报 8-K 新闻稿附件，用来拆开 122 GW 并取三项流量 · 原文关键一句：「Gas Power equipment backlog and slot reservation agreements grew from 116 to 122 GW; now anticipate reaching at least 130 GW by year-end 2026.」；分部页：订单积压 53 → 64 GW、槽位预留 63 → 58 GW、本季签 11 GW（8 GW 槽位预留 + 3 GW 订单）、13 GW 预留转订单、发货 5 GW；总订单 293 亿美元「increased +96% organically」、电力 218 亿美元 +178% 有机；「CAMBRIDGE, Mass., (October 28, 2026)」</li>
+<li id="s-a0165980">2026-12-03 · <a href="https://www.gevernova.com/sites/default/files/goldman-sachs-industrials-and-materials-conference-2026-ge-vernova-transcript.pdf" target="_blank" rel="noopener">https://www.gevernova.com/sites/default/files/goldman-sachs-industrials-and-materials-conference-2026-ge-vernova-transcript.pdf</a> · 公司自家网站上的投行会议转录，用来纠正时态并取硬代价 · 原文关键一句：「We're really telling you... that we'll be sold out through '32 by the end of next year.」「paying on average 20% of the Gas contract 6 years before delivery」「We did talk earlier in the year on getting to 30 gigawatts by 2030.」「doesn't mean I'm capping our output at 30 gigawatts」「By the end of 2027, 80% of what we believe needs to be added into the supply chain will be installed.」「one-third directionally to be in our slot reservation agreements securing outyear deliveries」「pricing relative to the end of last year on a like-for-like basis is up 10 to 20 points on new contracts that we're signing.」</li>
+<li id="s-223f1a17">2026-11-11 · <a href="https://www.siemens-energy.com/us/en/home/press-releases/earnings-release-q4-fy-2026--siemens-energy-reports-a-record-yea.html" target="_blank" rel="noopener">https://www.siemens-energy.com/us/en/home/press-releases/earnings-release-q4-fy-2026--siemens-energy-reports-a-record-yea.html</a> · 西门子能源财年业绩新闻稿，用来证明「104 GW」不在它自己的一手材料里 · 原文关键一句：「As a result, order backlog increased to a new record level of €164bn at fiscal year-end.」（全篇无 GW 数字）</li>
+</ul>
+<h3>经转述采用（原件本轮未开）</h3>
+<ul>
+<li>2026-11-11 · 一家行业媒体对西门子能源同日业绩电话会转录的引用 · 用来拆开该公司的 104 GW · 转述给的拆分：104 GW 年末合同量 = 65 GW 确定订单 + 39 GW 槽位预留协议，本财年另有 42 GW 燃气轮机机组订单，管理层说那 39 GW 预计在 2027 财年转成确定订单。<strong>公司自己的业绩演示稿没有打开</strong>，所以报告按「经业绩沟通披露、未开原件」记，并且不与 GE 的 122 GW 相加。</li>
+<li>2026-11-11 报道 · 软银集团 2026 财年半年报 · 用来证明「交付前六年付两成」在买方一侧已经产生实现损失 · 转述所引：为锁定美国数据中心用发电设备支付的 non-refundable advance payments 计提约 37 亿美元减值，集团净亏损约 1.12 万亿日元（约 71 亿美元）。<strong>半年报原件没有打开</strong>，所以「不可退预付款」这个对象的措辞只覆盖报道所引。</li>
+<li>2026-07-22 · GE Vernova 二季报新闻稿 · 用来撤回「公司没有公布过年产出口径」 · CEO 引语逐字「remain[s] on track to deliver 20 GW of annual gas turbine output in the third quarter of 2026」，并给 2028 年 24 GW、2030 年 30 GW。</li>
+</ul>
+<h3>未重开</h3>
+<ul>
+<li>GE Vernova 的 10-Q 正文与三季度幻灯片：本轮只取了 8-K 附件。</li>
+<li>西门子能源的业绩演示稿与年报：未开。</li>
+<li>「中国厂商在加拿大拿下 30 台」所在的通讯社发布稿（页末标 SOURCE: Adag Group，2026-10-26）：未打开，该公司官网停在验证页，因此不作为证据。</li>
+</ul>
+<h3>检索范围</h3>
+<ul>
+<li>本轮的一手页面是按「gas turbine backlog 2032」「slot reservation agreement」「non-refundable advance payment turbine」「annual gas turbine output GW」等词在公开搜索里找到的。上面「本轮打开过」一节列的是真正打开过的那几页；凡是只在检索结果标题里见过的，都记在「未重开」或「没用到的」里。</li>
+</ul>
+<h3>打不开</h3>
+<ul>
+<li>本轮没有遇到打不开的页面（sec.gov 用 WebFetch 可取，直接 curl 被容器网络策略拒绝）。</li>
+</ul></div></section><footer class="band foot" id="notes"><div class="wrap cols2"><div><h3>用到的信息源</h3><ul>
+<li>法定披露：GE Vernova 2026-10-28 的 8-K 新闻稿附件（经 sec.gov 取得）、2026-07-22 二季报新闻稿（年度产出目标那三档出自这里）。</li>
+<li>公司自家材料：2026-12-03 投行会议转录（gevernova.com）。</li>
+<li>另一家的法定披露：西门子能源 2026-11-11 Q4 FY2026 业绩新闻稿（用来证明 104 GW 不在它自己的新闻稿里）。</li>
+<li>二手转述：一家行业媒体对西门子能源同日业绩电话会转录的引用（104 = 65 + 39 的拆分出自这里，公司演示稿本轮未开）；对软银集团 2026 财年半年报的报道（37 亿美元不可退预付款减值）。</li>
+<li>检索：按「gas turbine backlog 2032」「slot reservation agreement」「non-refundable advance payment turbine」等词在公开搜索里找过一手页面，上面列出的是本轮真正打开过的。</li>
+</ul><h3>没用到的</h3><ul>
+<li>中国厂商在加拿大拿下 30 台：通讯社发布稿页末标 SOURCE: Adag Group（2026-10-26），本轮没有打开该发布稿，该公司官网停在验证页，所以不作为本报告的证据。</li>
+<li>二手燃气轮机价格：本轮没有取。</li>
+<li>GE Vernova 的 10-Q 正文与三季度演示稿：本轮只取了 8-K 附件。</li>
+<li>西门子能源自己的业绩演示稿与年报：没有打开，所以 104 = 65 + 39 这一条按「经业绩沟通披露、未开原件」记。</li>
+<li>软银集团 2026 财年半年报原件：没有打开，37 亿美元那一条的措辞只覆盖报道所引。</li>
+</ul></div><div><h3>看过但没采用</h3><ul>
+<li>几篇把 122 GW 与「约 20 GW 年产出」并排做成「要排六年」的文章：两个数的口径不同（两项之和对单季乘四），这个除法不成立。</li>
+</ul><h3>修订记录</h3><ul>
+<li>
+<p>2026-12-19 · Claude · 首版。122 GW 按公告自己的分部页拆成 64 + 58；「现在排到 2032」按公司自己的时态判为不成立；共识腿判不成立（拆开两项的正是发布方自己）；产能计划与供应链进度压在线索；另一家的 GW 数字因为不在它自己的新闻稿里而不采用。</p>
+</li>
+<li>
+<p>2026-12-19 · Codex (gpt-6.1-sol) 复核，11 条必须改。逐条回原件核过，<strong>9 条采纳、2 条按「未开原件」降级采纳</strong>：</p>
+</li>
+<li><strong>撤回「两类的法律约束力不同」</strong>：公告只区分记账与披露口径，槽位预留协议在法律上约束到什么程度，本轮打开的材料没有写；而且它显然带现金（见预付款那一节）。复核引的 2025-10-22 电话会第 20 页那段问答，我本轮没有打开，所以只撤回自己的断言，不照搬它的引述。</li>
+<li><strong>撤回「公司没有公布过年产出口径」</strong>：2026-07-22 官方二季报的 CEO 引语逐字写「remain[s] on track to deliver 20 GW of annual gas turbine output in the third quarter of 2026」，并给 2028 年 24 GW、2030 年 30 GW。单季发货 5 GW 与年化 20 GW 是同一条口径，不是媒体乘四。</li>
+<li><strong>撤回「104 GW 没有一手依据」</strong>：该公司同日业绩沟通给的是 <strong>104 GW = 65 GW 确定订单 + 39 GW 槽位预留</strong>（另有本财年 42 GW 机组订单，39 GW 预计 2027 财年转单）。我读到的是行业媒体对转录的引用，<strong>公司自己的演示稿没有打开</strong>，所以标为「经业绩沟通披露、未开演示稿原件」。顺带得出本题最该写的一点：两家龙头的头条 GW 数字是同一种构造。</li>
+<li><strong>「排到 2032」缩窄为「尚未声称整个 2032 年售罄」</strong>：转录里是「'30 and '31 and multiple slots into '32」，以及到 2027 年底拿到至少 150 GW 合同量就等于那时卖到 2032 年排满。</li>
+<li><strong>补现金与扩产的另一面</strong>：同一份 8-K 写本季资本开支 6 亿美元（自由现金流调节表里 PP&amp;E 与自用软件新增 6.47 亿美元），已经发生的投入与未来产能分开写。</li>
+<li><strong>撤掉没有样本的传播断言</strong>（「最常出现」「转述一律缩成 backlog」），改成「本轮没有做传播样本」。</li>
+<li><strong>证伪条件重写</strong>：原来那条会把正常转单误判成退出；现在要求把转单、新签、发货三项放在一起看（本季 13 GW 转单、5 GW 发货，槽位预留 63→58、订单积压 53→64）。</li>
+<li><strong>加拿大 30 台改记为「当事方新闻稿，本轮未打开」</strong>（通讯社发布稿页末标 SOURCE: Adag Group，2026-10-26），不再写成「只在转述里」。</li>
+<li><strong>世界层那两项「确认」写明确认的是公开披露</strong>，并写清归并方式：8-K、公司网站转录与业绩电话会是同一主体算一个来源；西门子能源不复核 GE 的 122 GW；买方是交易对手不是核验方。</li>
+<li><strong>台账那句引文撤下</strong>：原文是「What we're really telling you」开头，而且整句约四十词超出可引长度，改成转述。</li>
+<li><strong>补入买方的已实现损失</strong>：软银集团 2026 财年半年报（2026-11-11 报道）对为锁定美国数据中心发电设备支付的 <strong>non-refundable advance payments</strong> 计提约 <strong>37 亿美元</strong>减值，把该集团推到约 1.12 万亿日元净亏损。这条写进基线——它是本题里唯一来自无共同利益一方的硬证据。半年报原件本轮未开，措辞只覆盖报道所引。</li>
+</ul></div></div></footer>
+</main>
+</body></html>

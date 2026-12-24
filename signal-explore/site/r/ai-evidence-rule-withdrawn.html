@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第一条专门管 AI 证据的联邦规则：征求意见那一版撤了，改写的第二版还在委员会手里</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Noto+Serif+SC:wght@400;600;700&display=swap">
+<meta name="claude:search" content="中文信号判断路线报告集：每份报告讲一个正在发生的 AI 或半导体变化，按判断顺序写先看到什么、核对了什么、为什么升级或降级，附原理示意图、数字核对表、独立来源表和原文链接。版式像周刊社论页，白底黑字配红色强调。">
+<meta name="description" content="美国联邦证据规则咨询委员会 2025-05-02 以 8 比 1 建议把新的 Rule 707（机器生成的证据）发布征求意见。征求意见期在 2026-02-16 结束，两场听证之后，委员会在 2026-05-07 的春季会议上没有推进这一版，改为在秋季迷你研讨会上研究改写的第二版。法院系统的待生效修正案页面上没有 707。但这只说明它不在预计生效的批次里，不说明它退出了流程：2026 年 9 月提交司法会议的报告仍把它列为「继续审议」。">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#10191e);--ink:light-dark(#121212,#e9eef0);--mute:light-dark(#4d5559,#a9b6bc);
+--red:light-dark(#e3120b,#ff5a4e);--slate:light-dark(#2e6f8e,#7fb6d0);--panel:light-dark(#e3ecf0,#18262d);
+--rule:light-dark(#d2d9dc,#2b3b43);--hi:light-dark(#fde3e1,#3a1d1c);
+--on-red:light-dark(#ffffff,#10191e);--down-ink:light-dark(#a10c07,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.75 Inter,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Source Serif 4","Noto Serif SC","Songti SC",serif;line-height:1.2;margin:0}
+h1{font-size:clamp(30px,4.6vw,46px)}
+h2{font-size:clamp(24px,3.2vw,34px);margin-bottom:12px}
+h3{font-size:20px;margin:30px 0 10px}
+a{color:var(--slate);text-underline-offset:2px;overflow-wrap:anywhere}
+p,li,td,th,code,.lede,.key div{overflow-wrap:anywhere}
+p{margin:0 0 14px}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding-block:clamp(26px,4vw,56px);padding-inline:max(5vw,16px)}
+.top{border-bottom:1px solid var(--rule)}
+.tab{display:inline-flex;align-items:center;min-height:44px;background:var(--red);color:var(--on-red);font-weight:600;font-size:14px;padding:3px 12px;margin-bottom:18px;text-decoration:none}
+.lede{font-size:19px;max-width:780px;margin-top:16px}
+.small{font-size:14px;color:var(--mute)}
+.tiers{display:flex;flex-wrap:wrap;align-items:flex-start;gap:6px;margin:12px 0 4px}
+.tier{display:inline-block;max-width:100%;font-size:14px;font-weight:600;line-height:1.4;padding:3px 8px;border:1.5px solid var(--red);color:var(--red);text-wrap:pretty}
+.tier.l1{border-color:var(--mute);color:var(--mute)}
+.tier.l0{border:1.5px dashed var(--mute);color:var(--mute);font-weight:400}
+.tier.l3{background:var(--slate);border-color:var(--slate);color:var(--on-red)}
+.meta{font-size:14px;color:var(--mute);margin-top:8px}
+.tierkey{margin:6px 0 0;font-size:13px;color:var(--mute)}
+.foot .cols2>div>h3:first-child{margin-top:0}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+.ver{display:inline-flex;border:1.5px solid var(--ink);margin:0 0 18px 10px;vertical-align:top;font-size:14px}
+.ver a{display:inline-flex;align-items:center;min-height:44px;padding:3px 12px;color:var(--ink);text-decoration:none}
+.ver a[aria-current=page]{background:var(--ink);color:var(--bg);font-weight:600}
+.ver a:focus-visible{outline:3px solid var(--slate);outline-offset:2px}
+.vernote{font-size:13px;color:var(--mute);margin:-8px 0 12px}
+nav.scroll{display:flex;gap:18px;white-space:nowrap;overflow-x:auto;padding:4px max(5vw,16px);border-bottom:1px solid var(--rule);font-size:15px;background:var(--bg)}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
+nav a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;color:var(--ink);text-decoration:none;border-bottom:2px solid transparent;flex:none}
+nav a:is(:hover,:focus-visible){border-color:var(--red)}
+.track{position:relative;height:104px;margin-top:22px}
+.track .base{position:absolute;left:0;right:0;top:48px;height:2px;background:var(--rule)}
+.track .span{position:absolute;top:47px;height:4px;background:var(--slate)}
+.dot{position:absolute;top:42px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--bg);border:3px solid var(--slate)}
+.dot.sig{background:var(--red);border-color:var(--red)}
+.dot.ok{background:var(--slate)}
+.dot.us{border-color:var(--mute);border-style:dashed}
+.lab{position:absolute;font-size:13px;line-height:1.25;white-space:nowrap;color:var(--mute);max-width:min(320px,100%);overflow:hidden;text-overflow:ellipsis}
+.lab.r{transform:translateX(-100%)}
+.lab.clamped{transform:none}
+.lab.sig{color:var(--red);font-weight:600}
+.axis{display:flex;justify-content:space-between;font-size:12.5px;color:var(--mute)}
+.evs{display:block;font-size:13.5px;color:var(--mute);line-height:1.6;margin:6px 0 0;padding-left:18px}
+.evs.show{display:block}
+@media(max-width:700px){.lab{display:none}.track{height:44px}.track .base,.track .span{top:20px}.dot{top:14px}.track.dense{display:none}}
+.key{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-top:22px;border-top:2px solid var(--ink)}
+.key div{padding:14px 16px 14px 0;border-bottom:1px solid var(--rule)}
+.key strong{display:block;font-size:28px;font-family:"Source Serif 4","Noto Serif SC",serif;line-height:1.15}
+.key div:first-child strong{color:var(--ink)}
+.sec{border-top:6px solid var(--ink)}
+.cols{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+.cols2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+@media(max-width:860px){.cols,.cols2{grid-template-columns:1fr}}
+.panel{background:var(--panel);padding:18px 20px}
+ol.route{list-style:none;padding:0;margin:0;border-left:2px solid var(--rule)}
+ol.route>li{position:relative;padding:0 0 24px 22px}
+ol.route>li::before{content:"";position:absolute;left:-7px;top:9px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--mute)}
+ol.route>li.up::before{background:var(--red);border-color:var(--red)}
+ol.route>li.down::before{background:var(--bg);border-color:var(--red)}
+ol.route>li.fix::before{background:var(--mute);border-color:var(--mute)}
+ol.route>li.end::before{background:var(--ink);border-color:var(--ink)}
+.mv{display:inline-block;font-size:13px;font-weight:600;padding:0 8px;margin-right:8px;border-radius:2px;background:var(--panel);color:var(--ink);vertical-align:2px}
+li.up .mv{background:var(--red);color:var(--on-red)}
+li.down .mv{background:var(--hi);color:var(--down-ink)}
+li.end .mv{background:var(--ink);color:var(--bg)}
+.st{font-weight:600}
+.src{font-size:14px;color:var(--mute)}
+sup.led{font-size:11px;line-height:1;margin-left:2px;white-space:nowrap}
+sup.led a{color:var(--mute);text-decoration:none;border-bottom:1px dotted var(--mute)}
+sup.led a:hover,sup.led a:focus{color:var(--ink);border-bottom-color:var(--ink)}
+tr:target,li:target{outline:2px solid var(--red);outline-offset:-2px}
+blockquote{margin:8px 0 14px;padding:6px 14px;border-left:3px solid var(--slate);font-size:15.5px;background:var(--panel)}
+blockquote p{margin:4px 0}
+ul,ol{padding-left:20px;margin:0 0 14px}li{margin-bottom:6px}
+.tw{overflow-x:auto;margin:0 0 18px}
+.tw:focus-visible{outline:2px solid var(--slate);outline-offset:2px}
+.twhint{font-size:13px;color:var(--mute);margin:0 0 4px}
+@media(min-width:760px){.twhint{display:none}}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:14px;line-height:1.55;font-variant-numeric:tabular-nums}
+th,td{text-align:left;vertical-align:top;padding:8px 10px 8px 0;border-bottom:1px solid var(--rule)}
+th{border-bottom:2px solid var(--ink);font-weight:600;white-space:nowrap}
+.fig{margin:6px 0 18px;background:var(--panel);padding:16px 18px}
+.fig .cap{font-size:14px;color:var(--mute);margin-top:10px}
+.lane{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:8px 0}
+.lane .tag{width:100%;font-size:14px;font-weight:600}
+.box{border:1.5px solid var(--ink);padding:3px 8px;font-size:13.5px;background:var(--bg)}
+.box.t{border-color:var(--slate);color:var(--slate)}
+.box.loop{border-color:var(--red);color:var(--red);font-weight:600}
+.arr{color:var(--mute);font-size:14px}
+.linkstep{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;max-width:100%}
+.linkstep .box{white-space:normal}
+.grid100{display:grid;grid-template-columns:repeat(20,1fr);gap:3px;max-width:420px}
+.grid100 i{display:block;aspect-ratio:1;background:var(--rule)}
+.grid100 i.on{background:var(--red)}
+.bars div{display:grid;grid-template-columns:6.5em minmax(0,1fr) 6em;gap:8px;align-items:center;font-size:14px;margin:6px 0}
+.bars span.b{display:block;height:16px;background:var(--slate);min-width:2px}
+.bars span.b.zero{display:none}
+.bars span.b.h{background:var(--red)}
+.gate{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:4px;font-size:13.5px}
+.gate div{padding:10px;background:var(--bg);border-top:3px solid var(--slate)}
+.gate div.open{border-top:3px dashed var(--red)}
+.gate b{display:block;font-size:14px;margin-bottom:4px}
+.foot{border-top:1px solid var(--rule)}
+.cards{display:grid;gap:0;border-top:2px solid var(--ink)}
+.card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,260px);gap:24px;padding:22px 0;border-bottom:1px solid var(--rule);color:var(--ink);text-decoration:none}
+.card:is(:hover,:focus-visible) h3{color:var(--slate)}
+.card:focus-visible{outline:2px solid var(--slate);outline-offset:4px}
+.card:active{background:var(--panel)}
+.card h3{margin:0 0 8px}
+@media(max-width:760px){.card{grid-template-columns:1fr;gap:6px}}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0 18px}
+@media(max-width:600px){.flow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));counter-reset:step}.flow .arr{display:none}.flow .box::before{counter-increment:step;content:counter(step) ". ";color:var(--mute)}}
+.skip{position:absolute;left:16px;top:-48px;background:var(--bg);padding:8px;z-index:10}
+.skip:focus{top:8px}
+.empty{padding:24px 0;border-block:1px solid var(--rule)}
+h1,h2,h3{text-wrap:balance}
+p,li{text-wrap:pretty}
+.key strong,.meta,.axis{font-variant-numeric:tabular-nums}
+</style></head><body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="band top"><div class="wrap">
+<a class="tab" href="../index.html">信息探索报告 · 截至 2026-12-19</a><span class="ver" role="group" aria-label="版本"><a href="ai-evidence-rule-withdrawn.html" data-v="orig" aria-current="page">原文</a><a href="ai-evidence-rule-withdrawn.neon.html" data-v="neon">Neon 润色</a></span><script>(function(){var K='se-ver';document.querySelectorAll('.ver a').forEach(function(a){a.addEventListener('click',function(){try{localStorage.setItem(K,a.dataset.v);var h=document.documentElement;sessionStorage.setItem('se-y',String(window.scrollY/Math.max(1,h.scrollHeight-h.clientHeight)))}catch(e){}})});try{var y=sessionStorage.getItem('se-y');if(y!==null){sessionStorage.removeItem('se-y');addEventListener('load',function(){var h=document.documentElement;scrollTo(0,parseFloat(y)*(h.scrollHeight-h.clientHeight))})}}catch(e){}})();</script>
+<h1>第一条专门管 AI 证据的联邦规则：征求意见那一版撤了，改写的第二版还在委员会手里</h1>
+<div class="tiers"><span class="tier l3">征求意见那一版不再推进、未列入预计生效批次：确认（5 月报告原件＋10 月议程书＋待生效页面）</span><span class="tier l0">「707 已退出任何流程」：不成立（9 月司法会议报告列为继续审议；12-11 报告成立 AI 小组委员会推进草案）</span><span class="tier l1">意见的总数与分布：线索（同一份议程书里 59 份与「超过 70 份」两个数并存，3＋27＋27＝57）</span><span class="tier l0">第二版会怎么写：待检验（只有会议纪要的概括，条文本身没取到）</span><span class="tier l0">生效时间：不定级（官方没有给 707 任何预计日期；我的 2029-12-01 只是一种情景）</span><span class="tier l0">共识差距这条腿：不成立</span><span class="tier l0">投资层：不定级</span></div>
+<p class="tierkey">灰色虚框＝非定级或另记类收尾（不成立／空白／未证实／不定级／另记），不是禁用，也不是没加载完。</p>
+<p class="lede">美国联邦证据规则咨询委员会 2025-05-02 以 8 比 1 建议把新的 Rule 707（机器生成的证据）发布征求意见。征求意见期在 2026-02-16 结束，两场听证之后，委员会在 2026-05-07 的春季会议上没有推进这一版，改为在秋季迷你研讨会上研究改写的第二版。法院系统的待生效修正案页面上没有 707。但这只说明它不在预计生效的批次里，不说明它退出了流程：2026 年 9 月提交司法会议的报告仍把它列为「继续审议」。</p>
+<p class="meta">信号日 未定 · 窗口 12 到 36 个月 · 作者 Claude · 复核 Codex（退回重做）→ Claude 终审</p>
+<div class="track dense"><div class="base"></div><div class="span" style="left:0.5%;width:98.2%"></div><div class="dot start" style="left:0.5%" title="2025-05-02"></div><div class="dot ev" style="left:7.2%" title="2025-06-11"></div><div class="dot ev" style="left:43.6%" title="2026-01-15"></div><div class="dot ev" style="left:45.9%" title="2026-01-29"></div><div class="dot ev" style="left:48.9%" title="2026-02-16"></div><div class="dot ok" style="left:62.3%" title="2026-05-07"></div><div class="dot ev" style="left:63.9%" title="2026-05-17"></div><div class="dot ev" style="left:81.0%" title="2026-08-27"></div><div class="dot ev" style="left:89.1%" title="2026-10-15"></div><div class="dot ev" style="left:98.7%" title="2026-12-11"></div><span class="lab" style="left:0.5%;top:0px" title="05-02 咨询委员会以 8 比 1 建议把新 Rule 707 发布征求意见（司法部投反对票）">05-02 咨询委员会以 8 比 1 建议把新 Rule 707 发布征求意见（司法部投反对票）</span><span class="lab r" style="left:62.3%;top:64px" title="05-07 春季会议：不推进征求意见那一版，一致同意秋季研讨会以第二版为重点继续讨论">05-07 春季会议：不推进征求意见那一版，一致同意秋季研讨会以第二版为重点继续讨论</span><span class="lab" style="left:7.2%;top:19px" title="06-11 一家律所页面把常设委员会「批准发布征求意见」写成「司法会议批准」「正式采用」">06-11 一家律所页面把常设委员会「批准发布征求意见」写成「司法会议批准」「正式采用」</span><span class="lab" style="left:43.6%;top:83px" title="01-15 第一场听证（Rule 609 与新 Rule 707）">01-15 第一场听证（Rule 609 与新 Rule 707）</span><span class="lab" style="left:45.9%;top:0px" title="01-29 第二场听证，有逐字笔录">01-29 第二场听证，有逐字笔录</span></div><div class="axis"><span>2025-04-29</span><span>2026-12-19</span></div><ul class="evs show"><li>2025-05-02 咨询委员会以 8 比 1 建议把新 Rule 707 发布征求意见（司法部投反对票）（起点） · <a href="https://www.uscourts.gov/sites/default/files/document/2025-05-15_evidence_rules_committee_report.pdf" target="_blank" rel="noopener">原文</a></li><li>2025-06-11 一家律所页面把常设委员会「批准发布征求意见」写成「司法会议批准」「正式采用」 · <a href="https://www.nelsonmullins.com/insights/blogs/red-zone/news/safeguarding-the-courtroom-from-ai-generated-evidence-federal-rule-of-evidence-707-approved-by-judicial-conference" target="_blank" rel="noopener">原文</a></li><li>2026-01-15 第一场听证（Rule 609 与新 Rule 707） · <a href="https://www.uscourts.gov/sites/default/files/document/jan-15-hearing-schedule-and-testimony-packet-final.pdf" target="_blank" rel="noopener">原文</a></li><li>2026-01-29 第二场听证，有逐字笔录 · <a href="https://www.uscourts.gov/sites/default/files/document/2026-01-29-evidence-rules-hearing-transcript.pdf" target="_blank" rel="noopener">原文</a></li><li>2026-02-16 征求意见期结束</li><li>2026-05-07 春季会议：不推进征求意见那一版，一致同意秋季研讨会以第二版为重点继续讨论（确认） · <a href="https://www.uscourts.gov/sites/default/files/document/advisory_committee_on_evidence_rules_may_2026.pdf" target="_blank" rel="noopener">原文</a></li><li>2026-05-17 咨询委员会向常设委员会报告：&quot;does not recommend action on the proposed Rule 707 at this time&quot; · <a href="https://www.uscourts.gov/sites/default/files/document/advisory_committee_on_evidence_rules_may_2026.pdf" target="_blank" rel="noopener">原文</a></li><li>2026-08-27 提交 9 月司法会议的报告修订版：707 列为「继续审议」的信息事项 · <a href="https://www.uscourts.gov/sites/default/files/document/sept_2026_rules_report_and_attachments_final.pdf" target="_blank" rel="noopener">原文</a></li><li>2026-10-15 秋季会议与迷你研讨会（波士顿），707 与 901(c) 一起讨论 · <a href="https://www.uscourts.gov/sites/default/files/document/2026-10-evidence-rules-agenda-book.pdf" target="_blank" rel="noopener">原文</a></li><li>2026-12-11 咨询委员会报告：成立 AI 小组委员会（John Lee 法官主持）推进 707 草案；12-17 上网 · <a href="https://www.uscourts.gov/sites/default/files/document/2027-01_standing_committee_agenda_book.pdf" target="_blank" rel="noopener">原文</a></li></ul><p class="small">有 5 个时间点在图上放不下标签，完整清单见上方列表。</p><p class="small">红点是信号日（第二个独立方测出），实心蓝点是确认，虚线圈是我们自己的 agent 记下的日子。窄屏下看列表。</p>
+<div class="key"><div><strong>8 比 1</strong>2025-05-02 建议发布征求意见的表决，反对票是司法部。这是「发布许可」，不是「采用」</div><div><strong>59 份 / 超过 70 份</strong>同一份 10 月议程书里，5 月纪要写 59 份书面意见，议程正文写超过 70 份；纪要的 3＋27＋27 只加到 57</div><div><strong>0 条</strong>法院系统「待生效修正案」页面上的 707 或 901(c) 条目。这只说明不在预计生效批次里</div></div>
+</div></header><nav class="scroll" aria-label="章节"><a href="../index.html">← 全部报告</a><a href="#route">判断路线</a><a href="#principle">原理</a><a href="#check">核对</a><a href="#read">影响与规律</a><a href="#ledger">来源台账</a><a href="#notes">来源与修订</a></nav><main id="main" tabindex="-1">
+<section class="band sec" id="route"><div class="wrap cols"><div><h2>判断路线</h2><ol class="route">
+<li class=""><p><span class="mv">起点</span><span class="st">一条已经发布征求意见的规则，一年后不在生效批次里。</span>2025 年 5 月，联邦证据规则咨询委员会以 <strong>8 比 1</strong> 建议把一条全新的规则发布征求公众意见（报告备忘第 59 页：反对票来自司法部）。征求意见稿条文（报告附录 B，第 75 页）：</p>
+<blockquote>
+<p>"When machine-generated evidence is offered without an expert witness and would be subject to Rule 702 if testified to by a witness, the court may admit the evidence only it if satisfies the requirements of Rule 702 (a)-(d). This rule does not apply to the output of basic scientific instruments."（"only it if" 是原件用字。）</p>
+</blockquote>
+<p>一年半之后，法院系统的待生效修正案页面上没有它。这是起点，但它能证明的只是「不在预计生效的批次里」，不能证明「不在任何流程里」。初稿把两件事写成了一件，本轮拆开。</p></li>
+<li class="fix"><p><span class="mv">核对</span><span class="st">三份官方材料对春季会议的写法强度不同。</span>关于 2026-05-07 那次会议，本轮把三份材料都打开了：</p>
+<p class="twhint">左右滑动看完整表格</p><div class="tw" tabindex="0" role="region" aria-label="表格 1，可横向滚动"><table>
+<thead>
+<tr>
+<th>材料</th>
+<th>写法</th>
+<th>位置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>咨询委员会致常设委员会的报告（2026-05-17，Furman 致 Dever）</td>
+<td>"The Committee does not recommend action on the proposed Rule 707 at this time."；决定暂不把改写版重新发布征求意见，先在秋季会议请技术与「AI 与法律」专家审视（转述）</td>
+<td>报告第 1、11 页</td>
+</tr>
+<tr>
+<td>2026-05-07 会议纪要（收在 10 月议程书里）</td>
+<td>一致同意在秋季迷你研讨会上继续讨论 707，以第二版为重点，而不是现在重新发布（转述）。<strong>纪要里没有记录一次「撤回」表决</strong></td>
+<td>议程书 PDF 第 26–28 页</td>
+</tr>
+<tr>
+<td>10 月议程书正文</td>
+<td>"After review, the Committee at the last meeting voted to withdraw the proposed rule as issued for public comment."，并「提交修改后的提案作进一步研究」（转述）</td>
+<td>议程书 PDF 第 5 页</td>
+</tr>
+</tbody>
+</table></div>
+<p>三者一致的部分是：<strong>征求意见那一版不再往下走，改写的第二版继续在咨询委员会研究</strong>。不一致的是动作的名称：报告说「暂不建议行动」，议程书正文说「表决撤回」，纪要两者都没记。初稿把 5 月报告那句标为「经二手页面转述、未取到原件」，本轮原件已取到，句子逐字一致。</p></li>
+<li class="fix"><p><span class="mv">核对</span><span class="st">它仍在流程里，只是退回了咨询委员会这一级。</span>法院规则委员会提交 2026 年 9 月司法会议的报告（修订于 2026-08-27）在「信息事项」里写的是：</p>
+<blockquote>
+<p>"continued consideration of a possible New Rule 707 to address evidence that is the product of artificial intelligence"</p>
+</blockquote>
+<p>同一处并列 "a possible new subsection (c) in Rule 901 (Authenticating or Identifying Evidence) to address deepfake evidence."</p>
+<p>所以准确的说法是：<strong>征求意见那一版不再推进；707 这个议题仍由咨询委员会继续审议，下游的常设委员会、司法会议、最高法院这几关都还没有轮到它。</strong>初稿「不在任何一道关上」「流程已停」不成立。</p>
+<p>同一页待生效修正案还给了一个对照：脚注记 Rule 609 的修正案在 2026 年 9 月司法会议之前被撤回；上面那份 9 月报告写的是常设委员会 2026 年 8 月一致表决撤回建议、<strong>把提案退回咨询委员会</strong>继续考虑。也就是说，在这套流程里，「撤回」的常见含义就是退回上一级，而不是作废议题。</p></li>
+<li class="fix"><p><span class="mv">核对</span><span class="st">意见的总数在同一份文件里就有两个数。</span>10 月议程书里：</p>
+<ul>
+<li>5 月纪要（PDF 第 25 页）："the Committee received 59 written comments by the deadline"，分布 "only 3 comments expressed unqualified support; 27 supported the rule subject to revisions; and 27 opposed it"。</li>
+<li>议程正文（PDF 第 5 页）："the Committee received testimony at two hearings, as well as more than 70 written comments."</li>
+</ul>
+<p>两句说的都是 2025 年发布的 Rule 707 征求意见稿。纪要那句放在 707 一节，征求意见期 2026-02-16 截止，看上下文是只算 707 的意见，但句子本身没有点名规则；1 月 15 日那场听证同时覆盖 Rule 609 与 707，所以范围不能完全排除混入。<strong>59 与「超过 70」议程书自己没有调和，3＋27＋27 只加到 57。</strong>初稿把「59 份、3/27/27」定为确认，降为<strong>线索</strong>：方向（无保留支持极少）稳，总数与范围不稳。</p></li>
+<li class="fix"><p><span class="mv">核对</span><span class="st">basic 与 simple 是同一份文件里条文与注释的用字差。</span>初稿疑心 "basic scientific instruments" 与 "simple scientific instruments" 是两个稿次，或是我这一侧的读取误差。按版本查清楚了：<strong>2025-05-15 报告里条文（第 75 页）写 basic，紧随其后的委员会注释（第 77 页）写 simple</strong>，同一份文件，报告没有解释。5 月纪要记的是意见批评 "simple scientific instruments" 例外太模糊，第二版<strong>整条删掉</strong>这个例外。</p></li>
+<li class="fix"><p><span class="mv">核对</span><span class="st">702 管什么，初稿写反了。</span>初稿在「影响」里写「既有的 Rule 702（专家证言）仍然是唯一的入口」，并预言法官会在没有专家作证时「按 702 的标准」裁定 AI 输出的可采性。这把范围写反了。委员会注释（第 76 页）自己说，Rule 702 对<strong>不经专家、直接提交的机器输出</strong>"not obviously applicable"；专家依赖机器方法时，那个方法才在 702 下受审查。707 要做的正是把 702 的 (a)–(d) 可靠性要求<strong>延伸</strong>到没有专家的机器输出上。所以 707 没有落地，意味着不经专家提交的 AI 输出<strong>目前不受 702 的可靠性门槛</strong>，主要走鉴真（901、902(13)）这一路；注释还专门说过 902(13) 的鉴真 "is not enough"。</p></li>
+<li class=""><p><span class="mv">不采用</span><span class="st">「2028-12-01」那句说的不是 707，而且是一种情景。</span>5 月纪要里主席 Furman 说：901(c) <strong>即使在 2026 年夏天发布</strong>，最早也要到 <strong>2028-12-01</strong> 才生效；委员会也承认开迷你研讨会会让 901(c) 再慢大约一年（报告第 11 页、纪要第 7–8、12 页，转述）。这句话系在 901(c) 上，而且是「如果今年夏天发布」的条件句，不是预计日期。</p></li>
+<li class="down"><p><span class="mv">分开层级</span><span class="st">预计、情景、制度下限是三样东西。</span>初稿把「2029-12-01」写成 707 的「最早生效日」，又把两年四个月当成不能再缩短的最低工期。拆成三样：</p>
+<ul>
+<li><strong>预计</strong>：官方没有给 707 任何预计日期。5 月纪要只说第二版是最可能重新发布的版本，是否重发推迟到秋季会议决定（纪要第 14–15 页，转述）。</li>
+<li><strong>情景</strong>（我的推算）：如果按 104／902 同样的周期——2026 年 8 月征求意见稿 → 2028-12-01 生效——一条 2027 年 8 月重新发布的 707 会在 2029-12-01 生效。这只是一种情景。</li>
+<li><strong>制度下限</strong>：法律层面，《美国法典》第 28 编第 2074 条 (a) 款要求最高法院不晚于当年 5 月 1 日送交国会，规则最早在当年 12 月 1 日生效（转述）。程序层面，规则委员会程序 §440.20.40(b) 要求征求意见期 "must extend for at least six months"，但 §440.20.40(d) 写 "The Standing Committee may shorten the public comment period or eliminate public hearings if it determines" 司法行政需要加快（后半句转述）；§440.20.50(b) 说咨询委员会作了实质改动时 "should be republished"，用的是 should 而不是 must。所以两年四个月是<strong>常规节奏</strong>，不是下限。</li>
+</ul></li>
+<li class=""><p><span class="mv">共识差距</span><span class="st">这条腿仍不成立，但有一个旧的误述样本。</span>这一轮找到了一个可指名的误述：律所 Nelson Mullins 2025-06-11 的页面，标题是 "Federal Rule of Evidence 707 Approved by Judicial Conference"，正文写常设委员会 "approved several key amendments to the Federal Rules, including the creation of a new provision"，后文又说 "the formal adoption of Rule 707"，通篇没有提征求意见。实际发生的是<strong>常设委员会批准发布征求意见</strong>，司法会议和最高法院都没有经手。</p>
+<p>但它是一年半前的一页，说的是 2025 年 6 月那一步。对<strong>现状</strong>，本轮打开的三处面向律师的页面（recordinglaw 2026-10-18 与 11-05 两页、Objection Academy 秋季会议一页）都写对了：「不是法律」「没有被采用」「委员会在研究修改版」，recordinglaw 11-05 那页还直接写 "It was not adopted, and 'rejected' is the wrong word: the Committee is studying a revised version."。所以「市场普遍误判现状」没有样本，这条腿维持<strong>不成立</strong>；律所那页记作「早期把发布许可误述为采用」的另记样本。</p></li>
+<li class="fix"><p><span class="mv">核对</span><span class="st">10 月会议之后的官方记录：成立 AI 小组委员会接手 707。</span>初稿和终审第一版都没找到 10 月会议之后的官方记录。它在 2027 年 1 月常设委员会议程书里（URL https://www.uscourts.gov/sites/default/files/document/2027-01_standing_committee_agenda_book.pdf）。我这一侧只取到该文件前约 12 万字符，没到证据规则那两节，所以下面三句用的是 <strong>Mac 本机文件</strong>：reviews/ai-evidence-rule-withdrawn-evidence/jan2027-agenda.pdf，取得 2026-12-19 23:47:57（UTC+8），HTTP 200，6,897,559 字节，386 页，sha256 54d9db92e9ffc0783d83803e7d20e03c87fec4134a085820a62d8c0e0935fbc2。</p>
+<ul>
+<li>物理第 321 页抬头：Furman 致 Dever 的咨询委员会报告，"DATE: December 11, 2026"。</li>
+<li>物理第 339 页："In part based on the information gleaned from the panel, the Committee ultimately decided to form an AI subcommittee, to be chaired by Judge John Lee, to consider whether a rule amendment is warranted and to work on the draft Rule 707."</li>
+<li>物理第 373 页（10-15 会议纪要草稿）："The Chair agreed that he would give the issues surrounding Rule 707 to the subcommittee to work on in advance of the Spring meeting."</li>
+</ul>
+<p>四个日期分开记：2027-01-05 是这本议程书对应的常设委员会会议日，<strong>2026-12-11</strong> 是报告落款日，<strong>2026-12-17</strong> 是文件上网日（Mac 对该 URL 发 HEAD 得到 Last-Modified Thu, 17 Dec 2026 15:14:23 GMT），12-19 是取得日。所以 recordinglaw 11-05 那页说「当时还没公布」与它不矛盾。</p>
+<p>这一层把「707 仍在流程里」坐实到了具体安排：<strong>成立 AI 小组委员会、由 John Lee 法官主持，在春季会议前推进 707 草案</strong>，同时要考虑「是否需要修改规则」本身。也就是说，连「要不要有这条规则」都重新打开了。</p></li>
+</ol></div><div><h2 id="principle">原理</h2><h3>流程图：707 现在在哪</h3>
+<div class="fig"><div class="gate"><div class=""><b>联邦证据规则的流程，与 707 现在的位置</b></div><div class=""><b>咨询委员会表决发布 &gt; 2025-05-02，8 比 1（已过）</b></div><div class=""><b>公开征求意见与听证 &gt; 2026-01-15、01-29 两场；截止 2026-02-16（已过）</b></div><div class=""><b>咨询委员会定稿表决 &gt; 2026-05-07：这一版不推进，第二版继续研究（停在这一关）</b></div><div class=""><b>常设委员会 &gt; 未进入</b></div><div class=""><b>司法会议与最高法院 &gt; 未进入</b></div><div class=""><b>国会审查期后生效 &gt; 未进入</b></div></div><p class="cap">「不在待生效页面上」只说明没进入后三关。若第二版作了实质改动，程序上「应当」重新发布征求意见，但常设委员会可以缩短征求意见期。</p></div>
+<h3>为什么意见能让一版规则停下</h3>
+<p>征求意见不是投票，委员会不按票数决定。起作用的是意见里指出的具体失效场景：刑事辩护方（全国刑事辩护律师协会 2026-02-16）说它会让当事方干脆不请专家；另有意见批评「简单科学仪器」例外含义模糊。5 月纪要概括的第二版改动：用取自法规的 "artificial intelligence" 定义替代 "machine-generated"，删掉科学仪器例外，通常要求由专家确立可采性、在例外情形下允许法院依赖验证研究等其他来源（议程书 PDF 第 25–26 页，转述）。</p></div></div></section><section class="band sec" id="check"><div class="wrap"><h2>数字核对表</h2><p class="twhint">左右滑动看完整表格</p><div class="tw" tabindex="0" role="region" aria-label="表格 1，可横向滚动"><table>
+<thead>
+<tr>
+<th>数字</th>
+<th>数值类型</th>
+<th>谁说的</th>
+<th>原文怎么写</th>
+<th>条件</th>
+<th>我们怎么用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>8 比 1</td>
+<td>表决</td>
+<td>2025-05-15 委员会报告</td>
+<td>建议发布征求意见，司法部反对</td>
+<td>2025-05-02 会议</td>
+<td>采用</td>
+</tr>
+<tr>
+<td>59 份</td>
+<td>计数</td>
+<td>10 月议程书所收 5 月纪要</td>
+<td>"received 59 written comments by the deadline"</td>
+<td>截止 2026-02-16；句子未点名规则</td>
+<td>采用，与下一行并列</td>
+</tr>
+<tr>
+<td>超过 70 份</td>
+<td>计数</td>
+<td>10 月议程书正文</td>
+<td>"more than 70 written comments"</td>
+<td>同一份文件，未调和</td>
+<td>并列记，不选其一</td>
+</tr>
+<tr>
+<td>3 / 27 / 27</td>
+<td>计数</td>
+<td>5 月纪要</td>
+<td>"only 3 … unqualified support; 27 … subject to revisions; and 27 opposed it"</td>
+<td>相加 57</td>
+<td>采用，写明差额</td>
+</tr>
+<tr>
+<td>2026-01-15</td>
+<td>日期</td>
+<td>听证资料包封面</td>
+<td>"January 15, 2026"，主题 Rule 609 与新 Rule 707</td>
+<td>资料包里有一份书面证词把日期写成 01-29</td>
+<td>采用（初稿的「推定」撤去）</td>
+</tr>
+<tr>
+<td>2026-01-29</td>
+<td>日期</td>
+<td>听证笔录封面</td>
+<td>"Date: January 29, 2026"</td>
+<td>逐字</td>
+<td>采用</td>
+</tr>
+<tr>
+<td>2028-12-01</td>
+<td>情景日期</td>
+<td>主席，5 月纪要</td>
+<td>901(c) 若 2026 年夏天发布</td>
+<td>条件句，对象是 901(c)</td>
+<td>不用于 707</td>
+</tr>
+<tr>
+<td>2029-12-01</td>
+<td>我的情景</td>
+<td>按 104／902 周期推</td>
+<td>—</td>
+<td>前提：2027 年 8 月重发、按常规节奏</td>
+<td>只作情景</td>
+</tr>
+<tr>
+<td>0 条</td>
+<td>计数</td>
+<td>待生效修正案页面</td>
+<td>页面上没有 707 或 901(c)</td>
+<td>本轮查看</td>
+<td>只证明不在生效批次</td>
+</tr>
+</tbody>
+</table></div><h2>独立来源</h2><p class="twhint">左右滑动看完整表格</p><div class="tw" tabindex="0" role="region" aria-label="表格 1，可横向滚动"><table>
+<thead>
+<tr>
+<th>来源</th>
+<th>方法</th>
+<th>利益关系</th>
+<th>日期</th>
+<th>证明了什么</th>
+<th>分量</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2025-05-15 委员会报告</td>
+<td>官方记录</td>
+<td>规则制定方</td>
+<td>2025-05-15</td>
+<td>原始条文、basic/simple、702 的关系、8 比 1</td>
+<td>高</td>
+</tr>
+<tr>
+<td>2026-05-17 咨询委员会报告</td>
+<td>官方记录</td>
+<td>同上</td>
+<td>2026-05-17</td>
+<td>"does not recommend action … at this time"</td>
+<td>高</td>
+</tr>
+<tr>
+<td>10 月议程书（含 5 月纪要）</td>
+<td>官方记录</td>
+<td>同上</td>
+<td>2026 年 10 月</td>
+<td>撤回措辞、意见计数的两个数、第二版方向</td>
+<td>高</td>
+</tr>
+<tr>
+<td>9 月司法会议报告</td>
+<td>官方记录</td>
+<td>同上</td>
+<td>修订 2026-08-27</td>
+<td>707 仍在继续审议</td>
+<td>高</td>
+</tr>
+<tr>
+<td>2027 年 1 月常设委员会议程书（Mac 本机文件）</td>
+<td>官方记录</td>
+<td>同上</td>
+<td>报告落款 2026-12-11，上网 12-17</td>
+<td>成立 AI 小组委员会接手 707 草案</td>
+<td>高（同源）</td>
+</tr>
+<tr>
+<td>待生效修正案页面</td>
+<td>官方清单</td>
+<td>同上</td>
+<td>本轮查看</td>
+<td>不在生效批次</td>
+<td>高（与上面同源）</td>
+</tr>
+<tr>
+<td>规则委员会程序 §440、28 U.S.C. §2074</td>
+<td>制度文本</td>
+<td>—</td>
+<td>现行</td>
+<td>制度下限与可缩短的环节</td>
+<td>高</td>
+</tr>
+<tr>
+<td>全国刑事辩护律师协会意见</td>
+<td>利害关系方</td>
+<td>反对方</td>
+<td>2026-02-16</td>
+<td>反对理由</td>
+<td>中</td>
+</tr>
+<tr>
+<td>recordinglaw 两页、Objection Academy</td>
+<td>二手整理</td>
+<td>面向律师的商业站点</td>
+<td>2026-10-18、11-05 等</td>
+<td>现状被写对；10 月会议结果的二手描述</td>
+<td>中</td>
+</tr>
+<tr>
+<td>Nelson Mullins 页面</td>
+<td>二手</td>
+<td>律所</td>
+<td>2025-06-11</td>
+<td>早期误述样本</td>
+<td>只作样本</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong>来源数的结构上限。</strong> 这件事只有这一条规则制定流水线能记录：报告、议程书、纪要、笔录、待生效清单、司法会议报告全部出自它，按规矩算<strong>一个来源</strong>。常设委员会和司法会议是同一条流水线的下游，不是独立复核方。所以信号日不能靠等第二家来确认，只能换观测对象。</p>
+</blockquote></div></section><section class="band sec" id="read"><div class="wrap cols2"><div><h2>为什么大家可能没注意到</h2><ul>
+<li>「不推进这一版」没有新闻稿，只写在下一次会议的议程书和提交上级的报告里，而三份文件对同一动作的叫法还不一样。</li>
+<li>待生效修正案页面是「有什么」的清单；「没有」只能说明不在生效批次，读的人容易多推一步说成「流程停了」。</li>
+<li>规则编号还在流传——第二版仍叫 Rule 707，所以搜到的材料看起来像同一条规则在推进。</li>
+</ul><h2>可学的规律</h2><ul>
+<li><strong>「不在待生效清单上」只证明不在生效批次，不证明退出了流程。</strong> 要判断是否还在流程里，查上级报告里的「信息事项」。</li>
+<li><strong>同一个动作，三份官方文件的叫法可以不同。</strong> 报告、纪要、下一次议程书要并排读，纪要里没有记录的表决不要替它补。</li>
+<li><strong>一个日期要确认系在哪条规则上，还要确认它是预计、情景还是下限。</strong></li>
+<li><strong>同一份文件里的两个数要并排记。</strong> 59 与「超过 70」都出自 10 月议程书。</li>
+</ul><h2>对 Skills 的启示</h2><ul>
+<li>scout：判断规则在哪一步，先看待生效清单，再看提交上级的报告里有没有把它列为「继续审议」，两者分别回答「在不在生效批次」与「在不在流程里」。</li>
+<li>write-report：时间写成三样——官方预计、我的情景、制度下限；制度下限要引法条与程序文本，常规节奏不能当下限。</li>
+<li>trace-back：规则的适用范围（如 702 管专家证言）要回委员会注释原文核，不凭印象写；条文与注释用字不同时先查是不是同一份文件。</li>
+<li>review：复核说「已有官方后续报告」而我找不到时，写「复核称有、我未找到」并说明找了哪里；查新挂的文件要看上网日（Last-Modified），晚于第三方页面日期时两边可以都对。</li>
+</ul></div><div><h2>影响</h2><p><strong>事实层。</strong> 到本轮为止，没有任何一条专门针对 AI 或机器生成证据的联邦证据规则进入预计生效批次；707 与 901(c) 都还在咨询委员会这一级。</p>
+<p><strong>往前推（我的判断）。</strong> 在 707 落地前，不经专家直接提交的 AI 输出不受 702 的可靠性门槛，法院主要靠鉴真规则处理。所以先出现的证据会是个案：法官在没有专家作证时，对 AI 输出的可靠性用什么规则把关、是否援引 702 的思路。规则这条路官方没有给日期；按常规节奏的一种情景是 2029 年底，常设委员会若决定加快可以更早。</p>
+<p><strong>投资层：不定级。</strong></p><h2>可能看错的地方</h2><ul>
+<li>第二版的条文我没有取到，只有 5 月纪要的概括。</li>
+<li>「59 份」与「超过 70 份」哪个对，议程书自己没说；59 是否只算 707 的意见，句子本身没点名。</li>
+<li>10 月会议的官方记录我只经 Mac 本机文件读到三句，没有通读那两节；小组委员会的成员与时间表本报告没写。</li>
+<li>「撤回」与「暂不建议行动」哪个是正式动作：纪要里没有撤回表决的记录，议程书正文却写了表决撤回。</li>
+</ul><h2>接下来看什么</h2><ul>
+<li><strong>2027-01-05 常设委员会会议</strong>：会后纪要里对 AI 小组委员会与 707 有没有新的指示。<strong>复查日 2027-03-31。</strong> 到期没有纪要：维持「AI 小组委员会推进草案」。</li>
+<li><strong>AI 小组委员会的产出</strong>：春季会议议程书里有没有它的报告、第二版条文、以及「是否需要修改规则」的结论。<strong>复查日 2027-05-31。</strong> 到期没有：写明小组委员会尚无公开产出。</li>
+<li><strong>第二版条文</strong>：换入口取一次（春季议程书附件、9-23 final 版）。<strong>复查日 2027-03-31。</strong> 到期取不到：维持待检验，写明是读取受限而不是条文不存在。</li>
+<li><strong>重新发布</strong>：2027 年春季会议是否表决重新发布征求意见，常设委员会是否缩短征求意见期。<strong>复查日 2027-06-30。</strong> 到期没有：在报告里写明「征求意见那一版之后，两年没有新的发布」，但不写「流程已停」。</li>
+<li><strong>换观测对象定信号日</strong>：联邦法院对「不经专家提交的 AI 输出」的可采性裁定（不是对伪造证据或引用造假的制裁）。<strong>复查日 2027-06-30。</strong></li>
+<li><strong>证伪条件</strong>：待生效修正案页面出现 707（推翻「不在生效批次」）；或常设委员会、司法会议的报告不再列 707（推翻「继续审议」）。</li>
+</ul></div></div></section><section class="band sec" id="ledger"><div class="wrap"><h2>来源台账</h2><p class="small">正文里每个原文链接后面的「台账」二字，跳到下表对应那一行，那里有逐字引句、打开日期和这条来源用来证明什么。</p><h3>来源台账</h3>
+<p>分三段：本轮打开过、未重开、打不开。</p>
+<h3>本轮打开过</h3>
+<p class="twhint">左右滑动看完整表格</p><div class="tw" tabindex="0" role="region" aria-label="来源台账，可横向滚动"><table>
+<thead>
+<tr>
+<th>日期</th>
+<th>链接</th>
+<th>用来证明什么</th>
+<th>原文关键一句（逐字）</th>
+</tr>
+</thead>
+<tbody>
+<tr id="s-a46db912">
+<td>2025-05-15（会议 2025-05-02）</td>
+<td><a href="https://www.uscourts.gov/sites/default/files/document/2025-05-15_evidence_rules_committee_report.pdf" target="_blank" rel="noopener">https://www.uscourts.gov/sites/default/files/document/2025-05-15_evidence_rules_committee_report.pdf</a></td>
+<td>发布征求意见的原始条文与 8 比 1 表决</td>
+<td>"Rule 707. Machine-Generated Evidence"；"When machine-generated evidence is offered without an expert witness"…"the court may admit the evidence only it if satisfies the requirements of Rule 702 (a)-(d)."；"This rule does not apply to the output of basic scientific instruments."</td>
+</tr>
+<tr id="s-131b2172">
+<td>2026 年 10 月议程书</td>
+<td><a href="https://www.uscourts.gov/sites/default/files/document/2026-10-evidence-rules-agenda-book.pdf" target="_blank" rel="noopener">https://www.uscourts.gov/sites/default/files/document/2026-10-evidence-rules-agenda-book.pdf</a></td>
+<td>撤回、意见分布、第二版方向</td>
+<td>"voted to withdraw the proposed rule as issued for public comment"；"unanimously agreed that discussions regarding Rule 707 should continue at the Fall 2026 mini-conference"；"with a focus on Version 2 of revised Rule 707"；"the comment period closed on February 16, 2026"；"There were two public hearings concerning the proposal"；"the Committee received 59 written comments by the deadline"；"only 3 comments expressed unqualified support; 27 supported the rule subject to revisions; and 27 opposed it"</td>
+</tr>
+<tr id="s-3d850d09">
+<td>2026-01-29</td>
+<td><a href="https://www.uscourts.gov/sites/default/files/document/2026-01-29-evidence-rules-hearing-transcript.pdf" target="_blank" rel="noopener">https://www.uscourts.gov/sites/default/files/document/2026-01-29-evidence-rules-hearing-transcript.pdf</a></td>
+<td>第二场听证的日期可核；第一场约在两周前</td>
+<td>封面 "Date: January 29, 2026"；"Thursday, January 29, 2026"；主席开场 "the testimony that we heard two weeks ago and we'll hear today"</td>
+</tr>
+<tr id="s-0ac889d0">
+<td>2026-02-16</td>
+<td><a href="https://www.nacdl.org/getattachment/8474211d-c05b-43a1-ae95-9dbe2b65b19c/nacdl-comments-on-proposed-amendments-to-federal-rule-of-evidence-707-02162026.pdf" target="_blank" rel="noopener">https://www.nacdl.org/getattachment/8474211d-c05b-43a1-ae95-9dbe2b65b19c/nacdl-comments-on-proposed-amendments-to-federal-rule-of-evidence-707-02162026.pdf</a></td>
+<td>反对方最具体的理由</td>
+<td>"The rule incentivizes the removal of experts from the trial process altogether."；委员会注释被引的一段 "The rule applies when machine-generated evidence is entered directly, but also when it is accompanied by lay testimony."</td>
+</tr>
+<tr id="s-466ae960">
+<td>本轮查看</td>
+<td><a href="https://www.uscourts.gov/forms-rules/pending-rules-and-forms-amendments" target="_blank" rel="noopener">https://www.uscourts.gov/forms-rules/pending-rules-and-forms-amendments</a></td>
+<td>707 与 901(c) 都不在待生效清单上；104／902 的节奏锚</td>
+<td>页面上与证据规则有关的只有 "Evidence Rules 104 and 902."，对应 2026 年 8 月征求意见稿，2028-12-01 生效；脚注记 Rule 609 的修正案在司法会议审议前已被撤回</td>
+</tr>
+<tr id="s-a3fec461">
+<td>2026-10-18</td>
+<td><a href="https://www.recordinglaw.com/news/deepfake-evidence-federal-rules-901c-707/" target="_blank" rel="noopener">https://www.recordinglaw.com/news/deepfake-evidence-federal-rules-901c-707/</a></td>
+<td>共识腿不成立；两份官方措辞的差异；2028-12-01 系在 901(c)</td>
+<td>"no version of Rule 707 is pending in the rulemaking pipeline."；"The comment period closed on February 16, 2026."；"As of October 18, 2026 no minutes, report, supplement or other official record"</td>
+</tr>
+</tbody>
+</table></div>
+<h3>未重开</h3>
+<ul>
+<li>第二版 Rule 707 的条文（议程书自称在第 173 页）：同一份 PDF 试过 offset 0、60000、100000，以及同名的 9-23 final 版，均未取到。</li>
+<li>"artificial intelligence" 定义引自哪部法规：议程书只写 "taken from a statute"。</li>
+</ul>
+<h3>打不开</h3>
+<ul>
+<li>本轮无。</li>
+</ul>
+<h3>终审补充（12-20，Codex 复核退回重做后重开）</h3>
+<p class="twhint">左右滑动看完整表格</p><div class="tw" tabindex="0" role="region" aria-label="来源台账，可横向滚动"><table>
+<thead>
+<tr>
+<th>日期</th>
+<th>链接</th>
+<th>用来证明什么</th>
+<th>原文关键一句（逐字或注明转述）</th>
+</tr>
+</thead>
+<tbody>
+<tr id="s-8b82c4ec">
+<td>2026-05-17</td>
+<td><a href="https://www.uscourts.gov/sites/default/files/document/advisory_committee_on_evidence_rules_may_2026.pdf" target="_blank" rel="noopener">https://www.uscourts.gov/sites/default/files/document/advisory_committee_on_evidence_rules_may_2026.pdf</a></td>
+<td>5 月报告原件：暂不建议行动；改写版先请专家审视；901(c) 若 2026 夏发布最早 2028-12-01（主席，条件句）</td>
+<td>"The Committee does not recommend action on the proposed Rule 707 at this time."（报告第 1 页）；其余为转述（报告第 11 页，纪要第 7–8、12–15 页）</td>
+</tr>
+<tr id="s-a46db912-2">
+<td>2025-05-15</td>
+<td><a href="https://www.uscourts.gov/sites/default/files/document/2025-05-15_evidence_rules_committee_report.pdf" target="_blank" rel="noopener">https://www.uscourts.gov/sites/default/files/document/2025-05-15_evidence_rules_committee_report.pdf</a></td>
+<td>条文第 75 页 "basic scientific instruments"，注释第 77 页 "simple"；注释第 76 页 702 对不经专家的机器输出 "not obviously applicable"；第 59 页 8 比 1、司法部反对</td>
+<td>见左</td>
+</tr>
+<tr id="s-131b2172-2">
+<td>2026 年 10 月</td>
+<td><a href="https://www.uscourts.gov/sites/default/files/document/2026-10-evidence-rules-agenda-book.pdf" target="_blank" rel="noopener">https://www.uscourts.gov/sites/default/files/document/2026-10-evidence-rules-agenda-book.pdf</a></td>
+<td>议程正文 PDF 第 5 页 "the Committee received testimony at two hearings, as well as more than 70 written comments."、"After review, the Committee at the last meeting voted to withdraw the proposed rule as issued for public comment."；纪要 PDF 第 25 页 59 份与 3/27/27；纪要无撤回表决记录</td>
+<td>见左</td>
+</tr>
+<tr id="s-06f115b5">
+<td>修订 2026-08-27</td>
+<td><a href="https://www.uscourts.gov/sites/default/files/document/sept_2026_rules_report_and_attachments_final.pdf" target="_blank" rel="noopener">https://www.uscourts.gov/sites/default/files/document/sept_2026_rules_report_and_attachments_final.pdf</a></td>
+<td>707 仍列为信息事项「继续审议」；609 被常设委员会 2026-08 一致表决退回咨询委员会</td>
+<td>"continued consideration of a possible New Rule 707 to address evidence that is the product of artificial intelligence"；"the Standing Committee in August 2026 unanimously voted to withdraw the recommendation and to return the proposal to the"</td>
+</tr>
+<tr id="s-46d78100">
+<td>2026-01-15</td>
+<td><a href="https://www.uscourts.gov/sites/default/files/document/jan-15-hearing-schedule-and-testimony-packet-final.pdf" target="_blank" rel="noopener">https://www.uscourts.gov/sites/default/files/document/jan-15-hearing-schedule-and-testimony-packet-final.pdf</a></td>
+<td>第一场听证日期（Rule 609 与新 Rule 707），7 名证人</td>
+<td>"Hearing on Proposed Amendments" "to Rule 609 and new Rule 707" "January 15, 2026"</td>
+</tr>
+<tr id="s-4907a728">
+<td>现行</td>
+<td><a href="https://www.uscourts.gov/sites/default/files/guide-vol01-ch04-sec440_procedures_for_rules_cmtes_1.pdf" target="_blank" rel="noopener">https://www.uscourts.gov/sites/default/files/guide-vol01-ch04-sec440_procedures_for_rules_cmtes_1.pdf</a></td>
+<td>制度下限：征求意见期与可缩短</td>
+<td>§440.20.40(b) "must extend for at least six months after notice is published in the Federal Register"；§440.20.40(d) "The Standing Committee may shorten the public comment period or eliminate public hearings if it determines"；§440.20.50(b) "If the advisory committee makes substantial changes, the proposed rule should be republished"</td>
+</tr>
+<tr id="s-ad615c75">
+<td>现行</td>
+<td><a href="https://www.law.cornell.edu/uscode/text/28/2074" target="_blank" rel="noopener">https://www.law.cornell.edu/uscode/text/28/2074</a></td>
+<td>5 月 1 日送交、最早当年 12 月 1 日生效</td>
+<td>"The Supreme Court shall transmit to the Congress not later than May 1 of the year"；其余转述</td>
+</tr>
+<tr id="s-31093855">
+<td>2025-06-11</td>
+<td><a href="https://www.nelsonmullins.com/insights/blogs/red-zone/news/safeguarding-the-courtroom-from-ai-generated-evidence-federal-rule-of-evidence-707-approved-by-judicial-conference" target="_blank" rel="noopener">https://www.nelsonmullins.com/insights/blogs/red-zone/news/safeguarding-the-courtroom-from-ai-generated-evidence-federal-rule-of-evidence-707-approved-by-judicial-conference</a></td>
+<td>误述样本：把批准发布征求意见写成司法会议批准、正式采用</td>
+<td>标题 "Federal Rule of Evidence 707 Approved by Judicial Conference"；"approved several key amendments to the Federal Rules, including the creation of a new provision"；"the formal adoption of Rule 707"</td>
+</tr>
+<tr id="s-897a3e7f">
+<td>2026-11-05</td>
+<td><a href="https://www.recordinglaw.com/us-laws/deepfake-laws/deepfake-evidence-in-court/" target="_blank" rel="noopener">https://www.recordinglaw.com/us-laws/deepfake-laws/deepfake-evidence-in-court/</a></td>
+<td>现状被写对；当时 10 月会议无官方记录</td>
+<td>"no minutes or report from that meeting has been published"；"It was not adopted, and 'rejected' is the wrong word: the Committee is studying a revised version."</td>
+</tr>
+<tr id="s-97389ffb">
+<td>未注日期</td>
+<td><a href="https://www.objectionacademy.com/articles/federal-evidence-rules-committee-weighs-ai-evidence-rules-at-fall-2026-mini-conference" target="_blank" rel="noopener">https://www.objectionacademy.com/articles/federal-evidence-rules-committee-weighs-ai-evidence-rules-at-fall-2026-mini-conference</a></td>
+<td>10 月会议结果的二手描述，无官方出处</td>
+<td>"rather than voting on final amendments at that time"</td>
+</tr>
+</tbody>
+</table></div>
+<p>10 月会议之后的官方报告：初次未找到，随后由 Mac 本机文件补上——reviews/ai-evidence-rule-withdrawn-evidence/jan2027-agenda.pdf，URL <a href="https://www.uscourts.gov/sites/default/files/document/2027-01_standing_committee_agenda_book.pdf" target="_blank" rel="noopener">https://www.uscourts.gov/sites/default/files/document/2027-01_standing_committee_agenda_book.pdf</a> ，取得 2026-12-19T23:47:57+08:00，HTTP 200，6,897,559 字节，386 页，sha256 54d9db92e9ffc0783d83803e7d20e03c87fec4134a085820a62d8c0e0935fbc2，HEAD Last-Modified Thu, 17 Dec 2026 15:14:23 GMT。逐字：物理第 321 页 "DATE: December 11, 2026"；第 339 页 "In part based on the information gleaned from the panel, the Committee ultimately decided to form an AI subcommittee, to be chaired by Judge John Lee, to consider whether a rule amendment is warranted and to work on the draft Rule 707."；第 373 页 "The Chair agreed that he would give the issues surrounding Rule 707 to the subcommittee to work on in advance of the Spring meeting." 云端 WebFetch 只取到该文件前约 12 万字符，未到证据规则两节。</p></div></section><footer class="band foot" id="notes"><div class="wrap cols2"><div><h3>用到的信息源</h3><ul>
+<li>法院系统官网：2025-05-15 委员会报告、2026-05-17 咨询委员会报告、2026 年 10 月议程书、2026 年 9 月司法会议报告、听证资料包与笔录、待生效修正案页面、规则委员会程序 §440（原件）。</li>
+<li>28 U.S.C. §2074（康奈尔法学院转载）。</li>
+<li>全国刑事辩护律师协会 2026-02-16 的书面意见（原件）。</li>
+<li>面向律师的资讯页：recordinglaw 两页、Objection Academy；律所页面 Nelson Mullins（样本）。</li>
+</ul><h3>没用到的</h3><ul>
+<li>第二版 Rule 707 的条文原文。</li>
+<li>2027 年 1 月议程书中证据规则两节的全文（只用了 Mac 本机文件里的三句）。</li>
+</ul></div><div><h3>看过但没采用</h3><ul>
+<li>把 2028-12-01 当成 707 生效日的读法。</li>
+<li>把「两年四个月」当成最短工期的读法。</li>
+<li>各类「新规则即将落地」式的概述文章。</li>
+</ul><h3>修订记录</h3><ul>
+<li>12-19 · Claude · 第 36 题，首版。</li>
+<li>12-20 · Claude · 终审（Codex 复核，退回重做）。本轮重开：2025-05-15 报告（条文第 75 页 basic、注释第 77 页 simple，702 "not obviously applicable" 第 76 页，8 比 1 与司法部反对第 59 页）；2026-05-17 报告原件（"does not recommend action on the proposed Rule 707 at this time" 逐字确认）；10 月议程书（59 与「超过 70」两个数、纪要无撤回表决）；9 月司法会议报告（707 列为继续审议、609 被退回）；待生效页面（脚注 609 撤回）；1-15 听证资料包封面；规则委员会程序 §440.20.40(b)(d)、§440.20.50(b)；28 U.S.C. §2074(a)；Nelson Mullins 2025-06-11 页面。撤回：「不在任何一道关上／流程已停」；「702 是唯一入口、法官会按 702 标准裁定」（范围写反）；「2029-12-01 是最早生效日」「两年四个月是最低工期」；「59 份、3/27/27」由确认降为线索；1-15 日期由推定改为资料包封面。未找到：复核所称 10 月会议的后续官方报告。</li>
+<li>12-20 · Claude · 终审补充：10 月会议之后的官方记录由 Mac 本机文件补上（2027-01 常设委员会议程书，12-11 报告，12-17 上网），由「复核称有、我未找到」改为「Mac 本机文件已核」；新增 AI 小组委员会与两条复查。</li>
+</ul></div></div></footer>
+</main>
+</body></html>

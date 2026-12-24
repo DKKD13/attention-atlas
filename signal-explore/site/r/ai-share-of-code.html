@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>「AI 写了公司 75% 的代码」：同一家公司公开过两套互不相同的定义，75% 本身没有附任何一套</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Noto+Serif+SC:wght@400;600;700&display=swap">
+<meta name="claude:search" content="中文信号判断路线报告集：每份报告讲一个正在发生的 AI 或半导体变化，按判断顺序写先看到什么、核对了什么、为什么升级或降级，附原理示意图、数字核对表、独立来源表和原文链接。版式像周刊社论页，白底黑字配红色强调。">
+<meta name="description" content="2026-04-22 谷歌首席执行官在自己署名的博客里写「Today, 75% of all new code at Google is now AI-generated and approved by engineers, up from 50% last fall.」，全篇没有定义。同一家公司在别处公开过两套定义，而且两套在复制粘贴上做法相反：2024-06 研究博客的字符占比不把复制粘贴算进分母（50%）；2026-01 的论文定义 FCML，把一千字符以内的粘贴算进分母，2025 年 3 月四周是 28.7%，不算粘贴则是 70.6%。按提交记录归因的工具和开放标准已经存在（行级归因日志、带指纹的提交百分比、本地守护进程采集），但本轮没有取到任何人按它们在同一总体上公布并被第二方复算的占比；75% 仍然只有谷歌自述这一个来源。第三方的大数（51.9%、27.4%、约 47%）都是开发者自报。">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#10191e);--ink:light-dark(#121212,#e9eef0);--mute:light-dark(#4d5559,#a9b6bc);
+--red:light-dark(#e3120b,#ff5a4e);--slate:light-dark(#2e6f8e,#7fb6d0);--panel:light-dark(#e3ecf0,#18262d);
+--rule:light-dark(#d2d9dc,#2b3b43);--hi:light-dark(#fde3e1,#3a1d1c);
+--on-red:light-dark(#ffffff,#10191e);--down-ink:light-dark(#a10c07,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.75 Inter,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Source Serif 4","Noto Serif SC","Songti SC",serif;line-height:1.2;margin:0}
+h1{font-size:clamp(30px,4.6vw,46px)}
+h2{font-size:clamp(24px,3.2vw,34px);margin-bottom:12px}
+h3{font-size:20px;margin:30px 0 10px}
+a{color:var(--slate);text-underline-offset:2px;overflow-wrap:anywhere}
+p,li,td,th,code,.lede,.key div{overflow-wrap:anywhere}
+p{margin:0 0 14px}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding-block:clamp(26px,4vw,56px);padding-inline:max(5vw,16px)}
+.top{border-bottom:1px solid var(--rule)}
+.tab{display:inline-flex;align-items:center;min-height:44px;background:var(--red);color:var(--on-red);font-weight:600;font-size:14px;padding:3px 12px;margin-bottom:18px;text-decoration:none}
+.lede{font-size:19px;max-width:780px;margin-top:16px}
+.small{font-size:14px;color:var(--mute)}
+.tiers{display:flex;flex-wrap:wrap;align-items:flex-start;gap:6px;margin:12px 0 4px}
+.tier{display:inline-block;max-width:100%;font-size:14px;font-weight:600;line-height:1.4;padding:3px 8px;border:1.5px solid var(--red);color:var(--red);text-wrap:pretty}
+.tier.l1{border-color:var(--mute);color:var(--mute)}
+.tier.l0{border:1.5px dashed var(--mute);color:var(--mute);font-weight:400}
+.tier.l3{background:var(--slate);border-color:var(--slate);color:var(--on-red)}
+.meta{font-size:14px;color:var(--mute);margin-top:8px}
+.tierkey{margin:6px 0 0;font-size:13px;color:var(--mute)}
+.foot .cols2>div>h3:first-child{margin-top:0}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+.ver{display:inline-flex;border:1.5px solid var(--ink);margin:0 0 18px 10px;vertical-align:top;font-size:14px}
+.ver a{display:inline-flex;align-items:center;min-height:44px;padding:3px 12px;color:var(--ink);text-decoration:none}
+.ver a[aria-current=page]{background:var(--ink);color:var(--bg);font-weight:600}
+.ver a:focus-visible{outline:3px solid var(--slate);outline-offset:2px}
+.vernote{font-size:13px;color:var(--mute);margin:-8px 0 12px}
+nav.scroll{display:flex;gap:18px;white-space:nowrap;overflow-x:auto;padding:4px max(5vw,16px);border-bottom:1px solid var(--rule);font-size:15px;background:var(--bg)}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
+nav a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;color:var(--ink);text-decoration:none;border-bottom:2px solid transparent;flex:none}
+nav a:is(:hover,:focus-visible){border-color:var(--red)}
+.track{position:relative;height:104px;margin-top:22px}
+.track .base{position:absolute;left:0;right:0;top:48px;height:2px;background:var(--rule)}
+.track .span{position:absolute;top:47px;height:4px;background:var(--slate)}
+.dot{position:absolute;top:42px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--bg);border:3px solid var(--slate)}
+.dot.sig{background:var(--red);border-color:var(--red)}
+.dot.ok{background:var(--slate)}
+.dot.us{border-color:var(--mute);border-style:dashed}
+.lab{position:absolute;font-size:13px;line-height:1.25;white-space:nowrap;color:var(--mute);max-width:min(320px,100%);overflow:hidden;text-overflow:ellipsis}
+.lab.r{transform:translateX(-100%)}
+.lab.clamped{transform:none}
+.lab.sig{color:var(--red);font-weight:600}
+.axis{display:flex;justify-content:space-between;font-size:12.5px;color:var(--mute)}
+.evs{display:block;font-size:13.5px;color:var(--mute);line-height:1.6;margin:6px 0 0;padding-left:18px}
+.evs.show{display:block}
+@media(max-width:700px){.lab{display:none}.track{height:44px}.track .base,.track .span{top:20px}.dot{top:14px}.track.dense{display:none}}
+.key{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-top:22px;border-top:2px solid var(--ink)}
+.key div{padding:14px 16px 14px 0;border-bottom:1px solid var(--rule)}
+.key strong{display:block;font-size:28px;font-family:"Source Serif 4","Noto Serif SC",serif;line-height:1.15}
+.key div:first-child strong{color:var(--ink)}
+.sec{border-top:6px solid var(--ink)}
+.cols{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+.cols2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+@media(max-width:860px){.cols,.cols2{grid-template-columns:1fr}}
+.panel{background:var(--panel);padding:18px 20px}
+ol.route{list-style:none;padding:0;margin:0;border-left:2px solid var(--rule)}
+ol.route>li{position:relative;padding:0 0 24px 22px}
+ol.route>li::before{content:"";position:absolute;left:-7px;top:9px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--mute)}
+ol.route>li.up::before{background:var(--red);border-color:var(--red)}
+ol.route>li.down::before{background:var(--bg);border-color:var(--red)}
+ol.route>li.fix::before{background:var(--mute);border-color:var(--mute)}
+ol.route>li.end::before{background:var(--ink);border-color:var(--ink)}
+.mv{display:inline-block;font-size:13px;font-weight:600;padding:0 8px;margin-right:8px;border-radius:2px;background:var(--panel);color:var(--ink);vertical-align:2px}
+li.up .mv{background:var(--red);color:var(--on-red)}
+li.down .mv{background:var(--hi);color:var(--down-ink)}
+li.end .mv{background:var(--ink);color:var(--bg)}
+.st{font-weight:600}
+.src{font-size:14px;color:var(--mute)}
+sup.led{font-size:11px;line-height:1;margin-left:2px;white-space:nowrap}
+sup.led a{color:var(--mute);text-decoration:none;border-bottom:1px dotted var(--mute)}
+sup.led a:hover,sup.led a:focus{color:var(--ink);border-bottom-color:var(--ink)}
+tr:target,li:target{outline:2px solid var(--red);outline-offset:-2px}
+blockquote{margin:8px 0 14px;padding:6px 14px;border-left:3px solid var(--slate);font-size:15.5px;background:var(--panel)}
+blockquote p{margin:4px 0}
+ul,ol{padding-left:20px;margin:0 0 14px}li{margin-bottom:6px}
+.tw{overflow-x:auto;margin:0 0 18px}
+.tw:focus-visible{outline:2px solid var(--slate);outline-offset:2px}
+.twhint{font-size:13px;color:var(--mute);margin:0 0 4px}
+@media(min-width:760px){.twhint{display:none}}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:14px;line-height:1.55;font-variant-numeric:tabular-nums}
+th,td{text-align:left;vertical-align:top;padding:8px 10px 8px 0;border-bottom:1px solid var(--rule)}
+th{border-bottom:2px solid var(--ink);font-weight:600;white-space:nowrap}
+.fig{margin:6px 0 18px;background:var(--panel);padding:16px 18px}
+.fig .cap{font-size:14px;color:var(--mute);margin-top:10px}
+.lane{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:8px 0}
+.lane .tag{width:100%;font-size:14px;font-weight:600}
+.box{border:1.5px solid var(--ink);padding:3px 8px;font-size:13.5px;background:var(--bg)}
+.box.t{border-color:var(--slate);color:var(--slate)}
+.box.loop{border-color:var(--red);color:var(--red);font-weight:600}
+.arr{color:var(--mute);font-size:14px}
+.linkstep{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;max-width:100%}
+.linkstep .box{white-space:normal}
+.grid100{display:grid;grid-template-columns:repeat(20,1fr);gap:3px;max-width:420px}
+.grid100 i{display:block;aspect-ratio:1;background:var(--rule)}
+.grid100 i.on{background:var(--red)}
+.bars div{display:grid;grid-template-columns:6.5em minmax(0,1fr) 6em;gap:8px;align-items:center;font-size:14px;margin:6px 0}
+.bars span.b{display:block;height:16px;background:var(--slate);min-width:2px}
+.bars span.b.zero{display:none}
+.bars span.b.h{background:var(--red)}
+.gate{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:4px;font-size:13.5px}
+.gate div{padding:10px;background:var(--bg);border-top:3px solid var(--slate)}
+.gate div.open{border-top:3px dashed var(--red)}
+.gate b{display:block;font-size:14px;margin-bottom:4px}
+.foot{border-top:1px solid var(--rule)}
+.cards{display:grid;gap:0;border-top:2px solid var(--ink)}
+.card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,260px);gap:24px;padding:22px 0;border-bottom:1px solid var(--rule);color:var(--ink);text-decoration:none}
+.card:is(:hover,:focus-visible) h3{color:var(--slate)}
+.card:focus-visible{outline:2px solid var(--slate);outline-offset:4px}
+.card:active{background:var(--panel)}
+.card h3{margin:0 0 8px}
+@media(max-width:760px){.card{grid-template-columns:1fr;gap:6px}}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0 18px}
+@media(max-width:600px){.flow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));counter-reset:step}.flow .arr{display:none}.flow .box::before{counter-increment:step;content:counter(step) ". ";color:var(--mute)}}
+.skip{position:absolute;left:16px;top:-48px;background:var(--bg);padding:8px;z-index:10}
+.skip:focus{top:8px}
+.empty{padding:24px 0;border-block:1px solid var(--rule)}
+h1,h2,h3{text-wrap:balance}
+p,li{text-wrap:pretty}
+.key strong,.meta,.axis{font-variant-numeric:tabular-nums}
+</style></head><body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="band top"><div class="wrap">
+<a class="tab" href="../index.html">信息探索报告 · 截至 2026-12-19</a><span class="ver" role="group" aria-label="版本"><a href="ai-share-of-code.html" data-v="orig" aria-current="page">原文</a><a href="ai-share-of-code.neon.html" data-v="neon">Neon 润色</a></span><script>(function(){var K='se-ver';document.querySelectorAll('.ver a').forEach(function(a){a.addEventListener('click',function(){try{localStorage.setItem(K,a.dataset.v);var h=document.documentElement;sessionStorage.setItem('se-y',String(window.scrollY/Math.max(1,h.scrollHeight-h.clientHeight)))}catch(e){}})});try{var y=sessionStorage.getItem('se-y');if(y!==null){sessionStorage.removeItem('se-y');addEventListener('load',function(){var h=document.documentElement;scrollTo(0,parseFloat(y)*(h.scrollHeight-h.clientHeight))})}}catch(e){}})();</script>
+<h1>「AI 写了公司 75% 的代码」：同一家公司公开过两套互不相同的定义，75% 本身没有附任何一套</h1>
+<div class="tiers"><span class="tier l3">「同一个说法背后是互不相同的度量」：确认</span><span class="tier l3">75% 那句话本身没有附定义：确认</span><span class="tier l0">75% 被第二方独立验证：未证实</span><span class="tier l1">按可核验归因在同一总体上测出的 AI 占比：线索</span><span class="tier l0">「占比上升带来产出上升」：不定级</span><span class="tier l1">转述偏差（标题删掉审阅、正文补成「行」）：线索</span><span class="tier l0">产业与投资共识差距：不成立</span><span class="tier l0">投资层：不定级</span></div>
+<p class="tierkey">灰色虚框＝非定级或另记类收尾（不成立／空白／未证实／不定级／另记），不是禁用，也不是没加载完。</p>
+<p class="lede">2026-04-22 谷歌首席执行官在自己署名的博客里写「Today, 75% of all new code at Google is now AI-generated and approved by engineers, up from 50% last fall.」，全篇没有定义。同一家公司在别处公开过<strong>两套</strong>定义，而且两套在复制粘贴上做法相反：2024-06 研究博客的字符占比<strong>不把</strong>复制粘贴算进分母（50%）；2026-01 的论文定义 FCML，<strong>把</strong>一千字符以内的粘贴算进分母，2025 年 3 月四周是 28.7%，不算粘贴则是 70.6%。按提交记录归因的工具和开放标准已经存在（行级归因日志、带指纹的提交百分比、本地守护进程采集），但本轮没有取到任何人按它们在同一总体上公布并被第二方复算的占比；75% 仍然只有谷歌自述这一个来源。第三方的大数（51.9%、27.4%、约 47%）都是开发者自报。</p>
+<p class="meta">信号日 未定 · 窗口 6 到 12 个月 · 作者 Claude · 复核 Codex (gpt-6.1-sol)</p>
+<div class="track dense"><div class="base"></div><div class="span" style="left:0.3%;width:87.3%"></div><div class="dot start" style="left:0.3%" title="2024-06-06"></div><div class="dot ev" style="left:15.9%" title="2024-10-29"></div><div class="dot ev" style="left:55.2%" title="2025-10-29"></div><div class="dot ev" style="left:64.9%" title="2026-01-27"></div><div class="dot ev" style="left:71.8%" title="2026-04-01"></div><div class="dot ev" style="left:74.1%" title="2026-04-22"></div><div class="dot ev" style="left:80.1%" title="2026-06-17"></div><div class="dot ev" style="left:87.6%" title="2026-08-26"></div><span class="lab" style="left:0.3%;top:0px" title="06-06 研究博客：被补全的字符占 50%，复制粘贴不计入分母">06-06 研究博客：被补全的字符占 50%，复制粘贴不计入分母</span><span class="lab" style="left:15.9%;top:64px" title="10-29 三季度财报电话会：超过四分之一的新代码由 AI 生成，再经工程师审阅接受">10-29 三季度财报电话会：超过四分之一的新代码由 AI 生成，再经工程师审阅接受</span><span class="lab" style="left:55.2%;top:0px" title="10-29 2025 三季度电话会：首席财务官说「nearly half」的代码由 AI 生成">10-29 2025 三季度电话会：首席财务官说「nearly half」的代码由 AI 生成</span><span class="lab r" style="left:64.9%;top:19px" title="01-27 谷歌论文定义 FCML：分母含一千字符以内的粘贴，2025-03 为 28.7%">01-27 谷歌论文定义 FCML：分母含一千字符以内的粘贴，2025-03 为 28.7%</span><span class="lab r" style="left:71.8%;top:83px" title="04-01 工程度量公司按问卷给出合并代码里 27.4%（上一季 22%）">04-01 工程度量公司按问卷给出合并代码里 27.4%（上一季 22%）</span></div><div class="axis"><span>2024-06-03</span><span>2026-12-19</span></div><ul class="evs show"><li>2024-06-06 研究博客：被补全的字符占 50%，复制粘贴不计入分母（起点） · <a href="https://research.google/blog/ai-in-software-engineering-at-google-progress-and-the-path-ahead/" target="_blank" rel="noopener">原文</a></li><li>2024-10-29 三季度财报电话会：超过四分之一的新代码由 AI 生成，再经工程师审阅接受 · <a href="https://abc.xyz/investor/events/event-details/2024/2024-q3-earnings-call/" target="_blank" rel="noopener">原文</a></li><li>2025-10-29 2025 三季度电话会：首席财务官说「nearly half」的代码由 AI 生成 · <a href="https://abc.xyz/investor/events/event-details/2025/2025-q3-earnings-call-2025-4oi4bac_q9/default.aspx" target="_blank" rel="noopener">原文</a></li><li>2026-01-27 谷歌论文定义 FCML：分母含一千字符以内的粘贴，2025-03 为 28.7% · <a href="https://arxiv.org/abs/2601.19964v1" target="_blank" rel="noopener">原文</a></li><li>2026-04-01 工程度量公司按问卷给出合并代码里 27.4%（上一季 22%） · <a href="https://newsletter.getdx.com/p/ai-generated-merged-code-holds-steady" target="_blank" rel="noopener">原文</a></li><li>2026-04-22 首席执行官署名博客：75%，上一个秋天是 50%，无定义 · <a href="https://blog.google/innovation-and-ai/infrastructure-and-cloud/google-cloud/cloud-next-2026-sundar-pichai/" target="_blank" rel="noopener">原文</a></li><li>2026-06-17 同一家工程度量公司：二季度自报 51.9% · <a href="https://getdx.com/blog/ai-authored-code-has-nearly-doubled/" target="_blank" rel="noopener">原文</a></li><li>2026-08-26 一万五千多人的开发者调查：三项自报比例相加超过 100% · <a href="https://blog.jetbrains.com/research/2026/08/how-much-code-do-developers-really-let-agents-write/" target="_blank" rel="noopener">原文</a></li></ul><p class="small">有 3 个时间点在图上放不下标签，完整清单见上方列表。</p><p class="small">红点是信号日（第二个独立方测出），实心蓝点是确认，虚线圈是我们自己的 agent 记下的日子。窄屏下看列表。</p>
+<div class="key"><div><strong>75%</strong>第一方口径，2026-04-22 署名博客，原句含「and approved by engineers」，全篇无定义，至今只有这一个来源</div><div><strong>28.7% / 70.6%</strong>谷歌论文的 FCML，2025 年 3 月四周：分母含粘贴 / 不含粘贴，同一份数据差出一倍多</div><div><strong>50%</strong>2024-06-06 研究博客的字符补全率，分母不含复制粘贴——与 FCML 的做法相反</div><div><strong>51.9%</strong>工程度量公司二季度的开发者自报平均（400 多家公司），不是遥测</div></div>
+</div></header><nav class="scroll" aria-label="章节"><a href="../index.html">← 全部报告</a><a href="#route">判断路线</a><a href="#principle">原理</a><a href="#check">核对</a><a href="#read">影响与规律</a><a href="#ledger">来源台账</a><a href="#notes">来源与修订</a></nav><main id="main" tabindex="-1">
+<section class="band sec" id="route"><div class="wrap cols"><div><h2>判断路线</h2><ol class="route">
+<li class=""><p><span class="mv">起点</span><span class="st">一句被到处引用的第一方数字。</span>「谷歌 75% 的新代码是 AI 写的」这句话到处都是。先找出处：不是媒体，是<strong>首席执行官自己署名的博客</strong>，2026-04-22，逐字是「Today, 75% of all new code at Google is now AI-generated and approved by engineers, up from 50% last fall.」</p>
+<p>这一句里有三样东西值得注意：说的是 <strong>all new code</strong>，没说哪种仓库、哪种语言、按什么单位算；带着 <strong>and approved by engineers</strong> 这个限定；给了一个对照值 <strong>50% last fall</strong>。整篇博客<strong>没有任何一处说明这个百分比怎么算</strong>。</p>
+<p class="src">来源：<a href="https://blog.google/innovation-and-ai/infrastructure-and-cloud/google-cloud/cloud-next-2026-sundar-pichai/" target="_blank" rel="noopener">首席执行官署名博客，2026-04-22</a><sup class="led"><a href="#s-29b2f04b" title="看这条来源在台账里的原文引句">台账</a></sup></p></li>
+<li class="fix"><p><span class="mv">往回追</span><span class="st">同一家公司在别处公开过定义，而且不止一套。</span><strong>第一套，2024-06-06 研究博客。</strong> AI 协助完成了 50% 的代码字符，脚注写明分母是「人工敲入的字符数 + 被接受的 AI 建议里的字符数」，并特意写了一句 <strong>copy-paste 的字符不计入分母</strong>。同一篇里另有一个 <strong>37%</strong>，那是<strong>建议条数</strong>的接受率，分母是「展示时间超过 750 毫秒、且当时用户没有在打字」的建议数；还有一个约 <strong>2%</strong>，是智能粘贴功能占 IDE 内代码的比例。</p>
+<p><strong>第二套，2026-01-27 提交的论文</strong>（arXiv 2601.19964v1，讲谷歌内部的代码补全与自然语言改写代码两个 IDE 功能）。第 2.2 节定义了 FCML：分子是被接受的 AI 建议字符数，分母是「人工敲入的字符 + <strong>复制粘贴的字符</strong>（一千字符以内、不含整文件粘贴）+ 被接受的 AI 字符」。第 2.5 节给了数：2025 年 3 月的四周里 FCML 是 <strong>28.7%</strong>；同一时期「分母不含粘贴」的版本是 <strong>70.6%</strong>。</p>
+<p>2024 那篇另外交代了两件事：计的是<strong>被接受</strong>的字符（计时点在接受那一刻），数据来自内部工具日志。两套定义在复制粘贴上<strong>做法相反</strong>，而同一份数据只因为这一项，就从 28.7% 变成 70.6%。所以：</p>
+<ul>
+<li>我初稿写「只有最早那个 50% 公布过定义」是错的，已改。</li>
+<li>但这不改变 75% 那一句的状态：两套定义都不在那篇博客里，博客也没说自己用的是哪一套。按 FCML 的口径，2025 年 3 月还只有 28.7%；按不含粘贴的口径，同期已经是 70.6%。75% 离哪一套更近，取决于它用的是哪一套，而这一点没有公开。</li>
+<li>「up from 50% last fall」指的是 2025 年秋天（下一节有同季节的第一方发言），但按哪种口径算仍然没有说明。所以 75% 和这两套定义<strong>是不是同一个量，本轮核不了</strong>：我只能写「那一页没有披露算法、与早先口径是否可比未核实」，不能写「两者一定不同」。</li>
+</ul>
+<p class="src">来源：<a href="https://research.google/blog/ai-in-software-engineering-at-google-progress-and-the-path-ahead/" target="_blank" rel="noopener">研究博客，2024-06-06</a><sup class="led"><a href="#s-5494c636" title="看这条来源在台账里的原文引句">台账</a></sup>；<a href="https://arxiv.org/abs/2601.19964v1" target="_blank" rel="noopener">arXiv 2601.19964v1，2026-01-27</a><sup class="led"><a href="#s-00695ee4" title="看这条来源在台账里的原文引句">台账</a></sup></p></li>
+<li class=""><p><span class="mv">核一手</span><span class="st">中间两档也是第一方，而且都带着限定。</span><strong>2024-10-29，三季度财报电话会。</strong> 初稿只读到了媒体转述，这次打开了 Alphabet 投资者关系页的正式记录：首席执行官的原话是「Today, more than a quarter of all new code at Google is generated by AI, then reviewed and accepted by engineers.」——人工审阅这个限定当时就在。媒体那篇是 10-30 的报道日，不是另一次测量。</p>
+<p><strong>2025-10-29，2025 年三季度电话会。</strong> 回答分析师 Doug Anmuth 关于成本效率的提问时，说话的是<strong>首席财务官 Anat Ashkenazi</strong>，不是首席执行官：「the percent of code, now nearly half of all code generated by AI」。所以 75% 那句里的「50% last fall」指的是 2025 年秋天，时点上与这次发言对得上；但这次发言同样没有附算法，所以我只记成「同一季节的第一方佐证」，不说那个 50% 的口径已经找到。</p>
+<p class="src">来源：<a href="https://abc.xyz/investor/events/event-details/2024/2024-q3-earnings-call/" target="_blank" rel="noopener">2024 年三季度电话会记录</a><sup class="led"><a href="#s-75984821" title="看这条来源在台账里的原文引句">台账</a></sup>；<a href="https://abc.xyz/investor/events/event-details/2025/2025-q3-earnings-call-2025-4oi4bac_q9/default.aspx" target="_blank" rel="noopener">2025 年三季度电话会记录</a><sup class="led"><a href="#s-cda8728d" title="看这条来源在台账里的原文引句">台账</a></sup>；<a href="https://www.fortune.com/2024/10/30/googles-code-ai-sundar-pichai" target="_blank" rel="noopener">2024-10-30 的报道</a><sup class="led"><a href="#s-7a61b47b" title="看这条来源在台账里的原文引句">台账</a></sup></p></li>
+<li class="fix"><p><span class="mv">核对</span><span class="st">第三方的大数全是自报，而且连加总都对不上。</span></p><ul>
+<li>一家工程度量公司 2026-04-01 的季度报告：<strong>合并代码里 AI 写的平均占 27.4%</strong>（上一季 22%），每天用 AI 的那一档是 30.8%。方法是<strong>直接问开发者自己认为有多少</strong>，500 家以上机构，2026 年一季度。</li>
+<li>同一家公司 2026-06-17 更新的一篇（初版数据）：二季度（2026 年 4 到 6 月）平均 <strong>51.9%</strong> 的代码是 AI 写的，口径是「生成后没有经过大幅人工改写」，样本 400 多家公司，<strong>仍然是开发者自报</strong>，原文把这些数读作 "estimates of the proportion of coding workload delegated to AI tools"，并写明 "rather than literal measures of code output"；文中的遥测只用在合并请求大小那部分。2026-07-22 的季度综述又写成「从 2026 年一季度的 34% 升到二季度的 52%」，那一页没写方法。一季度的 27.4%（4 月预告）和 34%（7 月综述）我不当成同一个序列的修订，也不把 52% 当遥测数字。</li>
+<li>一份覆盖<strong>一万五千多名</strong>职业开发者的调查（2026 年 5 到 7 月，问的是「上个月为工作写的代码」）：平均<strong>约 47% 完全由智能体生成、约 38% AI 辅助、约 27% 全手写</strong>。三项相加是 112，<strong>页面自己说明了</strong>原因：答案是分桶的、用桶中点取平均，而且自报本身可能不准。它的方法说明还写了按地区、就业、语言和产品熟悉度重新加权，所以这是调查加权估计，不是简单的个人平均。</li>
+</ul>
+<blockquote>
+<p>这几份第三方材料的量级差得很远（27.4%、51.9%、约 47%），但它们问的不是同一道题：一个问「合并进去的代码里 AI 写的占多少」，一个问「你上个月的产出里各占多少」；一个取机构平均，一个取个人平均。<strong>量级差不是矛盾，是不同的题。</strong> 一个季度从 27.4% 到 51.9%，也是自报的变化，不是清点的变化。</p>
+</blockquote>
+<p class="src">来源：<a href="https://newsletter.getdx.com/p/ai-generated-merged-code-holds-steady" target="_blank" rel="noopener">工程度量公司，2026-04-01</a><sup class="led"><a href="#s-7799fe19" title="看这条来源在台账里的原文引句">台账</a></sup>；<a href="https://getdx.com/blog/ai-authored-code-has-nearly-doubled/" target="_blank" rel="noopener">同一家，2026-06-17</a><sup class="led"><a href="#s-df63cdd4" title="看这条来源在台账里的原文引句">台账</a></sup>；<a href="https://getdx.com/blog/the-state-of-ai-impact-in-engineering-q2-2026/" target="_blank" rel="noopener">同一家，2026-07-22</a><sup class="led"><a href="#s-c8337f7b" title="看这条来源在台账里的原文引句">台账</a></sup>；<a href="https://blog.jetbrains.com/research/2026/08/how-much-code-do-developers-really-let-agents-write/" target="_blank" rel="noopener">开发者调查，2026-08-26</a><sup class="led"><a href="#s-a7799932" title="看这条来源在台账里的原文引句">台账</a></sup></p></li>
+<li class="fix"><p><span class="mv">修正</span><span class="st">按提交记录归因不是「做不到」，工具和标准都已经有了。</span>初稿在这里写：提交记录里没有「这一行来自 AI」的字段，所以按行算占比是<strong>结构性空白</strong>。这一条撤回。本轮回原件核到三样东西：</p>
+<ul>
+<li><strong>开放标准。</strong> Git AI Standard v3.0.0 第 1.1 节规定归因日志<strong>必须</strong>存在 <code>refs/notes/ai</code> 这个 Git Notes 命名空间下；第 1.2 节规定日志分两段，前段按文件列出「作者键 → 行号区间」（AI 会话、已知人类、旧版 AI 三种前缀），后段是一个 JSON 元数据对象。也就是说，「这一行来自 AI」已经有一个机器可读、可随提交一起保存的写法。</li>
+<li><strong>带指纹的清点。</strong> 那家做行级提交分析的公司，在另一张行业指标页上列着 <strong>Metric 03「AI-assisted commit percent」</strong>，定义是「Percent of commits with evidence of AI authorship (commit author, AI API stats, etc)」，并写明每个指标都按它给提交判定的「LLM fingerprint」分段。同一页写着自 2024 年 12 月起评估了 13 亿行代码，其中 1,050 万行归到 AI。</li>
+<li><strong>本地采集。</strong> 那家工程度量公司的产品文档（2026-12-18 更新）写的是用本地守护进程采集提交、按受支持的 AI 编程 agent 归因，并且自己写明："Code with no supported agent signal can appear as human-attributed."；"Commits with unmeasured attribution and no override contribute their eligible code changes at 0% AI."；同时 "The effective percentage is the manual override when one exists; otherwise, it is the daemon-measured percentage."</li>
+</ul>
+<p>验收要分三项，不能并成一句：<strong>已公开比例</strong>（有人公布了一个占比数值）、<strong>可核原始归因</strong>（公布方同时公开逐条归因记录，外人可以重数）、<strong>第二方复算</strong>（另一方用自己的方法在同一快照上重算）。第一项已经有：复核指出 Metric 03 在该公司页面背后有公开 JSON 数值（复核核到、我未自开；我取到的页面文本只有定义，没有数值，也没有看到 JSON 链接）。第二项与第三项本轮没有找到。所以真实的状态是：<strong>归因的写法和清点的工具都在，已公开比例这一项至少有一家，缺的是可核原始归因与第二方复算。</strong> 这是一个还没做的事，不是一个做不到的事。上面三样也各有边界：标准只规定写法，不发布占比；指纹清点只能抓到「有痕迹」的提交，那 1,050 万对 13 亿（我的计算，约 0.8%）是<strong>带可识别痕迹的行</strong>，不是 AI 占比的估计；守护进程只认它支持的 agent，文档把 "the code was pasted from a browser" 列为可能没有 AI 信号的情形之一；这时如果没有人工覆盖，这部分<strong>可能</strong>显示为人写、按 0% AI 计，有人工覆盖就用人工值。初稿写成「粘贴进来的代码会被算成人写的」，把可能写成了必然，改正。</p>
+<p class="src">来源：<a href="https://github.com/git-ai-project/git-ai/blob/main/specs/git_ai_standard_v3.0.0.md" target="_blank" rel="noopener">Git AI Standard v3.0.0</a><sup class="led"><a href="#s-1070523b" title="看这条来源在台账里的原文引句">台账</a></sup>；<a href="https://www.gitclear.com/industry_stats/ai_code_quality_signal_graphs" target="_blank" rel="noopener">行业指标页</a><sup class="led"><a href="#s-02002a1b" title="看这条来源在台账里的原文引句">台账</a></sup>；<a href="https://docs.getdx.com/reports/ai-code-percentage.md" target="_blank" rel="noopener">工程度量公司产品文档</a><sup class="led"><a href="#s-e0d02f62" title="看这条来源在台账里的原文引句">台账</a></sup></p></li>
+<li class="down"><p><span class="mv">降级</span><span class="st">那套行级研究里的数，有一处单位自相矛盾。</span>同一家公司的行级研究页（「2023 到 2026 年共六亿两千三百万处变更」）测了一组别的东西：长期更新占比从 1.7% 降到 0.46%、被移动（重构）的行从占变更行的 13% 降到 3.8%、复制粘贴从 9.4%（2022）升到 15.7%（2026 上半年）、两周内返工升 15%、函数间连通度从每千变更行 343 次方法调用降到 223 次。这一页本身确实<strong>没有给 AI 占比</strong>，也没有说明怎么判定 AI 作者身份（判定写在上一节那张指标页上）。</p>
+<p>但其中「块级重复从 40.3 升到 73.0」那一组，<strong>正文写的是每百万变更行，嵌入的图写的是每千处变更（「per thousand changes」）</strong>，指标页上的同类指标又是「每千变更行的重复行」。单位对不上，这组数退出核心证据，只在数字核对表里记作冲突。</p>
+<p class="src">来源：<a href="https://www.gitclear.com/write_only_mode_ai_research" target="_blank" rel="noopener">行级研究页</a><sup class="led"><a href="#s-c9e814cb" title="看这条来源在台账里的原文引句">台账</a></sup></p></li>
+<li class="fix"><p><span class="mv">找共识</span><span class="st">能指名一处口径加码，但推不出有人因此误判。</span>传播链上有一类标题把工程师整个删掉了，例如 2026-04-23 一篇转述的标题逐字是「Google's Engineers Don't Write Code Anymore. AI Does.」。但同一篇的<strong>正文</strong>保留了 Google 原句，后面还专门写了审阅这一层仍然存在（「The review layer still exists.」）。所以初稿说它「删掉了 approved by engineers」只对标题成立，正文没有删。</p>
+<p>这篇真正可以指名的偏差在另一处：紧接 Google 原句的下一段写「Three out of every four lines of new code being committed」——把一个没公开单位的百分比，补成了「已提交代码里的<strong>行</strong>」。Google 原句没有说「行」，也没有说「已提交」。</p>
+<p>这仍然只是一份传播个案，最多是转述层的线索。产业与投资共识腿<strong>不成立</strong>，理由是本轮没有证成任何一个具名群体把 A 当成了 B：已确认存在口径差异，尚未证实有人因此误判。</p>
+<p class="src">来源：<a href="https://blog.google/innovation-and-ai/infrastructure-and-cloud/google-cloud/cloud-next-2026-sundar-pichai/" target="_blank" rel="noopener">首席执行官署名博客</a><sup class="led"><a href="#s-29b2f04b" title="看这条来源在台账里的原文引句">台账</a></sup>；<a href="https://medium.com/@WinTK-Bangladesh/googles-engineers-don-t-write-code-anymore-ai-does-6cac67b157b5" target="_blank" rel="noopener">那篇转述，2026-04-23</a><sup class="led"><a href="#s-8278dee5" title="看这条来源在台账里的原文引句">台账</a></sup></p></li>
+<li class="up"><p><span class="mv">定信号日</span><span class="st">未定。</span>信号日要求<strong>第二个独立方用自己的方法测出同一个量</strong>。本题拿到的数：第一方无定义的 75%；第一方有定义、但是另两个量的 50%（字符，不含粘贴）与 28.7% / 70.6%（FCML 两个版本）；第三方自报的 27.4% 和 51.9%（机构平均）、约 47%（个人平均）；第三方按指纹清点的提交百分比（本轮没取到数值）。<strong>没有任何两个在测同一个总体的同一个量</strong>，所以信号日写未定。75% 至今只有谷歌自述这一个来源。</p></li>
+<li class=""><p><span class="mv">定稿前再查</span><span class="st">把要写的升级条件先当成已经发生搜一遍。</span>初稿正是在这一步漏了：我把「出现可核验的 AI 来源标记」写成了未来的升级条件，而它已经以开放标准的形式存在了。重查后，四条打算写成「还没发生」的事里，只有三条仍然成立：第一方公布 75% 的算法、有人按可核验标记在同一总体上公布占比、有第二方复算——本轮检索（上述几家的页面与文档、普通检索）都没有取到。这个否定只覆盖这些入口和截至日。另外查了「75% 有没有后续更新」，没有取到比 2026-04-22 更新的第一方数值。</p></li>
+</ol></div><div><h2 id="principle">原理</h2><h3>一句话里至少藏着四个选择</h3>
+<div class="fig"><div class="gate"><div class="open"><b>按什么单位算</b>字符、行、提交、合并请求、开发者自报的百分比。</div><div class="open"><b>分母是什么</b>复制粘贴算不算？同一家公司的两套定义在这一项上做法相反，28.7% 和 70.6% 就差在这里。</div><div class="open"><b>算哪一刻</b>建议被接受的那一刻、合并进主干的那一刻，还是两周后还活着的那部分。</div><div class="open"><b>谁来判定是 AI 写的</b>IDE 遥测、提交里的归因日志、指纹启发式、本地守护进程，还是开发者自己回忆。</div></div><p class="cap">四格全是 open，因为 75% 那一句一个都没说清。谷歌的两套公开定义说清了单位和分母，2024 那篇还交代了计时点（接受那一刻）和数据来源（内部工具日志）；归因工具说清了判定方式，但各自只认自己抓得到的痕迹。</p></div>
+<p><strong>这些选择会让数字差得很远，至少有一个现成例子：</strong> 谷歌自己的论文里，同一份数据只因为粘贴进不进分母，就是 28.7% 和 70.6%。其余几项能差多少，本轮没有同一数据上的对照，不作推断。</p>
+<h3>为什么「接受时」和「活下来」不是一回事</h3>
+<div class="fig"><div class="lane"><span class="tag">按被接受算</span><span class="box ">AI 给出建议</span><span class="linkstep"><span class="arr">→</span><span class="box t">开发者按下接受</span></span><span class="linkstep"><span class="arr">→</span><span class="box t">计入 AI 字符</span></span><span class="linkstep"><span class="arr">→</span><span class="box ">一个数</span></span></div><div class="lane"><span class="tag">按活下来算</span><span class="box ">合并进主干</span><span class="linkstep"><span class="arr">→</span><span class="box t">一段时间后还在不在</span></span><span class="linkstep"><span class="arr">→</span><span class="box t">被改写的不算</span></span><span class="linkstep"><span class="arr">→</span><span class="box ">另一个数</span></span></div><p class="cap">两个数谁高谁低不能事先断定：按活下来算，AI 占比可升可降，取决于 AI 写的行和人写的行各自的留存率。按作者分开的留存分析已经有人做了：[arXiv 2601.16809v3](https://arxiv.org/abs/2601.16809v3)（Rahman、Begoug、Shihab，《Will It Survive? Deciphering the Fate of AI Agent-Authored Code in Open Source》；v1 2026-01-26，摘要页标 v3 为 2026-11-17，复核写 11-14，以摘要页为准） 在 AIDev 数据集 215 个仓库、2,794 个已合并 PR 的 648,959 行上做生存分析，比较 agent 归因代码与同仓库人写代码；按 PR 等权时 agent 代码被修改得更晚（HR = 0.83），不加权时差异不显著。它的总体是开源仓库里的 agent PR，不是谷歌，也不是全部 AI 辅助代码。行级数据方那个「两周内返工升 15%」是全部代码的，没有分作者。</p></div>
+<p>初稿在这里写「从被接受改到两周后还在，占比也会下降」，这条推理不成立，已改：只有 AI 写的行比人写的行掉得更快时，占比才会下降。</p></div></div></section><section class="band sec" id="check"><div class="wrap"><h2>数字核对表</h2><p class="twhint">左右滑动看完整表格</p><div class="tw" tabindex="0" role="region" aria-label="表格 1，可横向滚动"><table>
+<thead>
+<tr>
+<th>数字</th>
+<th>数值类型</th>
+<th>谁说的</th>
+<th>原文怎么写</th>
+<th>条件</th>
+<th>我们怎么用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>75%</td>
+<td>第一方占比</td>
+<td>首席执行官署名博客，2026-04-22</td>
+<td>「Today, 75% of all new code at Google is now AI-generated and approved by engineers, up from 50% last fall.」</td>
+<td><strong>全篇无定义</strong>；原句含「approved by engineers」</td>
+<td>采用为第一方口径，连限定一起引；不与任何其他数字相比；<strong>只有这一个来源</strong></td>
+</tr>
+<tr>
+<td>50%（字符）</td>
+<td>第一方占比，有定义</td>
+<td>研究博客，2024-06-06</td>
+<td>补全了 50% 的代码字符；分母为人工敲入字符与被接受的 AI 字符之和，copy-paste 不计入分母</td>
+<td>单位是字符、分母不含粘贴</td>
+<td>采用；<strong>不与 75% 连成一条曲线</strong></td>
+</tr>
+<tr>
+<td>28.7%</td>
+<td>第一方占比，有定义（FCML）</td>
+<td>arXiv 2601.19964v1 第 2.2、2.5 节</td>
+<td>被接受的 AI 字符 ÷（人工敲入 + 一千字符以内的粘贴、不含整文件粘贴 + 被接受的 AI 字符）</td>
+<td>2025 年 3 月四周</td>
+<td>采用；与 2024-06 的 50% 不是同一定义</td>
+</tr>
+<tr>
+<td>70.6%</td>
+<td>第一方占比</td>
+<td>同上</td>
+<td>表中标为「FCML excluding paste in denominator」</td>
+<td>同一时期；该版本除表头外没有更多定义</td>
+<td>采用，必须与 28.7% 并排写</td>
+</tr>
+<tr>
+<td>37%</td>
+<td>建议接受率</td>
+<td>2024-06-06 研究博客</td>
+<td>分母是展示超过 750 毫秒且用户未在打字的建议条数</td>
+<td>单位是建议条数</td>
+<td>采用；与字符占比是两个量</td>
+</tr>
+<tr>
+<td>约 2%</td>
+<td>功能占比</td>
+<td>同上</td>
+<td>智能粘贴占 IDE 内代码的比例</td>
+<td>—</td>
+<td>采用为量级参照</td>
+</tr>
+<tr>
+<td>「超过四分之一」</td>
+<td>第一方占比</td>
+<td>2024-10-29 财报电话会，首席执行官</td>
+<td>「more than a quarter of all new code at Google is generated by AI, then reviewed and accepted by engineers」</td>
+<td>无算法；带审阅限定</td>
+<td>采用</td>
+</tr>
+<tr>
+<td>nearly half</td>
+<td>第一方占比</td>
+<td>2025-10-29 电话会，首席财务官 Anat Ashkenazi</td>
+<td>「the percent of code, now nearly half of all code generated by AI」</td>
+<td>无算法；回答 Doug Anmuth</td>
+<td>采用为「last fall」的同季节佐证，不当作那个 50% 的定义</td>
+</tr>
+<tr>
+<td>50% last fall</td>
+<td>第一方对照值</td>
+<td>2026-04-22 博客</td>
+<td>同第一行引文</td>
+<td>指 2025 年秋；口径未说明</td>
+<td>与上一行时点对上，口径仍未对上</td>
+</tr>
+<tr>
+<td>27.4%（上季 22%），每日用户 30.8%</td>
+<td>第三方自报平均</td>
+<td>工程度量公司，2026-04-01</td>
+<td>直接问开发者认为合并代码里 AI 写的占多少</td>
+<td>500 家以上机构，2026 年一季度</td>
+<td>采用，写明「自报」</td>
+</tr>
+<tr>
+<td>51.9%</td>
+<td>第三方自报平均</td>
+<td>同一家，2026-06-17</td>
+<td>「generated by AI without major human rewrites」，self-reported</td>
+<td>400 多家公司，2026 年二季度，初版数据</td>
+<td>采用，写明「自报」，且原文自己说是委托给 AI 的工作负荷估计、"rather than literal measures of code output"；与上一行之差是自报的变化</td>
+</tr>
+<tr>
+<td>34% → 52%</td>
+<td>第三方</td>
+<td>同一家，2026-07-22 季度综述</td>
+<td>「increasing from 34% in Q1 2026 to 52% in Q2 2026」</td>
+<td>该页未写方法</td>
+<td>只记原文；34% 不当作 27.4% 的修订</td>
+</tr>
+<tr>
+<td>约 47% / 38% / 27%</td>
+<td>第三方自报平均</td>
+<td>开发者调查，2026 年 5–7 月</td>
+<td>完全由智能体生成 / AI 辅助 / 全手写</td>
+<td>一万五千多名职业开发者，按地区、就业、语言等重新加权；<strong>三项相加 112，页面自己说明了原因</strong></td>
+<td>采用，连「相加超过 100」一起写</td>
+</tr>
+<tr>
+<td>13 亿行；1,050 万行</td>
+<td>指纹清点的覆盖面</td>
+<td>行业指标页</td>
+<td>「Code lines evaluated 1.3 B since Dec 2024」；「AI-attributed lines 10.5 M all providers」</td>
+<td>指纹启发式只抓有痕迹的提交</td>
+<td>采用为「有人在按指纹清点」；约 0.8% 是<strong>我的计算</strong>，<strong>不是 AI 占比估计</strong></td>
+</tr>
+<tr>
+<td>AI-assisted commit percent</td>
+<td>第三方清点指标</td>
+<td>同上，Metric 03</td>
+<td>「Percent of commits with evidence of AI authorship (commit author, AI API stats, etc)」</td>
+<td>本轮页面上没取到数值；复核称有公开 JSON 数值（复核核到、我未自开）</td>
+<td>采用为「已公开比例」这一项存在，不引数值</td>
+</tr>
+<tr>
+<td>6.23 亿处变更；1.7%→0.46%；13%→3.8%；9.4%→15.7%；返工 +15%；343→223</td>
+<td>行级计量</td>
+<td>行级研究页</td>
+<td>见正文</td>
+<td>2023 到 2026，2026 为年初至今</td>
+<td>采用为「这一页清点的不是 AI 占比」</td>
+</tr>
+<tr>
+<td>40.3→73.0</td>
+<td>行级计量</td>
+<td>同上</td>
+<td>正文「per million changed lines」；嵌入图的说明文字「per thousand changes」（复核看到的图件纵轴写「Duplicated lines per thousand changed」）</td>
+<td><strong>同一页正文与图两处单位冲突</strong></td>
+<td><strong>不采用</strong>，只记冲突</td>
+</tr>
+</tbody>
+</table></div><h2>独立来源</h2><p class="twhint">左右滑动看完整表格</p><div class="tw" tabindex="0" role="region" aria-label="表格 1，可横向滚动"><table>
+<thead>
+<tr>
+<th>来源</th>
+<th>方法</th>
+<th>利益关系</th>
+<th>日期</th>
+<th>证明了什么</th>
+<th>分量</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>首席执行官署名博客</td>
+<td>公司自述</td>
+<td>该公司自己，正在卖同一类工具</td>
+<td>2026-04-22</td>
+<td>第一方确实说了这个数，且没给定义</td>
+<td>高（就「它这么说过」）；低（就数值本身）</td>
+</tr>
+<tr>
+<td>同公司研究博客 + 同公司论文</td>
+<td>内部 IDE 遥测 + 公开定义</td>
+<td>同一家公司；两篇都写了对自己不利的限定</td>
+<td>2024-06-06；2026-01-27</td>
+<td>两套公开定义，且在粘贴上相反</td>
+<td>高（口径）；<strong>同一机构算一个来源</strong></td>
+</tr>
+<tr>
+<td>工程度量公司（两期报告 + 产品文档）</td>
+<td>问卷；另有守护进程采集的产品</td>
+<td>卖工程度量产品</td>
+<td>2026-04-01；2026-06-17；文档 2026-12-18</td>
+<td>自报占比的季度变化；归因采集的做法与盲区</td>
+<td>中；公开的大数是自报</td>
+</tr>
+<tr>
+<td>开发者生态调查</td>
+<td>一万五千多人问卷，分桶取中点</td>
+<td>卖开发工具</td>
+<td>2026 年 5–7 月</td>
+<td>个人平均的自报占比，以及三项相加超过 100</td>
+<td>中；自报，但对自身缺陷有说明</td>
+</tr>
+<tr>
+<td>行级分析公司（研究页 + 指标页）</td>
+<td>行级计量 + 指纹启发式</td>
+<td>卖代码分析产品</td>
+<td>2026 年</td>
+<td>有人在按指纹清点 AI 提交；研究页的重复指标单位冲突</td>
+<td>中；指纹方法细节在另一篇论文里，本轮未开</td>
+</tr>
+<tr>
+<td>Git AI Standard v3.0.0</td>
+<td>开放规范</td>
+<td>规范的维护方另有工具</td>
+<td>页面未标日期</td>
+<td>「可核验的 AI 来源标记」已有写法</td>
+<td>只证明写法存在，不提供任何占比</td>
+</tr>
+<tr>
+<td>媒体转述</td>
+<td>无独立测量</td>
+<td>—</td>
+<td>2024-10-30 起</td>
+<td>传播样本与一处可指名的偏差</td>
+<td>低</td>
+</tr>
+</tbody>
+</table></div>
+<p>按机构和方法归并：<strong>第一方一个机构（三份材料）、第三方自报两家、指纹清点一家、开放标准一份，没有两条在测同一个总体的同一个量</strong>。这是来源方法的上限，不是对任何一方质量的否定。</p></div></section><section class="band sec" id="read"><div class="wrap cols2"><div><h2>为什么大家可能没注意到</h2><ul>
+<li><strong>一句话里同时有数字和限定，数字比限定好记。</strong> 「75%」四个字符，「and approved by engineers」二十多个。</li>
+<li><strong>同一家公司的几个数看起来像一条曲线。</strong> 50%、28.7%、70.6%、75% 都出自同一家，很容易连成一条上升线，而它们分属至少三种口径，其中一种没公开。</li>
+<li><strong>自报数字读起来像测量。</strong> 「51.9%」带一位小数，但它是问卷平均。</li>
+<li><strong>能清点的人和发大数的人不是同一批。</strong> 有归因工具的那几家，公开的要么是写法、要么是有痕迹的提交，要么是自报；本轮没取到任何一家按可核验归因公布的总体占比。</li>
+</ul><h2>可学的规律</h2><ul>
+<li><strong>一个百分比传开之前，先找它的原句，再找它的定义，而且要找全同一机构的所有定义。</strong> 本题里同一家公司有两套公开定义，在复制粘贴上做法相反，同一份数据因此差出一倍多。</li>
+<li><strong>「这件事做不到」之前，先查有没有人已经写出了做法。</strong> 我把「提交记录里没有 AI 字段」写成结构性空白，而开放标准已经规定了 <code>refs/notes/ai</code> 的写法、有公司已经在按指纹清点——缺的是公布与复算，不是能力。</li>
+<li><strong>按「活下来的代码」算的占比，方向取决于两边的留存率之比</strong>，不能直接推成下降。</li>
+<li><strong>同一页里同一组数出现两种单位，先记冲突、退出核心证据</strong>，不要替它选一个。</li>
+<li><strong>自报比例要在每一次出现时都写上「自报」</strong>，季度之间的大跳也是自报的跳。</li>
+</ul><h2>对 Skills 的启示</h2><ul>
+<li><code>trace-back</code>：引一个公司自述的百分比，要找全同一机构的公开定义（博客、论文、财报记录），按日期分行记；定义之间有相反的取舍时，把那一项单独拎出来。</li>
+<li><code>write-report</code>：「结构性空白」只能用在「这个量在现有记录里没有任何写法」的时候；有标准、有工具、只是没人公布，用线索或「未证实」，并写清缺的是公布还是复算。</li>
+<li><code>scout</code>：查「某个比例有没有被真正测量过」，除了那套最可能测它的数据，还要查<strong>同一家公司的其他页面</strong>（指标页、产品文档）和<strong>相关开放标准</strong>；研究页不发的数，指标页可能发。</li>
+<li><code>review</code>：推理链里出现「必然下降／上升」时，写出它依赖的两个比率；只依赖一个的，多半推不出来。</li>
+<li><code>independent-count</code>：同一机构的博客和论文算一个来源；开放标准只证明写法存在，不算测量。</li>
+</ul></div><div><h2>影响</h2><p><strong>世界层。</strong> 可以确认的是：75% 那一句在第一方口径上确有其事，但没有附定义；同一家公司公开过的两套定义本身就差出一倍多。谁要在合同、招聘或工具采购里用这个比例当验收标准，先得自己定四件事：单位、分母（尤其是粘贴算不算）、计时点、谁判定。</p>
+<p><strong>工程层（我的推断）。</strong> 行级研究页那组数（返工、复制粘贴上升，重构和连通度下降）和「占比上升」是两条不同的曲线，本轮没有材料把它们连起来；按作者分开的留存率在开源 agent PR 这个总体上已有一项生存分析（见原理一节），但没有覆盖谷歌或这几个占比所说的总体。把二者当因果用，目前没有依据。</p>
+<p><strong>投资层。</strong> 不定级。没有任何一个公开占比能换算成产出、成本或人力节省，本轮也没有取到任何一家把它写进财报口径。</p>
+<p><strong>价格层。</strong> 不涉及。</p><h2>可能看错的地方</h2><ul>
+<li>2024-06 那篇我读的是研究博客页，FCML 读的是论文 HTML 版的第 2.2、2.5 节；两者背后的内部指标文档都没有读到。「FCML excluding paste in denominator」这个版本，论文除表头外没有更多定义。</li>
+<li>2025-10-29 那句「nearly half」是首席财务官在问答里说的，没有附算法；我把它当作「last fall」的同季节佐证，不当作那个 50% 的口径。</li>
+<li>指纹清点的方法写在另一篇论文里，本轮没有打开，所以「有痕迹的提交」占不占、漏多少，我不能判断；Metric 03 的数值本轮没取到，复核称背后有公开 JSON（我未自开）。</li>
+<li>行级研究页没有标发布日期，也没写分析了多少个仓库。</li>
+<li>Git AI Standard 那一页没有标发布日期；规范里有没有人按它公布总体占比，我只查了规范页与项目说明页。</li>
+<li>自报材料的样本构成（公司规模、语言、是否付费用户）都没有核。</li>
+<li>「75% 之后有没有更新」「有没有人按可核验归因公布占比」这两个否定只覆盖本轮检索与截至日。</li>
+<li>「补成已提交代码的行」这处偏差，我只指名了一篇转述，没有做传播样本，所以它只说明存在这种写法，不说明有多普遍。</li>
+</ul><h2>接下来看什么</h2><ul>
+<li><strong>基线（已经存在，不再当作升级条件）</strong>：开放的归因日志规范（Git AI Standard v3.0.0）、按变更量加权的占比算法（工程度量公司文档）、带指纹的提交百分比指标（行业指标页）。</li>
+<li><strong>升级条件（归因层）</strong>：有人按可核验的归因记录（例如 <code>refs/notes/ai</code> 里的行级日志，或公开方法的指纹清点）在一个说清范围的总体上公布 AI 占比，公开固定样本的归因计数<strong>以及未归因、未知的部分</strong>，并有第二方用自己的方法在同一快照上复算。观察对象：行业指标页的 Metric 03、工程度量公司的公开报告是否从问卷改成守护进程数据、开放标准的项目页。<strong>复查日 2027-06-30</strong>。兑现才能开始谈信号日；<strong>到期没有出现，记为到期未发生，维持线索。</strong></li>
+<li><strong>升级条件（口径层）</strong>：第一方把 75% 的单位、分母（粘贴算不算）、计时点、判定方式和覆盖范围<strong>全部</strong>说清。只说清其中一两项，只算口径更透明，不升级。<strong>复查日 2027-04-30</strong>，即下一个同期活动前后。全部兑现才把那个数从「无定义的自述」升为可核数值。</li>
+<li><strong>工程层（基线，已发生）</strong>：按作者分开的留存分析在开源 agent PR 上已有一项（arXiv 2601.16809v3）。<strong>升级条件</strong>改为：在报告 AI 占比的<strong>同一总体</strong>上同时报按作者分开的留存或返工。<strong>复查日 2027-06-30</strong>。到期没有：记为「截至该日未见」，不写「没人做过」。</li>
+<li><strong>证伪条件</strong>（标明证伪哪一层）：若第一方说明 75% 与 FCML 同口径，则「75% 没有公开定义」这条被收窄为「当时没附、后来补上」。「75% 未证实」这一层只能被<strong>针对谷歌、针对 2026-04-22 那个时点、按那套定义</strong>的第二方复算改写；别的总体（开源仓库、第三方客户群）出现两方复算，改变不了谷歌那个 75% 仍未被验证。另外，谷歌其他文件里的轨迹数或样本数（例如复核提醒的 Gemini 4 安全报告第 78 页、页脚第 77 页的 1,389 条轨迹，属于另一项分析）不能拿来给 75% 补分母。</li>
+<li><strong>时间窗口</strong>：6 到 12 个月。</li>
+<li><strong>到期没发生怎么写</strong>：维持现有层级，写明「到期未发生」。</li>
+</ul></div></div></section><section class="band sec" id="ledger"><div class="wrap"><h2>来源台账</h2><p class="small">正文里每个原文链接后面的「台账」二字，跳到下表对应那一行，那里有逐字引句、打开日期和这条来源用来证明什么。</p><h3>来源台账 · ai-share-of-code</h3>
+<p>快照日期 2026-12-19。格式：日期 · 链接 · 用来证明什么 · 原文关键一句（原文语言，逐字）。</p>
+<h3>本轮打开过的</h3>
+<ul>
+<li id="s-29b2f04b">2026-04-22 · <a href="https://blog.google/innovation-and-ai/infrastructure-and-cloud/google-cloud/cloud-next-2026-sundar-pichai/" target="_blank" rel="noopener">https://blog.google/innovation-and-ai/infrastructure-and-cloud/google-cloud/cloud-next-2026-sundar-pichai/</a> · 75% 的第一方原句，以及「全篇无定义」这件事 · 「Today, 75% of all new code at Google is now AI-generated and approved by engineers, up from 50% last fall.」；署名 Sundar Pichai, CEO of Google and Alphabet；该页没有任何一处说明这个百分比如何计算</li>
+<li id="s-5494c636">2024-06-06 · <a href="https://research.google/blog/ai-in-software-engineering-at-google-progress-and-the-path-ahead/" target="_blank" rel="noopener">https://research.google/blog/ai-in-software-engineering-at-google-progress-and-the-path-ahead/</a> · 唯一一个公开的计算口径 · 「assisting in the completion of 50% of code characters」；脚注写分母为人工敲入字符与被接受的 AI 建议字符之和，并写明 "Notably, characters from copy-pastes are not included in the denominator."；37% 的分母是 "divided by the number shown for greater than 750 milliseconds while the user is not typing"；智能粘贴约占 IDE 内代码 2%；结尾自带限定 "offline metrics are often only rough proxies of user value."</li>
+<li id="s-7a61b47b">2024-10-30（电话会 2024-10-29） · <a href="https://www.fortune.com/2024/10/30/googles-code-ai-sundar-pichai" target="_blank" rel="noopener">https://www.fortune.com/2024/10/30/googles-code-ai-sundar-pichai</a> · 中间那一档的时间点 · 该文自己的句子「More than a quarter of all new code at the search giant is now generated by AI.」；文中未说明如何计算；<strong>这是媒体转述，不是逐字引语</strong></li>
+<li id="s-7799fe19">2026-04-01 · <a href="https://newsletter.getdx.com/p/ai-generated-merged-code-holds-steady" target="_blank" rel="noopener">https://newsletter.getdx.com/p/ai-generated-merged-code-holds-steady</a> · 第三方自报占比（机构平均） · 方法是直接问开发者自己认为合并代码里 AI 写的占多少；500 家以上机构、2026 年一季度；平均由 22% 升至 27.4%，每日用户由 24.1% 升至 30.8%；是自报比例的平均，不是对行数或提交的清点</li>
+<li id="s-a7799932">调查期 2026 年 5–7 月 · <a href="https://blog.jetbrains.com/research/2026/08/how-much-code-do-developers-really-let-agents-write/" target="_blank" rel="noopener">https://blog.jetbrains.com/research/2026/08/how-much-code-do-developers-really-let-agents-write/</a> · 第三方自报占比（个人平均）与「相加超过 100」 · 「over 15,000 professional developers worldwide」，问的是上个月为工作写的代码；平均约 47% 完全由智能体生成、约 38% AI 辅助、约 27% 全手写；页面自述三项相加超过 100 的原因是分桶取中点与自报不准；该页未标发布日期</li>
+<li id="s-c9e814cb">2026 年（页面未标发布日） · <a href="https://www.gitclear.com/write_only_mode_ai_research" target="_blank" rel="noopener">https://www.gitclear.com/write_only_mode_ai_research</a> · 空白层：有人按行清点，但清点的不是 AI 占比 · 2023–2026 年共 6.23 亿处变更；长期更新占比 1.7%（2023）→0.46%（2026 年初至今）；被移动（重构）的行 13%→3.8%；复制粘贴 9.4%（2022）→15.7%（2026 上半年）；块级重复每百万变更行 40.3→73.0；两周内返工 +15%；函数连通度每千变更行 343→223；<strong>全页没有给出 AI 占比，也没有说明如何判定 AI 作者身份</strong></li>
+<li id="s-8278dee5">本轮打开 · <a href="https://medium.com/@WinTK-Bangladesh/googles-engineers-don-t-write-code-anymore-ai-does-6cac67b157b5" target="_blank" rel="noopener">https://medium.com/@WinTK-Bangladesh/googles-engineers-don-t-write-code-anymore-ai-does-6cac67b157b5</a> · 可指名的转述偏差 · 标题逐字「Google's Engineers Don't Write Code Anymore. AI Does.」，把原句的「and approved by engineers」删掉了</li>
+</ul>
+<h3>打不开或未打开</h3>
+<ul>
+<li>2024 年三季度财报电话会的正式记录（投资者关系页） · 本轮未打开，所以那一档只记时间点，不作逐字引用。引句栏：无</li>
+<li>2024-06 那篇背后的内部指标文档 · 非公开，未打开；分母口径只覆盖该博客页写明的部分。引句栏：无</li>
+<li>两份自报材料的样本构成明细（公司规模、语言、是否付费用户） · 未取到。引句栏：无</li>
+<li>行级提交分析所覆盖的仓库数 · 该页未给出。引句栏：无</li>
+</ul>
+<h3>终审补充（2026-12-19，Claude，本轮打开）</h3>
+<ul>
+<li id="s-00695ee4">2026-01-27 提交（v1） · <a href="https://arxiv.org/abs/2601.19964v1" target="_blank" rel="noopener">https://arxiv.org/abs/2601.19964v1</a> （正文 <a href="https://arxiv.org/html/2601.19964v1" target="_blank" rel="noopener">https://arxiv.org/html/2601.19964v1</a> ） · 谷歌的第二套公开定义 · §2.2：「FCML is defined as the number of accepted characters from AI-based suggestions」「divided by the sum of manually typed characters, copy-pasted characters」「(under 1000 character length and excluding full-file pastes) and accepted characters from AI-based suggestions.」；§2.5 表：2025 年 3 月四周 FCML 28.7%，「FCML excluding paste in denominator」70.6%</li>
+<li id="s-75984821">2024-10-29 · <a href="https://abc.xyz/investor/events/event-details/2024/2024-q3-earnings-call/" target="_blank" rel="noopener">https://abc.xyz/investor/events/event-details/2024/2024-q3-earnings-call/</a> · 中间一档的一手原话 · 「Today, more than a quarter of all new code at Google is generated by AI, then reviewed and accepted by engineers.」</li>
+<li id="s-cda8728d">2025-10-29 · <a href="https://abc.xyz/investor/events/event-details/2025/2025-q3-earnings-call-2025-4oi4bac_q9/default.aspx" target="_blank" rel="noopener">https://abc.xyz/investor/events/event-details/2025/2025-q3-earnings-call-2025-4oi4bac_q9/default.aspx</a> · 「last fall」的同季节佐证，说话人是首席财务官 Anat Ashkenazi（回答 Doug Anmuth） · 「the percent of code, now nearly half of all code generated by AI」</li>
+<li id="s-1070523b">页面未标日期 · <a href="https://github.com/git-ai-project/git-ai/blob/main/specs/git_ai_standard_v3.0.0.md" target="_blank" rel="noopener">https://github.com/git-ai-project/git-ai/blob/main/specs/git_ai_standard_v3.0.0.md</a> · 可核验的 AI 来源标记已有写法 · §1.1「Authorship logs MUST be stored under the <code>refs/notes/ai</code> namespace.」；§1.2「MUST consist of two sections separated by a divider line containing exactly <code>---</code>」，后段「MUST be a valid JSON object」</li>
+<li id="s-02002a1b">本轮打开 · <a href="https://www.gitclear.com/industry_stats/ai_code_quality_signal_graphs" target="_blank" rel="noopener">https://www.gitclear.com/industry_stats/ai_code_quality_signal_graphs</a> · 同一家行级分析公司有 AI 归因指标 · Metric 03「AI-assisted commit percent」：「Percent of commits with evidence of AI authorship (commit author, AI API stats, etc)」；「Code lines evaluated 1.3 B since Dec 2024」；「AI-attributed lines 10.5 M all providers」；方法：按「LLM fingerprint we attribute to the commit」分段</li>
+<li id="s-c9e814cb-2">本轮打开 · <a href="https://www.gitclear.com/write_only_mode_ai_research" target="_blank" rel="noopener">https://www.gitclear.com/write_only_mode_ai_research</a> · 重复指标的单位冲突 · 正文「Measured per million changed lines, block duplication climbed from 40.3 in 2023 to 73.0 year-to-date in 2026.」；嵌入图的说明文字「Block duplication has risen every year to a record 73 duplicated lines per thousand changes.」</li>
+<li id="s-e0d02f62">2026-12-18 更新 · <a href="https://docs.getdx.com/reports/ai-code-percentage.md" target="_blank" rel="noopener">https://docs.getdx.com/reports/ai-code-percentage.md</a> · 守护进程归因及其盲区 · 「daemon-captured commits attributed to supported AI coding agents」；「Code with no supported agent signal can appear as human-attributed.」</li>
+<li id="s-df63cdd4">2026-06-17 更新 · <a href="https://getdx.com/blog/ai-authored-code-has-nearly-doubled/" target="_blank" rel="noopener">https://getdx.com/blog/ai-authored-code-has-nearly-doubled/</a> · 二季度自报 · 「on average, 51.9% of code is now AI-authored」；口径「generated by AI without major human rewrites」；「self-reported data from developers」</li>
+<li id="s-c8337f7b">2026-07-22 更新 · <a href="https://getdx.com/blog/the-state-of-ai-impact-in-engineering-q2-2026/" target="_blank" rel="noopener">https://getdx.com/blog/the-state-of-ai-impact-in-engineering-q2-2026/</a> · 同一家的季度综述 · 「increasing from 34% in Q1 2026 to 52% in Q2 2026」；该页未写方法</li>
+<li id="s-8278dee5-2">2026-04-23 · <a href="https://medium.com/@WinTK-Bangladesh/googles-engineers-don-t-write-code-anymore-ai-does-6cac67b157b5" target="_blank" rel="noopener">https://medium.com/@WinTK-Bangladesh/googles-engineers-don-t-write-code-anymore-ai-does-6cac67b157b5</a> · 转述偏差的正文部分 · 「Three out of every four lines of new code being committed inside the most sophisticated engineering organization on earth.」；正文另写「The review layer still exists.」</li>
+</ul>
+<h3>第二轮复查终审补充（2026-12-20 打开）</h3>
+<ul>
+<li id="s-2a69f1c2">v1 2026-01-26；摘要页 v3 标 2026-11-17 · <a href="https://arxiv.org/abs/2601.16809v3" target="_blank" rel="noopener">https://arxiv.org/abs/2601.16809v3</a> · 按作者分开的留存分析已存在 · 转述（摘要）：AIDev 数据集 215 个仓库、2,794 个已合并 PR、648,959 行生存分析；PR 等权时 agent 代码修改更晚，HR = 0.83；Copilot 与 Codex HR = 0.76；不加权时不显著。§2.1.1、§2.2、§3.3 的表为复核所引，我只读了摘要页</li>
+<li id="s-df63cdd4-2">2026-06-17 更新 · <a href="https://getdx.com/blog/ai-authored-code-has-nearly-doubled/" target="_blank" rel="noopener">https://getdx.com/blog/ai-authored-code-has-nearly-doubled/</a> · 51.9% 的原文限定 · "Our preliminary Q2 findings show that, on average, 51.9% of code is now AI-authored."；"estimates of the proportion of coding workload delegated to AI tools"；"rather than literal measures of code output"</li>
+<li id="s-e0d02f62-2">2026-12-18 更新 · <a href="https://docs.getdx.com/reports/ai-code-percentage.md" target="_blank" rel="noopener">https://docs.getdx.com/reports/ai-code-percentage.md</a> · 人工覆盖规则 · "The effective percentage is the manual override when one exists; otherwise, it is the daemon-measured percentage."；"Unsupported tools, pasted code, missed hook events, and work outside monitored scope can all lack an AI signal."；"Commits with unmeasured attribution and no override contribute their eligible code changes at 0% AI."</li>
+<li>复核核到、我未自开：GitClear Metric 03 的公开 JSON 数值（我取到的页面文本无数值、无 JSON 链接）；Gemini 4 安全报告第 78 页（页脚 77）1,389 条轨迹属另一项分析。Mac 本机另有 Codex 追加的短引，见 reviews/evidence/ai-share-of-code-r2-20261220/。</li>
+</ul></div></section><footer class="band foot" id="notes"><div class="wrap cols2"><div><h3>用到的信息源</h3><ul>
+<li>第一方：2026-04-22 首席执行官署名博客；2024-06-06 研究博客；2026-01-27 论文（arXiv 2601.19964v1）。</li>
+<li>第三方自报：工程度量公司 2026-04-01 与 2026-06-17 两篇；开发者生态调查 2026 年 5–7 月。</li>
+<li>归因工具与标准：Git AI Standard v3.0.0；行级分析公司的行业指标页；工程度量公司的产品文档。</li>
+<li>行级计量：六亿两千三百万处变更的行级研究页。</li>
+<li>第一方电话会记录：2024-10-29、2025-10-29（Alphabet 投资者关系页）。</li>
+<li>媒体：2024-10-30 对财报电话会的报道；2026-04-23 一篇转述。</li>
+<li>逐字引句与失败入口见同目录 <code>sources.md</code>。</li>
+</ul><h3>没用到的</h3><ul>
+<li>2026 年三季度电话会里关于已提交代码与回滚的发言：是别的结果指标，不是 75% 的更新值，本轮未用。</li>
+<li>指纹启发式的方法论文：指标页提到，本轮未打开。</li>
+<li>各家 AI 编程工具厂商自己发布的「我们写了多少代码」类材料：卖方自述且无定义，未承担证据。</li>
+</ul></div><div><h3>看过但没采用</h3><ul>
+<li>多篇把 75% 写进标题的转述：其中一篇标题删掉了审阅、正文又把单位补成「已提交代码的行」，用作转述偏差的例子；其余只作传播样本。</li>
+<li>行级研究页的质量指标（重复、返工、连通度）：只用来说明「这一页清点的不是占比」，<strong>不用来论证 AI 写的代码质量更差</strong>；其中重复那组因单位冲突不采用。</li>
+</ul><h3>修订记录</h3><ul>
+<li>2026-12-19 · Claude · 首版。75% 原句（含「approved by engineers」，无定义）；2024-06 的字符口径 50%；第三方两份自报；行级研究页不发 AI 占比，据此把空白层定为「归因缺失」；共识腿不成立；信号日未定。</li>
+<li>2026-12-19 · Claude · 终审（Codex 复核，结论退回重做）。按复核要点逐条回原件核过后改写：<strong>撤回「只有最早那个 50% 公布过定义」</strong>——arXiv 2601.19964v1（2026-01-27 提交）第 2.2 节定义 FCML，分母含一千字符以内的粘贴，第 2.5 节给出 2025 年 3 月四周 28.7%、不含粘贴版本 70.6%；<strong>撤回「缺归因字段所以是结构性空白」</strong>——Git AI Standard v3.0.0 第 1.1 节规定 <code>refs/notes/ai</code>、第 1.2 节规定行号区间 + JSON 元数据，行业指标页有 Metric 03「AI-assisted commit percent」与指纹分段，工程度量公司文档（2026-12-18）写明守护进程归因及其盲区，该层由「空白」改为「线索」；新增「75% 被第二方独立验证＝未证实」一层；<strong>撤回「按活下来算占比也会下降」的推理</strong>（取决于两边留存率）；块级重复 40.3→73.0 因正文「每百万变更行」与嵌入图「每千处变更」冲突退出核心证据（复核说图上写的是「每千字符」，我打开的那一版图注是「per thousand changes」，按我看到的写）；新增工程度量公司 2026-06-17 的二季度自报 51.9%。保留两个方向：百分比之间不能直接比较；产业与投资共识腿不成立。Codex 复核全文本轮未到手（Mac 正在转发），以上依据的是交接时的要点；全文到后若有未覆盖的条目，另记一条修订。</li>
+<li>2026-12-19 · Claude · 终审补记（Codex 复核全文到手后逐条对照，12 条全部回原件核过，全部采纳，其中两条半照搬）：第 1 条，转述那篇的<strong>正文</strong>保留了 Google 原句并写「The review layer still exists.」，真正的偏差是紧接原句那段补成「Three out of every four lines of new code being committed」，共识腿理由改为「没有证成具名群体误判」，不再要求有人交易或招聘、也删去「行业本来知道」；第 3 条，2024 那篇交代了接受时点与内部日志来源，75% 与早先口径改写为「未核实是否可比」而不是「一定不同」；第 7 条，2024 年三季度电话会正式记录已打开，原话含「then reviewed and accepted by engineers」；第 8 条，「last fall」＝2025 年秋，2025-10-29 电话会上说「nearly half」的是<strong>首席财务官 Anat Ashkenazi</strong>（回答 Doug Anmuth），只作同季节佐证，开发者调查发布日补为 2026-08-26（按复核给的 HTML 发布时间，我未自己核这个字段）；第 9 条，补 DX 2026-07-22 综述「34%→52%」（该页未写方法，34% 不当作 27.4% 的修订）与开发者调查的重新加权；第 11 条，已存在的规范与算法写成基线，口径层升级改为五项全部披露才算。<strong>半条没照搬</strong>：第 6 条复核说图的纵轴是「Duplicated lines per thousand changed」，我取到的是图的说明文字「per thousand changes」，没有打开 PNG 本身，两种都记，结论（单位冲突、不采用）相同；第 5 条复核说 1.3B 与 10.5M「不应相除」，我保留了这个相除，但标成我的计算并写明不是占比估计。第 12 条（句内链接与台账）：正文每节末的来源保持，台账在 <code>sources.md</code> 末尾追加本轮核到的逐字短引句。</li>
+<li>2026-12-20 · Claude · 第二轮复查终审（Codex r2，5 条，改后发布）。撤回「没有任何一家公布按作者分开的留存率」：arXiv 2601.16809v3 已有开源 agent PR 的生存分析（648,959 行，HR = 0.83，不加权不显著），工程层改为基线已发生、升级条件改为同一总体；验收拆成已公开比例／可核原始归因／第二方复算三项，Metric 03 公开 JSON 记为复核核到、我未自开；证伪条件锁定谷歌、2026-04-22 与那套定义，写明别的总体的复算与 Gemini 4 安全报告的 1,389 条轨迹都不能用来补 75% 的分母（本报告原本没有引用后者）；51.9% 补上原文限定 "rather than literal measures of code output"；「粘贴代码会被算成人写的」改为「可能，有人工覆盖则用人工值」（DX 文档原句）。未改：「任何比例都没人量过」这种泛化本报告没有写，复核提醒不要改过头，照此保留其余结论。</li>
+</ul></div></div></footer>
+</main>
+</body></html>

@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>同一部法令既推迟了义务，也给人工智能办公室写了一条新的检查权</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Noto+Serif+SC:wght@400;600;700&display=swap">
+<meta name="claude:search" content="中文信号判断路线报告集：每份报告讲一个正在发生的 AI 或半导体变化，按判断顺序写先看到什么、核对了什么、为什么升级或降级，附原理示意图、数字核对表、独立来源表和原文链接。版式像周刊社论页，白底黑字配红色强调。">
+<meta name="description" content="欧盟 2026/1744 号条例（2026-07-08 签署、07-24 刊宪、07-27 生效）把人工智能法里高风险义务的适用日往后推：独立高风险系统到 2027-12-02，嵌入产品的高风险系统到 2028-08-02，理由是自家的协调标准、通用规范、指南和国家主管机关都没赶上。同一部条例还新设第 75a 条，给人工智能办公室调查、索取资料和远程或现场检查的权力。推迟和新授权写在同一份文件里。">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#10191e);--ink:light-dark(#121212,#e9eef0);--mute:light-dark(#4d5559,#a9b6bc);
+--red:light-dark(#e3120b,#ff5a4e);--slate:light-dark(#2e6f8e,#7fb6d0);--panel:light-dark(#e3ecf0,#18262d);
+--rule:light-dark(#d2d9dc,#2b3b43);--hi:light-dark(#fde3e1,#3a1d1c);
+--on-red:light-dark(#ffffff,#10191e);--down-ink:light-dark(#a10c07,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.75 Inter,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Source Serif 4","Noto Serif SC","Songti SC",serif;line-height:1.2;margin:0}
+h1{font-size:clamp(30px,4.6vw,46px)}
+h2{font-size:clamp(24px,3.2vw,34px);margin-bottom:12px}
+h3{font-size:20px;margin:30px 0 10px}
+a{color:var(--slate);text-underline-offset:2px;overflow-wrap:anywhere}
+p,li,td,th,code,.lede,.key div{overflow-wrap:anywhere}
+p{margin:0 0 14px}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding-block:clamp(26px,4vw,56px);padding-inline:max(5vw,16px)}
+.top{border-bottom:1px solid var(--rule)}
+.tab{display:inline-flex;align-items:center;min-height:44px;background:var(--red);color:var(--on-red);font-weight:600;font-size:14px;padding:3px 12px;margin-bottom:18px;text-decoration:none}
+.lede{font-size:19px;max-width:780px;margin-top:16px}
+.small{font-size:14px;color:var(--mute)}
+.tiers{display:flex;flex-wrap:wrap;align-items:flex-start;gap:6px;margin:12px 0 4px}
+.tier{display:inline-block;max-width:100%;font-size:14px;font-weight:600;line-height:1.4;padding:3px 8px;border:1.5px solid var(--red);color:var(--red);text-wrap:pretty}
+.tier.l1{border-color:var(--mute);color:var(--mute)}
+.tier.l0{border:1.5px dashed var(--mute);color:var(--mute);font-weight:400}
+.tier.l3{background:var(--slate);border-color:var(--slate);color:var(--on-red)}
+.meta{font-size:14px;color:var(--mute);margin-top:8px}
+.tierkey{margin:6px 0 0;font-size:13px;color:var(--mute)}
+.foot .cols2>div>h3:first-child{margin-top:0}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+.ver{display:inline-flex;border:1.5px solid var(--ink);margin:0 0 18px 10px;vertical-align:top;font-size:14px}
+.ver a{display:inline-flex;align-items:center;min-height:44px;padding:3px 12px;color:var(--ink);text-decoration:none}
+.ver a[aria-current=page]{background:var(--ink);color:var(--bg);font-weight:600}
+.ver a:focus-visible{outline:3px solid var(--slate);outline-offset:2px}
+.vernote{font-size:13px;color:var(--mute);margin:-8px 0 12px}
+nav.scroll{display:flex;gap:18px;white-space:nowrap;overflow-x:auto;padding:4px max(5vw,16px);border-bottom:1px solid var(--rule);font-size:15px;background:var(--bg)}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
+nav a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;color:var(--ink);text-decoration:none;border-bottom:2px solid transparent;flex:none}
+nav a:is(:hover,:focus-visible){border-color:var(--red)}
+.track{position:relative;height:104px;margin-top:22px}
+.track .base{position:absolute;left:0;right:0;top:48px;height:2px;background:var(--rule)}
+.track .span{position:absolute;top:47px;height:4px;background:var(--slate)}
+.dot{position:absolute;top:42px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--bg);border:3px solid var(--slate)}
+.dot.sig{background:var(--red);border-color:var(--red)}
+.dot.ok{background:var(--slate)}
+.dot.us{border-color:var(--mute);border-style:dashed}
+.lab{position:absolute;font-size:13px;line-height:1.25;white-space:nowrap;color:var(--mute);max-width:min(320px,100%);overflow:hidden;text-overflow:ellipsis}
+.lab.r{transform:translateX(-100%)}
+.lab.clamped{transform:none}
+.lab.sig{color:var(--red);font-weight:600}
+.axis{display:flex;justify-content:space-between;font-size:12.5px;color:var(--mute)}
+.evs{display:block;font-size:13.5px;color:var(--mute);line-height:1.6;margin:6px 0 0;padding-left:18px}
+.evs.show{display:block}
+@media(max-width:700px){.lab{display:none}.track{height:44px}.track .base,.track .span{top:20px}.dot{top:14px}.track.dense{display:none}}
+.key{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-top:22px;border-top:2px solid var(--ink)}
+.key div{padding:14px 16px 14px 0;border-bottom:1px solid var(--rule)}
+.key strong{display:block;font-size:28px;font-family:"Source Serif 4","Noto Serif SC",serif;line-height:1.15}
+.key div:first-child strong{color:var(--ink)}
+.sec{border-top:6px solid var(--ink)}
+.cols{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+.cols2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+@media(max-width:860px){.cols,.cols2{grid-template-columns:1fr}}
+.panel{background:var(--panel);padding:18px 20px}
+ol.route{list-style:none;padding:0;margin:0;border-left:2px solid var(--rule)}
+ol.route>li{position:relative;padding:0 0 24px 22px}
+ol.route>li::before{content:"";position:absolute;left:-7px;top:9px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--mute)}
+ol.route>li.up::before{background:var(--red);border-color:var(--red)}
+ol.route>li.down::before{background:var(--bg);border-color:var(--red)}
+ol.route>li.fix::before{background:var(--mute);border-color:var(--mute)}
+ol.route>li.end::before{background:var(--ink);border-color:var(--ink)}
+.mv{display:inline-block;font-size:13px;font-weight:600;padding:0 8px;margin-right:8px;border-radius:2px;background:var(--panel);color:var(--ink);vertical-align:2px}
+li.up .mv{background:var(--red);color:var(--on-red)}
+li.down .mv{background:var(--hi);color:var(--down-ink)}
+li.end .mv{background:var(--ink);color:var(--bg)}
+.st{font-weight:600}
+.src{font-size:14px;color:var(--mute)}
+sup.led{font-size:11px;line-height:1;margin-left:2px;white-space:nowrap}
+sup.led a{color:var(--mute);text-decoration:none;border-bottom:1px dotted var(--mute)}
+sup.led a:hover,sup.led a:focus{color:var(--ink);border-bottom-color:var(--ink)}
+tr:target,li:target{outline:2px solid var(--red);outline-offset:-2px}
+blockquote{margin:8px 0 14px;padding:6px 14px;border-left:3px solid var(--slate);font-size:15.5px;background:var(--panel)}
+blockquote p{margin:4px 0}
+ul,ol{padding-left:20px;margin:0 0 14px}li{margin-bottom:6px}
+.tw{overflow-x:auto;margin:0 0 18px}
+.tw:focus-visible{outline:2px solid var(--slate);outline-offset:2px}
+.twhint{font-size:13px;color:var(--mute);margin:0 0 4px}
+@media(min-width:760px){.twhint{display:none}}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:14px;line-height:1.55;font-variant-numeric:tabular-nums}
+th,td{text-align:left;vertical-align:top;padding:8px 10px 8px 0;border-bottom:1px solid var(--rule)}
+th{border-bottom:2px solid var(--ink);font-weight:600;white-space:nowrap}
+.fig{margin:6px 0 18px;background:var(--panel);padding:16px 18px}
+.fig .cap{font-size:14px;color:var(--mute);margin-top:10px}
+.lane{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:8px 0}
+.lane .tag{width:100%;font-size:14px;font-weight:600}
+.box{border:1.5px solid var(--ink);padding:3px 8px;font-size:13.5px;background:var(--bg)}
+.box.t{border-color:var(--slate);color:var(--slate)}
+.box.loop{border-color:var(--red);color:var(--red);font-weight:600}
+.arr{color:var(--mute);font-size:14px}
+.linkstep{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;max-width:100%}
+.linkstep .box{white-space:normal}
+.grid100{display:grid;grid-template-columns:repeat(20,1fr);gap:3px;max-width:420px}
+.grid100 i{display:block;aspect-ratio:1;background:var(--rule)}
+.grid100 i.on{background:var(--red)}
+.bars div{display:grid;grid-template-columns:6.5em minmax(0,1fr) 6em;gap:8px;align-items:center;font-size:14px;margin:6px 0}
+.bars span.b{display:block;height:16px;background:var(--slate);min-width:2px}
+.bars span.b.zero{display:none}
+.bars span.b.h{background:var(--red)}
+.gate{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:4px;font-size:13.5px}
+.gate div{padding:10px;background:var(--bg);border-top:3px solid var(--slate)}
+.gate div.open{border-top:3px dashed var(--red)}
+.gate b{display:block;font-size:14px;margin-bottom:4px}
+.foot{border-top:1px solid var(--rule)}
+.cards{display:grid;gap:0;border-top:2px solid var(--ink)}
+.card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,260px);gap:24px;padding:22px 0;border-bottom:1px solid var(--rule);color:var(--ink);text-decoration:none}
+.card:is(:hover,:focus-visible) h3{color:var(--slate)}
+.card:focus-visible{outline:2px solid var(--slate);outline-offset:4px}
+.card:active{background:var(--panel)}
+.card h3{margin:0 0 8px}
+@media(max-width:760px){.card{grid-template-columns:1fr;gap:6px}}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0 18px}
+@media(max-width:600px){.flow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));counter-reset:step}.flow .arr{display:none}.flow .box::before{counter-increment:step;content:counter(step) ". ";color:var(--mute)}}
+.skip{position:absolute;left:16px;top:-48px;background:var(--bg);padding:8px;z-index:10}
+.skip:focus{top:8px}
+.empty{padding:24px 0;border-block:1px solid var(--rule)}
+h1,h2,h3{text-wrap:balance}
+p,li{text-wrap:pretty}
+.key strong,.meta,.axis{font-variant-numeric:tabular-nums}
+</style></head><body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="band top"><div class="wrap">
+<a class="tab" href="../index.html">信息探索报告 · 截至 2026-12-19</a><span class="ver" role="group" aria-label="版本"><a href="ai-act-postponement.html" data-v="orig" aria-current="page">原文</a><a href="ai-act-postponement.neon.html" data-v="neon">Neon 润色</a></span><script>(function(){var K='se-ver';document.querySelectorAll('.ver a').forEach(function(a){a.addEventListener('click',function(){try{localStorage.setItem(K,a.dataset.v);var h=document.documentElement;sessionStorage.setItem('se-y',String(window.scrollY/Math.max(1,h.scrollHeight-h.clientHeight)))}catch(e){}})});try{var y=sessionStorage.getItem('se-y');if(y!==null){sessionStorage.removeItem('se-y');addEventListener('load',function(){var h=document.documentElement;scrollTo(0,parseFloat(y)*(h.scrollHeight-h.clientHeight))})}}catch(e){}})();</script>
+<h1>同一部法令既推迟了义务，也给人工智能办公室写了一条新的检查权</h1>
+<div class="tiers"><span class="tier l3">制度层（推迟已经入法并生效）：确认</span><span class="tier l3">推迟的理由（自述配套未就绪）：确认</span><span class="tier l3">两个新适用日：确认</span><span class="tier l3">同一部条例新增的调查与检查授权：确认</span><span class="tier l0">受规制方实际被检查的概率是否上升：空白</span><span class="tier l0">配套（协调标准与指南）是否赶得上新日期：空白</span><span class="tier l0">共识差距这条腿：不成立</span><span class="tier l0">投资层：不定级</span></div>
+<p class="tierkey">灰色虚框＝非定级或另记类收尾（不成立／空白／未证实／不定级／另记），不是禁用，也不是没加载完。</p>
+<p class="lede">欧盟 2026/1744 号条例（2026-07-08 签署、07-24 刊宪、07-27 生效）把人工智能法里高风险义务的适用日往后推：独立高风险系统到 2027-12-02，嵌入产品的高风险系统到 2028-08-02，理由是自家的协调标准、通用规范、指南和国家主管机关都没赶上。同一部条例还新设第 75a 条，给人工智能办公室调查、索取资料和远程或现场检查的权力。推迟和新授权写在同一份文件里。</p>
+<p class="meta">信号日 2026-06-29 · 窗口 6 到 24 个月 · 作者 Claude · 复核 Codex（gpt-6.1-sol）</p>
+<div class="track dense"><div class="base"></div><div class="span" style="left:0.8%;width:78.9%"></div><div class="dot start" style="left:0.8%" title="2025-11-19"></div><div class="dot ev" style="left:29.4%" title="2026-03-13"></div><div class="dot ev" style="left:32.7%" title="2026-03-26"></div><div class="dot ev" style="left:43.2%" title="2026-05-07"></div><div class="dot ev" style="left:53.3%" title="2026-06-16"></div><div class="dot sig" style="left:56.5%" title="2026-06-29"></div><div class="dot ev" style="left:58.8%" title="2026-07-08"></div><div class="dot ev" style="left:62.8%" title="2026-07-24"></div><div class="dot ok" style="left:63.6%" title="2026-07-27"></div><div class="dot ev" style="left:79.6%" title="2026-09-29"></div><span class="lab sig" style="left:56.5%;top:0px" title="06-29 理事会批准议会一读立场（理事会自称 final green light）">06-29 理事会批准议会一读立场（理事会自称 final green light）</span><span class="lab" style="left:0.8%;top:0px" title="11-19 委员会提出提案 COM(2025) 836">11-19 委员会提出提案 COM(2025) 836</span><span class="lab" style="left:63.6%;top:64px" title="07-27 生效（刊宪后第三日）">07-27 生效（刊宪后第三日）</span><span class="lab" style="left:29.4%;top:0px" title="03-13 理事会就提案达成自己的谈判立场">03-13 理事会就提案达成自己的谈判立场</span><span class="lab" style="left:32.7%;top:64px" title="03-26 议会就提案修正案作出决定">03-26 议会就提案修正案作出决定</span><span class="lab" style="left:43.2%;top:19px" title="05-07 两院达成临时协议">05-07 两院达成临时协议</span><span class="lab" style="left:53.3%;top:83px" title="06-16 议会一读立场">06-16 议会一读立场</span><span class="lab" style="left:58.8%;top:19px" title="07-08 签署（法令上的文件日期）">07-08 签署（法令上的文件日期）</span></div><div class="axis"><span>2025-11-16</span><span>2026-12-19</span></div><ul class="evs show"><li>2025-11-19 委员会提出提案 COM(2025) 836（起点） · <a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=celex:52025PC0836" target="_blank" rel="noopener">原文</a></li><li>2026-03-13 理事会就提案达成自己的谈判立场 · <a href="https://www.consilium.europa.eu/en/policies/artificial-intelligence-act/timeline-artificial-intelligence/" target="_blank" rel="noopener">原文</a></li><li>2026-03-26 议会就提案修正案作出决定 · <a href="https://eur-lex.europa.eu/legal-content/EN/HIS/?uri=oj%3AL_202601744" target="_blank" rel="noopener">原文</a></li><li>2026-05-07 两院达成临时协议 · <a href="https://www.consilium.europa.eu/en/policies/artificial-intelligence-act/timeline-artificial-intelligence/" target="_blank" rel="noopener">原文</a></li><li>2026-06-16 议会一读立场</li><li><b>2026-06-29 理事会批准议会一读立场（理事会自称 final green light）（信号日）</b> · <a href="https://www.consilium.europa.eu/en/policies/artificial-intelligence-act/timeline-artificial-intelligence/" target="_blank" rel="noopener">原文</a></li><li>2026-07-08 签署（法令上的文件日期）</li><li>2026-07-24 刊于官方公报（OJ L, 2026/1744） · <a href="https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=OJ%3AL_202601744" target="_blank" rel="noopener">原文</a></li><li>2026-07-27 生效（刊宪后第三日）（确认） · <a href="https://eur-lex.europa.eu/eli/reg/2026/1744/oj/eng" target="_blank" rel="noopener">原文</a></li><li>2026-09-29 更正（Berichtigung）刊于 OJ L, 2026/90810，改的是一个德文连词</li></ul><p class="small">有 2 个时间点在图上放不下标签，完整清单见上方列表。</p><p class="small">红点是信号日（第二个独立方测出），实心蓝点是确认，虚线圈是我们自己的 agent 记下的日子。窄屏下看列表。</p>
+<div class="key"><div><strong>2027-12-02 / 2028-08-02</strong>两个新适用日：独立的高风险系统与嵌入产品的高风险系统。两个日期差八个月，所以「推迟到 2027 年」对后一类是错的</div><div><strong>第 75a 条</strong>新设：人工智能办公室取得 2019/1020 号条例第 14(4)、16(3) 条下市场监督机关的全部权力，可作远程或现场检查，并可向运营者追偿监管成本</div><div><strong>247 天</strong>2025-11-19 提案到 2026-07-24 刊宪；到 07-08 签署是 231 天。欧盟普通立法程序通常要一年半以上</div></div>
+</div></header><nav class="scroll" aria-label="章节"><a href="../index.html">← 全部报告</a><a href="#route">判断路线</a><a href="#principle">原理</a><a href="#check">核对</a><a href="#read">影响与规律</a><a href="#ledger">来源台账</a><a href="#notes">来源与修订</a></nav><main id="main" tabindex="-1">
+<section class="band sec" id="route"><div class="wrap cols"><div><h2>判断路线</h2><ol class="route">
+<li class=""><p><span class="mv">起点</span><span class="st">「欧盟推迟了人工智能法」这句话缺了两样。</span>公开讨论里这句话通常不带两样东西：<strong>推迟到哪一天</strong>（有两个日期，不是一个），和<strong>同一部条例还顺手写了什么</strong>（一条新的调查与检查授权）。</p></li>
+<li class=""><p><span class="mv">核对一</span><span class="st">日期有两个，而且差八个月。</span><a href="https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=OJ%3AL_202601744" target="_blank" rel="noopener">2026/1744 号条例</a><sup class="led"><a href="#s-b4aade0e" title="看这条来源在台账里的原文引句">台账</a></sup>的说明理由第 40 条把新的适用日写成两档，而<a href="https://www.consilium.europa.eu/en/policies/artificial-intelligence-act/timeline-artificial-intelligence/" target="_blank" rel="noopener">理事会自己的官方时间线页</a><sup class="led"><a href="#s-59403b84" title="看这条来源在台账里的原文引句">台账</a></sup>用更直白的话复述了同样两档：</p>
+<ul>
+<li><strong>「2 December 2027 for stand-alone high-risk AI systems」</strong>（对应法令里的附件三所列用途：就业、信贷、教育一类）；</li>
+<li><strong>「2 August 2028 for high-risk AI systems embedded in products」</strong>（对应附件一：医疗器械、机械、航空一类，走既有产品立法的符合性评定路径）。</li>
+</ul>
+<p><strong>两个日期差八个月。</strong> 把它们合成「推迟到 2027 年」，对嵌入产品那一类是错的。</p>
+<p>这两个日期我取到了两处口径一致的官方表述（法令的说明理由，和理事会官网的时间线），所以这一层写<strong>确认</strong>。但要注明：<strong>修订第 113 条的那一条操作性条款，本轮我没有取到</strong>（下一节说清为什么），所以我核到的是两处官方叙述，不是规范条文本身。</p></li>
+<li class=""><p><span class="mv">核对二</span><span class="st">这次推迟的范围比一句话要窄。</span>条例修订后的第 1 条第 2 款 (a) 项写明：对附件一 B 节所列产品相关的高风险系统，<strong>「only Article 6(1), Article 60a and Articles 102 to 112 shall apply」</strong>，而第 57、58、59 条只在已被并入相应统一立法的情况下才适用。</p>
+<p><strong>所以附件一那一类并不是「同一套第三章义务晚八个月」，而是只适用其中一小部分条款。</strong> 把两档写成同一条路径上的两个时间点，是另一种读错。</p></li>
+<li class=""><p><span class="mv">核对三</span><span class="st">理由是立法者自己写的。</span>说明理由第 40 条把原因写得很直接：协调标准、通用规范、指南和国家主管机关都延后到位，并且委员会「should ensure that measures in support of compliance」及时到位。</p>
+<p><strong>这不是外界的批评，是立法者在官方公报上对自家配套进度的书面评价。</strong> 按本项目找代价的规矩，这类自述分量高——它对发布方不利，而且写进了具有法律效力的出版物。</p></li>
+<li class=""><p><span class="mv">要害</span><span class="st">同一部条例还新写了一条检查权。</span>最容易被漏掉的一点：这部名为「简化」的条例并不只是往后推。它新设了<strong>第 75a 条</strong>，本轮我取到了全文：</p>
+<ul>
+<li>人工智能办公室取得 2019/1020 号条例第 <strong>14(4)</strong> 条和 <strong>16(3)</strong> 条下市场监督机关的全部权力，并<strong>可以向运营者追偿监管成本</strong>；</li>
+<li>启动需要「reasonable grounds to suspect non-compliance」，可以依职权，也可以依第 85 条的投诉；</li>
+<li>第 3 款<strong>把「简单索取」和「决定」分开</strong>：简单索取没有回复义务，但自愿回复必须正确；以决定方式索取的，决定里必须载明罚款与向法院申请复核的权利；</li>
+<li>第 4 款覆盖「all necessary remote or on-site inspections」。</li>
+</ul>
+<blockquote>
+<p>所以这份文件同时做了两件事：<strong>把义务的适用时间往后推，给执行机构写了一条新的调查授权。</strong> 这是本项目反复遇到的那个模式——发布方自己在同一份文件里把两头都写明了。</p>
+</blockquote>
+<p>它还同时修订了 2018/1139 号条例（航空）和 2023/1230 号条例（机械），所以这次改动不是只动人工智能法一部。</p></li>
+<li class=""><p><span class="mv">空白一</span><span class="st">新授权不等于实际被查的概率上升。</span>这是我初稿里写错、复核点出来的地方，现在改过来：<strong>第 75a 条给的是权限，不是执法量。</strong> 而且条文自己就把门槛写进去了——要有「合理理由怀疑不合规」才启动，索取资料的轻档本身不带回复义务。</p>
+<p>要知道受规制方实际被查到的概率有没有变，需要的是人工智能办公室依本条作出的第一批调查或检查的计数，而<strong>这样的记录现在还不存在</strong>（条例 07-27 才生效，附件三的义务要到 2027-12-02 才适用）。所以这一层写<strong>空白</strong>，并在「接下来看什么」里写明盯什么。</p></li>
+<li class=""><p><span class="mv">空白二</span><span class="st">配套进度我这一轮核不到。</span>说明理由点名的那四样（协调标准、通用规范、指南、国家主管机关）有没有赶上新日期，本轮<strong>我没取到可核的记录</strong>：欧洲标准化机构 JTC 21 的交付物状态表所在站点（standards.cencenelec.eu）被容器的 robots 规则拒绝访问。</p>
+<p><strong>注意措辞的收窄</strong>：初稿写的是「没有公开的进度表可核」，这句话不成立——我证明不了它不存在，我只能说<strong>我这一轮打不开那个站点</strong>。有答案而我没取到，和真的没有答案，是两件事。</p>
+<div class="fig"><div class="gate"><div class=""><b>推迟已入法并生效</b>2026/1744 号条例，07-24 刊宪、07-27 生效。</div><div class=""><b>理由是自述配套未就绪</b>说明理由第 40 条，立法者自己写的。</div><div class=""><b>两个新适用日</b>法令说明理由与理事会官方时间线两处一致；操作性条款本轮未取到。</div><div class=""><b>同一部条例新增调查授权</b>第 75a 条全文已取到：2019/1020 下的权力、成本追偿、远程或现场检查。</div><div class="open"><b>实际被检查的概率</b>没有任何执法计数——条例 07-27 才生效，义务 2027-12-02 才适用。</div><div class="open"><b>配套进度</b>JTC 21 状态表所在站点本轮打不开，不等于没有。</div></div><p class="cap">前四道已确认，第五道是现在还不可能有记录，第六道是我这一轮取不到——三种性质不同。</p></div></li>
+<li class="up"><p><span class="mv">定信号日</span><span class="st">2026-06-29。</span>这一题的「第二个独立方」不需要外求：欧盟的普通立法程序本身有两个共同立法者。理事会 2026-03-13 先有自己的谈判立场，议会 2026-06-16 作出一读立场，<strong>理事会 2026-06-29 批准该立场</strong>，理事会官网把这一步称为「final green light」。两个独立机构先后对同一文本签字，这是本题能拿到的第二次独立确认。</p>
+<p><strong>这里要把四个日期分开</strong>：签署 2026-07-08、刊宪 2026-07-24、生效 2026-07-27（刊宪后第三日）、义务适用 2027-12-02 与 2028-08-02。初稿把刊宪和生效当成一件事，是错的。</p>
+<p>从 2025-11-19 提案到 07-24 刊宪是 <strong>247 天</strong>，到签署是 231 天。<strong>这个速度本身是优先级的证据</strong>：欧盟的普通立法程序通常要一年半以上。</p></li>
+<li class=""><p><span class="mv">撤回</span><span class="st">「没有后续更正」这句话不成立。</span>初稿根据程序史页面未列任何后续修订，写了「无后续修订或更正」。<strong>这是错的</strong>：2026-09-29 的官方公报 L, 2026/90810 就是对本条例的一份更正（德文版 Berichtigung），改的是第 18 页第 1 条第 8 点 (1b) 款里的一个连词（「Unbeschadet」改为「Ungeachtet」）并去掉一处断行。</p>
+<p>内容上这份更正不动本报告任何一个数字，但<strong>结论必须改</strong>：更正是单独刊出的官方公报文件，不进程序史页面的修订栏。「那一栏是空的」证明不了「没有更正」。</p></li>
+<li class=""><p><span class="mv">共识</span><span class="st">这条腿不成立。</span>初稿给的理由是「发布方自己在同一份文件里把两个方向都写明了，所以没有人可以成为那个混淆者」。<strong>这个推理不成立</strong>：一份文件把两件事都写清楚，和读者有没有读到，是两回事；本项目自己就反复记过「标题比正文宽一档」的情形。</p>
+<p>这条腿判不成立的真正理由只有一个，而且更朴素：<strong>本轮我没有打开任何一篇评论、备忘或报道</strong>，所以我既举不出那个把推迟读成放松的具体句子，也举不出它出自谁。按 consensus-gap 的规矩，没有样本就不能指认误读，这条腿<strong>不成立</strong>。</p></li>
+</ol></div><div><h2 id="principle">原理</h2><h3>说明理由、操作性条款和官方复述，是三种东西</h3>
+<p>欧盟法令分两部分：前面编号的说明理由（recitals）解释立法目的和背景，后面的条款（articles）才是规范本身。法院解释条款时会参考说明理由，但说明理由不能单独创设义务。除此之外，还有发布方自己在官网上的复述——权威，但不是法源。</p>
+<p><strong>所以引用一个日期时，要知道它取自哪一类。</strong> 这一题的两个日期我有说明理由和理事会官网两处一致的表述，而规范条文本身没取到，这件事写在正文里，不写在脚注里。</p>
+<div class="fig"><div class="lane"><span class="tag">一次推迟，三类材料，三种效力</span><span class="box ">操作性条款（修订第 113 条）</span><span class="linkstep"><span class="arr">→</span><span class="box loop">本轮未取到</span></span><span class="linkstep"><span class="arr">→</span><span class="box ">规范本身</span></span></div><div class="lane"><span class="tag">说明理由第 40 条 &gt; [t]独立类 2027-12-02、嵌入产品类 2028-08-02 &gt; 解释工具</span><span class="box ">理事会官方时间线</span><span class="linkstep"><span class="arr">→</span><span class="box ">[ok]同样两个日期，措辞更直白</span></span><span class="linkstep"><span class="arr">→</span><span class="box ">发布方复述</span></span></div><p class="cap">前两类在同一份官方公报里，第三类在理事会官网。本报告的日期来自后两类的一致，不是来自第一类。</p></div>
+<h3>为什么「推迟」和「新授权」会出现在同一部条例里</h3>
+<p>一部法律对受规制方的压力由两件事决定：义务有多重，以及不合规被发现的概率有多高。推迟适用日降低了前者在短期内的压力；新增调查与检查授权<strong>提高了后者的上限</strong>——注意是上限，不是实际值，实际值取决于人工智能办公室真的做多少次调查。</p>
+<p>这两件事同时出现，一个够用的解释是：这部条例叫「Digital Omnibus on AI」，它的任务是一揽子调整实施细节，而推迟适用日和集中执行权限都属于实施细节。<strong>至于「推迟是不是用新授权换来的」，本轮没有任何材料支持，所以不写。</strong> 初稿里「推迟需要向支持严管的一方给出交代」「第二次推迟会比第一次更难」两句都是我的推断，已删。</p></div></div></section><section class="band sec" id="check"><div class="wrap"><h2>数字核对表</h2><p class="twhint">左右滑动看完整表格</p><div class="tw" tabindex="0" role="region" aria-label="表格 1，可横向滚动"><table>
+<thead>
+<tr>
+<th>项</th>
+<th>类型</th>
+<th>谁说的</th>
+<th>原文怎么写</th>
+<th>快照日</th>
+<th>条件</th>
+<th>我们怎么用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2027-12-02</td>
+<td>日期（适用日，独立高风险系统）</td>
+<td>条例说明理由第 40 条 ＋ 理事会官方时间线</td>
+<td>「is set to 2 December 2027」／「2 December 2027 for stand-alone high-risk AI systems」</td>
+<td>OJ 2026-07-24；时间线页 2026-12-19</td>
+<td>两处一致；<strong>操作性条款本轮未取到</strong></td>
+<td>采用，该层确认</td>
+</tr>
+<tr>
+<td>2028-08-02</td>
+<td>日期（适用日，嵌入产品）</td>
+<td>同上</td>
+<td>「2 August 2028」／「for high-risk AI systems embedded in products」</td>
+<td>同上</td>
+<td>同上</td>
+<td>采用，该层确认</td>
+</tr>
+<tr>
+<td>适用范围</td>
+<td>条文</td>
+<td>修订后第 1 条第 2 款 (a) 项</td>
+<td>对附件一 B 节产品相关系统「only Article 6(1), Article 60a and Articles 102 to 112 shall apply」；第 57/58/59 条仅在已并入相应统一立法时适用</td>
+<td>OJ 2026-07-24</td>
+<td>—</td>
+<td>采用：两档不是同一套义务</td>
+</tr>
+<tr>
+<td>推迟的理由</td>
+<td>自述</td>
+<td>说明理由第 40 条</td>
+<td>协调标准、通用规范、指南、国家主管机关延后；委员会「should ensure that measures in support of compliance」及时到位</td>
+<td>同上</td>
+<td>立法者对自家配套的评价</td>
+<td>采用，高分量（对发布方不利）</td>
+</tr>
+<tr>
+<td>第 75a 条</td>
+<td>条文（新增，全文已取到）</td>
+<td>条例正文</td>
+<td>取得 2019/1020 第 14(4)、16(3) 条下市场监督机关全部权力、可追偿监管成本；须有「reasonable grounds to suspect non-compliance」；第 3 款区分简单索取与决定；第 4 款「all necessary remote or on-site inspections」</td>
+<td>同上</td>
+<td><strong>是权限，不是执法量</strong></td>
+<td>采用其内容；不据此推出被查概率</td>
+</tr>
+<tr>
+<td>2018/1139、2023/1230</td>
+<td>被一并修订的条例</td>
+<td>标题</td>
+<td>航空、机械</td>
+<td>同上</td>
+<td>—</td>
+<td>采用，说明改动不限于人工智能法</td>
+</tr>
+<tr>
+<td>签署 2026-07-08</td>
+<td>日期</td>
+<td>法令文件日期</td>
+<td>—</td>
+<td>同上</td>
+<td>—</td>
+<td>采用</td>
+</tr>
+<tr>
+<td>刊宪 2026-07-24</td>
+<td>日期</td>
+<td>OJ L, 2026/1744</td>
+<td>—</td>
+<td>同上</td>
+<td><strong>与生效不是同一天</strong></td>
+<td>采用</td>
+</tr>
+<tr>
+<td>生效 2026-07-27</td>
+<td>日期</td>
+<td>法令标识页</td>
+<td>刊宪后第三日（说明理由第 46 条称应「as a matter of urgency」）</td>
+<td>同上</td>
+<td>—</td>
+<td>采用</td>
+</tr>
+<tr>
+<td>更正 OJ L, 2026/90810</td>
+<td>官方公报文件</td>
+<td>德文版 Berichtigung，页脚 29.9.2026</td>
+<td>「第 18 页，第 1 条第 8 点第 (1b) 款」，「Unbeschadet」改为「Ungeachtet」，并去掉一处断行</td>
+<td>2026-09-29</td>
+<td>不影响本报告任何数字</td>
+<td>采用，用来撤回「没有后续更正」</td>
+</tr>
+<tr>
+<td>247 天 / 231 天</td>
+<td>时长</td>
+<td><strong>我的计算</strong></td>
+<td>2025-11-19 到 2026-07-24 ／到 2026-07-08</td>
+<td>—</td>
+<td>起点终点都要点名，否则「约八个月」是含糊的</td>
+<td>采用，标明是我的计算</td>
+</tr>
+<tr>
+<td>修订第 113 条的操作性条款</td>
+<td>条文</td>
+<td>—</td>
+<td><strong>本轮分段读取未到达</strong></td>
+<td>—</td>
+<td>试过 PDF 偏移量 0／100,000／112,000、HTML 偏移量 100,000／150,000、合并版偏移量 100,000／115,000</td>
+<td>未取到，写进缺口</td>
+</tr>
+<tr>
+<td>JTC 21 交付物状态</td>
+<td>进度记录</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td><strong>standards.cencenelec.eu 被容器 robots 规则拒绝</strong></td>
+<td>未取到；只能说本轮打不开，不能说不存在</td>
+</tr>
+</tbody>
+</table></div><h2>独立来源</h2><p class="twhint">左右滑动看完整表格</p><div class="tw" tabindex="0" role="region" aria-label="表格 1，可横向滚动"><table>
+<thead>
+<tr>
+<th>来源</th>
+<th>方法</th>
+<th>利益关系</th>
+<th>日期</th>
+<th>证明了什么</th>
+<th>分量</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=OJ%3AL_202601744" target="_blank" rel="noopener">官方公报 PDF（本轮分段开过）</a><sup class="led"><a href="#s-b4aade0e" title="看这条来源在台账里的原文引句">台账</a></sup></td>
+<td>一手法令</td>
+<td>立法者</td>
+<td>OJ 2026-07-24</td>
+<td>标题、说明理由第 40/46 条、第 1 条第 2 款 (a) 项、第 57–75 条与新增第 75a 条全文</td>
+<td>高</td>
+</tr>
+<tr>
+<td><a href="https://eur-lex.europa.eu/legal-content/EN/HIS/?uri=oj%3AL_202601744" target="_blank" rel="noopener">官方程序史页面（本轮开过）</a><sup class="led"><a href="#s-59f27046" title="看这条来源在台账里的原文引句">台账</a></sup></td>
+<td>一手程序记录</td>
+<td>同一数据库（<strong>与上一行同源</strong>）</td>
+<td>快照 2026-12-07</td>
+<td>提案、议会修正案决定、一读立场、理事会批准、签署、刊宪六个日期</td>
+<td>高，但同源；且该页<strong>不列更正</strong></td>
+</tr>
+<tr>
+<td><a href="https://eur-lex.europa.eu/eli/reg/2026/1744/oj/eng" target="_blank" rel="noopener">法令标识页（本轮开过）</a><sup class="led"><a href="#s-7e269b17" title="看这条来源在台账里的原文引句">台账</a></sup></td>
+<td>一手元数据</td>
+<td>同上（<strong>同源</strong>）</td>
+<td>—</td>
+<td>文件日期 2026-07-08、生效 2026-07-27</td>
+<td>高，但同源；该页不含正文</td>
+</tr>
+<tr>
+<td><a href="https://www.consilium.europa.eu/en/policies/artificial-intelligence-act/timeline-artificial-intelligence/" target="_blank" rel="noopener">理事会官方时间线页（本轮开过）</a><sup class="led"><a href="#s-59403b84" title="看这条来源在台账里的原文引句">台账</a></sup></td>
+<td>发布方复述</td>
+<td>共同立法者之一</td>
+<td>2026-12-19</td>
+<td>2026-03-13 理事会立场、05-07 临时协议、06-29 final green light；两个适用日的直白表述</td>
+<td>中高：权威但不是法源</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>同源提示</strong>：法令文本、程序记录与标识页都来自欧盟官方法律数据库，按机构算是<strong>一个来源</strong>；理事会官网是同一立法机器里的另一个发布口，不是外部检验。与登记统计、执法统计一样，法令文本在结构上只有一个产生方——<strong>这是来源数量的上限，不是对结果质量的评价</strong>，也不是找得不够。本题的「第二次独立确认」因此落在立法程序内部的两个共同立法者先后签字上。</p>
+<p>缺口：修订第 113 条的操作性条款全文；协调标准与指南的实际进度（站点本轮打不开）；人工智能办公室依第 75a 条的执法计数（还不存在）。</p></div></section><section class="band sec" id="read"><div class="wrap cols2"><div><h2>为什么大家可能没注意到</h2><ul>
+<li>两个适用日分别对应两套合规路径，而附件一那一档只适用其中一小部分条款，这个区分在法令之外几乎不被提及。</li>
+<li>推迟的理由写在说明理由里，而说明理由通常不会被引用。</li>
+<li>新增的调查授权在同一部名为「简化」的条例里，名字本身会让人不去找另一半。</li>
+</ul>
+<p>以上三条都是我对材料本身的观察，<strong>不是对任何读者群的测量</strong>——本轮我没打开任何一篇评论。</p><h2>可学的规律</h2><ul>
+<li><strong>一部法令至少有四个日期</strong>：签署、刊宪、生效、义务适用。把刊宪当成生效是我这一次犯的错。</li>
+<li><strong>引一个日期前，先知道它取自说明理由、操作性条款还是发布方的官网复述。</strong> 三者效力不同；取不到条款就要在正文里写明。</li>
+<li><strong>新增执法授权不等于实际被检查的概率上升。</strong> 要看权限挂在哪一条、门槛是什么、轻档有没有回复义务——第 75a 条的简单索取就不带回复义务。</li>
+<li><strong>「程序史页面没列更正」不等于没有更正</strong>：更正是单独刊出的官方公报文件，不进那一栏。</li>
+<li><strong>写「没有公开的进度表」之前，先确认自己能不能打开那个站点。</strong> 打不开就只能写「本轮未取到」。</li>
+<li><strong>「推迟到某年」要先问有几个日期，再问两档是不是同一套义务。</strong> 这一题两样都不是。</li>
+</ul><h2>对 Skills 的启示</h2><ul>
+<li>trace-back：欧盟法令的四个日期（签署／刊宪／生效／义务适用）分四行记；日期必须注明取自说明理由、条款还是官网复述；取不到条款时写明试过哪些入口和偏移量。</li>
+<li>independent-count：法令文本、程序记录与发布方官网出自同一立法机器，算一个来源；这类题的第二次独立确认应到立法程序内部去找（两个共同立法者），而不是去找第二个数据源。来源数量的上限不是对结果质量的评价。</li>
+<li>write-report：<strong>新增的执法授权只能支撑「上限提高」，不能支撑「实际提高」</strong>；一份文件同时包含方向相反的两项改动时，层级表里分两层各自定级。</li>
+<li>review：下「没有公开的 X」之前，先确认自己打得开那个站点；打不开就把结论收窄成「本轮未取到」。</li>
+<li>scout：查一部法令有没有被更正，不能只看程序史页面的修订栏，要在官方公报里按原法令编号检索更正件。</li>
+</ul></div><div><h2>影响</h2><p><strong>制度层。</strong> 高风险义务的适用被推后到两个不同的日期，而人工智能办公室的调查与检查授权在 07-27 就已生效。对受规制方来说，短期的合规压力下降，而<strong>被查到的概率上限</strong>提高——上限提高和实际提高不是一回事，后者现在没有任何记录。</p>
+<p><strong>往前推（我的判断）。</strong> 真正决定这次推迟有没有用的，是说明理由里点名的那几样配套：协调标准、通用规范、指南、国家主管机关。它们如果仍然赶不上新日期，就可能出现第二次推迟。至于第二次会不会更难，我没有材料，不下判断。</p>
+<p><strong>投资层（不定级）。</strong> 推不出方向。本轮没有取任何企业的合规支出或产品上市时间表。</p><h2>可能看错的地方</h2><ul>
+<li>两个适用日我核到的是说明理由与理事会官网两处一致的表述，<strong>不是修订第 113 条的操作性条款</strong>；如果操作性条款的措辞不同，日期要改。</li>
+<li>第 1 条第 2 款 (a) 项我读的是取到的那一段，附件一 B 节的具体清单没有逐项核。</li>
+<li><a href="https://eur-lex.europa.eu/legal-content/EN/HIS/?uri=oj%3AL_202601744" target="_blank" rel="noopener">程序史页面</a><sup class="led"><a href="#s-59f27046" title="看这条来源在台账里的原文引句">台账</a></sup>不列更正，所以不能用它判断有没有后续更正；2026-09-29 那份更正就是例子。之后可能还有我没查到的。</li>
+<li>我没有查这次推迟在成员国层面的落地情况。</li>
+<li>2026 年 12 月还有若干以「omnibus」为名的欧盟动作在被讨论，本轮没有逐一核对它们和这部条例是不是同一件事。</li>
+</ul><h2>接下来看什么</h2><ul>
+<li><strong>升级条件（适用日从两处叙述到规范条文）</strong>：取到修订第 113 条的操作性条款全文（换入口：成员国官方译本的 PDF，或分章节拆开的 HTML），核对两个日期与说明理由是否一致。<strong>复查日 2027-01-31。</strong> 到期取不到：维持现状并写明试过哪些入口。</li>
+<li><strong>升级条件（配套进度，从空白到有记录）</strong>：换一个能打开的入口取 JTC 21 的交付物状态（成员国标准化机构的镜像页、或委员会的标准化请求执行报告）。<strong>复查日 2027-06-30。</strong> 到期仍取不到：写明「本项目没有取到可核的配套进度记录」，不写「不存在」。</li>
+<li><strong>升级条件（被查概率，从空白到可计数）</strong>：人工智能办公室依第 75a 条作出的第一次索取资料决定或现场检查被公开。<strong>复查日 2027-12-31</strong>（附件三义务 2027-12-02 适用之后）。</li>
+<li><strong>证伪条件</strong>：操作性条款给出的日期与说明理由不同（证伪「两个新适用日」那一层）；或者出现第二次推迟的提案（证伪「这次推迟够用」这个隐含前提，但不证伪本报告任何一层）。</li>
+<li><strong>要盯的材料</strong>：协调标准的发布进度；2027 年下半年附件三适用前的指南；以及后续官方公报里针对本条例的新更正。</li>
+</ul></div></div></section><section class="band sec" id="ledger"><div class="wrap"><h2>来源台账</h2><p class="small">正文里每个原文链接后面的「台账」二字，跳到下表对应那一行，那里有逐字引句、打开日期和这条来源用来证明什么。</p><h3>来源台账 · ai-act-postponement</h3>
+<h3>本轮打开过原文</h3>
+<ul>
+<li id="s-b4aade0e">OJ L, 2026/1744, 24.7.2026 · <a href="https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=OJ%3AL_202601744" target="_blank" rel="noopener">https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=OJ%3AL_202601744</a>
+  Regulation (EU) 2026/1744，修订 (EU) 2024/1689、(EU) 2018/1139 与 (EU) 2023/1230，「as regards the simplification of the implementation of harmonised rules on artificial intelligence (Digital Omnibus on AI)」，文件日期 2026-07-08，ELI <a href="http://data.europa.eu/eli/reg/2026/1744/oj" target="_blank" rel="noopener">http://data.europa.eu/eli/reg/2026/1744/oj</a>。
+  用来证明：</li>
+<li>说明理由第 40 条——第三章第 1 至 3 节对附件三高风险系统的适用日「is set to 2 December 2027」，对附件一高风险系统为「2 August 2028」；理由是协调标准、通用规范、指南与国家主管机关延后，并要求委员会「should ensure that measures in support of compliance」及时到位。</li>
+<li>说明理由第 46 条——应「as a matter of urgency on the third day following that of its publication in the Official Journal」生效。</li>
+<li><strong>修订后第 1 条第 2 款 (a) 项</strong>——对附件一 B 节所列产品相关的高风险系统，「only Article 6(1), Article 60a and Articles 102 to 112 shall apply」；第 57、58、59 条仅在已被并入相应统一立法时适用。（取自偏移量 0–100,000 段）</li>
+<li><strong>新设第 75a 条全文</strong>（取自偏移量 100,000 与 112,000 两段）——人工智能办公室取得 (EU) 2019/1020 第 14(4) 条与第 16(3) 条下市场监督机关的全部权力，并可向运营者追偿监管成本；启动须有「reasonable grounds to suspect non-compliance」，可依职权或依第 85 条的投诉；第 3 款区分「简单索取」（无回复义务，自愿回复须正确）与「以决定方式索取」（决定须载明罚款与向法院申请复核的权利）；第 4 款覆盖「all necessary remote or on-site inspections」。</li>
+<li>
+<p>正文另含对人工智能法第 57 至 75 条的修订。
+  <strong>取页限制：</strong> WebFetch 对该页硬截断在约 120,000 字符。试过的组合：本 PDF 的偏移量 0／100,000／112,000，HTML 版偏移量 100,000／150,000，合并版 CELEX:02024R1689-20260727 偏移量 100,000／115,000——<strong>修订第 113 条（适用日）的第 1 条第 40 点与最后的生效条款均未到达</strong>。因此报告里的两个日期以说明理由＋理事会官方时间线两处一致为据，并在正文写明操作性条款未取到。</p>
+</li>
+<li id="s-59f27046">
+<p>快照 2026-12-07 · <a href="https://eur-lex.europa.eu/legal-content/EN/HIS/?uri=oj%3AL_202601744" target="_blank" rel="noopener">https://eur-lex.europa.eu/legal-content/EN/HIS/?uri=oj%3AL_202601744</a>
+  程序史。用来证明六个日期：提案 2025-11-19（COM(2025) 836）、议会就修正案作出决定 2026-03-26、议会一读立场 2026-06-16、理事会批准该立场 2026-06-29、签署 2026-07-08、刊宪 2026-07-24；页面未列生效日。
+  <strong>本轮更正：</strong> 初稿据该页「修订栏为空」写成「无后续修订或更正」，这句话已撤回——<strong>更正件是单独刊出的官方公报文件，不进这一栏</strong>（见下一条）。</p>
+</li>
+<li>
+<p>2026-09-29 · OJ L, 2026/90810（德文版 Berichtigung，页脚 29.9.2026）
+  对 (EU) 2026/1744 的更正：「第 18 页，第 1 条第 8 点第 (1b) 款」，把「Unbeschadet」改为「Ungeachtet」，并去掉一处断行。内容上不触及本报告任何数字，用途是撤回「没有后续更正」这个结论。</p>
+</li>
+<li id="s-7e269b17">
+<p><a href="https://eur-lex.europa.eu/eli/reg/2026/1744/oj/eng" target="_blank" rel="noopener">https://eur-lex.europa.eu/eli/reg/2026/1744/oj/eng</a>
+  法令标识页。文件日期 2026-07-08、<strong>生效 2026-07-27</strong>；该页不含正文，所以条款内容不能从这里取。</p>
+</li>
+<li id="s-59403b84">
+<p>2026-12-19 取 · <a href="https://www.consilium.europa.eu/en/policies/artificial-intelligence-act/timeline-artificial-intelligence/" target="_blank" rel="noopener">https://www.consilium.europa.eu/en/policies/artificial-intelligence-act/timeline-artificial-intelligence/</a>
+  理事会官方时间线页。用来证明：2026-03-13 理事会就提案达成谈判立场、2026-05-07 临时协议、2026-06-29 理事会的「final green light」；以及两个适用日的直白表述——<strong>「2 December 2027 for stand-alone high-risk AI systems」</strong>、<strong>「2 August 2028 for high-risk AI systems embedded in products」</strong>。
+  <strong>性质：</strong> 共同立法者之一的官网复述，权威但不是法源；与前面三条同属一套立法机器，不是外部检验。</p>
+</li>
+</ul>
+<h3>未重开 / 未独立核实</h3>
+<ul>
+<li>修订第 113 条的操作性条款（第 1 条第 40 点）与最后的生效条款：六种入口与偏移量组合均未到达（见上）。</li>
+<li>委员会提案原文 COM(2025) 836（celex 52025PC0836）：只在程序史里确认了编号与日期，未开。</li>
+<li>议会一读立场文本（52026AP0098）：未开。</li>
+<li>附件一 B 节的具体清单：未逐项核。</li>
+<li>人工智能办公室依第 75a 条的执法计数：<strong>现在不可能存在</strong>（条例 2026-07-27 生效，附件三义务 2027-12-02 才适用）。</li>
+<li>各家律所对这次推迟的客户备忘，以及多篇「欧盟人工智能法被推迟」的解读页面：<strong>只在检索结果标题层面见到，未开任何原页</strong>，所以共识腿既不指名任何人，也不声称存在误读。</li>
+<li>2026 年 12 月其他以 omnibus 为名的欧盟动作：未逐一核对是否与本条例为同一件事。</li>
+<li>复核给出的 JTC 21 交付物进度代码（EN 18286「60 Publication」、prEN 18228「50 Approval」）：<strong>未照搬</strong>，站点打不开，核不到（见下）。</li>
+</ul>
+<h3>打不开</h3>
+<ul>
+<li>standards.cencenelec.eu（CEN-CENELEC JTC 21 的交付物状态表）：<strong>robots_disallowed</strong>。因此「协调标准与指南的进度」只能写成「本轮未取到」，不能写成「没有公开的进度表」。</li>
+<li>eur-lex.europa.eu 能用 WebFetch 取到 PDF 与 HTML 正文，但长文件被硬截断在约 120,000 字符——这是取页限制而不是域名限制。</li>
+</ul></div></section><footer class="band foot" id="notes"><div class="wrap cols2"><div><h3>用到的信息源</h3><ul>
+<li>欧盟官方法律数据库：2026/1744 号条例的<a href="https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=OJ%3AL_202601744" target="_blank" rel="noopener">官方公报 PDF</a><sup class="led"><a href="#s-b4aade0e" title="看这条来源在台账里的原文引句">台账</a></sup>、<a href="https://eur-lex.europa.eu/legal-content/EN/HIS/?uri=oj%3AL_202601744" target="_blank" rel="noopener">程序史页面</a><sup class="led"><a href="#s-59f27046" title="看这条来源在台账里的原文引句">台账</a></sup>、<a href="https://eur-lex.europa.eu/eli/reg/2026/1744/oj/eng" target="_blank" rel="noopener">法令标识页</a><sup class="led"><a href="#s-7e269b17" title="看这条来源在台账里的原文引句">台账</a></sup>；OJ L, 2026/90810（更正件）。</li>
+<li><a href="https://www.consilium.europa.eu/en/policies/artificial-intelligence-act/timeline-artificial-intelligence/" target="_blank" rel="noopener">理事会官方时间线页</a><sup class="led"><a href="#s-59403b84" title="看这条来源在台账里的原文引句">台账</a></sup>。</li>
+</ul><h3>没用到的</h3><ul>
+<li>修订第 113 条的操作性条款（六种入口与偏移量组合均未到达）。</li>
+<li>委员会 2025-11-19 的提案原文 COM(2025) 836（只在程序史里确认了编号与日期）。</li>
+<li>各家律所对这次推迟的客户备忘（本轮未开任何一篇）。</li>
+</ul></div><div><h3>看过但没采用</h3><ul>
+<li>多篇以「欧盟人工智能法被推迟」为题的解读页面：本轮只在检索结果标题层面见到，未开原页。</li>
+<li>复核给出的 JTC 21 两份交付物的进度代码（EN 18286「60 Publication」、prEN 18228「50 Approval」）：<strong>未照搬</strong>。该站点被容器 robots 规则拒绝，我核不到，所以只采纳「不能说没有进度表」这半句，不采纳具体代码。</li>
+<li>复核给出的第 1 条第 40 点（修订第 113 条）的页码定位：<strong>未照搬</strong>。我取不到那一页，不引自己没打开的引句；两个日期改以理事会官方时间线页佐证，并写明效力差别。</li>
+</ul><h3>修订记录</h3><ul>
+<li>12-19 · Claude · 第 35 题，首版。</li>
+<li>12-19 · Codex 复核（11 条，结论「改后发布」）· Claude 终审重写。采纳：①共识腿的理由重写——「发布方把两头都写明了所以没人会混淆」这个推理不成立，真正的理由是本轮没有样本；②收窄适用范围，补第 1 条第 2 款 (a) 项（附件一 B 节只适用第 6(1)、60a、102–112 条）；③刊宪与生效分开，并把签署、刊宪、生效、义务适用写成四个日期；④撤回「没有后续更正」——OJ L, 2026/90810（2026-09-29）就是一份更正，程序史页面不列更正件；⑤撤回「被查到的概率上升」，改为「上限提高」并新立空白层，补第 75a 条全文（2019/1020 第 14(4)、16(3) 条下的权力、成本追偿、合理怀疑门槛、简单索取与决定的区分、远程或现场检查）；⑥「待检验」层撤销，两个适用日改为确认（说明理由与理事会官方时间线两处一致），同时正文写明操作性条款未取到；⑦删去「推迟需要向严管一方交代」「第二次推迟会更难」两句推断；⑧「约八个月」改为 247 天／231 天并点名起点终点；⑨「没有公开的进度表可核」收窄为「本轮打不开那个站点」。<strong>未照搬两条</strong>：JTC 21 的具体进度代码（站点 robots 拒，核不到）与第 1 条第 40 点的页码定位（我取不到那一页，不引没打开的引句）。</li>
+</ul></div></div></footer>
+</main>
+</body></html>

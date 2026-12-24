@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KV 缓存下放到硬盘已经是产品，近乎无损还只是一家之言</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Noto+Serif+SC:wght@400;600;700&display=swap">
+<meta name="claude:search" content="中文信号判断路线报告集：每份报告讲一个正在发生的 AI 或半导体变化，按判断顺序写先看到什么、核对了什么、为什么升级或降级，附原理示意图、数字核对表、独立来源表和原文链接。版式像周刊社论页，白底黑字配红色强调。">
+<meta name="description" content="把冷的 KV 缓存从显存放到 CPU 内存或 SSD，不是 12 月才出现的新方向：2025 年 9 月推理框架就有了，英伟达在 CES 2026 发布了专门的上下文存储平台。真正只有一家做出来的是 MFlashKV 那种「速度几乎不掉」的结果。共识那条腿不成立——报告自己引用的那篇媒体正文就已经按层拆开讲了。">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#10191e);--ink:light-dark(#121212,#e9eef0);--mute:light-dark(#4d5559,#a9b6bc);
+--red:light-dark(#e3120b,#ff5a4e);--slate:light-dark(#2e6f8e,#7fb6d0);--panel:light-dark(#e3ecf0,#18262d);
+--rule:light-dark(#d2d9dc,#2b3b43);--hi:light-dark(#fde3e1,#3a1d1c);
+--on-red:light-dark(#ffffff,#10191e);--down-ink:light-dark(#a10c07,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.75 Inter,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Source Serif 4","Noto Serif SC","Songti SC",serif;line-height:1.2;margin:0}
+h1{font-size:clamp(30px,4.6vw,46px)}
+h2{font-size:clamp(24px,3.2vw,34px);margin-bottom:12px}
+h3{font-size:20px;margin:30px 0 10px}
+a{color:var(--slate);text-underline-offset:2px;overflow-wrap:anywhere}
+p,li,td,th,code,.lede,.key div{overflow-wrap:anywhere}
+p{margin:0 0 14px}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding-block:clamp(26px,4vw,56px);padding-inline:max(5vw,16px)}
+.top{border-bottom:1px solid var(--rule)}
+.tab{display:inline-flex;align-items:center;min-height:44px;background:var(--red);color:var(--on-red);font-weight:600;font-size:14px;padding:3px 12px;margin-bottom:18px;text-decoration:none}
+.lede{font-size:19px;max-width:780px;margin-top:16px}
+.small{font-size:14px;color:var(--mute)}
+.tiers{display:flex;flex-wrap:wrap;align-items:flex-start;gap:6px;margin:12px 0 4px}
+.tier{display:inline-block;max-width:100%;font-size:14px;font-weight:600;line-height:1.4;padding:3px 8px;border:1.5px solid var(--red);color:var(--red);text-wrap:pretty}
+.tier.l1{border-color:var(--mute);color:var(--mute)}
+.tier.l0{border:1.5px dashed var(--mute);color:var(--mute);font-weight:400}
+.tier.l3{background:var(--slate);border-color:var(--slate);color:var(--on-red)}
+.meta{font-size:14px;color:var(--mute);margin-top:8px}
+.tierkey{margin:6px 0 0;font-size:13px;color:var(--mute)}
+.foot .cols2>div>h3:first-child{margin-top:0}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+.ver{display:inline-flex;border:1.5px solid var(--ink);margin:0 0 18px 10px;vertical-align:top;font-size:14px}
+.ver a{display:inline-flex;align-items:center;min-height:44px;padding:3px 12px;color:var(--ink);text-decoration:none}
+.ver a[aria-current=page]{background:var(--ink);color:var(--bg);font-weight:600}
+.ver a:focus-visible{outline:3px solid var(--slate);outline-offset:2px}
+.vernote{font-size:13px;color:var(--mute);margin:-8px 0 12px}
+nav.scroll{display:flex;gap:18px;white-space:nowrap;overflow-x:auto;padding:4px max(5vw,16px);border-bottom:1px solid var(--rule);font-size:15px;background:var(--bg)}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
+nav a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;color:var(--ink);text-decoration:none;border-bottom:2px solid transparent;flex:none}
+nav a:is(:hover,:focus-visible){border-color:var(--red)}
+.track{position:relative;height:104px;margin-top:22px}
+.track .base{position:absolute;left:0;right:0;top:48px;height:2px;background:var(--rule)}
+.track .span{position:absolute;top:47px;height:4px;background:var(--slate)}
+.dot{position:absolute;top:42px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--bg);border:3px solid var(--slate)}
+.dot.sig{background:var(--red);border-color:var(--red)}
+.dot.ok{background:var(--slate)}
+.dot.us{border-color:var(--mute);border-style:dashed}
+.lab{position:absolute;font-size:13px;line-height:1.25;white-space:nowrap;color:var(--mute);max-width:min(320px,100%);overflow:hidden;text-overflow:ellipsis}
+.lab.r{transform:translateX(-100%)}
+.lab.clamped{transform:none}
+.lab.sig{color:var(--red);font-weight:600}
+.axis{display:flex;justify-content:space-between;font-size:12.5px;color:var(--mute)}
+.evs{display:block;font-size:13.5px;color:var(--mute);line-height:1.6;margin:6px 0 0;padding-left:18px}
+.evs.show{display:block}
+@media(max-width:700px){.lab{display:none}.track{height:44px}.track .base,.track .span{top:20px}.dot{top:14px}.track.dense{display:none}}
+.key{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-top:22px;border-top:2px solid var(--ink)}
+.key div{padding:14px 16px 14px 0;border-bottom:1px solid var(--rule)}
+.key strong{display:block;font-size:28px;font-family:"Source Serif 4","Noto Serif SC",serif;line-height:1.15}
+.key div:first-child strong{color:var(--ink)}
+.sec{border-top:6px solid var(--ink)}
+.cols{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+.cols2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+@media(max-width:860px){.cols,.cols2{grid-template-columns:1fr}}
+.panel{background:var(--panel);padding:18px 20px}
+ol.route{list-style:none;padding:0;margin:0;border-left:2px solid var(--rule)}
+ol.route>li{position:relative;padding:0 0 24px 22px}
+ol.route>li::before{content:"";position:absolute;left:-7px;top:9px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--mute)}
+ol.route>li.up::before{background:var(--red);border-color:var(--red)}
+ol.route>li.down::before{background:var(--bg);border-color:var(--red)}
+ol.route>li.fix::before{background:var(--mute);border-color:var(--mute)}
+ol.route>li.end::before{background:var(--ink);border-color:var(--ink)}
+.mv{display:inline-block;font-size:13px;font-weight:600;padding:0 8px;margin-right:8px;border-radius:2px;background:var(--panel);color:var(--ink);vertical-align:2px}
+li.up .mv{background:var(--red);color:var(--on-red)}
+li.down .mv{background:var(--hi);color:var(--down-ink)}
+li.end .mv{background:var(--ink);color:var(--bg)}
+.st{font-weight:600}
+.src{font-size:14px;color:var(--mute)}
+sup.led{font-size:11px;line-height:1;margin-left:2px;white-space:nowrap}
+sup.led a{color:var(--mute);text-decoration:none;border-bottom:1px dotted var(--mute)}
+sup.led a:hover,sup.led a:focus{color:var(--ink);border-bottom-color:var(--ink)}
+tr:target,li:target{outline:2px solid var(--red);outline-offset:-2px}
+blockquote{margin:8px 0 14px;padding:6px 14px;border-left:3px solid var(--slate);font-size:15.5px;background:var(--panel)}
+blockquote p{margin:4px 0}
+ul,ol{padding-left:20px;margin:0 0 14px}li{margin-bottom:6px}
+.tw{overflow-x:auto;margin:0 0 18px}
+.tw:focus-visible{outline:2px solid var(--slate);outline-offset:2px}
+.twhint{font-size:13px;color:var(--mute);margin:0 0 4px}
+@media(min-width:760px){.twhint{display:none}}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:14px;line-height:1.55;font-variant-numeric:tabular-nums}
+th,td{text-align:left;vertical-align:top;padding:8px 10px 8px 0;border-bottom:1px solid var(--rule)}
+th{border-bottom:2px solid var(--ink);font-weight:600;white-space:nowrap}
+.fig{margin:6px 0 18px;background:var(--panel);padding:16px 18px}
+.fig .cap{font-size:14px;color:var(--mute);margin-top:10px}
+.lane{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:8px 0}
+.lane .tag{width:100%;font-size:14px;font-weight:600}
+.box{border:1.5px solid var(--ink);padding:3px 8px;font-size:13.5px;background:var(--bg)}
+.box.t{border-color:var(--slate);color:var(--slate)}
+.box.loop{border-color:var(--red);color:var(--red);font-weight:600}
+.arr{color:var(--mute);font-size:14px}
+.linkstep{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;max-width:100%}
+.linkstep .box{white-space:normal}
+.grid100{display:grid;grid-template-columns:repeat(20,1fr);gap:3px;max-width:420px}
+.grid100 i{display:block;aspect-ratio:1;background:var(--rule)}
+.grid100 i.on{background:var(--red)}
+.bars div{display:grid;grid-template-columns:6.5em minmax(0,1fr) 6em;gap:8px;align-items:center;font-size:14px;margin:6px 0}
+.bars span.b{display:block;height:16px;background:var(--slate);min-width:2px}
+.bars span.b.zero{display:none}
+.bars span.b.h{background:var(--red)}
+.gate{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:4px;font-size:13.5px}
+.gate div{padding:10px;background:var(--bg);border-top:3px solid var(--slate)}
+.gate div.open{border-top:3px dashed var(--red)}
+.gate b{display:block;font-size:14px;margin-bottom:4px}
+.foot{border-top:1px solid var(--rule)}
+.cards{display:grid;gap:0;border-top:2px solid var(--ink)}
+.card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,260px);gap:24px;padding:22px 0;border-bottom:1px solid var(--rule);color:var(--ink);text-decoration:none}
+.card:is(:hover,:focus-visible) h3{color:var(--slate)}
+.card:focus-visible{outline:2px solid var(--slate);outline-offset:4px}
+.card:active{background:var(--panel)}
+.card h3{margin:0 0 8px}
+@media(max-width:760px){.card{grid-template-columns:1fr;gap:6px}}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0 18px}
+@media(max-width:600px){.flow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));counter-reset:step}.flow .arr{display:none}.flow .box::before{counter-increment:step;content:counter(step) ". ";color:var(--mute)}}
+.skip{position:absolute;left:16px;top:-48px;background:var(--bg);padding:8px;z-index:10}
+.skip:focus{top:8px}
+.empty{padding:24px 0;border-block:1px solid var(--rule)}
+h1,h2,h3{text-wrap:balance}
+p,li{text-wrap:pretty}
+.key strong,.meta,.axis{font-variant-numeric:tabular-nums}
+</style></head><body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="band top"><div class="wrap">
+<a class="tab" href="../index.html">信息探索报告 · 截至 2026-12-19</a><span class="ver" role="group" aria-label="版本"><a href="kv-cache-to-ssd.html" data-v="orig" aria-current="page">原文</a><a href="kv-cache-to-ssd.neon.html" data-v="neon">Neon 润色</a></span><script>(function(){var K='se-ver';document.querySelectorAll('.ver a').forEach(function(a){a.addEventListener('click',function(){try{localStorage.setItem(K,a.dataset.v);var h=document.documentElement;sessionStorage.setItem('se-y',String(window.scrollY/Math.max(1,h.scrollHeight-h.clientHeight)))}catch(e){}})});try{var y=sessionStorage.getItem('se-y');if(y!==null){sessionStorage.removeItem('se-y');addEventListener('load',function(){var h=document.documentElement;scrollTo(0,parseFloat(y)*(h.scrollHeight-h.clientHeight))})}}catch(e){}})();</script>
+<h1>KV 缓存下放到硬盘已经是产品，近乎无损还只是一家之言</h1>
+<div class="tiers"><span class="tier l3">广义的 KV 分层下放（冷 KV 放 CPU 内存或 SSD）：确认</span><span class="tier l1">MFlashKV 式的近乎无损（约 99.3% 吞吐）：线索</span><span class="tier l1">世界层（每 token 的 HBM 用量下降）：线索</span><span class="tier l0">共识差距这条腿：不成立</span><span class="tier l1">投资层：线索</span><span class="tier l0">价格层：另记</span></div>
+<p class="tierkey">灰色虚框＝非定级或另记类收尾（不成立／空白／未证实／不定级／另记），不是禁用，也不是没加载完。</p>
+<p class="lede">把冷的 KV 缓存从显存放到 CPU 内存或 SSD，不是 12 月才出现的新方向：2025 年 9 月推理框架就有了，英伟达在 CES 2026 发布了专门的上下文存储平台。真正只有一家做出来的是 MFlashKV 那种「速度几乎不掉」的结果。共识那条腿不成立——报告自己引用的那篇媒体正文就已经按层拆开讲了。</p>
+<p class="meta">信号日 2026-01-06 · 窗口 3 到 9 个月 · 作者 Claude · 复核 Codex（已复核，Claude 按意见大改）</p>
+<div class="track dense"><div class="base"></div><div class="span" style="left:0.7%;width:97.2%"></div><div class="dot start" style="left:0.7%" title="2025-09-18"></div><div class="dot sig" style="left:24.6%" title="2026-01-06"></div><div class="dot ev" style="left:78.3%" title="2026-09-10"></div><div class="dot ev" style="left:78.5%" title="2026-09-11"></div><div class="dot ev" style="left:82.4%" title="2026-09-29"></div><div class="dot ev" style="left:94.8%" title="2026-11-25"></div><div class="dot ev" style="left:97.2%" title="2026-12-06"></div><div class="dot ev" style="left:97.4%" title="2026-12-07"></div><div class="dot ev" style="left:97.6%" title="2026-12-08"></div><div class="dot ev" style="left:97.8%" title="2026-12-09"></div><span class="lab sig" style="left:24.6%;top:0px" title="01-06 媒体报道英伟达在 CES 2026 发布上下文存储平台（4 块 BlueField-4 DPU、约 600 TB）">01-06 媒体报道英伟达在 CES 2026 发布上下文存储平台（4 块 BlueField-4 DPU、约 600 TB）</span><span class="lab" style="left:0.7%;top:64px" title="09-18 NVIDIA Dynamo 讲 KV 下放到 CPU 内存和 SSD（复核指出，本轮未核到一手）">09-18 NVIDIA Dynamo 讲 KV 下放到 CPU 内存和 SSD（复核指出，本轮未核到一手）</span><span class="lab r" style="left:78.3%;top:19px" title="09-10 DeepSeek V4.1 Flash 官方：HBM 需求减少到 1/4、SSD 减少到 1/8">09-10 DeepSeek V4.1 Flash 官方：HBM 需求减少到 1/4、SSD 减少到 1/8</span><span class="lab r" style="left:78.5%;top:64px" title="09-11 媒体报道三星与 SK 海力士当日下跌">09-11 媒体报道三星与 SK 海力士当日下跌</span><span class="lab r" style="left:82.4%;top:83px" title="09-29 TrendForce：2027 优先评估 8 层 HBM">09-29 TrendForce：2027 优先评估 8 层 HBM</span><span class="lab r" style="left:97.2%;top:0px" title="12-06 MFlashKV 论文 arXiv v1 提交">12-06 MFlashKV 论文 arXiv v1 提交</span><span class="lab r" style="left:97.4%;top:64px" title="12-07 MiniMax 博客发布">12-07 MiniMax 博客发布</span><span class="lab r" style="left:97.8%;top:19px" title="12-09 媒体开始报道 MFlashKV">12-09 媒体开始报道 MFlashKV</span></div><div class="axis"><span>2025-09-15</span><span>2026-12-19</span></div><ul class="evs show"><li>2025-09-18 NVIDIA Dynamo 讲 KV 下放到 CPU 内存和 SSD（复核指出，本轮未核到一手）（起点）</li><li><b>2026-01-06 媒体报道英伟达在 CES 2026 发布上下文存储平台（4 块 BlueField-4 DPU、约 600 TB）（信号日）</b> · <a href="https://www.chiplog.io/p/analysis-of-nvidias-bluefield-4-dpu" target="_blank" rel="noopener">原文</a></li><li>2026-09-10 DeepSeek V4.1 Flash 官方：HBM 需求减少到 1/4、SSD 减少到 1/8 · <a href="https://news.qq.com/rain/a/20260911A02YOI00" target="_blank" rel="noopener">原文</a></li><li>2026-09-11 媒体报道三星与 SK 海力士当日下跌 · <a href="https://stocktwits.com/news-articles/markets/equity/sk-hynix-samsung-shares-dip-in-korea-after-deep-seek-debuts-ai-tech-that-uses-less-memory-micron-san-disk-hold-up/cZtXBNqRBGe" target="_blank" rel="noopener">原文</a></li><li>2026-09-29 TrendForce：2027 优先评估 8 层 HBM · <a href="https://eetimes.itmedia.co.jp/ee/articles/2609/30/news066.html" target="_blank" rel="noopener">原文</a></li><li>2026-11-25 TrendForce：中国云厂商缩减 2027 年企业级 SSD 采购计划（复核提供，本轮未核到一手）</li><li>2026-12-06 MFlashKV 论文 arXiv v1 提交 · <a href="https://arxiv.org/pdf/2612.09588" target="_blank" rel="noopener">原文</a></li><li>2026-12-07 MiniMax 博客发布 · <a href="https://minimax.io/blog/mflashkv-open" target="_blank" rel="noopener">原文</a></li><li>2026-12-08 Bernstein 下调 SK 海力士目标价 · <a href="https://www.finanztrends.de/news/sk-hynix-aktie-bernstein-drueckt-kursziel-kraeftig-runter/" target="_blank" rel="noopener">原文</a></li><li>2026-12-09 媒体开始报道 MFlashKV · <a href="https://www.marktechpost.com/2026/12/09/minimax-mflashkv-ssd-kv-cache-engine/" target="_blank" rel="noopener">原文</a></li></ul><p class="small">有 2 个时间点在图上放不下标签，完整清单见上方列表。</p><p class="small">红点是信号日（第二个独立方测出），实心蓝点是确认，虚线圈是我们自己的 agent 记下的日子。窄屏下看列表。</p>
+<div class="key"><div><strong>1/4 与 1/8</strong>DeepSeek 官方自报：V4.1 Flash 推理侧对 HBM 的需求减少到 1/4、对 SSD 减少到 1/8，尚无独立复测</div><div><strong>约 600 TB</strong>英伟达 CES 2026 上下文存储平台一台的容量（4 块 BlueField-4 DPU，每块约 150 TB），媒体数字</div><div><strong>99.3%</strong>MFlashKV 的吞吐比（约 3.85 万对 3.88 万 token/s），MiniMax 自测，只有这一家</div><div><strong>3 条</strong>方向一致但分母各不相同的三条路线：缩小 KV、少叠层、KV 下放 SSD</div></div>
+</div></header><nav class="scroll" aria-label="章节"><a href="../index.html">← 全部报告</a><a href="#route">判断路线</a><a href="#principle">原理</a><a href="#check">核对</a><a href="#read">影响与规律</a><a href="#ledger">来源台账</a><a href="#notes">来源与修订</a></nav><main id="main" tabindex="-1">
+<section class="band sec" id="route"><div class="wrap cols"><div><h2>判断路线</h2><ol class="route">
+<li class=""><p><span class="mv">起点</span><span class="st">先注意到显存这个话题，是因为两条观察和上一个题。</span>研究 agent 的观察 #12 说循环模型能把权重显存从 21.34GB 降到 0.31GB（量子位转述、报告已撤回）；观察 #21 是 SemiAnalysis 拆 Trainium3 时讲 HBM 怎么分配；再加上「推理离开文字」那一题里「循环架构权重显存不变」。我想知道：推理时最占显存的部分有没有在变。这一步只有方向，没有证据。</p>
+<p class="src">来源：Atlas 图谱 11-29 版观察 #12、#21（项目内部）；<a href="https://newsletter.semianalysis.com/p/trainium3-inferencex" target="_blank" rel="noopener">SemiAnalysis, Trainium3</a><sup class="led"><a href="#s-5a549310" title="看这条来源在台账里的原文引句">台账</a></sup></p></li>
+<li class="up"><p><span class="mv">升级</span><span class="st">搜 KV 缓存的新闻，看到 MiniMax 开源 MFlashKV，同期存储股下跌。</span>媒体把「速度达到 HBM 的 99.3%」和「成本便宜 176 倍」两句话一起写在报道里（我核不到带「176 倍」这个数的标题原文，所以这里不加引号，只记为媒体换算）。同一批报道里有一条「SanDisk 跌 4.5%」：这是媒体所报，而且<strong>交易日对不上</strong>——coinotag 的摘要写的是周二，能读到的正文写的是周三，我没有核到当日行情原始数据，所以这个跌幅只记在价格层，不作任何推断。一个开源项目能被拿来解释股价，说明市场在意这个方向。这一步升级的理由是「有能跑的代码」，不是股价。</p>
+<p class="src">来源：<a href="https://www.marktechpost.com/2026/12/09/minimax-mflashkv-ssd-kv-cache-engine/" target="_blank" rel="noopener">MarkTechPost, 12-09</a><sup class="led"><a href="#s-ea0bc321" title="看这条来源在台账里的原文引句">台账</a></sup>；<a href="https://en.coinotag.com/sandisk-falls-4-5-percent-minimax-mflashkv-ssd-memory" target="_blank" rel="noopener">coinotag（只看到摘要）</a><sup class="led"><a href="#s-4cbd4300" title="看这条来源在台账里的原文引句">台账</a></sup></p></li>
+<li class="fix"><p><span class="mv">核对</span><span class="st">回到 MiniMax 原论文和博客，发现媒体把两个数字拼在了一起。</span>99.3% 是吞吐：KV 放得进 HBM 的条件下，SSD 方案每秒约 3.85 万 token，全 HBM 方案约 3.88 万。99.4% 是成本：按 2026 年 11 月均价，国产 SSD 每 GB 比 HBM 便宜约 99.4%，媒体换算成「176 倍」。论文写明了前提：依赖稀疏注意力，而且要继续训练；直接套用时检索准确率从 81.8% 掉到约 70% 到 75%。测试只在 MiniMax 自己的环境、一个模型上做。</p>
+<blockquote>
+<p>「便宜 176 倍、速度不变」听起来像替代 HBM。原文的意思是：在一类特定模型上，冷的 KV 可以放到便宜得多的地方，速度损失很小。适用面比标题窄得多。</p>
+</blockquote>
+<p class="src">来源：<a href="https://arxiv.org/pdf/2612.09588" target="_blank" rel="noopener">arXiv 2612.09588</a><sup class="led"><a href="#s-cb967e46" title="看这条来源在台账里的原文引句">台账</a></sup>；<a href="https://minimax.io/blog/mflashkv-open" target="_blank" rel="noopener">MiniMax 博客</a><sup class="led"><a href="#s-c07c4b18" title="看这条来源在台账里的原文引句">台账</a></sup>；<a href="https://github.com/MiniMax-AI/MFlashKV" target="_blank" rel="noopener">GitHub 仓库</a><sup class="led"><a href="#s-8da020da" title="看这条来源在台账里的原文引句">台账</a></sup>（MIT 许可，约 3,000 星，页面上没有 vLLM 或 SGLang 集成）</p></li>
+<li class="fix"><p><span class="mv">修正</span><span class="st">起点定错了，而且 DeepSeek 的数字判错了归属。</span>初稿把起点定在 12 月，并写「HBM 降 75%、SSD 降 87.5% 来自散户帖子，不是 DeepSeek 原话」。复核指出这两件事都错，我回去核了：</p>
+<p><strong>第一，DeepSeek 官方自己就这么说。</strong> V4.1 Flash 2026-09-10 发布，官方信息写的是「推理侧对 HBM 的需求减少到 1/4，对 SSD 的需求减少到 1/8」——正是 75% 和 87.5%。所以这两个数不是散户编的，正确的写法是「官方自报，尚无独立复测」。媒体报道三星和 SK 海力士当天下跌是 09-11，发布日和报道日要分开。</p>
+<p><strong>第二，把 KV 下放到慢存储这件事，2025 年 9 月就有了。</strong> 复核给出两条我本轮未核到一手的线索（NVIDIA Dynamo 2025-09-18 的博客讲 KV 下放到 CPU 内存和 SSD；SGLang HiCache 2025-09-10 已有本地文件后端），以及一条我核到了二手的硬证据：<strong>英伟达在 CES 2026 发布了上下文存储平台</strong>，一台 4 块 BlueField-4 DPU、每块约 150 TB、合计约 600 TB，专门用来把 KV 缓存放到网络挂载的 NVMe 上，并且和 Dynamo、NIXL 配套；WEKA、VAST、Supermicro 都在这条链上。</p>
+<blockquote>
+<p>这一条直接改变了本报告的结论。初稿把「英伟达或云厂商发布 KV 存储层产品」写成<strong>升级条件</strong>，而它在今年 1 月就已经发生了。所以「广义的 KV 分层下放」不是线索，是<strong>确认</strong>；真正还只有一家的，是 MFlashKV 那种「速度几乎不掉」的结果。</p>
+</blockquote>
+<p>9-29 TrendForce 说许多 GPU/ASIC 厂 2027 年会优先评估 8 层 HBM（少叠几层），原因是 HBM 短缺和系统成本，终端需求没有下降。</p>
+<p class="src">来源：<a href="https://stocktwits.com/news-articles/markets/equity/sk-hynix-samsung-shares-dip-in-korea-after-deep-seek-debuts-ai-tech-that-uses-less-memory-micron-san-disk-hold-up/cZtXBNqRBGe" target="_blank" rel="noopener">Stocktwits, 9-11</a><sup class="led"><a href="#s-e3262120" title="看这条来源在台账里的原文引句">台账</a></sup>；<a href="https://eetimes.itmedia.co.jp/ee/articles/2609/30/news066.html" target="_blank" rel="noopener">EE Times Japan, 9-30</a><sup class="led"><a href="#s-492cb474" title="看这条来源在台账里的原文引句">台账</a></sup></p></li>
+<li class="up"><p><span class="mv">定信号日</span><span class="st">2026-01-06。</span>「冷 KV 下放到 SSD」这件事，第一次公开可见是推理框架那一侧（2025 年 9 月），第二个独立方用自己的方式（做成硬件产品并带上合作伙伴）确认它，是英伟达在 CES 2026 的上下文存储平台。我用媒体报道日 2026-01-06 作为信号日，并写明：这是报道日，CES 的具体公告日我没有核到一手。</p>
+<p><strong>MFlashKV 那条窄命题的信号日仍然是未定</strong>：只有 MiniMax 自测，没有第二家。</p>
+<p class="src">来源：<a href="https://www.chiplog.io/p/analysis-of-nvidias-bluefield-4-dpu" target="_blank" rel="noopener">Chip Log 对 CES 2026 的分析，2026-01-11</a><sup class="led"><a href="#s-d6ce3021" title="看这条来源在台账里的原文引句">台账</a></sup>（部分付费，容量和 DPU 数量取自可读部分）</p></li>
+<li class="fix"><p><span class="mv">找共识</span><span class="st">这条腿不成立。</span>TrendForce 11-18 首尔路演：HBM4 现价 $2.05/Gb，2027 年 $3 到 5.50；HBM 占 DRAM 晶圆从 23% 升到 30%；美光 FY27 产量 75% 已锁定；2027 年 DRAM 没有一个季度预测下跌；新产能 2028 年才有量。Bernstein 12-08 把 SK 海力士目标价从 270 万韩元下调到 160 万，理由是 NAND 6 个月内、DRAM 12 个月内价格见顶。11 月 SanDisk 跌近 38%，美光跌约 22%，SK 海力士美股跌 15%。</p>
+<blockquote>
+<p><strong>这条腿判定不成立，而且要全篇撤干净。</strong> 初稿多处写「市场没有区分」「没人按层拆」，复核指出：本报告自己引用的那篇媒体正文就写了「这篇论文针对的是服务器 DRAM，热数据仍然留在 HBM」——已经有人按层讲了。拿不出任何一句被误读的原文，这条腿就不成立。</p>
+<p>股价同跌这件事单独记在价格层，不能当成误判的证据。替代解释有三个，都比「市场看错了」更省事：一是 SSD 厂当天下跌更可能是 NAND 价格见顶的周期判断（Bernstein 12-08）压过了一篇论文；二是市场可能早就知道 KV 会下沉——毕竟英伟达今年 1 月就卖这个产品了；三是复核提供的一条（本轮未核到一手）：TrendForce 11-25 说中国云厂商在缩减 2027 年企业级 SSD 采购计划，如果属实，SSD 厂下跌和这篇论文无关。</p>
+</blockquote>
+<p class="src">来源：<a href="https://www.techtimes.com/articles/331031/20261118/trendforce-hbm4-contract-prices-2027.htm" target="_blank" rel="noopener">TechTimes, 11-18</a><sup class="led"><a href="#s-e0e6698c" title="看这条来源在台账里的原文引句">台账</a></sup>；<a href="https://www.finanztrends.de/news/sk-hynix-aktie-bernstein-drueckt-kursziel-kraeftig-runter/" target="_blank" rel="noopener">finanztrends, 12-08</a><sup class="led"><a href="#s-05274529" title="看这条来源在台账里的原文引句">台账</a></sup>；<a href="https://www.mt.co.kr/en/industry/2026/12/08/2026120816083047836" target="_blank" rel="noopener">MT 新闻, 12-08</a><sup class="led"><a href="#s-d8867954" title="看这条来源在台账里的原文引句">台账</a></sup>；<a href="https://stocktwits.com/news-articles/markets/equity/mu-sndk-skhy-analyst-favors-sk-hynix-memory-prices-climb-2028-peak/cNP6Rv4R986" target="_blank" rel="noopener">Stocktwits, 12-01</a><sup class="led"><a href="#s-bcaabbf3" title="看这条来源在台账里的原文引句">台账</a></sup></p></li>
+<li class="down"><p><span class="mv">分开层级</span><span class="st">哪一条确认、哪一条还是线索。</span></p><ul>
+<li><strong>广义的 KV 分层下放</strong>：英伟达有产品、框架有实现、合作伙伴成链——<strong>确认</strong>。</li>
+<li><strong>MFlashKV 式的近乎无损</strong>：只有 MiniMax 一家的论文和自测，而且公开的只是 remote NVMe SSD 的读写引擎，不是论文里那整套系统——<strong>线索</strong>。这两件事初稿混在一起了。</li>
+<li><strong>每 token 的 HBM 用量下降</strong>：三条路线方向一致，但分母各不相同（见下一节）——<strong>线索</strong>。</li>
+</ul>
+<p>SanDisk 的下跌也可能是担心国产 SSD 抢份额（MiniMax 用的就是国产 SSD），和技术方向无关。</p></li>
+<li class="fix"><p><span class="mv">核对</span><span class="st">三条路线不是同一个指标的三份证据。</span>复核挑出的一条：我把三条路线当成了「每 token 的 HBM 用量下降」的三份独立证据，但它们的分母根本不同。</p>
+<ul>
+<li><strong>模型侧</strong>（DeepSeek）：分母是同一个模型的上一代，讲的是推理侧对 HBM 和 SSD 的需求比例。</li>
+<li><strong>芯片侧</strong>（TrendForce 9-29）：讲的是单设备容量和单堆栈成本——原话是「相同 HBM 位元产出下支援更多 GPU 出货」，这是<strong>供给侧的分配</strong>，不是每 token 的用量。</li>
+<li><strong>系统侧</strong>（MFlashKV）：分母是一次会话里放在 HBM 的 KV 比例。</li>
+</ul>
+<p>三条都指向「HBM 没那么紧」，但不能相加，也不能说成互相印证。</p>
+<p>每 token 的 HBM 用量下降，也不等于 HBM 总需求下降。上下文变便宜后会话会更长、并发会更多。同期还有相反方向的材料：每颗封装能放的 HBM 叠数在上升（见 hbm-stacks-per-package 那一份）。所以这里只判断「单位用量」，不判断总需求。</p></li>
+<li class="end"><p><span class="mv">结论</span><span class="st">广义方向确认，近乎无损是线索，共识腿不成立。</span><strong>世界真的在变。</strong> 广义的 KV 分层下放已经是产品：英伟达 CES 2026 的上下文存储平台、Dynamo/NIXL、框架侧的实现和一串合作伙伴。这一层<strong>确认</strong>。</p>
+<p><strong>和共识有差距：这条腿不成立。</strong> 本报告自己引用的媒体正文就已经按层讲了（服务器 DRAM vs 热数据留在 HBM），拿不出被误读的原句。存储股同跌单独记在价格层。</p>
+<p><strong>有能等到的结果。</strong> 窗口 3 到 9 个月，升级条件按层分开写在「接下来看什么」。注意初稿写的几条升级条件其实已经发生了（英伟达的 KV 存储层产品），已经改掉。</p></li>
+</ol></div><div><h2 id="principle">原理</h2><h3>KV 缓存是什么</h3>
+<p>模型每读过一个 token，每一层都存一份 Key 和 Value 向量，后面的 token 要回头查，这就是 <strong>KV 缓存</strong>。它的大小随上下文长度和层数线性增长。agent 会话很长，MiniMax 测试用的 DeepSWE 会话平均提示 11.4 万 token。</p>
+<h3>为什么以前只能放在 HBM</h3>
+<p>普通的 <strong>稠密注意力</strong> 每生成一个 token 都要把整份 KV 读一遍，所以要放在带宽最高的 <strong>HBM</strong>（叠在 GPU 旁边的高带宽显存）里才跑得快——不是物理上只能放在 HBM，而是放到慢的地方速度就垮了。<strong>稀疏注意力</strong> 每步只挑一小部分历史块来看。MiniMax-M4 每层取 128 块、每块 16 个 token，也就是一次取回约 2,048 个 token 的 KV。用不到的大部分就有机会放到便宜得多的 SSD 上。</p>
+<p>这里要说清楚口径：<strong>约 2% 是「单个查询在单层上选中多少块」的示意，不是 HBM 里实际驻留的 KV 比例，更不是整机显存的降幅。</strong> 不同查询选中的块不一样，预取窗口、热数据缓存和多并发会话都会把实际驻留量抬上去；论文也没有给出「HBM 驻留比例」这个数。</p>
+<div class="fig"><div class="grid100"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><p class="cap">单个查询在单层上选中的块，约占一段 11.4 万 token 会话的 2%（红格）。纯示意，比例由 MiniMax-M4 的配置算出，不是 HBM 驻留比例，也不是显存降幅。</p></div>
+<div class="fig"><div class="bars"><div><span>HBM</span><span class="b h" style="width:100.0%"></span><span>100</span></div><div><span>DRAM</span><span class="b" style="width:13.0%"></span><span>约 13</span></div><div><span>NVMe SSD</span><span class="b" style="width:0.8%"></span><span>约 0.6</span></div></div><p class="cap">每 GB 相对价格，HBM 记 100。HBM 对 SSD 来自 MiniMax 博客的 99.4%，DRAM 对 SSD 来自 MiniMax 论文的约 22 倍。两个数都是 MiniMax 给的。</p></div>
+<h3>SSD 慢，怎么补</h3>
+<p>MFlashKV 用 <strong>提前两层预取</strong>：用第 ℓ-2 层的状态先算出第 ℓ 层要哪些块，趁这两层在计算，从 4 台机器上的 32 块 NVMe 把数据取回来。GPU 通过 RDMA 直接读硬盘，不经过 CPU。它同时支持英伟达 Hopper 及以上和华为昇腾 950。</p>
+<h3>另外两条路线</h3>
+<p><strong>缩小 KV</strong>：模型结构上让每个 token 存的 KV 变少（DeepSeek V4.1 Flash 的说法）。<strong>HBM 叠层</strong>：一颗 HBM 由 8 层或 12 层 DRAM 芯片叠成，少叠几层，单颗容量和成本都下降。</p>
+<div class="fig"><div class="lane"><span class="tag">模型侧：每个 token 存的 KV 变少</span><span class="box ">DeepSeek V4.1 Flash</span><span class="linkstep"><span class="arr">→</span><span class="box t">KV 变小</span></span><span class="linkstep"><span class="arr">→</span><span class="box ">每 token 的 HBM 变少</span></span></div><div class="lane"><span class="tag">芯片侧：每颗 HBM 少叠几层</span><span class="box ">TrendForce 9-29</span><span class="linkstep"><span class="arr">→</span><span class="box t">2027 优先评估 8 层</span></span><span class="linkstep"><span class="arr">→</span><span class="box ">单颗成本变低</span></span></div><div class="lane"><span class="tag">系统侧：冷 KV 放到 SSD</span><span class="box ">MiniMax MFlashKV</span><span class="linkstep"><span class="arr">→</span><span class="box loop">稀疏注意力 + 提前两层预取</span></span><span class="linkstep"><span class="arr">→</span><span class="box ">HBM 只放热数据</span></span></div><p class="cap">三条路线方向一致，都在压低「每个 token 用的 HBM」。只有系统侧有可运行的公开代码。</p></div></div></div></section><section class="band sec" id="check"><div class="wrap"><h2>数字核对表</h2><p class="twhint">左右滑动看完整表格</p><div class="tw" tabindex="0" role="region" aria-label="表格 1，可横向滚动"><table>
+<thead>
+<tr>
+<th>数字</th>
+<th>数值类型</th>
+<th>谁说的</th>
+<th>原文怎么写</th>
+<th>条件</th>
+<th>我们怎么用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>99.3%</td>
+<td>吞吐比</td>
+<td>MiniMax 论文</td>
+<td>SSD 方案约 3.85 万 tok/s，全 HBM 约 3.88 万</td>
+<td>KV 放得进 HBM 的对照条件；MiniMax 自测，单模型单环境</td>
+<td>采用，写明是吞吐比和自测</td>
+</tr>
+<tr>
+<td>99.4% / 176 倍</td>
+<td>成本比</td>
+<td>MiniMax 博客；媒体换算</td>
+<td>国产 SSD 每 GB 比 HBM 便宜约 99.4%</td>
+<td>2026 年 11 月均价</td>
+<td>采用 99.4%；「176 倍」<strong>初稿放在引号里当成媒体标题，但我核不到带这个数的标题原文</strong>，所以去掉引号，只记为媒体换算</td>
+</tr>
+<tr>
+<td>81.8% → 约 70% 到 75%</td>
+<td>准确率</td>
+<td>MiniMax 论文</td>
+<td>退化的对照组</td>
+<td><strong>条件写错了</strong>：论文图 5 和表 4 比的是 lookahead 与索引压缩，不是「稠密到稀疏直接切换」；组合方案的退化比单项更大</td>
+<td>采用，但条件按复核改正</td>
+</tr>
+<tr>
+<td>HBM 降至 1/4、SSD 降至 1/8</td>
+<td>官方自报</td>
+<td>DeepSeek V4.1 Flash 官方信息（经腾讯新闻等转述）</td>
+<td>「推理侧对 HBM 的需求减少到 1/4，对 SSD 的需求减少到 1/8」</td>
+<td>相对上一代；尚无独立复测</td>
+<td><strong>改正</strong>：初稿写成「散户帖子、不是 DeepSeek 原话」，错了。现在采用，并标明是官方自报</td>
+</tr>
+<tr>
+<td>约 600 TB；4 块 BlueField-4</td>
+<td>容量</td>
+<td>媒体对 CES 2026 的分析</td>
+<td>每块 DPU 约 150 TB，合计约 600 TB</td>
+<td>文章部分付费，数字取自可读部分</td>
+<td>采用为产品已存在的证据，不作性能依据</td>
+</tr>
+<tr>
+<td>HBM4 $2.05/Gb；2027 年 $3 到 5.50</td>
+<td>合约价</td>
+<td>TrendForce 路演（TechTimes 转述）</td>
+<td>现价 $2.05/Gb，2027 年 $3 到 5.50</td>
+<td>路演口径，未见一手纪要</td>
+<td>作为共识证据</td>
+</tr>
+<tr>
+<td>270 万 → 160 万韩元</td>
+<td>目标价</td>
+<td>Bernstein（finanztrends 转述）</td>
+<td>SK 海力士目标价下调</td>
+<td>理由是 NAND 6 个月、DRAM 12 个月内见顶</td>
+<td>作为共识证据</td>
+</tr>
+<tr>
+<td>SanDisk 11 月约 -38%</td>
+<td>月度跌幅</td>
+<td>市场数据（经 Stocktwits 等转述）</td>
+<td>11 月累计跌幅</td>
+<td>价格层，未核一手行情</td>
+<td>只记在价格层</td>
+</tr>
+</tbody>
+</table></div><h2>独立来源</h2><p class="twhint">左右滑动看完整表格</p><div class="tw" tabindex="0" role="region" aria-label="表格 1，可横向滚动"><table>
+<thead>
+<tr>
+<th>来源</th>
+<th>方法</th>
+<th>利益关系</th>
+<th>日期</th>
+<th>证明了什么</th>
+<th>分量</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MiniMax（论文、博客、代码）</td>
+<td>系统实现 + 自测</td>
+<td>自家模型和方案，宣传性</td>
+<td>12-09</td>
+<td>冷 KV 可放 SSD，速度损失小</td>
+<td>中（只有自测；而且<strong>开源的只是 remote NVMe SSD 的读写引擎</strong>，论文里那整套系统并未完整公开，所以第三方拿这份代码也复现不了论文的端到端数字）</td>
+</tr>
+<tr>
+<td>DeepSeek V4.1 Flash</td>
+<td>模型结构</td>
+<td>自家模型</td>
+<td>9-11</td>
+<td>KV 变小</td>
+<td>中（只看到转述）</td>
+</tr>
+<tr>
+<td>TrendForce</td>
+<td>产业调研</td>
+<td>中立机构</td>
+<td>9-29</td>
+<td>厂商评估 8 层 HBM</td>
+<td>中</td>
+</tr>
+<tr>
+<td>TrendForce、Bernstein、美光</td>
+<td>卖方和供给侧</td>
+<td>各有立场</td>
+<td>11-18 到 12-08</td>
+<td>共识讲价格周期</td>
+<td>共识证据，不算世界层</td>
+</tr>
+</tbody>
+</table></div>
+<p>缺口：MiniMax 以外的复现或生产采用；推理框架（vLLM、SGLang）合入。注意「云厂商或英伟达的 KV 存储层产品」已经不是缺口——英伟达 CES 2026 就发布了。</p></div></section><section class="band sec" id="read"><div class="wrap cols2"><div><h2>为什么大家可能没注意到</h2><ul>
+<li>它看起来是一篇系统工程论文，前提条件（稀疏注意力、继续训练）又让它像是小众方案。</li>
+<li>市场的主线是价格周期：短缺、合约价、何时见顶。按层拆的说法是有的（本报告引的媒体正文就按层讲了），只是不在这条主线上。</li>
+<li>推动者在中国。HBM 受出口管制，国内拿得少，省 HBM 的办法对中国实验室最有价值。MFlashKV 原生支持昇腾 950，MiniMax-M4 论文的标题是 <em>Scaling Model Intelligence Under Compute Constraints</em>。海外卖方对这类工程细节跟得少（我的判断）。</li>
+</ul><h2>可学的规律</h2><ul>
+<li>工程论文改变了「消耗单位」（每 token 用多少显存）时，价格反应要按受益方和受损方分开看。但「一起跌」本身不是误判的证据：这一份就是查下去发现早有人按层讲，于是把共识那条腿判成不成立。</li>
+<li>稀缺资源被限制的地方，替代方案会最先从那里出来。</li>
+<li>媒体的大数字要回原文核对，常常是两个不同指标被拼在一起。</li>
+<li>单位用量和总量要分开判断。</li>
+</ul><h2>对 Skills 的启示</h2><ul>
+<li>consensus-gap：价格反应按受益方和受损方拆开，并写替代解释（已并入）。</li>
+<li>write-report：「单位用量 vs 总量」值得写成一条固定的分层检查。</li>
+</ul></div><div><h2>影响</h2><p><strong>世界层（我的推断）。</strong> 长上下文 agent 的 KV 缓存从「显存问题」变成「存储分层问题」：热数据留在 HBM，冷数据放 SSD。每 token 的 HBM 用量下降，每 token 的企业级 SSD 和网络存储用量上升。</p>
+<p><strong>投资层（我的推断）。</strong> 如果升级，受益方是企业级 NVMe、存储网络和 RDMA；受损的是「每 token 的 HBM 用量」这个乘数，而不是 HBM 的总量。</p>
+<p><strong>价格层（单独记）。</strong> 11 月存储股大跌，供给侧合约价仍在涨。技术方向指向「HBM 单位用量降、SSD 单位用量升」，价格反应是「全部一起跌」。</p><h2>可能看错的地方</h2><ul>
+<li>MFlashKV 依赖稀疏注意力和继续训练，对稠密注意力模型用不上。</li>
+<li>上下文变便宜后，会话会变得更长，总存储需求可能照样涨。</li>
+<li>2027 年的短缺可能压过一切，价格照涨。</li>
+<li>SanDisk 的下跌可能和国产 SSD 竞争有关，不是在交易这个技术方向。</li>
+</ul><h2>接下来看什么</h2><ul>
+<li><strong>升级条件</strong>（只针对还是线索的两层，「英伟达或云厂商发布 KV 存储层产品」这一条已在 2026-01-06 发生，已删除）：</li>
+<li>「近乎无损」这一层 → MiniMax 以外的第三方在自己的环境里复测出吞吐损失 5% 以内，或 vLLM/SGLang 任一主干合入 SSD 分层。<strong>复查日 2027-03-31。</strong> 到期没有：这一层维持线索，并在报告里写明「开源 10 个月无人复现」。</li>
+<li>「每 token 的 HBM 用量下降」这一层 → 一家公开披露 HBM 用量口径的厂商（美光财报指引、或某家云厂商的容量披露）给出同口径下的下降。<strong>复查日 2027-06-30。</strong> 到期没有：维持线索，并记下这件事只有供给侧口径、没有用量口径。</li>
+<li><strong>证伪条件</strong>：下一代主流开源模型回到稠密注意力；第三方基准显示长会话下速度损失远大于论文；6 个月内没有任何框架采用。</li>
+<li><strong>要盯的材料</strong>：MFlashKV 的 issue 和第三方基准；DeepSeek、Kimi 下一版是否做 SSD 分层；TrendForce 一月合约价；美光下次财报对 HBM 的指引。</li>
+</ul></div></div></section><section class="band sec" id="ledger"><div class="wrap"><h2>来源台账</h2><p class="small">正文里每个原文链接后面的「台账」二字，跳到下表对应那一行，那里有逐字引句、打开日期和这条来源用来证明什么。</p><h3>用到的链接（kv-cache-to-ssd）</h3>
+<p>本轮（终审轮）没有重开这些页面，所以这里只列<strong>写这份报告那一轮确实打开过</strong>的链接，以及它在报告里被用来证明什么。每个数字的原文关键一句在报告的「数字核对表」里逐条写着，这里不重复抄。</p>
+<h3>写报告那一轮打开过</h3>
+<ul>
+<li id="s-d6ce3021">2026-01-06 · <a href="https://www.chiplog.io/p/analysis-of-nvidias-bluefield-4-dpu" target="_blank" rel="noopener">https://www.chiplog.io/p/analysis-of-nvidias-bluefield-4-dpu</a> · 媒体报道英伟达在 CES 2026 发布上下文存储平台（4 块 BlueField 4 DPU、约 600 TB）</li>
+<li id="s-3b5e09f0">2026-09-10 · <a href="https://news.qq.com/rain/a/20260911A02YOI00" target="_blank" rel="noopener">https://news.qq.com/rain/a/20260911A02YOI00</a> · DeepSeek V4.1 Flash 官方：HBM 需求减少到 1/4、SSD 减少到 1/8</li>
+<li id="s-e3262120">2026-09-11 · <a href="https://stocktwits.com/news-articles/markets/equity/sk-hynix-samsung-shares-dip-in-korea-after-deep-seek-debuts-ai-tech-that-uses-less-memory-micron-san-disk-hold-up/cZtXBNqRBGe" target="_blank" rel="noopener">https://stocktwits.com/news-articles/markets/equity/sk-hynix-samsung-shares-dip-in-korea-after-deep-seek-debuts-ai-tech-that-uses-less-memory-micron-san-disk-hold-up/cZtXBNqRBGe</a> · 媒体报道三星与 SK 海力士当日下跌</li>
+<li id="s-492cb474">2026-09-29 · <a href="https://eetimes.itmedia.co.jp/ee/articles/2609/30/news066.html" target="_blank" rel="noopener">https://eetimes.itmedia.co.jp/ee/articles/2609/30/news066.html</a> · TrendForce：2027 优先评估 8 层 HBM</li>
+<li id="s-cb967e46">2026-12-06 · <a href="https://arxiv.org/pdf/2612.09588" target="_blank" rel="noopener">https://arxiv.org/pdf/2612.09588</a> · MFlashKV 论文 arXiv v1 提交</li>
+<li id="s-c07c4b18">2026-12-07 · <a href="https://minimax.io/blog/mflashkv-open" target="_blank" rel="noopener">https://minimax.io/blog/mflashkv-open</a> · MiniMax 博客发布</li>
+<li id="s-05274529">2026-12-08 · <a href="https://www.finanztrends.de/news/sk-hynix-aktie-bernstein-drueckt-kursziel-kraeftig-runter/" target="_blank" rel="noopener">https://www.finanztrends.de/news/sk-hynix-aktie-bernstein-drueckt-kursziel-kraeftig-runter/</a> · Bernstein 下调 SK 海力士目标价</li>
+<li id="s-ea0bc321">2026-12-09 · <a href="https://www.marktechpost.com/2026/12/09/minimax-mflashkv-ssd-kv-cache-engine/" target="_blank" rel="noopener">https://www.marktechpost.com/2026/12/09/minimax-mflashkv-ssd-kv-cache-engine/</a> · 媒体开始报道 MFlashKV</li>
+<li id="s-5a549310"><a href="https://newsletter.semianalysis.com/p/trainium3-inferencex" target="_blank" rel="noopener">https://newsletter.semianalysis.com/p/trainium3-inferencex</a> · 来源：Atlas 图谱 11 29 版观察 12、 21（项目内部）； SemiAnalysis, Trainium3</li>
+<li id="s-4cbd4300"><a href="https://en.coinotag.com/sandisk-falls-4-5-percent-minimax-mflashkv-ssd-memory" target="_blank" rel="noopener">https://en.coinotag.com/sandisk-falls-4-5-percent-minimax-mflashkv-ssd-memory</a> · 来源： MarkTechPost, 12 09 ； coinotag（只看到摘要）</li>
+<li id="s-8da020da"><a href="https://github.com/MiniMax-AI/MFlashKV" target="_blank" rel="noopener">https://github.com/MiniMax-AI/MFlashKV</a> · 来源： arXiv 2612.09588 ； MiniMax 博客 ； GitHub 仓库 （MIT 许可，约 3,000 星，页面上没有 vLLM 或 SGLang 集成）</li>
+<li id="s-e0e6698c"><a href="https://www.techtimes.com/articles/331031/20261118/trendforce-hbm4-contract-prices-2027.htm" target="_blank" rel="noopener">https://www.techtimes.com/articles/331031/20261118/trendforce-hbm4-contract-prices-2027.htm</a> · 来源： TechTimes, 11 18 ； finanztrends, 12 08 ； MT 新闻, 12 08 ； Stocktwits, 12 01</li>
+<li id="s-d8867954"><a href="https://www.mt.co.kr/en/industry/2026/12/08/2026120816083047836" target="_blank" rel="noopener">https://www.mt.co.kr/en/industry/2026/12/08/2026120816083047836</a> · 来源： TechTimes, 11 18 ； finanztrends, 12 08 ； MT 新闻, 12 08 ； Stocktwits, 12 01</li>
+<li id="s-bcaabbf3"><a href="https://stocktwits.com/news-articles/markets/equity/mu-sndk-skhy-analyst-favors-sk-hynix-memory-prices-climb-2028-peak/cNP6Rv4R986" target="_blank" rel="noopener">https://stocktwits.com/news-articles/markets/equity/mu-sndk-skhy-analyst-favors-sk-hynix-memory-prices-climb-2028-peak/cNP6Rv4R986</a> · 来源： TechTimes, 11 18 ； finanztrends, 12 08 ； MT 新闻, 12 08 ； Stocktwits, 12 01</li>
+</ul>
+<h3>未重开</h3>
+<ul>
+<li>上面全部链接：终审轮未逐条重开；报告里标为「不采用」「未核到一手」的条目，原件至今未开。</li>
+</ul>
+<h3>打不开</h3>
+<ul>
+<li>见报告「没用到的」一节（付费墙、登录墙或容器网络策略拒绝的条目写在那里）。</li>
+</ul></div></section><footer class="band foot" id="notes"><div class="wrap cols2"><div><h3>用到的信息源</h3><ul>
+<li>项目内部：Atlas 图谱观察 #12、#21。</li>
+<li>一手：MiniMax 论文、博客、GitHub。</li>
+<li>产业：TrendForce（经 TechTimes、EE Times Japan 转述）、SemiAnalysis 公开部分。</li>
+<li>市场：Stocktwits、finanztrends、MT 新闻、coinotag。</li>
+</ul><h3>没用到的</h3><ul>
+<li>TrendForce 和 SemiAnalysis 的付费全文。</li>
+<li>DeepSeek V4.1 Flash 的原始技术报告（这一版只看到转述，待补）。</li>
+</ul></div><div><h3>看过但没采用</h3><ul>
+<li>传闻中国用 B300 训练：只有传闻，核实不了。</li>
+</ul><h3>修订记录</h3><ul>
+<li>12-19 · Claude · 从样例页第二节移植；新增「分开层级」一步、三条路线示意图、数字核对表和独立来源表。</li>
+<li>12-19 · Codex 复核（10 条必须改）+ Claude 终审，全部采纳：起点从 12 月前移到 2025 年 9 月并把 CES 2026 的产品补进来（这把一条升级条件变成已发生事实，广义那层升为确认）；DeepSeek 的 1/4 与 1/8 改回「官方自报」；信号日定在 2026-01-06；共识那条腿判为不成立，并把全篇四处「市场没有按层拆」的说法撤干净；「176 倍」去掉引号；4.5% 跌幅标明交易日对不上；约 2% 改为单查询选块示意；升级条件加上复查日和到期写法；独立来源表写明开源的只是读写引擎。</li>
+<li>终审说明：本轮没有不采纳的复核意见。按 skills/review 的「复核意见本身也要核」，我回原文核了三条——DeepSeek 官方表述（核到，复核正确）、CES 2026 的容量与 DPU 数量（只核到二手分析，已在正文标注）、Dynamo 2025-09-18 与 SGLang HiCache 2025-09-10（本轮未核到一手，已在时间线逐条标注「复核提供，本轮未核到一手」）。</li>
+</ul></div></div></footer>
+</main>
+</body></html>

@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>「AI 概览砍掉三成新闻流量」与「谷歌说点击量稳定」：两句可以同时成立，但谷歌那句核不了</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Noto+Serif+SC:wght@400;600;700&display=swap">
+<meta name="claude:search" content="中文信号判断路线报告集：每份报告讲一个正在发生的 AI 或半导体变化，按判断顺序写先看到什么、核对了什么、为什么升级或降级，附原理示意图、数字核对表、独立来源表和原文链接。版式像周刊社论页，白底黑字配红色强调。">
+<meta name="description" content="新闻网站的谷歌自然搜索流量确实在大幅下降——Chartbeat 口径下 2024-11 到 2025-11 全球降 33%、美国降 38%（2,576 个站，其中美国 797 个）。谷歌 2025-08-06 的博客说「总的自然点击量同比大体稳定」，分母是全部网站、没有给出可验算的总量和细分，所以两句在算术上可以同时成立，但谷歌那句本身核不了，里面还夹着一个没识别的因果判断。「只有谷歌能归因」也说过头了：谷歌 2026-12-01 起在站长后台给每个站单独显示 AI 功能带来的点击与点击率，第三方做过带对照的观察研究，还有两项把用户随机分组的实验测到 AI 概览减少外部点击；还没人做的是全行业层面的因果归因。最早那份出版商自报数据的中位数是 −10%（大多落在 −1% 到 −25%）。">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#10191e);--ink:light-dark(#121212,#e9eef0);--mute:light-dark(#4d5559,#a9b6bc);
+--red:light-dark(#e3120b,#ff5a4e);--slate:light-dark(#2e6f8e,#7fb6d0);--panel:light-dark(#e3ecf0,#18262d);
+--rule:light-dark(#d2d9dc,#2b3b43);--hi:light-dark(#fde3e1,#3a1d1c);
+--on-red:light-dark(#ffffff,#10191e);--down-ink:light-dark(#a10c07,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.75 Inter,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Source Serif 4","Noto Serif SC","Songti SC",serif;line-height:1.2;margin:0}
+h1{font-size:clamp(30px,4.6vw,46px)}
+h2{font-size:clamp(24px,3.2vw,34px);margin-bottom:12px}
+h3{font-size:20px;margin:30px 0 10px}
+a{color:var(--slate);text-underline-offset:2px;overflow-wrap:anywhere}
+p,li,td,th,code,.lede,.key div{overflow-wrap:anywhere}
+p{margin:0 0 14px}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding-block:clamp(26px,4vw,56px);padding-inline:max(5vw,16px)}
+.top{border-bottom:1px solid var(--rule)}
+.tab{display:inline-flex;align-items:center;min-height:44px;background:var(--red);color:var(--on-red);font-weight:600;font-size:14px;padding:3px 12px;margin-bottom:18px;text-decoration:none}
+.lede{font-size:19px;max-width:780px;margin-top:16px}
+.small{font-size:14px;color:var(--mute)}
+.tiers{display:flex;flex-wrap:wrap;align-items:flex-start;gap:6px;margin:12px 0 4px}
+.tier{display:inline-block;max-width:100%;font-size:14px;font-weight:600;line-height:1.4;padding:3px 8px;border:1.5px solid var(--red);color:var(--red);text-wrap:pretty}
+.tier.l1{border-color:var(--mute);color:var(--mute)}
+.tier.l0{border:1.5px dashed var(--mute);color:var(--mute);font-weight:400}
+.tier.l3{background:var(--slate);border-color:var(--slate);color:var(--on-red)}
+.meta{font-size:14px;color:var(--mute);margin-top:8px}
+.tierkey{margin:6px 0 0;font-size:13px;color:var(--mute)}
+.foot .cols2>div>h3:first-child{margin-top:0}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+.ver{display:inline-flex;border:1.5px solid var(--ink);margin:0 0 18px 10px;vertical-align:top;font-size:14px}
+.ver a{display:inline-flex;align-items:center;min-height:44px;padding:3px 12px;color:var(--ink);text-decoration:none}
+.ver a[aria-current=page]{background:var(--ink);color:var(--bg);font-weight:600}
+.ver a:focus-visible{outline:3px solid var(--slate);outline-offset:2px}
+.vernote{font-size:13px;color:var(--mute);margin:-8px 0 12px}
+nav.scroll{display:flex;gap:18px;white-space:nowrap;overflow-x:auto;padding:4px max(5vw,16px);border-bottom:1px solid var(--rule);font-size:15px;background:var(--bg)}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
+nav a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;color:var(--ink);text-decoration:none;border-bottom:2px solid transparent;flex:none}
+nav a:is(:hover,:focus-visible){border-color:var(--red)}
+.track{position:relative;height:104px;margin-top:22px}
+.track .base{position:absolute;left:0;right:0;top:48px;height:2px;background:var(--rule)}
+.track .span{position:absolute;top:47px;height:4px;background:var(--slate)}
+.dot{position:absolute;top:42px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--bg);border:3px solid var(--slate)}
+.dot.sig{background:var(--red);border-color:var(--red)}
+.dot.ok{background:var(--slate)}
+.dot.us{border-color:var(--mute);border-style:dashed}
+.lab{position:absolute;font-size:13px;line-height:1.25;white-space:nowrap;color:var(--mute);max-width:min(320px,100%);overflow:hidden;text-overflow:ellipsis}
+.lab.r{transform:translateX(-100%)}
+.lab.clamped{transform:none}
+.lab.sig{color:var(--red);font-weight:600}
+.axis{display:flex;justify-content:space-between;font-size:12.5px;color:var(--mute)}
+.evs{display:block;font-size:13.5px;color:var(--mute);line-height:1.6;margin:6px 0 0;padding-left:18px}
+.evs.show{display:block}
+@media(max-width:700px){.lab{display:none}.track{height:44px}.track .base,.track .span{top:20px}.dot{top:14px}.track.dense{display:none}}
+.key{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-top:22px;border-top:2px solid var(--ink)}
+.key div{padding:14px 16px 14px 0;border-bottom:1px solid var(--rule)}
+.key strong{display:block;font-size:28px;font-family:"Source Serif 4","Noto Serif SC",serif;line-height:1.15}
+.key div:first-child strong{color:var(--ink)}
+.sec{border-top:6px solid var(--ink)}
+.cols{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+.cols2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+@media(max-width:860px){.cols,.cols2{grid-template-columns:1fr}}
+.panel{background:var(--panel);padding:18px 20px}
+ol.route{list-style:none;padding:0;margin:0;border-left:2px solid var(--rule)}
+ol.route>li{position:relative;padding:0 0 24px 22px}
+ol.route>li::before{content:"";position:absolute;left:-7px;top:9px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--mute)}
+ol.route>li.up::before{background:var(--red);border-color:var(--red)}
+ol.route>li.down::before{background:var(--bg);border-color:var(--red)}
+ol.route>li.fix::before{background:var(--mute);border-color:var(--mute)}
+ol.route>li.end::before{background:var(--ink);border-color:var(--ink)}
+.mv{display:inline-block;font-size:13px;font-weight:600;padding:0 8px;margin-right:8px;border-radius:2px;background:var(--panel);color:var(--ink);vertical-align:2px}
+li.up .mv{background:var(--red);color:var(--on-red)}
+li.down .mv{background:var(--hi);color:var(--down-ink)}
+li.end .mv{background:var(--ink);color:var(--bg)}
+.st{font-weight:600}
+.src{font-size:14px;color:var(--mute)}
+sup.led{font-size:11px;line-height:1;margin-left:2px;white-space:nowrap}
+sup.led a{color:var(--mute);text-decoration:none;border-bottom:1px dotted var(--mute)}
+sup.led a:hover,sup.led a:focus{color:var(--ink);border-bottom-color:var(--ink)}
+tr:target,li:target{outline:2px solid var(--red);outline-offset:-2px}
+blockquote{margin:8px 0 14px;padding:6px 14px;border-left:3px solid var(--slate);font-size:15.5px;background:var(--panel)}
+blockquote p{margin:4px 0}
+ul,ol{padding-left:20px;margin:0 0 14px}li{margin-bottom:6px}
+.tw{overflow-x:auto;margin:0 0 18px}
+.tw:focus-visible{outline:2px solid var(--slate);outline-offset:2px}
+.twhint{font-size:13px;color:var(--mute);margin:0 0 4px}
+@media(min-width:760px){.twhint{display:none}}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:14px;line-height:1.55;font-variant-numeric:tabular-nums}
+th,td{text-align:left;vertical-align:top;padding:8px 10px 8px 0;border-bottom:1px solid var(--rule)}
+th{border-bottom:2px solid var(--ink);font-weight:600;white-space:nowrap}
+.fig{margin:6px 0 18px;background:var(--panel);padding:16px 18px}
+.fig .cap{font-size:14px;color:var(--mute);margin-top:10px}
+.lane{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:8px 0}
+.lane .tag{width:100%;font-size:14px;font-weight:600}
+.box{border:1.5px solid var(--ink);padding:3px 8px;font-size:13.5px;background:var(--bg)}
+.box.t{border-color:var(--slate);color:var(--slate)}
+.box.loop{border-color:var(--red);color:var(--red);font-weight:600}
+.arr{color:var(--mute);font-size:14px}
+.linkstep{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;max-width:100%}
+.linkstep .box{white-space:normal}
+.grid100{display:grid;grid-template-columns:repeat(20,1fr);gap:3px;max-width:420px}
+.grid100 i{display:block;aspect-ratio:1;background:var(--rule)}
+.grid100 i.on{background:var(--red)}
+.bars div{display:grid;grid-template-columns:6.5em minmax(0,1fr) 6em;gap:8px;align-items:center;font-size:14px;margin:6px 0}
+.bars span.b{display:block;height:16px;background:var(--slate);min-width:2px}
+.bars span.b.zero{display:none}
+.bars span.b.h{background:var(--red)}
+.gate{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:4px;font-size:13.5px}
+.gate div{padding:10px;background:var(--bg);border-top:3px solid var(--slate)}
+.gate div.open{border-top:3px dashed var(--red)}
+.gate b{display:block;font-size:14px;margin-bottom:4px}
+.foot{border-top:1px solid var(--rule)}
+.cards{display:grid;gap:0;border-top:2px solid var(--ink)}
+.card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,260px);gap:24px;padding:22px 0;border-bottom:1px solid var(--rule);color:var(--ink);text-decoration:none}
+.card:is(:hover,:focus-visible) h3{color:var(--slate)}
+.card:focus-visible{outline:2px solid var(--slate);outline-offset:4px}
+.card:active{background:var(--panel)}
+.card h3{margin:0 0 8px}
+@media(max-width:760px){.card{grid-template-columns:1fr;gap:6px}}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0 18px}
+@media(max-width:600px){.flow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));counter-reset:step}.flow .arr{display:none}.flow .box::before{counter-increment:step;content:counter(step) ". ";color:var(--mute)}}
+.skip{position:absolute;left:16px;top:-48px;background:var(--bg);padding:8px;z-index:10}
+.skip:focus{top:8px}
+.empty{padding:24px 0;border-block:1px solid var(--rule)}
+h1,h2,h3{text-wrap:balance}
+p,li{text-wrap:pretty}
+.key strong,.meta,.axis{font-variant-numeric:tabular-nums}
+</style></head><body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="band top"><div class="wrap">
+<a class="tab" href="../index.html">信息探索报告 · 截至 2026-12-19</a><span class="ver" role="group" aria-label="版本"><a href="ai-overviews-publisher-traffic.html" data-v="orig" aria-current="page">原文</a><a href="ai-overviews-publisher-traffic.neon.html" data-v="neon">Neon 润色</a></span><script>(function(){var K='se-ver';document.querySelectorAll('.ver a').forEach(function(a){a.addEventListener('click',function(){try{localStorage.setItem(K,a.dataset.v);var h=document.documentElement;sessionStorage.setItem('se-y',String(window.scrollY/Math.max(1,h.scrollHeight-h.clientHeight)))}catch(e){}})});try{var y=sessionStorage.getItem('se-y');if(y!==null){sessionStorage.removeItem('se-y');addEventListener('load',function(){var h=document.documentElement;scrollTo(0,parseFloat(y)*(h.scrollHeight-h.clientHeight))})}}catch(e){}})();</script>
+<h1>「AI 概览砍掉三成新闻流量」与「谷歌说点击量稳定」：两句可以同时成立，但谷歌那句核不了</h1>
+<div class="tiers"><span class="tier l3">新闻网站的谷歌自然搜索流量在下降：确认</span><span class="tier l3">「谷歌说稳定」与上一条在算术上可以相容（分母不同）：确认</span><span class="tier l0">谷歌那句「大体稳定」本身：未证实</span><span class="tier l3">单站描述（谷歌后台按站给 AI 点击）：确认</span><span class="tier l3">样本层观察识别（第三方对照研究，相关）：确认</span><span class="tier l3">样本层实验识别（两项用户随机实验：AI 概览减少外部点击）：确认</span><span class="tier l1">样本层实验识别：对新闻站的效果：线索</span><span class="tier l0">全行业层面把下降归因到 AI 概览：空白</span><span class="tier l0">「最高 25%」把区间写反了：不成立</span><span class="tier l3">法律与监管层（投诉、立案、英国强制要求及其生效、起诉、驳回、上诉）：确认</span><span class="tier l0">「AI 概览导致收入下降多少」：不定级</span><span class="tier l0">产业与投资共识差距：不成立</span><span class="tier l0">投资层：不定级</span></div>
+<p class="tierkey">灰色虚框＝非定级或另记类收尾（不成立／空白／未证实／不定级／另记），不是禁用，也不是没加载完。</p>
+<p class="lede">新闻网站的谷歌自然搜索流量确实在大幅下降——Chartbeat 口径下 2024-11 到 2025-11 全球降 33%、美国降 38%（2,576 个站，其中美国 797 个）。谷歌 2025-08-06 的博客说「总的自然点击量同比大体稳定」，分母是<strong>全部网站</strong>、没有给出可验算的总量和细分，所以两句在算术上可以同时成立，但谷歌那句本身核不了，里面还夹着一个没识别的因果判断。「只有谷歌能归因」也说过头了：谷歌 2026-12-01 起在站长后台给每个站单独显示 AI 功能带来的点击与点击率，第三方做过带对照的观察研究，还有两项把用户随机分组的实验测到 AI 概览减少外部点击；还没人做的是<strong>全行业层面的因果归因</strong>。最早那份出版商自报数据的中位数是 <strong>−10%</strong>（大多落在 −1% 到 −25%）。</p>
+<p class="meta">信号日 未定 · 窗口 6 到 12 个月 · 作者 Claude · 复核 Codex (gpt-6.1-sol)</p>
+<div class="track dense"><div class="base"></div><div class="span" style="left:0.6%;width:97.6%"></div><div class="dot start" style="left:0.6%" title="2025-06"></div><div class="dot ev" style="left:4.6%" title="2025-07-22"></div><div class="dot ev" style="left:7.4%" title="2025-08-06"></div><div class="dot ev" style="left:8.9%" title="2025-08-14"></div><div class="dot ev" style="left:30.6%" title="2025-12-09"></div><div class="dot ev" style="left:36.9%" title="2026-01-12"></div><div class="dot ev" style="left:41.1%" title="2026-02-04"></div><div class="dot ev" style="left:42.2%" title="2026-02-10"></div><div class="dot ev" style="left:51.9%" title="2026-04-03"></div><div class="dot ev" style="left:58.0%" title="2026-05-06"></div><div class="dot ev" style="left:63.1%" title="2026-06-03"></div><div class="dot ev" style="left:74.4%" title="2026-08-03"></div><div class="dot ev" style="left:77.2%" title="2026-08-18"></div><div class="dot ev" style="left:85.2%" title="2026-09-30"></div><div class="dot ev" style="left:96.7%" title="2026-12-01"></div><div class="dot ev" style="left:97.0%" title="2026-12-03"></div><div class="dot ok" style="left:98.1%" title="2026-12-09"></div><span class="lab" style="left:0.6%;top:0px" title="2025-06 面板数据：新闻站自然访问量自 2024 年中高点降约 26%（本轮只读到转述）">2025-06 面板数据：新闻站自然访问量自 2024 年中高点降约 26%（本轮只读到转述）</span><span class="lab r" style="left:98.1%;top:0px" title="12-09 同一批数据开放到接口，历史回溯到 2026-05-18">12-09 同一批数据开放到接口，历史回溯到 2026-05-18</span><span class="lab" style="left:4.6%;top:64px" title="07-22 浏览行为研究：页面上出现 AI 概览时点击传统结果的比例 8%，没有时 15%">07-22 浏览行为研究：页面上出现 AI 概览时点击传统结果的比例 8%，没有时 15%</span><span class="lab" style="left:7.4%;top:19px" title="08-06 谷歌：「总的自然点击量同比大体稳定」，不给任何数字">08-06 谷歌：「总的自然点击量同比大体稳定」，不给任何数字</span><span class="lab" style="left:8.9%;top:83px" title="08-14 19 家出版商用自己的后台数据：中位数 −10%，新闻品牌 −7%、非新闻 −14%（取数方法未核，不定信号日）">08-14 19 家出版商用自己的后台数据：中位数 −10%，新闻品牌 −7%、非新闻 −14%（取数方法未核，不定信号日）</span><span class="lab" style="left:41.1%;top:19px" title="02-04 第三方观察研究：有 AI 概览的关键词首位点击率比对照组低 58%（相关）">02-04 第三方观察研究：有 AI 概览的关键词首位点击率比对照组低 58%（相关）</span><span class="lab clamped" style="left:51.9%;top:64px" title="04-03 第一项用户随机实验（1,065 人，浏览器插件隐藏 AI 概览）：触发查询上的外部自然点击 −38% 左右（工作论文）">04-03 第一项用户随机实验（1,065 人，浏览器插件隐藏 AI 概览）：触发查询上的外部自然点击 −38% 左右（工作论文）</span><span class="lab clamped" style="left:77.2%;top:83px" title="08-18 第二项用户随机实验（预注册，1,100 人）：AI 模式外部点击率 −18.8 个百分点；部分隐藏 AI 概览的意向处理效应 +2.7 个百分点不显著">08-18 第二项用户随机实验（预注册，1,100 人）：AI 模式外部点击率 −18.8 个百分点；部分隐藏 AI 概览的意向处理效应 +2.7 个百分点不显著</span></div><div class="axis"><span>2025-06-27</span><span>2026-12-19</span></div><ul class="evs show"><li>2025-06 面板数据：新闻站自然访问量自 2024 年中高点降约 26%（本轮只读到转述）（起点） · <a href="https://answerengineered.com/articles/publisher-traffic-three-shares-four-declines/" target="_blank" rel="noopener">原文</a></li><li>2025-07-22 浏览行为研究：页面上出现 AI 概览时点击传统结果的比例 8%，没有时 15% · <a href="https://www.pewresearch.org/short-reads/2025/07/22/google-users-are-less-likely-to-click-on-links-when-an-ai-summary-appears-in-the-results/" target="_blank" rel="noopener">原文</a></li><li>2025-08-06 谷歌：「总的自然点击量同比大体稳定」，不给任何数字 · <a href="https://blog.google/products-and-platforms/products/search/ai-search-driving-more-queries-higher-quality-clicks/" target="_blank" rel="noopener">原文</a></li><li>2025-08-14 19 家出版商用自己的后台数据：中位数 −10%，新闻品牌 −7%、非新闻 −14%（取数方法未核，不定信号日） · <a href="https://digitalcontentnext.org/?p=45831" target="_blank" rel="noopener">原文</a></li><li>2025-12-09 欧盟委员会就谷歌把网络内容用于 AI 立案（案号 AT.40983） · <a href="https://ec.europa.eu/commission/presscorner/detail/en/ip_25_2964" target="_blank" rel="noopener">原文</a></li><li>2026-01-12 2,576 个站：2024-11 到 2025-11 自然搜索流量全球 −33%、美国 −38%；报告自己说不清楚多少来自 AI 概览 · <a href="https://reutersinstitute.politics.ox.ac.uk/sites/default/files/2026-01/Newman%20-%20Trends%20and%20Predictions%202026%20FINAL.pdf" target="_blank" rel="noopener">原文</a></li><li>2026-02-04 第三方观察研究：有 AI 概览的关键词首位点击率比对照组低 58%（相关） · <a href="https://ahrefs.com/blog/ai-overviews-reduce-clicks-update" target="_blank" rel="noopener">原文</a></li><li>2026-02-10 欧洲出版商理事会向欧盟委员会正式投诉 AI 概览与 AI 模式 · <a href="https://epceurope.eu/post/european-publishers-council-files-formal-antitrust-complaint-against-google-over-ai-overviews-and-ai" target="_blank" rel="noopener">原文</a></li><li>2026-04-03 第一项用户随机实验（1,065 人，浏览器插件隐藏 AI 概览）：触发查询上的外部自然点击 −38% 左右（工作论文） · <a href="https://www.searchenginejournal.com/ai-overviews-cut-organic-clicks-38-field-study-finds/573145/" target="_blank" rel="noopener">原文</a></li><li>2026-05-06 谷歌给 AI 概览加「延伸阅读」与订阅标记 · <a href="https://www.niemanlab.org/2026/05/google-highlights-links-from-subscribed-publications-in-new-ai-overviews-update/" target="_blank" rel="noopener">原文</a></li><li>2026-06-03 英国竞争与市场管理局最终决定：谷歌须让出版商看到引荐来自 AI 功能还是普通搜索 · <a href="https://assets.publishing.service.gov.uk/media/6a1f0098b95db968c8f3bdb9/Publisher_CR_final_decision.pdf" target="_blank" rel="noopener">原文</a></li><li>2026-08-03 一家上市出版商在 8-K 里把会话 −22% 主要归因于 AI 概览，同期按会话计的收入 −1% · <a href="https://www.stocktitan.net/sec-filings/PPLI/8-k-people-inc-reports-material-event-96d6c221b9cb.html" target="_blank" rel="noopener">原文</a></li><li>2026-08-18 第二项用户随机实验（预注册，1,100 人）：AI 模式外部点击率 −18.8 个百分点；部分隐藏 AI 概览的意向处理效应 +2.7 个百分点不显著 · <a href="https://alphaxiv.org/abs/2608.18352v1" target="_blank" rel="noopener">原文</a></li><li>2026-09-30 美国联邦地区法院驳回两起针对 AI 概览的反垄断诉讼（裁定落款日；媒体 10-01 报道），原告随后上诉 · <a href="https://storage.courtlistener.com/recap/gov.uscourts.dcd.284823/gov.uscourts.dcd.284823.32.0.pdf" target="_blank" rel="noopener">原文</a></li><li>2026-12-01 谷歌在站长后台给生成式 AI 表现报告加上点击与点击率 · <a href="https://ppc.land/google-now-shows-websites-how-many-clicks-its-ai-answers-send/" target="_blank" rel="noopener">原文</a></li><li>2026-12-03 英国出版商行为要求的主体义务开始适用（决定后六个月；页面级控制另加三个月） · <a href="https://assets.publishing.service.gov.uk/media/6a1ec73a59fb7a60f827f64e/Publisher_CR_Notice.pdf" target="_blank" rel="noopener">原文</a></li><li>2026-12-09 同一批数据开放到接口，历史回溯到 2026-05-18（确认） · <a href="https://ppc.land/google-puts-its-ai-search-clicks-on-tap-back-to-may-18/" target="_blank" rel="noopener">原文</a></li></ul><p class="small">有 9 个时间点在图上放不下标签，完整清单见上方列表。</p><p class="small">红点是信号日（第二个独立方测出），实心蓝点是确认，虚线圈是我们自己的 agent 记下的日子。窄屏下看列表。</p>
+<div class="key"><div><strong>−33% / −38%</strong>Chartbeat 口径，2024-11 到 2025-11，2,576 个新闻站（美国 797 个）的谷歌自然搜索流量；全球与美国</div><div><strong>−10%</strong>最早那份出版商自报数据的中位数（19 家、2025 年 5–6 月的八周、同比）。新闻品牌 −7%，非新闻品牌 −14%</div><div><strong>7.3%</strong>谷歌搜索占 Chartbeat 网络里出版商<strong>全部引荐流量</strong>的比重（不是总流量）；同图 Google Discover 13.0%，图上未标期间</div><div><strong>「大体稳定」</strong>谷歌 2025-08-06 的原话口径：分母是全部网站、单位是自然点击量，没有可验算的总量和细分</div><div><strong>−43%</strong>数字媒体负责人对未来三年搜索流量的平均预期，这一题回答 268 人（整份调查 280 人）——这是预期，不是测量</div></div>
+</div></header><nav class="scroll" aria-label="章节"><a href="../index.html">← 全部报告</a><a href="#route">判断路线</a><a href="#principle">原理</a><a href="#check">核对</a><a href="#read">影响与规律</a><a href="#ledger">来源台账</a><a href="#notes">来源与修订</a></nav><main id="main" tabindex="-1">
+<section class="band sec" id="route"><div class="wrap cols"><div><h2>判断路线</h2><ol class="route">
+<li class=""><p><span class="mv">起点</span><span class="st">两句看似互相矛盾的话，在算术上可以同时成立。</span>一边是「AI 概览把新闻网站的搜索流量砍掉了三成」，另一边是谷歌自己 2025-08-06 的博客：</p>
+<blockquote>
+<p>「Overall, total organic click volume from Google Search to websites has been relatively stable year-over-year.」</p>
+</blockquote>
+<p>这一题不追「谁在撒谎」，追的是<strong>这两句话各自的分母是什么</strong>。答案是：它们不在同一个池子里算，所以可以同时成立。但「可以相容」不等于「两句都已核实」：新闻站那一侧有数可核，谷歌那一侧没有。</p></li>
+<li class=""><p><span class="mv">核一手</span><span class="st">谷歌那句话的分母是「全部网站」，而且没有可验算的总量和细分。</span>那篇博客由搜索业务负责人 Liz Reid 署名，2025-08-06。要点：</p>
+<ul>
+<li>分母是 <strong>websites</strong>，不是新闻站；口径是<strong>自然点击量</strong>（organic click volume），不是会话数或浏览量。</li>
+<li>它同时说平均「点击质量」在上升，并给出定义：<strong>用户点进去之后没有很快退回搜索</strong>。</li>
+<li>它承认「有些站流量变少、有些变多」，但<strong>不作任何细分</strong>。</li>
+<li>它说第三方报告「inaccurately suggest dramatic declines in aggregate traffic」——注意它自己也用了 <strong>aggregate</strong> 这个词，等于把分母差异摆在了台面上。</li>
+<li><strong>没有给出可验算的总量和任何细分</strong>，也没有点名任何一份第三方报告。</li>
+</ul>
+<p>所以这句话既不能用来反驳新闻站的数据，也不能被新闻站的数据反驳。它是一个关于全网总量的陈述，不可验算；而且它把「第三方说大幅下降」归为方法问题，本身就夹着一个没有给出证据的判断。这一层我记为<strong>未证实</strong>，不是「谷歌没说谎」。</p>
+<p class="src">来源：<a href="https://blog.google/products-and-platforms/products/search/ai-search-driving-more-queries-higher-quality-clicks/" target="_blank" rel="noopener">谷歌搜索博客，2025-08-06</a><sup class="led"><a href="#s-c234a956" title="看这条来源在台账里的原文引句">台账</a></sup></p></li>
+<li class=""><p><span class="mv">核一手</span><span class="st">下降这一侧有四套数据，分母各不相同。</span></p><div class="fig"><div class="bars"><div><span>Chartbeat：2025-07 到 2026-07</span><span class="b h" style="width:100.0%"></span><span>−40.2%（客户站的谷歌搜索流量）</span></div><div><span>Chartbeat：2024-11 到 2025-11（美国）</span><span class="b" style="width:94.5%"></span><span>−38%（797 个美国新闻站）</span></div><div><span>Chartbeat：同期（全球）</span><span class="b" style="width:82.1%"></span><span>−33%（2,576 个新闻站）</span></div><div><span>面板数据：2024 年中到 2025-05</span><span class="b" style="width:64.7%"></span><span>−26%（新闻站自然访问量）</span></div><div><span>19 家出版商自报：2025 年 5–6 月八周</span><span class="b" style="width:24.9%"></span><span>−10%（中位数，同比）</span></div></div><p class="cap">五根柱子都是「下降幅度」，但期间、总体和单位都不同：前三根是同一家分析公司在不同窗口上的测量（分母是装了它家统计代码的站），第四根是第三方面板的访问量估计，第五根是 19 家出版商自己后台数据的<strong>中位数</strong>。窗口越长、越靠近 2026 年，幅度越大——但这既可能是下降在加速，也可能是统计总体变了。它们不能横着比，更不能取平均。</p></div>
+<p>最硬的一组来自 2026-01-12 发布的那份年度趋势报告（作者 Nic Newman）：<strong>2024-11 到 2025-11，新闻站来自谷歌的自然搜索流量全球降 33%、美国降 38%</strong>，覆盖 2,576 个站（其中美国 797 个）。同一份报告还有一张图，图例写的是「Share of total referral traffic」：谷歌搜索占 <strong>7.3%</strong>，Google Discover 占 13.0%。</p>
+<blockquote>
+<p>这个 7.3% 要读准：它是 Chartbeat 网络里出版商<strong>引荐流量</strong>的占比，不是总流量（直接访问不在分母里），图上也没标期间；而且它是一个网络的合计，<strong>不能当作任意一家网站的固定换算</strong>。初稿写「从搜索降幅推出版商流量降幅，中间差着一个 7.3%」，把它当成了总流量权重和通用系数，已改。能说的只是：搜索在这个网络的引荐里占比不大，所以「搜索流量 −33%」不能直接读成「出版商流量 −33%」，具体差多少要看每家自己的渠道结构。</p>
+</blockquote>
+<p class="src">来源：<a href="https://reutersinstitute.politics.ox.ac.uk/sites/default/files/2026-01/Newman%20-%20Trends%20and%20Predictions%202026%20FINAL.pdf" target="_blank" rel="noopener">年度趋势报告，2026 年 1 月</a><sup class="led"><a href="#s-417f37e2" title="看这条来源在台账里的原文引句">台账</a></sup></p></li>
+<li class="fix"><p><span class="mv">修正</span><span class="st">「只有谷歌能归因、连细分都不给」被推翻；要按两个轴分开。</span>那份报告在给出 33% 的同一页上写明：<strong>不清楚这个下降里有多少应当归因于 AI 概览。</strong>初稿由此推到「只有谷歌能做归因，而谷歌连细分都不给，所以是结构性空白」。这一条撤回。第二轮复核又指出我上一稿的「三层」也分错了：它把<strong>识别方法</strong>（描述、观察、实验）和<strong>覆盖范围</strong>（单站、样本、全行业）压成了一条线，还漏掉了已经做过的随机实验。现在按两个轴记：</p>
+<ol>
+<li><strong>单站 × 描述。</strong> 谷歌 <strong>2026-12-01</strong> 在站长后台（Search Console）的生成式 AI 表现报告里加上了<strong>点击与平均点击率</strong>（此前只有展示），覆盖 AI 概览、AI 模式与 Discover。原话：「Starting today, we are adding clicks and average CTR to both reports.」也就是说，每个网站现在能看到自己从 AI 功能拿到多少点击。<strong>2026-12-09</strong> 同一批数据开放到 Search Analytics 接口，历史回溯到 <strong>2026-05-18</strong>。谷歌<strong>没有公布任何汇总数</strong>。这批数据有三个硬限制：<strong>最早只到 2026-05-18</strong>，和 Chartbeat 那个 2024-11 到 2025-11 的窗口<strong>完全不重叠</strong>；转述页写明「average position and query-level breakdowns aren't included」，只能按页面、国家、设备、日期分组；AI 概览和 AI 模式合在一个值里分不开。所以它是做多站研究的<strong>输入</strong>，不是全行业归因的充分条件，更验收不了那一年的 −33%。</li>
+<li><strong>样本 × 观察识别。</strong> 一家 SEO 工具公司 2026-02-04 用 30 万个关键词做过（15 万个出现 AI 概览、15 万个信息类但没有 AI 概览），数据是汇总的站长后台点击与展示，比较 2023 年 12 月与 2025 年 12 月：有 AI 概览的关键词首位点击率从 0.073 降到 0.016，对照组从 0.076 降到 0.039；按它的预测模型，差距约 <strong>58%</strong>。它自己写的是「correlates with」，是相关，结果依赖它的预测模型。</li>
+<li><strong>样本 × 实验识别。</strong> 这一格我上一稿整个漏了，而且已经有两项：
+   - 第一项是两位商学院学者（Agarwal 与 Sen）的工作论文，2026-04-03 挂上 SSRN，在美国经济学会 RCT 注册处预注册：1,065 名用台式机 Chrome 的美国用户，2026 年 1 至 2 月各用两周，用浏览器插件把人随机分到「照常」「隐藏 AI 概览」「全部转到 AI 模式」三组。转述页给的结果是：在出现 AI 概览的查询上，隐藏它让每次搜索的外部点击从约 0.38 升到 0.61，即 AI 概览让外部自然点击少约 38%；广告点击和搜索次数没变。作者自己写明 AI 模式那组退出率更高、只算探索性，样本只代表活跃的台式机 Chrome 用户。<strong>这一项我只读到两家行业媒体的转述，原文没开。</strong>
+   - 第二项是宾大与东北大学的预印本 arXiv 2608.18352v1（2026-08-18 提交）。复核打开了原文，§2 写明「participants were randomly assigned」，是预注册的随机实验，行为样本 1,100 人。转述页给的数是：AI 模式组外部点击率 <strong>−18.8 个百分点</strong>（95% 区间 −22.2 到 −15.3）；「部分隐藏 AI 概览」组的意向处理效应 <strong>+2.7 个百分点、不显著</strong>（p = 0.124），按实际依从调整后 +8.8。复核要求的三条限定必须同时带上：<strong>§3 依从与流失</strong>——谷歌中途改了 AI 概览的页面结构，插件的隐藏规则失效，这一组只有 <strong>51.1%</strong> 的 AI 概览真被隐藏，预注册的 90% 依从门槛用不了，改用的依从调整估计<strong>不在预注册里</strong>；<strong>§4 局限</strong>——处理期只有 7 天、只有美国 Chrome 用户、不测收入；<strong>H5（新闻站）</strong>——隐藏 AI 概览让点进新闻站的用户比例 +7.1 个百分点（p = 0.033），但把新闻站的分类换成谷歌 Topics API 之后效果约为零，<strong>没过稳健性检查</strong>。
+   两项实验执行方不同、人群不同，都测到「AI 功能减少外部点击」，所以这一格记<strong>确认</strong>；但它们的单位是<strong>被招募用户的点击</strong>，不是新闻站的流量，对新闻站的专门效果只有一项、还不稳健，记<strong>线索</strong>。</li>
+<li><strong>全行业 × 因果。</strong> 把新闻站 33% 的下降拆到 AI 概览、版式改动、Discover、用户转向聊天机器人等各个因素上——这件事本轮仍没有任何一方做过。</li>
+</ol>
+<p>所以空白层收窄为第 4 格：<strong>全行业层面把下降归因到 AI 概览</strong>。本轮仍没有核到能把 Chartbeat 2024-11 到 2025-11 的 −33% 做完整全行业分解的结果。它不是「只有谷歌做得了」：前三格已经有人做了，样本层的实验甚至已经给出方向；只是没人把它放大到全行业、对上那一年的窗口。</p>
+<p class="src">来源：<a href="https://reutersinstitute.politics.ox.ac.uk/sites/default/files/2026-01/Newman%20-%20Trends%20and%20Predictions%202026%20FINAL.pdf" target="_blank" rel="noopener">年度趋势报告</a><sup class="led"><a href="#s-417f37e2" title="看这条来源在台账里的原文引句">台账</a></sup> · <a href="https://ppc.land/google-now-shows-websites-how-many-clicks-its-ai-answers-send/" target="_blank" rel="noopener">站长后台新增点击与点击率，2026-12-01</a><sup class="led"><a href="#s-f844b8a6" title="看这条来源在台账里的原文引句">台账</a></sup> · <a href="https://ppc.land/google-puts-its-ai-search-clicks-on-tap-back-to-may-18/" target="_blank" rel="noopener">接口开放，2026-12-09</a><sup class="led"><a href="#s-4689742a" title="看这条来源在台账里的原文引句">台账</a></sup> · <a href="https://support.google.com/webmasters/answer/16984139" target="_blank" rel="noopener">谷歌帮助页</a> · <a href="https://ahrefs.com/blog/ai-overviews-reduce-clicks-update" target="_blank" rel="noopener">第三方观察研究，2026-02-04</a><sup class="led"><a href="#s-6d0cf17b" title="看这条来源在台账里的原文引句">台账</a></sup> · <a href="https://www.searchenginejournal.com/ai-overviews-cut-organic-clicks-38-field-study-finds/573145/" target="_blank" rel="noopener">第一项随机实验的转述，2026-04-27</a><sup class="led"><a href="#s-1e4ff37d" title="看这条来源在台账里的原文引句">台账</a></sup> · <a href="https://alphaxiv.org/abs/2608.18352v1" target="_blank" rel="noopener">第二项随机实验 arXiv 2608.18352v1</a><sup class="led"><a href="#s-d378ad01" title="看这条来源在台账里的原文引句">台账</a></sup> · <a href="https://ppc.land/googles-ai-mode-cuts-clicks-to-websites-by-18-8-points-field-test-finds/" target="_blank" rel="noopener">第二项的转述，2026-11-17</a><sup class="led"><a href="#s-2d24f887" title="看这条来源在台账里的原文引句">台账</a></sup> · <a href="https://ppc.land/google-puts-its-ai-search-clicks-on-tap-back-to-may-18/" target="_blank" rel="noopener">接口限制的转述</a><sup class="led"><a href="#s-4689742a" title="看这条来源在台账里的原文引句">台账</a></sup></p></li>
+<li class=""><p><span class="mv">撤回</span><span class="st">「最高 25%」不是把区间写反，但也不等于原文。</span>最早那份出版商自报数据（2025-08-14，19 家成员公司，2025 年 5–6 月的八周，作者 Jason Kint）原文给的是：</p>
+<ul>
+<li>谷歌搜索引荐同比<strong>中位数 −10%</strong>；</li>
+<li><strong>新闻品牌 −7%，非新闻品牌 −14%</strong>；</li>
+<li>下降的公司是上升的两倍；</li>
+<li>降幅<strong>大多</strong>落在 <strong>−1% 到 −25%</strong> 区间；</li>
+<li>单周最差：新闻品牌 −16%（5 月 25 日那周）、非新闻 −17%（6 月 22 日那周）。</li>
+</ul>
+<p>初稿说一批标题把「−25%」这个区间<strong>下沿</strong>写成了「最高 25%」，定为转述偏差、确认。「写反了」这一层撤回：作为降幅，25% 正是「大多数」那一段里最深的一端，方向没反；而且初稿没有给出任何一条实际标题样本。但上一稿顺势说「最高 25%」只丢了「大多」二字，这又说过了：原句「most in the -1% to -25% range」<strong>只约束大多数公司，不约束最大值</strong>——有公司降得比 25% 还深，原文也成立。所以「最高 25%」是原文<strong>没有给出</strong>的一个上限，不是原文的等价说法。有用的话只剩一句：<strong>这份数据里更有代表性的是中位数 −10%，而且新闻品牌降得比非新闻品牌少。</strong></p>
+<p>复核给了一条实际样本：Digiday 的标题写「linked to 25% drop」，正文保留了中位数（该页有付费预览限制，复核未登录，我也没开）。这是「标题比正文宽一档」，读到正文的人不会被误导；「写反了」这一层仍记不成立。</p>
+<p class="src">来源：<a href="https://digitalcontentnext.org/?p=45831" target="_blank" rel="noopener">19 家出版商的自报数据，2025-08-14</a><sup class="led"><a href="#s-478d4d37" title="看这条来源在台账里的原文引句">台账</a></sup></p></li>
+<li class=""><p><span class="mv">代价</span><span class="st">投诉、立案、英国强制要求、起诉、驳回、上诉，以及一家公司自己把会话下降归给 AI 概览。</span></p><ul>
+<li><strong>欧洲出版商理事会 2026-02-10 向欧盟委员会正式投诉</strong> AI 概览与 AI 模式（委员会此前已于 2025-12-09 立案，见下条）。</li>
+<li><strong>欧盟委员会 2025-12-09 立案</strong>（案件编号 AT.40983），审查谷歌把网络出版商内容用于 AI 产品是否违反竞争规则。委员会的表述是：它担心谷歌可能在<strong>没有给出版商适当补偿、也没有给他们拒绝的可能</strong>的情况下，把网络内容用于 AI 概览与 AI 模式。</li>
+<li><strong>英国竞争与市场管理局 2026-06-03 最终决定</strong>（出版商行为要求）：第 3.38–3.39 段要求谷歌向出版商提供引荐信息，<strong>区分引荐来自 AI 功能还是普通搜索</strong>，而不是另造一个「点击质量」指标。这是监管层面第一次把「按站细分 AI 点击」写成义务。履约节点我回原件核过：同日的要求通知第 4 页 §6 写主体义务在通知日<strong>六个月后</strong>生效（即 <strong>2026-12-03</strong>，日期是按落款 2026-06-03 推算的；CMA 的说明页直接写「Google has until 3 December 2026 to comply」），页面级控制那一款另加三个月；合规报告通知（June 2026 Version 1）第 7 页的时间表把首个报告期定为 2026-06-03 到 12-03，<strong>报告 2027-01-03 前交给 CMA</strong>。同页 §19 只说 CMA「expects to issue a subsequent notice」要求谷歌发布摘要或非保密版本——<strong>报告本身不自动公开</strong>。</li>
+<li><strong>美国：起诉之后已被驳回、又已上诉。</strong> 一家美国媒体集团（Penske Media）和一家教育科技公司（Chegg）的反垄断诉讼，被哥伦比亚特区联邦地区法院 Amit Mehta 法官驳回（案号 1:25-cv-03192，备忘意见 ECF 32，<strong>落款 2026-09-30</strong>，媒体 10-01 报道）：两项驳回动议都获准，联邦请求全部驳回，加州法下的不当得利请求不行使补充管辖权、未审实体。媒体转述的理由是原告与谷歌之间没有正式协议，「an expectation is not an agreement」；原告其后在 2026 年 10 月提出上诉（上诉案号 26-7219）。初稿只写到「已起诉」，停在了一年前。</li>
+<li><strong>一家上市出版商把会话下降归给 AI 概览。</strong> People Inc. 2026-08-03 提交的 8-K（二季度）写的是「22% decline in Core Sessions, due primarily to the impact of the growing prominence of Google AI Overviews」；附件 99.1 的运营指标表：Core Sessions <strong>1,707 对 2,202</strong>（百万次），按会话计的数字收入 <strong>164.6 对 165.6</strong>（百万美元，约 <strong>−1%</strong>）。这是一家公司对自己的归因，不是外部测量，但它说明「流量到收入」<strong>有人公开把两项并列拆过</strong>。</li>
+<li>谷歌 <strong>2026-05-06</strong> 给 AI 概览加了「延伸阅读」区块和<strong>订阅标记</strong>，并称早期测试显示用户点击意愿「显著更高」（没给数字）。复核打开了谷歌原帖，发布时间为 2026-05-06（UTC 13:00），一家媒体写的「周二」不对。</li>
+</ul>
+<p><strong>产品侧出现这种改动，本身是一个可观察的信号</strong>：发布方认为链接点出去这件事需要被专门修补。</p>
+<p class="src">来源：<a href="https://epceurope.eu/post/european-publishers-council-files-formal-antitrust-complaint-against-google-over-ai-overviews-and-ai" target="_blank" rel="noopener">欧洲出版商理事会投诉，2026-02-10</a><sup class="led"><a href="#s-497e307f" title="看这条来源在台账里的原文引句">台账</a></sup> · <a href="https://assets.publishing.service.gov.uk/media/6a1f0098b95db968c8f3bdb9/Publisher_CR_final_decision.pdf" target="_blank" rel="noopener">英国最终决定，2026-06-03</a><sup class="led"><a href="#s-0cb151dd" title="看这条来源在台账里的原文引句">台账</a></sup> · <a href="https://ec.europa.eu/commission/presscorner/detail/en/ip_25_2964" target="_blank" rel="noopener">欧盟委员会新闻稿 IP/25/2964</a><sup class="led"><a href="#s-a373e82a" title="看这条来源在台账里的原文引句">台账</a></sup> · <a href="https://storage.courtlistener.com/recap/gov.uscourts.dcd.284823/gov.uscourts.dcd.284823.32.0.pdf" target="_blank" rel="noopener">驳回裁定 ECF 32，2026-09-30</a><sup class="led"><a href="#s-448dc85f" title="看这条来源在台账里的原文引句">台账</a></sup> · <a href="https://www.digitalmusicnews.com/2026/11/04/penske-media-google-lawsuit-appeal/" target="_blank" rel="noopener">上诉报道，2026-11-04</a><sup class="led"><a href="#s-c264cf13" title="看这条来源在台账里的原文引句">台账</a></sup> · <a href="https://www.stocktitan.net/sec-filings/PPLI/8-k-people-inc-reports-material-event-96d6c221b9cb.html" target="_blank" rel="noopener">People Inc. 8-K</a><sup class="led"><a href="#s-88a320dc" title="看这条来源在台账里的原文引句">台账</a></sup> · <a href="https://www.niemanlab.org/2026/05/google-highlights-links-from-subscribed-publications-in-new-ai-overviews-update/" target="_blank" rel="noopener">产品改动，2026-05-06</a><sup class="led"><a href="#s-c2ea3244" title="看这条来源在台账里的原文引句">台账</a></sup></p></li>
+<li class="up"><p><span class="mv">定信号日</span><span class="st">未定。</span>初稿把信号日定在 2025-08-14，理由是「19 家出版商用自己的后台数据」是面板估计之后的第二套方法。这个论证合不上，撤回：</p>
+<ul>
+<li>那份材料只说成员交了自己的数据，<strong>取数方法（是不是服务器端、口径是否统一）本轮没有核到</strong>，不能当作已证实的另一套测量。</li>
+<li>面板那一份（−26%）复核打开了公开页、数字对得上，但它是<strong>起点</strong>，两者之间缺一个能对齐期间与口径的比较。</li>
+<li>后面的 33%、38%、40.2% 来自同一家分析公司，算一个来源的持续更新。</li>
+</ul>
+<p>所以「第二个独立方用自己的方法测同一变化」这一条本轮没有闭合，信号日记<strong>未定</strong>。下降本身由多套数据共同支撑，记确认不受影响。</p></li>
+<li class="fix"><p><span class="mv">找共识</span><span class="st">这条腿不成立：没有证成具名、有代表性的误判。</span>最像共识差距的说法是「市场以为谷歌在否认，其实谷歌只是换了分母」。但谷歌自己用了 aggregate 这个词并说有些站多有些少，报告方自己写了不清楚多少来自 AI 概览，7.3% 也印在同一份报告的图里。</p>
+<p>共识腿要成立，需要指名一个有代表性的群体、一句被误读的话。本轮没有取任何传播样本，所以判<strong>不成立</strong>：已确认存在口径差异，尚未证实有人因此误判。初稿里几句没有样本的传播判断（「几乎没人提」「转述通常只搬数据」）已删。</p></li>
+<li class=""><p><span class="mv">定稿前再查</span><span class="st">把要写的升级条件先当成已经发生搜一遍。</span>我原本想写的升级条件是「发布方出产品改动来补救链接点出」，搜了一遍发现<strong>已经发生</strong>（2026-05-06 的延伸阅读与订阅标记），所以它进基线。另一条「监管机构正式立案」同样已经发生（2025-12-09）。但这一步我只搜了一半：「谷歌会不会给按站细分」（2026-12-01 已发生）、「诉讼有没有结果」（2026-10-01 驳回、随后上诉）都没搜，复核指出后补上。</p></li>
+</ol></div><div><h2 id="principle">原理</h2><h3>四个池子，没有一个能换算成另一个</h3>
+<div class="fig"><div class="gate"><div class="open"><b>全部网站的自然点击量</b>谷歌口径，只有一句「大体稳定」，无数字、无细分。</div><div class=""><b>新闻站的搜索流量</b>分析公司按装了统计代码的站测，有数字有期间。</div><div class=""><b>出版商的引荐流量</b>在一个网络的合计里，搜索占 7.3%、Discover 占 13.0%；直接访问不在这个分母里，各家结构不同。</div><div class=""><b>出版商的收入</b>有公司自己把会话与收入并列拆过（如一家上市出版商：会话 −22%、按会话计收入 −1%），但没有全行业口径。</div></div><p class="cap">第一格与第二格的分母不同，所以可以相容；第二格到第三格要看每家自己的渠道结构，7.3% 只是一个网络的合计；第三格到第四格只有个别公司自己拆过，没有全行业口径——「不定级」落在这里。</p></div>
+<h3>归因要按两个轴分：怎么识别 × 覆盖多大</h3>
+<div class="fig"><div class="lane"><span class="tag">单站 × 描述</span><span class="box ">每个站看到自己的 AI 点击</span><span class="linkstep"><span class="arr">→</span><span class="box t">站长后台已提供</span></span><span class="linkstep"><span class="arr">→</span><span class="box t">只从 2026-05-18 起，无排名与查询明细</span></span></div><div class="lane"><span class="tag">样本 × 观察识别</span><span class="box ">有 AI 概览的查询 vs 没有的</span><span class="linkstep"><span class="arr">→</span><span class="box t">第三方已做</span></span><span class="linkstep"><span class="arr">→</span><span class="box t">是相关，依赖预测模型</span></span></div><div class="lane"><span class="tag">样本 × 实验识别</span><span class="box ">把用户随机分组隐藏 AI 概览</span><span class="linkstep"><span class="arr">→</span><span class="box t">两项已做</span></span><span class="linkstep"><span class="arr">→</span><span class="box t">测的是用户点击；新闻站效果不稳健</span></span></div><div class="lane"><span class="tag">全行业 × 因果</span><span class="box ">把那一年的 −33% 拆到各因素</span><span class="linkstep"><span class="arr">→</span><span class="box t">需要与窗口对齐的多站数据</span></span><span class="linkstep"><span class="arr">→</span><span class="box t">本轮无人做过</span></span></div><p class="cap">初稿把归因合成一层，说「只有发布方能做、发布方不公布」；上一稿又把识别方法和覆盖范围压成一条线，漏了实验。现在按两个轴记：前三格已有材料，空白只剩最后一格，而它是可以做、还没人做，不是做不了。</p></div></div></div></section><section class="band sec" id="check"><div class="wrap"><h2>数字核对表</h2><p class="twhint">左右滑动看完整表格</p><div class="tw" tabindex="0" role="region" aria-label="表格 1，可横向滚动"><table>
+<thead>
+<tr>
+<th>数字</th>
+<th>数值类型</th>
+<th>谁说的</th>
+<th>原文怎么写</th>
+<th>快照日</th>
+<th>条件</th>
+<th>我们怎么用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>「大体稳定」</td>
+<td>定性陈述</td>
+<td>谷歌搜索负责人署名博客</td>
+<td>「Overall, total organic click volume from Google Search to websites has been relatively stable year-over-year.」</td>
+<td>2025-08-06</td>
+<td>分母是<strong>全部网站</strong>；单位是自然点击量；<strong>没有可验算的总量和细分</strong></td>
+<td>采用为谷歌一侧的口径，<strong>不可用于反驳新闻站的数据</strong></td>
+</tr>
+<tr>
+<td>「点击质量上升」</td>
+<td>定性陈述</td>
+<td>同上</td>
+<td>定义为用户没有很快退回搜索</td>
+<td>同上</td>
+<td>这是谷歌自定义的指标</td>
+<td>记录；不与任何流量数字并列</td>
+</tr>
+<tr>
+<td>−33% / −38%</td>
+<td>流量变化</td>
+<td>年度趋势报告引分析公司数据</td>
+<td>2024-11 到 2025-11，全球 / 美国</td>
+<td>2026-01</td>
+<td>2,576 个站，其中美国 797 个；<strong>报告自己说不清楚多少来自 AI 概览</strong></td>
+<td>采用为主数据，<strong>必须连那句限定一起写</strong></td>
+</tr>
+<tr>
+<td>−40.2%</td>
+<td>流量变化</td>
+<td>同一家分析公司的年度报告</td>
+<td>2025-07 到 2026-07，其客户站的谷歌搜索流量</td>
+<td>2026-10</td>
+<td>与上一行同源，窗口不同</td>
+<td>采用；<strong>不与上一行相加或比较斜率</strong></td>
+</tr>
+<tr>
+<td>9% → 5%</td>
+<td>占比</td>
+<td>同上</td>
+<td>谷歌在其客户站浏览量里的占比，2024-07 到 2026-07</td>
+<td>同上</td>
+<td>分母是浏览量</td>
+<td>采用</td>
+</tr>
+<tr>
+<td>−26%</td>
+<td>流量变化</td>
+<td>第三方面板</td>
+<td>2024 年中高点到 2025-05，新闻站自然访问量</td>
+<td>2025-06</td>
+<td><strong>本轮未开原件，只读到转述</strong></td>
+<td>采用为起点，不作为测量</td>
+</tr>
+<tr>
+<td>−10% / −7% / −14%</td>
+<td>自报流量变化</td>
+<td>19 家出版商的成员数据</td>
+<td>中位数；新闻品牌 / 非新闻品牌</td>
+<td>2025-08-14</td>
+<td>2025 年 5–6 月八周，同比；降幅「大多落在 −1% 到 −25% 区间」</td>
+<td>采用为出版商自报口径；<strong>取数方法未核，不作信号日依据</strong>；新闻品牌降得更少这一点必须写</td>
+</tr>
+<tr>
+<td>「最高 25%」</td>
+<td>转述</td>
+<td>标题类说法（样本：Digiday「linked to 25% drop」）</td>
+<td>原文「most in the -1% to -25% range」</td>
+<td>—</td>
+<td>25% 是该区间最深一端，方向没反；但「most」只约束多数、不约束最大值</td>
+<td>不记为「写反」；也不当作原文的等价说法</td>
+</tr>
+<tr>
+<td>7.3% / 13.0%</td>
+<td>占比</td>
+<td>年度趋势报告的图</td>
+<td>图例「Share of total referral traffic」，Chartbeat 网络</td>
+<td>2026-01</td>
+<td>分母是引荐流量不是总流量；图上未标期间；网络合计</td>
+<td>采用；<strong>不当作任意网站的换算系数</strong></td>
+</tr>
+<tr>
+<td>8% vs 15%</td>
+<td>点击率</td>
+<td>Pew 浏览行为研究</td>
+<td>页面有 AI 概览时点击传统结果的比例</td>
+<td>2025-07-22</td>
+<td><strong>本轮我未自读正文</strong>；测的是页面内点击率，不是站点流量</td>
+<td>采用为量级参照，标明未开原件</td>
+</tr>
+<tr>
+<td>58%</td>
+<td>相关性（带对照）</td>
+<td>一家 SEO 工具公司，2026-02-04</td>
+<td>「correlates with a 58% lower average clickthrough rate」；首位点击率 0.073→0.016，对照组 0.076→0.039</td>
+<td>2023-12 对 2025-12</td>
+<td>30 万关键词，汇总站长后台数据，桌面端；差距依赖其预测模型</td>
+<td>采用为「带对照的观察研究」，<strong>不作因果</strong></td>
+</tr>
+<tr>
+<td>引荐来源区分</td>
+<td>监管义务</td>
+<td>英国竞争与市场管理局最终决定 §3.38–3.39</td>
+<td>谷歌须提供引荐信息，区分来自 AI 功能还是普通搜索</td>
+<td>2026-06-03</td>
+<td>只适用英国；主体义务 2026-12-03 起适用（按「六个月后」推算）；首期合规报告 2027-01-03 前交 CMA，公开与否待 CMA 另发通知</td>
+<td>采用为「按站细分已成监管义务」</td>
+</tr>
+<tr>
+<td>约 −38%</td>
+<td>外部自然点击（随机实验）</td>
+<td>Agarwal 与 Sen 工作论文（SSRN，2026-04-03）</td>
+<td>出现 AI 概览的查询上，隐藏后每次搜索外部点击约 0.38 → 0.61</td>
+<td>2026 年 1–2 月</td>
+<td>1,065 名台式机 Chrome 用户；<strong>原文未开，读的是两家行业媒体转述，两家给的数略有出入（0.37/0.62 与 0.38/0.61）</strong></td>
+<td>采用为「样本层实验识别」之一</td>
+</tr>
+<tr>
+<td>−18.8 / +2.7 个百分点</td>
+<td>外部点击率（随机实验）</td>
+<td>arXiv 2608.18352v1（2026-08-18）</td>
+<td>AI 模式 −18.8（区间 −22.2 到 −15.3）；部分隐藏 AI 概览的意向处理效应 +2.7（p = 0.124）</td>
+<td>2026-03 招募，基线 3 天、处理 7 天</td>
+<td>隐藏只成功 51.1%；依从调整估计不在预注册里；新闻站效果换分类后约为零</td>
+<td>采用为「样本层实验识别」之二；新闻站那一项只作线索</td>
+</tr>
+<tr>
+<td>点击与平均点击率</td>
+<td>按站描述</td>
+<td>谷歌站长后台，2026-12-01（接口 2026-12-09，回溯到 05-18）</td>
+<td>「Starting today, we are adding clicks and average CTR to both reports.」</td>
+<td>2026-12-01</td>
+<td>每站自看；谷歌不发汇总</td>
+<td>采用为「单站描述已存在」；接口历史只到 2026-05-18、不含平均排名与查询明细，<strong>与 2024-11 至 2025-11 窗口不重叠</strong></td>
+</tr>
+<tr>
+<td>−22% / −1%</td>
+<td>公司自报</td>
+<td>People Inc. 8-K（2026-08-03）附件 99.1</td>
+<td>「22% decline in Core Sessions, due primarily to the impact of the growing prominence of Google AI Overviews」；Core Sessions 1,707 对 2,202（百万）；按会话计数字收入 164.6 对 165.6（百万美元）</td>
+<td>2026 二季度</td>
+<td>公司自己的归因</td>
+<td>采用为「有公司把流量与收入并列拆过」</td>
+</tr>
+<tr>
+<td>−43%</td>
+<td>预期</td>
+<td>数字媒体负责人调查的 Q5</td>
+<td>「What is your expectation in terms of how traffic from search engines might have changed in three years time?」平均分</td>
+<td>2026-01</td>
+<td><strong>这一题 N = 268</strong>（整份调查 280 人）；滑块 +100% 到 −100%；预期不是测量</td>
+<td>采用，标明是预期与单题样本</td>
+</tr>
+<tr>
+<td>AT.40983 / IP/25/2964</td>
+<td>法律事实</td>
+<td>欧盟委员会</td>
+<td>就谷歌把网络内容用于 AI 立案</td>
+<td>2025-12-09</td>
+<td><strong>官方页面本轮只取到元描述</strong>，正文未取到</td>
+<td>采用为「已立案」这一事实，措辞按能取到的部分</td>
+</tr>
+</tbody>
+</table></div><h2>独立来源</h2><p class="twhint">左右滑动看完整表格</p><div class="tw" tabindex="0" role="region" aria-label="表格 1，可横向滚动"><table>
+<thead>
+<tr>
+<th>来源</th>
+<th>方法</th>
+<th>利益关系</th>
+<th>日期</th>
+<th>证明了什么</th>
+<th>分量</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://blog.google/products-and-platforms/products/search/ai-search-driving-more-queries-higher-quality-clicks/" target="_blank" rel="noopener">谷歌搜索博客</a><sup class="led"><a href="#s-c234a956" title="看这条来源在台账里的原文引句">台账</a></sup></td>
+<td>定性陈述</td>
+<td>当事方，方向明确有利</td>
+<td>2025-08-06</td>
+<td>谷歌一侧的口径与它自己点出的分母差异</td>
+<td>中（无数字、不可验算，但口径表述本身是硬事实）</td>
+</tr>
+<tr>
+<td><a href="https://digitalcontentnext.org/?p=45831" target="_blank" rel="noopener">19 家出版商的成员数据</a><sup class="led"><a href="#s-478d4d37" title="看这条来源在台账里的原文引句">台账</a></sup></td>
+<td>成员自报的后台引荐数据</td>
+<td>行业协会，方向明确有利</td>
+<td>2025-08-14</td>
+<td>成员自报的中位数降幅，以及新闻 vs 非新闻的反向差</td>
+<td>中（<strong>取数方法与口径统一性未核</strong>，样本由成员自选）</td>
+</tr>
+<tr>
+<td><a href="https://reutersinstitute.politics.ox.ac.uk/sites/default/files/2026-01/Newman%20-%20Trends%20and%20Predictions%202026%20FINAL.pdf" target="_blank" rel="noopener">年度趋势报告</a><sup class="led"><a href="#s-417f37e2" title="看这条来源在台账里的原文引句">台账</a></sup></td>
+<td>引分析公司的站点统计 + 280 人调查</td>
+<td>大学研究机构；报告注明获 Google News Initiative 资助（当事方出资）</td>
+<td>2026-01</td>
+<td>主数据，以及「不清楚多少来自 AI 概览」这句限定</td>
+<td>高</td>
+</tr>
+<tr>
+<td>同一家分析公司的 2026 年报告（经上行与聚合页）</td>
+<td>其客户站的统计代码</td>
+<td>卖分析服务</td>
+<td>2026-10</td>
+<td>更长窗口的降幅与占比</td>
+<td>中（<strong>与上一行同源，不计两次</strong>；本轮未开原件）</td>
+</tr>
+<tr>
+<td>第三方面板（经转述）</td>
+<td>面板估计</td>
+<td>卖数据</td>
+<td>2025-06</td>
+<td>最早的量级</td>
+<td>低（复核开过公开页核到 26%，但<strong>首发日与方法没核全</strong>，我未自开）</td>
+</tr>
+<tr>
+<td><a href="https://www.searchenginejournal.com/ai-overviews-cut-organic-clicks-38-field-study-finds/573145/" target="_blank" rel="noopener">Agarwal 与 Sen 随机实验（转述）</a><sup class="led"><a href="#s-1e4ff37d" title="看这条来源在台账里的原文引句">台账</a></sup></td>
+<td>预注册随机实验，浏览器插件</td>
+<td>学者，无当事方</td>
+<td>2026-04-03</td>
+<td>隐藏 AI 概览让外部点击明显回升</td>
+<td>中（原文未开）</td>
+</tr>
+<tr>
+<td><a href="https://alphaxiv.org/abs/2608.18352v1" target="_blank" rel="noopener">arXiv 2608.18352v1</a><sup class="led"><a href="#s-d378ad01" title="看这条来源在台账里的原文引句">台账</a></sup></td>
+<td>预注册随机实验，浏览器插件</td>
+<td>学者，无当事方</td>
+<td>2026-08-18</td>
+<td>AI 模式大幅减少外部点击；隐藏 AI 概览的效应方向一致但依从不足</td>
+<td>中（复核开过原文；我读的是摘要与转述）</td>
+</tr>
+<tr>
+<td><a href="https://ec.europa.eu/commission/presscorner/detail/en/ip_25_2964" target="_blank" rel="noopener">欧盟委员会</a><sup class="led"><a href="#s-a373e82a" title="看这条来源在台账里的原文引句">台账</a></sup></td>
+<td>立案</td>
+<td>监管机构</td>
+<td>2025-12-09</td>
+<td>已立案这一法律事实</td>
+<td>高（但正文本轮未取到）</td>
+</tr>
+<tr>
+<td><a href="https://www.niemanlab.org/2026/05/google-highlights-links-from-subscribed-publications-in-new-ai-overviews-update/" target="_blank" rel="noopener">产品改动报道</a><sup class="led"><a href="#s-c2ea3244" title="看这条来源在台账里的原文引句">台账</a></sup></td>
+<td>转述</td>
+<td>媒体</td>
+<td>2026-05-06</td>
+<td>产品改动</td>
+<td>中</td>
+</tr>
+<tr>
+<td><a href="https://ahrefs.com/blog/ai-overviews-reduce-clicks-update" target="_blank" rel="noopener">第三方观察研究</a><sup class="led"><a href="#s-6d0cf17b" title="看这条来源在台账里的原文引句">台账</a></sup></td>
+<td>汇总站长后台数据 + 对照组</td>
+<td>卖 SEO 工具</td>
+<td>2026-02-04</td>
+<td>有 AI 概览时首位点击率显著更低（相关）</td>
+<td>中</td>
+</tr>
+<tr>
+<td><a href="https://www.stocktitan.net/sec-filings/PPLI/8-k-people-inc-reports-material-event-96d6c221b9cb.html" target="_blank" rel="noopener">People Inc. 8-K</a><sup class="led"><a href="#s-88a320dc" title="看这条来源在台账里的原文引句">台账</a></sup></td>
+<td>公司自报</td>
+<td>当事出版商</td>
+<td>2026-08-03</td>
+<td>一家公司把会话下降归给 AI 概览，并给出收入</td>
+<td>中（自述）</td>
+</tr>
+<tr>
+<td><a href="https://storage.courtlistener.com/recap/gov.uscourts.dcd.284823/gov.uscourts.dcd.284823.32.0.pdf" target="_blank" rel="noopener">驳回裁定 ECF 32</a><sup class="led"><a href="#s-448dc85f" title="看这条来源在台账里的原文引句">台账</a></sup></td>
+<td>法院裁定</td>
+<td>法院</td>
+<td>2026-09-30</td>
+<td>美国诉讼已被驳回（上诉另见报道）</td>
+<td>高</td>
+</tr>
+<tr>
+<td><a href="https://assets.publishing.service.gov.uk/media/6a1f0098b95db968c8f3bdb9/Publisher_CR_final_decision.pdf" target="_blank" rel="noopener">英国最终决定</a><sup class="led"><a href="#s-0cb151dd" title="看这条来源在台账里的原文引句">台账</a></sup></td>
+<td>监管决定</td>
+<td>监管机构</td>
+<td>2026-06-03</td>
+<td>区分 AI 引荐成为义务</td>
+<td>高</td>
+</tr>
+<tr>
+<td><a href="https://epceurope.eu/post/european-publishers-council-files-formal-antitrust-complaint-against-google-over-ai-overviews-and-ai" target="_blank" rel="noopener">欧洲出版商理事会投诉</a><sup class="led"><a href="#s-497e307f" title="看这条来源在台账里的原文引句">台账</a></sup></td>
+<td>投诉</td>
+<td>当事方行业组织</td>
+<td>2026-02-10</td>
+<td>已正式投诉</td>
+<td>中</td>
+</tr>
+</tbody>
+</table></div>
+<p>归并说明：<strong>33%、38%、40.2%、9%→5% 四个数全部来自同一家分析公司</strong>，只是窗口不同，算一个来源的持续更新；把它们排成一条「越来越糟」的曲线是不成立的，因为统计总体会随客户名单变动。出版商那份自报数据和这家分析公司是两套取数方式（成员自报的后台数据 vs 统计代码；前者的取数方法未核），算两个来源。谷歌是当事方。真正独立的测量主体本轮有六个（分析公司、出版商协会、面板、SEO 工具公司、两组做随机实验的学者），做到带对照观察的一个、做到随机实验的两个，<strong>没有一个做了全行业因果归因</strong>。</p></div></section><section class="band sec" id="read"><div class="wrap cols2"><div><h2>为什么大家可能没注意到</h2><ul>
+<li>「三成」和「稳定」看上去直接打架，要对过分母才知道可以相容。</li>
+<li>7.3% 印在图例里，而且分母是引荐流量，很容易被读成总流量权重。</li>
+<li>「不清楚多少来自 AI 概览」这句限定写在数据旁边。</li>
+<li>以上只是阅读上的可能，本轮没有取传播样本，不说「大家」实际怎么读。</li>
+</ul><h2>可学的规律</h2><ul>
+<li><strong>两句看似打架的话，先各自找分母。</strong> 本题里一句的分母是全部网站、单位是点击量，另一句的分母是新闻站、单位是流量；它们可以同时为真。</li>
+<li><strong>「两句可以相容」和「两句都已核实」是两回事。</strong> 当事方那句「大体稳定」不可验算，只能记为未证实。</li>
+<li><strong>「归因」至少分三层：按站描述、带对照的观察、全行业因果。</strong> 一层没人做，不等于三层都做不了。</li>
+<li><strong>判断「转述把区间写歪了」之前，先确认区间方向，再拿出标题样本。</strong> 「大多落在 −1% 到 −25%」写成「最高 25%」只是丢了「大多」。</li>
+<li><strong>同一家公司在不同窗口上的几个数，不能排成一条加速曲线</strong>：统计总体本身会变。</li>
+<li><strong>「大多落在 A 到 B」只约束多数，不约束最大值。</strong> 撤回「写反了」不等于承认「最高 B」和原文等价。</li>
+<li><strong>归因要两个轴一起记：怎么识别（描述／观察／实验）× 覆盖多大（单站／样本／全行业）。</strong> 写「没人做因果」之前先搜随机实验；新开放的数据先看它从哪天开始、和被归因的窗口有没有重叠。</li>
+<li><strong>证伪条件要锁住期间。</strong> 「下降」说的是哪一年，以后的持平就证伪不了它；算术上的可能性不能写成证伪条件。</li>
+<li><strong>一条渠道的降幅不等于总量的降幅，而占比要看清分母</strong>：7.3% 是引荐流量里的占比、一个网络的合计，不是任何一家的换算系数。</li>
+</ul><h2>对 Skills 的启示</h2><ul>
+<li><code>consensus-gap</code> 可补：<strong>两方说法相反时，先各自找分母和单位；如果双方各自都写明了自己的范围，这条腿就不成立</strong>，哪怕外界读起来像在打架（12-19 ai-overviews-publisher-traffic：谷歌自己用了 aggregate，研究方自己写了「不清楚多少来自 AI 概览」）。</li>
+<li><code>independent-count</code> 可补：<strong>同一家分析公司在不同窗口上的多个数字算一个来源</strong>；把它们排成时间序列前要先问统计总体变没变。</li>
+<li><code>write-report</code> 可补：<strong>写「某渠道流量下降 X%」必须同时给出该渠道在总量里的占比</strong>，否则读者会把渠道降幅当成总量降幅。</li>
+<li><code>scout</code> 可补：<strong>查流量类争议时，去找当事方的产品改动</strong>——它改了哪里，就等于承认哪里有问题（本题：延伸阅读区块与订阅标记）。</li>
+<li><code>trace-back</code>：看到「最高 X%」先去原文找那个区间，并确认降幅的方向；没有标题样本就不下「转述偏差」。</li>
+<li><code>scout</code>：写「只有某方能做」之前，先查那一方最近有没有开放新数据（本题：站长后台 2026-12-01），再查第三方有没有用对照组做过。</li>
+<li><code>write-report</code>：法律层要追到截至日的最新程序节点（起诉→驳回→上诉）；调查数字要用单题样本量。</li>
+<li><code>write-report</code>（第二轮）：监管决定要接到<strong>履约节点</strong>（生效日、首期报告日、是否公开），推算出的日期要标明是推算；正文撤回一个判断后，<strong>数字表、来源表、可能看错、证伪条件里的旧口径要逐处同步</strong>。</li>
+<li><code>scout</code>（第二轮）：查「有没有人做过因果」时，把 RCT／field experiment／randomly assigned 和 SSRN、arXiv 各搜一遍。</li>
+</ul></div><div><h2>影响</h2><ul>
+<li>看到「AI 让某类网站流量下降 X%」，先问四件事：<strong>谁的站、哪个窗口、什么单位、分母里有没有别的渠道</strong>。本题里这四件各有两到三个版本。</li>
+<li>要判断某家出版商的处境，<strong>搜索流量的降幅不能直接当成总流量的降幅</strong>，要先看它自己的渠道结构；7.3% 只是一个网络的引荐合计。</li>
+<li>全行业归因有了部分材料：每个站能在后台看到 AI 点击，第三方做过对照观察，学者做过用户随机实验。但后台数据只从 2026-05-18 开始、没有排名与查询明细，回答不了 2024-11 到 2025-11 那一年；要填空白层，需要与窗口对齐的多站数据加上可信的对照。欧盟案件与英国合规报告（若 CMA 要求公开）是两条可能调出谷歌一侧数据的路。</li>
+<li>投资层不定级：只取到一家上市出版商的自报（会话 −22%、按会话计收入约 −1%），一家不代表行业；谷歌一侧的收入拆分没有取。</li>
+</ul><h2>可能看错的地方</h2><ul>
+<li>面板那份（−26%）由复核打开公开页确认，我自己没开；它只当起点。</li>
+<li>美国诉讼的驳回裁定（ECF 32）我打开了，落款 2026-09-30；上诉只读到报道和上诉案卷页。</li>
+<li>People Inc. 的会话与收入数读的是 8-K 及附件的转录页，不是 EDGAR 原件；归因是公司自述。</li>
+<li>欧盟委员会的新闻稿正文在本环境里取不到（只拿到元描述），案件号 AT.40983 与新闻稿编号 IP/25/2964 是从检索结果里取得的。措辞我按能取到的部分写，没有逐字引用正文。</li>
+<li>那家分析公司的 2026 年报告：−40.2% 由复核在原件第 4 页核到；9%→5% 我只读到转述。</li>
+<li>「谷歌搜索占引荐流量 7.3%」这张图上没有标注期间，我按报告的整体口径理解为 2025 年前后，但没有核到。</li>
+<li>8% vs 15% 原始发布方是 Pew（2025-07-22），我已改链到原页，但本轮没有自己读正文。</li>
+<li>信号日记未定。上一稿写「只补出版商那份的取数方法就能恢复 2025-08-14」，说过了：面板那一端（Similarweb）的首发日和方法也没核全，两者的期间与口径也还没对齐。三样都核清，才谈得上恢复。</li>
+<li>两项随机实验：第一项我只读到行业媒体转述（两家给的点击数略有出入）；第二项复核开过原文，我只开到摘要页，依从、流失、H5 的数取自复核与一家行业媒体的转述。</li>
+<li>英国 2026-12-03 是按「通知日六个月后」推算的日期，CMA 说明页给了同一天；首期报告 2027-01-03 是通知时间表上的原日期。</li>
+<li>年度趋势报告注明由 Google News Initiative 资助（复核指出），而谷歌是本题当事方；报告里的数据来自分析公司，资助不改变数字，但独立性要打折写明。</li>
+</ul><h2>接下来看什么</h2><ul>
+<li><strong>基线（已经发生）</strong>：站长后台的 AI 点击与点击率（2026-12-01）；第三方带对照的观察研究（2026-02-04）；美国诉讼驳回（2026-09-30）与上诉；一家上市出版商的自报归因（2026-08-03）。</li>
+<li><strong>基线补充</strong>：欧洲出版商理事会投诉（2026-02-10）；英国最终决定（2026-06-03）；接口开放（2026-12-09，历史回溯到 05-18）。</li>
+<li><strong>复查日 2027-01-03（到期）</strong>：英国首期合规报告交给 CMA 的截止日。只看 CMA 有没有发通知要求公开摘要或非保密版本；报告本身不自动公开，到期没看到公开版不等于没交。页面级控制的生效日按「九个月后」推算是 2027-03-03。</li>
+<li><strong>复查日 2027-01-31</strong>：下一份年度趋势报告，看它有没有用站长后台和接口的新数据做多站汇总或对照。到期没有：全行业归因层维持空白，写明「到期未发生」。</li>
+<li><strong>复查日 2027-06-30</strong>：美国上诉（26-7219）有没有裁决。只记程序结果，不用它证伪流量层。</li>
+<li><strong>复查日 2027-06-30（到期）</strong>：欧盟那个案子有没有产生公开文件（异议声明、承诺方案、市场测试）。它和英国的合规报告是两条可能把谷歌一侧的细分数据调出来的渠道。</li>
+<li>
+<p><strong>复查日 2027-06-30（到期）</strong>：「延伸阅读」与订阅标记上线一年后，有没有第三方测到点击回流。发布方自称早期测试点击意愿「显著更高」，但没给数字。</p>
+</li>
+<li>
+<p><strong>证伪条件（三条，各自锁定对象）</strong>：</p>
+</li>
+<li>(a) 「新闻站来自谷歌的自然搜索流量在 <strong>2024-11 到 2025-11</strong> 这一年大幅下降」：要证伪它，需要一份覆盖面可比、<strong>同样覆盖这一年</strong>的测量给出持平或上升，或者发布方自己修订这一年的数（趋势报告那张表头写的就是「Change year-on-year (Nov 2024–Nov 2025)」，复核核到，我未自开）。<strong>之后的年份持平或回升不证伪这一年</strong>；单个站的反例、统计总体变动造成的差异也不算。</li>
+<li>(b) 「谷歌那句未证实」：谷歌公布可验算的全网点击量序列（总量与按类别细分），这一层才能改成确认或不成立。</li>
+<li>(c) 「全行业因果归因是空白」：有人用与窗口对齐的多站数据加对照，把下降拆到 AI 概览与其他因素上并公开方法，这一层才能离开空白。</li>
+<li>上一稿的「两边可以相容」那条删去：总体平稳与子集下降可以并存是算术上的可能性，不是一个能被数据推翻的经验命题。</li>
+</ul></div></div></section><section class="band sec" id="ledger"><div class="wrap"><h2>来源台账</h2><p class="small">正文里每个原文链接后面的「台账」二字，跳到下表对应那一行，那里有逐字引句、打开日期和这条来源用来证明什么。</p><h3>用到的链接（ai-overviews-publisher-traffic）</h3>
+<h3>本轮打开过</h3>
+<ul>
+<li id="s-c234a956">2025-08-06 · <a href="https://blog.google/products-and-platforms/products/search/ai-search-driving-more-queries-higher-quality-clicks/" target="_blank" rel="noopener">https://blog.google/products-and-platforms/products/search/ai-search-driving-more-queries-higher-quality-clicks/</a> · 当事方一侧的口径 · 作者 Liz Reid（搜索业务副总裁）· 原文关键一句逐字：「Overall, total organic click volume from Google Search to websites has been relatively stable year-over-year.」；另称第三方报告「inaccurately suggest dramatic declines in aggregate traffic」，原因归为方法有问题、个别案例或早于 AI 功能的流量变化，<strong>未点名任何一份报告、未给任何数字</strong>；「优质点击」的定义是用户点进去后没有很快退回搜索；承认有些站流量变少有些变多，但不作细分。</li>
+<li id="s-478d4d37">2025-08-14（2025-09-04 修订） · <a href="https://digitalcontentnext.org/?p=45831" target="_blank" rel="noopener">https://digitalcontentnext.org/?p=45831</a> · 信号日依据 · 作者 Jason Kint（Digital Content Next 首席执行官）· 19 家成员公司、2025 年 5–6 月八周、同比：谷歌搜索引荐<strong>中位数 −10%</strong>，非新闻品牌 −14%、新闻品牌 −7%；下降的公司是上升的两倍；降幅「most in the -1% to -25% range」——<strong>原文没有「最高 25%」这个说法</strong>；单周最差新闻品牌 −16%（5 月 25 日那周）、非新闻 −17%（6 月 22 日那周）；另引浏览行为研究称 AI 概览出现时用户更不易点击链接；成员数字收入 78% 来自广告；谷歌占移动搜索九成五以上。</li>
+<li id="s-417f37e2">2026-01 · <a href="https://reutersinstitute.politics.ox.ac.uk/sites/default/files/2026-01/Newman%20-%20Trends%20and%20Predictions%202026%20FINAL.pdf" target="_blank" rel="noopener">https://reutersinstitute.politics.ox.ac.uk/sites/default/files/2026-01/Newman%20-%20Trends%20and%20Predictions%202026%20FINAL.pdf</a> · 本报告主数据 · 作者 Nic Newman，路透研究所 · 新闻站来自谷歌的自然搜索流量 <strong>2024-11 到 2025-11 全球 −33%、美国 −38%</strong>，正文写「over 2,500 sites」，图注为 <strong>2,576 个站（其中美国 797 个）</strong>；同页写明<strong>不清楚这个下降里有多少应归因于 AI 概览</strong>；另一张图给谷歌搜索占出版商引荐流量 <strong>7.3%</strong>、Google Discover <strong>13.0%</strong>（图上未标期间）；谷歌的搜索引荐量约为 ChatGPT 的 500 倍；调查样本 280 位数字媒体负责人、51 个国家（含 64 位总编辑、64 位 CEO 或董事总经理、51 位数字／创新负责人），对未来三年搜索流量的平均预期为 <strong>−43%</strong>。<strong>本轮读到前十万字符。</strong></li>
+<li id="s-2b224f34">2026-05-06 · <a href="https://thenextweb.com/news/google-ai-overviews-publisher-links-search-traffic" target="_blank" rel="noopener">https://thenextweb.com/news/google-ai-overviews-publisher-links-search-traffic</a> · 产品改动与法律动作的综述 · 关键内容：2026-05-05 谷歌给 AI 概览与 AI 模式上线五项更新，其中「延伸阅读」区块在回答末尾附相关文章／案例／报告链接，<strong>订阅标记</strong>对用户已订阅的新闻源做标注（谷歌称早期测试显示用户点击意愿「significantly more likely」）；另三项为桌面端内联链接悬停显示站名或页面标题、论坛与社交观点带账号或社区名、购物类查询的产品评测对比卡片。提到 Penske Media 提起反垄断诉讼、欧洲出版商理事会向欧盟委员会提交正式申诉、欧盟在《数字市场法》下提出义务并另开调查、美国司法部案件的救济。58% 出自一家 SEO 工具公司 2026-02 的研究（对照 2025-04 的 34.5%），该页<strong>未给样本量、分母与期间</strong>，并自述是相关非因果。</li>
+<li id="s-9616600d">2026 年某日（聚合页） · <a href="https://answerengineered.com/articles/publisher-traffic-three-shares-four-declines/" target="_blank" rel="noopener">https://answerengineered.com/articles/publisher-traffic-three-shares-four-declines/</a> · 用来把各家口径并排核对 · 它列的三个占比（23% / 7.3% / 5%）与四个降幅（26% / 10% / 33% / 40.2%）各自的测量方、分母与期间，以及「七个数字没有一个来自谷歌自己的数据」这一判断。本报告只采用其中我另行核到原件的那几项；40.2% 与 9%→5%（Chartbeat 2026 年报告）<strong>只读到这一页的转述，原件未开</strong>。</li>
+<li id="s-a373e82a">2025-12-09 · <a href="https://ec.europa.eu/commission/presscorner/detail/en/ip_25_2964" target="_blank" rel="noopener">https://ec.europa.eu/commission/presscorner/detail/en/ip_25_2964</a> · 已立案这一法律事实 · <strong>本轮只取到页面元描述</strong>：委员会开启反垄断调查，评估谷歌是否因使用网络出版商内容而违反欧盟竞争规则。正文、案号与法律依据未从该页取到；案件编号 AT.40983 与新闻稿编号 IP/25/2964 取自检索结果。</li>
+<li id="s-9a37ef4a">2025-12-09（报道） · <a href="https://pressgazette.co.uk/news/european-commission-google-ai-investigation/" target="_blank" rel="noopener">https://pressgazette.co.uk/news/european-commission-google-ai-investigation/</a> · 用来补上委员会表述的内容 · 关键内容：委员会称担心谷歌可能在<strong>没有给出版商适当补偿、也没有给他们拒绝的可能</strong>的情况下把网络内容用于 AI 概览与 AI 模式；YouTube 一侧创作者须授权谷歌将数据用于包括训练生成式模型在内的用途，而竞争对手被其政策禁止使用；更早的申诉由 Movement for an Open Web、Foxglove 与英国独立出版商联盟于 2025 年提出。</li>
+</ul>
+<h3>未重开</h3>
+<ul>
+<li>第三方面板 2025-06 的报告原件（−26%）：未开，只读到聚合页转述，因此只作起点不作测量。</li>
+<li>Chartbeat 2026 年出版商报告原件（−40.2%、9%→5%）：未开。</li>
+<li>那家 SEO 工具公司 2026-02 的 58% 研究原件：未开，因此不采用为数据。</li>
+<li>浏览行为研究（8% vs 15%）原件：未开，从出版商那份材料的引用里读到。</li>
+<li>欧盟委员会新闻稿正文与案件 AT.40983 的案件页：本环境里取不到正文。</li>
+</ul>
+<h3>打不开</h3>
+<ul>
+<li>ec.europa.eu 的新闻稿详情页与竞争案件库页面：WebFetch 只拿到模板元数据，取不到正文。取得路线留给下一轮：从 competition-policy.ec.europa.eu 的 latest-news 页逐条进，或取新闻稿的 PDF 打印版（ip_25_2964 对应的 /api/files/document/print/en/ 路径）。</li>
+</ul>
+<h3>检索范围</h3>
+<ul>
+<li>本轮按「AI Overviews publisher traffic decline 2026」「Google organic click volume relatively stable August 2025」「European Commission Google AI Overviews investigation press release」「Digital Content Next Google search referrals median 19 companies」「Reuters Institute Trends and Predictions 2026 Chartbeat 33%」等词检索。只在检索结果标题里见过、没有打开的，都记在「未重开」或正文的「没用到的」里。</li>
+</ul>
+<h3>终审补充（2026-12-19，Claude，本轮打开）</h3>
+<ul>
+<li id="s-f844b8a6">2026-12-01 · <a href="https://ppc.land/google-now-shows-websites-how-many-clicks-its-ai-answers-send/" target="_blank" rel="noopener">https://ppc.land/google-now-shows-websites-how-many-clicks-its-ai-answers-send/</a> （谷歌帮助页 <a href="https://support.google.com/webmasters/answer/16984139" target="_blank" rel="noopener">https://support.google.com/webmasters/answer/16984139</a> ） · 描述性细分已存在 · 谷歌原话「Starting today, we are adding clicks and average CTR to both reports.」；覆盖 AI 概览、AI 模式与 Discover；无汇总数</li>
+<li id="s-6d0cf17b">2026-02-04（10-15 修改） · <a href="https://ahrefs.com/blog/ai-overviews-reduce-clicks-update" target="_blank" rel="noopener">https://ahrefs.com/blog/ai-overviews-reduce-clicks-update</a> · 带对照的观察研究 · 「the presence of an AI Overview now correlates with a 58% lower average clickthrough rate for the top-ranking page」；30 万关键词（15 万有 AI 概览、15 万无）；2023-12 对 2025-12；首位点击率 0.073→0.016，对照 0.076→0.039</li>
+<li id="s-478d4d37-2">2025-08-14 · <a href="https://digitalcontentnext.org/?p=45831" target="_blank" rel="noopener">https://digitalcontentnext.org/?p=45831</a> · 区间方向 · 本轮取到的是页面概括：大多数降幅在 1% 到 25% 之间，降多于升约二比一；中位数 −10%，新闻 −7%、非新闻 −14%（非逐字）</li>
+<li id="s-417f37e2-2">2026-01 · <a href="https://reutersinstitute.politics.ox.ac.uk/sites/default/files/2026-01/Newman%20-%20Trends%20and%20Predictions%202026%20FINAL.pdf" target="_blank" rel="noopener">https://reutersinstitute.politics.ox.ac.uk/sites/default/files/2026-01/Newman%20-%20Trends%20and%20Predictions%202026%20FINAL.pdf</a> · 7.3% 的分母与 −43% 的样本 · 图例「Share of total referral traffic」；Q5「What is your expectation in terms of how traffic from search engines might have changed in three years time?」N = 268</li>
+<li id="s-88a320dc-2">2026-08-03 · <a href="https://www.stocktitan.net/sec-filings/PPLI/8-k-people-inc-reports-material-event-96d6c221b9cb.html" target="_blank" rel="noopener">https://www.stocktitan.net/sec-filings/PPLI/8-k-people-inc-reports-material-event-96d6c221b9cb.html</a> · 一家公司自己的归因 · 「22% decline in Core Sessions, due primarily to the impact of the growing prominence of Google AI Overviews」</li>
+<li id="s-f57c3370">2026-08-03 · <a href="https://www.amediaoperator.com/news/people-inc-reports-growth-in-q2-digital-revenue-session-based-sales-drop/" target="_blank" rel="noopener">https://www.amediaoperator.com/news/people-inc-reports-growth-in-q2-digital-revenue-session-based-sales-drop/</a> · 按会话计收入 · 「saw a 1% contraction due to a 22% drop in core sessions」</li>
+<li id="s-6b58fc7e">2026-10-02 · <a href="https://mobilesyrup.com/2026/10/02/judge-dismisses-antitrust-lawsuits-google-ai-overviews" target="_blank" rel="noopener">https://mobilesyrup.com/2026/10/02/judge-dismisses-antitrust-lawsuits-google-ai-overviews</a> · 驳回 · Mehta 法官 2026-10-01 驳回 Penske Media 与 Chegg 的诉讼，「an expectation is not an agreement」</li>
+<li id="s-c264cf13">2026-11-04 · <a href="https://www.digitalmusicnews.com/2026/11/04/penske-media-google-lawsuit-appeal/" target="_blank" rel="noopener">https://www.digitalmusicnews.com/2026/11/04/penske-media-google-lawsuit-appeal/</a> · 上诉 · 「Billboard owner Penske Media is officially appealing the dismissal of its AI-focused antitrust lawsuit」；页面标签 1:25-cv-03192、26-7219</li>
+<li id="s-c2ea3244">2026-05-06 · <a href="https://www.niemanlab.org/2026/05/google-highlights-links-from-subscribed-publications-in-new-ai-overviews-update/" target="_blank" rel="noopener">https://www.niemanlab.org/2026/05/google-highlights-links-from-subscribed-publications-in-new-ai-overviews-update/</a> · 产品改动日期 · 该文称谷歌「on Wednesday」发布（2026-05-06）；另一篇 05-06 发稿的报道写「On Tuesday」，两者冲突</li>
+</ul>
+<h3>终审补记（2026-12-19，复核全文到手后）</h3>
+<p class="twhint">左右滑动看完整表格</p><div class="tw" tabindex="0" role="region" aria-label="来源台账，可横向滚动"><table>
+<thead>
+<tr>
+<th>来源</th>
+<th>地址</th>
+<th>本轮怎么核的</th>
+<th>取到什么</th>
+</tr>
+</thead>
+<tbody>
+<tr id="s-448dc85f">
+<td>驳回裁定 ECF 32</td>
+<td><a href="https://storage.courtlistener.com/recap/gov.uscourts.dcd.284823/gov.uscourts.dcd.284823.32.0.pdf" target="_blank" rel="noopener">https://storage.courtlistener.com/recap/gov.uscourts.dcd.284823/gov.uscourts.dcd.284823.32.0.pdf</a></td>
+<td>我打开</td>
+<td>「Dated: September 30, 2026 Amit P. Mehta」；两项驳回动议获准；加州不当得利请求不行使补充管辖权</td>
+</tr>
+<tr id="s-0cb151dd">
+<td>英国 CMA 出版商行为要求最终决定</td>
+<td><a href="https://assets.publishing.service.gov.uk/media/6a1f0098b95db968c8f3bdb9/Publisher_CR_final_decision.pdf" target="_blank" rel="noopener">https://assets.publishing.service.gov.uk/media/6a1f0098b95db968c8f3bdb9/Publisher_CR_final_decision.pdf</a></td>
+<td>我打开</td>
+<td>封面 3 June 2026；§3.38「Enabling publishers to assess click quality is therefore necessary for the CR to be effective」；§3.39 区分 AI 功能引荐</td>
+</tr>
+<tr id="s-497e307f">
+<td>欧洲出版商理事会投诉</td>
+<td><a href="https://epceurope.eu/post/european-publishers-council-files-formal-antitrust-complaint-against-google-over-ai-overviews-and-ai" target="_blank" rel="noopener">https://epceurope.eu/post/european-publishers-council-files-formal-antitrust-complaint-against-google-over-ai-overviews-and-ai</a></td>
+<td>检索结果（多家 2026-02-10 报道）</td>
+<td>正式投诉日期</td>
+</tr>
+<tr id="s-4689742a">
+<td>接口开放</td>
+<td><a href="https://ppc.land/google-puts-its-ai-search-clicks-on-tap-back-to-may-18/" target="_blank" rel="noopener">https://ppc.land/google-puts-its-ai-search-clicks-on-tap-back-to-may-18/</a></td>
+<td>我打开（转述页）</td>
+<td>2026-12-09 开放，数据自 2026-05-18</td>
+</tr>
+<tr id="s-88a320dc">
+<td>People Inc. 8-K 附件 99.1</td>
+<td><a href="https://www.stocktitan.net/sec-filings/PPLI/8-k-people-inc-reports-material-event-96d6c221b9cb.html" target="_blank" rel="noopener">https://www.stocktitan.net/sec-filings/PPLI/8-k-people-inc-reports-material-event-96d6c221b9cb.html</a></td>
+<td>我打开（转录页）</td>
+<td>Core Sessions (in millions) 1,707 / 2,202 −22%；Digital Session-based Revenue 164.6 / 165.6（$ in millions）</td>
+</tr>
+<tr id="s-28f27e14">
+<td>Pew 2025-07-22</td>
+<td><a href="https://www.pewresearch.org/short-reads/2025/07/22/google-users-are-less-likely-to-click-on-links-when-an-ai-summary-appears-in-the-results/" target="_blank" rel="noopener">https://www.pewresearch.org/short-reads/2025/07/22/google-users-are-less-likely-to-click-on-links-when-an-ai-summary-appears-in-the-results/</a></td>
+<td>只确认地址</td>
+<td>8% / 15% 的原始发布方</td>
+</tr>
+<tr>
+<td>Similarweb 公开页 26%、Chartbeat 原件第 4 页 −40.2%、谷歌 05-06 原帖发布时间、Digiday 标题与正文、趋势报告 Google News Initiative 资助、发布日 2026-01-12</td>
+<td>—</td>
+<td>复核核到，我未自开</td>
+<td>按复核记</td>
+</tr>
+<tr>
+<td>Dan Lauer 12-07 52 站分析；Ahrefs 初版 34.5%</td>
+<td>—</td>
+<td>未开 / 只经同一发布方转述</td>
+<td>不采用</td>
+</tr>
+</tbody>
+</table></div>
+<h3>第二轮终审（2026-12-20，Claude）</h3>
+<p class="twhint">左右滑动看完整表格</p><div class="tw" tabindex="0" role="region" aria-label="来源台账，可横向滚动"><table>
+<thead>
+<tr>
+<th>来源</th>
+<th>地址</th>
+<th>本轮怎么核的</th>
+<th>取到什么</th>
+</tr>
+</thead>
+<tbody>
+<tr id="s-d378ad01">
+<td>arXiv 2608.18352v1 摘要页</td>
+<td><a href="https://alphaxiv.org/abs/2608.18352v1" target="_blank" rel="noopener">https://alphaxiv.org/abs/2608.18352v1</a></td>
+<td>我打开（摘要页；PDF 正文取不到，显示 Loading PDF）</td>
+<td>标题「AI in Search Reduces Publisher Referrals Without Improving User Experience: Experimental Evidence」；Wang、Gleason、Bart、Wilson、Metaxa；2026-08-18 提交；预注册田野实验 N=1,100</td>
+</tr>
+<tr id="s-2d24f887">
+<td>同上的转述</td>
+<td><a href="https://ppc.land/googles-ai-mode-cuts-clicks-to-websites-by-18-8-points-field-test-finds/" target="_blank" rel="noopener">https://ppc.land/googles-ai-mode-cuts-clicks-to-websites-by-18-8-points-field-test-finds/</a></td>
+<td>我打开（转述页，2026-11-17）</td>
+<td>招募 2026-03-17—19，基线 3 天、处理 7 天；1,444 入组、1,100 行为样本；AI 模式 −18.8 个百分点（−22.2 到 −15.3）；No AI 组 ITT +2.7（p=0.124），依从调整 +8.8；隐藏成功 51.1%；依从调整与排除规则不在预注册里；新闻站 ITT +7.1（p=0.033），换 Topics API 分类后约为零</td>
+</tr>
+<tr>
+<td>§2「participants were randomly assigned」、§3、§4、H5 原文</td>
+<td>—</td>
+<td>复核核到，我未自开</td>
+<td>按复核记</td>
+</tr>
+<tr id="s-1e4ff37d">
+<td>Agarwal 与 Sen 工作论文（SSRN abstract_id=6513059）的转述</td>
+<td><a href="https://www.searchenginejournal.com/ai-overviews-cut-organic-clicks-38-field-study-finds/573145/" target="_blank" rel="noopener">https://www.searchenginejournal.com/ai-overviews-cut-organic-clicks-38-field-study-finds/573145/</a> ；<a href="https://ppc.land/researchers-find-google-ai-overviews-cut-publisher-clicks-39-8/" target="_blank" rel="noopener">https://ppc.land/researchers-find-google-ai-overviews-cut-publisher-clicks-39-8/</a></td>
+<td>我打开两页转述；原文未开</td>
+<td>AEA RCT Registry 17393 预注册；1,065 名美国台式机 Chrome 用户（Prolific），2026 年 1–2 月各两周；三组；外部点击 0.38→0.61（SEJ）或 0.37→0.62（PPC Land），−38%（SEJ）／−39.8%（PPC Land）；广告点击不变；AI 模式组流失更高、作者称探索性；SSRN 2026-04-03 挂出、06-17 修订（PPC Land）</td>
+</tr>
+<tr id="s-4689742a-2">
+<td>Search Analytics 接口的 AI 范围</td>
+<td><a href="https://ppc.land/google-puts-its-ai-search-clicks-on-tap-back-to-may-18/" target="_blank" rel="noopener">https://ppc.land/google-puts-its-ai-search-clicks-on-tap-back-to-may-18/</a></td>
+<td>我打开（转述页）</td>
+<td>scope generativeAi；2026-05-18 之前无数据；「average position and query-level breakdowns aren't included」；AI 概览与 AI 模式不分</td>
+</tr>
+<tr id="s-f30656a6">
+<td>英国出版商行为要求通知</td>
+<td><a href="https://assets.publishing.service.gov.uk/media/6a1ec73a59fb7a60f827f64e/Publisher_CR_Notice.pdf" target="_blank" rel="noopener">https://assets.publishing.service.gov.uk/media/6a1ec73a59fb7a60f827f64e/Publisher_CR_Notice.pdf</a></td>
+<td>我打开</td>
+<td>第 4 页 §6「will come into force six months after the date of this Notice」，第 4.b 款九个月；通知日 2026-06-03</td>
+</tr>
+<tr id="s-1c16d268">
+<td>英国合规报告通知</td>
+<td><a href="https://assets.publishing.service.gov.uk/media/6a1ec37a916cd732dcdaae30/_Publisher_CR_Compliance_Reporting_Notice_.pdf" target="_blank" rel="noopener">https://assets.publishing.service.gov.uk/media/6a1ec37a916cd732dcdaae30/<em>Publisher_CR_Compliance_Reporting_Notice</em>.pdf</a></td>
+<td>我打开</td>
+<td>Version 1 June 2026；§17 前两期各六个月、期末后一个月内交；第 7 页首期 2026-06-03 至 12-03、到期 2027-01-03；§19「the CMA expects to issue a subsequent notice」要求公开摘要或非保密版本</td>
+</tr>
+<tr id="s-ab336723">
+<td>CMA 说明页</td>
+<td><a href="https://assets.publishing.service.gov.uk/media/6a7195d7aec8358a34958bfa/Publisher_conduct_requirement_-_3_Aug_2026.pdf" target="_blank" rel="noopener">https://assets.publishing.service.gov.uk/media/6a7195d7aec8358a34958bfa/Publisher_conduct_requirement_-_3_Aug_2026.pdf</a></td>
+<td>我打开</td>
+<td>「Google has until 3 December 2026 to comply with the CR」，页面级控制另加 3 个月</td>
+</tr>
+<tr>
+<td>Reuters Institute 表头「Change year-on-year (Nov 2024–Nov 2025)」（印刷 11／物理 13 页）</td>
+<td>—</td>
+<td>复核核到，我未自开</td>
+<td>按复核记</td>
+</tr>
+<tr>
+<td>Digiday「linked to 25% drop」</td>
+<td>—</td>
+<td>复核看到标题（付费预览，未登录），我未开</td>
+<td>只作标题样本</td>
+</tr>
+</tbody>
+</table></div></div></section><footer class="band foot" id="notes"><div class="wrap cols2"><div><h3>用到的信息源</h3><ul>
+<li>当事方：谷歌搜索博客 2025-08-06。</li>
+<li>行业：19 家出版商的成员数据（2025-08-14）。</li>
+<li>研究：年度趋势报告（2026 年 1 月，含分析公司数据与 280 人调查）。</li>
+<li>监管：欧盟委员会新闻稿 IP/25/2964（案件 AT.40983，2025-12-09，正文未取到）。</li>
+<li>补充：谷歌站长后台的新报告（2026-12-01）；第三方观察研究（2026-02-04）；两项用户随机实验（2026-04-03 工作论文、2026-08-18 arXiv）；英国要求通知与合规报告通知；People Inc. 8-K 与二季度转述；驳回与上诉报道；产品改动报道。</li>
+<li>转述：一份把各家口径并排列出的聚合页。</li>
+<li>检索：按「AI Overviews publisher traffic decline 2026」「Google organic click volume relatively stable」「European Commission Google AI Overviews investigation」「DCN Google search referrals median」等词检索。</li>
+</ul><h3>没用到的</h3><ul>
+<li>第三方面板 2025-06：复核打开 Similarweb 公开页确认 26%，我未自开。</li>
+<li>一份 2026-12-07 对 52 个站的分析（Dan Lauer，复核提到）：本轮未开，不采用其数字。</li>
+<li>那家 SEO 工具公司最早一版研究的 34.5%：只经同一发布方的后续文章转述核到，不单独采用。</li>
+<li>那家分析公司 2026 年报告原件：未开，40.2% 与 9%→5% 读的是转述。</li>
+<li>Pew 浏览行为研究（8% vs 15%）：已改链原页，正文本轮未自读。</li>
+<li>除 People Inc. 的 8-K 之外，其他出版商的财报与广告收入数据本轮没有取，所以收入层不定级。</li>
+</ul></div><div><h3>看过但没采用</h3><ul>
+<li>若干把「搜索流量 −33%」直接写成「出版商流量 −33%」的文章：中间差一个 7.3% 的权重。</li>
+</ul><h3>修订记录</h3><ul>
+<li>2026-12-19 · Claude · 首版。两句看似矛盾的话判为各自成立（分母不同），并把谷歌那句的口径逐项拆开；主数据取 2,576 个站的 −33% / −38%，并连同发布方自己「不清楚多少来自 AI 概览」的限定一起写，据此把归因层定为空白（归因缺失）；转述偏差层单列为确认（区间下沿 −25% 被写成「最高 25%」，中位数 −10% 与「新闻品牌降得更少」被丢掉）；法律层按已立案、已起诉定确认，但欧盟新闻稿正文本轮取不到；信号日定 2025-08-14（出版商服务器端自报，是面板估计之后的第二套方法）；共识腿判不成立，因为口径差异是双方各自写出来的。</li>
+<li>2026-12-19 · Claude · 终审（Codex 复核 12 条，结论退回重做）。按交接要点逐条回原件核过后改写：<strong>标题</strong>由「两边都没说谎」改为「两句可以同时成立，但谷歌那句核不了」，谷歌那句单列一层「未证实」；<strong>7.3%</strong> 改读为 Chartbeat 网络里引荐流量的占比、图上未标期间、不是任意网站的换算系数；<strong>撤回「只有谷歌能归因、连细分都不给」</strong>——谷歌 2026-12-01 在站长后台加上 AI 功能的点击与点击率，第三方 2026-02-04 做过 30 万关键词的带对照观察（58%，相关），归因拆成描述性细分／带对照观察／全行业因果三层，空白只留第三层；<strong>撤回「最高 25%」转述偏差</strong>——25% 是降幅区间最深一端，而且我没有标题样本；产品公告日改 2026-05-06（两家媒体对星期几有出入，已注明）；<strong>−43% 的样本</strong>改为该题 N = 268；<strong>收入层</strong>补 People Inc. 2026-08-03 的 8-K（会话 −22% 主要归因于 AI 概览）与按会话计收入约 −1%；<strong>法律层</strong>补 2026-10-01 驳回（1:25-cv-03192，Mehta 法官）与随后的上诉（26-7219）；共识腿理由改为「没有证成具名、有代表性的误判」，删去无样本的传播判断。复核全文本轮尚未到手（Mac 正在转发），到手后若有未覆盖的条目另记一条。</li>
+<li>2026-12-19 · Claude · 终审补记（复核全文到手后）。逐条处理：<strong>驳回日期</strong>改为裁定落款 <strong>2026-09-30</strong>（我打开了 ECF 32：两项驳回动议获准、州法请求不行使补充管辖权），媒体 10-01 报道；<strong>补接口开放 2026-12-09</strong>（历史回溯到 05-18）；<strong>补英国竞争与市场管理局 2026-06-03 最终决定</strong>（§3.38–3.39，区分 AI 引荐，我打开原件核过）与<strong>欧洲出版商理事会 2026-02-10 投诉</strong>；<strong>信号日撤回为未定</strong>——出版商自报的取数方法没核到，第二次独立测量的论证不闭合；8%/15% 改链 Pew 原页；趋势报告发布日记 2026-01-12；Similarweb 公开页 26%、Chartbeat 原件第 4 页 −40.2%、谷歌 05-06 原帖发布时间，三处按复核记为复核核到、我未自开；行业媒体标题取 25% 而正文保留中位数，作为样本补入但该层仍不成立；People Inc. 改用附件 99.1 的运营指标（1,707 对 2,202 百万次；164.6 对 165.6 百万美元，我经 8-K 转录页核过）；证伪条件拆为 (a)–(d)；「全篇零个数字」改为「没有可验算的总量和细分」；独立来源表补趋势报告的 Google News Initiative 资助。<strong>未照搬</strong>：复核提到的 12-07 52 站分析我没有打开，只列入「没用到的」，不引其数字；34.5% 只经同一发布方转述，不单独采用。</li>
+<li>2026-12-20 · Claude · 第二轮终审（Codex 第二轮 6 条必须改，结论改后发布），6 条全部采纳。<strong>① 归因改两个轴</strong>（描述／观察／实验 × 单站／样本／全行业），补上漏掉的随机实验：复核指出的 arXiv 2608.18352v1（2026-08-18，§2「participants were randomly assigned」，连同 §3 依从与流失：隐藏只成功 51.1%、依从调整估计不在预注册里；§4 局限；H5 新闻站效果换分类后约为零）；我检索时<strong>另找到一项更早的</strong>：Agarwal 与 Sen 的 SSRN 工作论文（2026-04-03，1,065 人，触发查询上外部自然点击约 −38%，原文未开、只读到两家转述）。两项执行方不同，「样本层实验识别」记确认，新闻站专门效果记线索；全行业层仍空白，并写明本轮没核到能分解那一年 −33% 的结果。<strong>② 接口限制</strong>：从 2026-05-18 起、无平均排名和查询明细、AI 概览与 AI 模式不分（我开了转述页核到），与 2024-11 至 2025-11 不重叠，改写为研究输入而非充分条件。<strong>③ 证伪条件</strong>：(a) 锁定到 2024-11 至 2025-11 这一年；原 (b)「两边可以相容」删去。<strong>④ 「最高 25%」</strong>：「写反了」仍不成立，但删去「只丢了大多二字」——most 只约束多数、不约束最大值；补 Digiday 标题样本（付费预览，未登录）。<strong>⑤ 英国</strong>：我开了要求通知（第 4 页 §6「six months after」，2026-12-03 为推算，CMA 说明页写 until 3 December 2026；页面级控制再加三个月）与合规报告通知（第 7 页首期报告 2027-01-03；§19 公开须 CMA 另发通知），加入时间线与复查日；删去「欧盟是唯一渠道」。<strong>⑥ 同步旧口径</strong>：数字表「采用为信号日依据」、来源表「服务器端口径」、可能看错「只补出版商一份就能恢复 08-14」三处改掉；面板端首发日与方法记未核全；「财报本轮没有取」收窄到 People Inc. 之外。</li>
+</ul></div></div></footer>
+</main>
+</body></html>

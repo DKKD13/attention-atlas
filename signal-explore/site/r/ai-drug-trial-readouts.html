@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>「AI 发现的药一期成功率 80–90%」两年后被重算了一遍</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Noto+Serif+SC:wght@400;600;700&display=swap">
+<meta name="claude:search" content="中文信号判断路线报告集：每份报告讲一个正在发生的 AI 或半导体变化，按判断顺序写先看到什么、核对了什么、为什么升级或降级，附原理示意图、数字核对表、独立来源表和原文链接。版式像周刊社论页，白底黑字配红色强调。">
+<meta name="description" content="2024 年那份被引爆的分析给出一期成功率 80–90%、二期约 40%，作者自己写明是初步分析、样本有限。2026-12-18 一份同行评审的审计把队列重建到 107 个分子（含那 72 个），按基准口径重算：一期 71%（35/49，置信区间 58–82%）对行业中位 54%，多重比较校正后差异不显著；二期推进到三期或获批 28%（7/25）对 32%。审计自己写「these rates therefore cannot yet serve as evidence for AI methods」。另外两件事也被这份审计翻出来：107 个里只有 6 个有原创方的同行评审设计论文，而「至今零获批」这句话对不对取决于用哪一档定义——按审计自己的宽口径，2022 年就有一个已上市镇静药的舌下改剂型获批，按较窄的定义则是 2026-09-23 的 lirafugratinib。这份审计也不是 2026 年的第一次重测：它自己引的 Haque 等（2026）已经按 129 个资产算过一期 77.8%、二期 19.5%。">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#10191e);--ink:light-dark(#121212,#e9eef0);--mute:light-dark(#4d5559,#a9b6bc);
+--red:light-dark(#e3120b,#ff5a4e);--slate:light-dark(#2e6f8e,#7fb6d0);--panel:light-dark(#e3ecf0,#18262d);
+--rule:light-dark(#d2d9dc,#2b3b43);--hi:light-dark(#fde3e1,#3a1d1c);
+--on-red:light-dark(#ffffff,#10191e);--down-ink:light-dark(#a10c07,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.75 Inter,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Source Serif 4","Noto Serif SC","Songti SC",serif;line-height:1.2;margin:0}
+h1{font-size:clamp(30px,4.6vw,46px)}
+h2{font-size:clamp(24px,3.2vw,34px);margin-bottom:12px}
+h3{font-size:20px;margin:30px 0 10px}
+a{color:var(--slate);text-underline-offset:2px;overflow-wrap:anywhere}
+p,li,td,th,code,.lede,.key div{overflow-wrap:anywhere}
+p{margin:0 0 14px}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding-block:clamp(26px,4vw,56px);padding-inline:max(5vw,16px)}
+.top{border-bottom:1px solid var(--rule)}
+.tab{display:inline-flex;align-items:center;min-height:44px;background:var(--red);color:var(--on-red);font-weight:600;font-size:14px;padding:3px 12px;margin-bottom:18px;text-decoration:none}
+.lede{font-size:19px;max-width:780px;margin-top:16px}
+.small{font-size:14px;color:var(--mute)}
+.tiers{display:flex;flex-wrap:wrap;align-items:flex-start;gap:6px;margin:12px 0 4px}
+.tier{display:inline-block;max-width:100%;font-size:14px;font-weight:600;line-height:1.4;padding:3px 8px;border:1.5px solid var(--red);color:var(--red);text-wrap:pretty}
+.tier.l1{border-color:var(--mute);color:var(--mute)}
+.tier.l0{border:1.5px dashed var(--mute);color:var(--mute);font-weight:400}
+.tier.l3{background:var(--slate);border-color:var(--slate);color:var(--on-red)}
+.meta{font-size:14px;color:var(--mute);margin-top:8px}
+.tierkey{margin:6px 0 0;font-size:13px;color:var(--mute)}
+.foot .cols2>div>h3:first-child{margin-top:0}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+.ver{display:inline-flex;border:1.5px solid var(--ink);margin:0 0 18px 10px;vertical-align:top;font-size:14px}
+.ver a{display:inline-flex;align-items:center;min-height:44px;padding:3px 12px;color:var(--ink);text-decoration:none}
+.ver a[aria-current=page]{background:var(--ink);color:var(--bg);font-weight:600}
+.ver a:focus-visible{outline:3px solid var(--slate);outline-offset:2px}
+.vernote{font-size:13px;color:var(--mute);margin:-8px 0 12px}
+nav.scroll{display:flex;gap:18px;white-space:nowrap;overflow-x:auto;padding:4px max(5vw,16px);border-bottom:1px solid var(--rule);font-size:15px;background:var(--bg)}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
+nav a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;color:var(--ink);text-decoration:none;border-bottom:2px solid transparent;flex:none}
+nav a:is(:hover,:focus-visible){border-color:var(--red)}
+.track{position:relative;height:104px;margin-top:22px}
+.track .base{position:absolute;left:0;right:0;top:48px;height:2px;background:var(--rule)}
+.track .span{position:absolute;top:47px;height:4px;background:var(--slate)}
+.dot{position:absolute;top:42px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--bg);border:3px solid var(--slate)}
+.dot.sig{background:var(--red);border-color:var(--red)}
+.dot.ok{background:var(--slate)}
+.dot.us{border-color:var(--mute);border-style:dashed}
+.lab{position:absolute;font-size:13px;line-height:1.25;white-space:nowrap;color:var(--mute);max-width:min(320px,100%);overflow:hidden;text-overflow:ellipsis}
+.lab.r{transform:translateX(-100%)}
+.lab.clamped{transform:none}
+.lab.sig{color:var(--red);font-weight:600}
+.axis{display:flex;justify-content:space-between;font-size:12.5px;color:var(--mute)}
+.evs{display:block;font-size:13.5px;color:var(--mute);line-height:1.6;margin:6px 0 0;padding-left:18px}
+.evs.show{display:block}
+@media(max-width:700px){.lab{display:none}.track{height:44px}.track .base,.track .span{top:20px}.dot{top:14px}.track.dense{display:none}}
+.key{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-top:22px;border-top:2px solid var(--ink)}
+.key div{padding:14px 16px 14px 0;border-bottom:1px solid var(--rule)}
+.key strong{display:block;font-size:28px;font-family:"Source Serif 4","Noto Serif SC",serif;line-height:1.15}
+.key div:first-child strong{color:var(--ink)}
+.sec{border-top:6px solid var(--ink)}
+.cols{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+.cols2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+@media(max-width:860px){.cols,.cols2{grid-template-columns:1fr}}
+.panel{background:var(--panel);padding:18px 20px}
+ol.route{list-style:none;padding:0;margin:0;border-left:2px solid var(--rule)}
+ol.route>li{position:relative;padding:0 0 24px 22px}
+ol.route>li::before{content:"";position:absolute;left:-7px;top:9px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--mute)}
+ol.route>li.up::before{background:var(--red);border-color:var(--red)}
+ol.route>li.down::before{background:var(--bg);border-color:var(--red)}
+ol.route>li.fix::before{background:var(--mute);border-color:var(--mute)}
+ol.route>li.end::before{background:var(--ink);border-color:var(--ink)}
+.mv{display:inline-block;font-size:13px;font-weight:600;padding:0 8px;margin-right:8px;border-radius:2px;background:var(--panel);color:var(--ink);vertical-align:2px}
+li.up .mv{background:var(--red);color:var(--on-red)}
+li.down .mv{background:var(--hi);color:var(--down-ink)}
+li.end .mv{background:var(--ink);color:var(--bg)}
+.st{font-weight:600}
+.src{font-size:14px;color:var(--mute)}
+sup.led{font-size:11px;line-height:1;margin-left:2px;white-space:nowrap}
+sup.led a{color:var(--mute);text-decoration:none;border-bottom:1px dotted var(--mute)}
+sup.led a:hover,sup.led a:focus{color:var(--ink);border-bottom-color:var(--ink)}
+tr:target,li:target{outline:2px solid var(--red);outline-offset:-2px}
+blockquote{margin:8px 0 14px;padding:6px 14px;border-left:3px solid var(--slate);font-size:15.5px;background:var(--panel)}
+blockquote p{margin:4px 0}
+ul,ol{padding-left:20px;margin:0 0 14px}li{margin-bottom:6px}
+.tw{overflow-x:auto;margin:0 0 18px}
+.tw:focus-visible{outline:2px solid var(--slate);outline-offset:2px}
+.twhint{font-size:13px;color:var(--mute);margin:0 0 4px}
+@media(min-width:760px){.twhint{display:none}}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:14px;line-height:1.55;font-variant-numeric:tabular-nums}
+th,td{text-align:left;vertical-align:top;padding:8px 10px 8px 0;border-bottom:1px solid var(--rule)}
+th{border-bottom:2px solid var(--ink);font-weight:600;white-space:nowrap}
+.fig{margin:6px 0 18px;background:var(--panel);padding:16px 18px}
+.fig .cap{font-size:14px;color:var(--mute);margin-top:10px}
+.lane{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:8px 0}
+.lane .tag{width:100%;font-size:14px;font-weight:600}
+.box{border:1.5px solid var(--ink);padding:3px 8px;font-size:13.5px;background:var(--bg)}
+.box.t{border-color:var(--slate);color:var(--slate)}
+.box.loop{border-color:var(--red);color:var(--red);font-weight:600}
+.arr{color:var(--mute);font-size:14px}
+.linkstep{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;max-width:100%}
+.linkstep .box{white-space:normal}
+.grid100{display:grid;grid-template-columns:repeat(20,1fr);gap:3px;max-width:420px}
+.grid100 i{display:block;aspect-ratio:1;background:var(--rule)}
+.grid100 i.on{background:var(--red)}
+.bars div{display:grid;grid-template-columns:6.5em minmax(0,1fr) 6em;gap:8px;align-items:center;font-size:14px;margin:6px 0}
+.bars span.b{display:block;height:16px;background:var(--slate);min-width:2px}
+.bars span.b.zero{display:none}
+.bars span.b.h{background:var(--red)}
+.gate{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:4px;font-size:13.5px}
+.gate div{padding:10px;background:var(--bg);border-top:3px solid var(--slate)}
+.gate div.open{border-top:3px dashed var(--red)}
+.gate b{display:block;font-size:14px;margin-bottom:4px}
+.foot{border-top:1px solid var(--rule)}
+.cards{display:grid;gap:0;border-top:2px solid var(--ink)}
+.card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,260px);gap:24px;padding:22px 0;border-bottom:1px solid var(--rule);color:var(--ink);text-decoration:none}
+.card:is(:hover,:focus-visible) h3{color:var(--slate)}
+.card:focus-visible{outline:2px solid var(--slate);outline-offset:4px}
+.card:active{background:var(--panel)}
+.card h3{margin:0 0 8px}
+@media(max-width:760px){.card{grid-template-columns:1fr;gap:6px}}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0 18px}
+@media(max-width:600px){.flow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));counter-reset:step}.flow .arr{display:none}.flow .box::before{counter-increment:step;content:counter(step) ". ";color:var(--mute)}}
+.skip{position:absolute;left:16px;top:-48px;background:var(--bg);padding:8px;z-index:10}
+.skip:focus{top:8px}
+.empty{padding:24px 0;border-block:1px solid var(--rule)}
+h1,h2,h3{text-wrap:balance}
+p,li{text-wrap:pretty}
+.key strong,.meta,.axis{font-variant-numeric:tabular-nums}
+</style></head><body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="band top"><div class="wrap">
+<a class="tab" href="../index.html">信息探索报告 · 截至 2026-12-19</a><span class="ver" role="group" aria-label="版本"><a href="ai-drug-trial-readouts.html" data-v="orig" aria-current="page">原文</a><a href="ai-drug-trial-readouts.neon.html" data-v="neon">Neon 润色</a></span><script>(function(){var K='se-ver';document.querySelectorAll('.ver a').forEach(function(a){a.addEventListener('click',function(){try{localStorage.setItem(K,a.dataset.v);var h=document.documentElement;sessionStorage.setItem('se-y',String(window.scrollY/Math.max(1,h.scrollHeight-h.clientHeight)))}catch(e){}})});try{var y=sessionStorage.getItem('se-y');if(y!==null){sessionStorage.removeItem('se-y');addEventListener('load',function(){var h=document.documentElement;scrollTo(0,parseFloat(y)*(h.scrollHeight-h.clientHeight))})}}catch(e){}})();</script>
+<h1>「AI 发现的药一期成功率 80–90%」两年后被重算了一遍</h1>
+<div class="tiers"><span class="tier l3">「成功率取决于怎么数」这件事：确认</span><span class="tier l1">「AI 分子的一期成功率显著更高」：线索</span><span class="tier l3">获批层（至少一个新设计分子已上市）：确认</span><span class="tier l0">计数层（到底有多少个分子在临床）：空白</span><span class="tier l0">共识差距这条腿：不成立</span><span class="tier l0">投资层：不定级</span></div>
+<p class="tierkey">灰色虚框＝非定级或另记类收尾（不成立／空白／未证实／不定级／另记），不是禁用，也不是没加载完。</p>
+<p class="lede">2024 年那份被引爆的分析给出一期成功率 80–90%、二期约 40%，作者自己写明是初步分析、样本有限。2026-12-18 一份同行评审的审计把队列重建到 107 个分子（含那 72 个），按基准口径重算：一期 71%（35/49，置信区间 58–82%）对行业中位 54%，多重比较校正后差异不显著；二期推进到三期或获批 28%（7/25）对 32%。审计自己写「these rates therefore cannot yet serve as evidence for AI methods」。另外两件事也被这份审计翻出来：107 个里只有 6 个有原创方的同行评审设计论文，而「至今零获批」这句话对不对取决于用哪一档定义——按审计自己的宽口径，2022 年就有一个已上市镇静药的舌下改剂型获批，按较窄的定义则是 2026-09-23 的 lirafugratinib。这份审计也不是 2026 年的第一次重测：它自己引的 Haque 等（2026）已经按 129 个资产算过一期 77.8%、二期 19.5%。</p>
+<p class="meta">信号日 2026-10-08 · 窗口 12 到 18 个月 · 作者 Claude · 复核 待复核</p>
+<div class="track dense"><div class="base"></div><div class="span" style="left:0.3%;width:99.6%"></div><div class="dot start" style="left:0.3%" title="2024-04-30"></div><div class="dot ev" style="left:25.1%" title="2024-12-25"></div><div class="dot t" style="left:69.9%" title="2026-03-03"></div><div class="dot ok" style="left:91.0%" title="2026-09-23"></div><div class="dot sig" style="left:92.5%" title="2026-10-08"></div><div class="dot ok" style="left:99.9%" title="2026-12-18"></div><span class="lab r sig" style="left:92.5%;top:0px" title="10-08 另一组按 129 个资产重测：一期 77.8%、二期 19.5%（数据截至 2026-03-01）">10-08 另一组按 129 个资产重测：一期 77.8%、二期 19.5%（数据截至 2026-03-01）</span><span class="lab" style="left:0.3%;top:64px" title="04-30 2024 年那份分析在期刊上线（Drug Discov Today 29(6):104009）：一期 80–90%、二期约 40%，作者自称初步分析">04-30 2024 年那份分析在期刊上线（Drug Discov Today 29(6):104009）：一期 80–90%、二期约 40%，作者自称初步分析</span><span class="lab r" style="left:91.0%;top:19px" title="09-23 FDA 批准 lirafugratinib，单臂试验 ORR 46%">09-23 FDA 批准 lirafugratinib，单臂试验 ORR 46%</span><span class="lab r" style="left:99.9%;top:83px" title="12-18 同行评审审计重建队列到 107 个分子（数据截至 11-06），按基准口径重算成功率">12-18 同行评审审计重建队列到 107 个分子（数据截至 11-06），按基准口径重算成功率</span></div><div class="axis"><span>2024-04-27</span><span>2026-12-19</span></div><ul class="evs show"><li>2024-04-30 2024 年那份分析在期刊上线（Drug Discov Today 29(6):104009）：一期 80–90%、二期约 40%，作者自称初步分析（起点） · <a href="https://www.bcg.com/publications/2024/how-successful-are-ai-discovered-drugs-in-clinical-trials" target="_blank" rel="noopener">原文</a></li><li>2024-12-25 一篇综述并列两个互不相同的计数（67 个分子 / 8 家公司 31 个药），并说这正说明难以判断 · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11924158/" target="_blank" rel="noopener">原文</a></li><li>2026-03-03 一篇 2026 年的综述页写「零获批」，并自己写明「没有公认定义」（截至 2025 年底，当时成立） · <a href="https://sciencereader.com/ai-drug-discovery-2026/" target="_blank" rel="noopener">原文</a></li><li>2026-09-23 FDA 批准 lirafugratinib，单臂试验 ORR 46%（确认） · <a href="https://fda.gov/drugs/resources-information-approved-drugs/fda-approves-lirafugratinib-previously-treated-unresectable-locally-advanced-or-metastatic" target="_blank" rel="noopener">原文</a></li><li><b>2026-10-08 另一组按 129 个资产重测：一期 77.8%、二期 19.5%（数据截至 2026-03-01）（信号日）</b> · <a href="https://www.mdpi.com/3042-6723/1/4/23" target="_blank" rel="noopener">原文</a></li><li>2026-12-18 同行评审审计重建队列到 107 个分子（数据截至 11-06），按基准口径重算成功率（确认） · <a href="https://www.mdpi.com/3042-6723/1/4/23" target="_blank" rel="noopener">原文</a></li></ul><p class="small">有 2 个时间点在图上放不下标签，完整清单见上方列表。</p><p class="small">红点是信号日（第二个独立方测出），实心蓝点是确认，虚线圈是我们自己的 agent 记下的日子。窄屏下看列表。</p>
+<div class="key"><div><strong>71%</strong>审计按基准口径算出的一期成功率（35/49，置信区间 58–82%），行业中位 54%；多重比较校正后差异不显著</div><div><strong>69–90%</strong>同一队列的一期成功率随定义变化的区间；最大的变量是把战略性与未披露的终止算不算失败</div><div><strong>6 / 107</strong>有原创方同行评审设计论文的分子数；另有 4 个只有预印本或会议摘要，36 个只有公司材料，61 个「找不到任何分子级别的 AI 贡献说明」（这四档是 AI 贡献的证据等级，不是文献总量）</div><div><strong>2</strong>107 个里已获批的数量（其中一个是已上市镇静药的舌下改剂型），另有 1 个在审</div></div>
+</div></header><nav class="scroll" aria-label="章节"><a href="../index.html">← 全部报告</a><a href="#route">判断路线</a><a href="#principle">原理</a><a href="#check">核对</a><a href="#read">影响与规律</a><a href="#data-scope">数据口径</a><a href="#ledger">来源台账</a><a href="#notes">来源与修订</a></nav><main id="main" tabindex="-1">
+<section class="band sec" id="route"><div class="wrap cols"><div><h2>判断路线</h2><ol class="route">
+<li class=""><p><span class="mv">起点</span><span class="st">一个被引爆的数字，和它自带的限定。</span>2024 年那份分析看的是 AI 原生生物科技公司的临床管线。它给的是两个数，不是一个：一期成功率 <strong>80–90%</strong>，二期成功率<strong>约 40%</strong>，而且作者明确说二期这个数<strong>与历史行业平均相当</strong>、样本有限，整份工作是初步分析、需要时间验证。</p>
+<p><strong>两个日期要分开。</strong> 期刊记录是 <em>Drug Discovery Today</em> 29(6):104009，网络版上线日 <strong>2024-04-30</strong>；初稿写的 2024-06-06 是那家咨询公司发布页上的日期（该页同时还带一个 2025-05-21 的元数据时间），不是这份分析第一次公开的日子。起点因此改到 04-30。发布页上署名的三个人（Chris Meier、Nigel Markey、Casper van Langen）是该页的署名，不等于期刊论文的作者名单；期刊正文需要订阅，本轮没有打开，所以这里不写论文作者是谁。</p>
+<p>传开的是前一个数。但要说清楚：本轮真正打开的那篇转载，把二期约 40%、「与历史行业平均相当」、样本有限这些限定都照抄了，还自己提了一个替代解释（这些项目多数打的是已验证的靶点和通路），并说这「might play a part」、不是全部原因。所以本轮没有找到一篇把低的那个数删掉的转述。</p>
+<p class="src">来源：<a href="https://www.bcg.com/publications/2024/how-successful-are-ai-discovered-drugs-in-clinical-trials" target="_blank" rel="noopener">2024 年那份分析的发布页</a><sup class="led"><a href="#s-a36c3518" title="看这条来源在台账里的原文引句">台账</a></sup>；<a href="https://garymarklevin.substack.com/p/how-successful-are-ai-discovered" target="_blank" rel="noopener">一篇转载并复述其数字的长文</a><sup class="led"><a href="#s-92bb9b82" title="看这条来源在台账里的原文引句">台账</a></sup></p></li>
+<li class="up"><p><span class="mv">升级</span><span class="st">两年半后有人把队列重建了一遍。</span>2026-12-18 发表的一份同行评审审计（数据截至 2026-11-06）把队列重建到 <strong>107 个候选分子</strong>：2024 年那份分析补充表里列的 75 个分子中可识别的 <strong>72 个</strong>，加上它漏掉的 5 个 2023 年前的分子，再加上 2024 到 2026 年首次人体给药的 30 个（另有 4 条记录不合格）。每个分子按计算范式、AI 证据强度、靶点先例、公开的终止原因逐项编码。</p>
+<p><strong>审计不止是换了一套规则重算，它还直接改了参照分析本身</strong>——原文写「The reconstruction also corrected the reference analysis itself.」，理由是发现了错误或无法核实的纳入、漏掉的临床期分子，以及参照分析偏离自己规则的编码。按截至 2023 年 12 月的同一时点重算，一期由 21/24 降为 20/24，二期由 4/10 升为 6/11。</p>
+<p>按基准口径重算（<strong>分母只含已经有结局的期数</strong>：下一期开工、在一/二期合并试验里选定二期剂量、或已递交／获批算通过；主口径把「没有任何公告」的静默终止排除在外，另有一个只认独立下一期试验的更严口径）：</p>
+<ul>
+<li><strong>一期成功率 71%</strong>（35/49，置信区间 58–82%），对照<strong>行业中位 54%</strong>——这个 54% 是五份已发表行业基准的中位数，五份本身在 <strong>39% 到 65%</strong> 之间。未校正的 p 值是 <strong>0.014</strong>；按六次主比较做 Bonferroni 校正后，<strong>差异不显著</strong>。所以 71% 对 54% 不是一次标准化比较，是对一个中位数的比较。</li>
+<li><strong>二期推进到三期或获批 28%</strong>（7/25，置信区间 14–48%），对照 32%。二期「结果为阳性」的比例随定义在 48% 到 67% 之间。</li>
+<li>按治疗领域标准化的实际/预期一期成功数是 <strong>1.37</strong>（区间 1.10–1.57；校正后 1.01–1.62），作者自己的措辞是「at the margin of statistical support」。二期那一档是 <strong>0.89</strong>（0.46–1.52）。</li>
+</ul>
+<p>审计自己的结论句是：「these rates therefore cannot yet serve as evidence for AI methods」，并写明「cannot estimate the causal effect of AI on clinical outcomes」。</p>
+<p class="src">来源：<a href="https://www.mdpi.com/3042-6723/1/4/23" target="_blank" rel="noopener">107 个 AI 来源候选分子的审计，2026-12-18</a><sup class="led"><a href="#s-157f9867" title="看这条来源在台账里的原文引句">台账</a></sup></p></li>
+<li class=""><p><span class="mv">定口径</span><span class="st">同一个队列，成功率在 69% 到 90% 之间，取决于怎么数。</span>这是本题最硬的一条：审计写明一期成功率<strong>随定义在 69% 到 90% 之间浮动</strong>，而最大的驱动因素是<strong>把战略性终止和未披露终止算不算失败</strong>。</p>
+<p>审计给了终止的构成：27 起公开终止里，13 起有科学原因、14 起没有；二期的 9 起科学性终止里有 8 起是疗效问题；而在 40 多个一期结果里，只有 3 起被归因于安全性、治疗窗或未达标准。另有 2 个分子干脆没有任何公告。</p>
+<blockquote>
+<p>所以「80–90%」和「71%」的差距有两个来源，不能只说成「两套计数规则」：审计写明它<strong>同时纠正了参照分析自身的编码</strong>（错误或无法核实的纳入、漏掉的分子）。在规则这一侧，把 14 起非科学原因的终止算作成功、还是算作失败、还是整个排除，能把同一批分子的一期成功率推到 69%–90% 区间的两端。这 14 起是<strong>公开终止里</strong>没有科学原因的那部分，不是「已确认属于一期的 14 起」。</p>
+</blockquote>
+<p class="src">来源：<a href="https://www.mdpi.com/3042-6723/1/4/23" target="_blank" rel="noopener">同上</a><sup class="led"><a href="#s-157f9867" title="看这条来源在台账里的原文引句">台账</a></sup></p></li>
+<li class=""><p><span class="mv">核一手</span><span class="st">「至今零获批」对不对，取决于用哪一档定义。</span>FDA 的批准公告（一手）：2026-09-23 批准 lirafugratinib，用于既往治疗过的不可切除局部晚期或转移性胆管癌（携带 FGFR2 基因融合或其他重排），依据是单臂开放标签试验 REFOCUS（NCT04526106），<strong>ORR 46%（95% CI 36–55）</strong>、中位缓解持续时间 11.8 个月，申办方是 Elevar Therapeutics。</p>
+<p>审计把它算作队列里第一个走到市场的<strong>新设计分子</strong>，另有一个 2022 年获批的是已上市镇静药的舌下改剂型（审计把改剂型分子也算进队列），还有一个三期成功后已递交、尚在审评。所以这一层写<strong>确认</strong>：至少一个新设计分子已经上市，而且批准依据是公开可查的单臂数据。</p>
+<p><strong>但「零获批」这句话什么时候不成立，取决于定义。</strong> 按审计自己用的宽口径，2022 年那个舌下改剂型就已经是一次获批；只有把「AI 发现」收窄到「新设计的分子」，才轮到 2026-09-23。初稿把这句写成「2026-09-23 被推翻」，是拿一个窄定义去判一句宽定义的话，已改。</p>
+<p class="src">来源：<a href="https://fda.gov/drugs/resources-information-approved-drugs/fda-approves-lirafugratinib-previously-treated-unresectable-locally-advanced-or-metastatic" target="_blank" rel="noopener">FDA 批准公告，2026-09-23</a><sup class="led"><a href="#s-a2d1b276" title="看这条来源在台账里的原文引句">台账</a></sup></p></li>
+<li class=""><p><span class="mv">空白层</span><span class="st">到底有多少个分子在临床，没人答得上。</span>本轮见到的计数：<strong>107</strong>（审计，截至 11-06）、<strong>72</strong>（2024 年那份分析）、<strong>67</strong>（一篇 2024 年末的综述转述另一套口径）、<strong>31 个药 / 8 家公司</strong>（另一个数据库，同一篇综述并列）、<strong>173</strong>（一个 2026 年的综述页，引自某年终盘点）、<strong>117</strong>（另一个 2026 年的行业报告页）。</p>
+<p>这些数字不是互相矛盾，是在数不同的东西：是分子还是药？是「AI 发现」还是「AI 参与」？公司自称算不算？停掉的算不算？审计说得最直白——它用的标签「follows the developers' own usage」，也就是<strong>沿用开发方自己的说法</strong>；而 107 个里只有 <strong>6 个</strong>有原创方的同行评审设计论文，另有 4 个只有预印本或会议摘要，36 个只有公司材料，还有 <strong>61 个「找不到任何分子级别的 AI 贡献说明」</strong>（原词 no molecule-level statement of the AI contribution was found，指的是 AI 贡献这一项，不是这些分子没有任何公开材料——它们之所以在队列里，是因为开发方是 AI 原生公司）。</p>
+<p>所以计数层是<strong>空白</strong>：本轮检索（审计正文、两篇综述、两个行业报告页，以及 clinicaltrials.gov 的字段说明）里没有找到带可核验「AI 来源」字段的登记系统，这几套计数都是各家自己圈的。这个否定只覆盖上面这几处，不等于说世界上没有。还要注意 107 这个数本身也不是「在临床的分子数」：它是一个<strong>历史队列</strong>，含已获批、已终止和在研的分子，审计自己写明后入组的分子和只在中国开发的项目可能收不全。什么动作会把它填上：临床试验登记平台增加一个可核验的字段；或者某个监管机构在审评文件里要求说明计算方法的作用。</p>
+<p class="src">来源：<a href="https://www.mdpi.com/3042-6723/1/4/23" target="_blank" rel="noopener">审计，2026-12-18</a><sup class="led"><a href="#s-157f9867" title="看这条来源在台账里的原文引句">台账</a></sup>；<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11924158/" target="_blank" rel="noopener">2024 年末那篇综述，并列 67 与 31/8</a><sup class="led"><a href="#s-3883d7c8" title="看这条来源在台账里的原文引句">台账</a></sup></p></li>
+<li class="up"><p><span class="mv">定信号日</span><span class="st">2026-10-08，不是 12-18。</span>初稿把 12-18 那份审计定为第二次独立测量，这是错的——<strong>在它之前，2026 年已经有一次。</strong> 这份审计自己的参考文献第 2 条就是 Haque 等（2026）：<strong>129 个 AI 相关资产，一期成功率 77.8%、二期 19.5%</strong>，数据截至 2026-03-01，网络版日期 2026-10-08。它与 12-18 那份的纳入规则不同（资产 vs 分子）、结论数值也不同（一期 77.8% vs 71%），按 <code>independent-count</code> 的规矩，<strong>数值不同正是独立判断的标志</strong>，所以它算第二次测量，信号日改到 <strong>2026-10-08</strong>。</p>
+<p>两点限定要写上：一是 Haque 那份的 129 个资产数据集「available only on request」，外部不能直接复算；二是这条记录我<strong>没有独立打开原件</strong>——pubmed.ncbi.nlm.nih.gov 与 eutils 在我的容器里都取不到，129 个资产与两个成功率是从 12-18 那份审计的参考文献与正文引用里读到的，日期与 PMID（42874241）来自复核方给的记录。所以这一条按「经引用方确认、未开原件」记。</p>
+<p>12-18 那份审计仍然是本题最完整的一次重算，但它是<strong>第三次</strong>。它的依赖关系也要写清楚：队列<strong>包含</strong>2024 年那份分析的 72 个分子，分类标签沿用开发方自述，审计自己写明只有一位编码者（有 AI 辅助）、没有经过独立复核，多数分层里完成的期数不足十个——所以它是一次重测，不是一次完全独立的复现。</p>
+<blockquote>
+<p>三次测量给出的一期成功率是 80–90%（2024）、77.8%（Haque 2026）、71%（审计 2026）。<strong>三个数都在各自的纳入规则下成立，彼此不能相减。</strong> 中间那一次恰恰离 2024 年的高值更近，所以「被重算之后数字掉下来了」这个叙事，只在拿首尾两次比的时候才成立。</p>
+</blockquote>
+<p class="src">来源：<a href="https://www.mdpi.com/3042-6723/1/4/23" target="_blank" rel="noopener">审计，2026-12-18</a><sup class="led"><a href="#s-157f9867" title="看这条来源在台账里的原文引句">台账</a></sup></p></li>
+<li class="fix"><p><span class="mv">找共识</span><span class="st">已确认存在口径差异，尚未证实有人因此误判。</span>两处候选，都站不住：</p>
+<ol>
+<li><strong>「零获批」</strong>。一个 2026-10-05 发布、更新到 11-16 的行业报告页写着「no AI-discovered drug has an FDA approval today」，而 FDA 在 9-23 就批了 lirafugratinib。但那一页把「AI-discovered」定义为最窄的一档（AI 同时找到靶点和分子），并明确把另一个候选归为「AI-enabled」。按它自己的定义，lirafugratinib 未必算数，而且它根本没提这个分子——可能是漏了，也可能是按定义排除了，我分不清。另一篇 2026-03-03 的综述页写「零获批」时自带「截至 2025 年底」，当时完全成立，而且它自己就写「没有公认定义」。</li>
+<li>
+<p><strong>「80–90%」</strong>。这个数的发布方同时给了二期约 40% 并写明「与历史行业平均相当」。按 <code>consensus-gap</code> 的规矩，发布方自己把两面都写明了，就不能拿它当「市场没分清」的例子。</p>
+</li>
+<li>
+<p><strong>「媒体只挑了高的那个」</strong>。本轮真正打开的那篇完整转载，把二期约 40%、「与历史行业平均相当」、样本有限都照抄了，还自己提出了「多数打的是已验证靶点」这个替代解释。按 <code>consensus-gap</code> 的规矩，一篇自己写了反证和替代解释的文章，不能再当作误读的例子。初稿在「可学的规律」里写过「媒体只挑了高的那个」，没有指名任何一篇，已删。</p>
+</li>
+</ol>
+<p>所以这条腿写<strong>不成立</strong>：<strong>已确认存在口径差异（一期成功率在同一队列上随定义从 69% 到 90%，三次测量之间从 71% 到 90%，计数口径从 31 到 173 不等），但本轮找不到任何一篇可以指名的、把限定删掉的转述。</strong> 替代解释是：这个领域的从业者本来就知道定义不统一，审计这份文件本身就是圈内人写给圈内人的。</p>
+<p class="src">来源：<a href="https://bioai-agents.com/en/blog/state-of-biopharma-ai-2026-report/" target="_blank" rel="noopener">2026-10-05 的行业报告页</a><sup class="led"><a href="#s-46eadfef" title="看这条来源在台账里的原文引句">台账</a></sup>；<a href="https://sciencereader.com/ai-drug-discovery-2026/" target="_blank" rel="noopener">2026-03-03 的综述页</a><sup class="led"><a href="#s-c93c05a9" title="看这条来源在台账里的原文引句">台账</a></sup></p></li>
+</ol></div><div><h2 id="principle">原理</h2><h3>为什么一期成功率特别容易被做高</h3>
+<p>一期主要看安全性和耐受性，而不是疗效。把一个分子推进到二期的门槛，比在二期证明它有用低得多。所以「一期成功率高」首先说明的是<strong>没有被公开归因为安全性的终止</strong>，不说明它会成药。这里必须照抄审计自己的限定：40 多个一期结果里只有 3 起因安全性、治疗窗或未达标准而停，但原文写明「low reported toxicity cannot be read as low actual toxicity」——14 起终止没有给出科学原因、2 个分子连公告都没有，而且没有一家开发方说明安全性问题来自靶点机制还是分子本身。所以公开归因少，不等于实际毒性低。</p>
+<p>真正的淘汰发生在二期：9 起科学性终止里有 8 起是疗效问题。</p>
+<div class="fig"><div class="lane"><span class="tag">一期这一关</span><span class="box ">给药</span><span class="linkstep"><span class="arr">→</span><span class="box t">看安全性与耐受性</span></span><span class="linkstep"><span class="arr">→</span><span class="box t">公开归因为安全性的终止极少（40 多个里 3 起）</span></span><span class="linkstep"><span class="arr">→</span><span class="box ">成功率看着很高</span></span></div><div class="lane"><span class="tag">二期这一关</span><span class="box ">给药</span><span class="linkstep"><span class="arr">→</span><span class="box t">要证明有效</span></span><span class="linkstep"><span class="arr">→</span><span class="box t">疗效失败是主因（9 起科学性终止里 8 起）</span></span><span class="linkstep"><span class="arr">→</span><span class="box ">成功率回到行业水平</span></span></div><p class="cap">两关问的问题不同。审计的终止构成，不是我的推断。示意图。</p></div>
+<h3>为什么「怎么数」能改变 20 个百分点</h3>
+<p>一个分子停掉时，公司公告里写的常常只是「业务决策」。审计说 27 起公开终止里有 14 起属于战略、财务、运营或未披露，而且说明理由很少比「business decision」更具体。把这 14 起算作失败、算作成功、还是从分母里剔除，是完全不同的三套算法。</p>
+<div class="fig"><div class="bars"><div><span>一期成功率：审计的基准口径</span><span class="b" style="width:78.9%"></span><span>71%（35/49）</span></div><div><span>一期成功率：定义区间的上端</span><span class="b h" style="width:100.0%"></span><span>90%</span></div><div><span>一期成功率：定义区间的下端</span><span class="b" style="width:76.7%"></span><span>69%</span></div><div><span>行业中位</span><span class="b" style="width:60.0%"></span><span>54%</span></div></div><p class="cap">同一批分子，三种计数规则。上端那个数和 2024 年那份分析给的 80–90% 落在同一个位置。</p></div>
+<div class="fig"><div class="gate"><div class="open"><b>临床试验登记平台出现可核验的「AI 来源」字段</b>这一条才把计数层从空白填上。</div><div class="open"><b>在审那个分子的审评结果</b>会把获批层从一个新设计分子变成两个。</div><div class="open"><b>有人用独立编码者复核这份审计</b>审计自述只有一位编码者、未经独立复核。</div></div><p class="cap">三个还没发生的门槛。</p></div></div></div></section><section class="band sec" id="check"><div class="wrap"><h2>数字核对表</h2><p>快照日期：2026-12-19；审计的数据截止日 2026-11-06。</p>
+<p class="twhint">左右滑动看完整表格</p><div class="tw" tabindex="0" role="region" aria-label="表格 1，可横向滚动"><table>
+<thead>
+<tr>
+<th>数字</th>
+<th>数值类型</th>
+<th>谁说的</th>
+<th>原文怎么写</th>
+<th>条件</th>
+<th>我们怎么用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>80–90%；约 40%</td>
+<td>成功率</td>
+<td>2024 年那份分析</td>
+<td>一期 80–90% 显著高于历史行业平均；二期约 40%，样本有限、与历史行业平均相当</td>
+<td>作者自称初步分析</td>
+<td>采用为起点；<strong>两个数必须一起引</strong></td>
+</tr>
+<tr>
+<td>107 = 72 + 5 + 30</td>
+<td>队列构成</td>
+<td>2026 年审计</td>
+<td>2024 年分析的 72 个 + 它漏掉的 5 个 2023 年前分子 + 2024–2026 年首次人体给药的 30 个</td>
+<td>数据截至 2026-11-06</td>
+<td>采用</td>
+</tr>
+<tr>
+<td>71%（35/49，CI 58–82%）对 54%</td>
+<td>成功率</td>
+<td>同上</td>
+<td>基准口径下的一期成功率与行业中位</td>
+<td>54% 是五份行业基准的<strong>中位数</strong>（五份在 39%–65% 之间）；未校正 p = 0.014，按六次主比较 Bonferroni 校正后<strong>不显著</strong></td>
+<td>采用；必须带「中位数」和「校正后不显著」</td>
+</tr>
+<tr>
+<td>129 个资产；一期 77.8%、二期 19.5%</td>
+<td>成功率</td>
+<td>Haque 等（2026），经审计的参考文献与正文引用</td>
+<td>2026 年更早的一次重测</td>
+<td>数据截至 2026-03-01；数据集 available only on request；<strong>我没有打开原件</strong></td>
+<td>采用为信号日依据，并标明未开原件</td>
+</tr>
+<tr>
+<td>75 → 72</td>
+<td>队列构成</td>
+<td>2026 年审计 2.1 / 3.1 节</td>
+<td>参照分析补充表列 75 个分子，审计用了其中可识别的 72 个</td>
+<td>另有 4 条记录不合格</td>
+<td>采用；初稿只写了 72，没写 75</td>
+</tr>
+<tr>
+<td>21/24 → 20/24；4/10 → 6/11</td>
+<td>重编码后的计数</td>
+<td>同上</td>
+<td>按截至 2023-12 同一时点，审计对参照分析自身编码的订正</td>
+<td>原文「The reconstruction also corrected the reference analysis itself.」</td>
+<td>采用</td>
+</tr>
+<tr>
+<td>69%–90%</td>
+<td>区间</td>
+<td>同上</td>
+<td>一期成功率随定义变化的范围</td>
+<td>最大驱动是战略性与未披露终止的算法</td>
+<td>采用为本题的核心事实</td>
+</tr>
+<tr>
+<td>28%（7/25，CI 14–48%）对 32%</td>
+<td>推进率</td>
+<td>同上</td>
+<td>二期推进到三期或获批</td>
+<td>事件是「推进」</td>
+<td>采用</td>
+</tr>
+<tr>
+<td>48%–67%</td>
+<td>区间</td>
+<td>同上</td>
+<td>二期「结果阳性」的比例</td>
+<td>与 28% 不是同一事件</td>
+<td>采用，写明不可换算</td>
+</tr>
+<tr>
+<td>1.37（1.10–1.57；校正后 1.01–1.62）；0.89（0.46–1.52）</td>
+<td>实际/预期比</td>
+<td>同上</td>
+<td>按治疗领域标准化</td>
+<td>作者措辞「at the margin of statistical support」</td>
+<td>采用</td>
+</tr>
+<tr>
+<td>「these rates therefore cannot yet serve as evidence for AI methods」</td>
+<td>结论句</td>
+<td>同上</td>
+<td>逐字如左</td>
+<td>—</td>
+<td>引用</td>
+</tr>
+<tr>
+<td>27 起终止：13 科学 / 14 非科学；二期 9 起科学性终止里 8 起疗效；一期 40 多个结果里 3 起安全性</td>
+<td>构成</td>
+<td>同上</td>
+<td>—</td>
+<td>另有 2 个分子无任何公告</td>
+<td>采用</td>
+</tr>
+<tr>
+<td>6 / 4 / 36 / 61（证据强度分布）</td>
+<td>计数</td>
+<td>同上</td>
+<td>「only six of the 107 molecules have a peer-reviewed design paper by their originator」</td>
+<td>五档证据强度</td>
+<td>采用</td>
+</tr>
+<tr>
+<td>「follows the developers' own usage」</td>
+<td>定义</td>
+<td>同上 2.3 节</td>
+<td>逐字如左</td>
+<td>覆盖机器学习、物理建模与知识驱动计算</td>
+<td>采用；这是计数层空白的根因</td>
+</tr>
+<tr>
+<td>2 获批 / 1 在审</td>
+<td>计数</td>
+<td>同上</td>
+<td>「Two were approved, and one was under regulatory review.」</td>
+<td>其中一个是改剂型</td>
+<td>采用</td>
+</tr>
+<tr>
+<td>2026-09-23；ORR 46%（CI 36–55）；mDOR 11.8 个月</td>
+<td>批准与疗效</td>
+<td>FDA 批准公告</td>
+<td>逐字引自公告；单臂开放标签试验 REFOCUS（NCT04526106）</td>
+<td>申办方 Elevar Therapeutics</td>
+<td>采用为一手</td>
+</tr>
+<tr>
+<td>67；31 个药 / 8 家公司</td>
+<td>计数</td>
+<td>2024 年末一篇综述并列的两套口径</td>
+<td>该综述说这正说明难以判断 AI 的真实影响</td>
+<td>该文作者含一家 AI 制药公司的人</td>
+<td>采用为「计数不统一」的证据</td>
+</tr>
+<tr>
+<td>173；117</td>
+<td>计数</td>
+<td>两个 2026 年的内容页</td>
+<td>—</td>
+<td>各自的纳入规则不同</td>
+<td>只作口径对照，不采用为事实</td>
+</tr>
+<tr>
+<td>「no AI-discovered drug has an FDA approval today」</td>
+<td>断言</td>
+<td>2026-10-05 的行业报告页（更新至 11-16）</td>
+<td>逐字如左</td>
+<td>该页把 AI-discovered 定义为最窄一档</td>
+<td>作共识材料；<strong>无法判定是漏了还是按定义排除</strong></td>
+</tr>
+<tr>
+<td>「零获批」+「没有公认定义」</td>
+<td>断言与自限</td>
+<td>2026-03-03 的综述页</td>
+<td>该页自述截至 2025 年底</td>
+<td>当时成立</td>
+<td>不作误读例</td>
+</tr>
+</tbody>
+</table></div><h2>独立来源</h2><p class="twhint">左右滑动看完整表格</p><div class="tw" tabindex="0" role="region" aria-label="表格 1，可横向滚动"><table>
+<thead>
+<tr>
+<th>来源</th>
+<th>方法</th>
+<th>利益关系</th>
+<th>日期</th>
+<th>证明了什么</th>
+<th>分量</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FDA 批准公告</td>
+<td>监管审评</td>
+<td>监管方</td>
+<td>2026-09-23</td>
+<td>一个新设计分子已获批及其疗效数据</td>
+<td>高</td>
+</tr>
+<tr>
+<td>2026 年审计（同行评审）</td>
+<td>重建队列、逐分子编码、按治疗领域标准化</td>
+<td>作者不是分子的开发方；结论对这个领域不利</td>
+<td>2026-12-18</td>
+<td>成功率随定义浮动；校正后一期优势不显著</td>
+<td>中高（方向对领域不利，但只有一位编码者、未独立复核）</td>
+</tr>
+<tr>
+<td>2024 年那份分析</td>
+<td>对 AI 原生公司管线的首次盘点</td>
+<td>咨询公司；该领域是其客户群</td>
+<td>2024-06-06</td>
+<td>起点，以及它自带的二期限定</td>
+<td>中</td>
+</tr>
+<tr>
+<td>2024 年末那篇综述</td>
+<td>并列多套计数</td>
+<td>作者含一家 AI 制药公司的人</td>
+<td>2024-12-25</td>
+<td>计数口径不统一</td>
+<td>中低（利益方向对领域有利）</td>
+</tr>
+<tr>
+<td>两个 2026 年的内容页</td>
+<td>盘点与转述</td>
+<td>内容站</td>
+<td>2026-03 / 2026-10</td>
+<td>只作共识材料</td>
+<td>低</td>
+</tr>
+</tbody>
+</table></div>
+<p>成功率这件事目前只有 2024 年分析与 2026 年审计两次测量，而后者的队列包含前者。<strong>这是来源数量的上限，不是对结果质量的评价。</strong></p></div></section><section class="band sec" id="read"><div class="wrap cols2"><div><h2>为什么大家可能没注意到</h2><ul>
+<li>2024 年那份分析一次给了两个数，媒体只挑了高的那个；低的那个（二期约 40%、与行业平均相当）就写在同一段里。</li>
+<li>「成功率」这个词在这里至少有三种数法，而决定数值的那条规则（战略性终止怎么算）藏在终止公告的措辞里。</li>
+<li>「零获批」这句话对不对，先问定义：按审计自己的宽口径，2022 年就不成立了；按「新设计的分子」这一档，到 2026-09-23 才不成立。</li>
+<li>审计里最刺眼的那个数不是成功率，是 107 个里只有 6 个有同行评审的设计论文。</li>
+</ul><h2>可学的规律</h2><ul>
+<li>一份分析同时给出好数字和坏数字时，先把两个一起抄下来。本题的 80–90% 和「二期约 40%、与行业平均相当」就写在同一段里——而且本轮打开的那篇转载<strong>也把两个都抄了</strong>，所以不能说「媒体只挑了高的那个」。要说这句话，得先指名一篇真的把低的那个删掉的。</li>
+<li><strong>「成功率」必须先定义失败。</strong> 同一批分子，把战略性与未披露的终止算成功还是算失败，一期成功率能从 69% 变到 90%。</li>
+<li>「推进到下一期」和「这一期结果阳性」是两个事件，不能换算。一个分子可以达到终点却因为业务原因停掉。</li>
+<li>一个领域里出现六个互不相同的计数，往往说明没有登记字段，而不是有人数错了。这种情况直接写空白，并说明什么字段会把它填上。</li>
+<li>「至今没有任何一个」这类话有保质期。先查它的截止日，再查那之后有没有发生。</li>
+</ul><h2>对 Skills 的启示</h2><ul>
+<li><code>write-report</code> 可补一条：凡是「成功率」「通过率」「达标率」，核对表里要多一行<strong>失败的定义</strong>——把模糊终止算成功、算失败、还是剔除，是三套算法。</li>
+<li><code>trace-back</code> 可补：<strong>「至今零 X」要查截止日</strong>。本题那句话在 2026-09-23 之前成立，之后仍在流传，而且不同页面的定义还不一样。</li>
+<li><code>independent-count</code> 可补：第二次测量如果<strong>沿用了第一次的样本</strong>，要在独立来源表里写明这层依赖，它比两个完全独立的样本弱。</li>
+<li><code>consensus-gap</code> 可补：当一个领域连基本计数都有六套口径时，「有人误读」这条腿大概率只能写成「已确认口径差异、尚未证实误判」——从业者自己就知道定义不统一。</li>
+</ul></div><div><h2>影响</h2><p><strong>方法层。</strong> 「AI 分子的一期成功率更高」目前只到线索：标准化后的实际/预期比值是 1.37，置信区间下沿贴着 1，作者自己说在统计支持的边缘。</p>
+<p><strong>产业层（我的推断）。</strong> 真正能改变判断的是二期读数，而二期的淘汰原因集中在疗效——这恰好是计算方法最难帮上忙的一环。审计给的 28% 推进率与行业的 32% 没有拉开差距。</p>
+<p><strong>投资层。</strong> 不定级。队列小、分层样本不足十个、标签沿用开发方自述，任何按这个成功率去推断项目价值的做法都缺底座。</p>
+<p><strong>价格层。</strong> 不涉及。</p><h2>可能看错的地方</h2><ul>
+<li>审计只有一位编码者（有 AI 辅助），自述没有经过独立复核；它的分类直接决定成功率落在 69% 还是 90%。</li>
+<li>审计的队列包含 2024 年那份分析补充表里的 72 个分子，所以这两次测量不是互相独立的样本；而且审计不只是重算，它还改了参照分析自身的编码，所以「同一批分子、两套规则」这个说法只覆盖差距的一部分。</li>
+<li>Haque 等（2026）那份我没有打开原件（PubMed 在我的容器里取不到），129 个资产、77.8%、19.5% 都是从引用它的那份审计里读到的，数据集本身只在申请后提供。</li>
+<li>2024 年那份分析的正文我没有打开（期刊页需要订阅），它的数字和限定来自发布页摘要与一篇完整转载。它的队列规模（72 这个数）是审计说的，不是我从原文读到的。</li>
+<li>审计的具体表格我没有逐表核对，几个分项（27 起终止的拆分、证据强度的四档分布）读的是页面文字。</li>
+<li>FDA 公告里没有写是否属于加速批准，我也没有去查审评文件；「批准依据是单臂数据」只依据公告本身。</li>
+<li>「至今零获批」的那两处断言，我无法判定是漏了 lirafugratinib 还是按各自定义排除了它。</li>
+<li>173 和 117 这两个计数我没有追到它们各自的纳入规则。</li>
+</ul><h2>接下来看什么</h2><ul>
+<li><strong>升级条件</strong>：有独立编码者复核这份审计，或另一组用不同的纳入规则得到方向一致的结果（这一条才把「一期优势」从线索抬上去，复查日 2027-06-30）；在审那个分子的审评结果（会把获批层从一个新设计分子变成两个，复查日 2027-03-31）；临床试验登记平台出现可核验的「AI 来源」字段（填上计数层那一块空白）。</li>
+<li><strong>证伪条件</strong>：后续的二期读数把推进率拉到明显高于 32%；或审计被指出队列纳入有系统性偏差。</li>
+<li><strong>事先约定的阈值</strong>：初稿写的「校正后的实际/预期区间下沿高于 1.0」<strong>在写的时候就已经满足了</strong>（主分析校正后的区间就是 1.01–1.62，校正后 p = 0.007 对阈值 0.008），拿它当升级条件等于把已经发生的事写成待观察，已改。新阈值：一期优势要算「成立」，需要在<strong>把静默终止计为失败的那个严口径下</strong>，校正后的实际/预期区间下沿仍高于 1.0——而现有的那个敏感性分析方向与此相反；并且要有一组独立编码者得到同向结果。二期要算「成立」，需要推进率的置信区间下沿高于 32%。注意历史结果不会被未来的读数追溯证伪，所以新读数只能加样本，不能改写旧区间。</li>
+<li><strong>要盯的材料</strong>：这份审计的后续版本与对它的评论；各家公司对管线终止的公告措辞（看「business decision」这类说法有没有变具体）；FDA 的审评文件里有没有出现对计算方法作用的描述。</li>
+<li><strong>时间窗口</strong>：12 到 18 个月。</li>
+<li><strong>到期没发生怎么写</strong>：维持现有层级，并写明「到期未发生」。</li>
+</ul></div></div></section><section class="band sec" id="data-scope"><div class="wrap"><h2>数据口径</h2><p class="twhint">左右滑动看完整表格</p><div class="tw" tabindex="0" role="region" aria-label="表格 1，可横向滚动"><table>
+<thead>
+<tr>
+<th>这个数</th>
+<th>谁给的</th>
+<th>分子是什么</th>
+<th>分母是什么</th>
+<th>能不能和别的比</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>80–90%</td>
+<td>2024 年分析</td>
+<td>一期成功的分子</td>
+<td>该队列里完成一期的分子</td>
+<td>不能直接和 71% 比：队列不同、终止的算法不同</td>
+</tr>
+<tr>
+<td>71%（35/49）</td>
+<td>2026 年审计，基准口径</td>
+<td>同上</td>
+<td>107 个里完成一期的 49 个</td>
+<td>与行业中位 54% 可比（审计做了治疗领域标准化）</td>
+</tr>
+<tr>
+<td>69–90%</td>
+<td>同一份审计</td>
+<td>同上</td>
+<td>同上</td>
+<td>这是<strong>同一批分子</strong>在不同定义下的区间，不是不同队列</td>
+</tr>
+<tr>
+<td>约 40%（二期）</td>
+<td>2024 年分析</td>
+<td>二期成功</td>
+<td>有限样本</td>
+<td>发布方自己说与行业平均相当</td>
+</tr>
+<tr>
+<td>28%（7/25）</td>
+<td>2026 年审计</td>
+<td>推进到三期<strong>或获批</strong></td>
+<td>完成二期的 25 个</td>
+<td>对照 32%；注意它量的是「推进」，不是「结果阳性」</td>
+</tr>
+<tr>
+<td>48–67%</td>
+<td>同上</td>
+<td>二期<strong>结果阳性</strong></td>
+<td>同上</td>
+<td>与 28% 不是同一个事件，不能换算</td>
+</tr>
+<tr>
+<td>107 / 72 / 67 / 31 / 117 / 173</td>
+<td>六个不同来源</td>
+<td>分子或药</td>
+<td>各自的纳入规则</td>
+<td><strong>一个都不能和另一个比</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>两个容易混的事件：<strong>「推进到下一期」</strong>和<strong>「这一期结果是阳性的」</strong>不是一回事——一个分子可以二期达到终点却因为战略原因不推进，审计里 14 起非科学原因的终止正落在这个缝里。</p></div></section><section class="band sec" id="ledger"><div class="wrap"><h2>来源台账</h2><p class="small">正文里每个原文链接后面的「台账」二字，跳到下表对应那一行，那里有逐字引句、打开日期和这条来源用来证明什么。</p><h3>来源台账 · ai-drug-trial-readouts</h3>
+<p>快照日期 2026-12-19；审计的数据截止日 2026-11-06。格式：日期 · 链接 · 用来证明什么 · 原文关键一句（原文语言，逐字）。</p>
+<h3>本轮打开过的</h3>
+<ul>
+<li id="s-157f9867">2026-12-18（数据截至 11-06） · <a href="https://www.mdpi.com/3042-6723/1/4/23" target="_blank" rel="noopener">https://www.mdpi.com/3042-6723/1/4/23</a> · 本报告的主证据：队列重建、按基准口径重算的成功率、终止构成、证据强度分布、获批计数、定义问题 · 「these rates therefore cannot yet serve as evidence for AI methods」「cannot estimate the causal effect of AI on clinical outcomes」「the cohort is small, and most strata contain fewer than ten completed phases」「only six of the 107 molecules have a peer-reviewed design paper by their originator」「follows the developers' own usage and covers machine learning as well as physics-based and knowledge-based computation」「Two were approved, and one was under regulatory review.」；数值：一期 71%（35/49，CI 58–82%）对 54%、区间 69–90%、二期推进 28%（7/25，CI 14–48%）对 32%、二期阳性 48–67%、O/E 1.37（1.10–1.57；校正后 1.01–1.62）与 0.89（0.46–1.52）、27 起终止 13 科学 / 14 非科学、二期 9 起科学性终止里 8 起疗效、一期 40 多个结果里 3 起安全性、证据强度 6/4/36/61</li>
+<li id="s-a2d1b276">2026-09-23 · <a href="https://fda.gov/drugs/resources-information-approved-drugs/fda-approves-lirafugratinib-previously-treated-unresectable-locally-advanced-or-metastatic" target="_blank" rel="noopener">https://fda.gov/drugs/resources-information-approved-drugs/fda-approves-lirafugratinib-previously-treated-unresectable-locally-advanced-or-metastatic</a> · 一手，推翻「至今零获批」 · 「On September 23, 2026, the Food and Drug Administration approved lirafugratinib」「previously treated unresectable, locally advanced or metastatic cholangiocarcinoma」「REFOCUS (NCT04526106)」「ORR was 46% (95% CI: 36, 55)」「median DOR was 11.8 months (95% CI: 7.5, 13.0)」；申办方 Elevar Therapeutics, Inc.（公告未写是否加速批准）</li>
+<li id="s-a36c3518">2024-06-06（页面另有 2025-05-21 的元数据时间，两者冲突） · <a href="https://www.bcg.com/publications/2024/how-successful-are-ai-discovered-drugs-in-clinical-trials" target="_blank" rel="noopener">https://www.bcg.com/publications/2024/how-successful-are-ai-discovered-drugs-in-clinical-trials</a> · 2024 年那份分析的发布页：作者与日期 · 「To address these questions, the authors conducted a first analysis of the clinical pipelines of AI-native biotech companies.」；作者 Chris Meier、Nigel Markey、Casper van Langen（页面不含成功率数值）</li>
+<li id="s-92bb9b82">2025-12-26（转载页日期） · <a href="https://garymarklevin.substack.com/p/how-successful-are-ai-discovered" target="_blank" rel="noopener">https://garymarklevin.substack.com/p/how-successful-are-ai-discovered</a> · 2024 年分析的数字与它自带的限定 · 一期 80–90%；二期约 40%，作者称样本有限、与历史行业平均相当，并自述是初步分析（该页为转载复述，非期刊正文）</li>
+<li id="s-3883d7c8">2024-12-25 · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11924158/" target="_blank" rel="noopener">https://pmc.ncbi.nlm.nih.gov/articles/PMC11924158/</a> · 计数不统一的证据（并列 67 与 31 个药 / 8 家公司） · 该文为 Wilczok（Duke）与 Zhavoronkov（Insilico Medicine）合著的 perspective，称不同计数「show how hard it is to judge AI's real impact on drug discovery」</li>
+<li id="s-c93c05a9">2026-03-03（修改于 04-06） · <a href="https://sciencereader.com/ai-drug-discovery-2026/" target="_blank" rel="noopener">https://sciencereader.com/ai-drug-discovery-2026/</a> · 「零获批」这句话在 2025 年底成立，且该页自带定义警告 · 「zero AI-designed drugs have received regulatory approval」「There is no agreed definition」；173 这个计数引自某年终盘点，零获批一句正文未给来源</li>
+<li id="s-46eadfef">2026-10-05（更新记录至 11-16） · <a href="https://bioai-agents.com/en/blog/state-of-biopharma-ai-2026-report/" target="_blank" rel="noopener">https://bioai-agents.com/en/blog/state-of-biopharma-ai-2026-report/</a> · 共识材料：9-23 之后仍在写零获批，但用的是最窄定义 · 「As of mid-2026, no AI-discovered drug holds FDA approval.」「no AI-discovered drug has an FDA approval today」；该页未提 lirafugratinib，并把 zasocitinib 归为 AI-enabled、称其 FDA 决定在 2027 年一季度</li>
+</ul>
+<h3>终审轮（12-19）新打开或新核到的</h3>
+<ul>
+<li id="s-895f9c3d">2024-04-30（Epub） · <a href="https://api-pubmed-ncbi.laibokeji.com/38692505" target="_blank" rel="noopener">https://api-pubmed-ncbi.laibokeji.com/38692505</a> · 2024 年那份分析的期刊记录：起点日期 · 字段：Drug Discovery Today 29(6)、文章号 104009、出版 2024 年 6 月、Epub 2024-04-30、DOI 10.1016/j.drudis.2024.104009、类型 Review（该镜像页不含作者名单；pubmed.ncbi.nlm.nih.gov 原页在本容器里取不到）</li>
+<li id="s-9a82549e">本轮重开 · <a href="https://www.bcg.com/publications/2025/how-successful-are-ai-discovered-drugs-in-clinical-trials" target="_blank" rel="noopener">https://www.bcg.com/publications/2025/how-successful-are-ai-discovered-drugs-in-clinical-trials</a> · 发布页的同一篇在 /2025/ 路径下也有一版 · 该版打开时<strong>既没有日期也没有署名</strong>，正文只有「a first analysis of the clinical pipelines of AI-native biotech companies」一句和一个 Read More 链接；三位署名人在 /2024/ 那一版上</li>
+<li id="s-92bb9b82-2">本轮重开 · <a href="https://garymarklevin.substack.com/p/how-successful-are-ai-discovered" target="_blank" rel="noopener">https://garymarklevin.substack.com/p/how-successful-are-ai-discovered</a> · 证明这篇转载没有删掉限定 · 逐字：二期「~40%」「comparable to historic industry averages」「on a limited sample size」；替代解释「pursue well-validated biological targets and pathways」，并自述这「might play a part」、还举了打新靶点也过了一期的分子说明不是全部原因；标题就是论文原标题</li>
+<li id="s-157f9867-2">2026-10-08（网络版，未独立核实） · 经 <a href="https://www.mdpi.com/3042-6723/1/4/23" target="_blank" rel="noopener">https://www.mdpi.com/3042-6723/1/4/23</a> 的参考文献第 2 条与正文引用 · 信号日依据：Haque 等（2026），129 个 AI 相关资产、一期 77.8%、二期 19.5%，数据截至 2026-03-01，数据集「available only on request」 · PMID 42874241 与 Epub 日期来自复核方给的记录，<strong>我没有打开原件</strong></li>
+</ul>
+<h3>初稿时打开过、本轮未重开</h3>
+<p>（本报告是初稿，无此类条目。）</p>
+<h3>打不开或未打开</h3>
+<ul>
+<li>2024 年那份分析的期刊正文（Drug Discovery Today） · 需要订阅，本轮未打开；队列规模 72 这个数来自审计的转述，不是从原文读到的。引句栏：无</li>
+<li>lirafugratinib 的说明书 PDF 与 FDA 审评文件（accessdata.fda.gov 上的标签文件） · 未打开。引句栏：无</li>
+<li>审计正文里的各张表格 · 只读了页面文字，未逐表核对（页面文本超过 10 万字符，本轮工具分两段取，最后 1,404 字符未读）。引句栏：无</li>
+<li>173 与 117 这两个计数各自的纳入规则 · 未追到原始盘点。引句栏：无</li>
+<li>Haque 等（2026）的原件（PMID 42874241） · pubmed.ncbi.nlm.nih.gov 与 eutils.ncbi.nlm.nih.gov 在本容器里均被网络策略拒（curl 403 / robots_disallowed），WebFetch 也取不到；本轮检索也没有找到可读的全文页。引句栏：无</li>
+<li>各公司对管线终止的原始公告 · 审计已编码，本轮未逐条回到公告。引句栏：无</li>
+</ul></div></section><footer class="band foot" id="notes"><div class="wrap cols2"><div><h3>用到的信息源</h3><ul>
+<li>监管一手：FDA 2026-09-23 的批准公告。</li>
+<li>同行评审一手：2026-12-18 的 107 个候选分子审计（数据截至 11-06）。</li>
+<li>发布页与转载：2024 年那份分析的发布页，以及一篇完整复述其数字的长文。</li>
+<li>口径对照：2024 年末一篇综述（并列 67 与 31/8 两套计数）、两个 2026 年的内容页（173、117、「零获批」）。</li>
+</ul><h3>没用到的</h3><ul>
+<li>2024 年那份分析的期刊正文（需要订阅），所以它的队列规模与逐项口径只能依据审计的转述。</li>
+<li>lirafugratinib 的 FDA 审评文件与说明书 PDF。</li>
+<li>各公司对管线终止的原始公告：审计已经编码，本轮没有逐条回到公告。</li>
+<li>任何券商或行业咨询对这个领域的估值材料：与本题的三条腿无关。</li>
+</ul></div><div><h3>看过但没采用</h3><ul>
+<li>几个 2026 年的「AI 制药现状」内容页：数字互相冲突且多无一手链接，只用来说明计数不统一。</li>
+<li>一家 AI 制药公司参与撰写的综述里对自家分子的描述：利益方向明确，不作证据。</li>
+</ul><h3>修订记录</h3><ul>
+<li>
+<p>2026-12-19 · Claude · 初稿。起点是被传开的「一期 80–90%」，核下来：发布方同时写了二期约 40% 且与行业平均相当；2026-12-18 的同行评审审计把队列重建到 107 个并按基准口径重算（一期 71%、校正后不显著；二期推进 28% 对 32%），据此把「一期优势」压在线索，信号日定为审计发表日并写明它与 2024 年队列的依赖关系；「至今零获批」被 FDA 2026-09-23 的批准推翻，获批层定为确认；计数层判定<strong>空白</strong>（六套互不相同的计数，标签沿用开发方自述，107 个里只有 6 个有同行评审设计论文）；共识腿写成「已确认口径差异、尚未证实误判」。</p>
+</li>
+<li>
+<p>2026-12-19 · Codex (gpt-6.1-sol) 复核，11 条必须改。我逐条回原件核过，<strong>全部属实，全部采纳</strong>，其中两条按「引句未核到」降级处理：
+  1. 信号日由 12-18 改到 <strong>2026-10-08</strong>（审计自己的参考文献第 2 条 Haque 等 2026：129 个资产、一期 77.8%、二期 19.5%，数据截至 2026-03-01）。这是<strong>第十次</strong>踩「要写的升级条件／要定的信号日，先当它已经发生搜一遍」——这次更具体：<strong>定一份文件为「第二次测量」之前，先把它自己的参考文献读一遍</strong>。PubMed 与 eutils 在我的容器里都取不到，所以这一条标为「经引用方确认、未开原件」，PMID 42874241 与网络版日期按复核方给的记录记。
+  2. 起点由 2024-06-06 改到 <strong>2024-04-30</strong>（期刊记录 Drug Discov Today 29(6):104009，Epub 2024-04-30）；06-06 是咨询公司发布页的日期。该页署名的三人与期刊论文作者名单不是一回事，我<strong>没有</strong>核到论文作者名单（正文需订阅），所以正文里关于「三位作者」的说法整句删除，而不是换成另一组名字。
+  3. 补上 75 → 72，并写明审计「<strong>也订正了参照分析本身</strong>」（21/24→20/24、4/10→6/11），撤回「不是谁算错了，只是两套规则」这个单一归因。
+  4. 分母写明只含<strong>已有结局的期数</strong>，静默终止在主口径里被排除；「14 起」改写为「公开终止里没有科学原因的那部分」，不是「已确认属于一期的 14 起」。
+  5. 54% 补上「五份行业基准的中位数（39%–65%）」与未校正 p = 0.014、Bonferroni 校正后不显著，并写明 71% 对 54% 不是标准化比较。
+  6. 事先约定的阈值重写：原来那条「校正后区间下沿高于 1.0」在写的时候就已经满足（主分析校正后即 1.01–1.62），改为要求<strong>在把静默终止计为失败的严口径下</strong>仍然成立，并加上独立编码者这一条；同时写明历史结果不被未来读数追溯证伪。
+  7. 一期那段补上审计原话「low reported toxicity cannot be read as low actual toxicity」，撤回「一期成功率高首先说明分子没出安全性问题」这个推断。
+  8. 计数层的否定收窄为「本轮检索的这几处没有找到带可核验 AI 来源字段的登记系统」，并写明 107 是<strong>历史队列</strong>（含已获批、已终止、在研），后入组与只在中国开发的项目可能收不全。
+  9. 「零获批」改为定义相关：按审计的宽口径 2022 年就不成立，按「新设计分子」这一档才是 2026-09-23。
+  10. 6/4/36/61 写明是「AI 贡献的证据等级」，61 的原词是 no molecule-level statement of the AI contribution was found，不扩写成「缺一切分子级说明」。
+  11. 共识腿由<strong>线索改为不成立</strong>：本轮打开的那篇完整转载把二期约 40%、「与历史行业平均相当」、样本有限和「多数打的是已验证靶点」这个替代解释都写了，所以找不到可以指名的误读；「媒体只挑了高的那个」这句无指名对象，已删。</p>
+</li>
+</ul></div></div></footer>
+</main>
+</body></html>

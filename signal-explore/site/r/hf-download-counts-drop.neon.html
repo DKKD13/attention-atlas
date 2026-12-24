@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>下载量掉了四到五成：站得住的只有「客户端少发了重复请求」和「下载数不等于用户数」</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Noto+Serif+SC:wght@400;600;700&display=swap">
+<meta name="claude:search" content="中文信号判断路线报告集：每份报告讲一个正在发生的 AI 或半导体变化，按判断顺序写先看到什么、核对了什么、为什么升级或降级，附原理示意图、数字核对表、独立来源表和原文链接。版式像周刊社论页，白底黑字配红色强调。">
+<meta name="description" content="模型库按「对查询文件的每一次 HTTP 请求」计下载。2026 年 8–9 月起，vLLM 与 transformers 改成每次加载只解析一次版本号，热缓存下单次加载的请求数从 4 降到 1。这条机制是一手文本写明的；下降多少、下降里有没有真实使用的变化、GGUF 是否可作对照，本轮都证不了。计数规则今年也动过一次（diffusers 模块化管线的文件被列入计数），所以不能说「规则一个字都没改」。">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#10191e);--ink:light-dark(#121212,#e9eef0);--mute:light-dark(#4d5559,#a9b6bc);
+--red:light-dark(#e3120b,#ff5a4e);--slate:light-dark(#2e6f8e,#7fb6d0);--panel:light-dark(#e3ecf0,#18262d);
+--rule:light-dark(#d2d9dc,#2b3b43);--hi:light-dark(#fde3e1,#3a1d1c);
+--on-red:light-dark(#ffffff,#10191e);--down-ink:light-dark(#a10c07,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.75 Inter,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Source Serif 4","Noto Serif SC","Songti SC",serif;line-height:1.2;margin:0}
+h1{font-size:clamp(30px,4.6vw,46px)}
+h2{font-size:clamp(24px,3.2vw,34px);margin-bottom:12px}
+h3{font-size:20px;margin:30px 0 10px}
+a{color:var(--slate);text-underline-offset:2px;overflow-wrap:anywhere}
+p,li,td,th,code,.lede,.key div{overflow-wrap:anywhere}
+p{margin:0 0 14px}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding-block:clamp(26px,4vw,56px);padding-inline:max(5vw,16px)}
+.top{border-bottom:1px solid var(--rule)}
+.tab{display:inline-flex;align-items:center;min-height:44px;background:var(--red);color:var(--on-red);font-weight:600;font-size:14px;padding:3px 12px;margin-bottom:18px;text-decoration:none}
+.lede{font-size:19px;max-width:780px;margin-top:16px}
+.small{font-size:14px;color:var(--mute)}
+.tiers{display:flex;flex-wrap:wrap;align-items:flex-start;gap:6px;margin:12px 0 4px}
+.tier{display:inline-block;max-width:100%;font-size:14px;font-weight:600;line-height:1.4;padding:3px 8px;border:1.5px solid var(--red);color:var(--red);text-wrap:pretty}
+.tier.l1{border-color:var(--mute);color:var(--mute)}
+.tier.l0{border:1.5px dashed var(--mute);color:var(--mute);font-weight:400}
+.tier.l3{background:var(--slate);border-color:var(--slate);color:var(--on-red)}
+.meta{font-size:14px;color:var(--mute);margin-top:8px}
+.tierkey{margin:6px 0 0;font-size:13px;color:var(--mute)}
+.foot .cols2>div>h3:first-child{margin-top:0}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+.ver{display:inline-flex;border:1.5px solid var(--ink);margin:0 0 18px 10px;vertical-align:top;font-size:14px}
+.ver a{display:inline-flex;align-items:center;min-height:44px;padding:3px 12px;color:var(--ink);text-decoration:none}
+.ver a[aria-current=page]{background:var(--ink);color:var(--bg);font-weight:600}
+.ver a:focus-visible{outline:3px solid var(--slate);outline-offset:2px}
+.vernote{font-size:13px;color:var(--mute);margin:-8px 0 12px}
+nav.scroll{display:flex;gap:18px;white-space:nowrap;overflow-x:auto;padding:4px max(5vw,16px);border-bottom:1px solid var(--rule);font-size:15px;background:var(--bg)}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
+nav a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;color:var(--ink);text-decoration:none;border-bottom:2px solid transparent;flex:none}
+nav a:is(:hover,:focus-visible){border-color:var(--red)}
+.track{position:relative;height:104px;margin-top:22px}
+.track .base{position:absolute;left:0;right:0;top:48px;height:2px;background:var(--rule)}
+.track .span{position:absolute;top:47px;height:4px;background:var(--slate)}
+.dot{position:absolute;top:42px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--bg);border:3px solid var(--slate)}
+.dot.sig{background:var(--red);border-color:var(--red)}
+.dot.ok{background:var(--slate)}
+.dot.us{border-color:var(--mute);border-style:dashed}
+.lab{position:absolute;font-size:13px;line-height:1.25;white-space:nowrap;color:var(--mute);max-width:min(320px,100%);overflow:hidden;text-overflow:ellipsis}
+.lab.r{transform:translateX(-100%)}
+.lab.clamped{transform:none}
+.lab.sig{color:var(--red);font-weight:600}
+.axis{display:flex;justify-content:space-between;font-size:12.5px;color:var(--mute)}
+.evs{display:block;font-size:13.5px;color:var(--mute);line-height:1.6;margin:6px 0 0;padding-left:18px}
+.evs.show{display:block}
+@media(max-width:700px){.lab{display:none}.track{height:44px}.track .base,.track .span{top:20px}.dot{top:14px}.track.dense{display:none}}
+.key{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-top:22px;border-top:2px solid var(--ink)}
+.key div{padding:14px 16px 14px 0;border-bottom:1px solid var(--rule)}
+.key strong{display:block;font-size:28px;font-family:"Source Serif 4","Noto Serif SC",serif;line-height:1.15}
+.key div:first-child strong{color:var(--ink)}
+.sec{border-top:6px solid var(--ink)}
+.cols{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+.cols2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+@media(max-width:860px){.cols,.cols2{grid-template-columns:1fr}}
+.panel{background:var(--panel);padding:18px 20px}
+ol.route{list-style:none;padding:0;margin:0;border-left:2px solid var(--rule)}
+ol.route>li{position:relative;padding:0 0 24px 22px}
+ol.route>li::before{content:"";position:absolute;left:-7px;top:9px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--mute)}
+ol.route>li.up::before{background:var(--red);border-color:var(--red)}
+ol.route>li.down::before{background:var(--bg);border-color:var(--red)}
+ol.route>li.fix::before{background:var(--mute);border-color:var(--mute)}
+ol.route>li.end::before{background:var(--ink);border-color:var(--ink)}
+.mv{display:inline-block;font-size:13px;font-weight:600;padding:0 8px;margin-right:8px;border-radius:2px;background:var(--panel);color:var(--ink);vertical-align:2px}
+li.up .mv{background:var(--red);color:var(--on-red)}
+li.down .mv{background:var(--hi);color:var(--down-ink)}
+li.end .mv{background:var(--ink);color:var(--bg)}
+.st{font-weight:600}
+.src{font-size:14px;color:var(--mute)}
+sup.led{font-size:11px;line-height:1;margin-left:2px;white-space:nowrap}
+sup.led a{color:var(--mute);text-decoration:none;border-bottom:1px dotted var(--mute)}
+sup.led a:hover,sup.led a:focus{color:var(--ink);border-bottom-color:var(--ink)}
+tr:target,li:target{outline:2px solid var(--red);outline-offset:-2px}
+blockquote{margin:8px 0 14px;padding:6px 14px;border-left:3px solid var(--slate);font-size:15.5px;background:var(--panel)}
+blockquote p{margin:4px 0}
+ul,ol{padding-left:20px;margin:0 0 14px}li{margin-bottom:6px}
+.tw{overflow-x:auto;margin:0 0 18px}
+.tw:focus-visible{outline:2px solid var(--slate);outline-offset:2px}
+.twhint{font-size:13px;color:var(--mute);margin:0 0 4px}
+@media(min-width:760px){.twhint{display:none}}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:14px;line-height:1.55;font-variant-numeric:tabular-nums}
+th,td{text-align:left;vertical-align:top;padding:8px 10px 8px 0;border-bottom:1px solid var(--rule)}
+th{border-bottom:2px solid var(--ink);font-weight:600;white-space:nowrap}
+.fig{margin:6px 0 18px;background:var(--panel);padding:16px 18px}
+.fig .cap{font-size:14px;color:var(--mute);margin-top:10px}
+.lane{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:8px 0}
+.lane .tag{width:100%;font-size:14px;font-weight:600}
+.box{border:1.5px solid var(--ink);padding:3px 8px;font-size:13.5px;background:var(--bg)}
+.box.t{border-color:var(--slate);color:var(--slate)}
+.box.loop{border-color:var(--red);color:var(--red);font-weight:600}
+.arr{color:var(--mute);font-size:14px}
+.linkstep{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;max-width:100%}
+.linkstep .box{white-space:normal}
+.grid100{display:grid;grid-template-columns:repeat(20,1fr);gap:3px;max-width:420px}
+.grid100 i{display:block;aspect-ratio:1;background:var(--rule)}
+.grid100 i.on{background:var(--red)}
+.bars div{display:grid;grid-template-columns:6.5em minmax(0,1fr) 6em;gap:8px;align-items:center;font-size:14px;margin:6px 0}
+.bars span.b{display:block;height:16px;background:var(--slate);min-width:2px}
+.bars span.b.zero{display:none}
+.bars span.b.h{background:var(--red)}
+.gate{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:4px;font-size:13.5px}
+.gate div{padding:10px;background:var(--bg);border-top:3px solid var(--slate)}
+.gate div.open{border-top:3px dashed var(--red)}
+.gate b{display:block;font-size:14px;margin-bottom:4px}
+.foot{border-top:1px solid var(--rule)}
+.cards{display:grid;gap:0;border-top:2px solid var(--ink)}
+.card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,260px);gap:24px;padding:22px 0;border-bottom:1px solid var(--rule);color:var(--ink);text-decoration:none}
+.card:is(:hover,:focus-visible) h3{color:var(--slate)}
+.card:focus-visible{outline:2px solid var(--slate);outline-offset:4px}
+.card:active{background:var(--panel)}
+.card h3{margin:0 0 8px}
+@media(max-width:760px){.card{grid-template-columns:1fr;gap:6px}}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0 18px}
+@media(max-width:600px){.flow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));counter-reset:step}.flow .arr{display:none}.flow .box::before{counter-increment:step;content:counter(step) ". ";color:var(--mute)}}
+.skip{position:absolute;left:16px;top:-48px;background:var(--bg);padding:8px;z-index:10}
+.skip:focus{top:8px}
+.empty{padding:24px 0;border-block:1px solid var(--rule)}
+h1,h2,h3{text-wrap:balance}
+p,li{text-wrap:pretty}
+.key strong,.meta,.axis{font-variant-numeric:tabular-nums}
+</style></head><body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="band top"><div class="wrap">
+<a class="tab" href="../index.html">信息探索报告 · 截至 2026-12-19</a><span class="ver" role="group" aria-label="版本"><a href="hf-download-counts-drop.html" data-v="orig">原文</a><a href="hf-download-counts-drop.neon.html" data-v="neon" aria-current="page">Neon 润色</a></span><p class="vernote">这一版由 gemini-4-neon 只改了文字：36 段改写，0 段没通过数字和名称核对、保留原文。标题、摘要句、表格、时间线、数字卡片、链接和引文都与原文逐字相同。</p><script>(function(){var K='se-ver';document.querySelectorAll('.ver a').forEach(function(a){a.addEventListener('click',function(){try{localStorage.setItem(K,a.dataset.v);var h=document.documentElement;sessionStorage.setItem('se-y',String(window.scrollY/Math.max(1,h.scrollHeight-h.clientHeight)))}catch(e){}})});try{var y=sessionStorage.getItem('se-y');if(y!==null){sessionStorage.removeItem('se-y');addEventListener('load',function(){var h=document.documentElement;scrollTo(0,parseFloat(y)*(h.scrollHeight-h.clientHeight))})}}catch(e){}})();</script>
+<h1>下载量掉了四到五成：站得住的只有「客户端少发了重复请求」和「下载数不等于用户数」</h1>
+<div class="tiers"><span class="tier l0">计数规则今年没动过：不成立</span><span class="tier l3">客户端在减少重复请求：确认</span><span class="tier l3">下载数不等于用户数：确认</span><span class="tier l1">下降四到五成这个幅度：线索</span><span class="tier l0">「同期两条公开序列方向相反」：不成立</span><span class="tier l0">「GGUF 不受这次改动影响，可作对照」：不成立</span><span class="tier l0">下降里有多少对应真实使用变化：空白</span><span class="tier l0">共识差距这条腿：不成立</span><span class="tier l0">投资层：不定级</span></div>
+<p class="tierkey">灰色虚框＝非定级或另记类收尾（不成立／空白／未证实／不定级／另记），不是禁用，也不是没加载完。</p>
+<p class="lede">模型库按「对查询文件的每一次 HTTP 请求」计下载。2026 年 8–9 月起，vLLM 与 transformers 改成每次加载只解析一次版本号，热缓存下单次加载的请求数从 4 降到 1。这条机制是一手文本写明的；下降多少、下降里有没有真实使用的变化、GGUF 是否可作对照，本轮都证不了。计数规则今年也动过一次（diffusers 模块化管线的文件被列入计数），所以不能说「规则一个字都没改」。</p>
+<p class="meta">信号日 未定 · 窗口 6 到 12 个月 · 作者 Claude · 复核 Codex（12 条，退回重做）→ Claude 终审</p>
+<div class="track dense"><div class="base"></div><div class="span" style="left:2.2%;width:95.5%"></div><div class="dot start" style="left:2.2%" title="2026-08-10"></div><div class="dot ev" style="left:40.3%" title="2026-09-30"></div><div class="dot sig" style="left:97.0%" title="2026-12-15"></div><div class="dot ev" style="left:97.8%" title="2026-12-16"></div><span class="lab r sig" style="left:97.0%;top:0px" title="12-15 Interconnects 的 Nathan Lambert 公布曲线：七月以来下降 40–50%">12-15 Interconnects 的 Nathan Lambert 公布曲线：七月以来下降 40–50%</span><span class="lab" style="left:2.2%;top:0px" title="08-10 vLLM 改为每次加载只解析一次 Hub 版本号（日期取自分析者，他链了 vLLM PR 49990）">08-10 vLLM 改为每次加载只解析一次 Hub 版本号（日期取自分析者，他链了 vLLM PR 49990）</span><span class="lab" style="left:40.3%;top:64px" title="09-30 transformers 侧改动生效（日期取自分析者，他链了 PR 47611）">09-30 transformers 侧改动生效（日期取自分析者，他链了 PR 47611）</span><span class="lab r" style="left:97.8%;top:19px" title="12-16 另一份年度盘点：池子的滚动 30 天总量从 3 亿到 7.69 亿，并明说下载不是用户数">12-16 另一份年度盘点：池子的滚动 30 天总量从 3 亿到 7.69 亿，并明说下载不是用户数</span></div><div class="axis"><span>2026-08-07</span><span>2026-12-19</span></div><ul class="evs show"><li>08-10 vLLM 改为每次加载只解析一次 Hub 版本号（日期取自分析者，他链了 vLLM PR 49990）（起点） · <a href="https://github.com/vllm-project/vllm/pull/49990" target="_blank" rel="noopener">原文</a></li><li>09-30 transformers 侧改动生效（日期取自分析者，他链了 PR 47611） · <a href="https://github.com/huggingface/transformers/pull/47611" target="_blank" rel="noopener">原文</a></li><li><b>12-15 Interconnects 的 Nathan Lambert 公布曲线：七月以来下降 40–50%（信号日）</b> · <a href="https://www.interconnects.ai/p/can-you-trust-hugging-face-downloads" target="_blank" rel="noopener">原文</a></li><li>12-16 另一份年度盘点：池子的滚动 30 天总量从 3 亿到 7.69 亿，并明说下载不是用户数 · <a href="https://benchlm.ai/blog/posts/2026-in-open-models" target="_blank" rel="noopener">原文</a></li></ul><p class="small">红点是信号日（第二个独立方测出），实心蓝点是确认，虚线圈是我们自己的 agent 记下的日子。窄屏下看列表。</p>
+<div class="key"><div><strong>4 → 1</strong>热缓存下 AutoModel.from_pretrained 的 HTTP 请求数（AutoTokenizer 6→3，pipeline 9→3）。是 HTTP 请求数，不是计入下载的请求数，两者之间本轮没有换算关系</div><div><strong>40–50%</strong>七月以来的下降幅度。只有一位分析者的一张图，样本是他自选的「核心模型」，正文在付费墙后，本轮没能重数</div><div><strong>34 → 8</strong>sentence-transformers 跟进 PR 3890 自报的热缓存请求数。它是已经存在的跟进，要算进基线；2026-09-01 已由 tomaarsen 合并（Mac 本机留存的 PR 原件 merged_at）</div></div>
+</div></header><nav class="scroll" aria-label="章节"><a href="../index.html">← 全部报告</a><a href="#route">判断路线</a><a href="#principle">原理</a><a href="#check">核对</a><a href="#read">影响与规律</a><a href="#ledger">来源台账</a><a href="#notes">来源与修订</a></nav><main id="main" tabindex="-1">
+<section class="band sec" id="route"><div class="wrap cols"><div><h2>判断路线</h2><ol class="route">
+<li class=""><p><span class="mv">起点</span><span class="st">一条下行曲线，和一句「缓存修好了」。</span>2026 年 12 月中旬开始流传：模型库的下载量从七月起掉了四到五成，原因是客户端改了缓存逻辑。<strong>这句话里要分开核的东西有四样</strong>：计数规则有没有变；客户端行为有没有变；掉了多少；掉的部分里有没有真实使用的变化。本轮只有前两样拿到了一手文本。</p></li>
+<li class=""><p><span class="mv">核对一</span><span class="st">计数规则今年动过一次（不成立：「一个字都没改」）</span>发布方的<a href="https://huggingface.co/docs/hub/models-download-stats" target="_blank" rel="noopener">下载统计说明页</a><sup class="led"><a href="#s-d575cc94" title="看这条来源在台账里的原文引句">台账</a></sup>写的规则是：</p>
+<blockquote>
+<p><strong>「Every HTTP request to these files, including <code>GET</code> and <code>HEAD</code>, will be counted as a download.」</strong></p>
+</blockquote>
+<p>「these files」是一组查询文件，默认 <code>config.json</code>、<code>config.yaml</code>、<code>hyperparams.yaml</code>、<code>params.json</code>、<code>meta.yaml</code>，各库可以覆盖。初稿说这一页「没有变更说明、没有日期」，于是推出「规则今年没动过」。<strong>这个推论是错的</strong>：页面没写变更说明，不等于规则没变更。</p>
+<p>直接反例是 <a href="https://github.com/huggingface/hub-docs/pull/2687" target="_blank" rel="noopener">hub-docs PR 2687</a><sup class="led"><a href="#s-acc07ade" title="看这条来源在台账里的原文引句">台账</a></sup>，标题「Count modular_model_index.json downloads for diffusers repos」。它的 Changes 第一段把 <code>modular_model_index.json</code> 加进这页 diffusers 的计数过滤条件，理由逐字是「matching the internal codebase」——也就是说<strong>服务端的计数代码先改了，文档随后跟上</strong>。我本轮重开这一页，diffusers 那段过滤代码里确实已有这一条，前面注释「Downloaded from diffusers lib through modular pipelines」。</p>
+<p>这次规则变动的方向是<strong>多计</strong>（把一类原来不计的加载计进去），范围只限 diffusers 的模块化管线仓库，所以它不能解释七月以后的下降。但它足以推翻「规则一个字都没改」，也说明这个指标的规则会在文档之外先动。PR 页面的存档副本（2026-09-27）不显示合并状态；首轮 Mac 本机留存的 PR 原件（reviews/hf-download-counts-drop-evidence/pr2687.json）里，merged_at 是 <strong>2026-08-06</strong>，由 Pierrci 合并。</p></li>
+<li class=""><p><span class="mv">核对二</span><span class="st">客户端在减少重复请求（确认）</span>transformers 的 <a href="https://github.com/huggingface/transformers/pull/47611" target="_blank" rel="noopener">PR 47611</a><sup class="led"><a href="#s-c1aa2a38" title="看这条来源在台账里的原文引句">台账</a></sup>（标题「Resolve the Hub revision once per load instead of passing a private <code>_commit_hash</code> around」）在每个公开加载入口顶部解析一次版本号。它报的是<strong>热缓存下的 HTTP 请求数</strong>：<code>AutoModel.from_pretrained</code> 4 → 1，<code>AutoTokenizer.from_pretrained</code> 6 → 3，<code>pipeline("text-classification")</code> 9 → 3。PR 正文的 TL;DR 只写「Results in less HTTP calls (i.e. faster loading)」，不提下载计数。</p>
+<p>vLLM 的 <a href="https://docs.vllm.ai/en/latest/api/vllm/transformers_utils/repo_utils/" target="_blank" rel="noopener">API 文档</a><sup class="led"><a href="#s-62221c30" title="看这条来源在台账里的原文引句">台账</a></sup>写同一机制：「Resolving the commit hash once prevents repeated HTTP calls downstream.」同类改动还有 <a href="https://github.com/huggingface/diffusers/pull/14340" target="_blank" rel="noopener">diffusers PR 14340</a><sup class="led"><a href="#s-2a7115e3" title="看这条来源在台账里的原文引句">台账</a></sup>（「one HTTP call per file, and no guarantee that two calls land on the same commit」→「resolves the revision once, at the top of the loading entrypoints」）和底层的 <a href="https://github.com/huggingface/huggingface_hub/pull/4604" target="_blank" rel="noopener">huggingface_hub PR 4604</a><sup class="led"><a href="#s-61411160" title="看这条来源在台账里的原文引句">台账</a></sup>（新增 <code>resolve_revision</code>；五文件下载热缓存 10 次 → 1 次）。</p>
+<p><strong>这几份不是互相独立的证据。</strong> <a href="https://github.com/vllm-project/vllm/pull/49990" target="_blank" rel="noopener">vLLM PR 49990</a><sup class="led"><a href="#s-7a02fe7a" title="看这条来源在台账里的原文引句">台账</a></sup> 的作者自述「I'm maintainer of the <code>huggingface_hub</code> which handles all the download/cache system」；复核称四份都出自同一批人。我读到的页面没显示另外三份的作者名，所以「作者是同一批人」这一句是复核核到、我未自开。上一稿接着把评审也写成了同一位维护者，<strong>这是改过头了</strong>。第二轮复核核到，评审各不相同：transformers PR 47611 由 Cyrilvallez 批准（APPROVED），diffusers PR 14340 由 sayakpaul 评审，vLLM 那份另有评审人（我未自开）。所以要分三列记：</p>
+<ul>
+<li><strong>作者</strong>：同源（vLLM 那份作者自述是 huggingface_hub 维护者；其余为复核核到）——是一次改动的扩散，不是几个项目各自独立发现同一件事；</li>
+<li><strong>评审</strong>：各库自己的维护者，各不相同；</li>
+<li><strong>验收</strong>：每个下游库的维护者各自批准合并，这是对「改动在本库里成立」的局部验收，不是对下载计数影响的独立测量。</li>
+</ul>
+<p>机制层仍然是确认，因为每一份都是改动者自己的一手文本、并经各库维护者批准；但它作为「发现」的分量是「一处来源、多处落地」。</p></li>
+<li class=""><p><span class="mv">核对三</span><span class="st">请求数降幅和下载数降幅之间没有换算关系。</span>初稿的图把「4 次 HTTP」直接画成「计 4 次下载」，图注又说「4→1 是上限不是等式」。<strong>两句都不成立。</strong></p>
+<p>只有对查询文件（如 <code>config.json</code>）的请求才计数。PR 只报了总请求数，没有报这些请求各打在哪个文件上。所以，计入下载的请求数可能不变（省掉的全是非查询文件的请求），也可能从 1 降到 0（连查询文件那一次也省了）。降幅可以比 75% 小，也可以比它大。<strong>HTTP 降幅既不是下载降幅的等式，也不是它的上限。</strong></p>
+<div class="fig"><div class="lane"><span class="tag">情形 A</span><span class="box ">热缓存一次加载</span><span class="linkstep"><span class="arr">→</span><span class="box t">HTTP 请求 4 → 1</span></span><span class="linkstep"><span class="arr">→</span><span class="box ">省掉的 3 次都不是查询文件</span></span><span class="linkstep"><span class="arr">→</span><span class="box ">计入下载数不变</span></span></div><div class="lane"><span class="tag">情形 B</span><span class="box ">热缓存一次加载</span><span class="linkstep"><span class="arr">→</span><span class="box t">HTTP 请求 4 → 1</span></span><span class="linkstep"><span class="arr">→</span><span class="box ">省掉的包括查询文件那一次</span></span><span class="linkstep"><span class="arr">→</span><span class="box ">计入下载数可以降到 0</span></span></div><div class="lane"><span class="tag">本轮能确认的</span><span class="box ">热缓存一次加载</span><span class="linkstep"><span class="arr">→</span><span class="box t">HTTP 请求变少</span></span><span class="linkstep"><span class="arr">→</span><span class="box ">对计数的影响方向向下</span></span><span class="linkstep"><span class="arr">→</span><span class="box ">幅度未知</span></span></div><p class="cap">两种情形都与 PR 报的「4→1」相容。PR 没有说明省掉的请求打在哪些文件上，所以本轮无法判断是哪一种。</p></div></li>
+<li class=""><p><span class="mv">核对四</span><span class="st">四到五成只有一个人量过（线索）</span>下降幅度的唯一出处是 Interconnects 的 Nathan Lambert <a href="https://www.interconnects.ai/p/can-you-trust-hugging-face-downloads" target="_blank" rel="noopener">2026-12-15 那篇</a><sup class="led"><a href="#s-342ef404" title="看这条来源在台账里的原文引句">台账</a></sup>：「There's a clear bend in the curve, with a 40-50% reduction in downloads per period of time.」</p>
+<p>初稿写「分析者没给 PR 编号」，<strong>这是错的</strong>：同文第一节「Here are the specific commits when this changed for vLLM, Transformers, and Diffusers」直接链了 vLLM PR 49990、transformers PR 47611、diffusers PR 14340。所以 9 月 30 日与 PR 47611 的对应是他做的，不是我。</p>
+<p>这一层仍是<strong>线索</strong>：样本是他自选的一组「核心模型」，正文在付费墙后。上一稿写「公开数据集、换台机器就能复算」，和原分析的数据来源对不上——他的模型清单仓库 README 写明项目起于「private daily download data from HuggingFace」。不过，第二轮复核从他看板的静态资源里取到了 dashboard.interconnects.ai/data/downloads.json 与 meta.json。按地区求和，<strong>七月到十一月下降 46.2386%</strong>（复核核到、我未自开），落在「40-50%」之内。这能核算他的降幅描述，<strong>核算不了客户端改动在其中占多少</strong>；而且降幅的研究来源仍只有他一家。</p></li>
+<li class=""><p><span class="mv">核对五</span><span class="st">「两条同期序列方向相反」没有证成（不成立）</span>初稿把 12-16 那份年度盘点的「pool grew faster, from 300 million to 769 million」读成「十二次读数相加的年度总量」，并说它和 12-15 的下降曲线方向相反。<strong>读错了。</strong> 这一句解释的是某家份额下滑，前一句是「from about 105 million in 30 days to 170 million」。<strong>3 亿和 7.69 亿是池子在两个时点的滚动 30 天总量</strong>，不是十二次读数之和（年度总量另有一个数，79.6 亿）。</p>
+<p>而且两份数的不是同一批对象：12-15 是分析者自选的核心模型，12-16 是由三类榜单拼出的约三千多个热门仓库，含大量 GGUF 与微调仓库。<strong>对象不同、窗口不同，谈不上「方向相反」</strong>，所以初稿那个「要害」小节整体撤回。</p></li>
+<li class=""><p><span class="mv">核对六</span><span class="st">GGUF 不是天然的对照组（不成立）</span>初稿说 GGUF「每个文件都单独计数」，所以没有受这次客户端改动影响。<strong>文件格式和加载客户端是两条轴。</strong> transformers 自己就有 GGUF 加载路径，<a href="https://huggingface.co/docs/transformers/main/en/gguf" target="_blank" rel="noopener">文档</a><sup class="led"><a href="#s-dd29156e" title="看这条来源在台账里的原文引句">台账</a></sup>的例子是 <code>AutoModelForCausalLM.from_pretrained(model_id, gguf_file=filename)</code>；走这条路径的 GGUF 加载同样会受版本号只解析一次的影响。走 llama.cpp 等其他客户端的则不受这几个 PR 影响。<strong>GGUF 仓库里两种客户端各占多少，本轮不知道</strong>，所以它既不是干净的处理组，也不是干净的对照组。</p>
+<p>连带撤回：「池子增长和核心模型下降是同一件事的两面」。</p></li>
+<li class=""><p><span class="mv">空白</span><span class="st">下降里有没有真实使用的变化。</span>初稿写「这四到五成里没有一个用户消失」。<strong>撤回</strong>：下载数从来不是用户数，它的下降既不能证明有用户离开，也不能证明没有。本轮只能说，已知有一个机制会在使用不变时压低计数，不能说下降全部来自这个机制。</p>
+<p>初稿还写「需要原始请求日志，发布方没有公开」，把两件事混在一起。同一说明页写明有 <a href="https://huggingface.co/docs/hub/publisher-analytics" target="_blank" rel="noopener">Publisher Analytics</a><sup class="led"><a href="#s-07c0c8ec" title="看这条来源在台账里的原文引句">台账</a></sup> 的 granular logs，给<strong>发布方本组织</strong>的模型和数据集提供「anonymized, request-level access logs」，可以区分 <code>config.json</code> 与权重、排除 CI、对下载者去重。所以<strong>数据是记录的，只是不对公众公开</strong>。但上一稿接着说「任何一家大发布方用自己的日志都能做这次分解」，说宽了。第二轮复核指出，请求级日志属于 Advanced Publisher Analytics，是 Enterprise Plus 的附加服务；文档写「Each line represents a single download-related request」，hashedUserId 只对应已认证账户（我未自开）。这些日志<strong>看不到缓存之后在本地又运行了多少次</strong>，去重得到的标识也不能叫「唯一使用者人数」。所以能做的是：买了这项服务的发布方，可以就<strong>自己的仓库</strong>把「请求数下降」和「已认证下载者的变化」分开看；它回答不了真实使用量。本轮没有找到任何一家公开做过，这句只限本轮检索。</p></li>
+<li class="up"><p><span class="mv">定信号日</span><span class="st">未定。</span>信号日要第二个独立方用自己的方法测出同一变化。<strong>这一题只有一次测量。</strong> 12-16 的年度盘点没有测这次下降；转述页不是测量；改动者自己的 PR 报的是请求数，不是下载曲线。</p></li>
+<li class=""><p><span class="mv">共识</span><span class="st">不成立。</span>初稿把 12-16 的年度盘点当成「把下载数当真实使用、排名因此排错」的样本，定为线索。<strong>没有证据支持。</strong> 该文明写下载数不是用户数（FAQ 逐字「A download count measures activity, not users or quality.」），也说明公开计数不剔除自动拉取、不对用户去重。而「它的排名因此排错」是我没有验算过的推论，我当时把推论写成了样本。本轮打开的转述页（explainx.ai）也把原因转对了。<strong>没有找到误读的样本，这条腿不成立。</strong></p></li>
+</ol></div><div><h2 id="principle">原理</h2><h3>断点可以出在被计数的一方</h3>
+<p>第 55 份报告是发布方改了问法、另立新序列。这一次，已知的断点在被计数的一方：几个开源库为了加载更快，少发了重复请求；而指标按请求次数定义，所以计数<strong>可能</strong>跟着变小。会不会变小、变小多少，取决于省掉的请求打在不在查询文件上（核对三），具体负载待测。「客户端改动是这次下降的主因」是<strong>分析者的归因假说</strong>，本轮没有证成。这类断点的特征：</p>
+<ol>
+<li><strong>写在性能优化 PR 里</strong>，正文不提这个指标的名字。</li>
+<li><strong>发布方统计页上没有断点标记。</strong></li>
+<li><strong>不均匀</strong>：只影响已升级到新版本、且走这几个库加载的调用。</li>
+</ol>
+<p>但不能把它说成「发布方什么都没改」：同一年发布方也改过计数规则（核对一），只是方向相反、范围更窄。</p>
+<div class="fig"><div class="grid100"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><p class="cap">一个指标的断点可以同时来自两侧，方向还可以相反。</p></div>
+<h3>发布方知道这个指标是近似的</h3>
+<p><a href="https://github.com/huggingface/huggingface_hub/pull/4613" target="_blank" rel="noopener">huggingface_hub PR 4613</a><sup class="led"><a href="#s-e9cfa37e" title="看这条来源在台账里的原文引句">台账</a></sup> 给下载过程中的每一次 HTTP 调用加上 <code>X-HF-Download-Counter: 1</code> 请求头，描述写「Not used server-side yet, but should help count downloads more accurately in the future.」初稿说「这个头一旦在服务端启用，曲线会再弯一次」。<strong>收回</strong>：启用后怎么计、是否回溯、是否只改去重方式，PR 都没说，曲线不一定再弯。它能说明的只有一点：发布方自己知道现有口径是近似的。</p></div></div></section><section class="band sec" id="check"><div class="wrap"><h2>数字核对表</h2><p class="twhint">左右滑动看完整表格</p><div class="tw" tabindex="0" role="region" aria-label="表格 1，可横向滚动"><table>
+<thead>
+<tr>
+<th>项</th>
+<th>类型</th>
+<th>谁说的</th>
+<th>原文怎么写</th>
+<th>快照日</th>
+<th>条件</th>
+<th>我们怎么用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>计数规则</td>
+<td>规则</td>
+<td>发布方文档</td>
+<td>「Every HTTP request to these files, including <code>GET</code> and <code>HEAD</code>, will be counted as a download.」</td>
+<td>2026-12-12 取</td>
+<td>该页无变更说明</td>
+<td>采用为规则文本；<strong>不再用它推「今年没改」</strong></td>
+</tr>
+<tr>
+<td><code>modular_model_index.json</code> 列入计数</td>
+<td>规则变动</td>
+<td>hub-docs PR 2687</td>
+<td>「matching the internal codebase」；说明页 diffusers 过滤代码已有这一条</td>
+<td>PR 存档副本 2026-09-27；合并 2026-08-06（Mac 本机 PR 原件）</td>
+<td>方向是多计</td>
+<td>采用，推翻「一个字都没改」</td>
+</tr>
+<tr>
+<td>4 → 1 / 6 → 3 / 9 → 3</td>
+<td>HTTP 请求数（热缓存）</td>
+<td>transformers PR 47611</td>
+<td>TL;DR「Results in less HTTP calls (i.e. faster loading)」</td>
+<td>存档副本 2026-09-27</td>
+<td><strong>与计入下载的请求数没有换算关系</strong></td>
+<td>采用，只证机制</td>
+</tr>
+<tr>
+<td>10 → 1</td>
+<td>HTTP 请求数（五文件、热缓存）</td>
+<td>huggingface_hub PR 4604</td>
+<td>「Cold cache costs one extra call (the <code>repo_info</code>), the win is on reuse」</td>
+<td>存档副本 2026-09-27</td>
+<td>冷缓存多一次</td>
+<td>采用，只证机制</td>
+</tr>
+<tr>
+<td>34 → 8 / 35 → 9</td>
+<td>HTTP 请求数（热缓存）</td>
+<td>sentence-transformers PR 3890</td>
+<td>「every cached file cost a HEAD on <code>resolve/main/&lt;file&gt;</code> plus its redirect」</td>
+<td>存档副本 2026-09-27；合并 2026-09-01（Mac 本机 PR 原件）</td>
+<td>2026-09-01 由 tomaarsen 合并</td>
+<td>记入基线：已存在的跟进</td>
+</tr>
+<tr>
+<td>40–50%</td>
+<td>降幅</td>
+<td>Interconnects 2026-12-15</td>
+<td>「There's a clear bend in the curve, with a 40-50% reduction in downloads per period of time.」</td>
+<td>2026-12-15</td>
+<td>自选样本；付费墙；本轮未能重数</td>
+<td>线索</td>
+</tr>
+<tr>
+<td>08-10 / 09-30</td>
+<td>生效时间</td>
+<td>同上</td>
+<td>链了 vLLM 49990、transformers 47611、diffusers 14340</td>
+<td>同上</td>
+<td>PR 与日期的对应是他做的</td>
+<td>采用并标明出处</td>
+</tr>
+<tr>
+<td>3 亿 → 7.69 亿</td>
+<td>池子的滚动 30 天总量（两个时点）</td>
+<td>年度盘点 2026-12-16</td>
+<td>「the pool grew faster, from 300 million to 769 million」</td>
+<td>2026-12-16</td>
+<td><strong>不是年度总量</strong>；池子与 12-15 的样本不同</td>
+<td>只作背景，不与 40–50% 对比</td>
+</tr>
+<tr>
+<td>4.4% → 33.1% → 38.3%</td>
+<td>GGUF 份额</td>
+<td>同上</td>
+<td>作者自带限定：每个 GGUF 文件请求都计数</td>
+<td>同上</td>
+<td>未复算</td>
+<td>只作背景</td>
+</tr>
+<tr>
+<td>granular logs</td>
+<td>数据可得性</td>
+<td>发布方文档</td>
+<td>「anonymized, request-level access logs for all the models and datasets published by your organization」</td>
+<td>2026-12-12 取</td>
+<td>只给发布方本组织</td>
+<td>用来区分「不公开」与「不记录」</td>
+</tr>
+</tbody>
+</table></div><h2>独立来源</h2><p class="twhint">左右滑动看完整表格</p><div class="tw" tabindex="0" role="region" aria-label="表格 1，可横向滚动"><table>
+<thead>
+<tr>
+<th>来源</th>
+<th>方法</th>
+<th>利益关系</th>
+<th>日期</th>
+<th>证明了什么</th>
+<th>分量</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://huggingface.co/docs/hub/models-download-stats" target="_blank" rel="noopener">下载统计说明页</a><sup class="led"><a href="#s-d575cc94" title="看这条来源在台账里的原文引句">台账</a></sup></td>
+<td>一手规则文本</td>
+<td>平台本身</td>
+<td>2026-12-12 取</td>
+<td>规则、查询文件、GGUF 处理、Publisher Analytics</td>
+<td>高（规则层）</td>
+</tr>
+<tr>
+<td><a href="https://github.com/huggingface/hub-docs/pull/2687" target="_blank" rel="noopener">hub-docs PR 2687</a><sup class="led"><a href="#s-acc07ade" title="看这条来源在台账里的原文引句">台账</a></sup></td>
+<td>文档变更</td>
+<td>平台本身</td>
+<td>存档副本 2026-09-27</td>
+<td>规则今年动过一次，方向多计</td>
+<td>高</td>
+</tr>
+<tr>
+<td>transformers 47611、vLLM 49990、diffusers 14340、hub 4604</td>
+<td>一手代码讨论</td>
+<td>改动实施方，作者同源、评审各库不同</td>
+<td>存档副本 2026-09-27</td>
+<td>热缓存请求数下降的机制</td>
+<td>高，但作为发现<strong>算一处来源的扩散</strong>；各库评审与合并是局部验收</td>
+</tr>
+<tr>
+<td><a href="https://www.interconnects.ai/p/can-you-trust-hugging-face-downloads" target="_blank" rel="noopener">Interconnects 2026-12-15</a><sup class="led"><a href="#s-342ef404" title="看这条来源在台账里的原文引句">台账</a></sup></td>
+<td>自建时间序列</td>
+<td>独立分析者</td>
+<td>2026-12-15</td>
+<td>降幅与对应的 PR</td>
+<td>中：唯一一次测量</td>
+</tr>
+<tr>
+<td><a href="https://benchlm.ai/blog/posts/2026-in-open-models" target="_blank" rel="noopener">年度盘点 2026-12-16</a><sup class="led"><a href="#s-adf9662b" title="看这条来源在台账里的原文引句">台账</a></sup></td>
+<td>自建时间序列</td>
+<td>独立分析者</td>
+<td>2026-12-16</td>
+<td>池子总量、GGUF 份额、「下载不是用户」</td>
+<td>低：不是对这次下降的测量</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>独立性说明</strong>：机制层的一手文本作者同源、评审与合并各库不同；降幅层只有一次测量（原分析起于平台给他的私有日数据；看板 JSON 可取，复核按它算出七月到十一月 −46.2386%，这是对同一测量的核算，不是第二次测量）；规则层只有平台一家。</p></div></section><section class="band sec" id="read"><div class="wrap cols2"><div><h2>为什么大家可能没注意到</h2><ul>
+<li>改动写在性能优化 PR 里，正文不提「下载」。</li>
+<li>统计页是一条连续曲线，没有断点标记。</li>
+</ul>
+<p>这两条是对材料本身的观察，不是对任何读者群的测量。</p><h2>可学的规律</h2><ul>
+<li><strong>页面上没有变更说明，不等于规则没变更。</strong> 下「规则没改」之前，去查这页文档本身的修改记录。</li>
+<li><strong>请求数与计数之间，要找到换算关系才能谈上限或等式。</strong> 计数只看部分请求时，总请求数的降幅什么都限定不了。</li>
+<li><strong>两条序列说「方向相反」之前，先核两边数的对象和窗口是不是同一个</strong>，再核那个数到底是累计还是时点值。</li>
+<li><strong>文件格式不是加载路径。</strong> 找对照组要按受影响的那条轴分组。</li>
+<li><strong>「不公开」和「不记录」是两件事。</strong></li>
+</ul><h2>对 Skills 的启示</h2><ul>
+<li>trace-back：判断「规则有没有变」要查文档仓库的变更历史（PR），不能拿页面上没有变更说明当证据。</li>
+<li>independent-count：同一维护者把同一个底层函数推到几个下游库，是一次改动的扩散，不是多个独立项目；判独立要看作者与评审是谁。</li>
+<li>write-report：「X 是 Y 的上限」必须写出换算关系；没有换算关系就只写方向。</li>
+<li>consensus-gap：把别人的文章当误读样本前，先读完它自己的方法与 FAQ；推论不能当样本。</li>
+</ul></div><div><h2>影响</h2><p><strong>指标层。</strong> 跨 2026 年八九月比较下载数时，要考虑客户端版本分化<strong>可能</strong>带来的向下偏差（负载待测），以及 diffusers 模块化管线的向上变动。幅度本轮不知道，所以只能说「跨这个时段的相减和相除要带限定」，不能给修正系数。</p>
+<p><strong>往前推（我的判断）。</strong> 分析者说其余库还要 6 到 12 个月跟上；sentence-transformers 的跟进 PR 已经存在。如果陆续合并，偏差会分批出现，断点是一段而不是一个点。</p>
+<p><strong>投资层（不定级）。</strong> 下载计数的变化不对应任何收入或推理用量的变化，本轮没有取推理用量数据。</p><h2>可能看错的地方</h2><ul>
+<li>40–50% 是一位分析者的自选样本，付费墙后，我没重数。</li>
+<li>HTTP 请求数的降幅与计入下载的降幅之间，本轮没有任何换算依据。</li>
+<li>「作者是同一批人」除 vLLM 49990 的自述外，是复核核到、我未自开；评审人各不相同也是复核核到。</li>
+<li>hub-docs PR 2687（2026-08-06 合并）和 sentence-transformers PR 3890（2026-09-01 合并）的状态，取自 Mac 本机留存的 PR 原件；我从云端只读到 09-27 的存档副本（不显示合并状态）。上一稿据存档副本写 3890「尚未合并、推迟到 v6.1」，与首轮留存的原件对不上，已改。</li>
+<li>看板 JSON 与 46.2386% 是复核核到、我未自开。</li>
+<li>年度盘点的池子与 GGUF 份额我一个都没复算。</li>
+</ul><h2>接下来看什么</h2><p><strong>已经发生、记入基线的</strong>：transformers、vLLM、diffusers 三处改动；hub-docs 2687 的计数文件变动；sentence-transformers 3890 的跟进 PR（2026-09-01 已合并）。</p>
+<p><strong>仍待我自己去查的</strong>：
+- 用看板的 downloads.json 自己重算一遍降幅，并试着按「主要由哪个库加载」把模型分组（降幅层，复查日 <strong>2027-01-31</strong>；到期没做，写明降幅仍只有一次测量、只经复核核算）。</p>
+<p><strong>未来才会出现的</strong>：
+- 买了请求级日志服务的发布方，就自己的仓库公开「请求数下降 vs 已认证下载者变化」（只能部分回答真实使用层：看不到缓存后本地运行次数；复查日 <strong>2027-06-30</strong>；到期没有，写本项目未找到）。
+- <code>X-HF-Download-Counter</code> 在服务端启用的公告及其计数方式说明。</p>
+<p><strong>证伪条件</strong>（针对分析者的归因假说「客户端改动是主因」）：需要两组在改动前趋势可比的模型，一组主要由改动过的库加载，一组主要由没改动的客户端（例如 llama.cpp 直接拉取）加载。并且，改动前后两组的弯折要同时出现、幅度相近，假说才不成立。只看到不受影响的那组也在降，还不够：如果两组改动前的趋势本来就不同，这个比较没有意义（复核给过一个构造的反例，说明是构造、不是实测）。</p></div></div></section><section class="band sec" id="ledger"><div class="wrap"><h2>来源台账</h2><p class="small">正文里每个原文链接后面的「台账」二字，跳到下表对应那一行，那里有逐字引句、打开日期和这条来源用来证明什么。</p><h3>来源台账 · hf-download-counts-drop</h3>
+<p>规则层只有平台一家（计数规则只有它能定）；机制层的几份 PR 是同一团队推动的同一次改动在几个库里的扩散，不算多个独立来源；降幅层只有一次测量。</p>
+<h3>本轮打开过原文</h3>
+<ul>
+<li id="s-d575cc94">2026-12-12 取 · <a href="https://huggingface.co/docs/hub/models-download-stats" target="_blank" rel="noopener">https://huggingface.co/docs/hub/models-download-stats</a>
+  平台自己的下载统计说明页。用来证明计数规则本身没变：</li>
+<li>逐字「<strong>Every HTTP request to these files, including <code>GET</code> and <code>HEAD</code>, will be counted as a download.</strong>」</li>
+<li>查询文件默认为 <code>config.json</code>、<code>config.yaml</code>、<code>hyperparams.yaml</code>、<code>params.json</code>、<code>meta.yaml</code>；各库可用 <code>countDownloads</code> 覆盖（<code>nemo</code> 库算所有 <code>.nemo</code> 文件）。</li>
+<li>方法：「No information is sent from the user, and no additional calls are made for this. The count is done server-side as the Hub serves files for downloads.」</li>
+<li>
+<p>GGUF：「are self-contained and are not tied to a single library, so all of them are counted for downloads.」并自承整仓克隆会重复计数。
+  该页没有变更说明、没有日期。<strong>终审更正：这不能推出规则今年没变</strong>，见下方 hub-docs PR 2687；同页 diffusers 过滤代码里已有 <code>modular_model_index.json</code>，注释「Downloaded from diffusers lib through modular pipelines」。同页另有 Publisher Analytics 段落（见终审补充）。</p>
+</li>
+<li id="s-c1aa2a38">
+<p>2026-09-27 取（存档副本）· <a href="https://github.com/huggingface/transformers/pull/47611" target="_blank" rel="noopener">https://github.com/huggingface/transformers/pull/47611</a>
+  标题逐字「Resolve the Hub revision once per load instead of passing a private <code>_commit_hash</code> around」。用来证明机制：在每个公开加载入口顶部解析一次版本号，再把结果当普通 <code>revision</code> 往下传；<strong>热缓存下的 HTTP 请求数</strong> <code>AutoModel.from_pretrained</code> 4→1、<code>AutoTokenizer.from_pretrained</code> 6→3、<code>pipeline("text-classification")</code> 9→3。TL;DR 逐字只写「Results in less HTTP calls (i.e. faster loading)」。
+  <strong>取页限制：</strong> 页面上没有显示作者、合并事件与合并日期；<strong>正文从头到尾不提下载计数</strong>（这本身是报告的一个论点）。</p>
+</li>
+<li id="s-62221c30">
+<p>2026-12-16 取 · <a href="https://docs.vllm.ai/en/latest/api/vllm/transformers_utils/repo_utils/" target="_blank" rel="noopener">https://docs.vllm.ai/en/latest/api/vllm/transformers_utils/repo_utils/</a>
+  vLLM 自己的 API 文档。用来证明同一机制在另一个独立项目里的表述：<code>resolve_revision</code> 是「Best-effort attempt to resolve a Hub revision to a commit hash」，并逐字写着「<strong>Resolving the commit hash once prevents repeated HTTP calls downstream.</strong>」离线加载「reuse the cached <code>refs/</code> entry」。
+  <strong>限制：</strong> 该页没有写明缓存命中时是否一律跳过 Hub 请求。</p>
+</li>
+<li id="s-e9cfa37e">
+<p>2026-09-27 取（存档副本）· <a href="https://github.com/huggingface/huggingface_hub/pull/4613" target="_blank" rel="noopener">https://github.com/huggingface/huggingface_hub/pull/4613</a>
+  标题「[Download] Send X-HF-Download-Counter header on download calls」。用来证明平台已知现有计数的近似性并在造第二套办法：「Adds a <code>X-HF-Download-Counter: 1</code> header to every HTTP call made through <code>get_session</code> while running a download.」「<strong>Not used server-side yet, but should help count downloads more accurately in the future.</strong>」
+  <strong>限制：</strong> 页面未显示状态与合并日期；维护者只说空跑「won't impact the counter that much」，<strong>没有给任何数字</strong>。</p>
+</li>
+<li id="s-342ef404">
+<p>2026-12-15 · <a href="https://www.interconnects.ai/p/can-you-trust-hugging-face-downloads" target="_blank" rel="noopener">https://www.interconnects.ai/p/can-you-trust-hugging-face-downloads</a>
+  Nathan Lambert（Interconnects）。降幅的唯一出处：逐字「<strong>There's a clear bend in the curve, with a 40-50% reduction in downloads per period of time.</strong>」机制表述「Now, these commands pass a flag <code>resolve_revision</code>, which checks for a cached model on the infrastructure.」「If the model is cached, it no longer counts as a download.」三个生效时间：vLLM 8 月 10 日、transformers 9 月 30 日、diffusers 自 v0.41.0 起成为默认（无日期）。他自己的限定：「this is a one-time adjustment to how the ecosystem is measured.」「it will still take 6-12 months for this change to roll out」，其余库「have not implemented this yet」，以及他仍认为开放模型的实际使用在快速增长。另提一个次要因素：平台对用户的网页流量上限。
+  <strong>限制：正文在付费墙后，本轮只读到可见部分；曲线原图未取到；样本是他自己选的一组「核心模型」。</strong>
+  <strong>终审更正：初稿说他没给 PR 编号，错。</strong> 同文第一节逐字「Here are the specific commits when this changed for vLLM, Transformers, and Diffusers」，链了 vLLM PR 49990、transformers PR 47611、diffusers PR 14340。</p>
+</li>
+<li id="s-adf9662b">
+<p>2026-12-16 发布（数据日期 2026-12-08）· <a href="https://benchlm.ai/blog/posts/2026-in-open-models" target="_blank" rel="noopener">https://benchlm.ai/blog/posts/2026-in-open-models</a>
+  BenchLM Research 的年度盘点，署名 Glevd。<strong>终审更正：初稿用它证明「同期方向相反」，不成立。</strong> 年度总量是十二次滚动 30 天读数相加（池子共 79.6 亿），但「300 million to 769 million」是池子在<strong>两个时点的滚动 30 天总量</strong>（前一句「from about 105 million in 30 days to 170 million」）。池子由三类模型各取下载前 1,000、点赞前 300、趋势前 300 拼成，初稿记约 3,757 个，取 2026-01-01 至 12-01 的十二次滚动 30 天读数，并用公开数据集 <code>cfahlgren1/hub-stats</code> 回补到 2025-12-01。逐字「<strong>the pool grew faster, from 300 million to 769 million</strong>」；GGUF 份额「<strong>went from 4.4% of pool downloads on December 1, 2025, to 33.1% on December 1, 2026, and 38.3% a week later</strong>」，自带限定「Treat the size of that rise with care, because Hugging Face counts every GGUF file request」「counts other repos once per download」，但仍写「The direction is clear all the same.」另有自承的数据缺口（窗口不正好对齐日历、6 月 1 日没有读数，用 5 月 23 日与 6 月 11 日平均）。
+  <strong>该页不提八九月那次客户端改动</strong>，也不说平台改过计数方法。<strong>池子总量与份额我一个都没有复算。</strong></p>
+</li>
+<li id="s-1117d34a">
+<p>2026-12-15 · <a href="https://explainx.ai/blog/hugging-face-download-counts-drop-40-50-percent-resolve-revision-local-gguf-surge-december-2026" target="_blank" rel="noopener">https://explainx.ai/blog/hugging-face-download-counts-drop-40-50-percent-resolve-revision-local-gguf-surge-december-2026</a>
+  作者 Yash Thakker。本轮唯一打开的转述页。降幅与原因都转对了（「a cached load no longer counts as a download.」），并自己补了一条相邻解释（下载被拆到多个变体仓库，所以模型看起来变弱）。<strong>没有把 GGUF 的上升和这次计数差异接起来，但也没有写错</strong>——所以共识腿不拿它当例子。</p>
+</li>
+</ul>
+<h3>未重开 / 未独立核实</h3>
+<ul>
+<li>公开数据集 <code>cfahlgren1/hub-stats</code> 的原始读数：<strong>本轮取不到</strong>（见下）。这是降幅层定线索的直接原因。</li>
+<li>diffusers v0.41.0 的发布说明：未开，该支只有分析者一句话。</li>
+<li>vLLM 8 月 10 日那次改动的具体 PR：未定位。</li>
+<li>Interconnects 付费墙后的正文与曲线原图。</li>
+<li>平台方对这次下降的任何公开表态：本轮没有找到。</li>
+<li>其余聚合站与通讯稿：只在检索结果标题层面见到。</li>
+</ul>
+<h3>打不开</h3>
+<ul>
+<li>datasets-server.huggingface.co：<strong>connect_rejected，HTTP 403（容器网络策略不允许该主机）</strong>。所以我没法用公开数据集自己把曲线画出来。要点：<strong>这个数在原则上是可复算的，数据集公开，换一台机器就能做</strong>——本轮取不到是我的限制，不是来源结构的限制。</li>
+<li>huggingface.co 的文档页与 github.com 的 PR 页本轮可读（部分为存档副本，已逐条标明取得日期）。</li>
+</ul>
+<h3>终审补充（逐字引句与取得日期）</h3>
+<ul>
+<li id="s-acc07ade-2">存档副本 2026-09-27 · <a href="https://github.com/huggingface/hub-docs/pull/2687" target="_blank" rel="noopener">https://github.com/huggingface/hub-docs/pull/2687</a>
+  标题「Count modular_model_index.json downloads for diffusers repos」。Changes 第一段：「Adds <code>modular_model_index.json</code> to the <code>should</code> clauses of the diffusers filter snippet」「in <code>docs/hub/models-download-stats.md</code>, matching the internal codebase.」「the filter now lists it as a counted file.」<strong>推翻「规则一个字都没改」</strong>；方向是多计，范围限 diffusers 模块化管线。合并状态与日期页面未显示。</li>
+<li id="s-7a02fe7a">存档副本 2026-09-27 · <a href="https://github.com/vllm-project/vllm/pull/49990" target="_blank" rel="noopener">https://github.com/vllm-project/vllm/pull/49990</a>
+  标题「Resolve revision to commit_hash once per model load, via huggingface_hub's <code>resolve_revision</code>」。作者自述逐字「I'm maintainer of the <code>huggingface_hub</code> which handles all the download/cache system.」页面未显示作者登录名与合并日期。</li>
+<li id="s-2a7115e3">存档副本 2026-09-27 · <a href="https://github.com/huggingface/diffusers/pull/14340" target="_blank" rel="noopener">https://github.com/huggingface/diffusers/pull/14340</a>
+  标题「[Download] Resolve the revision once at the beginning of from_pretrained」；「one HTTP call per file, and no guarantee that two calls land on the same commit」「This PR resolves the revision once, at the top of the loading entrypoints」。评论者 Wauplin、sayakpaul；作者名页面未显示。</li>
+<li id="s-61411160">存档副本 2026-09-27 · <a href="https://github.com/huggingface/huggingface_hub/pull/4604" target="_blank" rel="noopener">https://github.com/huggingface/huggingface_hub/pull/4604</a>
+  标题「Add HfApi.resolve_revision and ResolvedRevision」；五文件下载 <code>revision=None</code> 冷 15 / 热 10 次，传入已解析版本号冷 16 / 热 1 次；「Cold cache costs one extra call (the <code>repo_info</code>), the win is on reuse」。评审为 Wauplin；作者名页面未显示。</li>
+<li id="s-961ea60c">存档副本 2026-09-27 · <a href="https://github.com/huggingface/sentence-transformers/pull/3890" target="_blank" rel="noopener">https://github.com/huggingface/sentence-transformers/pull/3890</a>
+  标题「[<code>v6.1</code>] Resolve Hub revisions before model loading」；此前「every cached file cost a HEAD on <code>resolve/main/&lt;file&gt;</code> plus its redirect」；热缓存 stsb-bert-tiny 34→8、all-MiniLM-L6-v2 35→9 次请求。<strong>副本里未合并、推迟到后续版本</strong>——复核称「已经发生的跟进」，我只采纳「已存在的跟进 PR」这一半。</li>
+<li>存档副本 2026-09-27 · transformers PR 47611：页面未显示作者，Wauplin 只出现在评论里。「四份出自同一批人」除 vLLM 49990 自述外，复核核到、我未自开。</li>
+<li id="s-d575cc94-2">2026-12-12 取 · <a href="https://huggingface.co/docs/hub/models-download-stats" target="_blank" rel="noopener">https://huggingface.co/docs/hub/models-download-stats</a> 的 Publisher Analytics 段落：「If you need more granular download data, for instance to: distinguish <code>config.json</code> from model weights, exclude downloads from CI/CD pipelines, or deduplicate users (i.e. count unique downloaders), then Publisher Analytics … can provide anonymized, request-level access logs for all the models and datasets published by your organization.」「These are provided as raw logs」。→「不公开」与「不记录」分开。</li>
+<li id="s-dd29156e">存档副本 2026-11-28 · <a href="https://huggingface.co/docs/transformers/main/en/gguf" target="_blank" rel="noopener">https://huggingface.co/docs/transformers/main/en/gguf</a>
+  例子逐字「model = AutoModelForCausalLM.from_pretrained(model_id, gguf_file=filename)」。→ GGUF 也可走 transformers 加载，不是天然对照组。</li>
+<li>2026-12-16 发布（存档副本 2026-12-18）· 年度盘点 FAQ 逐字「A download count measures activity, not users or quality.」并说明公开计数不剔除自动拉取、不对用户去重。→ 共识腿不成立。</li>
+</ul>
+<h3>第二轮终审（2026-12-20，Claude）</h3>
+<p class="twhint">左右滑动看完整表格</p><div class="tw" tabindex="0" role="region" aria-label="来源台账，可横向滚动"><table>
+<thead>
+<tr>
+<th>来源</th>
+<th>地址</th>
+<th>本轮怎么核的</th>
+<th>取到什么</th>
+</tr>
+</thead>
+<tbody>
+<tr id="s-acc07ade">
+<td>hub-docs PR 2687</td>
+<td><a href="https://github.com/huggingface/hub-docs/pull/2687" target="_blank" rel="noopener">https://github.com/huggingface/hub-docs/pull/2687</a></td>
+<td>我重开（仍是 2026-09-27 存档副本，不显示合并状态）；合并信息取自 Mac 本机文件 reviews/hf-download-counts-drop-evidence/pr2687.json（首轮留存）</td>
+<td>merged_at 2026-08-06，Pierrci</td>
+</tr>
+<tr>
+<td>sentence-transformers PR 3890</td>
+<td>—</td>
+<td>Mac 本机文件 reviews/hf-download-counts-drop-evidence/pr3890.json（首轮留存；sources.mac.md 第 59、71 行）</td>
+<td>merged_at 2026-09-01，tomaarsen</td>
+</tr>
+<tr>
+<td>Interconnects 模型清单仓库 README</td>
+<td>—</td>
+<td>复核核到，我未自开</td>
+<td>「private daily download data from HuggingFace」</td>
+</tr>
+<tr>
+<td>dashboard.interconnects.ai/data/downloads.json、meta.json</td>
+<td>—</td>
+<td>复核核到（只读文本），我未自开</td>
+<td>七月到十一月按地区求和 −46.2386%</td>
+</tr>
+<tr>
+<td>transformers PR 47611 评审 Cyrilvallez APPROVED；diffusers PR 14340 评审 sayakpaul；vLLM 另有评审人</td>
+<td>—</td>
+<td>复核核到，我未自开</td>
+<td>评审各不相同</td>
+</tr>
+<tr id="s-07c0c8ec">
+<td>Publisher Analytics 文档 Advanced Publisher Analytics 节</td>
+<td><a href="https://huggingface.co/docs/hub/publisher-analytics" target="_blank" rel="noopener">https://huggingface.co/docs/hub/publisher-analytics</a></td>
+<td>首轮我开过该页概述；这一节为复核核到</td>
+<td>Enterprise Plus 附加服务；「Each line represents a single download-related request」；hashedUserId 只对应已认证账户</td>
+</tr>
+</tbody>
+</table></div></div></section><footer class="band foot" id="notes"><div class="wrap cols2"><div><h3>用到的信息源</h3><ul>
+<li><a href="https://huggingface.co/docs/hub/models-download-stats" target="_blank" rel="noopener">下载统计说明页</a><sup class="led"><a href="#s-d575cc94" title="看这条来源在台账里的原文引句">台账</a></sup>、<a href="https://github.com/huggingface/hub-docs/pull/2687" target="_blank" rel="noopener">hub-docs PR 2687</a><sup class="led"><a href="#s-acc07ade" title="看这条来源在台账里的原文引句">台账</a></sup>、<a href="https://huggingface.co/docs/transformers/main/en/gguf" target="_blank" rel="noopener">transformers GGUF 文档</a><sup class="led"><a href="#s-dd29156e" title="看这条来源在台账里的原文引句">台账</a></sup>。</li>
+<li><a href="https://github.com/huggingface/transformers/pull/47611" target="_blank" rel="noopener">transformers PR 47611</a><sup class="led"><a href="#s-c1aa2a38" title="看这条来源在台账里的原文引句">台账</a></sup>、<a href="https://github.com/vllm-project/vllm/pull/49990" target="_blank" rel="noopener">vLLM PR 49990</a><sup class="led"><a href="#s-7a02fe7a" title="看这条来源在台账里的原文引句">台账</a></sup>、<a href="https://github.com/huggingface/diffusers/pull/14340" target="_blank" rel="noopener">diffusers PR 14340</a><sup class="led"><a href="#s-2a7115e3" title="看这条来源在台账里的原文引句">台账</a></sup>、<a href="https://github.com/huggingface/huggingface_hub/pull/4604" target="_blank" rel="noopener">huggingface_hub PR 4604</a><sup class="led"><a href="#s-61411160" title="看这条来源在台账里的原文引句">台账</a></sup>、<a href="https://github.com/huggingface/huggingface_hub/pull/4613" target="_blank" rel="noopener">huggingface_hub PR 4613</a><sup class="led"><a href="#s-e9cfa37e" title="看这条来源在台账里的原文引句">台账</a></sup>、<a href="https://github.com/huggingface/sentence-transformers/pull/3890" target="_blank" rel="noopener">sentence-transformers PR 3890</a><sup class="led"><a href="#s-961ea60c" title="看这条来源在台账里的原文引句">台账</a></sup>、<a href="https://docs.vllm.ai/en/latest/api/vllm/transformers_utils/repo_utils/" target="_blank" rel="noopener">vLLM API 文档</a><sup class="led"><a href="#s-62221c30" title="看这条来源在台账里的原文引句">台账</a></sup>。</li>
+<li><a href="https://www.interconnects.ai/p/can-you-trust-hugging-face-downloads" target="_blank" rel="noopener">Interconnects 2026-12-15</a><sup class="led"><a href="#s-342ef404" title="看这条来源在台账里的原文引句">台账</a></sup>（付费墙前部分）、<a href="https://benchlm.ai/blog/posts/2026-in-open-models" target="_blank" rel="noopener">年度盘点 2026-12-16</a><sup class="led"><a href="#s-adf9662b" title="看这条来源在台账里的原文引句">台账</a></sup>。</li>
+</ul><h3>没用到的</h3><ul>
+<li>公开数据集 <code>cfahlgren1/hub-stats</code> 的原始读数：datasets-server 被容器网络拒绝（403）。</li>
+<li>Interconnects 付费墙后的正文与曲线原图。</li>
+<li>diffusers v0.41.0 的发布说明。</li>
+</ul></div><div><h3>看过但没采用</h3><ul>
+<li>explainx.ai 2026-12-15（作者 Yash Thakker）对 12-15 那篇的转述：原因转对了，补了一条相邻解释（下载被拆到多个变体仓库）。它不是测量，也不是误读样本。</li>
+</ul><h3>修订记录</h3><ul>
+<li>12-19 · Claude · 第 57 题，首版。</li>
+<li>12-19 · Codex 复核 12 条，结论退回重做。</li>
+<li>12-19 · Claude 终审：12 条全部采纳，其中 9 条自己重开原件核过（hub-docs 2687、Interconnects 第一节的 PR 链接、vLLM 49990 作者自述、年度盘点「300 million to 769 million」的上下文与 FAQ、transformers GGUF 文档、说明页的 Publisher Analytics 段落与 diffusers 过滤代码、sentence-transformers 3890、HTTP 与计数的换算、X-HF-Download-Counter 的描述）。撤回四句超出证据的话：「规则一个字都没改」「两条序列方向相反」「GGUF 不受影响」「没有一个用户消失 / 任何一次性能优化都会压低它」。改正「分析者没给 PR 编号」；机制层的几份 PR 改记为同一团队的一次扩散；删去「4 次 HTTP＝计 4 次下载」与「HTTP 降幅是上限」；「不公开」与「不记录」分开；sentence-transformers 3890 记入基线；<code>X-HF-Download-Counter</code> 启用不再推断会让曲线再弯；共识腿 线索 → 不成立；信号日仍未定；40–50% 仍只有 Interconnects 一处。<strong>部分未照搬</strong>：复核称 sentence-transformers 3890 是「已经发生的跟进」，我读到的 09-27 存档副本里它尚未合并、推迟到 v6.1，所以记为「已存在的跟进 PR」而非已生效；transformers、diffusers、hub 三份 PR 的作者名页面未显示，「同一批人」标为复核核到、我未自开。</li>
+<li>12-20 · Claude 第二轮终审（Codex 第二轮 5 条必须改，结论改后发布），5 条全部采纳。<strong>①</strong> PR 3890 2026-09-01 由 tomaarsen 合并、PR 2687 2026-08-06 由 Pierrci 合并（Mac 本机 PR 原件 merged_at，首轮已留存；云端存档副本不显示），删去「尚未合并／推迟到 v6.1」。<strong>②</strong> 「公开数据集、换台机器就能复算」撤回：原分析起于「private daily download data from HuggingFace」；补复核从看板 JSON 算出的七月到十一月 −46.2386%（复核核到、我未自开），只能核算降幅描述。<strong>③</strong> 「评审同一位维护者」撤回，恢复作者／评审／验收三列（评审 Cyrilvallez、sayakpaul 等各不相同）。<strong>④</strong> 「任何一家大发布方都能分解」收窄：请求级日志是 Enterprise Plus 附加服务，hashedUserId 只对已认证账户，看不到缓存后本地运行次数。<strong>⑤</strong> 方向改为「可能压低、负载待测」，主因标为分析者的归因假说；证伪条件改为两组改动前趋势可比的对照。层级不动。</li>
+</ul></div></div></footer>
+</main>
+</body></html>

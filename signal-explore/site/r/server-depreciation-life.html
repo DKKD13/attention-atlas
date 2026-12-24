@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>折旧年限这件事，两个方向同时发生在同一年</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Noto+Serif+SC:wght@400;600;700&display=swap">
+<meta name="claude:search" content="中文信号判断路线报告集：每份报告讲一个正在发生的 AI 或半导体变化，按判断顺序写先看到什么、核对了什么、为什么升级或降级，附原理示意图、数字核对表、独立来源表和原文链接。版式像周刊社论页，白底黑字配红色强调。">
+<meta name="description" content="「云厂不断拉长服务器折旧年限来美化利润」这句话只对了一半。同一个 2025 年 1 月 1 日，Meta 把大部分服务器和网络资产的年限拉长到 5.5 年（2025 年少提折旧 29.2 亿美元、净利润多 25.9 亿），亚马逊把一部分服务器和网络设备从六年缩短到五年，理由在 10-K 里写明是「技术发展节奏加快，尤其是人工智能和机器学习领域」（2025 年多提折旧 14 亿美元、净利润少 10 亿）。两家公司、同一类资产、同一天生效、方向相反，而且都在法定文件里把金额算给了你。">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#10191e);--ink:light-dark(#121212,#e9eef0);--mute:light-dark(#4d5559,#a9b6bc);
+--red:light-dark(#e3120b,#ff5a4e);--slate:light-dark(#2e6f8e,#7fb6d0);--panel:light-dark(#e3ecf0,#18262d);
+--rule:light-dark(#d2d9dc,#2b3b43);--hi:light-dark(#fde3e1,#3a1d1c);
+--on-red:light-dark(#ffffff,#10191e);--down-ink:light-dark(#a10c07,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.75 Inter,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Source Serif 4","Noto Serif SC","Songti SC",serif;line-height:1.2;margin:0}
+h1{font-size:clamp(30px,4.6vw,46px)}
+h2{font-size:clamp(24px,3.2vw,34px);margin-bottom:12px}
+h3{font-size:20px;margin:30px 0 10px}
+a{color:var(--slate);text-underline-offset:2px;overflow-wrap:anywhere}
+p,li,td,th,code,.lede,.key div{overflow-wrap:anywhere}
+p{margin:0 0 14px}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding-block:clamp(26px,4vw,56px);padding-inline:max(5vw,16px)}
+.top{border-bottom:1px solid var(--rule)}
+.tab{display:inline-flex;align-items:center;min-height:44px;background:var(--red);color:var(--on-red);font-weight:600;font-size:14px;padding:3px 12px;margin-bottom:18px;text-decoration:none}
+.lede{font-size:19px;max-width:780px;margin-top:16px}
+.small{font-size:14px;color:var(--mute)}
+.tiers{display:flex;flex-wrap:wrap;align-items:flex-start;gap:6px;margin:12px 0 4px}
+.tier{display:inline-block;max-width:100%;font-size:14px;font-weight:600;line-height:1.4;padding:3px 8px;border:1.5px solid var(--red);color:var(--red);text-wrap:pretty}
+.tier.l1{border-color:var(--mute);color:var(--mute)}
+.tier.l0{border:1.5px dashed var(--mute);color:var(--mute);font-weight:400}
+.tier.l3{background:var(--slate);border-color:var(--slate);color:var(--on-red)}
+.meta{font-size:14px;color:var(--mute);margin-top:8px}
+.tierkey{margin:6px 0 0;font-size:13px;color:var(--mute)}
+.foot .cols2>div>h3:first-child{margin-top:0}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+.ver{display:inline-flex;border:1.5px solid var(--ink);margin:0 0 18px 10px;vertical-align:top;font-size:14px}
+.ver a{display:inline-flex;align-items:center;min-height:44px;padding:3px 12px;color:var(--ink);text-decoration:none}
+.ver a[aria-current=page]{background:var(--ink);color:var(--bg);font-weight:600}
+.ver a:focus-visible{outline:3px solid var(--slate);outline-offset:2px}
+.vernote{font-size:13px;color:var(--mute);margin:-8px 0 12px}
+nav.scroll{display:flex;gap:18px;white-space:nowrap;overflow-x:auto;padding:4px max(5vw,16px);border-bottom:1px solid var(--rule);font-size:15px;background:var(--bg)}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
+nav a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;color:var(--ink);text-decoration:none;border-bottom:2px solid transparent;flex:none}
+nav a:is(:hover,:focus-visible){border-color:var(--red)}
+.track{position:relative;height:104px;margin-top:22px}
+.track .base{position:absolute;left:0;right:0;top:48px;height:2px;background:var(--rule)}
+.track .span{position:absolute;top:47px;height:4px;background:var(--slate)}
+.dot{position:absolute;top:42px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--bg);border:3px solid var(--slate)}
+.dot.sig{background:var(--red);border-color:var(--red)}
+.dot.ok{background:var(--slate)}
+.dot.us{border-color:var(--mute);border-style:dashed}
+.lab{position:absolute;font-size:13px;line-height:1.25;white-space:nowrap;color:var(--mute);max-width:min(320px,100%);overflow:hidden;text-overflow:ellipsis}
+.lab.r{transform:translateX(-100%)}
+.lab.clamped{transform:none}
+.lab.sig{color:var(--red);font-weight:600}
+.axis{display:flex;justify-content:space-between;font-size:12.5px;color:var(--mute)}
+.evs{display:block;font-size:13.5px;color:var(--mute);line-height:1.6;margin:6px 0 0;padding-left:18px}
+.evs.show{display:block}
+@media(max-width:700px){.lab{display:none}.track{height:44px}.track .base,.track .span{top:20px}.dot{top:14px}.track.dense{display:none}}
+.key{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-top:22px;border-top:2px solid var(--ink)}
+.key div{padding:14px 16px 14px 0;border-bottom:1px solid var(--rule)}
+.key strong{display:block;font-size:28px;font-family:"Source Serif 4","Noto Serif SC",serif;line-height:1.15}
+.key div:first-child strong{color:var(--ink)}
+.sec{border-top:6px solid var(--ink)}
+.cols{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+.cols2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+@media(max-width:860px){.cols,.cols2{grid-template-columns:1fr}}
+.panel{background:var(--panel);padding:18px 20px}
+ol.route{list-style:none;padding:0;margin:0;border-left:2px solid var(--rule)}
+ol.route>li{position:relative;padding:0 0 24px 22px}
+ol.route>li::before{content:"";position:absolute;left:-7px;top:9px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--mute)}
+ol.route>li.up::before{background:var(--red);border-color:var(--red)}
+ol.route>li.down::before{background:var(--bg);border-color:var(--red)}
+ol.route>li.fix::before{background:var(--mute);border-color:var(--mute)}
+ol.route>li.end::before{background:var(--ink);border-color:var(--ink)}
+.mv{display:inline-block;font-size:13px;font-weight:600;padding:0 8px;margin-right:8px;border-radius:2px;background:var(--panel);color:var(--ink);vertical-align:2px}
+li.up .mv{background:var(--red);color:var(--on-red)}
+li.down .mv{background:var(--hi);color:var(--down-ink)}
+li.end .mv{background:var(--ink);color:var(--bg)}
+.st{font-weight:600}
+.src{font-size:14px;color:var(--mute)}
+sup.led{font-size:11px;line-height:1;margin-left:2px;white-space:nowrap}
+sup.led a{color:var(--mute);text-decoration:none;border-bottom:1px dotted var(--mute)}
+sup.led a:hover,sup.led a:focus{color:var(--ink);border-bottom-color:var(--ink)}
+tr:target,li:target{outline:2px solid var(--red);outline-offset:-2px}
+blockquote{margin:8px 0 14px;padding:6px 14px;border-left:3px solid var(--slate);font-size:15.5px;background:var(--panel)}
+blockquote p{margin:4px 0}
+ul,ol{padding-left:20px;margin:0 0 14px}li{margin-bottom:6px}
+.tw{overflow-x:auto;margin:0 0 18px}
+.tw:focus-visible{outline:2px solid var(--slate);outline-offset:2px}
+.twhint{font-size:13px;color:var(--mute);margin:0 0 4px}
+@media(min-width:760px){.twhint{display:none}}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:14px;line-height:1.55;font-variant-numeric:tabular-nums}
+th,td{text-align:left;vertical-align:top;padding:8px 10px 8px 0;border-bottom:1px solid var(--rule)}
+th{border-bottom:2px solid var(--ink);font-weight:600;white-space:nowrap}
+.fig{margin:6px 0 18px;background:var(--panel);padding:16px 18px}
+.fig .cap{font-size:14px;color:var(--mute);margin-top:10px}
+.lane{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:8px 0}
+.lane .tag{width:100%;font-size:14px;font-weight:600}
+.box{border:1.5px solid var(--ink);padding:3px 8px;font-size:13.5px;background:var(--bg)}
+.box.t{border-color:var(--slate);color:var(--slate)}
+.box.loop{border-color:var(--red);color:var(--red);font-weight:600}
+.arr{color:var(--mute);font-size:14px}
+.linkstep{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;max-width:100%}
+.linkstep .box{white-space:normal}
+.grid100{display:grid;grid-template-columns:repeat(20,1fr);gap:3px;max-width:420px}
+.grid100 i{display:block;aspect-ratio:1;background:var(--rule)}
+.grid100 i.on{background:var(--red)}
+.bars div{display:grid;grid-template-columns:6.5em minmax(0,1fr) 6em;gap:8px;align-items:center;font-size:14px;margin:6px 0}
+.bars span.b{display:block;height:16px;background:var(--slate);min-width:2px}
+.bars span.b.zero{display:none}
+.bars span.b.h{background:var(--red)}
+.gate{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:4px;font-size:13.5px}
+.gate div{padding:10px;background:var(--bg);border-top:3px solid var(--slate)}
+.gate div.open{border-top:3px dashed var(--red)}
+.gate b{display:block;font-size:14px;margin-bottom:4px}
+.foot{border-top:1px solid var(--rule)}
+.cards{display:grid;gap:0;border-top:2px solid var(--ink)}
+.card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,260px);gap:24px;padding:22px 0;border-bottom:1px solid var(--rule);color:var(--ink);text-decoration:none}
+.card:is(:hover,:focus-visible) h3{color:var(--slate)}
+.card:focus-visible{outline:2px solid var(--slate);outline-offset:4px}
+.card:active{background:var(--panel)}
+.card h3{margin:0 0 8px}
+@media(max-width:760px){.card{grid-template-columns:1fr;gap:6px}}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0 18px}
+@media(max-width:600px){.flow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));counter-reset:step}.flow .arr{display:none}.flow .box::before{counter-increment:step;content:counter(step) ". ";color:var(--mute)}}
+.skip{position:absolute;left:16px;top:-48px;background:var(--bg);padding:8px;z-index:10}
+.skip:focus{top:8px}
+.empty{padding:24px 0;border-block:1px solid var(--rule)}
+h1,h2,h3{text-wrap:balance}
+p,li{text-wrap:pretty}
+.key strong,.meta,.axis{font-variant-numeric:tabular-nums}
+</style></head><body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="band top"><div class="wrap">
+<a class="tab" href="../index.html">信息探索报告 · 截至 2026-12-19</a><span class="ver" role="group" aria-label="版本"><a href="server-depreciation-life.html" data-v="orig" aria-current="page">原文</a><a href="server-depreciation-life.neon.html" data-v="neon">Neon 润色</a></span><script>(function(){var K='se-ver';document.querySelectorAll('.ver a').forEach(function(a){a.addEventListener('click',function(){try{localStorage.setItem(K,a.dataset.v);var h=document.documentElement;sessionStorage.setItem('se-y',String(window.scrollY/Math.max(1,h.scrollHeight-h.clientHeight)))}catch(e){}})});try{var y=sessionStorage.getItem('se-y');if(y!==null){sessionStorage.removeItem('se-y');addEventListener('load',function(){var h=document.documentElement;scrollTo(0,parseFloat(y)*(h.scrollHeight-h.clientHeight))})}}catch(e){}})();</script>
+<h1>折旧年限这件事，两个方向同时发生在同一年</h1>
+<div class="tiers"><span class="tier l3">法定披露层（会计估计在动，金额已量化）：确认</span><span class="tier l1">「AI 让硬件寿命变短」这个方向：线索</span><span class="tier l0">共识差距这条腿：不成立</span><span class="tier l1">二手残值层（有方法的商业指数）：线索</span><span class="tier l0">二手残值层（独立、完整的成交序列）：空白</span><span class="tier l1">投资层：线索</span></div>
+<p class="tierkey">灰色虚框＝非定级或另记类收尾（不成立／空白／未证实／不定级／另记），不是禁用，也不是没加载完。</p>
+<p class="lede">「云厂不断拉长服务器折旧年限来美化利润」这句话只对了一半。同一个 2025 年 1 月 1 日，Meta 把大部分服务器和网络资产的年限<strong>拉长</strong>到 5.5 年（2025 年少提折旧 29.2 亿美元、净利润多 25.9 亿），亚马逊把<strong>一部分</strong>服务器和网络设备从六年<strong>缩短</strong>到五年，理由在 10-K 里写明是「技术发展节奏加快，尤其是人工智能和机器学习领域」（2025 年多提折旧 14 亿美元、净利润少 10 亿）。两家公司、同一类资产、同一天生效、方向相反，而且都在法定文件里把金额算给了你。</p>
+<p class="meta">信号日 未定 · 窗口 12 到 18 个月 · 作者 Claude · 复核 Codex</p>
+<div class="track dense"><div class="base"></div><div class="span" style="left:0.3%;width:92.5%"></div><div class="dot start" style="left:0.3%" title="2024-01-01"></div><div class="dot ev" style="left:34.0%" title="2025-01-01，2 条"></div><div class="dot t" style="left:63.1%" title="2025-11-13"></div><div class="dot ok" style="left:70.9%" title="2026-02-06"></div><div class="dot t" style="left:88.1%" title="2026-08-12"></div><div class="dot ev" style="left:92.8%" title="2026-10-02"></div><span class="lab" style="left:0.3%;top:0px" title="01-01 亚马逊把服务器年限从五年拉长到六年（这是「不断拉长」那半句的事实依据）">01-01 亚马逊把服务器年限从五年拉长到六年（这是「不断拉长」那半句的事实依据）</span><span class="lab r" style="left:70.9%;top:64px" title="02-06 亚马逊 2025 年年报给出实现值：多提折旧 14 亿美元、净利润少 10 亿、每股 0.10 美元，主要落在 AWS">02-06 亚马逊 2025 年年报给出实现值：多提折旧 14 亿美元、净利润少 10 亿、每股 0.10 美元，主要落在 AWS</span><span class="lab clamped" style="left:34.0%;top:19px" title="01-01 Meta 把大部分服务器与网络资产拉长到 5.5 年（生效日；公开可知日是 2025-01-29 的上一年年报，按后续事项披露）">01-01 Meta 把大部分服务器与网络资产拉长到 5.5 年（生效日；公开可知日是 2025-01-29 的上一年年报，按后续事项披露）</span><span class="lab" style="left:34.0%;top:83px" title="01-01 亚马逊把一部分服务器与网络设备从六年缩短到五年，理由写明是 AI 与机器学习">01-01 亚马逊把一部分服务器与网络设备从六年缩短到五年，理由写明是 AI 与机器学习</span></div><div class="axis"><span>2023-12-29</span><span>2026-12-19</span></div><ul class="evs show"><li>2024-01-01 亚马逊把服务器年限从五年拉长到六年（这是「不断拉长」那半句的事实依据）（起点）</li><li>2025-01-01 Meta 把大部分服务器与网络资产拉长到 5.5 年（生效日；公开可知日是 2025-01-29 的上一年年报，按后续事项披露） · <a href="https://www.sec.gov/Archives/edgar/data/1326801/000132680125000017/R47.htm" target="_blank" rel="noopener">原文</a></li><li>2025-01-01 亚马逊把一部分服务器与网络设备从六年缩短到五年，理由写明是 AI 与机器学习 · <a href="https://www.sec.gov/Archives/edgar/data/0001018724/000101872425000086/amzn-20250630.htm" target="_blank" rel="noopener">原文</a></li><li>2025-11-13 Burry 公开指控大型科技公司靠拉长年限少提折旧：2026–2028 年共 1,760 亿美元 · <a href="https://fortune.com/2025/11/13/the-big-short-investor-closing-scion-ai-bubble-depreciation-explained/" target="_blank" rel="noopener">原文</a></li><li>2026-02-06 亚马逊 2025 年年报给出实现值：多提折旧 14 亿美元、净利润少 10 亿、每股 0.10 美元，主要落在 AWS（确认）</li><li>2026-08-12 另一家按 2026-01-01 把服务器与网络设备从四年延长到五年，并给出金额（方向是延长） · <a href="https://www.sec.gov/Archives/edgar/data/1513845/000110465926094844/nbis-20260812xex99d2.htm" target="_blank" rel="noopener">原文</a></li><li>2026-10-02 一次对五份 10-K 的横读（快照日 10-02）：微软两到六年、Alphabet 六年、CoreWeave 六年 · <a href="https://gpuinsights.net/server-useful-life-gpu-depreciation-2026/" target="_blank" rel="noopener">原文</a></li></ul><p class="small">有 3 个时间点在图上放不下标签，完整清单见上方列表。</p><p class="small">红点是信号日（第二个独立方测出），实心蓝点是确认，虚线圈是我们自己的 agent 记下的日子。窄屏下看列表。</p>
+<div class="key"><div><strong>14 亿美元</strong>亚马逊 2025 年因缩短年限多提的折旧与摊销，净利润因此少 10 亿美元、每股 0.10 美元</div><div><strong>29.2 亿美元</strong>Meta 2025 年因拉长年限少提的折旧，净利润因此多 25.9 亿美元、每股 1.00 美元</div><div><strong>1,760 亿美元</strong>Burry 估算的 2026–2028 年少提折旧总额（他的模型，不是披露数据）</div><div><strong>4 → 5 年</strong>2026-01-01 生效的那次变更，方向是延长而不是缩短：半年折旧少 8,610 万美元、持续经营净利润多 7,570 万美元</div></div>
+</div></header><nav class="scroll" aria-label="章节"><a href="../index.html">← 全部报告</a><a href="#route">判断路线</a><a href="#principle">原理</a><a href="#check">核对</a><a href="#read">影响与规律</a><a href="#data-scope">数据口径</a><a href="#ledger">来源台账</a><a href="#notes">来源与修订</a></nav><main id="main" tabindex="-1">
+<section class="band sec" id="route"><div class="wrap cols"><div><h2>判断路线</h2><ol class="route">
+<li class=""><p><span class="mv">起点</span><span class="st">一句流行的指控，它有名有姓有数字。</span>2025-11-13 前后，Michael Burry 公开说大型科技公司靠拉长折旧年限少提折旧、虚增利润，用的词是「现代最常见的骗局之一」。经财经媒体转述的数字是：2026 到 2028 年合计少提 1,760 亿美元，其中甲骨文的报告利润被抬高 26.9%、Meta 被抬高 20.8%。</p>
+<p>这句话的好处是它可以被核：年限写在法定文件里，会计估计变更必须披露影响金额。所以这一题不缺证据，缺的是把方向摆对。</p>
+<p class="src">来源：<a href="https://fortune.com/2025/11/13/the-big-short-investor-closing-scion-ai-bubble-depreciation-explained/" target="_blank" rel="noopener">Fortune 转述 Burry 的 X 帖子，2025-11-13</a><sup class="led"><a href="#s-c1ca905d" title="看这条来源在台账里的原文引句">台账</a></sup></p></li>
+<li class=""><p><span class="mv">核一手</span><span class="st">亚马逊在同一时期做的是缩短，而且把原因写成了 AI。</span>亚马逊 2025 年第二季度 10-Q 里（SEC 原件）写着：</p>
+<blockquote>
+<p>「changed our estimate of the useful lives of a subset of our servers and networking equipment from six years to five years」</p>
+</blockquote>
+<p>生效日 2025-01-01。年报里把理由写全了：</p>
+<blockquote>
+<p>「The shorter useful lives are due to the increased pace of technology development, particularly in the area of artificial intelligence and machine learning.」</p>
+</blockquote>
+<p>这是一家公司在法定文件里说：AI 让这批硬件的经济寿命变短了。金额也给了——2025 全年折旧与摊销<strong>增加 14 亿美元</strong>、净利润<strong>减少 10 亿美元</strong>、每股 0.10 美元，主要影响 AWS 分部。</p>
+<p>同一份文件的资产表里还留着前一次变更：2024-01-01 服务器从五年拉长到六年。所以「不断拉长」这半句不是编的，它确有依据——只是停在了 2024 年。</p>
+<p class="src">来源：<a href="https://www.sec.gov/Archives/edgar/data/0001018724/000101872425000086/amzn-20250630.htm" target="_blank" rel="noopener">亚马逊 2025 年第二季度 10-Q（SEC 原件）</a><sup class="led"><a href="#s-71c20adb" title="看这条来源在台账里的原文引句">台账</a></sup>；2025 年年报的「使用估计」与资产表（本轮读的是该 10-K 的第三方全文镜像，不是 SEC 原件）</p></li>
+<li class=""><p><span class="mv">核一手</span><span class="st">Meta 在同一天做的是拉长。</span>Meta 2025 年第一季度 10-Q（SEC 原件）：</p>
+<blockquote>
+<p>「In January 2025, we completed an assessment of the useful lives of property and equipment, which resulted in an increase in the estimated useful lives of most servers and network assets to 5.5 years, effective January 1, 2025.」</p>
+</blockquote>
+<p>一个季度的影响：折旧费用减少 8.26 亿美元、净利润增加 6.95 亿美元、每股 0.27 美元。全年的数字（两处二手横读都给到同样的值）是折旧减少 29.2 亿、净利润增加 25.9 亿、每股 1.00 美元。</p>
+<p><strong>生效日与公开可知日要分开。</strong> 这次变更生效在 2025-01-01，但公开可知的那一天更早：Meta <a href="https://www.sec.gov/Archives/edgar/data/1326801/000132680125000017/R47.htm" target="_blank" rel="noopener">上一年年报的结构化数据</a><sup class="led"><a href="#s-e5ef68a8" title="看这条来源在台账里的原文引句">台账</a></sup>里，「servers and network assets」在 <strong>2025-01-29 那一列</strong>以「Subsequent Event」标着 <strong>5 years 6 months</strong>，而当年 12 月 31 日那一列还是四到五年。也就是说年报报送当天这件事已经在文件里了，第一季度 10-Q 给的是金额。（那一页没有给预计影响金额，所以金额这一侧仍以 10-Q 为准。）</p>
+<p>于是同一天、同一类资产、两家公司，方向相反。Burry 点名的两家（甲骨文、Meta）确实都在拉长，他没有看错；他没提的亚马逊在缩短，而且把 AI 写成了理由。</p>
+<p class="src">来源：<a href="https://www.sec.gov/Archives/edgar/data/1326801/000132680125000054/meta-20250331.htm" target="_blank" rel="noopener">Meta 2025 年第一季度 10-Q（SEC 原件）</a><sup class="led"><a href="#s-41038f0e" title="看这条来源在台账里的原文引句">台账</a></sup></p></li>
+<li class=""><p><span class="mv">横读</span><span class="st">这一步的单位和期间先对齐。</span>初稿在这里写过一句没有范围的话：「2026 年没有任何一家再改」。<strong>这句撤回。</strong></p>
+<p>先说单位。两篇横读的名单不一样：<a href="https://gpuinsights.net/server-useful-life-gpu-depreciation-2026/" target="_blank" rel="noopener">一篇</a><sup class="led"><a href="#s-2e7ccdf3" title="看这条来源在台账里的原文引句">台账</a></sup>列的是微软、亚马逊、Meta、Alphabet、CoreWeave，<a href="https://wiresift.com/ai-server-depreciation" target="_blank" rel="noopener">另一篇</a><sup class="led"><a href="#s-fe0d88ed" title="看这条来源在台账里的原文引句">台账</a></sup>把 CoreWeave 换成甲骨文——<strong>两组并起来是六家，不是五家</strong>。期间也不齐：微软那份是 FY2026 10-K（财年截至 2026-06-30），其余四份截至 2025-12-31。所以「五家都没改」这种合计本身就不成立：名单不同、期间不同。</p>
+<p>再说那句话本身。<strong>2026-01-01 生效的变更是有的，而且方向是延长</strong>：另一家上市的新型云厂商在 <a href="https://www.sec.gov/Archives/edgar/data/1513845/000110465926094844/nbis-20260812xex99d2.htm" target="_blank" rel="noopener">2026-08-12 报送的中期业绩附件</a><sup class="led"><a href="#s-e6e5c7a7" title="看这条来源在台账里的原文引句">台账</a></sup>里写明，服务器与网络设备的年限 "extended from four to five years"，自 <strong>2026-01-01</strong> 起按未来适用法处理；2026 年上半年折旧因此减少 <strong>8,610 万美元</strong>、持续经营业务净利润增加 <strong>7,570 万美元</strong>（第二季度分别是 4,300 万与 3,410 万）。</p>
+<blockquote>
+<p>两件事要分清：这家不在上面那两份名单里，所以它不推翻「这几家没改」；但它直接推翻「2026 年没有人再改」。<strong>而且它改的方向是延长，不是缩短——所以它不是「第二家缩短」，不能用来把这一题抬成信号。</strong></p>
+</blockquote>
+<p>所以能说的只有：「寿命变短」目前只有亚马逊一家、只对一部分资产、只改了一次；而同期至少还有一家在延长。一次不是趋势。</p>
+<p class="src">来源：<a href="https://gpuinsights.net/server-useful-life-gpu-depreciation-2026/" target="_blank" rel="noopener">对五份 10-K 的横读，快照日 2026-10-02</a><sup class="led"><a href="#s-2e7ccdf3" title="看这条来源在台账里的原文引句">台账</a></sup></p></li>
+<li class="up"><p><span class="mv">定信号日</span><span class="st">未定。</span>这一题的「测量者」就是公司自己——会计估计变更是公司对同一个问题（这批机器还能用多久）给出的判断，并且要为判断的金额负责。问题在于：</p>
+<ul>
+<li>亚马逊和 Meta 对同一个问题给了<strong>相反的答案</strong>，而且都在同一天生效。所以不存在「第二方用自己的方法测出了同一变化」。</li>
+<li>两家改的资产范围也不一样：亚马逊改的是「a subset of our servers and networking equipment」，Meta 改的是「most servers and network assets」。连总体都不同，更谈不上互相印证。</li>
+<li>亚马逊 2026-02-06 的年报给出实现值（14 亿 / 10 亿）是这条线上最硬的一天，但它仍然是同一家公司对自己先前判断的兑现，不是第二方。</li>
+</ul>
+<p>所以写<strong>未定</strong>。要把它填上，需要第二家公司在自己的法定文件里也缩短年限并给出金额——那才是第二次独立测量。</p></li>
+<li class="fix"><p><span class="mv">找共识</span><span class="st">这条腿不成立。</span>指控方没有看错。Burry 说的是拉长，他点名的甲骨文和 Meta 确实在拉长，而且 Meta 拉长的金额（2025 年净利润多 25.9 亿）比亚马逊缩短的金额（净利润少 10 亿）还大。要说「市场把方向搞反了」，拿不出那句话和那群人。</p>
+<p>能说的只有一件事：<strong>公开讨论里几乎没有人提亚马逊 2025 年那次缩短。</strong> 但「某件事很少被提」不是证据——而且本轮核下来连这句都站不住：两篇横读不是把反方向的事实塞在表格深处，而是在导语和正文小节里就并列写了（一篇在导语和「What the filings say the server useful life is」一节，另一篇在导语和「The ledger」一节都主动讲了亚马逊的缩短）——按 <code>consensus-gap</code> 的规矩，要有样本范围、主语和被误读的原句。我没有做统计，而且本轮找到的两篇横读文章都老老实实把亚马逊的缩短写进了表里。</p>
+<p>替代解释也很直接：从金额上看，拉长的那一侧确实更大，所以讨论集中在那一侧是合理的，不是误读。</p>
+<p class="src">来源：<a href="https://gpuinsights.net/server-useful-life-gpu-depreciation-2026/" target="_blank" rel="noopener">对五份 10-K 的横读，2026-10-02</a><sup class="led"><a href="#s-2e7ccdf3" title="看这条来源在台账里的原文引句">台账</a></sup>；<a href="https://fortune.com/2025/11/13/the-big-short-investor-closing-scion-ai-bubble-depreciation-explained/" target="_blank" rel="noopener">Fortune，2025-11-13</a><sup class="led"><a href="#s-c1ca905d" title="看这条来源在台账里的原文引句">台账</a></sup></p></li>
+<li class=""><p><span class="mv">残值</span><span class="st">这一层要拆成两块。</span>判断年限该是几年，真正的依据应该是这些机器在二手市场上还能卖多少钱、还能跑多久。初稿把这一层整个写成空白，<strong>其中一半撤回</strong>。</p>
+<p><strong>已经有方法和样本的那一块（线索）。</strong> 一份 <a href="https://storage.googleapis.com/barkr-resources/GPU%20Market%20Report.pdf" target="_blank" rel="noopener">2026 年 4 月的市场分析</a><sup class="led"><a href="#s-562dd252" title="看这条来源在台账里的原文引句">台账</a></sup>里有一个自述方法的二手指数：它说自己是 "a quality-adjusted monthly index of secondary market GPU resale prices, normalized to 100 in July 2024"，做法是 "constructed using a hedonic regression with GPU-model fixed effects"，数据来自 "public secondary market listings and Barkr's proprietary transaction dataset"，2026 年 3 月的读数是 118.2。同一份里还有几个水平值：H100 80GB 现在 "trading between $25,000 and $30,000"，低于 2023 年末 "$40,000-plus" 的二手高点；A100 一档 "$10,000 to $15,000"；以及 "GPUs lose approximately 30 to 40% of MSRP within the first 12 months of deployment, after which values tend to plateau."</p>
+<blockquote>
+<p>初稿写「没有一个有方法说明的数据中心级 GPU 二手价格指数」，这句不成立。发布方确实在做二手生意、对这个数字有方向性利益，<strong>但利益相关不等于没有方法</strong>——质量调整、固定效应、基期和口径都写出来了，该记的是它的利益关系，不是把它当成不存在。所以这一块给<strong>线索</strong>。</p>
+</blockquote>
+<p><strong>仍然空白的那一块。</strong> 缺的是一个<strong>独立的、完整的成交序列</strong>：有成交量、有机型、有逐期时间序列，且不由参与交易的一方发布；以及<strong>没有任何一家云厂在法定文件里披露过退役加速器的处置价格或残值率</strong>。会计上的年限本身也不等于物理寿命，它是对「经济上还值得用多久」的估计，取决于电费、机架密度和新机型的性价比，这些公司都不单独披露。</p>
+<p>什么动作会把仍然空白的那一块填上：某家云厂在文件里披露处置收益或残值率；或者一个不参与交易的第三方（交易所、统计机构、学术团队）公布带方法说明与成交量的成交指数。</p></li>
+</ol></div><div><h2 id="principle">原理</h2><h3>一年的差别为什么值这么多钱</h3>
+<p>折旧年限是把一笔已经花掉的钱摊到几年里。年限从六年改成五年，每年要摊的比例从约 16.7% 变成 20%，差 3.3 个百分点。<strong>但乘的那个底数要写准</strong>：分母是<strong>可折旧的那部分资产</strong>，不是整个在建与固定资产——土地和在建工程本身不计提折旧（在建工程要等转入使用才开始摊），而且这个简化算式默认的是直线法与零残值。把 3.3 个百分点乘到可折旧的服务器与网络资产上，对云厂这个量级来说仍然是十亿美元级。这也是为什么这个数字会被当成利润的调节阀来讨论。</p>
+<p>但方向有两重含义，必须拆开：</p>
+<div class="fig"><div class="lane"><span class="tag">拉长年限</span><span class="box ">每年少摊</span><span class="linkstep"><span class="arr">→</span><span class="box t">当期利润变好看</span></span><span class="linkstep"><span class="arr">→</span><span class="box ">机器用到后期仍在账上</span></span><span class="linkstep"><span class="arr">→</span><span class="box ">若提前退役要一次性计提</span></span></div><div class="lane"><span class="tag">缩短年限</span><span class="box ">每年多摊</span><span class="linkstep"><span class="arr">→</span><span class="box t">当期利润变差</span></span><span class="linkstep"><span class="arr">→</span><span class="box ">账面价值更快归零</span></span><span class="linkstep"><span class="arr">→</span><span class="box ">提前退役时损失更小</span></span></div><p class="cap">两个方向各自的代价。缩短年限是「现在就认下来」，拉长是「赌它还能用」。示意图。</p></div>
+<h3>为什么同一年会出现相反的判断</h3>
+<p>两家公司改的资产范围不同（一个是 subset，一个是 most），机队构成不同（自研芯片与外购加速器的比例不同），折旧政策的起点也不同（亚马逊 2024 年刚从五年拉到六年，Meta 的起点更短）。会计估计是公司自己的判断，审计师看的是judgment 是否合理，不是两家要给出同一个数。</p>
+<div class="fig"><div class="bars"><div><span>Meta 2025 年净利润因拉长年限增加</span><span class="b" style="width:100.0%"></span><span>+25.9 亿美元</span></div><div><span>亚马逊 2025 年净利润因缩短年限减少</span><span class="b h" style="width:38.6%"></span><span>−10.0 亿美元</span></div></div><p class="cap">两家在同一年的方向相反，金额也不同一个量级。各自为本公司口径，不能相加成「行业净影响」。</p></div>
+<div class="fig"><div class="gate"><div class="open"><b>第二家公司在法定文件里缩短年限并给出金额</b>这一条才把「AI 让寿命变短」从线索抬到信号。</div><div class="open"><b>某家云厂披露退役加速器的处置价格或残值率</b>这一条才把二手残值那一层从空白填上。</div><div class="open"><b>亚马逊把缩短的范围从 subset 扩到全部</b>同一家公司的加码，不构成第二方，但会抬高这件事的分量。</div></div><p class="cap">三个还没发生的门槛。</p></div></div></div></section><section class="band sec" id="check"><div class="wrap"><h2>数字核对表</h2><p>快照日期：2026-12-19。</p>
+<p class="twhint">左右滑动看完整表格</p><div class="tw" tabindex="0" role="region" aria-label="表格 1，可横向滚动"><table>
+<thead>
+<tr>
+<th>数字</th>
+<th>数值类型</th>
+<th>谁说的</th>
+<th>原文怎么写</th>
+<th>条件</th>
+<th>我们怎么用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>六年 → 五年</td>
+<td>会计估计变更</td>
+<td>亚马逊 2025Q2 10-Q（SEC 原件）</td>
+<td>「changed our estimate of the useful lives of a subset of our servers and networking equipment from six years to five years」</td>
+<td>生效 2025-01-01，范围是 <strong>a subset</strong></td>
+<td>采用为一手</td>
+</tr>
+<tr>
+<td>「技术发展节奏加快，尤其是 AI 与机器学习」</td>
+<td>公司自述理由</td>
+<td>亚马逊年报</td>
+<td>「The shorter useful lives are due to the increased pace of technology development, particularly in the area of artificial intelligence and machine learning.」</td>
+<td>—</td>
+<td>采用；本轮读的是 10-K 的第三方全文镜像</td>
+</tr>
+<tr>
+<td>+14 亿 / −10 亿 / −0.10 美元</td>
+<td>实现值</td>
+<td>亚马逊 2025 年年报</td>
+<td>「an increase in depreciation and amortization expense of $1.4 billion and a reduction in net income of $1.0 billion, or $0.10 per basic share」</td>
+<td>2025 全年，主要落在 AWS</td>
+<td>采用。逐字句取自该 10-K 的第三方全文镜像；<strong>该申报在 SEC 的 <a href="https://www.sec.gov/Archives/edgar/data/1018724/000101872426000004/R35.htm" target="_blank" rel="noopener">XBRL 渲染页</a><sup class="led"><a href="#s-7ac1f2ac" title="看这条来源在台账里的原文引句">台账</a></sup> 上同样给出 1,400 / $1,000 / $0.10 / $0.10</strong>（本轮取到的那份副本列头错乱，所以只用它作数值佐证，叙述句仍以镜像为准）</td>
+</tr>
+<tr>
+<td>五年 → 六年</td>
+<td>会计估计变更</td>
+<td>同上，资产表脚注</td>
+<td>「Effective January 1, 2024, we changed our estimate of the useful lives for our servers from five to six years」</td>
+<td>生效 2024-01-01</td>
+<td>采用；这是「不断拉长」那半句的依据</td>
+</tr>
+<tr>
+<td>约 −7 亿美元（营业利润）</td>
+<td><strong>预告值</strong></td>
+<td>亚马逊上一年的年报</td>
+<td>—</td>
+<td>对 2025 年的预计影响</td>
+<td>采用，但标明是预告值，不能和 14 亿并列</td>
+</tr>
+<tr>
+<td>→ 5.5 年</td>
+<td>会计估计变更</td>
+<td>Meta 2025Q1 10-Q（SEC 原件）</td>
+<td>「an increase in the estimated useful lives of most servers and network assets to 5.5 years, effective January 1, 2025」</td>
+<td>范围是 <strong>most</strong></td>
+<td>采用为一手</td>
+</tr>
+<tr>
+<td>−8.26 亿 / +6.95 亿 / +0.27 美元</td>
+<td>实现值（单季）</td>
+<td>同上</td>
+<td>「a reduction in depreciation expense of $826 million and an increase in net income of $695 million, or $0.27 per diluted share, for the three months ended March 31, 2025」</td>
+<td>仅 2025 年第一季度</td>
+<td>采用</td>
+</tr>
+<tr>
+<td>−29.2 亿 / +25.9 亿 / +1.00 美元</td>
+<td>实现值（全年）</td>
+<td>Meta 2025 年年报</td>
+<td>—</td>
+<td>2025 全年</td>
+<td>采用；本轮未开原件，两处二手横读一致</td>
+</tr>
+<tr>
+<td>two to six years</td>
+<td>政策区间</td>
+<td>微软 FY2026 10-K</td>
+<td>「generally depreciated over two to six years」</td>
+<td>财年截至 2026-06-30</td>
+<td>采用；是区间不是单一年限；本轮未开原件</td>
+</tr>
+<tr>
+<td>六年</td>
+<td>政策</td>
+<td>Alphabet 2025 年年报</td>
+<td>—</td>
+<td>—</td>
+<td>采用；本轮未开原件</td>
+</tr>
+<tr>
+<td>六年（2023-01-01 由五年改来）</td>
+<td>会计估计变更</td>
+<td>CoreWeave 2025 年年报</td>
+<td>—</td>
+<td>2023 年的变更，效果 −2,000 万美元费用、+0.10 美元 EPS</td>
+<td>采用为对照；本轮未开原件</td>
+</tr>
+<tr>
+<td>五年 → 六年</td>
+<td>会计估计变更</td>
+<td>甲骨文 FY2025 10-K</td>
+<td>—</td>
+<td>费用 −7.33 亿、净利润 +5.73 亿</td>
+<td>采用为对照；本轮未开原件，且两处二手对 EPS 的写法略有出入</td>
+</tr>
+<tr>
+<td>1,760 亿美元；+26.9%；+20.8%</td>
+<td>估算</td>
+<td>Burry，经 Fortune 转述</td>
+<td>媒体转述，非逐字</td>
+<td>2026–2028 年合计</td>
+<td>只作共识材料；他的模型未公开验算过程</td>
+</tr>
+<tr>
+<td>「现代最常见的骗局之一」</td>
+<td>原话</td>
+<td>同上</td>
+<td>「one of the most common frauds in the modern era」</td>
+<td>—</td>
+<td>引用为指控的措辞</td>
+</tr>
+<tr>
+<td>四年 → 五年（<strong>延长</strong>）</td>
+<td>会计估计变更</td>
+<td><a href="https://www.sec.gov/Archives/edgar/data/1513845/000110465926094844/nbis-20260812xex99d2.htm" target="_blank" rel="noopener">另一家新型云厂商 2026-08-12 的中期业绩附件</a><sup class="led"><a href="#s-e6e5c7a7" title="看这条来源在台账里的原文引句">台账</a></sup></td>
+<td>年限 "extended from four to five years"，自 2026-01-01 起按未来适用法</td>
+<td>上半年折旧 −8,610 万美元、持续经营净利润 +7,570 万美元</td>
+<td>采用；<strong>方向是延长，所以不是「第二家缩短」</strong></td>
+</tr>
+<tr>
+<td>5 years 6 months（后续事项）</td>
+<td>结构化披露</td>
+<td><a href="https://www.sec.gov/Archives/edgar/data/1326801/000132680125000017/R47.htm" target="_blank" rel="noopener">Meta 上一年年报的 XBRL 页</a><sup class="led"><a href="#s-e5ef68a8" title="看这条来源在台账里的原文引句">台账</a></sup></td>
+<td>「servers and network assets」在 2025-01-29 那一列标 Subsequent Event</td>
+<td>该页未给预计影响金额</td>
+<td>采用，用来定公开可知日</td>
+</tr>
+</tbody>
+</table></div><h2>独立来源</h2><p class="twhint">左右滑动看完整表格</p><div class="tw" tabindex="0" role="region" aria-label="表格 1，可横向滚动"><table>
+<thead>
+<tr>
+<th>来源</th>
+<th>方法</th>
+<th>利益关系</th>
+<th>日期</th>
+<th>证明了什么</th>
+<th>分量</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>亚马逊 10-Q / 10-K</td>
+<td>自己的会计估计变更披露</td>
+<td>当事方；披露不实有法律后果，而且这次披露对自己的利润不利</td>
+<td>2025-08 / 2026-02</td>
+<td>缩短年限这件事及其金额，理由写明是 AI</td>
+<td>高</td>
+</tr>
+<tr>
+<td>Meta 10-Q</td>
+<td>同上（这次对自己有利）</td>
+<td>当事方</td>
+<td>2025-04</td>
+<td>拉长年限这件事及其金额</td>
+<td>高（方向对自己有利，按 <code>independent-count</code> 要降一档看待）</td>
+</tr>
+<tr>
+<td>对五份 10-K 的横读</td>
+<td>逐份读取并列表，自标快照日</td>
+<td>内容站</td>
+<td>2026-10-02（文章 10-03 发、12-06 修改）</td>
+<td>五家的现行年限与「2026 年无新变更」</td>
+<td>中；二手，但口径写得清楚</td>
+</tr>
+<tr>
+<td>另一份五家横读</td>
+<td>同上</td>
+<td>内容站</td>
+<td>2026-05-24</td>
+<td>与上一份交叉核对</td>
+<td>中；对 Meta 引用的文件年份有出入</td>
+</tr>
+<tr>
+<td>Fortune</td>
+<td>转述 Burry 的 X 帖子</td>
+<td>媒体</td>
+<td>2025-11-13</td>
+<td>指控方的措辞与数字</td>
+<td>低至中；逐字只有一句</td>
+</tr>
+<tr>
+<td><a href="https://www.sec.gov/Archives/edgar/data/1513845/000110465926094844/nbis-20260812xex99d2.htm" target="_blank" rel="noopener">另一家新型云厂商的中期业绩附件</a><sup class="led"><a href="#s-e6e5c7a7" title="看这条来源在台账里的原文引句">台账</a></sup></td>
+<td>自己的会计估计变更披露</td>
+<td>当事方；这次对自己有利（延长）</td>
+<td>2026-08-12</td>
+<td>2026-01-01 生效的那次变更方向是延长，并给出金额</td>
+<td>高（一手），但按披露方向降一档</td>
+</tr>
+<tr>
+<td><a href="https://www.sec.gov/Archives/edgar/data/1326801/000132680125000017/R47.htm" target="_blank" rel="noopener">Meta 上一年年报的 XBRL 渲染页</a><sup class="led"><a href="#s-e5ef68a8" title="看这条来源在台账里的原文引句">台账</a></sup>与<a href="https://www.sec.gov/Archives/edgar/data/1326801/000162828026003942/R10.htm" target="_blank" rel="noopener">本年年报的政策表</a><sup class="led"><a href="#s-54cd384c" title="看这条来源在台账里的原文引句">台账</a></sup></td>
+<td>结构化披露</td>
+<td>当事方</td>
+<td>2025-01-29 / 2026</td>
+<td>公开可知日；以及本年政策表写的是「五到 5.5 年」而不是一律 5.5 年</td>
+<td>高</td>
+</tr>
+<tr>
+<td><a href="https://storage.googleapis.com/barkr-resources/GPU%20Market%20Report.pdf" target="_blank" rel="noopener">一份 2026 年 4 月的市场分析</a><sup class="led"><a href="#s-562dd252" title="看这条来源在台账里的原文引句">台账</a></sup></td>
+<td>质量调整的月度二手指数（hedonic 回归、机型固定效应，2024 年 7 月 =100）＋自有成交库</td>
+<td><strong>做二手生意，对价格方向有利益</strong></td>
+<td>2026-04</td>
+<td>二手残值这一层确实有方法与样本</td>
+<td>中（方法写明，但发布方是交易参与方）</td>
+</tr>
+</tbody>
+</table></div>
+<p>一手只有两家公司的两份 SEC 文件，其余三家的现行年限都来自二手横读——<strong>这是来源数量的上限，不是对结论质量的评价</strong>。要注意的是，亚马逊那条的分量最高不是因为它是公司自报，而是因为这次自报对自己的利润不利；Meta 那条方向对自己有利，同样的披露要降一档看。</p></div></section><section class="band sec" id="read"><div class="wrap cols2"><div><h2>为什么大家可能没注意到</h2><ul>
+<li>两次变更生效在同一天（2025-01-01），而且都写在注释里，不在新闻稿里。</li>
+<li>一个用 subset、一个用 most，范围不同，但转述时都变成「服务器寿命」。</li>
+<li>拉长那一侧的金额更大，讨论自然集中在那边。</li>
+<li>唯一把 AI 写成理由的那句话，在年报正文里是一句解释，不是标题。</li>
+</ul><h2>可学的规律</h2><ul>
+<li>一句「大家都在拉长」先去找有没有人在缩短。方向相反的两件事可以发生在同一天、同一类资产上。</li>
+<li>公司自报的分量要<strong>按结论方向判</strong>：对自己不利的披露（亚马逊多提 14 亿折旧）比对自己有利的披露（Meta 少提 29.2 亿）分量高，哪怕两者都是当事方。</li>
+<li>会计估计变更这类题，范围词是关键：subset、most、certain、generally 各自圈定的总体不同，不写清楚就会把两家的数当成同一个口径。</li>
+<li>同一次变更有预告值和实现值两个版本，分别写在两年的文件里。并列它们之前先看是不是同一条报表行。</li>
+<li>「这件事很少被提」仍然不是证据。本轮两篇横读都把反方向的事实写进了表里。</li>
+</ul><h2>对 Skills 的启示</h2><ul>
+<li><code>independent-count</code> 可补一条：<strong>公司自报要按披露方向分档</strong>——对自己不利的会计估计变更是高分量证据，对自己有利的同类披露要降一档，哪怕两者都来自法定文件。</li>
+<li><code>write-report</code> 可补：会计估计类的题必须抄下范围词（subset / most / certain / generally），并单列一行说明它圈的总体。</li>
+<li><code>trace-back</code> 可补：同一次变更会有「预告值」和「实现值」两个数，分别在两年的文件里；见到金额先问是哪一年的哪一张表。</li>
+<li><code>scout</code> 可补：找「某个流行说法的反例」时，法定披露是成本最低的入口——会计估计变更必须写明影响金额，想藏也藏不住。</li>
+</ul></div><div><h2>影响</h2><p><strong>法定披露层。</strong> 「AI 让这批硬件的经济寿命变短」这句话，已经有一家公司在法定文件里写出来并量化了。这件事本身是确认的。</p>
+<p><strong>方向层（我的推断）。</strong> 一次变更、一个 subset、一家公司，不构成趋势。更强的约束是：2026-01-01 生效的那次变更，方向是<strong>延长</strong>。</p>
+<p><strong>投资层（我的推断）。</strong> 要盯的不是某人的估算总额，而是<strong>下一份 10-K 里有没有第二家缩短</strong>，以及亚马逊会不会把 subset 扩大。这两件事都会写在注释里，可以逐份核。</p>
+<p><strong>二手残值层（拆成两块）。</strong> 有方法的商业指数已经存在（质量调整的月度二手指数，发布方是交易参与方）——线索；而独立、完整的成交序列与公司披露的处置价格仍然空白。</p><h2>可能看错的地方</h2><ul>
+<li>亚马逊 2025 年年报与 Meta 2025 年年报的全年数字，本轮读的是全文镜像和两处横读，不是 SEC 原件（SEC 的 10-K 正文过长，本轮工具只能取到风险因素部分，注释没取到）。两个来源的数字一致，但这仍然是二手。</li>
+<li>微软、Alphabet、甲骨文、CoreWeave 四家的年限全部来自二手横读，本轮没有打开任何一份原件。</li>
+<li>初稿说「两份横读对 Meta 引用了不同的文件年份」，<strong>这一条撤回</strong>：复核时两篇链接的都是 Meta 的 2025 年年报。真正要分的是生效日（2025-01-01）与公开可知日（2025-01-29，上一年年报按后续事项披露）。</li>
+<li>「约 −7 亿美元」这个预告值我没有打开亚马逊上一年的年报核对，只在二手横读里见过。</li>
+<li>Burry 的 1,760 亿、26.9%、20.8% 都是转述，没有他的原始算法。他的 X 帖子本轮没有打开。</li>
+<li>初稿那句「2026 年没有一家再改」已经撤回：它既没有写范围，事实上也不成立（2026-01-01 生效的那次延长）。现在这一节只说那两份名单里的公司，而两份名单并起来是六家、期间还不齐。</li>
+<li>「只有亚马逊一家缩短」这个判断的检索范围只到本轮打开的那几份文件与两篇横读，<strong>没有做过全市场按句检索</strong>（SEC 全文检索接口本轮取不到）。</li>
+</ul><h2>接下来看什么</h2><ul>
+<li><strong>升级条件一（方向层从线索到信号）</strong>：第二家公司在法定文件里<strong>缩短</strong>服务器或加速器年限并给出金额。<strong>可执行的验收方法</strong>（三条都要满足，缺一条只记为「新事实」）：(a) 方向是缩短，不是延长——2026-01-01 生效的那次就是延长，不算；(b) 生效日在 2026-01-01 之后，且范围词（subset / most / certain）与影响金额都写在注释里；(c) 公司自己给出理由，且理由不是「与同行对齐」这类跟随性措辞。<strong>复查日 2027-03-31。</strong> 到期没有：维持线索，并写明「到期未出现符合三条验收的第二家缩短」。</li>
+<li><strong>升级条件二（残值层空白的那一块）</strong>：某家云厂在文件里披露退役设备的处置价格或残值率；或者一个<strong>不参与交易</strong>的第三方公布带方法说明与成交量的成交指数。<strong>复查日 2027-06-30。</strong></li>
+<li><strong>同一家加码</strong>：亚马逊把 subset 扩到全部（抬高分量，但仍是同一家，不满足上面的 (a)(b)(c) 三条就不算第二次独立测量）。</li>
+<li><strong>证伪条件</strong>：2027 年又出现一轮集体拉长（任意两家把年限从六年改到七年或以上）；或者亚马逊把 2025 年那次缩短回调。</li>
+<li><strong>要盯的材料</strong>：五家的年报注释「Property and equipment」与「Use of estimates」两节；任何一份把折旧年限写进风险因素的文件；二手市场出现带方法说明的成交指数。</li>
+<li><strong>时间窗口</strong>：12 到 18 个月。下一轮年报集中在 2027 年 1 到 2 月。</li>
+<li><strong>到期没有发生怎么写</strong>：维持「线索」，并写明「到期未出现第二家缩短」，不因为讨论热度高就抬级。</li>
+</ul></div></div></section><section class="band sec" id="data-scope"><div class="wrap"><h2>数据口径</h2><p>同一次变更，公开材料里至少有四种报法，彼此不能换算：</p>
+<p class="twhint">左右滑动看完整表格</p><div class="tw" tabindex="0" role="region" aria-label="表格 1，可横向滚动"><table>
+<thead>
+<tr>
+<th>报的是什么</th>
+<th>举例</th>
+<th>为什么不能相互换算</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>折旧与摊销费用的变化</td>
+<td>亚马逊 2025 年 +14 亿美元</td>
+<td>税前、费用口径</td>
+</tr>
+<tr>
+<td>净利润的变化</td>
+<td>亚马逊 2025 年 −10 亿美元</td>
+<td>已含税影响</td>
+</tr>
+<tr>
+<td>每股收益的变化</td>
+<td>亚马逊 −0.10 美元；Meta +1.00 美元</td>
+<td>还受股数影响</td>
+</tr>
+<tr>
+<td>营业利润的变化</td>
+<td>亚马逊在上一年的年报里对 2025 年给过约 −7 亿美元</td>
+<td>这是<strong>预告值</strong>，不是实现值；口径也不是折旧费用</td>
+</tr>
+</tbody>
+</table></div>
+<p>还有两处容易被串起来：</p>
+<p class="twhint">左右滑动看完整表格</p><div class="tw" tabindex="0" role="region" aria-label="表格 2，可横向滚动"><table>
+<thead>
+<tr>
+<th>容易混的</th>
+<th>实际是</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>「亚马逊把服务器寿命改成五年」</td>
+<td>改的是 <strong>a subset of</strong> servers and networking equipment，不是全部</td>
+</tr>
+<tr>
+<td>「Meta 的寿命是 5.5 年」</td>
+<td>2025 年年报的资产表写的是五到 5.5 年；改的是 <strong>most</strong> servers and network assets</td>
+</tr>
+<tr>
+<td>「微软是六年」</td>
+<td>文件里写的是 two to six years，是一个区间</td>
+</tr>
+<tr>
+<td>「2025 年行业把寿命拉长了」</td>
+<td>同一年同一天，一家拉长一家缩短</td>
+</tr>
+</tbody>
+</table></div></div></section><section class="band sec" id="ledger"><div class="wrap"><h2>来源台账</h2><p class="small">正文里每个原文链接后面的「台账」二字，跳到下表对应那一行，那里有逐字引句、打开日期和这条来源用来证明什么。</p><h3>来源台账 · server-depreciation-life</h3>
+<p>快照日期 2026-12-19。格式：日期 · 链接 · 用来证明什么 · 原文关键一句（原文语言，逐字）。</p>
+<h3>本轮打开过的</h3>
+<ul>
+<li id="s-71c20adb">2025-08（2025Q2 10-Q） · <a href="https://www.sec.gov/Archives/edgar/data/0001018724/000101872425000086/amzn-20250630.htm" target="_blank" rel="noopener">https://www.sec.gov/Archives/edgar/data/0001018724/000101872425000086/amzn-20250630.htm</a> · SEC 原件，亚马逊缩短年限这件事本身及其半年影响 · 「changed our estimate of the useful lives of a subset of our servers and networking equipment from six years to five years」；该季折旧多约 2.80 亿美元、净利润少约 2.17 亿美元（每股 0.02），上半年多约 4.97 亿、少约 3.79 亿（每股 0.04），主要影响 AWS</li>
+<li id="s-41038f0e">2025-04（2025Q1 10-Q） · <a href="https://www.sec.gov/Archives/edgar/data/1326801/000132680125000054/meta-20250331.htm" target="_blank" rel="noopener">https://www.sec.gov/Archives/edgar/data/1326801/000132680125000054/meta-20250331.htm</a> · SEC 原件，Meta 拉长年限这件事及其单季金额 · 「In January 2025, we completed an assessment of the useful lives of property and equipment, which resulted in an increase in the estimated useful lives of most servers and network assets to 5.5 years, effective January 1, 2025.」「a reduction in depreciation expense of $826 million and an increase in net income of $695 million, or $0.27 per diluted share, for the three months ended March 31, 2025」；注 6 另写「We extended the estimated useful lives of most servers and network assets to 5.5 years, effective January 1, 2025.」</li>
+<li id="s-3eb06c31">取到 2026-12-19 · <a href="https://samay58.github.io/edgarpack/0001018724/0001018724-26-000004/sections/10k_partii_itemother_notes_to_consolidated.md" target="_blank" rel="noopener">https://samay58.github.io/edgarpack/0001018724/0001018724-26-000004/sections/10k_partii_itemother_notes_to_consolidated.md</a> · 亚马逊 2025 年年报注释的第三方全文镜像（<strong>不是 SEC 原件</strong>），全年实现值与变更理由 · 「Effective January 1, 2025 we changed our estimate of the useful lives of a subset of our servers and networking equipment」「from six years to five years.」「The shorter useful lives are due to the increased pace of technology development」「particularly in the area of artificial intelligence and machine learning.」「was an increase in depreciation and amortization expense of $1.4 billion and a reduction in net income of $1.0 billion」「or $0.10 per basic share and $0.10 per diluted share, which primarily impacted our AWS segment.」；资产表「Servers and networking equipment ... Five to six years (1)」，脚注「Effective January 1, 2024, we changed our estimate of the useful lives for our servers from five to six years」</li>
+<li id="s-2e7ccdf3">2026-10-02（快照日；文章 10-03 发、12-06 修改） · <a href="https://gpuinsights.net/server-useful-life-gpu-depreciation-2026/" target="_blank" rel="noopener">https://gpuinsights.net/server-useful-life-gpu-depreciation-2026/</a> · 五家的现行年限，以及「2026 年无新变更」 · 微软「generally depreciated over two to six years」（FY2026 10-K）；Alphabet 六年；CoreWeave 技术设备六年（2023-01-01 由五年改来，当年费用 −2,000 万美元、EPS +0.10）；Meta 2025 全年 −29.2 亿 / +25.9 亿 / +1.00 美元；亚马逊 +14 亿 / −10 亿 / 0.10 美元</li>
+<li id="s-fe0d88ed">2026-05-24（页面自述数据截至日） · <a href="https://wiresift.com/ai-server-depreciation" target="_blank" rel="noopener">https://wiresift.com/ai-server-depreciation</a> · 与上一份交叉核对；也是「约 −7 亿美元营业利润」这个预告值的唯一出处 · 亚马逊 4→5 年（2022-01）+28 亿、5→6 年（2024-01）+25 亿、subset 6→5（2025-01）约 −7 亿营业利润并含 2024Q4 约 9.20 亿加速折旧；微软 4→6 年（FY2023）+37 亿营业利润；Alphabet（FY2023）折旧 −39 亿；甲骨文 5→6 年（FY2025）费用 −7.33 亿、净利润 +5.73 亿</li>
+<li id="s-c1ca905d">2025-11-13 · <a href="https://fortune.com/2025/11/13/the-big-short-investor-closing-scion-ai-bubble-depreciation-explained/" target="_blank" rel="noopener">https://fortune.com/2025/11/13/the-big-short-investor-closing-scion-ai-bubble-depreciation-explained/</a> · 指控方的措辞与数字（共识材料） · 逐字只有一句「one of the most common frauds in the modern era」；1,760 亿美元（2026–2028）、甲骨文 +26.9%、Meta +20.8% 均为该页转述，非逐字</li>
+<li id="s-ebe257a0">取到 2026-12-19 · <a href="https://s2.q4cdn.com/299287126/files/doc_financials/2026/ar/Amazon-2025-Annual-Report.pdf" target="_blank" rel="noopener">https://s2.q4cdn.com/299287126/files/doc_financials/2026/ar/Amazon-2025-Annual-Report.pdf</a> · 想从公司自己的 PDF 取注释，只取到致股东信与风险因素 · 致股东信里「5-6 years for chips, servers, and networking gear」「30+ years for datacenters」</li>
+<li id="s-083bb658">取到 2026-12-19 · <a href="https://www.sec.gov/Archives/edgar/data/1326801/000162828026003942/meta-20251231.htm" target="_blank" rel="noopener">https://www.sec.gov/Archives/edgar/data/1326801/000162828026003942/meta-20251231.htm</a> · Meta 2025 年年报，想取注释未果（工具只取到风险因素部分） · 无</li>
+<li id="s-9ddeeab6">取到 2026-12-19 · <a href="https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm" target="_blank" rel="noopener">https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm</a> · 微软 FY2026 10-K，同上未取到注释 · 封面「For the Fiscal Year Ended June 30, 2026」</li>
+</ul>
+<h3>终审轮（12-19）新打开的</h3>
+<ul>
+<li id="s-e6e5c7a7">2026-08-12 报送 · <a href="https://www.sec.gov/Archives/edgar/data/1513845/000110465926094844/nbis-20260812xex99d2.htm" target="_blank" rel="noopener">https://www.sec.gov/Archives/edgar/data/1513845/000110465926094844/nbis-20260812xex99d2.htm</a> · SEC 原件，推翻初稿「2026 年没有任何一家再改」，且方向是延长 · 服务器与网络设备年限 "extended from four to five years"，自 "beginning January 1, 2026" 起按未来适用法；上半年折旧 −8,610 万美元、持续经营业务净利润 +7,570 万美元（第二季度 −4,300 万 / 净亏损少 3,410 万）</li>
+<li id="s-e5ef68a8">报送日 2025-01-29 · <a href="https://www.sec.gov/Archives/edgar/data/1326801/000132680125000017/R47.htm" target="_blank" rel="noopener">https://www.sec.gov/Archives/edgar/data/1326801/000132680125000017/R47.htm</a> · SEC 原件的 XBRL 渲染页，用来定公开可知日 · 「Servers and network assets | Subsequent Event」一行在 "Jan. 29, 2025" 列为 "5 years 6 months"；"Minimum / Maximum | Servers and network assets" 在截至 2023-12-31 的十二个月列为 "4 years" / "5 years"；<strong>该页未给预计影响金额</strong></li>
+<li id="s-54cd384c">本年年报 · <a href="https://www.sec.gov/Archives/edgar/data/1326801/000162828026003942/R10.htm" target="_blank" rel="noopener">https://www.sec.gov/Archives/edgar/data/1326801/000162828026003942/R10.htm</a> · 本年政策表写的是区间不是单一年限 · 「servers and network assets」一行为 "Five to 5.5 years"（原页少一个空格）；另有 buildings "25 to 30 years"、equipment and other "One to 25 years"</li>
+<li id="s-7ac1f2ac">本年申报 · <a href="https://www.sec.gov/Archives/edgar/data/1018724/000101872426000004/R35.htm" target="_blank" rel="noopener">https://www.sec.gov/Archives/edgar/data/1018724/000101872426000004/R35.htm</a> · 亚马逊全年金额的 SEC 侧数值佐证 · "Accelerated depreciation and amortization expense" 1,400、"Reduction in net income" $1,000、基本与稀释每股各 $0.10。<strong>本轮取到的那份副本列头错乱（列标签显示为截至 2024-12-31 的十二个月），所以只用作数值佐证，叙述句仍以第三方全文镜像为准。</strong></li>
+<li id="s-562dd252">2026 年 4 月（封面写 "April 2026 Market Analysis"） · <a href="https://storage.googleapis.com/barkr-resources/GPU%20Market%20Report.pdf" target="_blank" rel="noopener">https://storage.googleapis.com/barkr-resources/GPU%20Market%20Report.pdf</a> · 推翻初稿「没有一个有方法说明的二手指数」 · "is a quality-adjusted monthly index of secondary market GPU resale prices, normalized to 100 in July 2024."；"The index is constructed using a hedonic regression with GPU-model fixed effects"；"Data are drawn from public secondary market listings and Barkr's proprietary transaction dataset."；2026 年 3 月读数 118.2；"The resale price of an H100 80GB has remained resilient, with units currently trading between $25,000 and $30,000."；"GPUs lose approximately 30 to 40% of MSRP within the first 12 months of deployment, after which values tend to plateau."。<strong>发布方自己做二手生意，利益关系写在来源表里。</strong></li>
+</ul>
+<h3>终审轮试过但仍未取到</h3>
+<ul>
+<li id="s-2bbb99d9">亚马逊本年 10-K 正文的注释（<a href="https://www.sec.gov/Archives/edgar/data/1018724/000101872426000004/amzn-20251231.htm" target="_blank" rel="noopener">https://www.sec.gov/Archives/edgar/data/1018724/000101872426000004/amzn-20251231.htm</a>）：该页正文 12 万字符，工具分两段读到的都还在 Item 7，注释没进入范围；R10 与 R35 两页取到的是列头错乱的副本。所以叙述句仍来自第三方全文镜像。</li>
+<li>Meta 本年年报注释里关于土地与在建工程不计提折旧的那一句：R10 只给到政策表。报告里因此只按一般会计事实写分母限定，不引原句。</li>
+</ul>
+<h3>初稿时打开过、本轮未重开</h3>
+<p>（本报告是初稿，无此类条目。）</p>
+<h3>打不开或未打开</h3>
+<ul>
+<li id="s-646aad44"><a href="https://efts.sec.gov/LATEST/search-index" target="_blank" rel="noopener">https://efts.sec.gov/LATEST/search-index</a> · SEC 全文检索接口 · 本机网络策略拒绝该域名（HTTP 403，三次），所以无法按句检索「到底有几家缩短过」。引句栏：无</li>
+<li id="s-644207ab"><a href="https://www.cnbc.com/2025/11/14/ai-gpu-depreciation-coreweave-nvidia-michael-burry.html" target="_blank" rel="noopener">https://www.cnbc.com/2025/11/14/ai-gpu-depreciation-coreweave-nvidia-michael-burry.html</a> · 想取 CoreWeave 与英伟达对 GPU 寿命的说法 · 抓取失败（client_error）。引句栏：无</li>
+<li id="s-138b24e6"><a href="https://samay58.github.io/edgarpack/0001326801/0001628280-26-003942/sections/…" target="_blank" rel="noopener">https://samay58.github.io/edgarpack/0001326801/0001628280-26-003942/sections/…</a> · 试图用同一镜像取 Meta 年报注释 · 404（client_error）。引句栏：无</li>
+<li>Burry 的原始 X 帖子 · 未打开，1,760 亿与两个百分比只有转述。引句栏：无</li>
+<li>微软、Alphabet、甲骨文、CoreWeave 四家的年报原件 · 本轮一份都没有打开，四家的年限全部来自二手横读。引句栏：无</li>
+<li>亚马逊 2024 年年报（「约 −7 亿美元」预告值的出处） · 未打开。引句栏：无</li>
+</ul></div></section><footer class="band foot" id="notes"><div class="wrap cols2"><div><h3>用到的信息源</h3><ul>
+<li>SEC 原件：亚马逊 2025 年第二季度 10-Q；Meta 2025 年第一季度 10-Q；<a href="https://www.sec.gov/Archives/edgar/data/1326801/000132680125000017/R47.htm" target="_blank" rel="noopener">Meta 上一年年报的 XBRL 渲染页</a><sup class="led"><a href="#s-e5ef68a8" title="看这条来源在台账里的原文引句">台账</a></sup>与<a href="https://www.sec.gov/Archives/edgar/data/1326801/000162828026003942/R10.htm" target="_blank" rel="noopener">本年年报的政策表</a><sup class="led"><a href="#s-54cd384c" title="看这条来源在台账里的原文引句">台账</a></sup>；<a href="https://www.sec.gov/Archives/edgar/data/1018724/000101872426000004/R35.htm" target="_blank" rel="noopener">亚马逊本年申报的 XBRL 渲染页</a><sup class="led"><a href="#s-7ac1f2ac" title="看这条来源在台账里的原文引句">台账</a></sup>；<a href="https://www.sec.gov/Archives/edgar/data/1513845/000110465926094844/nbis-20260812xex99d2.htm" target="_blank" rel="noopener">另一家新型云厂商 2026-08-12 的中期业绩附件</a><sup class="led"><a href="#s-e6e5c7a7" title="看这条来源在台账里的原文引句">台账</a></sup>。</li>
+<li>公司文件的第三方全文镜像：亚马逊 2025 年年报的「使用估计」与资产表两节（叙述句的来源，数值另有 SEC 的 XBRL 页佐证）。</li>
+<li>二手市场：<a href="https://storage.googleapis.com/barkr-resources/GPU%20Market%20Report.pdf" target="_blank" rel="noopener">一份 2026 年 4 月的市场分析</a><sup class="led"><a href="#s-562dd252" title="看这条来源在台账里的原文引句">台账</a></sup>里自述方法的质量调整月度二手指数。</li>
+<li>二手横读：两篇对五份 10-K 的横读（快照日 2026-10-02 与 2026-05-24）。</li>
+<li>共识材料：Fortune 对 Burry 帖子的转述（2025-11-13）。</li>
+</ul><h3>没用到的</h3><ul>
+<li>微软 FY2026 10-K、Alphabet 与 Meta 的 2025 年年报：SEC 页面正文过长，本轮工具只取到风险因素部分，注释没取到。</li>
+<li>SEC 的全文检索接口：本机网络策略拒绝该域名（HTTP 403），所以没法按句检索全市场的类似披露。这是本题最该补的一步——有了它就能回答「到底有几家缩短过」。</li>
+<li>Burry 的原始帖子。</li>
+<li>初稿写「搜到的二手成交数据都来自交易参与方，不采用」——改为采用并标明利益关系，因为那份指数把方法（质量调整、固定效应、基期）写出来了。仍未取到的是不由交易参与方发布的完整成交序列。</li>
+</ul></div><div><h3>看过但没采用</h3><ul>
+<li>多篇讲「折旧墙」的分析文章：用的都是上面这几份文件的同一批数字，不增加独立来源。</li>
+<li>一篇商学院案例页面：只给标题，正文需要付费。</li>
+</ul><h3>修订记录</h3><ul>
+<li>2026-12-19 · Claude · 终审（Codex 复核 8 条必须改，结论「改后发布」，逐条回原件核过）。<strong>撤回三处</strong>：(1)「2026 年没有任何一家再改」——既没写范围，事实上也不成立，2026-01-01 生效的那次变更方向是<strong>延长</strong>（四年到五年，上半年折旧 −8,610 万美元、持续经营净利润 +7,570 万美元），所以它是一条新事实，不是「第二家缩短」；(2)「没有一个有方法说明的数据中心级 GPU 二手价格指数」——确实有一个自述质量调整、hedonic 回归、机型固定效应、2024 年 7 月为基期的月度二手指数，<strong>利益相关不等于没有方法</strong>，残值层据此拆成「有方法的商业指数（线索）」与「独立完整成交序列（空白）」两块；(3)「两份横读对 Meta 引用了不同的文件年份」——复核时两篇链的都是 Meta 本年年报。<strong>补两处</strong>：生效日与公开可知日分开（Meta 上一年年报的 XBRL 页在 2025-01-29 那一列以「Subsequent Event」标 5 years 6 months）；亚马逊全年金额在 SEC 的 XBRL 渲染页上同样给出 1,400 / $1,000 / $0.10 / $0.10。<strong>对齐一处</strong>：两篇横读名单不同（一篇含 CoreWeave、一篇含甲骨文，并起来六家）、期间也不齐（微软那份截至 2026-06-30，其余四份截至 2025-12-31），所以「五家」这个单位从一开始就不成立。原理里的简化算式补上分母限定（土地与在建工程不计提折旧）。共识腿维持不成立，并补上两篇横读在导语就并列了两个方向这一点；等待路径改成三条可执行的验收。</li>
+<li>2026-12-19 · Claude · 初稿。起点是一句流行的指控，核下来方向被证明不是单向的：同一天、同一类资产，Meta 拉长、亚马逊缩短，两家都在法定文件里给了金额。共识腿判定<strong>不成立</strong>（指控方点名的两家确实在拉长，他没有看错）；二手残值层判定<strong>空白</strong>；「AI 让寿命变短」只到线索（一家、一个 subset、一次变更，且 2026 年五家都没有再改）。信号日未定。</li>
+</ul></div></div></footer>
+</main>
+</body></html>

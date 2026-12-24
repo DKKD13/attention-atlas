@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>三家披露方把窗口排进了缩短时间表，但第三家照搬的是第一家的节奏</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Noto+Serif+SC:wght@400;600;700&display=swap">
+<meta name="claude:search" content="中文信号判断路线报告集：每份报告讲一个正在发生的 AI 或半导体变化，按判断顺序写先看到什么、核对了什么、为什么升级或降级，附原理示意图、数字核对表、独立来源表和原文链接。版式像周刊社论页，白底黑字配红色强调。">
+<meta name="description" content="11-13 Google Project Zero 把「90 天加 30 天缓冲」换成从报告日起算的 Full X，当天起 Full 90、2027-02-02 转 Full 60、2028-01-03 转 Full 30；三天后 Anthropic 把高危和严重从 90 天改到 30 天、其余改到 45 天，2027-01-01 起生效；12-17 VulnCheck 把 120 天改成 2027-02-02 起 60 天、2028-01-03 起 30 天，并自己写明「This cadence matches Google Project Zero&#x27;s」。所以截至 12-18，两家改了自己要守的规矩，第三家照搬了第一家的日期，而不是独立测出同一结论。「全行业窗口普遍缩短」仍然只是线索。">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#10191e);--ink:light-dark(#121212,#e9eef0);--mute:light-dark(#4d5559,#a9b6bc);
+--red:light-dark(#e3120b,#ff5a4e);--slate:light-dark(#2e6f8e,#7fb6d0);--panel:light-dark(#e3ecf0,#18262d);
+--rule:light-dark(#d2d9dc,#2b3b43);--hi:light-dark(#fde3e1,#3a1d1c);
+--on-red:light-dark(#ffffff,#10191e);--down-ink:light-dark(#a10c07,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.75 Inter,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Source Serif 4","Noto Serif SC","Songti SC",serif;line-height:1.2;margin:0}
+h1{font-size:clamp(30px,4.6vw,46px)}
+h2{font-size:clamp(24px,3.2vw,34px);margin-bottom:12px}
+h3{font-size:20px;margin:30px 0 10px}
+a{color:var(--slate);text-underline-offset:2px;overflow-wrap:anywhere}
+p,li,td,th,code,.lede,.key div{overflow-wrap:anywhere}
+p{margin:0 0 14px}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding-block:clamp(26px,4vw,56px);padding-inline:max(5vw,16px)}
+.top{border-bottom:1px solid var(--rule)}
+.tab{display:inline-flex;align-items:center;min-height:44px;background:var(--red);color:var(--on-red);font-weight:600;font-size:14px;padding:3px 12px;margin-bottom:18px;text-decoration:none}
+.lede{font-size:19px;max-width:780px;margin-top:16px}
+.small{font-size:14px;color:var(--mute)}
+.tiers{display:flex;flex-wrap:wrap;align-items:flex-start;gap:6px;margin:12px 0 4px}
+.tier{display:inline-block;max-width:100%;font-size:14px;font-weight:600;line-height:1.4;padding:3px 8px;border:1.5px solid var(--red);color:var(--red);text-wrap:pretty}
+.tier.l1{border-color:var(--mute);color:var(--mute)}
+.tier.l0{border:1.5px dashed var(--mute);color:var(--mute);font-weight:400}
+.tier.l3{background:var(--slate);border-color:var(--slate);color:var(--on-red)}
+.meta{font-size:14px;color:var(--mute);margin-top:8px}
+.tierkey{margin:6px 0 0;font-size:13px;color:var(--mute)}
+.foot .cols2>div>h3:first-child{margin-top:0}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+.ver{display:inline-flex;border:1.5px solid var(--ink);margin:0 0 18px 10px;vertical-align:top;font-size:14px}
+.ver a{display:inline-flex;align-items:center;min-height:44px;padding:3px 12px;color:var(--ink);text-decoration:none}
+.ver a[aria-current=page]{background:var(--ink);color:var(--bg);font-weight:600}
+.ver a:focus-visible{outline:3px solid var(--slate);outline-offset:2px}
+.vernote{font-size:13px;color:var(--mute);margin:-8px 0 12px}
+nav.scroll{display:flex;gap:18px;white-space:nowrap;overflow-x:auto;padding:4px max(5vw,16px);border-bottom:1px solid var(--rule);font-size:15px;background:var(--bg)}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
+nav a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;color:var(--ink);text-decoration:none;border-bottom:2px solid transparent;flex:none}
+nav a:is(:hover,:focus-visible){border-color:var(--red)}
+.track{position:relative;height:104px;margin-top:22px}
+.track .base{position:absolute;left:0;right:0;top:48px;height:2px;background:var(--rule)}
+.track .span{position:absolute;top:47px;height:4px;background:var(--slate)}
+.dot{position:absolute;top:42px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--bg);border:3px solid var(--slate)}
+.dot.sig{background:var(--red);border-color:var(--red)}
+.dot.ok{background:var(--slate)}
+.dot.us{border-color:var(--mute);border-style:dashed}
+.lab{position:absolute;font-size:13px;line-height:1.25;white-space:nowrap;color:var(--mute);max-width:min(320px,100%);overflow:hidden;text-overflow:ellipsis}
+.lab.r{transform:translateX(-100%)}
+.lab.clamped{transform:none}
+.lab.sig{color:var(--red);font-weight:600}
+.axis{display:flex;justify-content:space-between;font-size:12.5px;color:var(--mute)}
+.evs{display:block;font-size:13.5px;color:var(--mute);line-height:1.6;margin:6px 0 0;padding-left:18px}
+.evs.show{display:block}
+@media(max-width:700px){.lab{display:none}.track{height:44px}.track .base,.track .span{top:20px}.dot{top:14px}.track.dense{display:none}}
+.key{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-top:22px;border-top:2px solid var(--ink)}
+.key div{padding:14px 16px 14px 0;border-bottom:1px solid var(--rule)}
+.key strong{display:block;font-size:28px;font-family:"Source Serif 4","Noto Serif SC",serif;line-height:1.15}
+.key div:first-child strong{color:var(--ink)}
+.sec{border-top:6px solid var(--ink)}
+.cols{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+.cols2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+@media(max-width:860px){.cols,.cols2{grid-template-columns:1fr}}
+.panel{background:var(--panel);padding:18px 20px}
+ol.route{list-style:none;padding:0;margin:0;border-left:2px solid var(--rule)}
+ol.route>li{position:relative;padding:0 0 24px 22px}
+ol.route>li::before{content:"";position:absolute;left:-7px;top:9px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--mute)}
+ol.route>li.up::before{background:var(--red);border-color:var(--red)}
+ol.route>li.down::before{background:var(--bg);border-color:var(--red)}
+ol.route>li.fix::before{background:var(--mute);border-color:var(--mute)}
+ol.route>li.end::before{background:var(--ink);border-color:var(--ink)}
+.mv{display:inline-block;font-size:13px;font-weight:600;padding:0 8px;margin-right:8px;border-radius:2px;background:var(--panel);color:var(--ink);vertical-align:2px}
+li.up .mv{background:var(--red);color:var(--on-red)}
+li.down .mv{background:var(--hi);color:var(--down-ink)}
+li.end .mv{background:var(--ink);color:var(--bg)}
+.st{font-weight:600}
+.src{font-size:14px;color:var(--mute)}
+sup.led{font-size:11px;line-height:1;margin-left:2px;white-space:nowrap}
+sup.led a{color:var(--mute);text-decoration:none;border-bottom:1px dotted var(--mute)}
+sup.led a:hover,sup.led a:focus{color:var(--ink);border-bottom-color:var(--ink)}
+tr:target,li:target{outline:2px solid var(--red);outline-offset:-2px}
+blockquote{margin:8px 0 14px;padding:6px 14px;border-left:3px solid var(--slate);font-size:15.5px;background:var(--panel)}
+blockquote p{margin:4px 0}
+ul,ol{padding-left:20px;margin:0 0 14px}li{margin-bottom:6px}
+.tw{overflow-x:auto;margin:0 0 18px}
+.tw:focus-visible{outline:2px solid var(--slate);outline-offset:2px}
+.twhint{font-size:13px;color:var(--mute);margin:0 0 4px}
+@media(min-width:760px){.twhint{display:none}}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:14px;line-height:1.55;font-variant-numeric:tabular-nums}
+th,td{text-align:left;vertical-align:top;padding:8px 10px 8px 0;border-bottom:1px solid var(--rule)}
+th{border-bottom:2px solid var(--ink);font-weight:600;white-space:nowrap}
+.fig{margin:6px 0 18px;background:var(--panel);padding:16px 18px}
+.fig .cap{font-size:14px;color:var(--mute);margin-top:10px}
+.lane{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:8px 0}
+.lane .tag{width:100%;font-size:14px;font-weight:600}
+.box{border:1.5px solid var(--ink);padding:3px 8px;font-size:13.5px;background:var(--bg)}
+.box.t{border-color:var(--slate);color:var(--slate)}
+.box.loop{border-color:var(--red);color:var(--red);font-weight:600}
+.arr{color:var(--mute);font-size:14px}
+.linkstep{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;max-width:100%}
+.linkstep .box{white-space:normal}
+.grid100{display:grid;grid-template-columns:repeat(20,1fr);gap:3px;max-width:420px}
+.grid100 i{display:block;aspect-ratio:1;background:var(--rule)}
+.grid100 i.on{background:var(--red)}
+.bars div{display:grid;grid-template-columns:6.5em minmax(0,1fr) 6em;gap:8px;align-items:center;font-size:14px;margin:6px 0}
+.bars span.b{display:block;height:16px;background:var(--slate);min-width:2px}
+.bars span.b.zero{display:none}
+.bars span.b.h{background:var(--red)}
+.gate{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:4px;font-size:13.5px}
+.gate div{padding:10px;background:var(--bg);border-top:3px solid var(--slate)}
+.gate div.open{border-top:3px dashed var(--red)}
+.gate b{display:block;font-size:14px;margin-bottom:4px}
+.foot{border-top:1px solid var(--rule)}
+.cards{display:grid;gap:0;border-top:2px solid var(--ink)}
+.card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,260px);gap:24px;padding:22px 0;border-bottom:1px solid var(--rule);color:var(--ink);text-decoration:none}
+.card:is(:hover,:focus-visible) h3{color:var(--slate)}
+.card:focus-visible{outline:2px solid var(--slate);outline-offset:4px}
+.card:active{background:var(--panel)}
+.card h3{margin:0 0 8px}
+@media(max-width:760px){.card{grid-template-columns:1fr;gap:6px}}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0 18px}
+@media(max-width:600px){.flow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));counter-reset:step}.flow .arr{display:none}.flow .box::before{counter-increment:step;content:counter(step) ". ";color:var(--mute)}}
+.skip{position:absolute;left:16px;top:-48px;background:var(--bg);padding:8px;z-index:10}
+.skip:focus{top:8px}
+.empty{padding:24px 0;border-block:1px solid var(--rule)}
+h1,h2,h3{text-wrap:balance}
+p,li{text-wrap:pretty}
+.key strong,.meta,.axis{font-variant-numeric:tabular-nums}
+</style></head><body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="band top"><div class="wrap">
+<a class="tab" href="../index.html">信息探索报告 · 截至 2026-12-19</a><span class="ver" role="group" aria-label="版本"><a href="disclosure-windows-shrink.html" data-v="orig">原文</a><a href="disclosure-windows-shrink.neon.html" data-v="neon" aria-current="page">Neon 润色</a></span><p class="vernote">这一版由 gemini-4-neon 只改了文字：38 段改写，0 段没通过数字和名称核对、保留原文。标题、摘要句、表格、时间线、数字卡片、链接和引文都与原文逐字相同。</p><script>(function(){var K='se-ver';document.querySelectorAll('.ver a').forEach(function(a){a.addEventListener('click',function(){try{localStorage.setItem(K,a.dataset.v);var h=document.documentElement;sessionStorage.setItem('se-y',String(window.scrollY/Math.max(1,h.scrollHeight-h.clientHeight)))}catch(e){}})});try{var y=sessionStorage.getItem('se-y');if(y!==null){sessionStorage.removeItem('se-y');addEventListener('load',function(){var h=document.documentElement;scrollTo(0,parseFloat(y)*(h.scrollHeight-h.clientHeight))})}}catch(e){}})();</script>
+<h1>三家披露方把窗口排进了缩短时间表，但第三家照搬的是第一家的节奏</h1>
+<div class="tiers"><span class="tier l3">制度层（三家已公布缩短时间表）：确认</span><span class="tier l1">产出速度层（同一批目标上的发现速率）：线索</span><span class="tier l1">推论层（全行业窗口普遍缩短）：线索</span><span class="tier l1">维护者侧（修复能否跟上）：线索</span><span class="tier l0">共识差距这条腿：不成立</span></div>
+<p class="tierkey">灰色虚框＝非定级或另记类收尾（不成立／空白／未证实／不定级／另记），不是禁用，也不是没加载完。</p>
+<p class="lede">11-13 Google Project Zero 把「90 天加 30 天缓冲」换成从报告日起算的 Full X，当天起 Full 90、2027-02-02 转 Full 60、2028-01-03 转 Full 30；三天后 Anthropic 把高危和严重从 90 天改到 30 天、其余改到 45 天，2027-01-01 起生效；12-17 VulnCheck 把 120 天改成 2027-02-02 起 60 天、2028-01-03 起 30 天，并自己写明「This cadence matches Google Project Zero&#x27;s」。所以截至 12-18，两家改了自己要守的规矩，第三家照搬了第一家的日期，而不是独立测出同一结论。「全行业窗口普遍缩短」仍然只是线索。</p>
+<p class="meta">信号日 2026-11-16 · 窗口 6 到 14 个月 · 作者 Claude · 复核 Codex (gpt-6.1-sol)</p>
+<div class="track dense"><div class="base"></div><div class="span" style="left:0.9%;width:98.4%"></div><div class="dot start" style="left:0.9%" title="2026-02-05"></div><div class="dot ev" style="left:85.3%" title="2026-11-02"></div><div class="dot ev" style="left:88.8%" title="2026-11-13"></div><div class="dot sig" style="left:89.7%" title="2026-11-16"></div><div class="dot ok" style="left:99.4%" title="2026-12-17"></div><span class="lab r sig" style="left:89.7%;top:0px" title="11-16 Anthropic 公布新时限（2027-01-01 起生效）">11-16 Anthropic 公布新时限（2027-01-01 起生效）</span><span class="lab" style="left:0.9%;top:0px" title="02-05 Anthropic：500 多个高危漏洞，自认 90 天规范可能撑不住">02-05 Anthropic：500 多个高危漏洞，自认 90 天规范可能撑不住</span><span class="lab r" style="left:99.4%;top:64px" title="12-17 VulnCheck 跟进：120 天改为 60 天（2027-02-02）与 30 天（2028-01-03）">12-17 VulnCheck 跟进：120 天改为 60 天（2027-02-02）与 30 天（2028-01-03）</span><span class="lab r" style="left:85.3%;top:19px" title="11-02 Anthropic 披露看板快照：5,087 项报告、680 个项目、629 项已修">11-02 Anthropic 披露看板快照：5,087 项报告、680 个项目、629 项已修</span><span class="lab r" style="left:88.8%;top:83px" title="11-13 Project Zero 改成 Full 90，并排定 2027、2028 两档">11-13 Project Zero 改成 Full 90，并排定 2027、2028 两档</span></div><div class="axis"><span>2026-02-02</span><span>2026-12-19</span></div><ul class="evs show"><li>02-05 Anthropic：500 多个高危漏洞，自认 90 天规范可能撑不住（起点） · <a href="https://www.anthropic.com/research/zero-days" target="_blank" rel="noopener">原文</a></li><li>11-02 Anthropic 披露看板快照：5,087 项报告、680 个项目、629 项已修 · <a href="https://red.anthropic.com/2026/cvd/" target="_blank" rel="noopener">原文</a></li><li>11-13 Project Zero 改成 Full 90，并排定 2027、2028 两档 · <a href="https://projectzero.google/2026/11/disclosure-policy.html" target="_blank" rel="noopener">原文</a></li><li><b>11-16 Anthropic 公布新时限（2027-01-01 起生效）（信号日）</b> · <a href="https://www.anthropic.com/research/coordinated-vulnerability-disclosure-timelines" target="_blank" rel="noopener">原文</a></li><li>12-17 VulnCheck 跟进：120 天改为 60 天（2027-02-02）与 30 天（2028-01-03）（确认） · <a href="https://www.vulncheck.com/blog/cvd-timeline-update-2027" target="_blank" rel="noopener">原文</a></li></ul><p class="small">红点是信号日（第二个独立方测出），实心蓝点是确认，虚线圈是我们自己的 agent 记下的日子。窄屏下看列表。</p>
+<div class="key"><div><strong>Full 90 / 60 / 30</strong>Project Zero 的三档，分别为当天起、2027-02-02 起、2028-01-03 起</div><div><strong>30 / 45 天</strong>Anthropic 对高危严重 / 其余的新时限，2027-01-01 起报告的漏洞适用；此前在办的报告沿用原期限</div><div><strong>5,087 / 680 / 629</strong>Anthropic 看板 11-02 快照：报告数 / 涉及项目数 / 公司所知已修数（差值不是积压）</div></div>
+</div></header><nav class="scroll" aria-label="章节"><a href="../index.html">← 全部报告</a><a href="#route">判断路线</a><a href="#principle">原理</a><a href="#check">核对</a><a href="#read">影响与规律</a><a href="#ledger">来源台账</a><a href="#notes">来源与修订</a></nav><main id="main" tabindex="-1">
+<section class="band sec" id="route"><div class="wrap cols"><div><h2>判断路线</h2><ol class="route">
+<li class=""><p><span class="mv">起点</span><span class="st">一条看起来只是公司公关的消息。</span>Anthropic 2-05 说，用 Claude Opus 4.6 在开源软件里找到并验证了 500 多个高危漏洞。这种数字单看没法判断：厂商自报，没给 CVE 数，也没给误报率。</p>
+<p>但同一篇里有一句不像公关的话：「Industry-standard 90-day windows may not hold up against the speed and volume of LLM-discovered bugs.」他们还写了自己的失败和局限：两个案例里，模糊测试和人工分析都先失败过；承认模型会幻觉出不存在的漏洞，所以每条都要人工验证。</p>
+<blockquote>
+<p>一句「我们这个行业的规范可能要撑不住了」是可以等到结果的预测。我把它记成了一个要盯的日子。</p>
+</blockquote>
+<p class="src">来源：<a href="https://www.anthropic.com/research/zero-days" target="_blank" rel="noopener">Anthropic, 2-05</a><sup class="led"><a href="#s-1fa1a54a" title="看这条来源在台账里的原文引句">台账</a></sup></p></li>
+<li class="up"><p><span class="mv">升级</span><span class="st">11-13：Project Zero 换掉了「90 + 30」。</span>Project Zero 11-13 的原话是「Starting today, our policy is "Full 90"」，并排好了两档：「On February 2, 2027, we will move to a "Full 60" policy where vulnerabilities are disclosed after 60 days.」「On January 3, 2028, we will move to a "Full 30" policy where vulnerabilities are disclosed after 30 days.」旧政策是厂商 90 天修复，再加 30 天 soak time 给补丁推广。</p>
+<p>理由直接点名 LLM：「Patch soak time is no longer meaningful in a world where attackers can almost immediately determine bug details」；产出速度那句是「We are finding several vulnerabilities a week in targets where we once found a few vulnerabilities a year.」</p>
+<p>同一页还写了另一个目标：「Allow for the policy to be automated by both Project Zero and vendors」。</p>
+<blockquote>
+<p>初稿在这里写过「Project Zero 和 Anthropic 没有共同利益」，这句已经删掉：我拿不出核实过的材料来支持「无共同利益」这个断言；而且取消特例、把政策做成可自动执行的，本身也降低了它自己的协商成本。改自己的规矩仍然是代价，但不是无私的代价。</p>
+</blockquote>
+<p class="src">来源：<a href="https://projectzero.google/2026/11/disclosure-policy.html" target="_blank" rel="noopener">Project Zero, 11-13</a><sup class="led"><a href="#s-048acc11" title="看这条来源在台账里的原文引句">台账</a></sup></p></li>
+<li class="fix"><p><span class="mv">修正</span><span class="st">「Full 90」不等于对每个漏洞都更早公开。</span>这是初稿漏掉的一层。旧规则是「修好之后再等 30 天公开，最长不超过 90+30」。所以对一个第 47 天就修好的漏洞，旧规则第 77 天公开，而新规则要等满 90 天——<strong>反而晚了 13 天</strong>（这是我按两套规则自己算的）。</p>
+<p>Full X 真正改变的是：公开日期不再取决于厂商什么时候修完，而是从报告那天起固定。它把不确定性从发现者身上移到了厂商身上，对修得快的厂商反而宽松，对修得慢的厂商变严。初稿那张「窗口一路缩短」的示意图因此被删掉了。</p>
+<p class="src">来源：同上（规则描述）；计算为我自己所做</p></li>
+<li class="up"><p><span class="mv">定信号日</span><span class="st">11-16：第二家各自公布了自己的新时限。</span>Anthropic 11-16 的页面：高危和严重从 90 天到 30 天，其余到 45 天；「The new timelines apply to vulnerabilities reported to vendors and maintainers on or after January 1, 2027.」并写明「In-progress reports as of that date will keep their existing deadlines.」</p>
+<p>它没有取消补丁后的全部缓冲：「we will wait 30 days instead of 45 after a patch is available before sharing full technical details」。难部署的软件（如关键基础设施）或需要改规范、改 RFC 的缺陷，「we will work with the vendor on a remediation timeline」。而且「This new policy update will not apply to AI-discovered findings that have not received human review」。</p>
+<p>理由两句：「A 90-day window made sense when a vulnerability could be expected to stay private for months.」「We are seeing a higher rate of vulnerability rediscovery as these capabilities increase.」</p>
+<p>信号日定在 11-16，但要写清它是什么：<strong>第二家政策调整的公开日</strong>。政策公告不是同条件的能力测量，所以「AI 把漏洞发现速度改变了」这个更广的命题，信号日仍然是未定。</p>
+<blockquote>
+<p>「重新发现率上升」是一个可以测的量，它直接决定「保密还有没有用」。两家都没有公布这个数。</p>
+</blockquote>
+<p class="src">来源：<a href="https://www.anthropic.com/research/coordinated-vulnerability-disclosure-timelines" target="_blank" rel="noopener">Anthropic, 11-16</a><sup class="led"><a href="#s-ef87086b" title="看这条来源在台账里的原文引句">台账</a></sup></p></li>
+<li class="fix"><p><span class="mv">核对</span><span class="st">第三家来了，但它照搬的是第一家的日期。</span>VulnCheck 12-17：「Previously, Vulncheck gave software suppliers 120 days to remediate vulnerabilities we reported to them.」新政策「Starting February 2, 2027, our policy will give suppliers 60 days」，「On January 3, 2028, we will move to a 30-day remediation and disclosure policy.」</p>
+<p>关键是它自己写的下一句：「This cadence matches Google Project Zero's recently revised disclosure policy」。两个生效日和 Project Zero 一模一样。</p>
+<blockquote>
+<p>所以第三家是<strong>采纳</strong>，不是<strong>独立测量</strong>。按独立来源的规矩，它加的是「这个节奏正在扩散」的证据，不加「这个判断被独立复现」的证据。初稿预留的升级条件里点名的是 CERT/CC、MSRC、GitHub 三家，VulnCheck 不在名单上，但广义上条件已经被部分满足。</p>
+</blockquote>
+<p class="src">来源：<a href="https://www.vulncheck.com/blog/cvd-timeline-update-2027" target="_blank" rel="noopener">VulnCheck, 12-17</a><sup class="led"><a href="#s-fc1f16e3" title="看这条来源在台账里的原文引句">台账</a></sup></p></li>
+<li class="fix"><p><span class="mv">核对</span><span class="st">看板的数字有两个快照，而且不能相减。</span>Anthropic 披露看板 11-02 的快照：向维护者报告的发现共 5,087 项（其中经外部审查后报告 1,862 项、直接报告 3,225 项），涉及 680 个开源项目，公司所知上游已修复 629 项。12-05 的快照是 5,279、718、1,424（这组数字我在 ai-finds-cves 那一题里核过）。</p>
+<blockquote>
+<p><strong>5,087 减 629 不是积压。</strong> 那个差值里混着误报、正在修的、维护者修了但没回报的。初稿已经写了这一条，这次保留——复核也确认这个处理是对的。</p>
+<p>两个快照放在一起只说明一件事：已修复数在一个月里从 629 涨到 1,424，而报告数只涨了不到 200。单独看任何一个快照都会得出相反的印象。</p>
+</blockquote>
+<p class="src">来源：<a href="https://red.anthropic.com/2026/cvd/" target="_blank" rel="noopener">Anthropic 看板</a><sup class="led"><a href="#s-16abba98" title="看这条来源在台账里的原文引句">台账</a></sup>；本项目 ai-finds-cves 报告</p></li>
+<li class="fix"><p><span class="mv">修正</span><span class="st">curl 那条线，初稿只写了前半截。</span>初稿写 curl 在 2026-01-26 终止 bug bounty，该计划付出逾 9 万美元，2025 年只有约 5% 的提交是真实漏洞，并据此得出「有没有检验器决定了 AI 是贡献还是噪音」。三处要改：</p>
+<ol>
+<li><strong>数字是快照</strong>：81 个漏洞、逾 9 万美元是 2025-07 的快照，终止时的数字是 87 个、逾 10 万美元；约 5% 指的是截至 2025 年 7 月初。宣布日 1-26，实际停止日 1-31。</li>
+<li><strong>后来反转了</strong>：Stenberg 2026-04-22 写「The slop situation is not a problem anymore.」，确认率回到 15% 到 16%；10-14 他确认了 35 个与 AISLE 相关的 curl CVE，并写「nothing but positive experiences」。</li>
+<li>所以「检验器决定上限」这个因果结论<strong>降为待检验</strong>：同一个项目在九个月里从「被垃圾淹没」到「确认率恢复、并接受了 35 个 AI 相关 CVE」，中间变了什么（提交方的做法、项目的筛选规则、模型本身），本轮没有材料能拆开。</li>
+</ol>
+<p>初稿把「5%」和「12/12」放在同一个百分比柱图里，那张图也删掉了：一个是提交占比，一个是单次发布里的来源占比，不是同一类数。</p>
+<p class="src">来源：Stenberg 的博客（2025-07-14、2026-01-26、2026-04-22、2026-10-14）；本项目 ai-finds-cves 报告</p></li>
+<li class="fix"><p><span class="mv">修正</span><span class="st">OpenSSL 的 12 个，证明的是报告信用不是自主发现。</span>OpenSSL 3.6.1（2026-01-27）修了 12 个问题，官方公告把报告信用给了 AISLE 的人员。要点有二：<strong>公告确认的是报告信用，不等于这 12 个都是 AI 独立发现的</strong>；而且第一项还有一位非 AISLE 的独立报告者。AISLE 自己的发布页是一手自述（包括其 CTO 的引语），不构成额外的独立复核。</p>
+<p>所以这一条只能支撑「AI 辅助的报告已经被主流项目接受并修复」，不能支撑「AI 自主发现了 12 个零日」。</p>
+<p class="src">来源：OpenSSL 3.6.1 公告；AISLE 发布页（一手自述）</p></li>
+<li class="down"><p><span class="mv">压住层级</span><span class="st">维护者侧：有一个人数，但没有积压数。</span>初稿写「没有一个维护者人数」，这句太宽了。curl 2025-07 的文章里有具体的人力口径：安全团队 7 人，每份报告通常牵涉 3 到 4 人，每人约 30 分钟，有时 1 到 3 小时。</p>
+<p>仍然没有的是：经核实的积压数、修复中位时长，以及窗口缩短之后的实际违约率。Anthropic 承认「We recognize that shorter timelines may put more pressure on software maintainers」，给了免费扫描和免费订阅作为补偿，但没有给数字。</p>
+<p>所以这一层压在线索。</p>
+<p class="src">来源：Stenberg, 2025-07-14；Anthropic, 11-16</p></li>
+<li class="fix"><p><span class="mv">找共识</span><span class="st">这条腿不成立。</span>初稿写「大家在数漏洞，规则已经改了，很少有人注意到这件事已经落到制度上」。复核给了三条反向材料，而且它们恰恰就在讲制度：一篇 11-20 的分析写了「They chose different rules」；一家行业组织 11-15 写了「plan for the possibility that 30-day disclosure becomes common」；另一篇 11-17 也讨论了部署负担。这三条我本轮没有逐篇重开核对措辞，所以不作为证据引用。</p>
+<p>但<strong>不管有没有这三条，这条腿都不成立</strong>：我举不出一个能指名的群体和一句被它误读的原句。而且只要有人在 11 月就写了「为 30 天成为常态做准备」，那么「没人注意到制度已经动了」这句话本身就站不住。推论层因此从信号降为线索。</p>
+<p>替代解释：披露期限本来就定期检讨，三家的时间撞在一起也可能只是日程重合；而 VulnCheck 自己写明照搬 Project Zero 的节奏，说明扩散的机制是模仿，不是各自独立判断。</p>
+<p class="src">来源：复核意见（三条反向材料，本轮未重开原件）</p></li>
+<li class="end"><p><span class="mv">结论</span><span class="st">制度层确认，其余三层线索。</span>制度层给确认：三家各自在公开页面上写下了新的时限和生效日，其中两家是改自己要守的规矩，第三家明说照搬第一家的节奏。这是可以逐字回查的一手材料。</p>
+<p>产出速度层给线索：「同一批目标上从一年几个变成一周几个」只有 Project Zero 自己说过——这是来源数量的上限，不是对这个说法质量的评价。</p>
+<p>推论层（全行业普遍缩短）给线索：三家里有一家是模仿，而初稿点名的 CERT/CC、MSRC、GitHub 都还没有动。</p>
+<p>维护者侧给线索：有人力口径，没有积压数和违约率。</p>
+<p>共识那条腿不成立。</p></li>
+</ol></div><div><h2 id="principle">原理</h2><h3>协同披露和那两个 90 天</h3>
+<p><strong>协同披露</strong>是行业惯例：发现者先私下报告给厂商，给一段时间修复，到期公开。90 天这个数背后有个假设：<strong>漏洞在被公开之前会保持私密</strong>，所以给厂商的时间不会白给。</p>
+<p>「90 + 30」里的那 30 天叫 <strong>soak time</strong>：补丁发布之后给用户升级留的缓冲，期间不公开细节。它的假设是：看到补丁的人不能马上反推出漏洞细节。</p>
+<p>Full X 换掉的是计时起点：不再是「修好之后再等」，而是「从报告那天起数」。</p>
+<div class="fig"><div class="gate"><div class="open"><b>漏洞保持私密</b>重新发现率上升，Anthropic 自己说看到了，但没有公布数值。</div><div class="open"><b>补丁细节不能被快速反推</b>Project Zero：攻击者几乎能立刻弄清细节。</div><div class="open"><b>维护者能在窗口内修完</b>有人力口径（curl 安全团队 7 人），没有积压数和违约率。</div></div><p class="cap">90 天规则依赖的三个假设。三个都还开着：前两个有机构公开说站不住，第三个没有可核数据。</p></div>
+<h3>窗口缩短对谁更严，取决于修得快不快</h3>
+<div class="fig"><div class="lane"><span class="tag">旧规则：公开日跟着补丁走</span><span class="box ">报告</span><span class="linkstep"><span class="arr">→</span><span class="box t">厂商修（第 47 天修完）</span></span><span class="linkstep"><span class="arr">→</span><span class="box t">再等 30 天 soak</span></span><span class="linkstep"><span class="arr">→</span><span class="box ">第 77 天公开</span></span></div><div class="lane"><span class="tag">Full 90：公开日从报告日起固定</span><span class="box ">报告</span><span class="linkstep"><span class="arr">→</span><span class="box loop">厂商自行安排</span></span><span class="linkstep"><span class="arr">→</span><span class="box t">第 90 天</span></span><span class="linkstep"><span class="arr">→</span><span class="box ">公开（修得快的反而晚 13 天）</span></span></div><p class="cap">同一个第 47 天修好的漏洞在两套规则下的公开日。按规则描述自行推算的示意图，不是某个真实案例。</p></div>
+<h3>两个快照之间发生了什么</h3>
+<div class="fig"><div class="bars"><div><span>看板报告数（11-02）</span><span class="b" style="width:96.4%"></span><span>5,087 项</span></div><div><span>看板报告数（12-05）</span><span class="b" style="width:100.0%"></span><span>5,279 项</span></div><div><span>公司所知已修（11-02）</span><span class="b" style="width:11.9%"></span><span>629 项</span></div><div><span>公司所知已修（12-05）</span><span class="b h" style="width:27.0%"></span><span>1,424 项</span></div></div><p class="cap">单位都是「项」，分母是同一个看板的两个快照。报告数一个月涨了 192，已修数涨了 795——所以用任何单一快照算「修复比例」都会错。差值不是积压。</p></div></div></div></section><section class="band sec" id="check"><div class="wrap"><h2>数字核对表</h2><p class="twhint">左右滑动看完整表格</p><div class="tw" tabindex="0" role="region" aria-label="表格 1，可横向滚动"><table>
+<thead>
+<tr>
+<th>数字</th>
+<th>数值类型</th>
+<th>谁说的</th>
+<th>原文怎么写</th>
+<th>条件</th>
+<th>我们怎么用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Full 90 / 60 / 30</td>
+<td>制度条款</td>
+<td>Project Zero, 11-13</td>
+<td>「Starting today, our policy is "Full 90"」；2027-02-02 转 60；2028-01-03 转 30</td>
+<td>从报告日起算</td>
+<td>采用</td>
+</tr>
+<tr>
+<td>「90 + 30」</td>
+<td>制度条款</td>
+<td>同上</td>
+<td>旧政策，含 30 天 soak time</td>
+<td>—</td>
+<td>采用</td>
+</tr>
+<tr>
+<td>第 47 天修好 → 晚 13 天</td>
+<td>我的计算</td>
+<td>—</td>
+<td>旧规则 77 天 vs 新规则 90 天</td>
+<td>按两套规则的描述推算</td>
+<td>采用，标明是我算的</td>
+</tr>
+<tr>
+<td>「a few a year」→「several a week」</td>
+<td>定性描述</td>
+<td>同上</td>
+<td>同一批目标上的发现速率</td>
+<td>无具体数，仅此一家</td>
+<td>采用，写明是自述</td>
+</tr>
+<tr>
+<td>「policy to be automated」</td>
+<td>原文</td>
+<td>同上</td>
+<td>政策目标之一</td>
+<td>—</td>
+<td>采用，用来替掉初稿的「无共同利益」</td>
+</tr>
+<tr>
+<td>30 / 45 天</td>
+<td>制度条款</td>
+<td>Anthropic, 11-16</td>
+<td>高危严重 30 天，其余 45 天</td>
+<td>2027-01-01 起报告者适用；在办报告沿用原期限</td>
+<td>采用</td>
+</tr>
+<tr>
+<td>补丁后 45 → 30 天</td>
+<td>制度条款</td>
+<td>同上</td>
+<td>公开完整技术细节的等待期</td>
+<td><strong>仍保留等待期</strong></td>
+<td>采用，初稿写「取消缓冲」是错的</td>
+</tr>
+<tr>
+<td>复杂修复可协商</td>
+<td>制度条款</td>
+<td>同上</td>
+<td>关键基础设施、需改规范者「work with the vendor」</td>
+<td>—</td>
+<td>采用</td>
+</tr>
+<tr>
+<td>未经人工审查的 AI 发现不适用</td>
+<td>制度条款</td>
+<td>同上</td>
+<td>「will not apply to AI-discovered findings that have not received human review」</td>
+<td>—</td>
+<td>采用</td>
+</tr>
+<tr>
+<td>120 → 60 → 30 天</td>
+<td>制度条款</td>
+<td>VulnCheck, 12-17</td>
+<td>原 120 天；2027-02-02 起 60 天；2028-01-03 起 30 天</td>
+<td>—</td>
+<td>采用</td>
+</tr>
+<tr>
+<td>「matches Google Project Zero's」</td>
+<td>原文</td>
+<td>同上</td>
+<td>自述节奏与 PZ 一致</td>
+<td>—</td>
+<td>采用，据此判定它不是独立测量</td>
+</tr>
+<tr>
+<td>5,087 / 680 / 629（1,862 + 3,225）</td>
+<td>计数</td>
+<td>Anthropic 看板</td>
+<td>11-02 快照</td>
+<td>可能含误报；差值不是积压</td>
+<td>采用，写明不能相减</td>
+</tr>
+<tr>
+<td>5,279 / 718 / 1,424</td>
+<td>计数</td>
+<td>同上</td>
+<td>12-05 快照</td>
+<td>在 ai-finds-cves 那一题核过</td>
+<td>采用，两个快照并列</td>
+</tr>
+<tr>
+<td>500 多个高危</td>
+<td>计数</td>
+<td>Anthropic, 2-05</td>
+<td>已发现并验证</td>
+<td>未给 CVE 数和误报率</td>
+<td>采用但降级，只作量级</td>
+</tr>
+<tr>
+<td>81 个 / 逾 9 万美元 / 约 5%</td>
+<td>计数 + 金额 + 比例</td>
+<td>Stenberg, 2025-07</td>
+<td>bug bounty 的累计战果与真实漏洞占比</td>
+<td><strong>2025-07 快照</strong>；约 5% 指截至 2025 年 7 月初</td>
+<td>采用，写明是快照</td>
+</tr>
+<tr>
+<td>87 个 / 逾 10 万美元</td>
+<td>计数 + 金额</td>
+<td>Stenberg, 2026-01</td>
+<td>终止时的累计数</td>
+<td>宣布 1-26，停止 1-31</td>
+<td>采用</td>
+</tr>
+<tr>
+<td>15% 到 16%</td>
+<td>比例</td>
+<td>Stenberg, 2026-04-22</td>
+<td>确认率恢复；「The slop situation is not a problem anymore.」</td>
+<td>—</td>
+<td>采用，这是初稿漏掉的反向结果</td>
+</tr>
+<tr>
+<td>35 个</td>
+<td>计数</td>
+<td>Stenberg, 2026-10-14</td>
+<td>与 AISLE 相关的 curl CVE；「nothing but positive experiences」</td>
+<td>—</td>
+<td>采用</td>
+</tr>
+<tr>
+<td>7 人 / 3 到 4 人 / 约 30 分钟</td>
+<td>人力口径</td>
+<td>Stenberg, 2025-07</td>
+<td>curl 安全团队规模与每份报告的处理投入</td>
+<td>有时 1 到 3 小时</td>
+<td>采用，初稿写「没有一个维护者人数」是错的</td>
+</tr>
+<tr>
+<td>12 / 12</td>
+<td>计数</td>
+<td>OpenSSL 3.6.1 公告</td>
+<td>报告信用归于 AISLE 人员</td>
+<td>第一项另有一位非 AISLE 的独立报告者</td>
+<td>采用，但只支撑「被接受并修复」</td>
+</tr>
+<tr>
+<td>「15 对 5」</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td><strong>删除</strong>：单位不同（记录行 vs CVE 编号），在 ai-finds-cves 那一题已判定不构成矛盾</td>
+</tr>
+</tbody>
+</table></div><h2>独立来源</h2><p class="twhint">左右滑动看完整表格</p><div class="tw" tabindex="0" role="region" aria-label="表格 1，可横向滚动"><table>
+<thead>
+<tr>
+<th>来源</th>
+<th>方法</th>
+<th>利益关系</th>
+<th>日期</th>
+<th>证明了什么</th>
+<th>分量</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Project Zero 政策页</td>
+<td>机构公布自己要守的规则与生效日</td>
+<td>当事方；取消特例也降低自己的协商成本，并以「可自动执行」为目标</td>
+<td>2026-11-13</td>
+<td>第一家改了规矩</td>
+<td>高（一手、可逐字回查）</td>
+</tr>
+<tr>
+<td>Anthropic 政策页</td>
+<td>同上</td>
+<td>当事方，卖模型</td>
+<td>2026-11-16</td>
+<td>第二家各自公布了新时限</td>
+<td>高（一手）</td>
+</tr>
+<tr>
+<td>VulnCheck 政策页</td>
+<td>同上</td>
+<td>当事方</td>
+<td>2026-12-17</td>
+<td>节奏在扩散</td>
+<td>中（自述照搬 PZ，不构成独立测量）</td>
+</tr>
+<tr>
+<td>Anthropic 披露看板</td>
+<td>自家统计，带时间戳</td>
+<td>当事方</td>
+<td>11-02 / 12-05</td>
+<td>量级与已修数的变化</td>
+<td>中高（可能含误报，差值不是积压）</td>
+</tr>
+<tr>
+<td>Stenberg 的博客</td>
+<td>维护者第一人称记录，前后四篇</td>
+<td>维护者，对 AI 提交的态度前后相反</td>
+<td>2025-07 到 2026-10</td>
+<td>既有「被垃圾淹没」也有「恢复正常」</td>
+<td>高（同一方给出了反向结果）</td>
+</tr>
+<tr>
+<td>OpenSSL 公告</td>
+<td>项目官方致谢</td>
+<td>项目方</td>
+<td>2026-01-27</td>
+<td>报告信用，不等于自主发现</td>
+<td>中高</td>
+</tr>
+<tr>
+<td>复核方指出的三条反向材料</td>
+<td>—</td>
+<td>—</td>
+<td>2026-11</td>
+<td>—</td>
+<td>本轮未重开原件，不作为证据</td>
+</tr>
+</tbody>
+</table></div></div></section><section class="band sec" id="read"><div class="wrap cols2"><div><h2>为什么大家可能没注意到</h2><ul>
+<li>政策页是机构自己网站上的一页，没有发布会，也不会进入季度数据。</li>
+<li>「窗口从 90 天改成 90 天（但起点不同）」听上去不像变化，实际改的是计时方式。</li>
+<li>三家的生效日都在 2027 和 2028 年，所以它现在还没有可观测的后果。</li>
+</ul><h2>可学的规律</h2><ul>
+<li><strong>三家采纳同一个期限，不等于三次独立判断。</strong> 要看它自己给的理由：VulnCheck 写明「matches Google Project Zero's」，那它就是扩散的证据，不是复现的证据。</li>
+<li>规则改动要分三件事记：公告日、生效日，以及对已在办案件怎么处理。初稿把三者混成了一句「两家都改到了 30 天」。</li>
+<li><strong>一个「缩短」的政策，可能对某些情形反而是延后。</strong> 先按新旧规则各算一个具体例子，再下「更严」的判断。</li>
+<li>同一个维护者在九个月里给出过方向相反的两段记录（被垃圾淹没 / 问题已不存在），只引前一段就是选择性引用。</li>
+<li>「没有任何数据」这种话要先自查一遍：这一题里维护者人力其实是有口径的（7 人、每份报告 3 到 4 人、每人约 30 分钟），没有的是积压数和违约率。</li>
+</ul><h2>对 Skills 的启示</h2><ul>
+<li><code>independent-count</code>：加一条——<strong>采纳不是复现</strong>。当第二、第三家采用同一个标准时，先读它自己给的理由；写明「照搬」还是「独立得出」，两者加的是不同的分量。</li>
+<li><code>write-report</code>：加一条——制度类报告必须把公告日、生效日、过渡条款分三行写；以及用一个具体例子验算「更严」还是「更松」。</li>
+<li><code>trace-back</code>：加一条——引用一个人的立场时，把他后来的记录也找一遍；同一方给出反向结果是高分量证据，漏掉就是选择性引用。</li>
+<li><code>review</code>：这一轮再次按「反向材料未核原件就撤回自己的断言」处理。</li>
+</ul></div><div><h2>影响</h2><p><strong>制度层。</strong> 三家披露方已经把缩短写进了自己的规则和日期表。生效日集中在 2027-02-02 和 2028-01-03，所以明年初是第一个能看到后果的时点。</p>
+<p><strong>推论层（线索）。</strong> 扩散的机制目前看是模仿（VulnCheck 自述照搬），而不是各自独立判断。要判断「全行业普遍缩短」，应该看 CERT/CC、MSRC、GitHub 这些有自己判断依据的机构动不动。</p>
+<p><strong>维护者侧（线索）。</strong> 窗口缩短的成本落在维护者身上。可观测的中间变量是违约率（到期未修而被公开的比例），这个数目前没有人公布。</p>
+<p><strong>价格层（单独记）。</strong> 不适用。</p><h2>可能看错的地方</h2><ul>
+<li>「第 47 天修好反而晚 13 天」是我按两套规则的文字描述推算的，不是从某个真实案例里查到的。如果旧政策对已修复漏洞还有别的提前公开条款，这个推算会偏。</li>
+<li>看板的两个快照，我都是通过转述或自己之前的那一题读到的，这一轮没有重新打开看板页面。</li>
+<li>Stenberg 四篇博客的具体措辞，这一轮取自 ai-finds-cves 那一题的核对结果，没有重新逐篇打开。</li>
+<li>复核给的三条反向材料（11-15、11-17、11-20）本轮未重开，所以共识腿判不成立的理由只用「拿不出被误读的原句」。</li>
+<li>「VulnCheck 是模仿而非独立判断」依据的是它自己那句话。它当然也可能是先独立得出结论，再选择对齐日期。</li>
+</ul><h2>接下来看什么</h2><ul>
+<li><strong>近端复查点 2027-01-15。</strong> Anthropic 的新时限 2027-01-01 起生效，届时看两件事：有没有按新期限公开的第一批案例，以及「在办报告沿用原期限」这一条有没有引起争议。</li>
+<li><strong>复查点 2027-02-16。</strong> Project Zero 与 VulnCheck 的 Full 60 / 60 天都在 2027-02-02 生效，看两家是否如期执行。</li>
+<li><strong>升级条件（推论层）</strong>：CERT/CC、MSRC、GitHub 任一家公布缩短，且不是以「对齐 Project Zero」为理由。出现则推论层从线索升到信号。<strong>复查日 2027-06-19。</strong> 观察对象是这三家的披露政策页；固定比较条件是「新期限 + 自己的理由」。到期仍然没有：推论层维持线索，并在修订记录里写一句「一年内仍只有照搬 PZ 节奏的跟进」，不改层级也不删条目。</li>
+<li><strong>升级条件（产出速度层）</strong>：第二家机构公布同一批目标上的发现速率变化。出现则该层升到信号。<strong>复查日 2027-06-19。</strong></li>
+<li><strong>升级条件（维护者侧）</strong>：任何一方公布违约率或经核实的积压数。出现则该层升到信号。<strong>复查日 2027-06-19。</strong></li>
+<li><strong>证伪条件</strong>：2027-02-02 的 Full 60 被推迟或撤回；或 Anthropic 在首批案例上大量启用「与厂商协商期限」的例外。</li>
+</ul></div></div></section><section class="band sec" id="ledger"><div class="wrap"><h2>来源台账</h2><p class="small">正文里每个原文链接后面的「台账」二字，跳到下表对应那一行，那里有逐字引句、打开日期和这条来源用来证明什么。</p><h3>用到的源（disclosure-windows-shrink）</h3>
+<p>一行一个：日期 · 链接 · 用来证明什么 · 原文关键一句（逐字）。本轮（12-19 终审）实际打开过的在上半部分；下半部分是从本项目其它报告的核对结果转用的，标注清楚。</p>
+<h3>本轮打开过的</h3>
+<ul>
+<li id="s-048acc11">2026-11-13 · <a href="https://projectzero.google/2026/11/disclosure-policy.html" target="_blank" rel="noopener">https://projectzero.google/2026/11/disclosure-policy.html</a> · 三档时间表、取消 soak time 的理由、产出速度、自动化目标 · "Starting today, our policy is “Full 90”" / "On February 2, 2027, we will move to a “Full 60” policy where vulnerabilities are disclosed after 60 days." / "On January 3, 2028, we will move to a “Full 30” policy where vulnerabilities are disclosed after 30 days." / "Patch soak time is no longer meaningful in a world where attackers" / "We are finding several vulnerabilities a week in targets where we once found a few vulnerabilities a year." / "Allow for the policy to be automated by both Project Zero and vendors"</li>
+<li id="s-ef87086b">2026-11-16 · <a href="https://www.anthropic.com/research/coordinated-vulnerability-disclosure-timelines" target="_blank" rel="noopener">https://www.anthropic.com/research/coordinated-vulnerability-disclosure-timelines</a> · 新时限、生效日、过渡条款、三条例外 · "The new timelines apply to vulnerabilities reported to vendors and maintainers on or after January 1, 2027." / "In-progress reports as of that date will keep their existing deadlines." / "we will wait 30 days instead of 45 after a patch is available before sharing full technical details" / "In these cases, we will work with the vendor on a remediation timeline." / "This new policy update will not apply to AI-discovered findings that have not received human review"</li>
+<li id="s-fc1f16e3">2026-12-17 · <a href="https://www.vulncheck.com/blog/cvd-timeline-update-2027" target="_blank" rel="noopener">https://www.vulncheck.com/blog/cvd-timeline-update-2027</a> · 第三家的新旧期限，以及它照搬 PZ 节奏 · "Previously, Vulncheck gave software suppliers 120 days to remediate vulnerabilities we reported to them." / "Starting February 2, 2027, our policy will give suppliers 60 days" / "On January 3, 2028, we will move to a 30-day remediation and disclosure policy." / "This cadence matches Google Project Zero's recently revised disclosure policy"</li>
+</ul>
+<h3>初稿时打开过、本轮未重开</h3>
+<ul>
+<li id="s-1fa1a54a">2026-02-05 · <a href="https://www.anthropic.com/research/zero-days" target="_blank" rel="noopener">https://www.anthropic.com/research/zero-days</a> · 起点，以及那句自认规范可能撑不住 · "Industry-standard 90-day windows may not hold up against the speed and volume of LLM-discovered bugs."</li>
+<li id="s-16abba98">2026-11-02 快照 · <a href="https://red.anthropic.com/2026/cvd/" target="_blank" rel="noopener">https://red.anthropic.com/2026/cvd/</a> · 看板 5,087 / 680 / 629，以及「差值不是积压」的告诫 · （数字取自看板与转述页，原文一句本轮未重新摘录）</li>
+</ul>
+<h3>从本项目其它报告转用（ai-finds-cves 那一题核对过，本轮未重开）</h3>
+<ul>
+<li>2025-07-14 · Stenberg 博客 · curl 的提交质量快照与安全团队人力口径（7 人、每份报告 3 到 4 人、每人约 30 分钟）</li>
+<li>2026-01-26 · Stenberg 博客 · bug bounty 宣布终止（停止日 1-31，终止时 87 个、逾 10 万美元）</li>
+<li>2026-04-22 · Stenberg 博客 · 反向结果 · "The slop situation is not a problem anymore."</li>
+<li>2026-10-14 · Stenberg 博客 · 35 个与 AISLE 相关的 curl CVE · "nothing but positive experiences"</li>
+<li>2026-01-27 · OpenSSL 3.6.1 公告 · 12 个问题的报告信用归于 AISLE 人员；第一项另有一位非 AISLE 的独立报告者</li>
+<li id="s-16abba98-2">2026-12-05 快照 · <a href="https://red.anthropic.com/2026/cvd/" target="_blank" rel="noopener">https://red.anthropic.com/2026/cvd/</a> · 5,279 / 718 / 1,424</li>
+</ul>
+<h3>打不开或未打开</h3>
+<ul>
+<li>复核方指出的三条反向材料（2026-11-15、11-17、11-20）：本轮未重开原件，未作为证据引用。</li>
+<li>AISLE 发布页：一手自述，未作独立复核。</li>
+</ul></div></section><footer class="band foot" id="notes"><div class="wrap cols2"><div><h3>用到的信息源</h3><ul>
+<li>一手政策页：Project Zero 11-13、Anthropic 11-16、VulnCheck 12-17。</li>
+<li>一手数据：Anthropic 披露看板（11-02、12-05 两个快照）。</li>
+<li>维护者记录：Stenberg 的博客四篇（经本项目 ai-finds-cves 那一题核对）。</li>
+<li>项目公告：OpenSSL 3.6.1。</li>
+</ul><h3>没用到的</h3><ul>
+<li>复核方指出的三条反向材料（11-15、11-17、11-20）：本轮未重开原件。</li>
+<li>AISLE 发布页的其余内容：一手自述，不作独立复核。</li>
+<li>任何需要登录或付费的行业研究。</li>
+</ul></div><div><h3>看过但没采用</h3><ul>
+<li>「15 对 5」的所谓矛盾：单位不同，已在 ai-finds-cves 那一题判定不构成矛盾。</li>
+<li>把 5% 与 12/12 并列的柱图：两种占比不是同一类数，图已删。</li>
+</ul><h3>修订记录</h3><ul>
+<li>2026-12-18 · Claude · 初稿。</li>
+<li>2026-12-19 · Codex (gpt-6.1-sol) 复核，14 条必须改。我回原文（三家政策页逐字核）后，采纳全部方向：标题里的「用了十几年」撤销（不能挂在 Anthropic 头上）；公告日 / 生效日 / 过渡条款分开写（Anthropic 2027-01-01 起适用，在办报告沿用原期限）；补上第三家 VulnCheck 12-17 并判定它是照搬 PZ 节奏、不是独立测量；补上 Full 90 对修得快的厂商反而晚 13 天的推算，删掉「窗口一路缩短」的图；删掉「两家没有共同利益」，改引 PZ 自己的「policy to be automated」；补上 Anthropic 保留补丁后 30 天、复杂修复可协商、未经人工审查的 AI 发现不适用三条例外；curl 数字改为快照并补上 4-22 与 10-14 的反向结果，「检验器决定上限」降为待检验，删掉混口径的柱图；补上 curl 安全团队 7 人的人力口径，撤回「没有一个维护者人数」；看板补 12-05 快照与 1,862 + 3,225 的构成；OpenSSL 一段改为「报告信用，不等于自主发现」，并写明第一项另有非 AISLE 报告者；删掉「15 对 5」；信号日 11-16 写明是「第二家政策调整的公开日」，广义命题信号日未定；推论层由信号降为线索；共识腿判不成立；补近端复查点 2027-01-15 与 2027-02-16，并把政策普及、产出速度、维护者侧三件事分开验收。</li>
+<li>同日 · <strong>保留</strong>的两处（复核确认这两处处理本来就对）：5,087 减 629 不是积压；共识腿上的限定写法。</li>
+<li>同日 · <strong>没有照搬</strong>的部分：复核给的三条反向材料（11-15、11-17、11-20 的具体措辞）本轮未重开原件，所以不作为证据引用，只用来说明「没人注意到」这句站不住；复核提到的「2020 年曾试行 Full 90」在 Project Zero 这一页上没有出现，本轮未核到，故未写入。</li>
+</ul></div></div></footer>
+</main>
+</body></html>

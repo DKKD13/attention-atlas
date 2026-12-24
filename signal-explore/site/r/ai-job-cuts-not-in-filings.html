@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>表格已经在问「是不是 AI」了，填出来还是零</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Noto+Serif+SC:wght@400;600;700&display=swap">
+<meta name="claude:search" content="中文信号判断路线报告集：每份报告讲一个正在发生的 AI 或半导体变化，按判断顺序写先看到什么、核对了什么、为什么升级或降级，附原理示意图、数字核对表、独立来源表和原文链接。版式像周刊社论页，白底黑字配红色强调。">
+<meta name="description" content="我原本的解释是「法定裁员备案不问原因，所以结构上记不下 AI」——这条是错的。纽约州 2025 年 3 月就在 WARN 表格里加了 AI 勾选项，勾了还要写明是什么技术，而截至 2026 年 5 月，160 多家备案公司里一家都没填。零的原因没有定论，而这才是这题真正的问题。">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#10191e);--ink:light-dark(#121212,#e9eef0);--mute:light-dark(#4d5559,#a9b6bc);
+--red:light-dark(#e3120b,#ff5a4e);--slate:light-dark(#2e6f8e,#7fb6d0);--panel:light-dark(#e3ecf0,#18262d);
+--rule:light-dark(#d2d9dc,#2b3b43);--hi:light-dark(#fde3e1,#3a1d1c);
+--on-red:light-dark(#ffffff,#10191e);--down-ink:light-dark(#a10c07,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.75 Inter,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Source Serif 4","Noto Serif SC","Songti SC",serif;line-height:1.2;margin:0}
+h1{font-size:clamp(30px,4.6vw,46px)}
+h2{font-size:clamp(24px,3.2vw,34px);margin-bottom:12px}
+h3{font-size:20px;margin:30px 0 10px}
+a{color:var(--slate);text-underline-offset:2px;overflow-wrap:anywhere}
+p,li,td,th,code,.lede,.key div{overflow-wrap:anywhere}
+p{margin:0 0 14px}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding-block:clamp(26px,4vw,56px);padding-inline:max(5vw,16px)}
+.top{border-bottom:1px solid var(--rule)}
+.tab{display:inline-flex;align-items:center;min-height:44px;background:var(--red);color:var(--on-red);font-weight:600;font-size:14px;padding:3px 12px;margin-bottom:18px;text-decoration:none}
+.lede{font-size:19px;max-width:780px;margin-top:16px}
+.small{font-size:14px;color:var(--mute)}
+.tiers{display:flex;flex-wrap:wrap;align-items:flex-start;gap:6px;margin:12px 0 4px}
+.tier{display:inline-block;max-width:100%;font-size:14px;font-weight:600;line-height:1.4;padding:3px 8px;border:1.5px solid var(--red);color:var(--red);text-wrap:pretty}
+.tier.l1{border-color:var(--mute);color:var(--mute)}
+.tier.l0{border:1.5px dashed var(--mute);color:var(--mute);font-weight:400}
+.tier.l3{background:var(--slate);border-color:var(--slate);color:var(--on-red)}
+.meta{font-size:14px;color:var(--mute);margin-top:8px}
+.tierkey{margin:6px 0 0;font-size:13px;color:var(--mute)}
+.foot .cols2>div>h3:first-child{margin-top:0}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+.ver{display:inline-flex;border:1.5px solid var(--ink);margin:0 0 18px 10px;vertical-align:top;font-size:14px}
+.ver a{display:inline-flex;align-items:center;min-height:44px;padding:3px 12px;color:var(--ink);text-decoration:none}
+.ver a[aria-current=page]{background:var(--ink);color:var(--bg);font-weight:600}
+.ver a:focus-visible{outline:3px solid var(--slate);outline-offset:2px}
+.vernote{font-size:13px;color:var(--mute);margin:-8px 0 12px}
+nav.scroll{display:flex;gap:18px;white-space:nowrap;overflow-x:auto;padding:4px max(5vw,16px);border-bottom:1px solid var(--rule);font-size:15px;background:var(--bg)}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
+nav a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;color:var(--ink);text-decoration:none;border-bottom:2px solid transparent;flex:none}
+nav a:is(:hover,:focus-visible){border-color:var(--red)}
+.track{position:relative;height:104px;margin-top:22px}
+.track .base{position:absolute;left:0;right:0;top:48px;height:2px;background:var(--rule)}
+.track .span{position:absolute;top:47px;height:4px;background:var(--slate)}
+.dot{position:absolute;top:42px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--bg);border:3px solid var(--slate)}
+.dot.sig{background:var(--red);border-color:var(--red)}
+.dot.ok{background:var(--slate)}
+.dot.us{border-color:var(--mute);border-style:dashed}
+.lab{position:absolute;font-size:13px;line-height:1.25;white-space:nowrap;color:var(--mute);max-width:min(320px,100%);overflow:hidden;text-overflow:ellipsis}
+.lab.r{transform:translateX(-100%)}
+.lab.clamped{transform:none}
+.lab.sig{color:var(--red);font-weight:600}
+.axis{display:flex;justify-content:space-between;font-size:12.5px;color:var(--mute)}
+.evs{display:block;font-size:13.5px;color:var(--mute);line-height:1.6;margin:6px 0 0;padding-left:18px}
+.evs.show{display:block}
+@media(max-width:700px){.lab{display:none}.track{height:44px}.track .base,.track .span{top:20px}.dot{top:14px}.track.dense{display:none}}
+.key{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-top:22px;border-top:2px solid var(--ink)}
+.key div{padding:14px 16px 14px 0;border-bottom:1px solid var(--rule)}
+.key strong{display:block;font-size:28px;font-family:"Source Serif 4","Noto Serif SC",serif;line-height:1.15}
+.key div:first-child strong{color:var(--ink)}
+.sec{border-top:6px solid var(--ink)}
+.cols{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+.cols2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+@media(max-width:860px){.cols,.cols2{grid-template-columns:1fr}}
+.panel{background:var(--panel);padding:18px 20px}
+ol.route{list-style:none;padding:0;margin:0;border-left:2px solid var(--rule)}
+ol.route>li{position:relative;padding:0 0 24px 22px}
+ol.route>li::before{content:"";position:absolute;left:-7px;top:9px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--mute)}
+ol.route>li.up::before{background:var(--red);border-color:var(--red)}
+ol.route>li.down::before{background:var(--bg);border-color:var(--red)}
+ol.route>li.fix::before{background:var(--mute);border-color:var(--mute)}
+ol.route>li.end::before{background:var(--ink);border-color:var(--ink)}
+.mv{display:inline-block;font-size:13px;font-weight:600;padding:0 8px;margin-right:8px;border-radius:2px;background:var(--panel);color:var(--ink);vertical-align:2px}
+li.up .mv{background:var(--red);color:var(--on-red)}
+li.down .mv{background:var(--hi);color:var(--down-ink)}
+li.end .mv{background:var(--ink);color:var(--bg)}
+.st{font-weight:600}
+.src{font-size:14px;color:var(--mute)}
+sup.led{font-size:11px;line-height:1;margin-left:2px;white-space:nowrap}
+sup.led a{color:var(--mute);text-decoration:none;border-bottom:1px dotted var(--mute)}
+sup.led a:hover,sup.led a:focus{color:var(--ink);border-bottom-color:var(--ink)}
+tr:target,li:target{outline:2px solid var(--red);outline-offset:-2px}
+blockquote{margin:8px 0 14px;padding:6px 14px;border-left:3px solid var(--slate);font-size:15.5px;background:var(--panel)}
+blockquote p{margin:4px 0}
+ul,ol{padding-left:20px;margin:0 0 14px}li{margin-bottom:6px}
+.tw{overflow-x:auto;margin:0 0 18px}
+.tw:focus-visible{outline:2px solid var(--slate);outline-offset:2px}
+.twhint{font-size:13px;color:var(--mute);margin:0 0 4px}
+@media(min-width:760px){.twhint{display:none}}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:14px;line-height:1.55;font-variant-numeric:tabular-nums}
+th,td{text-align:left;vertical-align:top;padding:8px 10px 8px 0;border-bottom:1px solid var(--rule)}
+th{border-bottom:2px solid var(--ink);font-weight:600;white-space:nowrap}
+.fig{margin:6px 0 18px;background:var(--panel);padding:16px 18px}
+.fig .cap{font-size:14px;color:var(--mute);margin-top:10px}
+.lane{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:8px 0}
+.lane .tag{width:100%;font-size:14px;font-weight:600}
+.box{border:1.5px solid var(--ink);padding:3px 8px;font-size:13.5px;background:var(--bg)}
+.box.t{border-color:var(--slate);color:var(--slate)}
+.box.loop{border-color:var(--red);color:var(--red);font-weight:600}
+.arr{color:var(--mute);font-size:14px}
+.linkstep{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;max-width:100%}
+.linkstep .box{white-space:normal}
+.grid100{display:grid;grid-template-columns:repeat(20,1fr);gap:3px;max-width:420px}
+.grid100 i{display:block;aspect-ratio:1;background:var(--rule)}
+.grid100 i.on{background:var(--red)}
+.bars div{display:grid;grid-template-columns:6.5em minmax(0,1fr) 6em;gap:8px;align-items:center;font-size:14px;margin:6px 0}
+.bars span.b{display:block;height:16px;background:var(--slate);min-width:2px}
+.bars span.b.zero{display:none}
+.bars span.b.h{background:var(--red)}
+.gate{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:4px;font-size:13.5px}
+.gate div{padding:10px;background:var(--bg);border-top:3px solid var(--slate)}
+.gate div.open{border-top:3px dashed var(--red)}
+.gate b{display:block;font-size:14px;margin-bottom:4px}
+.foot{border-top:1px solid var(--rule)}
+.cards{display:grid;gap:0;border-top:2px solid var(--ink)}
+.card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,260px);gap:24px;padding:22px 0;border-bottom:1px solid var(--rule);color:var(--ink);text-decoration:none}
+.card:is(:hover,:focus-visible) h3{color:var(--slate)}
+.card:focus-visible{outline:2px solid var(--slate);outline-offset:4px}
+.card:active{background:var(--panel)}
+.card h3{margin:0 0 8px}
+@media(max-width:760px){.card{grid-template-columns:1fr;gap:6px}}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0 18px}
+@media(max-width:600px){.flow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));counter-reset:step}.flow .arr{display:none}.flow .box::before{counter-increment:step;content:counter(step) ". ";color:var(--mute)}}
+.skip{position:absolute;left:16px;top:-48px;background:var(--bg);padding:8px;z-index:10}
+.skip:focus{top:8px}
+.empty{padding:24px 0;border-block:1px solid var(--rule)}
+h1,h2,h3{text-wrap:balance}
+p,li{text-wrap:pretty}
+.key strong,.meta,.axis{font-variant-numeric:tabular-nums}
+</style></head><body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="band top"><div class="wrap">
+<a class="tab" href="../index.html">信息探索报告 · 截至 2026-12-19</a><span class="ver" role="group" aria-label="版本"><a href="ai-job-cuts-not-in-filings.html" data-v="orig" aria-current="page">原文</a><a href="ai-job-cuts-not-in-filings.neon.html" data-v="neon">Neon 润色</a></span><script>(function(){var K='se-ver';document.querySelectorAll('.ver a').forEach(function(a){a.addEventListener('click',function(){try{localStorage.setItem(K,a.dataset.v);var h=document.documentElement;sessionStorage.setItem('se-y',String(window.scrollY/Math.max(1,h.scrollHeight-h.clientHeight)))}catch(e){}})});try{var y=sessionStorage.getItem('se-y');if(y!==null){sessionStorage.removeItem('se-y');addEventListener('load',function(){var h=document.documentElement;scrollTo(0,parseFloat(y)*(h.scrollHeight-h.clientHeight))})}}catch(e){}})();</script>
+<h1>表格已经在问「是不是 AI」了，填出来还是零</h1>
+<div class="tiers"><span class="tier l3">公司在公开场合把岗位变化归因于 AI：确认</span><span class="tier l3">法定备案已经设有 AI 填报栏（纽约 2025-03、加州 2027-01）：确认</span><span class="tier l0">「填出来是零」这个统计：待检验</span><span class="tier l2">年轻人招聘变化有不依赖公司自述的测量：信号</span><span class="tier l1">这个变化由 AI 造成：线索</span><span class="tier l0">共识差距这条腿：不成立</span><span class="tier l0">投资层：不定级</span></div>
+<p class="tierkey">灰色虚框＝非定级或另记类收尾（不成立／空白／未证实／不定级／另记），不是禁用，也不是没加载完。</p>
+<p class="lede">我原本的解释是「法定裁员备案不问原因，所以结构上记不下 AI」——这条是错的。纽约州 2025 年 3 月就在 WARN 表格里加了 AI 勾选项，勾了还要写明是什么技术，而截至 2026 年 5 月，160 多家备案公司里一家都没填。零的原因没有定论，而这才是这题真正的问题。</p>
+<p class="meta">信号日 未定 · 窗口 6 到 12 个月 · 作者 Claude · 复核 Codex (gpt-6.1-sol)</p>
+<div class="track dense"><div class="base"></div><div class="span" style="left:0.5%;width:99.0%"></div><div class="dot start" style="left:0.5%" title="2025-03"></div><div class="dot ev" style="left:65.9%" title="2026-05-18"></div><div class="dot ev" style="left:71.5%" title="2026-06-22，2 条"></div><div class="dot sig" style="left:82.6%" title="2026-08"></div><div class="dot ev" style="left:87.3%" title="2026-09-30"></div><div class="dot ev" style="left:97.5%" title="2026-12-03"></div><div class="dot ev" style="left:99.5%" title="2026-12-16"></div><span class="lab r sig" style="left:82.6%;top:0px" title="2026-08 斯坦福用 ADP 工资单记录做出不依赖公司自述的测量（月份口径）">2026-08 斯坦福用 ADP 工资单记录做出不依赖公司自述的测量（月份口径）</span><span class="lab" style="left:0.5%;top:0px" title="2025-03 纽约州劳工部在 WARN 表格里加入 AI 相关的填报项（月份口径）">2025-03 纽约州劳工部在 WARN 表格里加入 AI 相关的填报项（月份口径）</span><span class="lab r" style="left:65.9%;top:64px" title="05-18 律所一周年回顾：160 多家备案公司里没有一家把裁员归因于 AI 或自动化">05-18 律所一周年回顾：160 多家备案公司里没有一家把裁员归因于 AI 或自动化</span><span class="lab r" style="left:71.5%;top:19px" title="06-22 甲骨文 10-K 送件（报告期截至 2026-05-31）：采用 AI「已经并可能继续导致我们裁减员工」">06-22 甲骨文 10-K 送件（报告期截至 2026-05-31）：采用 AI「已经并可能继续导致我们裁减员工」</span><span class="lab r" style="left:71.5%;top:83px" title="06-22 圣路易斯联储：「周期仍然是塑造劳动力市场结果的首要力量」（通篇未提 AI）">06-22 圣路易斯联储：「周期仍然是塑造劳动力市场结果的首要力量」（通篇未提 AI）</span></div><div class="axis"><span>2025-03-28</span><span>2026-12-19</span></div><ul class="evs show"><li>2025-03 纽约州劳工部在 WARN 表格里加入 AI 相关的填报项（月份口径）（起点） · <a href="https://www.hunton.com/employment-labor-law-insights/one-year-later-no-employer-has-reported-ai-as-a-reason-for-layoffs-under-new-york-warn-requirements" target="_blank" rel="noopener">原文</a></li><li>2026-05-18 律所一周年回顾：160 多家备案公司里没有一家把裁员归因于 AI 或自动化 · <a href="https://www.hunton.com/employment-labor-law-insights/one-year-later-no-employer-has-reported-ai-as-a-reason-for-layoffs-under-new-york-warn-requirements" target="_blank" rel="noopener">原文</a></li><li>2026-06-22 甲骨文 10-K 送件（报告期截至 2026-05-31）：采用 AI「已经并可能继续导致我们裁减员工」</li><li>2026-06-22 圣路易斯联储：「周期仍然是塑造劳动力市场结果的首要力量」（通篇未提 AI） · <a href="https://www.stlouisfed.org/on-the-economy/2026/jun/its-still-business-cycle-young-adult-workers-low-hire-low-fire-labor-market" target="_blank" rel="noopener">原文</a></li><li><b>2026-08 斯坦福用 ADP 工资单记录做出不依赖公司自述的测量（月份口径）（信号日）</b> · <a href="https://digitaleconomy.stanford.edu/publications/canaries-in-the-coal-mine/" target="_blank" rel="noopener">原文</a></li><li>2026-09-30 加州 SB 951 签署成法：裁员通知要写明是哪一类 AI，州里按季度汇总公布 · <a href="https://legiscan.com/CA/text/SB951" target="_blank" rel="noopener">原文</a></li><li>2026-12-03 Challenger：2026 年至今 142,393 个岗位的裁减被归因于 AI（岗位数，不是起数）</li><li>2026-12-16 「无声招聘冻结」的二手综述（该页自己说没看到原报道） · <a href="https://explainx.ai/blog/ai-silent-hiring-freeze-wsj-unfilled-roles-servicenow-waste-management-meta-december-2026" target="_blank" rel="noopener">原文</a></li></ul><p class="small">有 3 个时间点在图上放不下标签，完整清单见上方列表。</p><p class="small">红点是信号日（第二个独立方测出），实心蓝点是确认，虚线圈是我们自己的 agent 记下的日子。窄屏下看列表。</p>
+<div class="key"><div><strong>0 / 160+</strong>截至 2026 年 5 月，纽约州在 WARN 备案里把裁员归因于 AI 或自动化的公司数。单位是公司数不是通知数，范围是纽约一个州，统计方是一家律所</div><div><strong>142,393 个岗位</strong>Challenger 2026-12-03 报告：2026 年至今被归因于 AI 的裁减岗位数。自 2023 年开始统计以来累计 214,218 个</div><div><strong>+64.8%</strong>失业 27 周及以上人数，2023-11 的 1,166,000 到 2026-11 的 1,921,000（季调，我的计算）。不是翻倍</div></div>
+</div></header><nav class="scroll" aria-label="章节"><a href="../index.html">← 全部报告</a><a href="#route">判断路线</a><a href="#principle">原理</a><a href="#check">核对</a><a href="#read">影响与规律</a><a href="#ledger">来源台账</a><a href="#notes">来源与修订</a></nav><main id="main" tabindex="-1">
+<section class="band sec" id="route"><div class="wrap cols"><div><h2>判断路线</h2><ol class="route">
+<li class=""><p><span class="mv">起点</span><span class="st">两个方向相反的说法摆在一起。</span>一边是满屏的「AI 造成裁员」追踪表，一边是一份律所的一周年回顾：2025 年 3 月以来，纽约州提交法定裁员备案（WARN）的 160 多家公司里，<strong>没有一家把裁员归因于 AI 或自动化</strong>。</p>
+<p>第一反应是「公司对媒体一套、对监管一套」。按 consensus-gap 的规矩，这种一眼看上去的矛盾要先去查口径。</p></li>
+<li class=""><p><span class="mv">自我推翻</span><span class="st">表格其实在问，而且问得很细。</span>我初稿的解释是：备案表不问「为什么」，所以这类文件结构上记不下 AI，零值不含信息。<strong>这条解释和原文完全相反。</strong></p>
+<p>律所那份回顾里写得很清楚（逐字）：</p>
+<ul>
+<li>「The NYS DOL added the new AI-related disclosure to the system in March 2025.」</li>
+<li>「Employers report this by simply marking a checkbox on the form.」</li>
+<li>勾了之后，「the employer is asked to name the technology responsible」。</li>
+<li>「Even though more than 160 different companies have filed WARN notices with the NYS DOL」，「not a single notice has attributed layoffs to AI technology or automation」。</li>
+<li>「In the year since the change took effect, no business has reported AI as a reason for layoffs.」</li>
+</ul>
+<p>所以这不是一个「表格记不下」的故事，而是<strong>一个已经设好的填报栏，一年里一次都没被勾过</strong>。这两件事的含义完全不同：前者说明没有数据，后者是一个需要解释的数据。</p>
+<blockquote>
+<p>这一步最该记下来的不是结论，而是方法上的错：<strong>判断「某种表格记不下某件事」，必须去看表格本身。从「没人填」反推「不能填」，方向是反的。</strong></p>
+</blockquote>
+<p class="src">来源：<a href="https://www.hunton.com/employment-labor-law-insights/one-year-later-no-employer-has-reported-ai-as-a-reason-for-layoffs-under-new-york-warn-requirements" target="_blank" rel="noopener">One Year Later（5-18）</a></p></li>
+<li class="fix"><p><span class="mv">核对</span><span class="st">零为什么是零，现在没有定论。</span>零的候选解释至少有四个，本轮一个都没有排除：</p>
+<p class="twhint">左右滑动看完整表格</p><div class="tw" tabindex="0" role="region" aria-label="表格 1，可横向滚动"><table>
+<thead>
+<tr>
+<th>候选解释</th>
+<th>能被什么观测分开</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>真的没有达到 WARN 门槛的 AI 裁员</td>
+<td>看被归因于 AI 的那些裁员够不够门槛（纽约是 25 人且占 33%，或 250 人）</td>
+</tr>
+<tr>
+<td>够门槛，但雇主选了更安全的大类（重组、关闭）</td>
+<td>看同一批公司在证券披露和采访里怎么说同一次裁员</td>
+</tr>
+<tr>
+<td>法律风险让人不敢勾（勾了等于承认替代）</td>
+<td>看加州 2027 年起的强制表述填出来是什么比例</td>
+</tr>
+<tr>
+<td>勾选项在系统里不显眼、填表的人不知道</td>
+<td>看州里自己有没有给过填报指引</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>在能把这四个分开之前，「0 / 160+」只能当成一个待解释的事实，不能当成任何一方的证据。</strong> 这一层定为待检验。</p>
+<p>另外三道边界要一起写：单位是<strong>公司数</strong>不是通知数；范围是<strong>纽约一个州</strong>；这个零是<strong>2026 年 5 月的单方快照</strong>，不能写成「截至今天一次都没有」。</p></li>
+<li class=""><p><span class="mv">对比</span><span class="st">142,393 和 0 不能相减。</span>这两个数量的根本不是一回事，这部分初稿是对的，保留：</p>
+<p class="twhint">左右滑动看完整表格</p><div class="tw" tabindex="0" role="region" aria-label="表格 1，可横向滚动"><table>
+<thead>
+<tr>
+<th></th>
+<th>法定裁员备案（WARN）</th>
+<th>Challenger 的「归因于 AI」</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>谁产生</td>
+<td>达到规模门槛的雇主，依法提交</td>
+<td>雇主对外宣布时的措辞，被第三方统计</td>
+</tr>
+<tr>
+<td>触发条件</td>
+<td>一次性裁减达到人数和比例门槛</td>
+<td>只要宣布时提到 AI</td>
+</tr>
+<tr>
+<td>计数单位</td>
+<td>公司数 / 受影响岗位数</td>
+<td><strong>岗位数</strong></td>
+</tr>
+<tr>
+<td>覆盖范围</td>
+<td>单州清单</td>
+<td>全国的公开宣布</td>
+</tr>
+<tr>
+<td>时间</td>
+<td>2025-03 起累计</td>
+<td>2026 年至今</td>
+</tr>
+</tbody>
+</table></div>
+<p>Challenger 2026-12-03 报告的原话是「AI has been cited for 142,393 job cuts so far in 2026」，以及「Since 2023 … it has been cited in 214,218 job cuts」。<strong>单位是岗位数，不是「起数」</strong>——我初稿写成「起」是错的。同一份报告的 Table 4 里还另有 "Technological Update (possibly AI)" 12 个和 "(automation)" 1,353 个，是另外的类目。</p></li>
+<li class=""><p><span class="mv">撤回</span><span class="st">「只有公司自述、没有独立测量」这句不成立。</span>初稿说「目前不存在一个不依赖公司自述的测量」。这句话在写的时候就已经不对了。</p>
+<p>斯坦福与 ADP 的《Canaries in the Coal Mine?》（2026 年 8 月版）用的是工资单记录，不是公司自述（逐字）：</p>
+<ul>
+<li>「We measure hiring and separation rates for each (age group, exposure quintile) cell」</li>
+<li>「The data used in this study are proprietary payroll records provided by ADP under a data-use agreement」</li>
+</ul>
+<p>它自己也把限制写得很清楚：</p>
+<ul>
+<li>「We interpret these facts as early, descriptive indicators—canaries in the coal mine—rather than causal estimates」</li>
+<li>「We caution that this work does not estimate a causal impact of AI」</li>
+</ul>
+<p>所以要拆成两层：<strong>「年轻人、高暴露职能的招聘率出现了可被外部测量的变化」= 信号</strong>（有一手微观数据、方法公开）；<strong>「这个变化由 AI 造成」= 线索</strong>（原作者自己说不是因果估计）。它也不是全国总量，是分组率。</p>
+<p>同一天（6-22），圣路易斯联储给的是另一套解释：「the business cycle remains the primary force shaping labor market outcomes」。注意这篇<strong>通篇没有提 AI</strong>——它不是对 AI 解释的反驳，是一个在同一批现象上互相竞争的解释。</p></li>
+<li class="fix"><p><span class="mv">修正</span><span class="st">共识这条腿不成立。</span>初稿说「真正能指名的错误在那些追踪表里」，并举了一份追踪表把四种单位混在一列。<strong>我回去看了那一页，这个指认站不住。</strong></p>
+<p>那张表的列头是 Company / Date / Job Losses，而每一行都自己标明了单位：微软那行写的是「23,000 layoffs + 60,000 voluntary exit offers」，多邻国那行写的是「10% of contracts, no employee cuts」，甲骨文「21,000+」，戴尔「11,000」。<strong>页面上没有任何合计行</strong>，也没有把这些数加出 142,393。它另有一节 "Are AI Layoffs Slowing Down?" 还专门解释了 Challenger 的计入条件：「Challenger only counts voluntary programs when employees accept or when a stated reduction target exists.」</p>
+<p>也就是说，我以为的那个「能指名的口径错误」，其实是<strong>这一页已经自己标注清楚了的差异</strong>。按 consensus-gap 的规矩，一篇自己写明限定条件的材料，不能被拿来当作「有人因此误判」的例子。我也拿不出任何样本说明这页被谁误读了。</p>
+<blockquote>
+<p><strong>共识这条腿判为不成立。</strong> 两个数的差异是真的、已确认的，但没有证据表明有人因此做错了判断。</p>
+</blockquote>
+<p class="src">来源：<a href="https://founderreports.com/ai-layoffs-tracker/" target="_blank" rel="noopener">AI Job Loss Tracker</a><sup class="led"><a href="#s-41abf5a4" title="看这条来源在台账里的原文引句">台账</a></sup></p></li>
+<li class="up"><p><span class="mv">升级</span><span class="st">制度已经改了，填报结果还没出来。</span>加州 SB 951 于 <strong>2026-09-30 签署（2026 年第 860 章）</strong>，2027-01-01 起生效。它不是加一个勾选项，而是规定了强制内容（劳动法 §1401(d)(1)，逐字）：</p>
+<ul>
+<li>(A)「The number, classification or occupation, and work location of layoffs」中「substantially due to the replacement or automation by AI or other automated technology」的部分；</li>
+<li>(B)「The job functions performed by those replaced workers」里哪些「will be automated by AI or other automated technology」；</li>
+<li>(C)「The specific category or type of AI system or other automating technology」；</li>
+<li>(D) 通知顶部必须写上「This notice is for a technology displacement」。</li>
+</ul>
+<p>还有两件事比上面更关键：§1401(d)(2) 要求「The department shall also post a quarterly statewide summary of technology displacements」；§1402.7(b) 要求 EDD 在 <strong>2028-01-01 前</strong>向立法机关提交关于「artificial intelligence's effects on business hiring practices」的报告。§1402.7(e) 写明这一节到 <strong>2029-01-01</strong> 废止。</p>
+<p><strong>这就把本题从「没有记录」变成「记录正在建」</strong>：2027 年起会有一个由政府按季度公布、口径固定、不依赖媒体的序列。纽约的零值是不是填报行为造成的，到那时能被同一类观测检验。</p>
+<div class="fig"><div class="gate"><div class=""><b>公司公开归因于 AI</b>采访、财报电话会、10-K 风险因素里都有原句。</div><div class=""><b>法定备案设有 AI 填报栏</b>纽约 2025-03 起有勾选项并要求写明技术；加州 2027-01 起强制表述。</div><div class=""><b>不依赖公司自述的测量</b>斯坦福 × ADP 工资单记录，方法公开，但作者自己说不是因果估计。</div><div class="open"><b>零填报的原因讲清楚</b>四个候选解释一个都没排除。</div><div class="open"><b>政府按季度公布的填报序列</b>加州 §1401(d)(2) 的季度汇总，2027 年起才会有。</div></div><p class="cap">前三道都已经过了，没过的两道都是「解释」和「序列」，不是「有没有证据」。</p></div></li>
+<li class="up"><p><span class="mv">定信号日</span><span class="st">未定。</span>信号日要的是第二个独立方用自己的方法测出同一变化。候选三家各差一点：Challenger 统计的是雇主自己的措辞；斯坦福 × ADP 测的是招聘率变化但明说不做因果；WARN 的零值还没有解释。所以写<strong>未定</strong>，不勉强指一天。</p></li>
+</ol></div><div><h2 id="principle">原理</h2><h3>WARN 和它新加的那一栏</h3>
+<p>美国的《劳工调整与再培训通知法》要求达到规模门槛的雇主，在大规模裁员或关厂前提前通知州劳工部门和受影响的员工，州里把这些通知做成公开清单。它本来的作用是留出准备时间，所以核心字段是地点、人数、生效日、是否永久。</p>
+<p><strong>但原因栏不是不能加。</strong> 纽约 2025 年 3 月加了，加州 2027 年起不但要加、还规定了通知顶部的固定措辞和州里的季度汇总义务。这说明「法定备案记不下裁员原因」是一个关于旧表格的描述，不是一条结构性的限制。</p>
+<div class="fig"><div class="lane"><span class="tag">同一件事，三套记录，三个口径</span><span class="box ">公司对外宣布</span><span class="linkstep"><span class="arr">→</span><span class="box t">媒体和 Challenger 统计措辞</span></span><span class="linkstep"><span class="arr">→</span><span class="box ">142,393 个岗位（归因于 AI）</span></span></div><div class="lane"><span class="tag">公司依法备案 &gt; [t]州劳工部门 WARN 清单（已有 AI 栏） &gt; 0 家填报，原因未定</span><span class="box ">工资单微观数据</span><span class="linkstep"><span class="arr">→</span><span class="box ">[ok]斯坦福 × ADP 分组招聘率</span></span><span class="linkstep"><span class="arr">→</span><span class="box ">有变化，不做因果</span></span></div><p class="cap">三条线记的是同一批公司的不同侧面，单位分别是岗位数、公司数和分组率。把它们放在一起比大小会得出假的结论。</p></div>
+<h3>为什么「不招人」仍然难查</h3>
+<p>裁员是一个事件，有日期、有人数、有通知义务。不招人是一个没有发生的事件。公司高管给的那几个数都是反事实：某企业软件公司 CEO 说今年「本来会多招 9,500 人」（有二手报道拆成约 6,000 个计划岗位加 3,500 个来自收购的人，我没核到一手）；某废物管理公司说自动化让他们没有去招「1,200 多个难招的岗位」，讲的是回收设施的自动化。这两个没有任何文件能核。</p></div></div></section><section class="band sec" id="check"><div class="wrap"><h2>数字核对表</h2><p class="twhint">左右滑动看完整表格</p><div class="tw" tabindex="0" role="region" aria-label="表格 1，可横向滚动"><table>
+<thead>
+<tr>
+<th>数字</th>
+<th>数值类型</th>
+<th>谁说的</th>
+<th>原文怎么写</th>
+<th>快照日</th>
+<th>条件</th>
+<th>我们怎么用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0 / 160+</td>
+<td>计数（公司数）</td>
+<td>律所一周年回顾</td>
+<td>「not a single notice has attributed layoffs to AI technology or automation」</td>
+<td>2026-05-18</td>
+<td>纽约一个州；单位是公司数；表格自 2025-03 起<strong>已有</strong>该栏</td>
+<td>采用，定为待检验，原因四个候选都未排除</td>
+</tr>
+<tr>
+<td>142,393</td>
+<td>计数（<strong>岗位数</strong>）</td>
+<td>Challenger, Gray &amp; Christmas</td>
+<td>「AI has been cited for 142,393 job cuts so far in 2026」</td>
+<td>2026-12-03</td>
+<td>2026 年初至 11 月；口径是宣布时的措辞</td>
+<td>采用，并写明和 WARN 不可比。初稿写成「起」是错的</td>
+</tr>
+<tr>
+<td>214,218</td>
+<td>计数（累计岗位数）</td>
+<td>同上</td>
+<td>「Since 2023 … it has been cited in 214,218 job cuts」</td>
+<td>2026-12-03</td>
+<td>同上</td>
+<td>采用，只作背景</td>
+</tr>
+<tr>
+<td>12 / 1,353</td>
+<td>计数（岗位数）</td>
+<td>同上 Table 4</td>
+<td>"Technological Update (possibly AI)" / "(automation)"</td>
+<td>2026-12-03</td>
+<td>和 142,393 是<strong>另外的类目</strong>，不能相加</td>
+<td>采用，说明类目不止一个</td>
+</tr>
+<tr>
+<td>1,166,000 → 1,921,000</td>
+<td>存量（失业 27 周及以上，季调）</td>
+<td>BLS</td>
+<td>官方序列</td>
+<td>2026-12-10 发布</td>
+<td>2023-11 与 2026-11 两点</td>
+<td>采用，<strong>+64.8%</strong>。初稿「三年几乎翻倍」错，「接近 200 万」对</td>
+</tr>
+<tr>
+<td>9,500 人</td>
+<td>反事实</td>
+<td>某企业软件公司 CEO</td>
+<td>「本来会多招的人数」</td>
+<td>—</td>
+<td>二手报道拆成约 6,000 计划岗位 + 3,500 来自收购，一手未核</td>
+<td>采用，标明是反事实且为二手</td>
+</tr>
+<tr>
+<td>1,200 多个岗位</td>
+<td>反事实</td>
+<td>某废物管理公司</td>
+<td>自动化让他们没有去招这些难招岗位，指回收设施</td>
+<td>—</td>
+<td>同上</td>
+<td>采用，标明是反事实</td>
+</tr>
+<tr>
+<td>21,000+</td>
+<td>计数（12 个月减员）</td>
+<td>甲骨文 10-K + 媒体</td>
+<td>采用 AI「已经并可能继续导致我们裁减员工」</td>
+<td>送件 2026-06-22，报告期截至 2026-05-31</td>
+<td>证券披露，不是 WARN</td>
+<td>采用。初稿写的 06-30 是<strong>我编的日期</strong>，已删</td>
+</tr>
+<tr>
+<td>追踪表「混在一列」</td>
+<td>—</td>
+<td>我初稿的指认</td>
+<td>—</td>
+<td>—</td>
+<td>回看后发现每行都标了单位、页面无合计</td>
+<td><strong>撤回</strong>，共识腿随之判为不成立</td>
+</tr>
+</tbody>
+</table></div><h2>独立来源</h2><p class="twhint">左右滑动看完整表格</p><div class="tw" tabindex="0" role="region" aria-label="表格 1，可横向滚动"><table>
+<thead>
+<tr>
+<th>来源</th>
+<th>方法</th>
+<th>利益关系</th>
+<th>日期</th>
+<th>证明了什么</th>
+<th>分量</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>律所一周年回顾（本轮开过原文）</td>
+<td>查纽约 WARN 系统</td>
+<td>律所给客户的合规提示</td>
+<td>2026-05-18</td>
+<td>表格有 AI 栏，且一年零填报</td>
+<td>中（单州、单方统计，我没有直接查州数据库）</td>
+</tr>
+<tr>
+<td>加州 SB 951 法条（本轮开过原文）</td>
+<td>一手立法文本</td>
+<td>—</td>
+<td>2026-09-30 签署</td>
+<td>制度要求和季度公布义务</td>
+<td>高</td>
+</tr>
+<tr>
+<td>斯坦福 × ADP《Canaries》</td>
+<td>专有工资单记录，分组率</td>
+<td>学术 + 薪资服务商数据</td>
+<td>2026 年 8 月版</td>
+<td>不依赖公司自述的招聘率变化</td>
+<td>高（对「有变化」而言）／低（对「是 AI 造成的」而言，作者自己否认因果）</td>
+</tr>
+<tr>
+<td>圣路易斯联储博客（本轮开过原文）</td>
+<td>公开劳动力数据</td>
+<td>联储研究人员个人观点</td>
+<td>2026-06-22</td>
+<td>一个竞争性解释（周期）</td>
+<td>中（通篇未提 AI，不是对 AI 的反驳）</td>
+</tr>
+<tr>
+<td>Challenger, Gray &amp; Christmas</td>
+<td>统计雇主宣布时的措辞</td>
+<td>再就业服务公司</td>
+<td>2026-12-03</td>
+<td>「归因于 AI」的量级</td>
+<td>中（方法明确，但依赖公司自己怎么说）</td>
+</tr>
+<tr>
+<td>甲骨文 10-K</td>
+<td>一手证券披露</td>
+<td>当事方</td>
+<td>送件 2026-06-22</td>
+<td>一家公司在法定披露里写明 AI 导致裁员</td>
+<td>高（只对这一家）</td>
+</tr>
+<tr>
+<td>12 月的「无声招聘冻结」综述</td>
+<td>二手转述</td>
+<td>内容站</td>
+<td>2026-12-16</td>
+<td>这个说法在流传</td>
+<td>低（<strong>该页自己说没有看到原报道</strong>）</td>
+</tr>
+</tbody>
+</table></div>
+<p>缺口：直接查纽约和其他州的 WARN 数据库；州里给填表人的指引（能分开「不敢填」和「不知道能填」）；9,500 和 1,200 的一手出处。</p></div></section><section class="band sec" id="read"><div class="wrap cols2"><div><h2>为什么大家可能没注意到</h2><ul>
+<li>「零填报」容易被两边各取所需：一边读成「AI 裁员是炒作」，一边读成「公司在瞒」，而它其实是个还没有解释的数。</li>
+<li>新加的那一栏是个系统改动，没有新闻价值，所以很多转述（包括我初稿）默认表格还是老样子。</li>
+<li>加州那条法律的重点被读成「要披露 AI 裁员」，季度汇总公布的义务几乎没人提，而那才是以后能拿来核的东西。</li>
+</ul><h2>可学的规律</h2><ul>
+<li><strong>判断「某种记录记不下某件事」，必须去看那份记录本身。</strong> 从「没人填」反推「不能填」，是这份报告最大的错，而且它会把一个需要解释的数据变成一句不需要解释的结论。</li>
+<li><strong>「某某不存在」这类断言，先去搜它是不是已经存在了。</strong> 「没有不依赖公司自述的测量」——有，而且在我动笔之前就有。</li>
+<li><strong>自己标明了限定条件的材料，不能当作「有人误判」的例子。</strong> 这一条本来已经在 skills 里，这次又犯了一遍，原因是我只看了那一页的标题数字和那张表，没有往下读它自己的方法说明。</li>
+<li><strong>制度改动要把签署日、生效日、第一次公布日分三行写。</strong> 签了不等于生效，生效不等于有数据可看。</li>
+</ul><h2>对 Skills 的启示</h2><ul>
+<li>write-report：一个「结构上记不下」的论断，必须附上表格字段的出处；没看过表格就写「不记录」，按未独立核实处理。</li>
+<li>trace-back：引一个「从未发生过」的统计，要同时记下统计方、单位、地理范围和快照日，四样缺一不可。</li>
+<li>scout：看到一条新立的披露义务，重点不在义务本身，而在它有没有配套的公开序列（谁、多久公布一次）。</li>
+</ul></div><div><h2>影响</h2><p><strong>事实层。</strong> 关于「AI 到底消灭了多少岗位」，公开流传的大数字底座仍然是公司自己宣布时的措辞；但「完全没有独立测量」这句不成立，工资单微观数据这条线已经有了，只是它不做因果。</p>
+<p><strong>往前推（我的判断）。</strong> 真正能把这题往前推一步的不是又一份追踪表，而是 2027 年加州那个季度汇总序列：它第一次让「有多少裁员被雇主自己按法定格式归因于 AI」变成一个可比、可复查的数。</p>
+<p><strong>投资层（不定级）。</strong> 推不出方向。</p><h2>可能看错的地方</h2><ul>
+<li>「0 / 160+」是一家律所的单方统计、单州、公司数口径、2026 年 5 月快照，我没有直接查州数据库复核。</li>
+<li>斯坦福那份是 2026 年 8 月版，更新后的结论可能不同。</li>
+<li>Challenger 的口径依赖公司怎么说，公司既有动机把裁员说成 AI（显得前瞻），也有动机不说（避免诉讼）。</li>
+<li>9,500、1,200、以及「取消 6,000 个已开放岗位」都只核到二手。</li>
+<li>圣路易斯联储那篇是研究人员个人观点，页面自带免责声明。</li>
+<li>另一组关于资深岗位招聘回升的材料（7 月）本轮没有打开，未独立核实。</li>
+</ul><h2>接下来看什么</h2><p>分成两条，不要混：</p>
+<ul>
+<li><strong>已有数据的持续追踪</strong>：斯坦福 × ADP 后续版本在同一组（年龄 × 暴露分位）上是否延续，以及是否出现第二家用非自述数据做出同方向结果的机构。<strong>复查日 2027-06-30。</strong> 到期没有：年轻人招聘那一层维持信号，AI 因果那一层维持线索，并写明「一年里仍然只有一家在用非自述数据测」。</li>
+<li><strong>新制度的填报结果</strong>：加州 2027-01-01 起生效后，§1401(d)(2) 的季度汇总第一次公布时，看有多少通知带了「This notice is for a technology displacement」。<strong>复查日 2027-07-31</strong>（第二季度汇总应已出）。到期没有公布：写明「法定序列未按期出现」，并把零填报那一层继续留在待检验。</li>
+<li><strong>证伪条件</strong>：加州季度汇总公布后，带技术替代表述的通知占比极低，且公司在证券披露里仍大量归因于 AI——那说明零值主要来自填报行为而不是事实。</li>
+<li><strong>要盯的材料</strong>：加州 EDD 的季度汇总页；纽约州 WARN 清单原始数据；EDD 2028-01-01 前那份给立法机关的报告；各公司 10-K Item 1A 里关于 AI 与员工数的措辞。</li>
+</ul></div></div></section><section class="band sec" id="ledger"><div class="wrap"><h2>来源台账</h2><p class="small">正文里每个原文链接后面的「台账」二字，跳到下表对应那一行，那里有逐字引句、打开日期和这条来源用来证明什么。</p><h3>用到的链接（ai-job-cuts-not-in-filings）</h3>
+<p>本轮（终审轮）没有重开这些页面，所以这里只列<strong>写这份报告那一轮确实打开过</strong>的链接，以及它在报告里被用来证明什么。每个数字的原文关键一句在报告的「数字核对表」里逐条写着，这里不重复抄。</p>
+<h3>写报告那一轮打开过</h3>
+<ul>
+<li id="s-4bdc5e0b">2026-05-18 · <a href="https://provenbrief.com/story/the-ai-layoff-ledger-what-companies-tell-the-press-vs-what-their-warn-filings-sh" target="_blank" rel="noopener">https://provenbrief.com/story/the-ai-layoff-ledger-what-companies-tell-the-press-vs-what-their-warn-filings-sh</a> · 律所备忘：纽约 160 多家 WARN 备案者里没有一家提到 AI 或自动化</li>
+<li id="s-41abf5a4">2026-12-04 · <a href="https://founderreports.com/ai-layoffs-tracker/" target="_blank" rel="noopener">https://founderreports.com/ai-layoffs-tracker/</a> · 追踪表更新：截至 11 月，Challenger 统计 142,393 起提到 AI 的宣布裁员</li>
+<li id="s-a431175f">2026-12-15 · <a href="https://explainx.ai/blog/ai-silent-hiring-freeze-wsj-unfilled-roles-servicenow-waste-management-meta-december-2026" target="_blank" rel="noopener">https://explainx.ai/blog/ai-silent-hiring-freeze-wsj-unfilled-roles-servicenow-waste-management-meta-december-2026</a> · 报道转向「无声招聘冻结」：取消的岗位比裁掉的人更能说明问题（本轮只读到二手摘要）</li>
+</ul>
+<h3>未重开</h3>
+<ul>
+<li>上面全部链接：终审轮未逐条重开；报告里标为「不采用」「未核到一手」的条目，原件至今未开。</li>
+</ul>
+<h3>打不开</h3>
+<ul>
+<li>见报告「没用到的」一节（付费墙、登录墙或容器网络策略拒绝的条目写在那里）。</li>
+</ul></div></section><footer class="band foot" id="notes"><div class="wrap cols2"><div><h3>用到的信息源</h3><ul>
+<li>合规：律所的一周年回顾；加州 SB 951 法条原文。</li>
+<li>研究：斯坦福数字经济实验室 × ADP；圣路易斯联储博客。</li>
+<li>统计：Challenger, Gray &amp; Christmas。</li>
+<li>一手披露：甲骨文 10-K。</li>
+</ul><h3>没用到的</h3><ul>
+<li>各州 WARN 数据库原始数据（本轮没有去查）。</li>
+<li>12 月那篇讲招聘冻结的原报道（付费墙，综述方自己也没看到）。</li>
+</ul></div><div><h3>看过但没采用</h3><ul>
+<li>各类「AI 裁员榜单」的标题数字：单位和范围各不相同，正文已说明。初稿把其中一份当作口径错误的例子，已撤回。</li>
+</ul><h3>修订记录</h3><ul>
+<li>12-19 · Claude · 第 17 题，首版。</li>
+<li>12-19 · Codex 复核 12 条，结论「退回重做」；我逐条回原件核后重写。撤下的有：核心解释「表格不问原因」（和原文相反）、「没有不依赖公司自述的测量」（斯坦福 × ADP 已有）、共识腿的那个例子（追踪表每行都标了单位、页面无合计）、时间线上 06-30 这个我编的日期、「三年几乎翻倍」（实为 +64.8%）、把 142,393 写成「起」。新增：加州 SB 951 的季度汇总义务、圣路易斯联储这个竞争性解释、零填报的四个候选解释。未独立核实：7 月那组关于资深岗位招聘回升的材料；9,500 与 1,200 的一手出处；甲骨文 10-K 原件（送件日由公开文件名确认为 2026-06-22，风险因素原句为转述）。</li>
+</ul></div></div></footer>
+</main>
+</body></html>

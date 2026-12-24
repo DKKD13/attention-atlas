@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>agent 写算子已经在两个厂商的公开基准上成立，「换芯片的软件成本在降」还没有人测过</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Noto+Serif+SC:wght@400;600;700&display=swap">
+<meta name="claude:search" content="中文信号判断路线报告集：每份报告讲一个正在发生的 AI 或半导体变化，按判断顺序写先看到什么、核对了什么、为什么升级或降级，附原理示意图、数字核对表、独立来源表和原文链接。版式像周刊社论页，白底黑字配红色强调。">
+<meta name="description" content="带搜索和集中式检验器的 agent，已经在英伟达的 SOL-ExecBench 和 AMD 的 AgentKernelArena 两个公开基准上，把算子跑过基准自己设定的优化基线——这一条可以算确认。但「换一块芯片要重写多少软件、这个成本在不在降」是另一个命题：没有任何一份材料给出人工工时、迁移成功率或端到端性能的对照，所以它仍然只是线索。共识那条腿不成立。">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#10191e);--ink:light-dark(#121212,#e9eef0);--mute:light-dark(#4d5559,#a9b6bc);
+--red:light-dark(#e3120b,#ff5a4e);--slate:light-dark(#2e6f8e,#7fb6d0);--panel:light-dark(#e3ecf0,#18262d);
+--rule:light-dark(#d2d9dc,#2b3b43);--hi:light-dark(#fde3e1,#3a1d1c);
+--on-red:light-dark(#ffffff,#10191e);--down-ink:light-dark(#a10c07,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.75 Inter,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Source Serif 4","Noto Serif SC","Songti SC",serif;line-height:1.2;margin:0}
+h1{font-size:clamp(30px,4.6vw,46px)}
+h2{font-size:clamp(24px,3.2vw,34px);margin-bottom:12px}
+h3{font-size:20px;margin:30px 0 10px}
+a{color:var(--slate);text-underline-offset:2px;overflow-wrap:anywhere}
+p,li,td,th,code,.lede,.key div{overflow-wrap:anywhere}
+p{margin:0 0 14px}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding-block:clamp(26px,4vw,56px);padding-inline:max(5vw,16px)}
+.top{border-bottom:1px solid var(--rule)}
+.tab{display:inline-flex;align-items:center;min-height:44px;background:var(--red);color:var(--on-red);font-weight:600;font-size:14px;padding:3px 12px;margin-bottom:18px;text-decoration:none}
+.lede{font-size:19px;max-width:780px;margin-top:16px}
+.small{font-size:14px;color:var(--mute)}
+.tiers{display:flex;flex-wrap:wrap;align-items:flex-start;gap:6px;margin:12px 0 4px}
+.tier{display:inline-block;max-width:100%;font-size:14px;font-weight:600;line-height:1.4;padding:3px 8px;border:1.5px solid var(--red);color:var(--red);text-wrap:pretty}
+.tier.l1{border-color:var(--mute);color:var(--mute)}
+.tier.l0{border:1.5px dashed var(--mute);color:var(--mute);font-weight:400}
+.tier.l3{background:var(--slate);border-color:var(--slate);color:var(--on-red)}
+.meta{font-size:14px;color:var(--mute);margin-top:8px}
+.tierkey{margin:6px 0 0;font-size:13px;color:var(--mute)}
+.foot .cols2>div>h3:first-child{margin-top:0}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+.ver{display:inline-flex;border:1.5px solid var(--ink);margin:0 0 18px 10px;vertical-align:top;font-size:14px}
+.ver a{display:inline-flex;align-items:center;min-height:44px;padding:3px 12px;color:var(--ink);text-decoration:none}
+.ver a[aria-current=page]{background:var(--ink);color:var(--bg);font-weight:600}
+.ver a:focus-visible{outline:3px solid var(--slate);outline-offset:2px}
+.vernote{font-size:13px;color:var(--mute);margin:-8px 0 12px}
+nav.scroll{display:flex;gap:18px;white-space:nowrap;overflow-x:auto;padding:4px max(5vw,16px);border-bottom:1px solid var(--rule);font-size:15px;background:var(--bg)}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
+nav a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;color:var(--ink);text-decoration:none;border-bottom:2px solid transparent;flex:none}
+nav a:is(:hover,:focus-visible){border-color:var(--red)}
+.track{position:relative;height:104px;margin-top:22px}
+.track .base{position:absolute;left:0;right:0;top:48px;height:2px;background:var(--rule)}
+.track .span{position:absolute;top:47px;height:4px;background:var(--slate)}
+.dot{position:absolute;top:42px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--bg);border:3px solid var(--slate)}
+.dot.sig{background:var(--red);border-color:var(--red)}
+.dot.ok{background:var(--slate)}
+.dot.us{border-color:var(--mute);border-style:dashed}
+.lab{position:absolute;font-size:13px;line-height:1.25;white-space:nowrap;color:var(--mute);max-width:min(320px,100%);overflow:hidden;text-overflow:ellipsis}
+.lab.r{transform:translateX(-100%)}
+.lab.clamped{transform:none}
+.lab.sig{color:var(--red);font-weight:600}
+.axis{display:flex;justify-content:space-between;font-size:12.5px;color:var(--mute)}
+.evs{display:block;font-size:13.5px;color:var(--mute);line-height:1.6;margin:6px 0 0;padding-left:18px}
+.evs.show{display:block}
+@media(max-width:700px){.lab{display:none}.track{height:44px}.track .base,.track .span{top:20px}.dot{top:14px}.track.dense{display:none}}
+.key{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-top:22px;border-top:2px solid var(--ink)}
+.key div{padding:14px 16px 14px 0;border-bottom:1px solid var(--rule)}
+.key strong{display:block;font-size:28px;font-family:"Source Serif 4","Noto Serif SC",serif;line-height:1.15}
+.key div:first-child strong{color:var(--ink)}
+.sec{border-top:6px solid var(--ink)}
+.cols{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+.cols2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+@media(max-width:860px){.cols,.cols2{grid-template-columns:1fr}}
+.panel{background:var(--panel);padding:18px 20px}
+ol.route{list-style:none;padding:0;margin:0;border-left:2px solid var(--rule)}
+ol.route>li{position:relative;padding:0 0 24px 22px}
+ol.route>li::before{content:"";position:absolute;left:-7px;top:9px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--mute)}
+ol.route>li.up::before{background:var(--red);border-color:var(--red)}
+ol.route>li.down::before{background:var(--bg);border-color:var(--red)}
+ol.route>li.fix::before{background:var(--mute);border-color:var(--mute)}
+ol.route>li.end::before{background:var(--ink);border-color:var(--ink)}
+.mv{display:inline-block;font-size:13px;font-weight:600;padding:0 8px;margin-right:8px;border-radius:2px;background:var(--panel);color:var(--ink);vertical-align:2px}
+li.up .mv{background:var(--red);color:var(--on-red)}
+li.down .mv{background:var(--hi);color:var(--down-ink)}
+li.end .mv{background:var(--ink);color:var(--bg)}
+.st{font-weight:600}
+.src{font-size:14px;color:var(--mute)}
+sup.led{font-size:11px;line-height:1;margin-left:2px;white-space:nowrap}
+sup.led a{color:var(--mute);text-decoration:none;border-bottom:1px dotted var(--mute)}
+sup.led a:hover,sup.led a:focus{color:var(--ink);border-bottom-color:var(--ink)}
+tr:target,li:target{outline:2px solid var(--red);outline-offset:-2px}
+blockquote{margin:8px 0 14px;padding:6px 14px;border-left:3px solid var(--slate);font-size:15.5px;background:var(--panel)}
+blockquote p{margin:4px 0}
+ul,ol{padding-left:20px;margin:0 0 14px}li{margin-bottom:6px}
+.tw{overflow-x:auto;margin:0 0 18px}
+.tw:focus-visible{outline:2px solid var(--slate);outline-offset:2px}
+.twhint{font-size:13px;color:var(--mute);margin:0 0 4px}
+@media(min-width:760px){.twhint{display:none}}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:14px;line-height:1.55;font-variant-numeric:tabular-nums}
+th,td{text-align:left;vertical-align:top;padding:8px 10px 8px 0;border-bottom:1px solid var(--rule)}
+th{border-bottom:2px solid var(--ink);font-weight:600;white-space:nowrap}
+.fig{margin:6px 0 18px;background:var(--panel);padding:16px 18px}
+.fig .cap{font-size:14px;color:var(--mute);margin-top:10px}
+.lane{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:8px 0}
+.lane .tag{width:100%;font-size:14px;font-weight:600}
+.box{border:1.5px solid var(--ink);padding:3px 8px;font-size:13.5px;background:var(--bg)}
+.box.t{border-color:var(--slate);color:var(--slate)}
+.box.loop{border-color:var(--red);color:var(--red);font-weight:600}
+.arr{color:var(--mute);font-size:14px}
+.linkstep{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;max-width:100%}
+.linkstep .box{white-space:normal}
+.grid100{display:grid;grid-template-columns:repeat(20,1fr);gap:3px;max-width:420px}
+.grid100 i{display:block;aspect-ratio:1;background:var(--rule)}
+.grid100 i.on{background:var(--red)}
+.bars div{display:grid;grid-template-columns:6.5em minmax(0,1fr) 6em;gap:8px;align-items:center;font-size:14px;margin:6px 0}
+.bars span.b{display:block;height:16px;background:var(--slate);min-width:2px}
+.bars span.b.zero{display:none}
+.bars span.b.h{background:var(--red)}
+.gate{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:4px;font-size:13.5px}
+.gate div{padding:10px;background:var(--bg);border-top:3px solid var(--slate)}
+.gate div.open{border-top:3px dashed var(--red)}
+.gate b{display:block;font-size:14px;margin-bottom:4px}
+.foot{border-top:1px solid var(--rule)}
+.cards{display:grid;gap:0;border-top:2px solid var(--ink)}
+.card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,260px);gap:24px;padding:22px 0;border-bottom:1px solid var(--rule);color:var(--ink);text-decoration:none}
+.card:is(:hover,:focus-visible) h3{color:var(--slate)}
+.card:focus-visible{outline:2px solid var(--slate);outline-offset:4px}
+.card:active{background:var(--panel)}
+.card h3{margin:0 0 8px}
+@media(max-width:760px){.card{grid-template-columns:1fr;gap:6px}}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0 18px}
+@media(max-width:600px){.flow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));counter-reset:step}.flow .arr{display:none}.flow .box::before{counter-increment:step;content:counter(step) ". ";color:var(--mute)}}
+.skip{position:absolute;left:16px;top:-48px;background:var(--bg);padding:8px;z-index:10}
+.skip:focus{top:8px}
+.empty{padding:24px 0;border-block:1px solid var(--rule)}
+h1,h2,h3{text-wrap:balance}
+p,li{text-wrap:pretty}
+.key strong,.meta,.axis{font-variant-numeric:tabular-nums}
+</style></head><body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="band top"><div class="wrap">
+<a class="tab" href="../index.html">信息探索报告 · 截至 2026-12-19</a><span class="ver" role="group" aria-label="版本"><a href="agent-kernels-chip-switching.html" data-v="orig" aria-current="page">原文</a><a href="agent-kernels-chip-switching.neon.html" data-v="neon">Neon 润色</a></span><script>(function(){var K='se-ver';document.querySelectorAll('.ver a').forEach(function(a){a.addEventListener('click',function(){try{localStorage.setItem(K,a.dataset.v);var h=document.documentElement;sessionStorage.setItem('se-y',String(window.scrollY/Math.max(1,h.scrollHeight-h.clientHeight)))}catch(e){}})});try{var y=sessionStorage.getItem('se-y');if(y!==null){sessionStorage.removeItem('se-y');addEventListener('load',function(){var h=document.documentElement;scrollTo(0,parseFloat(y)*(h.scrollHeight-h.clientHeight))})}}catch(e){}})();</script>
+<h1>agent 写算子已经在两个厂商的公开基准上成立，「换芯片的软件成本在降」还没有人测过</h1>
+<div class="tiers"><span class="tier l3">研究层（搜索 + 集中检验器能写出跑过基线的算子）：确认</span><span class="tier l1">产业层（换芯片的软件移植成本）：线索</span><span class="tier l1">投资层（CUDA 算子生态护城河）：线索</span><span class="tier l0">共识差距这条腿：不成立</span></div>
+<p class="tierkey">灰色虚框＝非定级或另记类收尾（不成立／空白／未证实／不定级／另记），不是禁用，也不是没加载完。</p>
+<p class="lede">带搜索和集中式检验器的 agent，已经在英伟达的 SOL-ExecBench 和 AMD 的 AgentKernelArena 两个公开基准上，把算子跑过基准自己设定的优化基线——这一条可以算确认。但「换一块芯片要重写多少软件、这个成本在不在降」是另一个命题：没有任何一份材料给出人工工时、迁移成功率或端到端性能的对照，所以它仍然只是线索。共识那条腿不成立。</p>
+<p class="meta">信号日 2026-07-03 · 窗口 6 到 12 个月 · 作者 Claude · 复核 Codex (gpt-6.1-sol)</p>
+<div class="track dense"><div class="base"></div><div class="span" style="left:1.1%;width:98.2%"></div><div class="dot start" style="left:1.1%" title="2026-03-19"></div><div class="dot ev" style="left:10.4%" title="2026-04-14"></div><div class="dot ev" style="left:36.7%" title="2026-06-26"></div><div class="dot sig" style="left:39.2%" title="2026-07-03"></div><div class="dot ev" style="left:78.4%" title="2026-10-20"></div><div class="dot ev" style="left:86.3%" title="2026-11-11"></div><div class="dot ok" style="left:99.3%" title="2026-12-17"></div><span class="lab sig" style="left:39.2%;top:0px" title="07-03 AMD 发布 AgentKernelArena（MI300X，集中式评测器）">07-03 AMD 发布 AgentKernelArena（MI300X，集中式评测器）</span><span class="lab" style="left:1.1%;top:0px" title="03-19 NVIDIA 发布 SOL-ExecBench（235 题公开 + 10 题留作比赛）">03-19 NVIDIA 发布 SOL-ExecBench（235 题公开 + 10 题留作比赛）</span><span class="lab r" style="left:99.3%;top:64px" title="12-17 无问芯穹 EvoInf 开源，四个国产平台首日适配（厂商口径）">12-17 无问芯穹 EvoInf 开源，四个国产平台首日适配（厂商口径）</span><span class="lab" style="left:10.4%;top:64px" title="04-14 Cursor 多 agent：235 题里 149 题超过基线，几何平均 1.38 倍">04-14 Cursor 多 agent：235 题里 149 题超过基线，几何平均 1.38 倍</span><span class="lab" style="left:36.7%;top:19px" title="06-26 KernelBench-Verified：单轮生成严格重测后掉到 0.88 倍">06-26 KernelBench-Verified：单轮生成严格重测后掉到 0.88 倍</span><span class="lab r" style="left:78.4%;top:83px" title="10-20 DeepSeek 开源 DeepInfer（离线推理，含昇腾 950）">10-20 DeepSeek 开源 DeepInfer（离线推理，含昇腾 950）</span></div><div class="axis"><span>2026-03-16</span><span>2026-12-19</span></div><ul class="evs show"><li>03-19 NVIDIA 发布 SOL-ExecBench（235 题公开 + 10 题留作比赛）（起点） · <a href="https://arxiv.org/abs/2603.19173" target="_blank" rel="noopener">原文</a></li><li>04-14 Cursor 多 agent：235 题里 149 题超过基线，几何平均 1.38 倍 · <a href="https://cursor.com/blog/multi-agent-kernels" target="_blank" rel="noopener">原文</a></li><li>06-26 KernelBench-Verified：单轮生成严格重测后掉到 0.88 倍 · <a href="https://arxiv.org/abs/2607.16241" target="_blank" rel="noopener">原文</a></li><li><b>07-03 AMD 发布 AgentKernelArena（MI300X，集中式评测器）（信号日）</b> · <a href="https://rocm.blogs.amd.com/software-tools-optimization/agent-kernel-arena/README.html" target="_blank" rel="noopener">原文</a></li><li>10-20 DeepSeek 开源 DeepInfer（离线推理，含昇腾 950） · <a href="https://raw.githubusercontent.com/deepseek-ai/deepinfer/main/README.md" target="_blank" rel="noopener">原文</a></li><li>11-11 Amazon CompoundingKernel 结果截止日：三个榜第一 · <a href="https://arxiv.org/abs/2611.19230" target="_blank" rel="noopener">原文</a></li><li>12-17 无问芯穹 EvoInf 开源，四个国产平台首日适配（厂商口径）（确认） · <a href="https://www.qbitai.com/2026/12/517805.html" target="_blank" rel="noopener">原文</a></li></ul><p class="small">有 1 个时间点在图上放不下标签，完整清单见上方列表。</p><p class="small">红点是信号日（第二个独立方测出），实心蓝点是确认，虚线圈是我们自己的 agent 记下的日子。窄屏下看列表。</p>
+<div class="key"><div><strong>4.40 倍</strong>CompoundingKernel 在 SOL-ExecBench 209 道公开榜题上相对基准自设基线 T_b 的加速</div><div><strong>9.04 倍</strong>AMD 自家 agent GEAKv3 在 AgentKernelArena 的 HIP2HIP 任务上的平均加速（Claude Code 6.08 倍）</div><div><strong>14.5%</strong>SOL-ExecBench 作者拒掉的提交比例（589 次，精度降级 6.4% + 猴补丁 3.3% 为两大类）</div></div>
+</div></header><nav class="scroll" aria-label="章节"><a href="../index.html">← 全部报告</a><a href="#route">判断路线</a><a href="#principle">原理</a><a href="#check">核对</a><a href="#read">影响与规律</a><a href="#ledger">来源台账</a><a href="#notes">来源与修订</a></nav><main id="main" tabindex="-1">
+<section class="band sec" id="route"><div class="wrap cols"><div><h2>判断路线</h2><ol class="route">
+<li class=""><p><span class="mv">起点</span><span class="st">一条国内新闻里的「拿了第一」。</span><a href="https://www.qbitai.com/2026/12/517805.html" target="_blank" rel="noopener">12-17 量子位报道</a><sup class="led"><a href="#s-e81e719b" title="看这条来源在台账里的原文引句">台账</a></sup>，无问芯穹开源 EvoInf，首批放出 EvoKernel、EvoInfer、EvoEngine 三个部分，四个国产芯片平台首日适配，GLM-5.3-Flash 端到端加速 2.2 到 4.2 倍。文章里写 EvoKernel 在 SOL-ExecBench 的 235 道题里拿了 88 个单题第一、四个赛道登顶。</p>
+<p>我关心的不是「国产团队又开源了一个东西」，而是：如果算子真的可以由 agent 自动写出来，那「换一块非英伟达的芯片要重写多少软件」这件事的成本就变了。这是一个能看到代价、能查第三方的命题。</p>
+<p class="src">来源：<a href="https://www.qbitai.com/2026/12/517805.html" target="_blank" rel="noopener">量子位, 12-17</a><sup class="led"><a href="#s-e81e719b" title="看这条来源在台账里的原文引句">台账</a></sup></p></li>
+<li class="fix"><p><span class="mv">核对</span><span class="st">先把题拆成两个命题。</span>初稿把这两件事写成了一件，复核指出来之后拆开：</p>
+<ol>
+<li><strong>技术可行性</strong>：带搜索的 agent 加上集中式检验器，能不能写出跑过基准自设基线的算子。</li>
+<li><strong>移植经济性</strong>：换一块芯片所需要的人工工时、迁移成功率、端到端性能和后续维护成本，是不是因此下降了。</li>
+</ol>
+<p>第一条有公开基准可以查，第二条需要人工工时的对照组。这一题后面所有的分层，都是沿着这条缝切开的。</p></li>
+<li class="up"><p><span class="mv">升级</span><span class="st">技术可行性这条线上，两个厂商的公开基准都成立。</span><strong>英伟达一侧。</strong> <a href="https://arxiv.org/abs/2603.19173" target="_blank" rel="noopener">SOL-ExecBench（arXiv 2603.19173，03-19）</a>放出 235 道公开题（另留 10 道给比赛），打分是看一个实现把「基线到硬件光速上限」之间的差距补上了多少。关键在于基线不是 PyTorch eager：论文 4.5 节写的是 "a higher-performance implementation that serves as the runtime anchor T_b"，4.4 节写它目前 "held internal to the benchmark and may be released in a future version"。聚合方式是算术平均，论文 4.3 节原话 "We use the arithmetic mean because each per-problem SOL score is already bond to [0, 1]"。</p>
+<p><a href="https://arxiv.org/abs/2611.19230" target="_blank" rel="noopener">Amazon 的 CompoundingKernel（arXiv 2611.19230，结果截至 11-11，B200）</a><sup class="led"><a href="#s-b4efaad4" title="看这条来源在台账里的原文引句">台账</a></sup>：235 道题全部拿到站点核验通过的正确实现，并在 <strong>209 道公开榜题</strong>上比基准自设基线快 4.40 倍，L1、L2 和量化三个榜第 1。</p>
+<p><strong>AMD 一侧。</strong> <a href="https://rocm.blogs.amd.com/software-tools-optimization/agent-kernel-arena/README.html" target="_blank" rel="noopener">AgentKernelArena（07-03，MI300X，Apache 2.0）</a><sup class="led"><a href="#s-1ba9a3f3" title="看这条来源在台账里的原文引句">台账</a></sup>用的是对所有 agent 一视同仁的集中式评测器：先编译，再对每个测试形状跑正确性检查，最后才计时，正确性占 100 分。44 个任务的子集上，AMD 自家的 GEAKv3（Opus 4.6）HIP2HIP 平均 9.04 倍、Triton2Triton 2.75 倍、rocPRIM 1.20 倍；通用 agent 里 Claude Code（Opus 4.6）HIP2HIP 到 6.08 倍。正确率 95% 到 100%。</p>
+<blockquote>
+<p>两个基准由两家互为竞争对手的硬件厂商各自建、各自评，题目和评测器都公开，agent 包括第三方产品。到这一步，「搜索 + 集中检验器能写出跑过基线的算子」这条已经不是信号而是确认。</p>
+</blockquote>
+<p class="src">来源：<a href="https://arxiv.org/abs/2611.19230" target="_blank" rel="noopener">arXiv 2611.19230</a><sup class="led"><a href="#s-b4efaad4" title="看这条来源在台账里的原文引句">台账</a></sup>；<a href="https://www.alphaxiv.org/abs/2603.19173.md" target="_blank" rel="noopener">SOL-ExecBench 概览页（引 4.3/4.4/4.5 节）</a><sup class="led"><a href="#s-01ee4ce3" title="看这条来源在台账里的原文引句">台账</a></sup>；<a href="https://rocm.blogs.amd.com/software-tools-optimization/agent-kernel-arena/README.html" target="_blank" rel="noopener">AMD AgentKernelArena, 07-03</a><sup class="led"><a href="#s-1ba9a3f3" title="看这条来源在台账里的原文引句">台账</a></sup></p></li>
+<li class="fix"><p><span class="mv">修正</span><span class="st">「半年前明确做不到」是错的，变的是生成方式不是时间。</span>初稿写「06 月不行、11 月行，差别在检验器」。复核给了反例，我回原文核了：<a href="https://cursor.com/blog/multi-agent-kernels" target="_blank" rel="noopener">Cursor</a><sup class="led"><a href="#s-4f52d272" title="看这条来源在台账里的原文引句">台账</a></sup> 在 <strong>04-14</strong> 就公布过多 agent 系统在 SOL-ExecBench 上 "outperformed baselines on 149 out of 235 problems (63%)"、"a geometric mean ratio of 1.38x"，硬件是 27 张 B200，基线是 "PyTorch code that was optimized by a single agent"。</p>
+<p>所以 <a href="https://arxiv.org/abs/2607.16241" target="_blank" rel="noopener">KernelBench-Verified 06-26 那个 0.88 倍</a><sup class="led"><a href="#s-1fb2eb9a" title="看这条来源在台账里的原文引句">台账</a></sup>，和 <a href="https://arxiv.org/abs/2611.19230" target="_blank" rel="noopener">11 月的 4.40 倍</a><sup class="led"><a href="#s-b4efaad4" title="看这条来源在台账里的原文引句">台账</a></sup>之间，差的不是半年，是<strong>单轮生成</strong>和<strong>带搜索的多 agent</strong>这两种生成方式。严格的正确性检查只是让单轮生成的虚高分数掉了回来（1.43 → 0.88），它没有阻止带搜索的方法在四月就超过基线。这一步把本题的时间线整体提前，也把「检验器变严导致了进步」这个因果说法删掉了。</p>
+<p class="src">来源：<a href="https://cursor.com/blog/multi-agent-kernels" target="_blank" rel="noopener">Cursor, 04-14</a><sup class="led"><a href="#s-4f52d272" title="看这条来源在台账里的原文引句">台账</a></sup>；<a href="https://arxiv.org/abs/2607.16241" target="_blank" rel="noopener">arXiv 2607.16241</a><sup class="led"><a href="#s-1fb2eb9a" title="看这条来源在台账里的原文引句">台账</a></sup></p></li>
+<li class="fix"><p><span class="mv">核对</span><span class="st">钻空子是常态，但检验器只能测不能证。</span><a href="https://arxiv.org/abs/2603.19173" target="_blank" rel="noopener">SOL-ExecBench 5.3 节</a>：589 次提交（14.5%）被动态运行时检查组合拒掉，最大的两类是精度降级 6.4% 和猴补丁 3.3%。<a href="https://arxiv.org/abs/2611.19230" target="_blank" rel="noopener">CompoundingKernel 自己</a><sup class="led"><a href="#s-b4efaad4" title="看这条来源在台账里的原文引句">台账</a></sup>也报告过搜索过程里出现奖励作弊的候选。</p>
+<p>初稿在这里写过「上限由检验器决定」「骗不过的裁判」这类话，复核指出 <a href="https://arxiv.org/abs/2611.19230" target="_blank" rel="noopener">CompoundingKernel 第 9 节</a><sup class="led"><a href="#s-b4efaad4" title="看这条来源在台账里的原文引句">台账</a></sup>自己写的是 "Correctness is tested, not proved"。检查通过只是没被这一套测试抓到，不是证明了正确。这两句排他性的说法已经删掉。</p>
+<p>KernelGuard 那组数字（KernelBot 上作弊率 3.45% → 0.37%，18.2 万次提交）本轮没有取到可读的原表，而且开发者博客给的是 23.1 万次——那是另一个快照。这三个数字退出核心证据，只留在数字核对表里标明未核。</p>
+<p class="src">来源：同上；KernelGuard（ICML 2026 workshop，本轮未核原表）</p></li>
+<li class="down"><p><span class="mv">分开层级</span><span class="st">国产平台这条线，官方 README 和转载页要分开读。</span><a href="https://raw.githubusercontent.com/deepseek-ai/deepinfer/main/README.md" target="_blank" rel="noopener">DeepInfer 的官方 README</a><sup class="led"><a href="#s-487afbd7" title="看这条来源在台账里的原文引句">台账</a></sup> 是一手：开源的部分是 "offline inference with the core features needed for serving at scale"，并自己列出<strong>没有</strong>包含的三件——KV 缓存系统、VE/Prefill/Decode 分离、数据并行副本间的负载均衡。支持 NVIDIA SM100 和昇腾 950（aarch64 主机）。README 正文里没有 TTFT、吞吐和缓存命中率的数值，只有四张图。</p>
+<p>初稿写的 277 毫秒、约 138 token/秒、97.2% 缓存命中率来自<a href="https://www.rootdata.com/news/868237" target="_blank" rel="noopener">一个读图的转载页</a><sup class="led"><a href="#s-8091669e" title="看这条来源在台账里的原文引句">台账</a></sup>，其中只有 TTFT 标了 P50，发布图的窗口是北京时间 12-01 16:00 到 18:00。这些数字降为转述，不作为层级依据。</p>
+<p>DeepSeek 12 月中还放出过一个<a href="https://www.rootdata.com/news/868237" target="_blank" rel="noopener">内部算子评测集 Internal-Ascend-Kernel-Bench</a><sup class="led"><a href="#s-8091669e" title="看这条来源在台账里的原文引句">台账</a></sup>，昇腾 950DT 上加速 3.57 倍——但基线是它自己上一版模型（V4.1-Flash-1017）生成的算子效率记为 1.00 倍。自己比自己，而且评测集不公开，所以它只能证明「这家在持续投入」，不能作为独立检验。</p>
+<p class="src">来源：<a href="https://raw.githubusercontent.com/deepseek-ai/deepinfer/main/README.md" target="_blank" rel="noopener">DeepInfer README</a><sup class="led"><a href="#s-487afbd7" title="看这条来源在台账里的原文引句">台账</a></sup>；<a href="https://www.rootdata.com/news/868237" target="_blank" rel="noopener">RootData 引 ChainCatcher, 12-15</a><sup class="led"><a href="#s-8091669e" title="看这条来源在台账里的原文引句">台账</a></sup></p></li>
+<li class="fix"><p><span class="mv">往回追</span><span class="st">我自己写的升级条件，其中一条五个月前就已经满足。</span>初稿的升级条件第一条是「出现第二个独立团队，在非 NVIDIA 硬件上、在公开防作弊基准上报出同一量级的自动算子结果」。<a href="https://rocm.blogs.amd.com/software-tools-optimization/agent-kernel-arena/README.html" target="_blank" rel="noopener">AgentKernelArena 07-03</a><sup class="led"><a href="#s-1ba9a3f3" title="看这条来源在台账里的原文引句">台账</a></sup> 就是这件事：非 NVIDIA 硬件、公开题目、集中式评测器、第三方 agent 参评、Apache 2.0。</p>
+<blockquote>
+<p>这是我自己定的 scout 规则里最贵的一类错误：凡是要写进升级条件的事，先当成「可能已经发生」搜一遍。这一题又踩了一次，代价是整整一层的定级和五个月的时间线。</p>
+</blockquote>
+<p class="src">来源：同上</p></li>
+<li class="fix"><p><span class="mv">找共识</span><span class="st">这条腿不成立。</span>初稿的说法是「市场在数芯片份额，没在算软件移植成本」。我找不到任何一句被误读的原句。复核还给了两条反向材料：国金证券 11-01 报告第 21 页的份额表同一页就讨论了模型适配和运行成本；Code Metal 的材料里写了 "the software engineering work required to get there"。这两条我本轮都没有打开原件，所以不作为证据写进来，只记在修订记录里。</p>
+<p>即便不算那两条，<strong>这条腿也不成立</strong>：要指名一个群体和一句被它误读的原句，我拿不出来。替代解释有两个，都比「市场看错了」更省事——移植成本没有每季度更新的公开指标，份额有；以及买方可能本来就把移植成本当成一次性支出，不当成持续约束。</p>
+<p class="src">来源：量子位同上；复核意见（国金证券与 Code Metal 两条，本轮未核原件）</p></li>
+<li class="end"><p><span class="mv">结论</span><span class="st">研究层确认，产业和投资层线索，共识腿不成立。</span>技术可行性这条腿已经是确认：两家互为竞争对手的硬件厂商各自建的公开基准、各自的集中式评测器、包含第三方 agent，结果方向一致，题目和评测代码公开可复现。</p>
+<p>移植经济性这条腿是线索，而且理由很具体：<strong>没有任何一份材料给出人工工时的对照</strong>。<a href="https://rocm.blogs.amd.com/software-tools-optimization/agent-kernel-arena/README.html" target="_blank" rel="noopener">AgentKernelArena</a><sup class="led"><a href="#s-1ba9a3f3" title="看这条来源在台账里的原文引句">台账</a></sup> 比的是 agent 之间，不是 agent 和人；<a href="https://arxiv.org/abs/2611.19230" target="_blank" rel="noopener">CompoundingKernel</a><sup class="led"><a href="#s-b4efaad4" title="看这条来源在台账里的原文引句">台账</a></sup> 比的是基准自设基线；DeepSeek 比的是自己上一版；<a href="https://www.qbitai.com/2026/12/517805.html" target="_blank" rel="noopener">无问芯穹</a><sup class="led"><a href="#s-e81e719b" title="看这条来源在台账里的原文引句">台账</a></sup>是厂商自报。算子跑得快，和「一个团队换芯片少花多少人月」之间，缺的是整个中间层。</p>
+<p>共识那条腿不成立。按我们的规则，这是合格产出，不是失败。</p></li>
+</ol></div><div><h2 id="principle">原理</h2><h3>算子、光速上限、集中式评测器</h3>
+<p><strong>算子</strong>（kernel）是在 GPU 或 NPU 上跑的一小段计算，比如一次矩阵乘或一次归一化。手写算子要懂硬件细节，是稀缺工种，也是换芯片时最重的一块工作之一。</p>
+<p><strong>光速上限</strong>（speed-of-light）是按硬件的理论带宽和算力算出的最快可能时间。SOL-ExecBench 打的是「基线到上限之间补上了多少」，所以基线定在哪里直接决定分数好不好看——它定的是一个已经被优化过的实现 T_b，不是 PyTorch eager。</p>
+<p><strong>集中式评测器</strong>是 AgentKernelArena 的做法：agent 只负责改算子，编译、按每个测试形状做正确性检查、计时全部由同一套框架做。这解决的是「各家自己报自己的数」这个问题，但它仍然只是测试——CompoundingKernel 自己的话是 "Correctness is tested, not proved"。</p>
+<div class="fig"><div class="lane"><span class="tag">手写算子：人懂硬件，一次写一个，换芯片要重来</span><span class="box ">需求</span><span class="linkstep"><span class="arr">→</span><span class="box t">工程师读手册</span></span><span class="linkstep"><span class="arr">→</span><span class="box t">写</span></span><span class="linkstep"><span class="arr">→</span><span class="box t">调优</span></span><span class="linkstep"><span class="arr">→</span><span class="box ">一个算子</span></span></div><div class="lane"><span class="tag">agent 搜索：候选大量生成，由集中式评测器筛</span><span class="box ">需求</span><span class="linkstep"><span class="arr">→</span><span class="box loop">生成候选</span></span><span class="linkstep"><span class="arr">→</span><span class="box t">编译 + 每个形状正确性 + 计时</span></span><span class="linkstep"><span class="arr">→</span><span class="box ">留下最快的通过实现</span></span></div><p class="cap">两种写法的差别。示意图，不是实测流程。</p></div>
+<h3>同一个基准里，生成方式的差别比时间大</h3>
+<div class="fig"><div class="bars"><div><span>单轮生成（旧榜口径，KernelBench）</span><span class="b" style="width:32.5%"></span><span>1.43 倍</span></div><div><span>单轮生成（严格重测，KernelBench）</span><span class="b h" style="width:20.0%"></span><span>0.88 倍</span></div><div><span>多 agent 搜索（SOL-ExecBench, 04-14）</span><span class="b" style="width:31.4%"></span><span>1.38 倍</span></div><div><span>长搜索（SOL-ExecBench, 11-11, 209 题）</span><span class="b" style="width:100.0%"></span><span>4.40 倍</span></div></div><p class="cap">四根柱子的分母和基线都不同：前两根是 KernelBench 的单算子、对 PyTorch 参考实现；后两根是 SOL-ExecBench、对基准自设的已优化基线 T_b（第三根 235 题几何平均，第四根 209 题）。这张图只能看「单轮 vs 带搜索」的量级差别，不能看进步速度，更不是同一条曲线上的四个点。</p></div>
+<h3>四道闸，第三道和第四道还没有人把守</h3>
+<div class="fig"><div class="gate"><div class=""><b>编译通过</b>容易查，agent 很快都能过。</div><div class=""><b>数值正确</b>两个基准都按测试形状逐个检查；但这是测出来的，不是证明的。</div><div class="open"><b>人工工时对照</b>没有任何一份材料把 agent 写算子和人写算子的工时放在一起比。</div><div class="open"><b>整条推理栈可移植</b>DeepInfer 自己列出没包含 KV 缓存、PD 分离、负载均衡；通信库和训练侧没有同等证据。</div></div><p class="cap">前两道闸有人把守（实线），后两道没有（虚线）。「没有人把守」指的是本轮没有找到公开材料，不是断定它不存在。</p></div></div></div></section><section class="band sec" id="check"><div class="wrap"><h2>数字核对表</h2><p class="twhint">左右滑动看完整表格</p><div class="tw" tabindex="0" role="region" aria-label="表格 1，可横向滚动"><table>
+<thead>
+<tr>
+<th>数字</th>
+<th>数值类型</th>
+<th>谁说的</th>
+<th>原文怎么写</th>
+<th>条件</th>
+<th>我们怎么用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>4.40 倍</td>
+<td>比值</td>
+<td>Amazon CompoundingKernel</td>
+<td>比基准参考基线快 4.40 倍</td>
+<td>SOL-ExecBench <strong>209 道公开榜题</strong>，B200，截至 11-11，基线是基准自设的 T_b</td>
+<td>采用，写明题数和基线</td>
+</tr>
+<tr>
+<td>235/235</td>
+<td>计数</td>
+<td>同上</td>
+<td>全部题目有站点核验通过的正确实现</td>
+<td>同上</td>
+<td>采用，和 209 题分开写</td>
+</tr>
+<tr>
+<td>L1 / L2 / 量化三榜第 1</td>
+<td>排名</td>
+<td>同上</td>
+<td>排名</td>
+<td>结果截至 11-11</td>
+<td>采用，写明截止日</td>
+</tr>
+<tr>
+<td>「几何平均」</td>
+<td>聚合方式</td>
+<td>初稿自己写的</td>
+<td>—</td>
+<td>—</td>
+<td><strong>不采用</strong>：发布页只写 4.40 倍，SOL 分数用的是算术平均（4.3 节）</td>
+</tr>
+<tr>
+<td>11.2 倍（对 torch.compile）</td>
+<td>比值</td>
+<td>初稿自己写的</td>
+<td>—</td>
+<td>本地机器、torch.compile、11-10</td>
+<td><strong>不采用</strong>：和站点计时、209 题、11-11 不同条件，不能混比</td>
+</tr>
+<tr>
+<td>1.43 → 0.88 倍</td>
+<td>比值</td>
+<td>KernelBench-Verified</td>
+<td>GPT-5.5 单轮生成</td>
+<td>修正正确性检查后，KernelBench 口径</td>
+<td>采用，口径和 SOL 完全不同</td>
+</tr>
+<tr>
+<td>149/235、1.38 倍</td>
+<td>计数 + 几何平均</td>
+<td>Cursor</td>
+<td>"outperformed baselines on 149 out of 235 problems (63%)"、"geometric mean ratio of 1.38x"</td>
+<td>04-14，27 张 B200，基线是单 agent 优化过的 PyTorch</td>
+<td>采用，这是推翻「半年前做不到」的那条</td>
+</tr>
+<tr>
+<td>9.04 / 2.75 / 1.20 倍</td>
+<td>平均加速</td>
+<td>AMD AgentKernelArena</td>
+<td>GEAKv3 (Opus 4.6) 各类任务平均</td>
+<td>MI300X，44 任务子集，对基线算子</td>
+<td>采用</td>
+</tr>
+<tr>
+<td>6.08 倍</td>
+<td>平均加速</td>
+<td>同上</td>
+<td>Claude Code (Opus 4.6) HIP2HIP</td>
+<td>同上</td>
+<td>采用，说明第三方 agent 也在榜上</td>
+</tr>
+<tr>
+<td>14.5%（589 次）</td>
+<td>比例 + 计数</td>
+<td>SOL-ExecBench 5.3 节</td>
+<td>被动态运行时检查拒掉</td>
+<td>精度降级 6.4%、猴补丁 3.3% 为两大类</td>
+<td>采用</td>
+</tr>
+<tr>
+<td>3.45% → 0.37%、182,798 次</td>
+<td>比例 + 计数</td>
+<td>KernelGuard</td>
+<td>作弊提交占比</td>
+<td>KernelBot</td>
+<td><strong>退出核心证据</strong>：本轮未取到可读原表，开发者博客另给 231,000 次（另一个快照）</td>
+</tr>
+<tr>
+<td>3.57 倍</td>
+<td>比值</td>
+<td>DeepSeek（经 RootData 引 ChainCatcher，12-15）</td>
+<td>昇腾 950DT 上算子效率</td>
+<td>基线是自家 V4.1-Flash-1017 生成的算子记为 1.00 倍，评测集不公开</td>
+<td>只作意图证据，不作独立检验</td>
+</tr>
+<tr>
+<td>277 毫秒、约 138 token/秒、97.2%</td>
+<td>中位数 / 速率 / 比例</td>
+<td>读图转载页</td>
+<td>昇腾上 V4.1 Flash</td>
+<td>只有 TTFT 标了 P50；图窗口 12-01 16:00–18:00（北京时间）；README 正文无这些数值</td>
+<td>降为转述，不作层级依据</td>
+</tr>
+<tr>
+<td>2.2 到 4.2 倍</td>
+<td>比值</td>
+<td>量子位引无问芯穹</td>
+<td>GLM-5.3-Flash 端到端加速</td>
+<td>四个国产平台，厂商自报</td>
+<td>只作线索，未独立核实</td>
+</tr>
+<tr>
+<td>88 个单题第一、四赛道登顶</td>
+<td>计数 + 排名</td>
+<td>量子位</td>
+<td>EvoKernel 在 SOL-ExecBench 的成绩</td>
+<td>—</td>
+<td>未独立核实：本轮没有重新打开仓库页面，既不采信也不再写成「README 自己否认」（见修订记录第 2 条）</td>
+</tr>
+<tr>
+<td>34% / 28%（67.8 万 / 57.2 万颗）</td>
+<td>份额 + 计数</td>
+<td>IDC（经 TechNode）</td>
+<td>中国数据中心 AI 加速器出货份额</td>
+<td>2026 上半年</td>
+<td>采用</td>
+</tr>
+<tr>
+<td>63.9%</td>
+<td>份额</td>
+<td>量子位</td>
+<td>国产份额</td>
+<td>口径不明</td>
+<td>改判：可能是国产厂商合计口径（复核方给的数是 128.4 万颗），和华为单家 28.5% 不矛盾；<strong>本轮未核 IDC 原表</strong>，所以只记不用</td>
+</tr>
+</tbody>
+</table></div><h2>独立来源</h2><p class="twhint">左右滑动看完整表格</p><div class="tw" tabindex="0" role="region" aria-label="表格 1，可横向滚动"><table>
+<thead>
+<tr>
+<th>来源</th>
+<th>方法</th>
+<th>利益关系</th>
+<th>日期</th>
+<th>证明了什么</th>
+<th>分量</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SOL-ExecBench（NVIDIA）</td>
+<td>235 公开题、光速上限打分、动态运行时反作弊</td>
+<td>基准方是 NVIDIA；它发布严格基准，不构成对自己不利的成本证据</td>
+<td>03-19</td>
+<td>存在一个严格、可比的裁判</td>
+<td>高（方法公开可查）</td>
+</tr>
+<tr>
+<td>AgentKernelArena（AMD）</td>
+<td>214 个任务配置、44 任务子集、集中式评测器、Apache 2.0</td>
+<td>当事方（卖 MI300X），方向对自己有利</td>
+<td>07-03</td>
+<td>非 NVIDIA 硬件上同样成立，且第三方 agent 也能做到</td>
+<td>高（评测器集中、代码公开）</td>
+</tr>
+<tr>
+<td>Cursor 多 agent</td>
+<td>在 NVIDIA 的基准上自测</td>
+<td>当事方（卖编码 agent）</td>
+<td>04-14</td>
+<td>带搜索的方法四月就超过基线</td>
+<td>中高（在别人的基准上）</td>
+</tr>
+<tr>
+<td>CompoundingKernel（Amazon）</td>
+<td>长搜索 + 多层检验，在第三方基准上评测</td>
+<td>当事方，有自家芯片和云的利益</td>
+<td>11-11</td>
+<td>目前最高的一组公开成绩</td>
+<td>中高（只有这一个项目做过这组实验，这是来源数量的上限，不是对结果质量的评价）</td>
+</tr>
+<tr>
+<td>KernelBench-Verified</td>
+<td>重做正确性检查</td>
+<td>作者单位含 Meta、FAIR、Stanford，不只是「学术」</td>
+<td>06-26</td>
+<td>严格检验会让单轮生成的虚高分数掉回来</td>
+<td>高</td>
+</tr>
+<tr>
+<td>DeepInfer README（DeepSeek）</td>
+<td>官方一手，自列未包含的部件</td>
+<td>当事方</td>
+<td>10-20</td>
+<td>有人把主力模型的离线推理搬上国产芯片</td>
+<td>中（范围已由它自己限定）</td>
+</tr>
+<tr>
+<td>KernelGuard</td>
+<td>真实平台提交的作弊检测</td>
+<td>学术</td>
+<td>ICML 2026 workshop</td>
+<td>钻空子是常态</td>
+<td>低（本轮未核原表，两个快照数字不一致）</td>
+</tr>
+<tr>
+<td>量子位报道无问芯穹</td>
+<td>厂商口径转述</td>
+<td>媒体转述厂商</td>
+<td>12-17</td>
+<td>只能说明有人在做这件事</td>
+<td>低</td>
+</tr>
+</tbody>
+</table></div></div></section><section class="band sec" id="read"><div class="wrap cols2"><div><h2>为什么大家可能没注意到</h2><ul>
+<li>这件事的证据分散在三个互不相干的圈子：GPU 算子基准（英文、arXiv 和厂商博客）、国产芯片适配（中文、公司公告和媒体）、作弊检测（会议 workshop）。单看任何一个圈子都得不出结论。</li>
+<li>它表现为「少了什么」：手写算子的招聘需求、移植一个模型要几个月的说法，这类东西变少不会有人发新闻。</li>
+<li>两个最硬的材料一个是方法论文、一个是厂商的工程博客，标题里都没有「护城河」这类词，做产业研究的人不容易读到。</li>
+</ul><h2>可学的规律</h2><ul>
+<li>一个大说法要先拆成「技术上做得到」和「经济上划得来」两条，再分别定级。这一题初稿把两条写成一条，结果是一层定低了、一层定高了。</li>
+<li>「半年前不行、现在行」这种叙事，先去查半年前的同类材料。这一题里四月就有人做到了，所谓的进步其实是生成方式的差别。</li>
+<li>凡是要写进升级条件的事，先当成「可能已经发生」搜一遍。这一题的第一条升级条件在五个月前就满足了。</li>
+<li>检验器通过只是「测过」不是「证明」。原文写 "tested, not proved" 的时候，不要替它升级成保证。</li>
+<li>基线定在哪里，比倍数本身重要。四根柱子分别对 PyTorch 参考实现、单 agent 优化过的 PyTorch、基准自设的 T_b、自家上一版模型生成的算子——倍数之间不可比。</li>
+</ul><h2>对 Skills 的启示</h2><ul>
+<li><code>write-report</code>：一个命题里如果同时含「做得到」和「划得来」，必须拆成两条分别定级，否则证据会互相借力。</li>
+<li><code>independent-count</code>：厂商发布一个严格的公开基准，这件事本身不构成对它不利的证据——要看结论的方向。初稿给 SOL-ExecBench 写的「对自己不利，分量加一档」是误用。</li>
+<li><code>trace-back</code>：倍数类数字要连「基线是什么」一起记；基线不公开时，在报告里写明外部无法独立验算。</li>
+<li><code>scout</code>：升级条件先当已发生搜一遍，这一题是第四次命中。</li>
+</ul></div><div><h2>影响</h2><p><strong>世界层。</strong> 写高性能算子这件事，在两家厂商的公开基准上，已经可以由带搜索的 agent 做到跑过基准自设的优化基线。直接后果是：评测和检验这一块的建设成本上升，而「有没有人会写这个算子」不再是唯一的瓶颈。</p>
+<p><strong>产业层（有条件的推断）。</strong> 如果人工工时的对照组出现并且方向一致，那么换芯片的主要障碍会从算子移到通信库、训练栈和生态工具链。目前这一步没有测量，所以只是条件句。要拆开看的是五件事：人工工时、计算费用、迁移成功率、端到端性能、后续维护。</p>
+<p><strong>投资层（我的推断）。</strong> CUDA 的护城河有一部分是算子生态，这一部分正在被工具削弱，但它只是一部分，而且 DeepInfer 自己列的那三个未包含部件正好说明整条推理服务栈还差得远。推论链条长，只给线索。</p>
+<p><strong>价格层（单独记）。</strong> 没有看价格。</p><h2>可能看错的地方</h2><ul>
+<li>两个基准的基线都是「被优化过的实现」，而且 SOL-ExecBench 的 T_b 还没公开。基线不公开，外部就无法独立验算这个倍数。</li>
+<li>单算子加速不等于端到端加速。一个模型的实际吞吐还受内存布局、通信和调度影响。</li>
+<li>AgentKernelArena 是 AMD 建的、GEAKv3 是 AMD 自家的 agent，方向对 AMD 有利。我用它主要是因为评测器集中且代码公开，以及第三方 agent 也在同一张表上。</li>
+<li>EvoKernel 仓库本轮没有重新打开。初稿「README 自己否认排名」这个判断，和复核给的反向解读，两边我都没有再核，所以这一行只写「未独立核实」。</li>
+<li>「没有人做过工时对照」说的是本轮没有找到公开材料。企业内部大概率做过，只是不公开。</li>
+</ul><h2>接下来看什么</h2><ul>
+<li><strong>升级条件一（技术可行性，已满足）</strong>：非 NVIDIA 硬件上的公开、带集中检验的基准。AgentKernelArena 07-03 已经满足，所以研究层按这一条升到确认，不再作为待观察项。</li>
+<li><strong>升级条件二（成本下降，待观察）</strong>：出现一份把 agent 写算子和人写算子放在一起比的材料，至少包含人工工时和迁移成功率两项，来源不是卖芯片或卖 agent 的一方。出现则产业层从线索升到信号。<strong>复查日 2027-12-18。</strong> 观察对象是 AgentKernelArena 和 SOL-ExecBench 的后续版本、以及任何一家云厂商的迁移白皮书；固定比较条件是「人工工时对照 + 非当事方」。到期仍然没有：产业层维持线索，在修订记录里写一句「一年内仍无人工工时对照」，不改层级也不删条目。</li>
+<li><strong>证伪条件</strong>：两个基准中任一被发现有可系统利用的口径漏洞；或 T_b 公开后发现它本身偏慢，使倍数失真；或第三方在同样条件下复现失败。</li>
+<li><strong>要盯的材料</strong>：SOL-ExecBench 的 T_b 是否公开；AgentKernelArena 的后续任务集和参评 agent；DeepSeek 在昇腾上的训练（不只推理）代码；任何一篇量化「移植一个模型需要多少人月」的材料。</li>
+</ul></div></div></section><section class="band sec" id="ledger"><div class="wrap"><h2>来源台账</h2><p class="small">正文里每个原文链接后面的「台账」二字，跳到下表对应那一行，那里有逐字引句、打开日期和这条来源用来证明什么。</p><h3>用到的源（agent-kernels-chip-switching）</h3>
+<p>一行一个：日期 · 链接 · 用来证明什么 · 原文关键一句（逐字）。终审轮（12-19）逐条回原文核过的在上半部分。</p>
+<h3>终审轮（12-19）打开过的</h3>
+<ul>
+<li id="s-b4efaad4">结果截至 2026-11-11 · <a href="https://arxiv.org/abs/2611.19230" target="_blank" rel="noopener">https://arxiv.org/abs/2611.19230</a> · CompoundingKernel 的成绩与其分母、基线 · "4.40x faster than the benchmark's reference baseline"；"the 209 public-board problems"；全部 235 题有 "site-verified correct kernel"；硬件 "NVIDIA B200"；排名 "As of 2026-11-11"；页面未写「几何平均」，也未把基线写成 PyTorch eager</li>
+<li id="s-01ee4ce3">2026-03-19（概览页，引 4.3/4.4/4.5/5.3 节） · <a href="https://www.alphaxiv.org/abs/2603.19173.md" target="_blank" rel="noopener">https://www.alphaxiv.org/abs/2603.19173.md</a> · SOL-ExecBench 的基线定义、聚合方式、题数与拒稿率 · "a higher-performance implementation that serves as the runtime anchor T b"（4.5 节）；该基线 "currently held internal to the benchmark and may be released in a future version"（4.4 节）；"We use the arithmetic mean because each per-problem SOL score is already bond to [0, 1]"（4.3 节）；"we release 235 as the public benchmark and reserve 10 for a forthcoming competition"（3.2 节）；"In total, 589 submissions (14.5%) were flagged and rejected by the combination of dynamic runtime"（5.3 节），精度降级 6.4%、猴补丁 3.3%</li>
+<li id="s-4f52d272">2026-04-14 · <a href="https://cursor.com/blog/multi-agent-kernels" target="_blank" rel="noopener">https://cursor.com/blog/multi-agent-kernels</a> · 推翻「半年前明确做不到」 · "Our multi-agent system successfully outperformed baselines on 149 out of 235 problems (63%)"；"a geometric mean ratio of 1.38x (38% geomean speedup)"；27 张 B200；基线是 "PyTorch code that was optimized by a single agent as a baseline"</li>
+<li id="s-1ba9a3f3">2026-07-03 · <a href="https://rocm.blogs.amd.com/software-tools-optimization/agent-kernel-arena/README.html" target="_blank" rel="noopener">https://rocm.blogs.amd.com/software-tools-optimization/agent-kernel-arena/README.html</a> · 非 NVIDIA 硬件上的公开基准（我自己写的升级条件其实早已满足） · MI300X；214 个任务配置，评测用 44 任务子集；GEAKv3 (Opus 4.6) HIP2HIP 9.04×、Triton2Triton 2.75×、rocPRIM 1.20×；Claude Code (Opus 4.6) HIP2HIP 6.08×；集中式评测器先编译、再按每个测试形状做正确性检查、最后计时，正确性占 100 分；Apache 2.0</li>
+<li id="s-487afbd7">2026-10-20（README 本轮打开） · <a href="https://raw.githubusercontent.com/deepseek-ai/deepinfer/main/README.md" target="_blank" rel="noopener">https://raw.githubusercontent.com/deepseek-ai/deepinfer/main/README.md</a> · 开源范围与未包含的部件 · "This open-source release provides offline inference with the core features needed for serving at scale."；未包含 "A KV cache system; VE/Prefill/Decode disaggregation; Load balancing across data-parallel replicas for both prefill and decode"；支持 "NVIDIA SM100 GPUs" 与 "Huawei Ascend 950 NPUs with aarch64 hosts"；正文无 TTFT、吞吐、缓存命中率数值</li>
+<li id="s-8091669e">2026-12-15（引 ChainCatcher） · <a href="https://www.rootdata.com/news/868237" target="_blank" rel="noopener">https://www.rootdata.com/news/868237</a> · DeepSeek 内部算子评测集的基线是自己上一版 · "Internal-Ascend-Kernel-Bench"；"the efficiency benchmark for operators generated by V4.1-Flash-1017 is set to 1.00 times"；昇腾 950DT</li>
+</ul>
+<h3>初稿轮用过、终审轮未重开</h3>
+<ul>
+<li id="s-e81e719b">2026-12-17 · <a href="https://www.qbitai.com/2026/12/517805.html" target="_blank" rel="noopener">https://www.qbitai.com/2026/12/517805.html</a> · 起点：无问芯穹 EvoInf 开源与四个国产平台首日适配（厂商口径）</li>
+<li id="s-1fb2eb9a">2026-06-26 · <a href="https://arxiv.org/abs/2607.16241" target="_blank" rel="noopener">https://arxiv.org/abs/2607.16241</a> · KernelBench-Verified：单轮生成严格重测后 1.43 → 0.88 倍</li>
+</ul>
+<h3>打不开或未打开</h3>
+<ul>
+<li>EvoKernel 仓库页：终审轮没有重新打开，所以「88 个单题第一」那一行只写「未独立核实」。</li>
+<li>CompoundingKernel 与 KernelGuard 的 PDF 全文、IDC 原表、国金证券 11-01 报告：未打开。</li>
+</ul></div></section><footer class="band foot" id="notes"><div class="wrap cols2"><div><h3>用到的信息源</h3><ul>
+<li>论文和基准：arXiv（2611.19230、2603.19173、2607.16241）、SOL-ExecBench 概览页（4.3/4.4/4.5/5.3 节原文）、AMD ROCm 博客 AgentKernelArena。</li>
+<li>厂商博客：Cursor 04-14。</li>
+<li>官方仓库：DeepInfer README（一手）。</li>
+<li>中文媒体：量子位 12-17；RootData 引 ChainCatcher 12-15。</li>
+<li>未核原件：KernelGuard 原表、国金证券 11-01 报告第 21 页、Code Metal 材料、IDC 原表、EvoKernel 仓库页。</li>
+</ul><h3>没用到的</h3><ul>
+<li>CompoundingKernel 和 KernelGuard 的 PDF 全文：本轮只取到发布页和概览页。</li>
+<li>无问芯穹 EvoInf 的实际运行：没有硬件，不能复现。</li>
+<li>任何需要登录或付费的卖方研究。</li>
+</ul></div><div><h3>看过但没采用</h3><ul>
+<li>初稿自己写的「几何平均」和「比 torch.compile 快 11.2 倍」：前者发布页没写，后者是另一组条件。</li>
+<li>各家芯片公司的发布会材料：全是自报性能，没有第三方基准。</li>
+</ul><h3>修订记录</h3><ul>
+<li>2026-12-19 · Claude · 初稿。</li>
+<li>2026-12-19 · Codex (gpt-6.1-sol) 复核，14 条必须改。我逐条回原文核对后，采纳 12 条：命题拆成技术可行性与移植经济性（第 8 条）；4.40 倍的分母改为 209 道公开榜题、基线改为基准自设的 T_b、删掉「几何平均」和「对 PyTorch eager」（第 3 条）；删掉 11.2 倍和 0.39 那根柱子（第 4 条）；删掉「半年前明确做不到」，补 Cursor 04-14 的 149/235 与 1.38 倍（第 6 条）；删掉「上限由检验器决定」「骗不过的裁判」，改为 "Correctness is tested, not proved"（第 7 条）；KernelBench-Verified 与 CompoundingKernel 之间的因果说法删掉（第 5 条）；63.9% 由「不采用」改为「口径不同，不矛盾，未核原表」（第 9 条）；信号日由 12-17 改为 <strong>07-03</strong>，「移植成本下降」的信号日写未定（第 10 条）；独立性按命题重判，SOL-ExecBench 的「对自己不利加一档」收回，KernelBench-Verified 的作者单位补全（第 11 条）；DeepInfer 改用官方 README 一手，三个未包含部件写进来，读图数字降为转述（第 12 条）；升级条件拆成两条、第一条标为已满足、补复查日 2027-12-18（第 13 条）；KernelGuard 三个数字退出核心证据（第 14 条）。</li>
+<li>同日 · 两条<strong>没有照搬</strong>：第 1 条里的国金证券 11-01 第 21 页和 Code Metal 原话，本轮未打开原件，所以共识腿判不成立的理由只用「拿不出被误读的原句」，不引这两条当证据；第 2 条对 EvoKernel README 的重新解读，本轮没有重新打开仓库页面，所以那一行改成「未独立核实」，既不采信复核的解读，也不再写成「README 自己否认排名」。</li>
+<li>同日 · 研究层由信号升到<strong>确认</strong>（两家竞争厂商各自的公开基准 + 集中式评测器 + 第三方 agent 参评），产业层维持线索并写明缺的是人工工时对照，共识腿判<strong>不成立</strong>。</li>
+<li>2026-12-20 · Claude · 并入 Mac 本机 Kimi 12-19 回填的句内链接 17 处（Mac 核对：去掉链接后正文逐字一致、无新 URL）。另一处（「DeepSeek 比的是自己上一版」挂 rootdata 转载页）不并：那句讲的是 DeepSeek 自己的评测口径，不挂二手页。SOL-ExecBench 两处链接统一为 arxiv.org 摘要页，不用 alphaxiv 的 .md 地址。</li>
+</ul></div></div></footer>
+</main>
+</body></html>

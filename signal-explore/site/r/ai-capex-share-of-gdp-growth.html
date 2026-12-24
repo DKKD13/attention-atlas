@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>「AI 资本开支占了 GDP 增长的 74%」：分子是两大类远比 AI 宽的科目，官方自己的 AI 口径只算到 2024 年</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Noto+Serif+SC:wght@400;600;700&display=swap">
+<meta name="claude:search" content="中文信号判断路线报告集：每份报告讲一个正在发生的 AI 或半导体变化，按判断顺序写先看到什么、核对了什么、为什么升级或降级，附原理示意图、数字核对表、独立来源表和原文链接。版式像周刊社论页，白底黑字配红色强调。">
+<meta name="description" content="74% = 1.55 个百分点 ÷ 2.1%。分母是美国 2026 年一季度实际 GDP 年化增速的第三次估计（2026-06-25）；分子在 ZeroHedge 那版是「非住宅设备 0.81 + 0.74」（它前文写信息处理设备占了 0.81 的「几乎全部」，原表是 0.77，约 95%，不矛盾），在 TFTC 那版是「信息处理设备 + 知识产权产品，估计约 1.55」（原表严格相加 0.77 + 0.74 = 1.51）。我首轮说「流行版本挂错了科目」，指控过重，已收窄。不论哪种加法，分子都含复印机、医疗仪器和全经济体的研发。经济分析局 2026-11-17 已经发布实验性的 AI（官方称 SI）统计：2024 年 SI 生产占当年现价 GDP 的 0.5%（1,411 亿美元）——所以「官方没有 AI 口径」不再成立，2026 年的季度贡献也已有宽科目或反事实假设下的估计（联邦储备理事会图 7、PIMCO「2025 年初以来平均约 0.4 个百分点」），缺的是能识别 AI 用途、统一进口分摊并经独立复验的精确归因。按 2026-09-30 年度修订后的数据，同一套加法在一季度约为 65%–66%，相邻季度从 16% 到 455%。">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#10191e);--ink:light-dark(#121212,#e9eef0);--mute:light-dark(#4d5559,#a9b6bc);
+--red:light-dark(#e3120b,#ff5a4e);--slate:light-dark(#2e6f8e,#7fb6d0);--panel:light-dark(#e3ecf0,#18262d);
+--rule:light-dark(#d2d9dc,#2b3b43);--hi:light-dark(#fde3e1,#3a1d1c);
+--on-red:light-dark(#ffffff,#10191e);--down-ink:light-dark(#a10c07,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.75 Inter,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Source Serif 4","Noto Serif SC","Songti SC",serif;line-height:1.2;margin:0}
+h1{font-size:clamp(30px,4.6vw,46px)}
+h2{font-size:clamp(24px,3.2vw,34px);margin-bottom:12px}
+h3{font-size:20px;margin:30px 0 10px}
+a{color:var(--slate);text-underline-offset:2px;overflow-wrap:anywhere}
+p,li,td,th,code,.lede,.key div{overflow-wrap:anywhere}
+p{margin:0 0 14px}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding-block:clamp(26px,4vw,56px);padding-inline:max(5vw,16px)}
+.top{border-bottom:1px solid var(--rule)}
+.tab{display:inline-flex;align-items:center;min-height:44px;background:var(--red);color:var(--on-red);font-weight:600;font-size:14px;padding:3px 12px;margin-bottom:18px;text-decoration:none}
+.lede{font-size:19px;max-width:780px;margin-top:16px}
+.small{font-size:14px;color:var(--mute)}
+.tiers{display:flex;flex-wrap:wrap;align-items:flex-start;gap:6px;margin:12px 0 4px}
+.tier{display:inline-block;max-width:100%;font-size:14px;font-weight:600;line-height:1.4;padding:3px 8px;border:1.5px solid var(--red);color:var(--red);text-wrap:pretty}
+.tier.l1{border-color:var(--mute);color:var(--mute)}
+.tier.l0{border:1.5px dashed var(--mute);color:var(--mute);font-weight:400}
+.tier.l3{background:var(--slate);border-color:var(--slate);color:var(--on-red)}
+.meta{font-size:14px;color:var(--mute);margin-top:8px}
+.tierkey{margin:6px 0 0;font-size:13px;color:var(--mute)}
+.foot .cols2>div>h3:first-child{margin-top:0}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+.ver{display:inline-flex;border:1.5px solid var(--ink);margin:0 0 18px 10px;vertical-align:top;font-size:14px}
+.ver a{display:inline-flex;align-items:center;min-height:44px;padding:3px 12px;color:var(--ink);text-decoration:none}
+.ver a[aria-current=page]{background:var(--ink);color:var(--bg);font-weight:600}
+.ver a:focus-visible{outline:3px solid var(--slate);outline-offset:2px}
+.vernote{font-size:13px;color:var(--mute);margin:-8px 0 12px}
+nav.scroll{display:flex;gap:18px;white-space:nowrap;overflow-x:auto;padding:4px max(5vw,16px);border-bottom:1px solid var(--rule);font-size:15px;background:var(--bg)}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
+nav a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;color:var(--ink);text-decoration:none;border-bottom:2px solid transparent;flex:none}
+nav a:is(:hover,:focus-visible){border-color:var(--red)}
+.track{position:relative;height:104px;margin-top:22px}
+.track .base{position:absolute;left:0;right:0;top:48px;height:2px;background:var(--rule)}
+.track .span{position:absolute;top:47px;height:4px;background:var(--slate)}
+.dot{position:absolute;top:42px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--bg);border:3px solid var(--slate)}
+.dot.sig{background:var(--red);border-color:var(--red)}
+.dot.ok{background:var(--slate)}
+.dot.us{border-color:var(--mute);border-style:dashed}
+.lab{position:absolute;font-size:13px;line-height:1.25;white-space:nowrap;color:var(--mute);max-width:min(320px,100%);overflow:hidden;text-overflow:ellipsis}
+.lab.r{transform:translateX(-100%)}
+.lab.clamped{transform:none}
+.lab.sig{color:var(--red);font-weight:600}
+.axis{display:flex;justify-content:space-between;font-size:12.5px;color:var(--mute)}
+.evs{display:block;font-size:13.5px;color:var(--mute);line-height:1.6;margin:6px 0 0;padding-left:18px}
+.evs.show{display:block}
+@media(max-width:700px){.lab{display:none}.track{height:44px}.track .base,.track .span{top:20px}.dot{top:14px}.track.dense{display:none}}
+.key{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-top:22px;border-top:2px solid var(--ink)}
+.key div{padding:14px 16px 14px 0;border-bottom:1px solid var(--rule)}
+.key strong{display:block;font-size:28px;font-family:"Source Serif 4","Noto Serif SC",serif;line-height:1.15}
+.key div:first-child strong{color:var(--ink)}
+.sec{border-top:6px solid var(--ink)}
+.cols{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+.cols2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+@media(max-width:860px){.cols,.cols2{grid-template-columns:1fr}}
+.panel{background:var(--panel);padding:18px 20px}
+ol.route{list-style:none;padding:0;margin:0;border-left:2px solid var(--rule)}
+ol.route>li{position:relative;padding:0 0 24px 22px}
+ol.route>li::before{content:"";position:absolute;left:-7px;top:9px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--mute)}
+ol.route>li.up::before{background:var(--red);border-color:var(--red)}
+ol.route>li.down::before{background:var(--bg);border-color:var(--red)}
+ol.route>li.fix::before{background:var(--mute);border-color:var(--mute)}
+ol.route>li.end::before{background:var(--ink);border-color:var(--ink)}
+.mv{display:inline-block;font-size:13px;font-weight:600;padding:0 8px;margin-right:8px;border-radius:2px;background:var(--panel);color:var(--ink);vertical-align:2px}
+li.up .mv{background:var(--red);color:var(--on-red)}
+li.down .mv{background:var(--hi);color:var(--down-ink)}
+li.end .mv{background:var(--ink);color:var(--bg)}
+.st{font-weight:600}
+.src{font-size:14px;color:var(--mute)}
+sup.led{font-size:11px;line-height:1;margin-left:2px;white-space:nowrap}
+sup.led a{color:var(--mute);text-decoration:none;border-bottom:1px dotted var(--mute)}
+sup.led a:hover,sup.led a:focus{color:var(--ink);border-bottom-color:var(--ink)}
+tr:target,li:target{outline:2px solid var(--red);outline-offset:-2px}
+blockquote{margin:8px 0 14px;padding:6px 14px;border-left:3px solid var(--slate);font-size:15.5px;background:var(--panel)}
+blockquote p{margin:4px 0}
+ul,ol{padding-left:20px;margin:0 0 14px}li{margin-bottom:6px}
+.tw{overflow-x:auto;margin:0 0 18px}
+.tw:focus-visible{outline:2px solid var(--slate);outline-offset:2px}
+.twhint{font-size:13px;color:var(--mute);margin:0 0 4px}
+@media(min-width:760px){.twhint{display:none}}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:14px;line-height:1.55;font-variant-numeric:tabular-nums}
+th,td{text-align:left;vertical-align:top;padding:8px 10px 8px 0;border-bottom:1px solid var(--rule)}
+th{border-bottom:2px solid var(--ink);font-weight:600;white-space:nowrap}
+.fig{margin:6px 0 18px;background:var(--panel);padding:16px 18px}
+.fig .cap{font-size:14px;color:var(--mute);margin-top:10px}
+.lane{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:8px 0}
+.lane .tag{width:100%;font-size:14px;font-weight:600}
+.box{border:1.5px solid var(--ink);padding:3px 8px;font-size:13.5px;background:var(--bg)}
+.box.t{border-color:var(--slate);color:var(--slate)}
+.box.loop{border-color:var(--red);color:var(--red);font-weight:600}
+.arr{color:var(--mute);font-size:14px}
+.linkstep{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;max-width:100%}
+.linkstep .box{white-space:normal}
+.grid100{display:grid;grid-template-columns:repeat(20,1fr);gap:3px;max-width:420px}
+.grid100 i{display:block;aspect-ratio:1;background:var(--rule)}
+.grid100 i.on{background:var(--red)}
+.bars div{display:grid;grid-template-columns:6.5em minmax(0,1fr) 6em;gap:8px;align-items:center;font-size:14px;margin:6px 0}
+.bars span.b{display:block;height:16px;background:var(--slate);min-width:2px}
+.bars span.b.zero{display:none}
+.bars span.b.h{background:var(--red)}
+.gate{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:4px;font-size:13.5px}
+.gate div{padding:10px;background:var(--bg);border-top:3px solid var(--slate)}
+.gate div.open{border-top:3px dashed var(--red)}
+.gate b{display:block;font-size:14px;margin-bottom:4px}
+.foot{border-top:1px solid var(--rule)}
+.cards{display:grid;gap:0;border-top:2px solid var(--ink)}
+.card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,260px);gap:24px;padding:22px 0;border-bottom:1px solid var(--rule);color:var(--ink);text-decoration:none}
+.card:is(:hover,:focus-visible) h3{color:var(--slate)}
+.card:focus-visible{outline:2px solid var(--slate);outline-offset:4px}
+.card:active{background:var(--panel)}
+.card h3{margin:0 0 8px}
+@media(max-width:760px){.card{grid-template-columns:1fr;gap:6px}}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0 18px}
+@media(max-width:600px){.flow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));counter-reset:step}.flow .arr{display:none}.flow .box::before{counter-increment:step;content:counter(step) ". ";color:var(--mute)}}
+.skip{position:absolute;left:16px;top:-48px;background:var(--bg);padding:8px;z-index:10}
+.skip:focus{top:8px}
+.empty{padding:24px 0;border-block:1px solid var(--rule)}
+h1,h2,h3{text-wrap:balance}
+p,li{text-wrap:pretty}
+.key strong,.meta,.axis{font-variant-numeric:tabular-nums}
+</style></head><body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="band top"><div class="wrap">
+<a class="tab" href="../index.html">信息探索报告 · 截至 2026-12-19</a><span class="ver" role="group" aria-label="版本"><a href="ai-capex-share-of-gdp-growth.html" data-v="orig" aria-current="page">原文</a><a href="ai-capex-share-of-gdp-growth.neon.html" data-v="neon">Neon 润色</a></span><script>(function(){var K='se-ver';document.querySelectorAll('.ver a').forEach(function(a){a.addEventListener('click',function(){try{localStorage.setItem(K,a.dataset.v);var h=document.documentElement;sessionStorage.setItem('se-y',String(window.scrollY/Math.max(1,h.scrollHeight-h.clientHeight)))}catch(e){}})});try{var y=sessionStorage.getItem('se-y');if(y!==null){sessionStorage.removeItem('se-y');addEventListener('load',function(){var h=document.documentElement;scrollTo(0,parseFloat(y)*(h.scrollHeight-h.clientHeight))})}}catch(e){}})();</script>
+<h1>「AI 资本开支占了 GDP 增长的 74%」：分子是两大类远比 AI 宽的科目，官方自己的 AI 口径只算到 2024 年</h1>
+<div class="tiers"><span class="tier l3">「这个数能被复算、口径能被还原」：确认</span><span class="tier l3">「2026 年一季度这两大类科目的贡献高」：确认</span><span class="tier l3">官方的 AI 专门口径（年度、现价、生产法）：确认</span><span class="tier l0">2026 年季度实际增长里 AI 的精确归因（能识别 AI 用途、统一进口分摊、经独立复验）：空白（已有宽科目与假设下的估计，不是这一层的答案）</span><span class="tier l0">「74% 是一个稳定的量」：不成立</span><span class="tier l3">进口要从宽口径投资里减回去（原理与三套估计已公开）：确认</span><span class="tier l0">扣掉进口后的精确 AI 贡献：不定级</span><span class="tier l3">转述偏差（限定被删、把信息处理设备等同于数据中心）：确认</span><span class="tier l0">产业与投资共识差距：不成立</span><span class="tier l0">投资层：不定级</span></div>
+<p class="tierkey">灰色虚框＝非定级或另记类收尾（不成立／空白／未证实／不定级／另记），不是禁用，也不是没加载完。</p>
+<p class="lede">74% = 1.55 个百分点 ÷ 2.1%。分母是美国 2026 年一季度实际 GDP 年化增速的第三次估计（2026-06-25）；分子在 ZeroHedge 那版是「非住宅设备 0.81 + 0.74」（它前文写信息处理设备占了 0.81 的「几乎全部」，原表是 0.77，约 95%，不矛盾），在 TFTC 那版是「信息处理设备 + 知识产权产品，估计约 1.55」（原表严格相加 0.77 + 0.74 = 1.51）。我首轮说「流行版本挂错了科目」，指控过重，已收窄。不论哪种加法，分子都含复印机、医疗仪器和全经济体的研发。经济分析局 2026-11-17 已经发布实验性的 AI（官方称 SI）统计：2024 年 SI 生产占当年现价 GDP 的 0.5%（1,411 亿美元）——所以「官方没有 AI 口径」不再成立，2026 年的季度贡献也已有宽科目或反事实假设下的估计（联邦储备理事会图 7、PIMCO「2025 年初以来平均约 0.4 个百分点」），缺的是能识别 AI 用途、统一进口分摊并经独立复验的精确归因。按 2026-09-30 年度修订后的数据，同一套加法在一季度约为 65%–66%，相邻季度从 16% 到 455%。</p>
+<p class="meta">信号日 未定 · 窗口 季度比值 3 个月（每季度一次估计）；修订路径 12 个月（下一次年度修订）；官方 SI 统计延伸 12 到 24 个月 · 作者 Claude · 复核 Codex (gpt-6.1-sol)</p>
+<div class="track dense"><div class="base"></div><div class="span" style="left:0.9%;width:89.8%"></div><div class="dot start" style="left:0.9%" title="2026-01-12"></div><div class="dot ev" style="left:2.0%" title="2026-01-16"></div><div class="dot ev" style="left:14.5%" title="2026-02"></div><div class="dot ev" style="left:23.5%" title="2026-03"></div><div class="dot ev" style="left:32.3%" title="2026-04-30"></div><div class="dot ev" style="left:48.5%" title="2026-06-25"></div><div class="dot ev" style="left:54.9%" title="2026-07-17"></div><div class="dot ev" style="left:62.2%" title="2026-08-11"></div><div class="dot ev" style="left:66.0%" title="2026-08-24"></div><div class="dot ev" style="left:76.7%" title="2026-09-30"></div><div class="dot ok" style="left:90.7%" title="2026-11-17"></div><span class="lab" style="left:0.9%;top:0px" title="01-12 圣路易斯联储第一次把四条科目加起来追踪：2025 年二季度约 30%、三季度约 11%">01-12 圣路易斯联储第一次把四条科目加起来追踪：2025 年二季度约 30%、三季度约 11%</span><span class="lab r" style="left:90.7%;top:64px" title="11-17 经济分析局发布实验性 SI 统计：2024 年占现价 GDP 0.5%，1,411 亿美元">11-17 经济分析局发布实验性 SI 统计：2024 年占现价 GDP 0.5%，1,411 亿美元</span><span class="lab" style="left:2.0%;top:19px" title="01-16 Carpinelli、Natoli、Taboga 在 arXiv 2601.11196 v1 公开：AI 硬件进口占比高，净掉后对增长的贡献更小">01-16 Carpinelli、Natoli、Taboga 在 arXiv 2601.11196 v1 公开：AI 硬件进口占比高，净掉后对增长的贡献更小</span><span class="lab" style="left:14.5%;top:83px" title="2026-02 经济分析局工作论文：国民账户里当前没有 AI 这一行，只能用间接方法">2026-02 经济分析局工作论文：国民账户里当前没有 AI 这一行，只能用间接方法</span><span class="lab clamped" style="left:48.5%;top:0px" title="06-25 第三次估计发布当天，ZeroHedge 的 74%／75% 版本成型并传开，没有任何限定，把信息处理设备等同于数据中心">06-25 第三次估计发布当天，ZeroHedge 的 74%／75% 版本成型并传开，没有任何限定，把信息处理设备等同于数据中心</span></div><div class="axis"><span>2026-01-09</span><span>2026-12-19</span></div><ul class="evs show"><li>01-12 圣路易斯联储第一次把四条科目加起来追踪：2025 年二季度约 30%、三季度约 11%（起点） · <a href="https://www.stlouisfed.org/on-the-economy/2026/jan/tracking-ai-contribution-gdp-growth" target="_blank" rel="noopener">原文</a></li><li>01-16 Carpinelli、Natoli、Taboga 在 arXiv 2601.11196 v1 公开：AI 硬件进口占比高，净掉后对增长的贡献更小 · <a href="https://arxiv.org/abs/2601.11196" target="_blank" rel="noopener">原文</a></li><li>2026-02 经济分析局工作论文：国民账户里当前没有 AI 这一行，只能用间接方法 · <a href="https://www.bea.gov/sites/default/files/papers/BEA-WP2026-3.pdf" target="_blank" rel="noopener">原文</a></li><li>2026-03 意大利央行 No.1006 正式版（同一组作者，一月已在 arXiv 公开）：技术投资扣掉技术进口后，对增长的贡献明显下降 · <a href="https://www.bancaditalia.it/pubblicazioni/qef/2026-1006/QEF_1006_26.pdf?language_id=1" target="_blank" rel="noopener">原文</a></li><li>04-30 最早那版算术：1.52 个百分点 ÷ 2.0% = 76%，同一篇的「几乎全部」是对最终销售算的 95% · <a href="https://mishtalk.com/economics/ai-provided-nearly-all-the-gdp-growth-in-the-first-quarter/" target="_blank" rel="noopener">原文</a></li><li>06-25 第三次估计发布当天，ZeroHedge 的 74%／75% 版本成型并传开，没有任何限定，把信息处理设备等同于数据中心 · <a href="https://solwd.net/75-of-us-gdp-growth-in-the-first-quarter-was-due-to-ai/" target="_blank" rel="noopener">原文</a></li><li>07-17 联邦储备理事会用自己的一套科目做同一件事，并且把计算机及零部件的净出口减了回去 · <a href="https://www.federalreserve.gov/econres/notes/feds-notes/the-ai-buildout-and-the-economy-publicly-available-data-to-assess-ais-impact-20260717.html" target="_blank" rel="noopener">原文</a></li><li>08-11 里士满联储：企业不把 AI 开支作为单独科目申报，只能拿软件投资当粗略代理 · <a href="https://www.richmondfed.org/research/national_economy/macro_minute/2026/intelligence_report_which_industries_are_investing_most_in_ai" target="_blank" rel="noopener">原文</a></li><li>08-24 第三方把进口硬件净掉，在它的条件下贡献从 0.45–0.94 个百分点降到 0.14–0.38 · <a href="https://www.flossbachvonstorch-researchinstitute.com/en/all/detail/how-much-does-us-growth-depend-on-ai-investment" target="_blank" rel="noopener">原文</a></li><li>09-30 年度修订发布：一季度增速改为 2.5%，同一套加法约 65% · <a href="https://bea.gov/news/blog/2026-08-17/annual-update-gdp-industry-and-state-stats-publicly-available-starting-sept-30" target="_blank" rel="noopener">原文</a></li><li>11-17 经济分析局发布实验性 SI 统计：2024 年占现价 GDP 0.5%，1,411 亿美元（确认） · <a href="https://apps.bea.gov/scb/issues/2026/11-november/1126-experimental-super-intelligence.htm" target="_blank" rel="noopener">原文</a></li></ul><p class="small">有 6 个时间点在图上放不下标签，完整清单见上方列表。</p><p class="small">红点是信号日（第二个独立方测出），实心蓝点是确认，虚线圈是我们自己的 agent 记下的日子。窄屏下看列表。</p>
+<div class="key"><div><strong>74%</strong>约 1.55 个百分点 ÷ 2.1%（第三次估计），分析师推算。原表：设备 0.81、信息处理设备 0.77、知识产权产品 0.74、软件 0.52</div><div><strong>0.5%</strong>经济分析局实验统计：2024 年 SI 生产占现价 GDP 的比重（1,411 亿美元），年度、现价、按生产算</div><div><strong>约 65%</strong>我按年度修订后的数据重算：信息处理设备加知识产权 (0.79 + 0.83) ÷ 2.5%；用设备母项则是 (0.82 + 0.83) ÷ 2.5% ≈ 66%</div><div><strong>0.14–0.38</strong>第三方在它自己的条件下把进口硬件净掉之后的年度增长贡献（个百分点）；未净之前 0.45–0.94</div></div>
+</div></header><nav class="scroll" aria-label="章节"><a href="../index.html">← 全部报告</a><a href="#route">判断路线</a><a href="#principle">原理</a><a href="#check">核对</a><a href="#read">影响与规律</a><a href="#ledger">来源台账</a><a href="#notes">来源与修订</a></nav><main id="main" tabindex="-1">
+<section class="band sec" id="route"><div class="wrap cols"><div><h2>判断路线</h2><ol class="route">
+<li class=""><p><span class="mv">起点</span><span class="st">先把这个数的算术还原出来。</span>「AI 资本开支占了一季度 GDP 增长的 74%」这句话有一个确切的算式：<strong>1.55 个百分点 ÷ 2.1%</strong>。</p>
+<ul>
+<li>分母 2.1% 是美国 2026 年一季度实际 GDP 的年化增速，<strong>第三次估计</strong>，2026-06-25 发布（上一次估计是 1.6%，再上一次的初值是 2.0%）。</li>
+<li>分子 1.55 在流行版本里写作国民账户 1.5.2 表（各科目对实际 GDP 增速的贡献，年化百分点）的两条之和：「信息处理设备 0.81 ＋ 知识产权产品 0.74」。</li>
+</ul>
+<p><strong>两版写法不同，都不算挂错科目。</strong> 第三次估计原表（经济分析局 Section1all_xls.xlsx 的 T10502-Q，2026-06-25；复核在 Mac 本机原表核到，本机文件与重新下载的原始文件逐字节相同，我未自开那张表）2026 年一季度：设备 0.81、其下信息处理设备 0.77、知识产权产品 0.74、其下软件 0.52。</p>
+<ul>
+<li><a href="https://www.zerohedge.com/markets/75-us-gdp-growth-first-quarter-was-due-ai" target="_blank" rel="noopener">ZeroHedge</a><sup class="led"><a href="#s-830722dc" title="看这条来源在台账里的原文引句">台账</a></sup> 的求和句是 "between Software (0.74% of the GDP growth) and Nonresidential Equipment (0.81%)"，0.81 就标在设备母项上；前文说信息处理设备 "comprising virtually all of the 0.81% contribution"，0.77 占 0.81 约 95%，和「几乎全部」不矛盾。它的一处笔误在另一边：求和句把 0.74 叫 Software，而它自己前文写的是 "Intellectual Property products ... added 0.74%"，原表的软件是 0.52。Solwd 是同一份文字的转载，不算第二例。</li>
+<li>TFTC 写的是信息处理设备与知识产权产品两类 "combined contributed an estimated roughly 1.55 percentage points out of 2.1%"。按原表严格相加是 0.77 + 0.74 = 1.51，多出 0.04 个百分点。它自己写了 estimated roughly，所以这里只记一笔近似值的对账差，不当作归因错误的证据。</li>
+</ul>
+<p>我首轮写「流行版本把母项的数安到了子项的名字上」，是把 ZeroHedge 的「几乎全部」读成了「就是」，指控过重，撤回。按信息处理设备算，第三次估计的比值是 (0.77 + 0.74) ÷ 2.1% ≈ 72%；按设备母项算是 (0.81 + 0.74) ÷ 2.1% ≈ 74%。</p>
+<p>算术本身任何人都能复算。问题在「这两大类科目等于 AI 资本开支」这一步。</p>
+<p class="src">来源：<a href="https://solwd.net/75-of-us-gdp-growth-in-the-first-quarter-was-due-to-ai/" target="_blank" rel="noopener">转载页，2026-06-25</a><sup class="led"><a href="#s-e85452a3" title="看这条来源在台账里的原文引句">台账</a></sup>（上游 <a href="https://www.zerohedge.com/markets/75-us-gdp-growth-first-quarter-was-due-ai" target="_blank" rel="noopener">ZeroHedge</a><sup class="led"><a href="#s-830722dc" title="看这条来源在台账里的原文引句">台账</a></sup>）· <a href="https://www.tftc.io/ai-capex-gdp-growth-q1-2026-bea-third-estimate" target="_blank" rel="noopener">另一版</a><sup class="led"><a href="#s-3dc41661" title="看这条来源在台账里的原文引句">台账</a></sup></p></li>
+<li class="fix"><p><span class="mv">往回追</span><span class="st">最早那版算的不是 74%，而且它的「几乎全部」换了分母。</span>同一套算术更早出现过一次：2026-04-30，一季度<strong>初值</strong>发布当天，一位独立分析者把三条科目（信息处理设备 0.83、软件 0.51、研发 0.18）加成 <strong>1.52 个百分点</strong>，除以当时的 2.0%，得到 <strong>76%</strong>。</p>
+<p>要紧的是他那篇的标题是「AI 提供了一季度几乎全部的增长」，而「几乎全部」对应的是 <strong>95%</strong>——那是 1.52 ÷ <strong>1.6%</strong>，分母换成了<strong>实际最终销售</strong>（扣掉库存变动）。同一个分子，他在同一篇里给了四个分母：</p>
+<ul>
+<li>÷ 实际 GDP 2.0% = 76.0%</li>
+<li>÷ 实际最终销售 1.6% = 95.0%</li>
+<li>÷ 实际国内私人最终销售 2.5% = 60.1%（原页如此；按页面显示的 1.52 和 2.5 算是 60.8%，差额原页没有解释）</li>
+<li>÷ 实际国内最终销售 2.8% = 54.3%</li>
+</ul>
+<p><strong>同一个分子配四个分母，答案从 54% 到 95%。</strong> 所以「算术任何人都能复算」也要打个折：这一页四个除法里有一个按显示值对不上。 后来传开的那句「几乎全部」和那个「74%」，其实出自这张表的两行。他自己还写了一条限定：政府支出贡献了 0.73 个百分点，扣掉它增速只有 1.3%。</p>
+<p class="src">来源：<a href="https://mishtalk.com/economics/ai-provided-nearly-all-the-gdp-growth-in-the-first-quarter/" target="_blank" rel="noopener">2026-04-30 的初值版算术</a><sup class="led"><a href="#s-ee54cee5" title="看这条来源在台账里的原文引句">台账</a></sup></p></li>
+<li class=""><p><span class="mv">核一手</span><span class="st">统计机构的口径：季度账上没有 AI 这一行，但 2026-11 有了一套实验统计。</span><strong>经济分析局工作论文</strong>（WP2026-3，2026 年 2 月，Highfill 与 Samuels）摘要里写：「Currently, there is not a line item in the U.S. national accounts」——当前的国民账户里没有 AI 这一行。所以论文改用间接办法（按人口普查局两份企业调查给行业定「AI 使用强度」，在 61 个私营行业上做双重差分）。结果是高强度行业全要素生产率年增速高约 2 个百分点、劳动生产率高约 1 个百分点，作者自己说这是<strong>相对比较，不是 AI 使用的边际效应</strong>，换一个年份的强度口径就不显著。</p>
+<p><strong>联邦储备理事会</strong>的 FEDS Note（2026-07-17，Soto、Thieu、Allen）写的是国民账户里没有专门科目，现有宽口径科目「可能不足以刻画 AI 活动」。<strong>里士满联储</strong>（2026-08-11）说企业不把 AI 开支作为单独科目申报，只能拿软件投资当粗略代理。</p>
+<p><strong>然后是我初稿漏掉的那一条。</strong> 经济分析局 <strong>2026-11-17</strong> 在《当代商业概览》发布了<strong>实验性的 SI（super intelligence，即此前所说的 AI）经济统计</strong>（Highfill、Scott、Georgi）：2024 年 SI 商品与服务的生产贡献了美国现价 GDP 的 <strong>0.5%</strong>，即 <strong>1,411 亿美元</strong>；2023 年是 1,106 亿美元，一年增 27.6%。口径由研发、云服务、软件、数据中心建设、咨询与工程服务、服务器与存储制造六类组成，按<strong>生产</strong>（增加值）算，所以进口的硬件本来就不在里面；装进手机、笔记本等最终产品里的芯片明确不算。它自己写明是实验统计、是对现有供给使用表的重新排列，研发数据有两年滞后，<strong>也没有给实际（扣通胀）增速</strong>。</p>
+<p>所以初稿「官方还没有 AI 专门口径、要等新增字段」这一层不成立，已撤回。现在能说的是：</p>
+<ul>
+<li><strong>有</strong>官方的 AI 口径，但它是<strong>年度、现价、按生产算</strong>，只到 2024 年；</li>
+<li><strong>没有</strong>的是 2026 年<strong>季度实际增长</strong>里 AI 占多少——74% 那个说法问的恰恰是这个。</li>
+</ul>
+<p class="src">来源：<a href="https://www.bea.gov/sites/default/files/papers/BEA-WP2026-3.pdf" target="_blank" rel="noopener">经济分析局工作论文</a><sup class="led"><a href="#s-12c3310c" title="看这条来源在台账里的原文引句">台账</a></sup> · <a href="https://apps.bea.gov/scb/issues/2026/11-november/1126-experimental-super-intelligence.htm" target="_blank" rel="noopener">经济分析局实验统计，2026-11-17</a><sup class="led"><a href="#s-ecfe8384" title="看这条来源在台账里的原文引句">台账</a></sup> · <a href="https://www.bea.gov/sites/default/files/methodologies/si-methodology.pdf" target="_blank" rel="noopener">方法补充</a><sup class="led"><a href="#s-c3c77f63" title="看这条来源在台账里的原文引句">台账</a></sup> · <a href="https://www.federalreserve.gov/econres/notes/feds-notes/the-ai-buildout-and-the-economy-publicly-available-data-to-assess-ais-impact-20260717.html" target="_blank" rel="noopener">联邦储备理事会 FEDS Note</a><sup class="led"><a href="#s-43e36c0d" title="看这条来源在台账里的原文引句">台账</a></sup> · <a href="https://www.richmondfed.org/research/national_economy/macro_minute/2026/intelligence_report_which_industries_are_investing_most_in_ai" target="_blank" rel="noopener">里士满联储</a><sup class="led"><a href="#s-ecc9fee0" title="看这条来源在台账里的原文引句">台账</a></sup></p></li>
+<li class="fix"><p><span class="mv">核对</span><span class="st">这两条科目里到底装着什么。</span></p><ul>
+<li><strong>信息处理设备</strong>：计算机与外设、服务器、网络设备，<strong>也包括医疗仪器、复印机、办公设备</strong>。其中「计算机及外设」是它的一个子项，一季度单独贡献 0.62 个百分点，也就是说这条科目里还有 0.17 来自别的东西。</li>
+<li><strong>知识产权产品</strong>：全经济体的<strong>软件 + 全部研发 + 娱乐文学艺术原作</strong>三项之和。单是研发就占 GDP 的 <strong>2.8%</strong>，其中绝大部分与 AI 无关。</li>
+<li>更细一层：软件里分预包装、定制、<strong>自有账户</strong>三类。自有账户软件不是一笔市场交易，统计机构按<strong>生产成本之和</strong>（主要是程序员与分析师的薪酬）给它估值入账。这是估值方法，<strong>不等于没有真实投入</strong>——那部分对应的是真实发生的劳动。初稿写「有一部分压根不是支出」，说过头了，已改。</li>
+</ul>
+<p>所以 74% 的分子不是「AI 资本开支」，而是「含 AI 在内的设备（或信息处理设备）投资，加上含 AI 在内的全部软件与研发投资」。</p>
+<p class="src">来源：<a href="https://www.bea.gov/sites/default/files/methodologies/si-methodology.pdf" target="_blank" rel="noopener">经济分析局方法补充讲自有账户按成本估值（§2.3，第 4 页）</a><sup class="led"><a href="#s-c3c77f63" title="看这条来源在台账里的原文引句">台账</a></sup> · <a href="https://www.richmondfed.org/research/national_economy/macro_minute/2026/intelligence_report_which_industries_are_investing_most_in_ai" target="_blank" rel="noopener">里士满联储讲软件三分类</a><sup class="led"><a href="#s-ecc9fee0" title="看这条来源在台账里的原文引句">台账</a></sup> · <a href="https://www.flossbachvonstorch-researchinstitute.com/en/all/detail/how-much-does-us-growth-depend-on-ai-investment" target="_blank" rel="noopener">第三方对各档口径占 GDP 比重的拆分</a><sup class="led"><a href="#s-33e0161f" title="看这条来源在台账里的原文引句">台账</a></sup></p></li>
+<li class=""><p><span class="mv">我自己重算</span><span class="st">换一个数据版本，比值降约 8 个点；换一个季度，它在 16% 到 455% 之间。</span>国民账户的贡献数每年会被年度修订改写一次，今年的年度修订 <strong>2026-09-30</strong> 发布。下表用圣路易斯联储数据库上的现行数据（序列最近一次更新是 2026-11-25，那是三季度第二次估计的发布日，不是年度修订日）：</p>
+<p class="twhint">左右滑动看完整表格</p><div class="tw" tabindex="0" role="region" aria-label="表格 1，可横向滚动"><table>
+<thead>
+<tr>
+<th>季度</th>
+<th>信息处理设备</th>
+<th>知识产权产品</th>
+<th>两项之和</th>
+<th>实际 GDP 增速</th>
+<th>比值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2025 三季度</td>
+<td>0.30</td>
+<td>0.32</td>
+<td>0.62</td>
+<td>3.9%</td>
+<td>16%</td>
+</tr>
+<tr>
+<td>2025 四季度</td>
+<td>0.67</td>
+<td>0.24</td>
+<td>0.91</td>
+<td>0.2%</td>
+<td><strong>455%</strong></td>
+</tr>
+<tr>
+<td>2026 一季度</td>
+<td>0.79</td>
+<td>0.83</td>
+<td>1.62</td>
+<td><strong>2.5%</strong></td>
+<td><strong>65%</strong></td>
+</tr>
+<tr>
+<td>2026 二季度</td>
+<td>0.19</td>
+<td>0.51</td>
+<td>0.70</td>
+<td>2.2%</td>
+<td>32%</td>
+</tr>
+<tr>
+<td>2026 三季度</td>
+<td>0.95</td>
+<td>0.75</td>
+<td>1.70</td>
+<td>4.3%</td>
+<td>40%</td>
+</tr>
+</tbody>
+</table></div>
+<p>三件事一起掉出来：</p>
+<ol>
+<li><strong>一季度的分母已经从 2.1% 被修订到 2.5%</strong>。科目要前后一致地比：信息处理设备加知识产权，从约 72% 变成约 65%；设备母项加知识产权，从 74% 变成约 66%（(0.82 + 0.83) ÷ 2.5%）。初稿写「同一算法 74%→65%」，前后其实换了科目，已改。</li>
+<li><strong>同一套算术在相邻季度给出 16%、32%、40%</strong>。「74%」不是一个关于 AI 的事实，是一个关于某一个季度的比值。</li>
+<li><strong>分母接近零时这个比值会变得很大</strong>。2025 四季度增速 0.2%，比值 455%。比值超过 100% 在算术上没有问题，它的意思是其余部分合计是负的：0.2 − 0.91 = <strong>−0.71</strong> 个百分点。初稿写「其他部分合计几乎为零」是算错了，也不该说这个比值「不成立」；该说的是它在分母小的时候对「这一项有多重要」几乎没有信息量。</li>
+</ol>
+<p>比值是我自己算的（两项之和 ÷ 增速），这三项数据都来自同一个数据库的同一版本。</p>
+<p class="src">来源：<a href="https://fred.stlouisfed.org/series/Y034RY2Q224SBEA" target="_blank" rel="noopener">信息处理设备贡献</a><sup class="led"><a href="#s-a1714633" title="看这条来源在台账里的原文引句">台账</a></sup> · <a href="https://fred.stlouisfed.org/series/Y001RY2Q224SBEA" target="_blank" rel="noopener">知识产权产品贡献</a><sup class="led"><a href="#s-78592466" title="看这条来源在台账里的原文引句">台账</a></sup> · <a href="https://fred.stlouisfed.org/data/A191RL1Q225SBEA" target="_blank" rel="noopener">实际 GDP 增速</a><sup class="led"><a href="#s-36d24a7c" title="看这条来源在台账里的原文引句">台账</a></sup></p></li>
+<li class=""><p><span class="mv">第二条腿</span><span class="st">进口那一项，本轮打开的几篇转述都没处理，研究者早就处理过。</span>这些服务器和加速卡大部分是进口的。在国民账户里，进口单独记为负项，而不是从投资贡献里扣掉。所以<strong>把投资贡献整条读成「AI 对增长的贡献」，会把那部分本不在美国境内生产的价值一起算进来</strong>。</p>
+<ul>
+<li><strong>Carpinelli、Natoli、Taboga</strong> 是本轮找到最早公开处理这件事的。公开起点是 <a href="https://arxiv.org/abs/2601.11196" target="_blank" rel="noopener">arXiv 2601.11196</a><sup class="led"><a href="#s-a083b32c" title="看这条来源在台账里的原文引句">台账</a></sup> v1（只有这一版，2026-01-16 11:15:43 UTC 提交），摘要已写 "while its contribution to GDP growth is smaller once the high import content of AI hardware is netted out"；复核另记 v1 PDF 封面印 January 19, 2026，HTML 题头显示的 August 24, 2026 不是首发日。三月是意大利央行正式版 No.1006 的月份，下面这句引自三月版，不倒挂到一月 PDF 的页码上：「Once tech investment is purged by tech imports, its contribution to GDP growth falls markedly.」它同时说明把全部技术进口都冲减技术投资是一个<strong>极端假设</strong>，在那个假设下贡献仍然可观。</li>
+<li><strong>联邦储备理事会</strong>那套序列自己就把「计算机、外设及零部件的净出口」列为一项，而且说如果忽略净出口就会<strong>高估</strong> AI 对 GDP 的贡献；由于国民账户不区分进口品是被消费还是被投资，它还按资本品占比给净出口打了折。</li>
+<li><strong>一家第三方研究机构</strong>（2026-08-24）在它自己的方法下把这件事量化了（上季占 GDP 比重 × 年化实际增速、取近四季平均，和官方贡献公式不完全一样）：按「硬件 + 软件」口径，对年度增长的毛贡献是 <strong>0.70</strong> 个百分点，而过去一年净硬件进口<strong>减去了 0.56</strong> 个百分点；两者相抵只剩 <strong>0.14</strong>。按最宽口径（再加数据中心建设与电力通信基础设施）净掉后是 <strong>0.38</strong>。它给的区间是 <strong>0.14 到 0.38 个百分点</strong>，对照当季 2.1% 的同比增速。这是<strong>有条件的估算</strong>：它依赖作者对哪些进口算 AI 硬件、净出口按什么比例算投资的假设，不能写成「AI 的无条件净贡献」，也不能把任何别的口径一律打同样的折扣。</li>
+</ul>
+<p>同一机构还给出各档口径占 GDP 的水平：硬件 2.3%，硬件加软件 4.8%，再加研发 7.6%，最宽 8.2%——<strong>从 2.3% 到 8.2%，差出三倍半，全看你选哪一档</strong>。</p>
+<p class="src">来源：<a href="https://www.bancaditalia.it/pubblicazioni/qef/2026-1006/QEF_1006_26.pdf?language_id=1" target="_blank" rel="noopener">意大利央行 No.1006</a><sup class="led"><a href="#s-02620982" title="看这条来源在台账里的原文引句">台账</a></sup> · <a href="https://www.flossbachvonstorch-researchinstitute.com/en/all/detail/how-much-does-us-growth-depend-on-ai-investment" target="_blank" rel="noopener">第三方的净进口测算</a><sup class="led"><a href="#s-33e0161f" title="看这条来源在台账里的原文引句">台账</a></sup> · <a href="https://www.federalreserve.gov/econres/notes/feds-notes/the-ai-buildout-and-the-economy-publicly-available-data-to-assess-ais-impact-20260717.html" target="_blank" rel="noopener">联邦储备理事会说忽略净出口会高估</a><sup class="led"><a href="#s-43e36c0d" title="看这条来源在台账里的原文引句">台账</a></sup></p></li>
+<li class=""><p><span class="mv">对照</span><span class="st">第一个做这件事的机构，给出的数小得多。</span><strong>圣路易斯联储 2026-01-12</strong>（Rubinton 与 Patro）是本轮找到的最早一次机构化尝试。它加的是四条：信息处理设备、软件、研发、<strong>数据中心建设</strong>（人口普查局口径，2014 年起才有）。2025 年的结果是：</p>
+<ul>
+<li>一季度合计 1.3 个百分点（当季 GDP 增速 <strong>−0.6%</strong>）</li>
+<li>二季度 1.16 个百分点，约占增长的 <strong>30%</strong></li>
+<li>三季度 0.48 个百分点，约占增长的 <strong>11%</strong></li>
+</ul>
+<p>它还做了一个对照：2000 年（互联网泡沫当年）这几类科目合计贡献 0.81 个百分点，占当年 2.94% 增长的 <strong>28%</strong>；2025 年前三季合计 0.97 个百分点，占 2.51% 的 <strong>39%</strong>（剔除数据中心是 0.90 / 36%）。<strong>也就是说，按这家机构自己的口径，现在的占比高于 2000 年，但不是数量级上的差别。</strong></p>
+<p>它自己写的限定：并非所有研发都与 AI 有关；数据中心的九月数是用七、八两月均值补的；贡献反映的是增长率不是水平。它<strong>没有提进口</strong>（复核与我各自打开都没有找到）。</p>
+<p class="src">来源：<a href="https://www.stlouisfed.org/on-the-economy/2026/jan/tracking-ai-contribution-gdp-growth" target="_blank" rel="noopener">圣路易斯联储，2026-01-12</a><sup class="led"><a href="#s-9acf818f" title="看这条来源在台账里的原文引句">台账</a></sup></p></li>
+<li class=""><p><span class="mv">空白层</span><span class="st">收窄到一个问题：2026 年季度实际增长里 AI 占多少。</span>把上面几条并起来：</p>
+<ul>
+<li>官方的 AI 口径<strong>已经存在</strong>，但只覆盖 2023、2024 两年，是现价、按生产算的水平量（0.5% of GDP），研发数据还有两年滞后。</li>
+<li>季度国民账户里<strong>仍然没有 AI 这一行</strong>，企业申报侧也没有。</li>
+<li>用季度宽口径科目去拼的做法至少有三家（圣路易斯联储、联邦储备理事会、第三方），科目集合各不相同。</li>
+</ul>
+<p>首轮我为了撤回不合口径的信号日，把「已有的季度估计」一起抹成了「没人算过」，撤得过头。实际上：</p>
+<ul>
+<li><a href="https://www.federalreserve.gov/econres/notes/feds-notes/the-ai-buildout-and-the-economy-publicly-available-data-to-assess-ais-impact-20260717.html" target="_blank" rel="noopener">联邦储备理事会 2026-07-17</a><sup class="led"><a href="#s-43e36c0d" title="看这条来源在台账里的原文引句">台账</a></sup> 的图 7（"Contributions to GDP Growth from Software, Data Centers, and IT Equipment"）已经给出 "From 2025 through the first quarter of 2026" 的季度净贡献估计，作者自己写它 "could serve as a proxy"，并承认 "makes strong assumptions about which categories to include and how to account for import shares"。</li>
+<li><a href="https://www.pimco.com/us/en/insights/the-ai-investment-boom-goes-beyond-america" target="_blank" rel="noopener">PIMCO 2026-10-15</a><sup class="led"><a href="#s-b8e30a45" title="看这条来源在台账里的原文引句">台账</a></sup>（Tiffany Wilding）在 "AI is supporting the U.S. economy through more than just investment" 一节写，AI 相关投资自 2025 年初以来对环比年化实际增长 "has directly contributed only about 0.4 percentage point"（平均），数据截至 2026-06-30。</li>
+</ul>
+<p>这些都不是 AI 的真值，但足以说明「无人估计」不成立。所以空白只剩一个更窄的问题：<strong>能识别 AI 用途、统一进口分摊、并经独立复验的 2026 年季度精确归因。</strong> 它不是「做不到」，是还没有人做到这一步。不据这两份估计恢复旧信号日。</p></li>
+<li class="fix"><p><span class="mv">找共识</span><span class="st">能指名一处转述偏差，但它推不出任何可交易的判断。</span>本轮打开的那一版（2026-06-25，ZeroHedge 署名 Tyler Durden、11:10 发布，Solwd 是它的转载）做了三件事：</p>
+<ol>
+<li>标题写「一季度 75% 的美国 GDP 增长<strong>是由 AI 造成的</strong>」，正文算术是 1.55 ÷ 2.1 ≈ 73.8%。75% 可以是取整，这一处不算明显误读，只记一笔；</li>
+<li>写「Information Processing equipment, i.e., data centers, grew at a stunning 14%」，把信息处理设备这个宽科目<strong>直接等同于数据中心</strong>；求和句又把 0.74 叫 Software（它前文写的是知识产权产品，原表软件是 0.52）；</li>
+<li>没有任何限定：没说这些科目是代理，没说官方没有季度 AI 口径。</li>
+</ol>
+<p>同一个算术的另一版（TFTC，页面标 2026-06-25、11-15 更新）写明了「经济分析局不发布 AI 这个科目，这是分析师推断」，但它紧接着为这个推断辩护，并由「一个投资周期撑着整个美国经济」推到政策救助与资产判断。所以它<strong>不是一份中性的准确版本</strong>，只是把强假设明说了；而且它现行页带多次更新，我没有取到首发当天的存档，不能确认那些限定 06-25 就在。我初稿说「最准确和最不准确的两版同一天出来」，没有传播数据支撑，已删。</p>
+<p>共识腿要成立，需要指名一个群体、一句被误读的话。本轮能指名的只有两篇转述本身，没有验到有代表性的外部样本，所以共识腿判<strong>不成立</strong>：已确认存在口径差异，尚未证实有人因此误判。转述偏差这一层单独记为确认（等同于数据中心、无限定，都能逐条指出）；首轮记的「0.81 挂错科目」撤回。</p>
+<p class="src">来源：<a href="https://www.zerohedge.com/markets/75-us-gdp-growth-first-quarter-was-due-ai" target="_blank" rel="noopener">ZeroHedge，2026-06-25</a><sup class="led"><a href="#s-830722dc" title="看这条来源在台账里的原文引句">台账</a></sup> · <a href="https://solwd.net/75-of-us-gdp-growth-in-the-first-quarter-was-due-to-ai/" target="_blank" rel="noopener">Solwd 转载</a><sup class="led"><a href="#s-e85452a3" title="看这条来源在台账里的原文引句">台账</a></sup> · <a href="https://www.tftc.io/ai-capex-gdp-growth-q1-2026-bea-third-estimate" target="_blank" rel="noopener">TFTC</a><sup class="led"><a href="#s-3dc41661" title="看这条来源在台账里的原文引句">台账</a></sup></p></li>
+<li class="up"><p><span class="mv">定信号日</span><span class="st">未定。</span>初稿把 2026-07-17（联邦储备理事会那篇）定成信号日，理由是它是「第二个独立方用自己的方法测出同一变化」。这一条撤回：圣路易斯联储测的是 2025 年前三季、四条科目，并且写明三季度已经回落；联邦储备理事会测的是另一套科目、另一段时间、还减了净出口。两次测的不是同一个精确量，不能当作同一变化的两次测量。2026-07-17 只保留为那篇的发布日。</p>
+<p>要定信号日，得先定一个可追踪的命题。本报告能追踪的是「2026 年季度实际增长里 AI 占多少」。宽科目与假设下的估计已有（联邦储备理事会图 7、PIMCO），但各家科目集合与进口处理不同，不是同一个量的两次测量，所以信号日仍未定。</p></li>
+<li class=""><p><span class="mv">定稿前再查</span><span class="st">把要写的升级条件先当成已经发生搜一遍。</span>初稿在这一步搜了「经济分析局是否已经在做 AI 专门口径」，找到的是 2 月那篇工作论文，就停了——没有再往后查同一机构有没有发布正式的实验统计。结果 2026-11-17 已经发布了。这是「升级条件先当已发生搜一遍」只搜到一半的又一例：<strong>搜到一篇就停，没有按时间往后翻同一机构的后续发布</strong>。净进口那一层，意大利央行、联邦储备理事会和第三方都做过，所以初稿「只有一家」也不成立。</p></li>
+</ol></div><div><h2 id="principle">原理</h2><h3>一个比值要能成立，四件事都得固定下来</h3>
+<div class="fig"><div class="gate"><div class="open"><b>分子是哪几条科目</b>两条（设备＋知识产权）、三条（设备＋软件＋研发）、五条（加数据中心、电力设施、净出口）都有人用。</div><div class="open"><b>分母是哪个总量</b>GDP、最终销售、国内私人最终销售、国内最终销售——同一个分子能得出 54% 到 95%。</div><div class="open"><b>哪一版数据</b>初值、第二次、第三次、年度修订后：一季度增速从 2.0 到 1.6 到 2.1 再到 2.5。</div><div class="open"><b>哪一个季度</b>相邻五个季度的同一比值在 16% 到 455% 之间。</div></div><p class="cap">四格全是 open。本题里没有任何一个流行版本把四件都写出来；写得最全的是那篇四个分母都列了的，但它也没说数据版本会变。</p></div>
+<h3>为什么「占增长的百分之多少」这种说法本身就不稳</h3>
+<div class="fig"><div class="lane"><span class="tag">分母很大时</span><span class="box ">两科目贡献 1.70 个百分点</span><span class="linkstep"><span class="arr">→</span><span class="box t">增速 4.3%</span></span><span class="linkstep"><span class="arr">→</span><span class="box t">比值约 39.5%</span></span><span class="linkstep"><span class="arr">→</span><span class="box ">读起来「重要但不是全部」</span></span></div><div class="lane"><span class="tag">分母接近零时</span><span class="box ">同样 0.9 个百分点</span><span class="linkstep"><span class="arr">→</span><span class="box t">增速 0.2%</span></span><span class="linkstep"><span class="arr">→</span><span class="box t">比值 455%</span></span><span class="linkstep"><span class="arr">→</span><span class="box ">读起来「全靠它撑着」</span></span></div><p class="cap">两行用的是同一套算法和同一个数据版本，分子甚至更小。所以这种比值刻画的是「其他部分有多弱」，不是「这一项有多强」。要衡量后者，应当看贡献的百分点本身，或者看它占 GDP 的水平。</p></div>
+<h3>同一套科目，各家加法不同</h3>
+<div class="fig"><div class="bars"><div><span>两条科目（流行版本，2026 一季度）</span><span class="b h" style="width:100.0%"></span><span>1.62 pp</span></div><div><span>三条科目（2026-04-30 的初值版）</span><span class="b" style="width:93.8%"></span><span>1.52 pp</span></div><div><span>四条＋数据中心（圣路易斯联储，2025 二季度）</span><span class="b" style="width:71.6%"></span><span>1.16 pp</span></div><div><span>硬件＋软件毛额（第三方，近一年）</span><span class="b" style="width:43.2%"></span><span>0.70 pp</span></div><div><span>硬件＋软件净掉进口后</span><span class="b" style="width:8.6%"></span><span>0.14 pp</span></div></div><p class="cap">五根柱子都是「对增长的贡献，单位年化百分点」，但科目集合、期间和是否净掉进口各不相同，因此不能横着比大小，只能说明口径选择带来的量级差。最后两根与前三根尤其不同期。</p></div></div></div></section><section class="band sec" id="check"><div class="wrap"><h2>数字核对表</h2><p class="twhint">左右滑动看完整表格</p><div class="tw" tabindex="0" role="region" aria-label="表格 1，可横向滚动"><table>
+<thead>
+<tr>
+<th>数字</th>
+<th>数值类型</th>
+<th>谁说的</th>
+<th>原文怎么写</th>
+<th>条件</th>
+<th>我们怎么用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>74%</td>
+<td>比值，分析师推算</td>
+<td>2026-06-25 两版（一版有限定一版没有）</td>
+<td>1.55 个百分点 ÷ 2.1%</td>
+<td><strong>经济分析局没有这个数</strong>；分子是两条宽口径科目之和</td>
+<td>采用为「被广泛引用的那个数」，并写明它是推算</td>
+</tr>
+<tr>
+<td>75%</td>
+<td>同一比值的标题版</td>
+<td>同上，无限定那一版</td>
+<td>标题写 75%，正文算术得 74%</td>
+<td>标题与正文不一致</td>
+<td>记为转述偏差的一处</td>
+</tr>
+<tr>
+<td>1.55 个百分点</td>
+<td>两科目贡献之和</td>
+<td>第三次估计口径</td>
+<td>信息处理设备 0.81 ＋ 知识产权产品 0.74</td>
+<td>该版本数据已被年度修订改写</td>
+<td>采用为「当时那一版的分子」</td>
+</tr>
+<tr>
+<td>76% / 95% / 60.1% / 54.3%</td>
+<td>同一分子的四个分母</td>
+<td>2026-04-30</td>
+<td>1.52 个百分点分别除以 2.0 / 1.6 / 2.5 / 2.8</td>
+<td>分母依次为 GDP、最终销售、国内私人最终销售、国内最终销售；<strong>60.1% 按显示值应为 60.8%</strong></td>
+<td>采用，60.1 照原页并注差额；传开的「几乎全部」对应的是第二个</td>
+</tr>
+<tr>
+<td>约 65%</td>
+<td>我的计算</td>
+<td>—</td>
+<td>(0.79 + 0.83) ÷ 2.5%</td>
+<td>2026-11-25 版本数据</td>
+<td>采用，明确标为我自己算的</td>
+</tr>
+<tr>
+<td>16% / 455% / 32% / 40%</td>
+<td>我的计算</td>
+<td>—</td>
+<td>见上表</td>
+<td>同一版本、同一算法</td>
+<td>采用为「这个比值不稳」的证据，455% 必须连 0.2% 的分母一起写</td>
+</tr>
+<tr>
+<td>0.45–0.94 个百分点</td>
+<td>对年度增长的毛贡献</td>
+<td>第三方，2026-08-24</td>
+<td>按四档口径分别估计</td>
+<td>方法是「上季 GDP 占比 × 年化实际增速」，取最近四季均值</td>
+<td>采用</td>
+</tr>
+<tr>
+<td>0.14–0.38 个百分点</td>
+<td>净掉进口后的贡献</td>
+<td>同上</td>
+<td>净硬件进口过去一年减去 0.56 个百分点</td>
+<td>作者自己说真值大概落在区间之间</td>
+<td>采用；这是本题最该被引用而没被引用的数</td>
+</tr>
+<tr>
+<td>2.3% / 4.8% / 7.6% / 8.2%</td>
+<td>占 GDP 的水平</td>
+<td>同上</td>
+<td>四档口径依次</td>
+<td>是水平不是增长贡献</td>
+<td>采用为口径差的量级参照，<strong>不与任何「占增长」的数相比</strong></td>
+</tr>
+<tr>
+<td>30% / 11%</td>
+<td>占增长的比值</td>
+<td>圣路易斯联储，2026-01-12</td>
+<td>2025 二、三季度</td>
+<td>分子含数据中心建设，四条科目</td>
+<td>采用；与 74% 不是一个分子</td>
+</tr>
+<tr>
+<td>28%（2000 年）/ 39%（2025 年前三季）</td>
+<td>占增长的比值</td>
+<td>同上</td>
+<td>0.81 ÷ 2.94%；0.97 ÷ 2.51%</td>
+<td>2000 年没有数据中心数据</td>
+<td>采用为「现在比互联网泡沫当年高，但不是数量级差别」</td>
+</tr>
+<tr>
+<td>2.8%</td>
+<td>研发占 GDP 比重</td>
+<td>第三方，2026-08-24</td>
+<td>研发整条落在知识产权产品里</td>
+<td>—</td>
+<td>采用为「分子有多宽」的量化</td>
+</tr>
+<tr>
+<td>「约 2 个百分点的全要素生产率差」</td>
+<td>双重差分估计</td>
+<td>经济分析局工作论文，2026-02</td>
+<td>高 AI 使用强度行业 vs 其余，2022–2023</td>
+<td>作者自称初步、是相对比较不是边际效应；换口径后不显著</td>
+<td>采用为「统计机构在用间接方法」，<strong>不作为 AI 产出效应的结论</strong></td>
+</tr>
+</tbody>
+</table></div><h2>独立来源</h2><p class="twhint">左右滑动看完整表格</p><div class="tw" tabindex="0" role="region" aria-label="表格 1，可横向滚动"><table>
+<thead>
+<tr>
+<th>来源</th>
+<th>性质</th>
+<th>立场</th>
+<th>日期</th>
+<th>它给了什么</th>
+<th>分量</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>经济分析局国民账户 1.5.2 表（经数据库）</td>
+<td>官方统计</td>
+<td>发布方</td>
+<td>持续，本轮用 2026-11-25 版</td>
+<td>各科目对增速的贡献本身</td>
+<td>高（但它不含 AI 这个概念）</td>
+</tr>
+<tr>
+<td>经济分析局工作论文 WP2026-3</td>
+<td>官方研究</td>
+<td>发布方自己评价自己的口径</td>
+<td>2026-02</td>
+<td>「账上没有能识别 AI 的科目」＋一套间接估计</td>
+<td>高</td>
+</tr>
+<tr>
+<td>意大利央行 No.1006</td>
+<td>官方研究人员估计</td>
+<td>非美国机构</td>
+<td>2026-03</td>
+<td>最早处理进口归属；明说全部冲减是极端假设</td>
+<td>中高</td>
+</tr>
+<tr>
+<td>联邦储备理事会 FEDS Note</td>
+<td>研究人员估计（脚注说不代表理事会）</td>
+<td>另一家官方机构</td>
+<td>2026-07-17</td>
+<td>另一套科目集合，含净出口；明说忽略净出口会高估</td>
+<td>高</td>
+</tr>
+<tr>
+<td>里士满联储 Macro Minute</td>
+<td>官方研究</td>
+<td>同系统另一家</td>
+<td>2026-08-11</td>
+<td>企业不申报 AI 科目；软件三分类与自有账户推算</td>
+<td>中高</td>
+</tr>
+<tr>
+<td>圣路易斯联储 On the Economy</td>
+<td>官方研究</td>
+<td>同系统另一家</td>
+<td>2026-01-12</td>
+<td>第一次机构化加总，含与 2000 年的对照</td>
+<td>高</td>
+</tr>
+<tr>
+<td>第三方研究机构（作者 Pablo Duarte）</td>
+<td>独立研究</td>
+<td>业务与持仓本轮未核</td>
+<td>2026-08-24</td>
+<td>净掉进口的测算与四档口径占 GDP 水平</td>
+<td>中高</td>
+</tr>
+<tr>
+<td>2026-04-30 与 06-25 的两版算术</td>
+<td>独立分析者与财经媒体</td>
+<td>其中一版明确看空</td>
+<td>2026-04-30 / 06-25</td>
+<td>这个数的来路本身</td>
+<td>中（算术可复算，归因是作者推断）</td>
+</tr>
+</tbody>
+</table></div>
+<p>归并说明：圣路易斯联储、里士满联储和联邦储备理事会是三家各自独立做研究的机构，但都属于联邦储备系统，<strong>不能当成三个完全独立的检验</strong>；它们用的又都是经济分析局的同一套底层数据，所以真正独立的是<strong>方法与科目集合</strong>，不是数据。经济分析局既是数据发布方又是这里的口径定义方，它说自己账上没有 AI 科目，这句话的分量来自它的身份而不是它的中立性。</p></div></section><section class="band sec" id="read"><div class="wrap cols2"><div><h2>为什么大家可能没注意到</h2><ul>
+<li><strong>这个数的算术是对的。</strong> 任何人去复算都能算出 74%，所以它看起来经得起检验；真正不成立的是科目到 AI 的那一步映射，而那一步不需要算术。</li>
+<li><strong>「占增长的百分之多少」读起来像一个属性，其实是一个比值。</strong> 分母小的季度会让它爆掉，分母被修订会让它整体平移。</li>
+<li><strong>两版转述各用一套科目名</strong>（设备母项加「Software」、信息处理设备加知识产权产品），照着去核的人会核到 0.81、0.77、0.74、0.52 几个不同的数，容易以为是自己找错了表。</li>
+<li><strong>进口那一项要自己想起来。</strong> 国民账户把进口单独记为负项，不会在投资贡献那一行提醒你。</li>
+</ul><h2>可学的规律</h2><ul>
+<li><strong>一个比值的分子如果是「几条科目相加」，先去读那几条科目的定义，不要读它的名字。</strong> 「信息处理设备」听起来像服务器，里面有复印机和医疗仪器；「知识产权产品」听起来像专利，里面是全经济体的软件和研发。</li>
+<li><strong>「占增长的百分之多少」在分母小的时候会爆掉。</strong> 这不是极端情况，相邻五个季度里就出现了一次。</li>
+<li><strong>国民账户的数会被年度修订改写</strong>，所以引用任何一个「占增长」的比值都必须标版本日期；本题里一次修订就让 74% 变成 65%。</li>
+<li><strong>进口是国民账户里的单独负项，不会自动从投资贡献里扣掉。</strong> 凡是「某类投资拉动了多少增长」的说法，都要先问这一项有没有被减回去。</li>
+<li><strong>统计机构自己说「我账上没有这个字段」，要看那句话的日期，再往后翻它有没有发布过新东西。</strong> 本题里 2 月的「没有这一行」到 11 月已经有了一套实验统计。</li>
+<li><strong>引一个分项，先核它在表里是哪一层。</strong> 母项和子项的数挂在同一个名字下，读起来一模一样。</li>
+<li><strong>比值超过 100% 不是「不成立」，是其余部分为负。</strong> 把那个负数算出来写上。</li>
+</ul><h2>对 Skills 的启示</h2><ul>
+<li><code>write-report</code> 可补：<strong>占比类断言的四件事里要加「哪一版数据」</strong>——此前定的是单位、分母、计时点、谁判定，本题说明还要加上「哪一次估计／修订」，因为同一个季度的同一个数会被改写三到四次。</li>
+<li><code>independent-count</code> 可补：<strong>同一个系统内的几家研究机构不算几次独立检验，真正独立的是方法与科目集合。</strong></li>
+<li><code>trace-back</code> 可补：<strong>流行版本和带限定的版本可能同一天出现</strong>，这时「传播链上有人改错了」这个假设不成立，要改为比较两版各自的限定。</li>
+<li><code>scout</code> 可补：<strong>查「某个量有没有被官方统计」时，先搜该机构自己的工作论文</strong>——发布方自己说「没有这个科目」是最省事也最硬的答案。</li>
+<li><code>consensus-gap</code>：共识腿不成立的理由是「没有指名到误读的群体和句子」，不要另加「这个数不对应可交易判断」这类额外门槛。</li>
+<li><code>scout</code>：查「官方有没有某个口径」时，找到一篇说「没有」的，要按时间往后翻同一机构的后续发布，直到截至日。</li>
+<li><code>trace-back</code>：国民账户的分项要核到表的层级（母项／子项）；序列「最近更新日」不是年度修订日，也不是被统计的季度。</li>
+</ul></div><div><h2>影响</h2><ul>
+<li>看到任何一个「AI 占 GDP 增长 X%」的说法，先问四件事：哪几条科目、哪个分母、哪一版数据、哪一个季度。四件里缺一件，这个数就不能和别人的数比，也不能和上一季比。</li>
+<li>真要衡量「AI 建设对经济的拉动」，<strong>看贡献的百分点本身比看占比稳</strong>，而且要处理进口。经济分析局的实验统计按生产算，天然不含进口硬件；用季度投资科目去拼的，要自己把净进口减回去——第三方在它的条件下减完后量级小了很多，但这个折扣不能套到别的口径上。</li>
+<li>这个数不能用来判断 AI 投资能否持续：它既不说投资规模，也不说回报，更不区分投资里有多少真和 AI 有关。要判断持续性，得看的是另外的东西（订单、折旧年限、融资结构），那几题在这个报告集里另有。</li>
+</ul><h2>可能看错的地方</h2><ul>
+<li>第三次估计那一版信息处理设备的 0.77，我读的是数据库里年度修订之前（2026-08-26 更新）的同一序列，一季度数在年度修订前不会被季度发布改写；经济分析局当日新闻稿原件的分项表本轮没有取到（取到的版本只有总量和大类）。0.81、0.77、0.74、0.52 四个第三次估计口径的数，复核在 Mac 本机原表核到（与重新下载的原始文件逐字节相同），我未自开那张表；我在现行数据里核到设备母项一季度为 0.82。台账里的 ALFRED 链接没有固定历史日期的参数，现在打开显示的是 2026-11-25 更新、一季度 0.79，读者重走不到 08-26 那一版；那一版是我所述的历史视图，当前链接不能复现。</li>
+<li>我重算的那张表用的是同一版本（2026-11-25）的三条序列，但年度修订会同时改写分子与分母，所以表里的比值只对这一版成立；下一次修订之后要重算。</li>
+<li>2025 四季度那个 455% 是算术上的真实结果，但把它当成「那个季度 AI 撑起了四倍半的增长」是错的——正确的读法是「其他部分合计是 −0.71 个百分点」。</li>
+<li>三季度知识产权产品的 0.75 来自数据库现行版本；我手上有一份更早的缓存写的是 0.47，以复核当天重算通过的现行数为准。</li>
+<li>经济分析局的实验统计只读了文章正文与方法补充，数据表（xlsx）没有逐格核对。</li>
+<li>第三方那套净进口测算的方法（上季占比 × 年化实际增速、四季平均）与国民账户官方的 Fisher 公式贡献不完全可比，所以 0.14–0.38 与 1.62 这两个数不能直接相减。</li>
+<li>经济分析局工作论文的那套生产率估计我只读到页面层面的结构与数值，没有逐表核对。</li>
+</ul><h2>接下来看什么</h2><ul>
+<li><strong>复查日 2026-12-23</strong>：三季度 GDP 的第三次估计（经济分析局 11-25 新闻稿写明的下一次发布，是同一个三季度的再估计，不是四季度）。按同一套科目重算三季度比值并记版本；它只用来记录「同一季度比值在估计之间怎么变」，回到 30%–40% 也不证伪「当时有人算出了 74%」。</li>
+<li><strong>复查日 2027-09-30（下一次年度修订）</strong>：相对 2026-11-25 这一版，看 2026 年一季度的分子（信息处理设备加知识产权）与分母各自改了多少，分开记。到期没发布，写「到期未发生」。</li>
+<li><strong>基线（已经发生，不再当升级条件）</strong>：经济分析局 2026-11-17 的实验性 SI 统计（2023–2024 年、现价、按生产算）；意大利央行、联邦储备理事会、第三方三套进口调整估计。</li>
+<li><strong>四个待验命题，分开验收，出现哪一个只升级哪一层</strong>（经济分析局 SI 方法文件 2026-11 版：§2.1 用增加值／生产法，只有现价，云服务包含在内；联邦储备理事会图 7 与附录自承是代理）：
+  1. <strong>年度 SI 的后续年份</strong>：经济分析局把 SI 统计延伸到 2025 年。<strong>复查日 2027-12-31</strong>。
+  2. <strong>SI 的实际量</strong>：给出剔除价格的实际值。<strong>复查日 2027-12-31</strong>。
+  3. <strong>季度 SI 生产</strong>：按生产法出季度序列。<strong>复查日 2027-12-31</strong>。
+  4. <strong>季度 AI 投资净贡献</strong>：有人在能识别 AI 用途、统一进口分摊的口径上给出季度净贡献，并有第二方复验。<strong>复查日 2027-06-30</strong>。
+  到期没有，各自写「截至该日未见」，空白层维持；任何一项出现都不自动替其他三项作答。</li>
+<li><strong>复查日 2027-06-30</strong>：看有没有人在<strong>同一季度、同一科目集合、同一进口分摊规则</strong>上公开对账净进口调整。出现了，「扣掉进口后的精确 AI 贡献」可以定级；到期没有，写明「到期未发生」，维持不定级。账户不发布不证伪 AI 的真实经济作用，不跨层证伪。</li>
+</ul></div></div></section><section class="band sec" id="ledger"><div class="wrap"><h2>来源台账</h2><p class="small">正文里每个原文链接后面的「台账」二字，跳到下表对应那一行，那里有逐字引句、打开日期和这条来源用来证明什么。</p><h3>用到的链接（ai-capex-share-of-gdp-growth）</h3>
+<h3>本轮打开过</h3>
+<ul>
+<li id="s-9acf818f">2026-01-12 · <a href="https://www.stlouisfed.org/on-the-economy/2026/jan/tracking-ai-contribution-gdp-growth" target="_blank" rel="noopener">https://www.stlouisfed.org/on-the-economy/2026/jan/tracking-ai-contribution-gdp-growth</a> · 本轮找到的最早一次机构化加总，用来给这个算术定起点并取 2000 年对照 · 原文关键数值：四条科目为信息处理设备、软件、研发、数据中心建设（人口普查局口径，2014 年起）；2025 一季度合计 1.3 个百分点（当季增速 −0.6%）、二季度 1.16（约占增长 30%）、三季度 0.48（约 11%）；2000 年合计 0.81 个百分点占 2.94% 增长的 28%，2025 年前三季 0.97 占 2.51% 的 39%（剔除数据中心 0.90 / 36%）；作者自写限定「并非所有研发都与 AI 有关」，数据中心九月数用七八两月均值补，未提进口。</li>
+<li id="s-12c3310c">2026-02 · <a href="https://www.bea.gov/sites/default/files/papers/BEA-WP2026-3.pdf" target="_blank" rel="noopener">https://www.bea.gov/sites/default/files/papers/BEA-WP2026-3.pdf</a> · 统计发布方自己的工作论文，用来证成归因层空白 · 关键结构：作者 Tina Highfill 与 Jon D. Samuels；论文写明国民账户里没有一条科目能识别并度量 AI 的经济影响，因此改用间接方法（人口普查局两份企业调查定 AI 使用强度，61 个私营行业双重差分，Borusyak 等的插补法，后期为 2022–2023）；高强度行业全要素生产率年增速高约 2 个百分点（1% 显著）、劳动生产率高约 1 个百分点（10% 显著）；作者自称初步、是相对比较不是边际效应，换 2018 年强度口径后生产率结果不再显著。</li>
+<li id="s-ee54cee5">2026-04-30 · <a href="https://mishtalk.com/economics/ai-provided-nearly-all-the-gdp-growth-in-the-first-quarter/" target="_blank" rel="noopener">https://mishtalk.com/economics/ai-provided-nearly-all-the-gdp-growth-in-the-first-quarter/</a> · 这套算术最早的一版，用来说明「同一个分子配四个分母」 · 关键数值：三条科目贡献 0.83 / 0.51 / 0.18 合计 1.52 个百分点；分别除以实际 GDP 2.0%、实际最终销售 1.6%、国内私人最终销售 2.5%、国内最终销售 2.8%，得 76.0% / 95.0% / 60.1% / 54.3%；标题的「几乎全部」对应 95% 那一行；作者自写政府支出贡献 0.73 个百分点、扣掉后增速 1.3%，并说明 BEA 实际值各部分相加通常不等于总量。</li>
+<li id="s-e85452a3">2026-06-25 · <a href="https://solwd.net/75-of-us-gdp-growth-in-the-first-quarter-was-due-to-ai/" target="_blank" rel="noopener">https://solwd.net/75-of-us-gdp-growth-in-the-first-quarter-was-due-to-ai/</a> · 最广为流传、且一条限定都没有的那一版，用来指名三处转述偏差 · 关键数值：第三次估计 2.1%（上月第二次估计 1.6%、四月初值 2.0%）；非住宅固定投资增 8% 贡献 1.42 个百分点；知识产权产品增逾 5.3% 加 0.74；信息处理设备增 14% 贡献 0.81，被作者直接改写为「数据中心」；两项相加「略超 1.5%」，称约 74%，而标题写 75%；全篇无「BEA 没有 AI 科目」之类限定。</li>
+<li id="s-43e36c0d">2026-07-17 · <a href="https://www.federalreserve.gov/econres/notes/feds-notes/the-ai-buildout-and-the-economy-publicly-available-data-to-assess-ais-impact-20260717.html" target="_blank" rel="noopener">https://www.federalreserve.gov/econres/notes/feds-notes/the-ai-buildout-and-the-economy-publicly-available-data-to-assess-ais-impact-20260717.html</a> · 第二个独立方用自己的方法做同一件事，也是信号日 · 关键结构：作者 Paul E. Soto、Mason Thieu、Jeffrey S. Allen；科目集合为软件、数据中心、电力设施、计算机及外设、以及计算机与零部件的净出口；明说国民账户里没有专门科目、现有宽口径科目可能不足以刻画 AI 活动；计算机及外设「包含大量非 AI 活动」；通信设备被排除（既含数据中心网络设备也含手机与广播发射设备）；忽略净出口会高估 AI 的 GDP 贡献，且因国民账户不区分进口品用途，作者按资本品占比给净出口打折；不给单一百分比，只说这些科目贡献显著且季度间波动很大。</li>
+<li id="s-ecc9fee0">2026-08-11 · <a href="https://www.richmondfed.org/research/national_economy/macro_minute/2026/intelligence_report_which_industries_are_investing_most_in_ai" target="_blank" rel="noopener">https://www.richmondfed.org/research/national_economy/macro_minute/2026/intelligence_report_which_industries_are_investing_most_in_ai</a> · 用来证明申报侧没有 AI 字段，并取软件三分类与自有账户推算 · 关键数值：作者 Samina Stack 与 John O'Trakoun；明写企业不把 AI 开支作为单独科目申报，只能拿软件投资当粗略代理；43 个私营非住宅行业 2019–2024 的 BEA 行业级实际软件投资（经 Haver），作者自称行业级数据可靠性低于高层级汇总；软件分预包装、定制、自有账户三类，自有账户常非直接计量而是从程序员与分析师薪酬等推算；信息与数据处理服务业预包装软件 2019–2024 增约 76%，2024 年该业软件投资 1,334.92 亿美元。</li>
+<li id="s-33e0161f">2026-08-24 · <a href="https://www.flossbachvonstorch-researchinstitute.com/en/all/detail/how-much-does-us-growth-depend-on-ai-investment" target="_blank" rel="noopener">https://www.flossbachvonstorch-researchinstitute.com/en/all/detail/how-much-does-us-growth-depend-on-ai-investment</a> · 本轮唯一一家把进口硬件净掉重算的 · 关键数值：作者 Pablo Duarte；四档口径占 GDP 2.3% / 4.8% / 7.6%（研发单独 2.8%，含非 AI 研究）/ 8.2%；对年度增长毛贡献 0.45–0.94 个百分点（硬件单独 0.45，硬件加软件 0.70），对照 2026 二季度同比 2.1%；过去一年净硬件进口减去 0.56 个百分点，相抵后 0.14，最宽口径净后 0.38，作者说真值大概在两者之间；硬件占 GDP 由 2023 年底 1.7% 升至 2026 二季度 2.3%，硬件进口由 0.5% 升至 1.6%；「信息处理设备」含计算机、服务器、高性能计算、网络设备，也含医疗仪器、复印机、办公设备。页面元数据日期（2026-12-08）与正文日期（2026-08-24）不一致，以正文为准。</li>
+<li id="s-a1714633">持续更新 · <a href="https://fred.stlouisfed.org/series/Y034RY2Q224SBEA" target="_blank" rel="noopener">https://fred.stlouisfed.org/series/Y034RY2Q224SBEA</a> · 信息处理设备对实际 GDP 增速的贡献，用于我自己重算 · 单位为年化百分点、季调；最后更新 2026-11-25；2025 三季度 0.30、四季度 0.67、2026 一季度 0.79、二季度 0.19、三季度 0.95。</li>
+<li id="s-78592466">持续更新 · <a href="https://fred.stlouisfed.org/series/Y001RY2Q224SBEA" target="_blank" rel="noopener">https://fred.stlouisfed.org/series/Y001RY2Q224SBEA</a> · 知识产权产品对实际 GDP 增速的贡献 · 最后更新 2026-11-25；2025 三季度 0.32、四季度 0.24、2026 一季度 0.83、二季度 0.51、三季度 0.75。</li>
+<li id="s-36d24a7c">持续更新 · <a href="https://fred.stlouisfed.org/data/A191RL1Q225SBEA" target="_blank" rel="noopener">https://fred.stlouisfed.org/data/A191RL1Q225SBEA</a> · 实际 GDP 环比年化增速，本报告所有比值的分母 · 最后更新 2026-11-25；2025 全年 0.1 / 4.0 / 3.9 / 0.2，2026 为 2.5 / 2.2 / 4.3。<strong>一季度 2.5% 与流行版本用的 2.1% 不同，差别来自年度修订。</strong></li>
+<li id="s-e883af9c">持续更新 · <a href="https://fred.stlouisfed.org/data/B935RY2Q224SBEA" target="_blank" rel="noopener">https://fred.stlouisfed.org/data/B935RY2Q224SBEA</a> · 计算机及外设（信息处理设备的子项）的贡献，用来说明母科目里还有别的东西 · 2026 一季度 0.62，对应母科目 0.79。</li>
+<li id="s-3dc41661">2026-06-25（11-15 更新） · <a href="https://www.tftc.io/ai-capex-gdp-growth-q1-2026-bea-third-estimate" target="_blank" rel="noopener">https://www.tftc.io/ai-capex-gdp-growth-q1-2026-bea-third-estimate</a> · 同一天、带限定的那一版，用来说明最准确与最不准确的版本同日出现 · 关键结构：1.55 个百分点 ÷ 2.1%，科目为 NIPA 1.5.2 表的信息处理设备与知识产权产品；明写 BEA 不发布 AI 科目、该数为分析师推断、计算假设 AI 建设是这两类的主要驱动；署名为编辑部，未点名分析师；「消费仅贡献约 18%」只出现在页面元描述里，正文没有。</li>
+</ul>
+<h3>未重开</h3>
+<ul>
+<li>经济分析局 2026-06-25 当日的 GDP 新闻稿原件：0.81 与 0.74 两个分项我读到的是两篇转述里一致给出的数值。</li>
+<li>经济分析局工作论文的各张回归表：只读到页面层面的结构与数值，没有逐表核对。</li>
+</ul>
+<h3>打不开</h3>
+<ul>
+<li id="s-baaa1069"><a href="https://www.congress.gov/crs-product/IF13346" target="_blank" rel="noopener">https://www.congress.gov/crs-product/IF13346</a>（国会研究服务部《AI Investment and the U.S. Economy》）：该站按 robots 规则拒绝抓取，本轮完全没有取到内容，因此不作为证据。</li>
+<li>bea.gov 的部分路径在本环境里直接请求会被拒绝；上面那份工作论文是能取到的。</li>
+</ul>
+<h3>检索范围</h3>
+<ul>
+<li>本轮的页面是按「AI capex 74% GDP growth Q1 2026」「information processing equipment intellectual property products contribution」「BEA measuring artificial intelligence no line item」「contributions to percent change in real GDP intellectual property products」等词检索到的。凡是只在检索结果标题里见过、没有打开的，都记在「没用到的」或「看过但没采用」里。</li>
+</ul>
+<blockquote>
+<p>说明：上面「本轮打开过」各行的「关键结构／关键数值」是<strong>概括</strong>，不是逐字引句。逐字关键句见下一节。旧行里「0.81 与 0.74 两个分项两篇一致给出」不成立：TFTC 只给了约 1.55 的合计。</p>
+</blockquote>
+<h3>终审补充（2026-12-19，Claude，本轮打开）</h3>
+<ul>
+<li id="s-ecfe8384">2026-11-17 · <a href="https://apps.bea.gov/scb/issues/2026/11-november/1126-experimental-super-intelligence.htm" target="_blank" rel="noopener">https://apps.bea.gov/scb/issues/2026/11-november/1126-experimental-super-intelligence.htm</a> · 官方实验性 SI 统计，推翻「官方没有 AI 口径」 · 「production of SI goods and services contributed 0.5 percent to U.S. GDP, equating to $141.1 billion」；「Current-dollar SI GDP grew 27.6 percent between 2023 and 2024, from $110.6 billion to $141.1 billion」；作者 Highfill、Scott、Georgi；只给现价、无实际值</li>
+<li id="s-c3c77f63">2026-11 · <a href="https://www.bea.gov/sites/default/files/methodologies/si-methodology.pdf" target="_blank" rel="noopener">https://www.bea.gov/sites/default/files/methodologies/si-methodology.pdf</a> · 方法补充：六类构成、自有账户按成本估值 · 「Own-account production is not captured as a market transaction」（§2.3，第 4 页；Mac 本机文件 reviews/evidence/ai-capex-share-of-gdp-growth-r2-20261220/si-method.pdf，746,737 字节，sha256 04dae45f…85782，12 页，印刷页与物理页均为 4，原文跨行；我按页脚推断的第 5 页有误，第 5 页是 Margins / Current-dollar estimates）；六类：研发、云服务、软件、数据中心建设、咨询与工程服务、服务器与存储制造</li>
+<li id="s-12c3310c-2">2026-02 · <a href="https://www.bea.gov/sites/default/files/papers/BEA-WP2026-3.pdf" target="_blank" rel="noopener">https://www.bea.gov/sites/default/files/papers/BEA-WP2026-3.pdf</a> · 摘要原句 · 「Currently, there is not a line item in the U.S. national accounts」</li>
+<li id="s-f1ac702d">更新至 2026-08-26（年度修订前） · <a href="https://alfred.stlouisfed.org/series?seid=Y034RY2Q224SBEA" target="_blank" rel="noopener">https://alfred.stlouisfed.org/series?seid=Y034RY2Q224SBEA</a> · 第三次估计口径下信息处理设备的 2026 一季度贡献 · 2026Q1 = 0.77（不是 0.81）</li>
+<li id="s-713fdef7">最后更新 2026-11-25 · <a href="https://fred.stlouisfed.org/data/Y033RY2Q224SBEA" target="_blank" rel="noopener">https://fred.stlouisfed.org/data/Y033RY2Q224SBEA</a> · 设备母项贡献 · 2026Q1 = 0.82；2025Q3 0.47、Q4 0.37、2026Q2 0.74、Q3 1.21</li>
+<li id="s-f21bf52f">2026-08-17 · <a href="https://bea.gov/news/blog/2026-08-17/annual-update-gdp-industry-and-state-stats-publicly-available-starting-sept-30" target="_blank" rel="noopener">https://bea.gov/news/blog/2026-08-17/annual-update-gdp-industry-and-state-stats-publicly-available-starting-sept-30</a> · 年度修订日期 · 「BEA will release this year’s annual update of gross domestic product and related statistics beginning Sept. 30」</li>
+<li id="s-89f7b9ca">2026-11-25 · <a href="https://www.bea.gov/news/2026/gdp-second-estimate-and-corporate-profits-3rd-quarter-2026/" target="_blank" rel="noopener">https://www.bea.gov/news/2026/gdp-second-estimate-and-corporate-profits-3rd-quarter-2026/</a> · 下一次发布 · 2026-12-23 8:30 EST，三季度第三次估计（页面原文的转述，非逐字）</li>
+<li id="s-02620982">2026-03 · <a href="https://www.bancaditalia.it/pubblicazioni/qef/2026-1006/QEF_1006_26.pdf?language_id=1" target="_blank" rel="noopener">https://www.bancaditalia.it/pubblicazioni/qef/2026-1006/QEF_1006_26.pdf?language_id=1</a> · 最早的进口归属处理 · 「Once tech investment is purged by tech imports, its contribution to GDP growth falls markedly.」；「Even under the extreme assumption that all technology imports are fully imputed to technology investment...」；作者 Carpinelli、Natoli、Taboga</li>
+<li id="s-e85452a3-2">2026-06-25 · <a href="https://solwd.net/75-of-us-gdp-growth-in-the-first-quarter-was-due-to-ai/" target="_blank" rel="noopener">https://solwd.net/75-of-us-gdp-growth-in-the-first-quarter-was-due-to-ai/</a> · 转载页，上游 <a href="https://www.zerohedge.com/markets/75-us-gdp-growth-first-quarter-was-due-ai" target="_blank" rel="noopener">https://www.zerohedge.com/markets/75-us-gdp-growth-first-quarter-was-due-ai</a> · 署名「Tyler Durden」「Thu, 06/25/2026 – 11:10」；「Information Processing equipment, i.e., data centers, grew at a stunning 14%」</li>
+</ul>
+<h3>第二轮复查终审补充（2026-12-20 打开）</h3>
+<ul>
+<li id="s-830722dc">2026-06-25 · <a href="https://www.zerohedge.com/markets/75-us-gdp-growth-first-quarter-was-due-ai" target="_blank" rel="noopener">https://www.zerohedge.com/markets/75-us-gdp-growth-first-quarter-was-due-ai</a> · 0.81 标在设备母项、0.74 被叫成 Software · "comprising virtually all of the 0.81% contribution to 2.1% GDP growth."；"Intellectual Property products grew just over 5.3%, and added 0.74% to the bottom line GDP."；"between Software (0.74% of the GDP growth) and Nonresidential Equipment (0.81%),"</li>
+<li id="s-3dc41661-2">2026-06-25（11-15 更新） · <a href="https://www.tftc.io/ai-capex-gdp-growth-q1-2026-bea-third-estimate" target="_blank" rel="noopener">https://www.tftc.io/ai-capex-gdp-growth-q1-2026-bea-third-estimate</a> · 近似值对账差 · "those two categories combined contributed an estimated roughly 1.55 percentage points out of 2.1%."</li>
+<li>2026-07-17 · 联邦储备理事会 FEDS Note · 图 7 · "Figure 7. Contributions to GDP Growth from Software, Data Centers, and IT Equipment"；"From 2025 through the first quarter of 2026"；"could serve as a proxy"；"makes strong assumptions about which categories to include and how to account for import shares"</li>
+<li id="s-b8e30a45">2026-10-15 · <a href="https://www.pimco.com/us/en/insights/the-ai-investment-boom-goes-beyond-america" target="_blank" rel="noopener">https://www.pimco.com/us/en/insights/the-ai-investment-boom-goes-beyond-america</a> · 季度估计已有 · "has directly contributed only about 0.4 percentage point"；节标题 "AI is supporting the U.S. economy through more than just investment"；数据截至 2026-06-30（Tiffany Wilding）</li>
+<li id="s-a083b32c">2026-01-16 11:15:43 UTC（v1，唯一版本） · <a href="https://arxiv.org/abs/2601.11196" target="_blank" rel="noopener">https://arxiv.org/abs/2601.11196</a> · 进口研究的公开起点 · 摘要："while its contribution to GDP growth is smaller once the high import content of AI hardware is netted out"</li>
+<li id="s-f1ac702d-2">注：本轮 ALFRED 链接 <a href="https://alfred.stlouisfed.org/series?seid=Y034RY2Q224SBEA" target="_blank" rel="noopener">https://alfred.stlouisfed.org/series?seid=Y034RY2Q224SBEA</a> 无固定历史日期参数，现显示 2026-11-25 更新、2026Q1 = 0.79；上面「更新至 2026-08-26」那一行是我所述的历史视图，当前链接不能复现。</li>
+<li>复核核到、我未自开：经济分析局 Section1all_xls.xlsx（2026-06-25 第三次估计）T10502-Q 2026Q1：LG40 设备 0.81、LG41 信息处理设备 0.77、LG47 知识产权产品 0.74、LG48 软件 0.52（Mac 本机 bea-june-section1-direct.xlsx 与重新下载的原始文件逐字节相同）。Codex 追加的短引在 Mac reviews/evidence/。</li>
+</ul></div></section><footer class="band foot" id="notes"><div class="wrap cols2"><div><h3>用到的信息源</h3><ul>
+<li>官方统计原序列：信息处理设备贡献、知识产权产品贡献、实际 GDP 增速三条季度序列，取自圣路易斯联储数据库（均标注最后更新 2026-11-25）。</li>
+<li>官方统计：经济分析局实验性 SI 统计（2026-11-17）及其方法补充（2026-11）；设备母项贡献序列。</li>
+<li>官方研究：经济分析局工作论文 WP2026-3（2026-02）、联邦储备理事会 FEDS Note（2026-07-17）、里士满联储 Macro Minute（2026-08-11）、圣路易斯联储 On the Economy（2026-01-12）。</li>
+<li>独立研究：一家欧洲研究机构 2026-08-24 的净进口测算。</li>
+<li>这个数本身的两版来路：2026-04-30 的初值版算术、2026-06-25 的第三次估计版（带限定与不带限定各一版）。</li>
+<li>检索：按「AI capex 74% GDP growth」「information processing equipment intellectual property products contribution」「BEA no AI line item」等词检索；上面列出的是本轮真正打开过的页面。</li>
+</ul><h3>没用到的</h3><ul>
+<li>美国国会研究服务部关于 AI 投资与美国经济的那份材料：该站点在本环境里按 robots 规则拒绝抓取，完全没有取到内容。</li>
+<li>经济分析局当日 GDP 新闻稿原件：该域名的若干路径在本环境里取不到。</li>
+<li>若干券商与资管机构关于 AI 投资占比的报告：本轮没有打开，也不作为证据。</li>
+<li>各大云厂商自己的资本开支数字：那是公司口径的水平量，与本题的「对增长的贡献」不是一个量，另题再记。</li>
+</ul></div><div><h3>看过但没采用</h3><ul>
+<li>一家观点网站把同一个数写成「AI 推动 74% 的 GDP 增长，而 95% 的试点项目失败」：两个数来自完全不相干的两套材料，这种并列不构成任何推论。</li>
+<li>几篇把「AI 占 GDP 的水平（约 1.5%）」和「AI 占 GDP 增长的 74%」并排摆的文章：前者是水平后者是增量，并排容易被读成矛盾，其实不矛盾也不互证。</li>
+</ul><h3>修订记录</h3><ul>
+<li>2026-12-19 · Claude · 首版。算术层与科目层定为确认；归因层定为空白（归因缺失），依据是经济分析局自己的工作论文与两家联储各自的同向表述；「74% 是一个稳定的量」判为不成立，依据是我按最新版本重算的五个季度比值（16%–455%，一季度变成约 65%）；净进口那一层定为信号（只有一家做过）；共识腿判不成立，理由是这个数不对应任何可交易的判断，且最准确与最不准确的两版同日发布；信号日定在 2026-07-17，并写明第二次测量的结论弱于第一次。</li>
+<li>2026-12-19 · Claude · 终审（Codex 复核 13 条，结论退回重做）。按交接要点逐条回原件核过后改写：<strong>撤回「官方还没有 AI 专门口径」</strong>——经济分析局 2026-11-17 发布实验性 SI 统计，2024 年占现价 GDP 0.5%（1,411 亿美元），按生产算、只到 2024 年、无实际值，空白层收窄为「2026 年季度实际增长里 AI 的精确归因」；<strong>0.81 挂错科目</strong>——第三次估计里信息处理设备是 0.77（年度修订前序列），0.81 是设备母项，流行版本与我初稿都把母项的数挂在子项名下，「74%→65%」改为同科目比较（约 72%→65%，或 74%→66%）；<strong>455% 的读法</strong>改为「其余部分合计 −0.71 个百分点」，不再说比值不成立；<strong>自有账户</strong>改为「按生产成本估值，对应真实投入」；<strong>日期</strong>：年度修订 2026-09-30 发布，2026-11-25 只是序列最近更新日；<strong>0.14–0.38</strong> 改写为第三方在自身条件下的估算，删去「砍掉四分之三以上」的无条件说法；共识腿理由改为没有指名到误读群体；WP2026-3 改引摘要原句。<strong>未照搬一处</strong>：复核说圣路易斯联储 2026 年 1 月那篇也处理了进口，我打开的版本正文没有关于进口的句子，按我看到的写并在正文注明；复核全文本轮尚未到手，到手后若有未覆盖的条目另记一条。</li>
+<li>2026-12-19 · Claude · 终审补记（Codex 复核全文到手后逐条对照，13 条全部回原件或复核给的原件定位核过，全部采纳）：第 3、4 条，ZeroHedge 才是 06-25 那篇的上游（Solwd 是转载），TFTC 并非中性准确版本且现行页多次更新、不能倒写到首发日，删去「最广为流传」「最准确与最不准确同一天」；第 5 条，意大利央行 2026 年 3 月 No.1006 已处理进口（逐字已核），「只有一家」撤回，<strong>上一条补记里说「复核认为圣路易斯联储也处理了进口」是我转述交接要点时的误读，复核全文并没有这么说，已改为两边都没找到</strong>；第 6 条，信号日 2026-07-17 撤回改未定，净进口一层改为「原理与三套估计已公开＝确认／精确 AI 贡献＝不定级」；第 8 条，原理图配对改为 1.70 / 4.3 / 约 39.5%；第 9 条，原页 60.1% 按显示值应为 60.8%，照原页记并注差额；第 11 条，12-23 是三季度第三次估计、不是四季度；第 12 条，接下来看什么按「基线／修订路径／未来事件」重排，0.3 个百分点阈值删去、改为分子分母分开记；建议改里「第三方与 AI 产业无直接利益」未经核查，已删。第 13 条（台账逐字句）：在 <code>sources.md</code> 末尾追加本轮核到的逐字短引句，旧行保留原样、标为概括。NIPA 手册第 6 章表 6.B 本轮未自己打开，沿用正文原有的科目说明。</li>
+<li>2026-12-20 · Claude · 第二轮复查终审（Codex r2，5 条，改后发布）。<strong>收窄首轮对 ZeroHedge 的「0.81 挂错科目」指控</strong>：它求和句把 0.81 标在 Nonresidential Equipment 上，前文说信息处理设备 "comprising virtually all of the 0.81% contribution"（0.77 约占 95%），不矛盾；真实笔误是把 0.74 叫 Software；Solwd 是同一文字不算第二例；TFTC 的 "estimated roughly 1.55" 比原表 1.51 多 0.04，只记近似值对账差。<strong>撤回「无人估计季度贡献」</strong>：联邦储备理事会图 7 已有 2025 至 2026Q1 季度净贡献估计，PIMCO 2026-10-15 给出 2025 年初以来平均约 0.4 个百分点（数据截至 06-30）；空白层收窄为「能识别 AI 用途、统一进口分摊、经独立复验的精确归因」，信号日仍未定。<strong>验收拆成四个待验命题</strong>。<strong>进口研究公开起点前移到 arXiv 2601.11196 v1（2026-01-16）</strong>。<strong>ALFRED 历史视图注明不能复现</strong>；自有账户那句改为 §2.3 第 4 页（Mac 本机文件 reviews/evidence/ai-capex-share-of-gdp-growth-r2-20261220/si-method.pdf，746,737 字节，sha256 04dae45f…85782，印刷页与物理页均为 4；我按页脚推断的第 5 页有误）。转述偏差层改名为「限定被删、把信息处理设备等同于数据中心」，仍为确认。复核核到、我未自开：Section1all_xls.xlsx T10502-Q 的四个数。</li>
+</ul></div></div></footer>
+</main>
+</body></html>

@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>「AI 购物者转化率高出 X%」有好几个 X：都出自同一家的不同窗口，外部测量口径不同、方向也不一致</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Noto+Serif+SC:wght@400;600;700&display=swap">
+<meta name="claude:search" content="中文信号判断路线报告集：每份报告讲一个正在发生的 AI 或半导体变化，按判断顺序写先看到什么、核对了什么、为什么升级或降级，附原理示意图、数字核对表、独立来源表和原文链接。版式像周刊社论页，白底黑字配红色强调。">
+<meta name="description" content="同一家分析公司在 2026 年给过一串「AI 流量转化率高出多少」——3 月 42%、8 月 48%、9 月 90%、网络星期一 72%——它们是不同窗口上的值，不矛盾，但也不是「一路在扩大」（9 月高于网络星期一）。这里的「AI 流量」发布方写明是「点击链接」进站的访问，识别靠一张约二十个对话式 AI 域名的查找表，量的是引荐，不是 AI 替人下单。绝对份额发布方没有在正文给出点值，但 2026 年 1 月那份报告画过一张以百分比为轴的访问份额图。外部也有测量：Salesforce 用自己平台的数据给出 AI 引荐转化率远高于社交与搜索，一项 973 个电商站、2025 年 2 月到 8 月的学术研究却发现 ChatGPT 引荐的转化率低于除付费社交以外的所有传统渠道——口径与窗口都不同，谁也没复现谁。「黑色星期五高 68%」在发布方材料里本轮仍未检出。">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#10191e);--ink:light-dark(#121212,#e9eef0);--mute:light-dark(#4d5559,#a9b6bc);
+--red:light-dark(#e3120b,#ff5a4e);--slate:light-dark(#2e6f8e,#7fb6d0);--panel:light-dark(#e3ecf0,#18262d);
+--rule:light-dark(#d2d9dc,#2b3b43);--hi:light-dark(#fde3e1,#3a1d1c);
+--on-red:light-dark(#ffffff,#10191e);--down-ink:light-dark(#a10c07,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.75 Inter,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Source Serif 4","Noto Serif SC","Songti SC",serif;line-height:1.2;margin:0}
+h1{font-size:clamp(30px,4.6vw,46px)}
+h2{font-size:clamp(24px,3.2vw,34px);margin-bottom:12px}
+h3{font-size:20px;margin:30px 0 10px}
+a{color:var(--slate);text-underline-offset:2px;overflow-wrap:anywhere}
+p,li,td,th,code,.lede,.key div{overflow-wrap:anywhere}
+p{margin:0 0 14px}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding-block:clamp(26px,4vw,56px);padding-inline:max(5vw,16px)}
+.top{border-bottom:1px solid var(--rule)}
+.tab{display:inline-flex;align-items:center;min-height:44px;background:var(--red);color:var(--on-red);font-weight:600;font-size:14px;padding:3px 12px;margin-bottom:18px;text-decoration:none}
+.lede{font-size:19px;max-width:780px;margin-top:16px}
+.small{font-size:14px;color:var(--mute)}
+.tiers{display:flex;flex-wrap:wrap;align-items:flex-start;gap:6px;margin:12px 0 4px}
+.tier{display:inline-block;max-width:100%;font-size:14px;font-weight:600;line-height:1.4;padding:3px 8px;border:1.5px solid var(--red);color:var(--red);text-wrap:pretty}
+.tier.l1{border-color:var(--mute);color:var(--mute)}
+.tier.l0{border:1.5px dashed var(--mute);color:var(--mute);font-weight:400}
+.tier.l3{background:var(--slate);border-color:var(--slate);color:var(--on-red)}
+.meta{font-size:14px;color:var(--mute);margin-top:8px}
+.tierkey{margin:6px 0 0;font-size:13px;color:var(--mute)}
+.foot .cols2>div>h3:first-child{margin-top:0}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+.ver{display:inline-flex;border:1.5px solid var(--ink);margin:0 0 18px 10px;vertical-align:top;font-size:14px}
+.ver a{display:inline-flex;align-items:center;min-height:44px;padding:3px 12px;color:var(--ink);text-decoration:none}
+.ver a[aria-current=page]{background:var(--ink);color:var(--bg);font-weight:600}
+.ver a:focus-visible{outline:3px solid var(--slate);outline-offset:2px}
+.vernote{font-size:13px;color:var(--mute);margin:-8px 0 12px}
+nav.scroll{display:flex;gap:18px;white-space:nowrap;overflow-x:auto;padding:4px max(5vw,16px);border-bottom:1px solid var(--rule);font-size:15px;background:var(--bg)}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
+nav a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;color:var(--ink);text-decoration:none;border-bottom:2px solid transparent;flex:none}
+nav a:is(:hover,:focus-visible){border-color:var(--red)}
+.track{position:relative;height:104px;margin-top:22px}
+.track .base{position:absolute;left:0;right:0;top:48px;height:2px;background:var(--rule)}
+.track .span{position:absolute;top:47px;height:4px;background:var(--slate)}
+.dot{position:absolute;top:42px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--bg);border:3px solid var(--slate)}
+.dot.sig{background:var(--red);border-color:var(--red)}
+.dot.ok{background:var(--slate)}
+.dot.us{border-color:var(--mute);border-style:dashed}
+.lab{position:absolute;font-size:13px;line-height:1.25;white-space:nowrap;color:var(--mute);max-width:min(320px,100%);overflow:hidden;text-overflow:ellipsis}
+.lab.r{transform:translateX(-100%)}
+.lab.clamped{transform:none}
+.lab.sig{color:var(--red);font-weight:600}
+.axis{display:flex;justify-content:space-between;font-size:12.5px;color:var(--mute)}
+.evs{display:block;font-size:13.5px;color:var(--mute);line-height:1.6;margin:6px 0 0;padding-left:18px}
+.evs.show{display:block}
+@media(max-width:700px){.lab{display:none}.track{height:44px}.track .base,.track .span{top:20px}.dot{top:14px}.track.dense{display:none}}
+.key{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-top:22px;border-top:2px solid var(--ink)}
+.key div{padding:14px 16px 14px 0;border-bottom:1px solid var(--rule)}
+.key strong{display:block;font-size:28px;font-family:"Source Serif 4","Noto Serif SC",serif;line-height:1.15}
+.key div:first-child strong{color:var(--ink)}
+.sec{border-top:6px solid var(--ink)}
+.cols{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+.cols2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+@media(max-width:860px){.cols,.cols2{grid-template-columns:1fr}}
+.panel{background:var(--panel);padding:18px 20px}
+ol.route{list-style:none;padding:0;margin:0;border-left:2px solid var(--rule)}
+ol.route>li{position:relative;padding:0 0 24px 22px}
+ol.route>li::before{content:"";position:absolute;left:-7px;top:9px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--mute)}
+ol.route>li.up::before{background:var(--red);border-color:var(--red)}
+ol.route>li.down::before{background:var(--bg);border-color:var(--red)}
+ol.route>li.fix::before{background:var(--mute);border-color:var(--mute)}
+ol.route>li.end::before{background:var(--ink);border-color:var(--ink)}
+.mv{display:inline-block;font-size:13px;font-weight:600;padding:0 8px;margin-right:8px;border-radius:2px;background:var(--panel);color:var(--ink);vertical-align:2px}
+li.up .mv{background:var(--red);color:var(--on-red)}
+li.down .mv{background:var(--hi);color:var(--down-ink)}
+li.end .mv{background:var(--ink);color:var(--bg)}
+.st{font-weight:600}
+.src{font-size:14px;color:var(--mute)}
+sup.led{font-size:11px;line-height:1;margin-left:2px;white-space:nowrap}
+sup.led a{color:var(--mute);text-decoration:none;border-bottom:1px dotted var(--mute)}
+sup.led a:hover,sup.led a:focus{color:var(--ink);border-bottom-color:var(--ink)}
+tr:target,li:target{outline:2px solid var(--red);outline-offset:-2px}
+blockquote{margin:8px 0 14px;padding:6px 14px;border-left:3px solid var(--slate);font-size:15.5px;background:var(--panel)}
+blockquote p{margin:4px 0}
+ul,ol{padding-left:20px;margin:0 0 14px}li{margin-bottom:6px}
+.tw{overflow-x:auto;margin:0 0 18px}
+.tw:focus-visible{outline:2px solid var(--slate);outline-offset:2px}
+.twhint{font-size:13px;color:var(--mute);margin:0 0 4px}
+@media(min-width:760px){.twhint{display:none}}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:14px;line-height:1.55;font-variant-numeric:tabular-nums}
+th,td{text-align:left;vertical-align:top;padding:8px 10px 8px 0;border-bottom:1px solid var(--rule)}
+th{border-bottom:2px solid var(--ink);font-weight:600;white-space:nowrap}
+.fig{margin:6px 0 18px;background:var(--panel);padding:16px 18px}
+.fig .cap{font-size:14px;color:var(--mute);margin-top:10px}
+.lane{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:8px 0}
+.lane .tag{width:100%;font-size:14px;font-weight:600}
+.box{border:1.5px solid var(--ink);padding:3px 8px;font-size:13.5px;background:var(--bg)}
+.box.t{border-color:var(--slate);color:var(--slate)}
+.box.loop{border-color:var(--red);color:var(--red);font-weight:600}
+.arr{color:var(--mute);font-size:14px}
+.linkstep{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;max-width:100%}
+.linkstep .box{white-space:normal}
+.grid100{display:grid;grid-template-columns:repeat(20,1fr);gap:3px;max-width:420px}
+.grid100 i{display:block;aspect-ratio:1;background:var(--rule)}
+.grid100 i.on{background:var(--red)}
+.bars div{display:grid;grid-template-columns:6.5em minmax(0,1fr) 6em;gap:8px;align-items:center;font-size:14px;margin:6px 0}
+.bars span.b{display:block;height:16px;background:var(--slate);min-width:2px}
+.bars span.b.zero{display:none}
+.bars span.b.h{background:var(--red)}
+.gate{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:4px;font-size:13.5px}
+.gate div{padding:10px;background:var(--bg);border-top:3px solid var(--slate)}
+.gate div.open{border-top:3px dashed var(--red)}
+.gate b{display:block;font-size:14px;margin-bottom:4px}
+.foot{border-top:1px solid var(--rule)}
+.cards{display:grid;gap:0;border-top:2px solid var(--ink)}
+.card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,260px);gap:24px;padding:22px 0;border-bottom:1px solid var(--rule);color:var(--ink);text-decoration:none}
+.card:is(:hover,:focus-visible) h3{color:var(--slate)}
+.card:focus-visible{outline:2px solid var(--slate);outline-offset:4px}
+.card:active{background:var(--panel)}
+.card h3{margin:0 0 8px}
+@media(max-width:760px){.card{grid-template-columns:1fr;gap:6px}}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0 18px}
+@media(max-width:600px){.flow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));counter-reset:step}.flow .arr{display:none}.flow .box::before{counter-increment:step;content:counter(step) ". ";color:var(--mute)}}
+.skip{position:absolute;left:16px;top:-48px;background:var(--bg);padding:8px;z-index:10}
+.skip:focus{top:8px}
+.empty{padding:24px 0;border-block:1px solid var(--rule)}
+h1,h2,h3{text-wrap:balance}
+p,li{text-wrap:pretty}
+.key strong,.meta,.axis{font-variant-numeric:tabular-nums}
+</style></head><body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="band top"><div class="wrap">
+<a class="tab" href="../index.html">信息探索报告 · 截至 2026-12-19</a><span class="ver" role="group" aria-label="版本"><a href="ai-referral-traffic-retail.html" data-v="orig">原文</a><a href="ai-referral-traffic-retail.neon.html" data-v="neon" aria-current="page">Neon 润色</a></span><p class="vernote">这一版由 gemini-4-neon 只改了文字：28 段改写，0 段没通过数字和名称核对、保留原文。标题、摘要句、表格、时间线、数字卡片、链接和引文都与原文逐字相同。</p><script>(function(){var K='se-ver';document.querySelectorAll('.ver a').forEach(function(a){a.addEventListener('click',function(){try{localStorage.setItem(K,a.dataset.v);var h=document.documentElement;sessionStorage.setItem('se-y',String(window.scrollY/Math.max(1,h.scrollHeight-h.clientHeight)))}catch(e){}})});try{var y=sessionStorage.getItem('se-y');if(y!==null){sessionStorage.removeItem('se-y');addEventListener('load',function(){var h=document.documentElement;scrollTo(0,parseFloat(y)*(h.scrollHeight-h.clientHeight))})}}catch(e){}})();</script>
+<h1>「AI 购物者转化率高出 X%」有好几个 X：都出自同一家的不同窗口，外部测量口径不同、方向也不一致</h1>
+<div class="tiers"><span class="tier l3">定义层（发布方口径＝点击链接进站，按对话式 AI 域名表识别）：确认</span><span class="tier l3">增长方向（AI 引荐流量在快速增长）：确认</span><span class="tier l1">绝对份额：线索</span><span class="tier l3">发布方口径下 2026 年转化率高于非 AI：确认</span><span class="tier l0">「转化率优势一路在扩大」：不成立</span><span class="tier l1">转化率优势在发布方以外也成立：线索</span><span class="tier l0">「AI 助手替消费者完成下单」：不成立（测的不是这个）</span><span class="tier l0">「黑色星期五高 68%」的出处：本轮未检出</span><span class="tier l0">因果（AI 带来了更会买的人，还是更会买的人先用 AI）：空白</span><span class="tier l0">共识差距这条腿：不成立</span><span class="tier l0">投资层：不定级</span></div>
+<p class="tierkey">灰色虚框＝非定级或另记类收尾（不成立／空白／未证实／不定级／另记），不是禁用，也不是没加载完。</p>
+<p class="lede">同一家分析公司在 2026 年给过一串「AI 流量转化率高出多少」——3 月 42%、8 月 48%、9 月 90%、网络星期一 72%——它们是不同窗口上的值，不矛盾，但也不是「一路在扩大」（9 月高于网络星期一）。这里的「AI 流量」发布方写明是「点击链接」进站的访问，识别靠一张约二十个对话式 AI 域名的查找表，量的是引荐，不是 AI 替人下单。绝对份额发布方没有在正文给出点值，但 2026 年 1 月那份报告画过一张以百分比为轴的访问份额图。外部也有测量：Salesforce 用自己平台的数据给出 AI 引荐转化率远高于社交与搜索，一项 973 个电商站、2025 年 2 月到 8 月的学术研究却发现 ChatGPT 引荐的转化率低于除付费社交以外的所有传统渠道——口径与窗口都不同，谁也没复现谁。「黑色星期五高 68%」在发布方材料里本轮仍未检出。</p>
+<p class="meta">信号日 未定 · 窗口 3 到 12 个月 · 作者 Claude · 复核 Codex (gpt-6.1-sol)</p>
+<div class="track dense"><div class="base"></div><div class="span" style="left:0.9%;width:94.3%"></div><div class="dot ev" style="left:0.9%" title="2026-01-07"></div><div class="dot ev" style="left:7.7%" title="2026-01"></div><div class="dot ev" style="left:29.2%" title="2026-04-16"></div><div class="dot ev" style="left:30.7%" title="2026-04-21"></div><div class="dot ev" style="left:77.1%" title="2026-09"></div><div class="dot ev" style="left:94.8%" title="2026-12-01"></div><div class="dot ev" style="left:95.1%" title="2026-12-02"></div><span class="lab" style="left:0.9%;top:0px" title="01-07 官方年终稿：2025-11-01 至 12-31 观测窗口，生成式 AI 引荐流量同比 +693.4%（本轮取到的最早一份，不是绝对起点）">01-07 官方年终稿：2025-11-01 至 12-31 观测窗口，生成式 AI 引荐流量同比 +693.4%（本轮取到的最早一份，不是绝对起点）</span><span class="lab" style="left:7.7%;top:64px" title="2026-01 季度 AI 流量报告：画有以百分比为轴的访问份额图，正文无零售点值（月份口径）">2026-01 季度 AI 流量报告：画有以百分比为轴的访问份额图，正文无零售点值（月份口径）</span><span class="lab" style="left:29.2%;top:19px" title="04-16 季度博客：观测窗口 2026 年 3 月，转化率高 42%；2025 年 3 月还低 38%">04-16 季度博客：观测窗口 2026 年 3 月，转化率高 42%；2025 年 3 月还低 38%</span><span class="lab" style="left:30.7%;top:83px" title="04-21 外部学术研究公开：973 个电商站、2025 年 2–8 月，ChatGPT 引荐转化率低于除付费社交外的所有传统渠道">04-21 外部学术研究公开：973 个电商站、2025 年 2–8 月，ChatGPT 引荐转化率低于除付费社交外的所有传统渠道</span></div><div class="axis"><span>2026-01-04</span><span>2026-12-19</span></div><ul class="evs show"><li>01-07 官方年终稿：2025-11-01 至 12-31 观测窗口，生成式 AI 引荐流量同比 +693.4%（本轮取到的最早一份，不是绝对起点） · <a href="https://news.adobe.com/news/2026/01/adobe-holiday-shopping-season" target="_blank" rel="noopener">原文</a></li><li>2026-01 季度 AI 流量报告：画有以百分比为轴的访问份额图，正文无零售点值（月份口径） · <a href="https://business.adobe.com/assets/pdfs/resources/reports/ai-traffic-report/ai-sourced-traffic-insights-2025.pdf" target="_blank" rel="noopener">原文</a></li><li>04-16 季度博客：观测窗口 2026 年 3 月，转化率高 42%；2025 年 3 月还低 38% · <a href="https://business.adobe.com/blog/ai-traffic-surge-retail-sites-not-machine-readable" target="_blank" rel="noopener">原文</a></li><li>04-21 外部学术研究公开：973 个电商站、2025 年 2–8 月，ChatGPT 引荐转化率低于除付费社交外的所有传统渠道 · <a href="https://pubsonline.informs.org/doi/full/10.1287/mksc.2025.0489" target="_blank" rel="noopener">原文</a></li><li>2026-09 假日预测：观测窗口 2026 年 8 月，转化率高 48%；感恩节 AI 流量预测 +141%（月份口径） · <a href="https://business.adobe.com/assets/resources/holiday-shopping-report/2026/pdf/2026-adobe-digital-insights-holiday-forecast.pdf" target="_blank" rel="noopener">原文</a></li><li>12-01 网络周战报：观测窗口网络星期一，转化率高 72%、AI 流量同比 +91% · <a href="https://news.adobe.com/news/2026/12/us-cyber-monday-hits-record" target="_blank" rel="noopener">原文</a></li><li>12-02 发布方博客：观测窗口 2026 年 9 月，转化率高 90%；感恩节预测 +159% · <a href="https://business.adobe.com/blog/ai-traffic-higher-revenue-per-visit-retail-holiday" target="_blank" rel="noopener">原文</a></li></ul><p class="small">有 3 个时间点在图上放不下标签，完整清单见上方列表。</p><p class="small">红点是信号日（第二个独立方测出），实心蓝点是确认，虚线圈是我们自己的 agent 记下的日子。窄屏下看列表。</p>
+<div class="key"><div><strong>42% / 48% / 90% / 72%</strong>同一指标在四个窗口上的值：2026 年 3 月、8 月、9 月、网络星期一。不是单调上升——9 月比网络星期一高</div><div><strong>−38% / −9%</strong>2025 年 3 月与 8 月，AI 来源流量的转化率比非 AI <strong>低</strong>。同一口径里方向在一年内翻了面</div><div><strong>21 个来源域名</strong>分析工具文档里「对话式 AI」引荐类型的识别表（单位是来源主机名，不是 21 家公司；产品文档不等于统计报告已核实的实现）；没有 referrer 的 AI 访问会被记成直接输入或书签。文档未给版本史</div><div><strong>973 个站</strong>外部学术研究的样本（2025 年 2–8 月，末次点击归因）：ChatGPT 引荐的转化率高于付费社交、低于其余传统渠道。口径与窗口都和发布方不同</div></div>
+</div></header><nav class="scroll" aria-label="章节"><a href="../index.html">← 全部报告</a><a href="#route">判断路线</a><a href="#principle">原理</a><a href="#check">核对</a><a href="#read">影响与规律</a><a href="#ledger">来源台账</a><a href="#notes">来源与修订</a></nav><main id="main" tabindex="-1">
+<section class="band sec" id="route"><div class="wrap cols"><div><h2>判断路线</h2><ol class="route">
+<li class=""><p><span class="mv">起点</span><span class="st">几个 X，按窗口排开。</span>「AI 来的购物者转化率高出 X%」这句话在 2026 年下半年被反复引用。本轮逐个回到发布方原件：</p>
+<p class="twhint">左右滑动看完整表格</p><div class="tw" tabindex="0" role="region" aria-label="表格 1，可横向滚动"><table>
+<thead>
+<tr>
+<th>X</th>
+<th>观测窗口</th>
+<th>发布日</th>
+<th>原件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>42%</td>
+<td>2026 年 3 月</td>
+<td>2026-04-16</td>
+<td><a href="https://business.adobe.com/blog/ai-traffic-surge-retail-sites-not-machine-readable" target="_blank" rel="noopener">季度博客</a><sup class="led"><a href="#s-32fcfcfc" title="看这条来源在台账里的原文引句">台账</a></sup></td>
+</tr>
+<tr>
+<td>48%</td>
+<td>2026 年 8 月</td>
+<td>2026 年 9 月</td>
+<td><a href="https://business.adobe.com/assets/resources/holiday-shopping-report/2026/pdf/2026-adobe-digital-insights-holiday-forecast.pdf" target="_blank" rel="noopener">假日预测 PDF</a><sup class="led"><a href="#s-704afc0b" title="看这条来源在台账里的原文引句">台账</a></sup></td>
+</tr>
+<tr>
+<td>90%</td>
+<td>2026 年 9 月</td>
+<td>2026-12-02</td>
+<td><a href="https://business.adobe.com/blog/ai-traffic-higher-revenue-per-visit-retail-holiday" target="_blank" rel="noopener">发布方博客</a></td>
+</tr>
+<tr>
+<td>72%</td>
+<td>2026 年网络星期一</td>
+<td>2026-12-01</td>
+<td><a href="https://news.adobe.com/news/2026/12/us-cyber-monday-hits-record" target="_blank" rel="noopener">新闻稿</a><sup class="led"><a href="#s-31478f88" title="看这条来源在台账里的原文引句">台账</a></sup> 与 <a href="https://news.adobe.com/news/downloads/pdfs/2026/12/adobe-cyber-week-recap.pdf" target="_blank" rel="noopener">PDF 战报</a><sup class="led"><a href="#s-fa834a1a" title="看这条来源在台账里的原文引句">台账</a></sup></td>
+</tr>
+<tr>
+<td>68%</td>
+<td>「黑色星期五」</td>
+<td>—</td>
+<td><strong>本轮未检出</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>能取到的四个数并不矛盾，每份材料都写了自己的窗口。初稿说 90% 没有出处，错了——它在 12-02 那篇博客里，窗口是 2026 年 9 月；同篇还写了 2025 年 8 月 AI 流量转化率<strong>低 9%</strong>。初稿说「一路在扩大」也错了：按窗口排，9 月的 90% 高于网络星期一的 72%，而且我挑的几个窗口本来就不构成连续序列。</p>
+<p>12-01 那一轮给了感恩节、黑色星期五、网络星期一与网络周的销售额，<strong>但 AI 指标只给了网络星期一</strong>。所以「黑色星期五高 68%」在我打开的发布方材料里仍没有出处。这一层写<strong>本轮未检出</strong>，检索范围写在台账里。</p>
+<p><strong>发布方自家材料之间也有不一致</strong>：9 月预测 PDF 对感恩节 AI 流量的预测是 <strong>+141%</strong>，12-02 博客写的是 <strong>+159%</strong>。两个都是预测，发布时点不同，我并列记，不挑一个。</p></li>
+<li class=""><p><span class="mv">定义层</span><span class="st">行为定义、识别规则、版本史分开写。</span></p><ul>
+<li><strong>行为定义</strong>：12-01 新闻稿第一段与 PDF 战报都写 AI 流量「measured by consumers clicking on a link」，12-02 博客写「measured by users clicking on a link」，对照对象是社交、邮件、付费搜索。初稿说「定义只在那份 PDF 里」，不成立。</li>
+<li><strong>识别规则</strong>：该公司分析工具的 <a href="https://experienceleague.adobe.com/en/docs/analytics/components/dimensions/referrer-type?lang=en" target="_blank" rel="noopener">Referrer type 文档</a><sup class="led"><a href="#s-76d07ccc" title="看这条来源在台账里的原文引句">台账</a></sup> 写明，「对话式 AI」这一类「includes only visits that have a referrer from the following list」，引用的是内部「Conversational AI tools」查找表，从 chatgpt.com 到 you.com 共 <strong>21 个来源域名</strong>（我重开该页逐条数过，页面最后更新 2026-11-03；单位是主机名，同一家公司可以占几项，例如 perplexity.ai 就有三项）。上一稿写 22 个，数错了。另外要注意：这是分析产品的文档，报告本身没有引用它，不能直接证明季度流量报告就是按这张表统计的；而且不带 referrer 的 AI 访问会被记成 Typed/Bookmarked。</li>
+<li><strong>版本史</strong>：文档没有给这张表的上线日期和增删记录。所以跨年比较时，分子里包含哪些 AI 产品可能变过，本轮核不到。</li>
+</ul>
+<p>这三样合起来说明：这个指标是<strong>引荐口径</strong>，量的是从 AI 界面点进站的访问。它不回答「AI 助手替消费者下了多少单」——发布方任何一份材料都没有声称测了这件事。</p>
+<blockquote>
+<p>「AI 助手替消费者完成下单」这一层判<strong>不成立</strong>：不是证据不足，而是这个指标测的不是这件事。</p>
+</blockquote></li>
+<li class="fix"><p><span class="mv">核对</span><span class="st">倍数很大；份额正文不给，但画过。</span>增长率：2025-11-01 至 12-31 同比 <strong>+693.4%</strong>（01-07 官方稿），Q1 2026 <strong>+393%</strong>，2026 年 3 月 <strong>+269%</strong>，8 月 <strong>+127%</strong>，9 月 <strong>+71%</strong>，网络星期一 <strong>+91%</strong>（同句另给两年 <strong>+1,373%</strong>）。</p>
+<div class="fig"><div class="bars"><div><span>2025 年 11–12 月</span><span class="b" style="width:100.0%"></span><span>+693%</span></div><div><span>Q1 2026</span><span class="b" style="width:56.7%"></span><span>+393%</span></div><div><span>2026 年 3 月</span><span class="b" style="width:38.8%"></span><span>+269%</span></div><div><span>2026 年 8 月</span><span class="b" style="width:18.3%"></span><span>+127%</span></div><div><span>2026 年 9 月</span><span class="b" style="width:10.2%"></span><span>+71%</span></div><div><span>2026 网络星期一</span><span class="b" style="width:13.1%"></span><span>+91%（单日）</span></div></div><p class="cap">AI 来源流量的同比增速（百分比，不是倍数；+693% 约是 7.9 倍）。窗口长短不一：两段是季或两个月，三段是单月，最后一根是单日，不能连成一条曲线。增速回落可能有基数变大的成分，也可能有识别表或季节构成的变化，这些材料分不开。</p></div>
+<p>初稿写「增速回落只说明基数变大」，说得太满。基数变大是一种可能，单日与整月混排、识别表版本变化也都可能影响这串数。初稿另有「同比几百倍」的说法；上一稿改成「几百个百分点」，单位仍然不对。原文是「increased by 693.4%」，意思是<strong>同比相对增长 693.4%</strong>，折合新量约为旧量的 7.93 倍，不是百分点。</p>
+<p><strong>绝对份额</strong>：2026 年 1 月的<a href="https://business.adobe.com/assets/pdfs/resources/reports/ai-traffic-report/ai-sourced-traffic-insights-2025.pdf" target="_blank" rel="noopener">季度 AI 流量报告</a>里有一张「Visit Share (%)」图，纵轴是 0% 到 3% 的绝对百分比，但正文没有给零售那一根的点值。9 月预测 PDF 的份额图则是以 2024 年 10 月为基期做成的指数。复核还指出 Similarweb 有第三方的份额数，本轮未开。所以初稿「发布方从来没公布过绝对份额」不成立，这一层改为<strong>线索</strong>——量级在图上，点值没有逐字取到。</p></li>
+<li class="fix"><p><span class="mv">核对</span><span class="st">方向翻过面，但这堵不死因果。</span>同一口径下，AI 来源流量转化率在 2025 年 3 月<strong>低 38%</strong>、2025 年 8 月<strong>低 9%</strong>，但到 2025 年假日季已经是正值了。发布方 2026-01-12 的博客第 1 段写了「converting 31% more than other traffic sources」；1 月 PDF 第 8 页给的则是假日整体 +31%、感恩节 +54%、黑色星期五 +38%（这三处是第二轮复核核到的，我未自开）。上一稿写「2026 年 3 月起转正」，是因为把我手上最早的 2026 年窗口当成了转折点，已改：目前能说的只是<strong>最晚在 2025 年 11–12 月</strong>已转正，确切哪个月由负转正，本轮没有月度序列可定。初稿据此说「方向翻面就堵死了属性型因果」，这个推理不成立——渠道本身的属性也会变（AI 产品的链接呈现方式、用户群、被识别的域名都在变），所以翻面与「渠道属性带来更会买的人」并不矛盾。</p>
+<p>因果层仍是<strong>空白</strong>，理由换成：要分清「AI 带来了更会买的人」和「更会买的人先用上 AI」，需要同一批人或可比人群在两种渠道下的对照。发布方材料只有总体相对差，而外部那项学术研究自己也写明是描述性的、末次点击归因、可能有混杂。</p></li>
+<li class=""><p><span class="mv">外部测量</span><span class="st">有，但不是复现。</span>初稿写「要等第二家开始测量」，不成立。至少有两家用自己的数据测过相近的东西：</p>
+<ul>
+<li><strong>Salesforce</strong>：第二轮复核指出，这三个数出自它 <strong>2025-09-16</strong> 那一页，不是首轮引的 2026-11-19 页；那一页「This marks a notable increase…」段里的「in the first half of this year」指 <strong>2025 年上半年</strong>（上一稿把两年的页面接到了一起）。基于其平台逾 15 亿购物者的活动，2025 年上半年 AI 助手流量同比 +119%，转化率比社交「over 700% higher」、比传统搜索与直接访问「200% higher」。页面写明节日预测混用第一方与第三方数据和「several market assumptions」，但没有给 AI 引荐的识别规则和基数。</li>
+<li>
+<p><strong>Kaiser 与 Schulze</strong>（《Marketing Science》45(4)，2026-04-21 网络发表）：使用 973 个电商站的第一方 Google Analytics 数据，主回归窗口为 2025 年 2 月到 8 月，结论是 ChatGPT 引荐「exhibits conversion rates and revenue per session above paid social but below all other traditional channels」。作者写明这是描述性研究，末次点击会低估上游渠道；另外，第一作者受雇于提供数据的公司。</p>
+</li>
+<li>
+<p><strong>Shero</strong>（一家电商代运营公司，2026-09-28，我打开核过）：样本是它服务的 73 家店，纳入门槛为 2026 年至少 100 单、2 万会话，2026 年共 9,640 万会话，按 GA4 识别 ChatGPT、Gemini、Perplexity 等来源。主比较对象是<strong>谷歌自然搜索</strong>，不是全部非 AI 流量：中位店 AI 转化率 1.27% 对 1.09%，店级中位数高 25%；在至少有 200 次 AI 访问的 61 家店里，41 家 AI 更高。它自己写明「not a random sample of eCommerce stores」，由于 GA4 会漏记无 referrer 的 AI 访问，所以 AI 的数是下限。</p>
+</li>
+</ul>
+<p>这三家和发布方<strong>口径、样本、窗口都不同</strong>，方向也不一致。学术研究的窗口（2025 年 2–8 月）恰好落在发布方自己也测出 AI 转化率<strong>更低</strong>的那段，所以它和发布方并不冲突，但也不构成对发布方 2026 年「高出 X%」的复现。Shero 是 2026 年窗口的外部样本，方向也与发布方相同，但比较对象是谷歌自然搜索、样本是筛过的客户店，也不是同规则复现。这一层写<strong>线索</strong>：外部有测量，2026 年也有了，但没有同总体、同规则的复现。</p></li>
+<li class="fix"><p><span class="mv">核对</span><span class="st">测量方同时在卖对应的产品。</span>这家公司同一年推出了面向 AI 检索可见度的多个产品，4 月那篇博客的后半段就是用自家检查器给零售网站打分。结论方向对它有利，按规矩不加分；但它自述的覆盖面（逾 1 万亿次美国零售网站访问）是真实的——问题在来源数，不在样本量。</p></li>
+<li class=""><p><span class="mv">共识</span><span class="st">这条腿不成立。</span>本轮没有打开任何一篇转述页面，所以拿不出被误读的具体句子，也说不出谁因此做错了判断。理由就是<strong>没有证成</strong>；初稿那句「发布方没有制造混乱」也收回——发布方自家材料之间就有 141% 对 159% 的差异。</p></li>
+<li class=""><p><span class="mv">信号日</span><span class="st">未定。</span>发布方的多次发布是同一套方法的重复测量。外部两家的口径与窗口不同，不是对同一变化的第二次独立测量。信号日未定。</p></li>
+</ol></div><div><h2 id="principle">原理</h2><h3>引荐、代理、助手是三件事</h3>
+<div class="fig"><div class="lane"><span class="tag">同一个「AI 购物」，三层，各有各的测法</span><span class="box ">AI 引荐</span><span class="linkstep"><span class="arr">→</span><span class="box ">[ok]消费者在 AI 界面点链接进站</span></span><span class="linkstep"><span class="arr">→</span><span class="box ">发布方、Salesforce、学术研究测的都是这一层的某种版本</span></span></div><div class="lane"><span class="tag">AI 代理下单 &gt; [loop]由程序代为结账 &gt; 本题材料一处都没测</span><span class="box ">AI 功能在站内</span><span class="linkstep"><span class="arr">→</span><span class="box loop">推荐、搜索、客服</span></span><span class="linkstep"><span class="arr">→</span><span class="box ">完全不在这个口径里</span></span></div><p class="cap">第一层也有漏：不带 referrer 的 AI 访问会被记成直接输入或书签。</p></div>
+<p>引荐口径的好处是可实现：点击带来源域名，按表归类。坏处是覆盖窄——在 AI 里问完、不点链接、直接去零售网站搜的那次访问不算，而且识别表本身也会变。</p>
+<h3>为什么「同比增长几百 %」要先问窗口和基数</h3>
+<p>从很小的基数起步，同比百分比会很大；单日与整月的同比又受当天构成影响。所以这串增速既不能连成一条「在放缓」的曲线，也不能和「两年 +1,373%」相加。</p></div></div></section><section class="band sec" id="check"><div class="wrap"><h2>数字核对表</h2><p class="twhint">左右滑动看完整表格</p><div class="tw" tabindex="0" role="region" aria-label="表格 1，可横向滚动"><table>
+<thead>
+<tr>
+<th>数字</th>
+<th>数值类型</th>
+<th>谁说的</th>
+<th>原文怎么写</th>
+<th>观测窗口</th>
+<th>条件</th>
+<th>我们怎么用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>+42% / −38%</td>
+<td>比例（转化率相对差）</td>
+<td><a href="https://business.adobe.com/blog/ai-traffic-surge-retail-sites-not-machine-readable" target="_blank" rel="noopener">季度博客</a><sup class="led"><a href="#s-32fcfcfc" title="看这条来源在台账里的原文引句">台账</a></sup></td>
+<td>2026 年 3 月高 42%，2025 年 3 月低 38%</td>
+<td>2026-03 / 2025-03</td>
+<td>分母是同期非 AI 流量</td>
+<td>采用，两个数一起写</td>
+</tr>
+<tr>
+<td>+90% / −9%</td>
+<td>比例（转化率相对差）</td>
+<td><a href="https://business.adobe.com/blog/ai-traffic-higher-revenue-per-visit-retail-holiday" target="_blank" rel="noopener">12-02 博客</a></td>
+<td>「AI traffic converted 90% better (visits that become purchases) than non-AI traffic」；2025 年 8 月低 9%</td>
+<td>2026-09 / 2025-08</td>
+<td>同上</td>
+<td>采用</td>
+</tr>
+<tr>
+<td>+48%</td>
+<td>比例</td>
+<td><a href="https://business.adobe.com/assets/resources/holiday-shopping-report/2026/pdf/2026-adobe-digital-insights-holiday-forecast.pdf" target="_blank" rel="noopener">假日预测 PDF</a><sup class="led"><a href="#s-704afc0b" title="看这条来源在台账里的原文引句">台账</a></sup></td>
+<td>2026 年 8 月</td>
+<td>2026-08</td>
+<td>单月</td>
+<td>采用</td>
+</tr>
+<tr>
+<td>+72% / +103%</td>
+<td>比例</td>
+<td><a href="https://news.adobe.com/news/2026/12/us-cyber-monday-hits-record" target="_blank" rel="noopener">12-01 新闻稿</a><sup class="led"><a href="#s-31478f88" title="看这条来源在台账里的原文引句">台账</a></sup></td>
+<td>网络星期一，去年同口径 +17% / +35%</td>
+<td>单日</td>
+<td>单日值</td>
+<td>采用</td>
+</tr>
+<tr>
+<td>+693.4%</td>
+<td>比例（流量同比）</td>
+<td><a href="https://news.adobe.com/news/2026/01/adobe-holiday-shopping-season" target="_blank" rel="noopener">01-07 官方稿</a><sup class="led"><a href="#s-b55d2bf0" title="看这条来源在台账里的原文引句">台账</a></sup></td>
+<td>生成式 AI 引荐流量</td>
+<td>2025-11-01 至 12-31</td>
+<td>同篇写「the base of users remains modest」</td>
+<td>采用</td>
+</tr>
+<tr>
+<td>+393% / +269% / +127% / +71% / +91%</td>
+<td>比例（流量同比）</td>
+<td>各篇</td>
+<td>Q1、3 月、8 月、9 月、网络星期一</td>
+<td>见左</td>
+<td>窗口长短不一</td>
+<td>采用，不连成曲线</td>
+</tr>
+<tr>
+<td>+141% 对 +159%</td>
+<td>比例（<strong>预测</strong>）</td>
+<td>9 月 PDF 对 12-02 博客</td>
+<td>感恩节 AI 流量</td>
+<td>预测</td>
+<td>同一发布方两份材料</td>
+<td>两个都记，不挑</td>
+</tr>
+<tr>
+<td>访问份额图 0–3% 轴</td>
+<td>份额（图）</td>
+<td><a href="https://business.adobe.com/assets/pdfs/resources/reports/ai-traffic-report/ai-sourced-traffic-insights-2025.pdf" target="_blank" rel="noopener">1 月季度报告</a></td>
+<td>「Visit Share (%)」</td>
+<td>2025 假日季前后</td>
+<td>正文无零售点值</td>
+<td>采用为「量级有、点值没取到」</td>
+</tr>
+<tr>
+<td>21 个来源域名</td>
+<td>识别规则</td>
+<td><a href="https://experienceleague.adobe.com/en/docs/analytics/components/dimensions/referrer-type?lang=en" target="_blank" rel="noopener">Referrer type 文档</a><sup class="led"><a href="#s-76d07ccc" title="看这条来源在台账里的原文引句">台账</a></sup></td>
+<td>「includes only visits that have a referrer from the following list」</td>
+<td>文档无版本史</td>
+<td>无 referrer 记为 Typed/Bookmarked</td>
+<td>采用</td>
+</tr>
+<tr>
+<td>700% / 200%</td>
+<td>比例</td>
+<td>Salesforce（2025-09-16 页）</td>
+<td>「over 700% higher than social media traffic」；「200% higher than other traffic sources like traditional search and direct」</td>
+<td>2025 年上半年</td>
+<td>其平台数据，识别规则与基数未给</td>
+<td>采用为外部测量，不当复现</td>
+</tr>
+<tr>
+<td>973 个站</td>
+<td>样本</td>
+<td>Kaiser 与 Schulze</td>
+<td>「above paid social but below all other traditional channels」</td>
+<td>2025 年 2–8 月</td>
+<td>描述性、末次点击</td>
+<td>采用为外部测量，方向相反但窗口不同</td>
+</tr>
+<tr>
+<td>68%</td>
+<td>比例</td>
+<td>多家转述</td>
+<td>—</td>
+<td>—</td>
+<td>发布方材料本轮未检出</td>
+<td>不采用</td>
+</tr>
+</tbody>
+</table></div><h2>独立来源</h2><p class="twhint">左右滑动看完整表格</p><div class="tw" tabindex="0" role="region" aria-label="表格 1，可横向滚动"><table>
+<thead>
+<tr>
+<th>来源</th>
+<th>方法</th>
+<th>利益关系</th>
+<th>日期</th>
+<th>证明了什么</th>
+<th>分量</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>发布方材料（01-07 稿、1 月报告、04-16 博客、9 月预测、12-01 战报、12-02 博客）</td>
+<td>自家分析平台 + 调查</td>
+<td>销售 AI 可见度相关产品</td>
+<td>见左</td>
+<td>增长、转化率、定义</td>
+<td>中（覆盖面大，单一来源，方向性利益），按机构算一个来源</td>
+</tr>
+<tr>
+<td><a href="https://experienceleague.adobe.com/en/docs/analytics/components/dimensions/referrer-type?lang=en" target="_blank" rel="noopener">Referrer type 文档</a><sup class="led"><a href="#s-76d07ccc" title="看这条来源在台账里的原文引句">台账</a></sup></td>
+<td>产品文档</td>
+<td>同上</td>
+<td>无版本日期</td>
+<td>识别规则</td>
+<td>高（规则本身），同源</td>
+</tr>
+<tr>
+<td>Salesforce 节日材料</td>
+<td>自家平台数据＋假设</td>
+<td>销售商务云与代理产品</td>
+<td>2025-09-16（复核核到）</td>
+<td>外部有测量、方向同（2025 年上半年窗口）</td>
+<td>中（口径未给）</td>
+</tr>
+<tr>
+<td><a href="https://pubsonline.informs.org/doi/full/10.1287/mksc.2025.0489" target="_blank" rel="noopener">Kaiser 与 Schulze</a></td>
+<td>973 站 GA 数据</td>
+<td>第一作者受雇于数据提供方</td>
+<td>2026-04-21</td>
+<td>外部测量、方向相反、窗口更早</td>
+<td>中高（同行评审，描述性）</td>
+</tr>
+<tr>
+<td>转述页面</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>本轮未打开</td>
+<td>不计入</td>
+</tr>
+</tbody>
+</table></div></div></section><section class="band sec" id="read"><div class="wrap cols2"><div><h2>为什么大家可能没注意到</h2><ul>
+<li>本轮没有取转述样本，这里只记两个结构事实：每个转化率都绑着一个窗口；识别规则在产品文档里，不在新闻稿里。</li>
+</ul><h2>可学的规律</h2><ul>
+<li><strong>同一个指标的几个数先按窗口排开</strong>，再看是不是单调；几个挑出来的窗口证明不了趋势。</li>
+<li><strong>行为定义、识别规则、版本史是三样东西</strong>，分别去新闻稿、产品文档、变更记录里找。</li>
+<li><strong>「别人也测了」不等于「复现了」</strong>：口径、样本、窗口要对齐才算。</li>
+<li><strong>方向翻面堵不死属性型因果</strong>：渠道属性自己会变。分因果要靠对照。</li>
+<li><strong>发布方自家材料之间也会不一致</strong>（141% 对 159%），并列记，不挑。</li>
+</ul><h2>对 Skills 的启示</h2><ul>
+<li>trace-back：一个流传值找不到出处前，先在发布方同一季的博客里搜一遍（初稿漏了 12-02 那篇）。</li>
+<li>write-report：时间线把「发现日／公开日／观测窗口／预测」分开标；不要把自己选材里的第一篇写成起点。</li>
+<li>independent-count：外部有测量时，按口径、样本、窗口三项判断是不是复现。</li>
+<li>consensus-gap：没打开转述页时，理由只写「没有证成」，不替发布方作「没制造混乱」的担保。</li>
+</ul></div><div><h2>影响</h2><p><strong>事实层。</strong> 能支持的说法：按发布方的引荐口径，从 AI 界面点进美国零售网站的访问正在快速增长，2026 年各窗口的转化率高于非 AI 流量。不能支持的说法：AI 占零售流量的精确份额（只有图上量级）、AI 助手替人下了多少单（没测）、「AI 带来了更会买的人」这个因果（没有对照），以及「优势一路扩大」（窗口不连续，9 月高于网络星期一）。</p>
+<p><strong>往前推（我的判断）。</strong> 最有用的是让外部测量与发布方在<strong>同一窗口</strong>上对齐，例如用 2026 年的数据把学术研究那套方法重跑一遍。</p>
+<p><strong>投资层（不定级）。</strong> 没有份额点值，算不出 AI 渠道贡献的营收。</p><h2>可能看错的地方</h2><ul>
+<li>1 月报告那张份额图，我只确认了轴是 0–3% 的绝对百分比，没有逐字取到零售那一根的值。</li>
+<li>Salesforce 那三个数的出处日期（2025-09-16）以及「上半年」指 2025 年，都是第二轮复核核到的，我未自开。</li>
+<li>Similarweb 的份额数只经复核转述，本轮未开。</li>
+<li>识别表的版本史没有公开，跨年比较时分子构成可能变过。</li>
+<li>「68% 未检出」只覆盖台账里列出的发布方材料。</li>
+</ul><h2>接下来看什么</h2><ul>
+<li><strong>基线（已经发生）</strong>：发布方的行为定义（点击链接）和识别规则（域名表）都已公开；外部至少有两家做过测量；发布方画过绝对份额图。</li>
+<li><strong>仍待我去查（对准份额层）</strong>：取 1 月报告那张图的点值，或 Similarweb 的零售份额。<strong>复查日 2027-03-31。</strong> 到期没取到，维持线索。</li>
+<li><strong>仍待我去查（对准「68% 未检出」）</strong>：查发布方黑色星期五当天是否另有发布。<strong>复查日 2027-03-31。</strong></li>
+<li><strong>升级条件（外部那层从线索到确认）</strong>：宽口径（有外部方在 2026 年窗口测出 AI 更高）<strong>已经发生</strong>（Shero 2026-09-28，进基线）。剩下的条件收窄为：有一方在<strong>同一总体</strong>（例如一份随机或全量的电商站样本）下，按可比的识别规则和比较对象（AI 对全部非 AI）测出 AI 引荐转化率更高，并公开方法。<strong>复查日 2027-06-30。</strong> 到期没有，维持线索并写明「外部有测量、没有同总体复现」。</li>
+<li><strong>证伪条件</strong>：(a) 发布方改口径，把代理完成的交易并入「AI 流量」——这样定义层要改写，序列也会出现断点；(b) 在<strong>同一总体</strong>、同一窗口、可比规则下比较，AI 引荐转化率低于非 AI——这时「发布方口径下更高」仍可成立，但「在发布方以外也成立」改为不成立。不同总体的结果方向相反（例如 2025 年 2–8 月的 973 站研究与 2026 年的筛选客户店）不构成证伪，因为一方较高证伪不了另一方较低。</li>
+</ul></div></div></section><section class="band sec" id="ledger"><div class="wrap"><h2>来源台账</h2><p class="small">正文里每个原文链接后面的「台账」二字，跳到下表对应那一行，那里有逐字引句、打开日期和这条来源用来证明什么。</p><h3>来源台账 · ai-referral-traffic-retail</h3>
+<p>发布方材料四份，按机构算一个来源。转述页面本轮一概未打开。</p>
+<h3>本轮打开过原文</h3>
+<ul>
+<li id="s-32fcfcfc">
+<p>2026-04-16 · <a href="https://business.adobe.com/blog/ai-traffic-surge-retail-sites-not-machine-readable" target="_blank" rel="noopener">https://business.adobe.com/blog/ai-traffic-surge-retail-sites-not-machine-readable</a>
+  Adobe Digital Insights 季度博客，作者 Vivek Pandya（该部门总监）。
+  用来证明：季度增速与方向翻面。Q1 2026（1–3 月）AI 来源流量同比 <strong>+393%</strong>；2026 年 3 月 <strong>+269%</strong>；2025 年 11–12 月假日季 <strong>+693%</strong>。2026 年 3 月 AI 流量转化率比非 AI <strong>高 42%</strong>（称创新高），而 <strong>2025 年 3 月还低 38%</strong>。参与度高 12%、停留时间长 48%、每次访问页数多 13%；<strong>该篇不给每次访问营收</strong>。后半段用 Adobe 自家的 AI Content Visibility Checker 给零售网站打分：首页平均 75 分（最好 82.5、最低 54.2）、品类页 74、商品页 66、门店查询 73、会员 78、客服 79、FAQ 80、联系我们 81、退换货 82。
+  <strong>该篇通篇不定义什么算 AI 流量</strong>（混用 AI-driven / AI-referred / AI-sourced 等说法），也<strong>不给任何绝对份额</strong>。</p>
+</li>
+<li id="s-704afc0b">
+<p>2026 年 9 月发布（消费者调查 2026-09-09 至 09-16 实施）· <a href="https://business.adobe.com/assets/resources/holiday-shopping-report/2026/pdf/2026-adobe-digital-insights-holiday-forecast.pdf" target="_blank" rel="noopener">https://business.adobe.com/assets/resources/holiday-shopping-report/2026/pdf/2026-adobe-digital-insights-holiday-forecast.pdf</a>
+  Adobe Digital Insights 2026 年美国假日预测。方法：Adobe Analytics 覆盖逾 1 万亿次美国零售网站访问、1 亿个商品 SKU、18 个品类（另称美国百强网络零售商中 85 家使用其产品，该数据注明出自 2021 年 Digital Commerce 360 Top 500 报告），加 5,000 名美国消费者调查。
+  用来证明：8 月各项指标与预测。2026 年 8 月 AI 驱动流量同比 <strong>+127%</strong>；AI 引荐访客转化率<strong>高 48%</strong>（并写明一年前非 AI 转化更高）、参与度高 16%（7 月 14%）、<strong>每次访问营收高 43%</strong>（7 月 53%，<strong>18 个月前非 AI 高 128%</strong>）、加购率高 32%（2026 年 4 月曾达 52%）。<strong>预测</strong>：假日季 AI 流量同比 +130%、感恩节 +141%。调查：66% 认为生成式 AI 结果准确、77% 的 AI 购物者下单更有信心、69% 说用 AI 协助后退货意愿更低。
+  <strong>该篇同样不定义 AI 流量</strong>；<strong>访问份额那张图以 2024 年 10 月为基期做成指数，正文不给任何绝对份额</strong>；<strong>没有任何「AI 助手替人完成下单」的说法</strong>，最接近的一句是经 AI 助手到站的人更不容易空手离开（参与度推断）。</p>
+</li>
+<li id="s-31478f88">
+<p>2026-12-01 · <a href="https://news.adobe.com/news/2026/12/us-cyber-monday-hits-record" target="_blank" rel="noopener">https://news.adobe.com/news/2026/12/us-cyber-monday-hits-record</a></p>
+</li>
+<li id="s-fa834a1a">2026-12-01 · <a href="https://news.adobe.com/news/downloads/pdfs/2026/12/adobe-cyber-week-recap.pdf" target="_blank" rel="noopener">https://news.adobe.com/news/downloads/pdfs/2026/12/adobe-cyber-week-recap.pdf</a>
+  网络星期一新闻稿与网络周 PDF 战报（同一轮发布）。
+  用来证明：当日指标与<strong>唯一的定义句</strong>。网络星期一 AI 流量同比 <strong>+91%</strong>、<strong>两年 +1,373%</strong>；AI 来源访客浏览时长多 94%（去年 36%）、每次访问页数多 47%（去年 2%）、立即离开的可能性低 51%（去年 29%）、加购可能性高 67%、<strong>转化率高 72%</strong>（去年 17%）、<strong>每次访问营收高 103%</strong>（去年 35%）。销售额：感恩节 71 亿美元（+10.4%）、黑色星期五 131 亿美元（+11.1%）、网络星期一 156 亿美元（+9.5%，高于其 151 亿美元的预测）、网络周合计 486 亿美元（+9.9%）。
+  <strong>定义</strong>：AI 流量「measured by consumers clicking on a link」，对照的非 AI 渠道包括社交媒体、邮件、付费搜索。
+  <strong>要点</strong>：这一轮给了四个时段的销售额，但<strong>AI 相关指标只给了网络星期一这一天</strong>——感恩节与黑色星期五都没有 AI 指标。方法说明只写覆盖面（直接线上交易、逾 1 万亿次访问、1 亿 SKU、18 品类），<strong>未说明是否加权或具有代表性</strong>；仅对那份先买后付调查写了「逾 1,000 名美国消费者」，也未说明加权。</li>
+</ul>
+<h3>检索范围（用于「68% 本轮未检出出处」这个否定性结论）</h3>
+<ul>
+<li>本轮打开的发布方材料就是上面四份。另在 news.adobe.com 站内检索黑色星期五相关发布（关键词含「Black Friday 2026」「13.1 billion」），只命中上面那份网络周战报 PDF 与网络星期一新闻稿；直接访问一个推测的黑五新闻稿地址被重定向到新闻室首页。</li>
+<li><strong>所以「黑色星期五转化率高 68%」这个流传值，在上述范围内没有对应的发布方出处。</strong> 该公司在黑五当天很可能另有单独发布，我没有找到。流传的另一个值 90% 同样未检出出处。</li>
+<li><strong>转述页面一概未打开</strong>（只在检索结果标题层面见过），所以本报告不指认任何具体报道。</li>
+</ul>
+<h3>未取 / 缺口</h3>
+<ul>
+<li>绝对份额：发布方四份材料都不给（它手里显然有分母）。</li>
+<li>第二家用自己方法做的同口径测量：本轮未找到。</li>
+<li>AI 代理实际完成下单的任何测量：未找到。</li>
+<li>两份消费者调查的抽样与加权说明：材料未给。</li>
+<li>该公司对「AI 界面」的来源域名单：未查到。</li>
+<li>两篇材料的图表数据：未逐图核，只读正文与要点。</li>
+</ul>
+<h3>利益关系</h3>
+<ul>
+<li>测量方同时销售与这些数字相关的产品（LLM 优化器、品牌可见度方案、AI 内容可见度检查器），并在 2026 年 12 月发布面向个人 AI 代理的新工具；4 月那篇博客的后半段就是用自家检查器打分。按 independent-count 的规矩，结论方向对它有利，故不加分；但覆盖面问题与来源数问题要分开记。</li>
+</ul>
+<h3>打不开</h3>
+<ul>
+<li>本轮无。business.adobe.com 与 news.adobe.com 的 PDF 与网页都能用 WebFetch 取到。</li>
+</ul>
+<h3>终审补充（逐字引句与取得日期）</h3>
+<p>以下各条均于 2026-12-19 本轮打开原件取得。</p>
+<ul>
+<li>发布方 2026-12-01 新闻稿（Cyber Monday）：口径句 "measured by consumers clicking on a link"。</li>
+<li>发布方 2026-12-02 博客：观察窗 2026 年 9 月，"AI traffic converted 90% better (visits that become purchases) than non-AI traffic"；同文给 2025 年 8 月为 −9%、感恩节预测 +159%。</li>
+<li>发布方 2026-01-07 新闻稿：观察窗 2025-11-01 至 12-31，+693.4%，并写 "the base of users remains modest"。</li>
+<li>发布方 2026 年 1 月季度 AI 流量报告 PDF：图题 "Visit Share (%)"，纵轴 0–3%，正文不给绝对份额数值。</li>
+<li>发布方分析产品的 referrer type 说明页："includes only visits that have a referrer from the following list"，列 22 个域名；无 referrer 的访问归 Typed/Bookmarked；页面无版本历史。</li>
+<li>Kaiser &amp; Schulze，Marketing Science 45(4)，网上首发 2026-04-21（973 个站点，2025 年 2–8 月）：ChatGPT 引荐 "exhibits conversion rates and revenue per session above paid social but below all other traditional channels"。</li>
+<li>Salesforce：AI 代理与 AI 引荐流量转化 "over 700% higher than social media traffic"、"200% higher than other traffic sources like traditional search and direct"；发布日期本轮未核到原页标注（复核称 11-19，复核核到、我未自开）。</li>
+<li>Similarweb：本轮未打开，正文不引其数字。</li>
+</ul>
+<h3>第二轮终审（2026-12-20，Claude）</h3>
+<p class="twhint">左右滑动看完整表格</p><div class="tw" tabindex="0" role="region" aria-label="来源台账，可横向滚动"><table>
+<thead>
+<tr>
+<th>来源</th>
+<th>地址</th>
+<th>本轮怎么核的</th>
+<th>取到什么</th>
+</tr>
+</thead>
+<tbody>
+<tr id="s-76d07ccc">
+<td>Adobe Experience League referrer-type 页</td>
+<td><a href="https://experienceleague.adobe.com/en/docs/analytics/components/dimensions/referrer-type?lang=en" target="_blank" rel="noopener">https://experienceleague.adobe.com/en/docs/analytics/components/dimensions/referrer-type?lang=en</a></td>
+<td>我打开（存档副本取于 2026-11-24）</td>
+<td>Conversational AI tools 共 21 项：chatgpt.com、chat.com、chat.deepseek.com、chat.openai.com、doubao.com、duck.ai、gemini.google.com、copilot.microsoft.com、m365.cloud.microsoft、perplexity.ai、labs.perplexity.ai、playground.perplexity.ai、claude.ai、grok.com、komo.ai、phind.com、poe.com、blackbox.ai、chat.mistral.ai、meta.ai、you.com；页面更新 2026-11-03</td>
+</tr>
+<tr id="s-f94df69e">
+<td>Shero AI referral benchmark</td>
+<td><a href="https://sherocommerce.com/blogs/insights/ai-referral-traffic-benchmark" target="_blank" rel="noopener">https://sherocommerce.com/blogs/insights/ai-referral-traffic-benchmark</a></td>
+<td>我打开</td>
+<td>2026-09-28；数据 2025-09-01 至 2026-09-26；73 店（审 91+）；门槛 2026 年 ≥100 单、≥20,000 会话；9,640 万会话、976,668 单；对谷歌自然搜索中位店 1.27% 对 1.09%、高 25%；61 店中 41 家 AI 更高；「not a random sample of eCommerce stores」</td>
+</tr>
+<tr>
+<td>Salesforce 2025-09-16 页（119%／700%／200%，「in the first half of this year」）</td>
+<td>—</td>
+<td>第二轮复核核到，我未自开</td>
+<td>按复核记</td>
+</tr>
+<tr>
+<td>Adobe 博客 2026-01-12 第 1 段「converting 31% more than other traffic sources」；1 月 PDF 第 8 页 +31%／+54%／+38%</td>
+<td>—</td>
+<td>第二轮复核核到，我未自开</td>
+<td>按复核记</td>
+</tr>
+<tr id="s-b55d2bf0">
+<td>Adobe 2026-01 新闻稿「increased by 693.4%」</td>
+<td><a href="https://news.adobe.com/news/2026/01/adobe-holiday-shopping-season" target="_blank" rel="noopener">https://news.adobe.com/news/2026/01/adobe-holiday-shopping-season</a></td>
+<td>首轮已开</td>
+<td>同比相对增长，约 7.93 倍</td>
+</tr>
+</tbody>
+</table></div></div></section><footer class="band foot" id="notes"><div class="wrap cols2"><div><h3>用到的信息源</h3><ul>
+<li>发布方（按机构算一个来源）：01-07 官方稿；2026 年 1 月季度 AI 流量报告；04-16 季度博客；9 月假日预测 PDF；12-01 新闻稿与 PDF 战报；12-02 博客；Referrer type 产品文档。</li>
+<li>外部：Salesforce 2025-09-16 页；Kaiser 与 Schulze（《Marketing Science》2026）；Shero 2026-09-28。</li>
+<li>检索范围写在台账。转述页面一概未打开。</li>
+</ul><h3>没用到的</h3><ul>
+<li>Similarweb 的零售份额（复核提到，本轮未开）。</li>
+<li>发布方黑色星期五当天可能另有的发布。</li>
+<li>零售商财报里的渠道构成披露。</li>
+</ul></div><div><h3>看过但没采用</h3><ul>
+<li>68% 这个流传值：发布方材料本轮未检出。</li>
+<li>「2026 年 AI 购物统计」汇编页：只用来找原件。</li>
+</ul><h3>修订记录</h3><ul>
+<li>12-19 · Claude · 第 56 题，首版。定义取「点击链接」，「AI 助手替人下单」判不成立；三个转化率值按窗口排开；份额层空白；因果层空白（依据是方向翻面）；共识腿不成立。</li>
+<li>12-19 · Claude · 终审（Codex 复核 12 条，结论退回重做）。全部采纳，逐条回原件核过的：定义句在 12-01 新闻稿第一段也有，「定义只在 PDF 里」撤回；90% 出自 12-02 博客（窗口 2026 年 9 月，同篇 2025 年 8 月 −9%），「90% 无出处」撤回，「一路在扩大」改判不成立；1 月季度报告有 0–3% 轴的访问份额图，「从未公布绝对份额」撤回，份额层由空白改线索；01-07 官方稿已公开 2025-11-01 至 12-31 的 +693.4%，时间线按发布日与观测窗口分开、不再把选材第一篇当起点；补 Referrer type 文档（22 个域名、无 referrer 记为 Typed/Bookmarked、无版本史）；补 Kaiser 与 Schulze（973 站、2025 年 2–8 月、方向相反）与 Salesforce 的外部测量，外部层写线索、不当复现；141% 与 159% 并列记；「增速回落只说明基数变大」与「同比几百倍」改正；因果层保留空白但理由改为缺对照；共识腿理由改为「没有证成」；台账改为逐字引句。Salesforce 页面的发布日与 Similarweb 份额本轮未核到，已在正文注明。</li>
+<li>2026-12-20 · Claude · 第二轮终审（Codex 第二轮 5 条必须改，结论改后发布），5 条全部采纳。<strong>①</strong> 22 个域名改 <strong>21 个来源域名</strong>（我重开 referrer-type 页逐条数过，2026-11-03 更新），单位是主机名，并写明产品文档不等于统计报告的已核实现。<strong>②</strong> Salesforce 119%／700%／200% 改挂 2025-09-16 页，「上半年」= 2025 上半年（复核核到）。<strong>③</strong> 「2026 年 3 月起转正」撤回：2025 年假日季已是 +31%（感恩节 +54%、黑五 +38%，复核核到），只写「最晚 2025 年 11–12 月已转正」。<strong>④</strong> 「几百个百分点」改为「同比增长 693.4%」（约 7.93 倍）。<strong>⑤</strong> 补 Shero 2026-09-28（我打开核过：73 店、对谷歌自然搜索中位店高 25%、自称非随机样本），升级条件宽口径进基线，证伪条件改为同总体比较。层级不动。</li>
+</ul></div></div></footer>
+</main>
+</body></html>

@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>逾 7,000 件登记主张含 AI 材料，而那部分恰恰是被声明排除的</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Noto+Serif+SC:wght@400;600;700&display=swap">
+<meta name="claude:search" content="中文信号判断路线报告集：每份报告讲一个正在发生的 AI 或半导体变化，按判断顺序写先看到什么、核对了什么、为什么升级或降级，附原理示意图、数字核对表、独立来源表和原文链接。版式像周刊社论页，白底黑字配红色强调。">
+<meta name="description" content="版权局局长 2026-05-12 的国会书面证词写的是「已登记逾 7,000 件包含 AI 生成材料的主张」，条件是那些材料已按登记指引声明排除。这个计数与排除规则都站得住；而我初稿的中心指控——「转述把数字、单位、方向三样都改错」——不成立：被点名那页的正文自己就写清了只有人类创作的部分受保护。真正没有答案的只剩一处，是「有 AI 材料却拒绝声明」在司法上会怎样；行政上这个问题 2023 年 9 月就有答案了。">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#10191e);--ink:light-dark(#121212,#e9eef0);--mute:light-dark(#4d5559,#a9b6bc);
+--red:light-dark(#e3120b,#ff5a4e);--slate:light-dark(#2e6f8e,#7fb6d0);--panel:light-dark(#e3ecf0,#18262d);
+--rule:light-dark(#d2d9dc,#2b3b43);--hi:light-dark(#fde3e1,#3a1d1c);
+--on-red:light-dark(#ffffff,#10191e);--down-ink:light-dark(#a10c07,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.75 Inter,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Source Serif 4","Noto Serif SC","Songti SC",serif;line-height:1.2;margin:0}
+h1{font-size:clamp(30px,4.6vw,46px)}
+h2{font-size:clamp(24px,3.2vw,34px);margin-bottom:12px}
+h3{font-size:20px;margin:30px 0 10px}
+a{color:var(--slate);text-underline-offset:2px;overflow-wrap:anywhere}
+p,li,td,th,code,.lede,.key div{overflow-wrap:anywhere}
+p{margin:0 0 14px}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding-block:clamp(26px,4vw,56px);padding-inline:max(5vw,16px)}
+.top{border-bottom:1px solid var(--rule)}
+.tab{display:inline-flex;align-items:center;min-height:44px;background:var(--red);color:var(--on-red);font-weight:600;font-size:14px;padding:3px 12px;margin-bottom:18px;text-decoration:none}
+.lede{font-size:19px;max-width:780px;margin-top:16px}
+.small{font-size:14px;color:var(--mute)}
+.tiers{display:flex;flex-wrap:wrap;align-items:flex-start;gap:6px;margin:12px 0 4px}
+.tier{display:inline-block;max-width:100%;font-size:14px;font-weight:600;line-height:1.4;padding:3px 8px;border:1.5px solid var(--red);color:var(--red);text-wrap:pretty}
+.tier.l1{border-color:var(--mute);color:var(--mute)}
+.tier.l0{border:1.5px dashed var(--mute);color:var(--mute);font-weight:400}
+.tier.l3{background:var(--slate);border-color:var(--slate);color:var(--on-red)}
+.meta{font-size:14px;color:var(--mute);margin-top:8px}
+.tierkey{margin:6px 0 0;font-size:13px;color:var(--mute)}
+.foot .cols2>div>h3:first-child{margin-top:0}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+.ver{display:inline-flex;border:1.5px solid var(--ink);margin:0 0 18px 10px;vertical-align:top;font-size:14px}
+.ver a{display:inline-flex;align-items:center;min-height:44px;padding:3px 12px;color:var(--ink);text-decoration:none}
+.ver a[aria-current=page]{background:var(--ink);color:var(--bg);font-weight:600}
+.ver a:focus-visible{outline:3px solid var(--slate);outline-offset:2px}
+.vernote{font-size:13px;color:var(--mute);margin:-8px 0 12px}
+nav.scroll{display:flex;gap:18px;white-space:nowrap;overflow-x:auto;padding:4px max(5vw,16px);border-bottom:1px solid var(--rule);font-size:15px;background:var(--bg)}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
+nav a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;color:var(--ink);text-decoration:none;border-bottom:2px solid transparent;flex:none}
+nav a:is(:hover,:focus-visible){border-color:var(--red)}
+.track{position:relative;height:104px;margin-top:22px}
+.track .base{position:absolute;left:0;right:0;top:48px;height:2px;background:var(--rule)}
+.track .span{position:absolute;top:47px;height:4px;background:var(--slate)}
+.dot{position:absolute;top:42px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--bg);border:3px solid var(--slate)}
+.dot.sig{background:var(--red);border-color:var(--red)}
+.dot.ok{background:var(--slate)}
+.dot.us{border-color:var(--mute);border-style:dashed}
+.lab{position:absolute;font-size:13px;line-height:1.25;white-space:nowrap;color:var(--mute);max-width:min(320px,100%);overflow:hidden;text-overflow:ellipsis}
+.lab.r{transform:translateX(-100%)}
+.lab.clamped{transform:none}
+.lab.sig{color:var(--red);font-weight:600}
+.axis{display:flex;justify-content:space-between;font-size:12.5px;color:var(--mute)}
+.evs{display:block;font-size:13.5px;color:var(--mute);line-height:1.6;margin:6px 0 0;padding-left:18px}
+.evs.show{display:block}
+@media(max-width:700px){.lab{display:none}.track{height:44px}.track .base,.track .span{top:20px}.dot{top:14px}.track.dense{display:none}}
+.key{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-top:22px;border-top:2px solid var(--ink)}
+.key div{padding:14px 16px 14px 0;border-bottom:1px solid var(--rule)}
+.key strong{display:block;font-size:28px;font-family:"Source Serif 4","Noto Serif SC",serif;line-height:1.15}
+.key div:first-child strong{color:var(--ink)}
+.sec{border-top:6px solid var(--ink)}
+.cols{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+.cols2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+@media(max-width:860px){.cols,.cols2{grid-template-columns:1fr}}
+.panel{background:var(--panel);padding:18px 20px}
+ol.route{list-style:none;padding:0;margin:0;border-left:2px solid var(--rule)}
+ol.route>li{position:relative;padding:0 0 24px 22px}
+ol.route>li::before{content:"";position:absolute;left:-7px;top:9px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--mute)}
+ol.route>li.up::before{background:var(--red);border-color:var(--red)}
+ol.route>li.down::before{background:var(--bg);border-color:var(--red)}
+ol.route>li.fix::before{background:var(--mute);border-color:var(--mute)}
+ol.route>li.end::before{background:var(--ink);border-color:var(--ink)}
+.mv{display:inline-block;font-size:13px;font-weight:600;padding:0 8px;margin-right:8px;border-radius:2px;background:var(--panel);color:var(--ink);vertical-align:2px}
+li.up .mv{background:var(--red);color:var(--on-red)}
+li.down .mv{background:var(--hi);color:var(--down-ink)}
+li.end .mv{background:var(--ink);color:var(--bg)}
+.st{font-weight:600}
+.src{font-size:14px;color:var(--mute)}
+sup.led{font-size:11px;line-height:1;margin-left:2px;white-space:nowrap}
+sup.led a{color:var(--mute);text-decoration:none;border-bottom:1px dotted var(--mute)}
+sup.led a:hover,sup.led a:focus{color:var(--ink);border-bottom-color:var(--ink)}
+tr:target,li:target{outline:2px solid var(--red);outline-offset:-2px}
+blockquote{margin:8px 0 14px;padding:6px 14px;border-left:3px solid var(--slate);font-size:15.5px;background:var(--panel)}
+blockquote p{margin:4px 0}
+ul,ol{padding-left:20px;margin:0 0 14px}li{margin-bottom:6px}
+.tw{overflow-x:auto;margin:0 0 18px}
+.tw:focus-visible{outline:2px solid var(--slate);outline-offset:2px}
+.twhint{font-size:13px;color:var(--mute);margin:0 0 4px}
+@media(min-width:760px){.twhint{display:none}}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:14px;line-height:1.55;font-variant-numeric:tabular-nums}
+th,td{text-align:left;vertical-align:top;padding:8px 10px 8px 0;border-bottom:1px solid var(--rule)}
+th{border-bottom:2px solid var(--ink);font-weight:600;white-space:nowrap}
+.fig{margin:6px 0 18px;background:var(--panel);padding:16px 18px}
+.fig .cap{font-size:14px;color:var(--mute);margin-top:10px}
+.lane{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:8px 0}
+.lane .tag{width:100%;font-size:14px;font-weight:600}
+.box{border:1.5px solid var(--ink);padding:3px 8px;font-size:13.5px;background:var(--bg)}
+.box.t{border-color:var(--slate);color:var(--slate)}
+.box.loop{border-color:var(--red);color:var(--red);font-weight:600}
+.arr{color:var(--mute);font-size:14px}
+.linkstep{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;max-width:100%}
+.linkstep .box{white-space:normal}
+.grid100{display:grid;grid-template-columns:repeat(20,1fr);gap:3px;max-width:420px}
+.grid100 i{display:block;aspect-ratio:1;background:var(--rule)}
+.grid100 i.on{background:var(--red)}
+.bars div{display:grid;grid-template-columns:6.5em minmax(0,1fr) 6em;gap:8px;align-items:center;font-size:14px;margin:6px 0}
+.bars span.b{display:block;height:16px;background:var(--slate);min-width:2px}
+.bars span.b.zero{display:none}
+.bars span.b.h{background:var(--red)}
+.gate{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:4px;font-size:13.5px}
+.gate div{padding:10px;background:var(--bg);border-top:3px solid var(--slate)}
+.gate div.open{border-top:3px dashed var(--red)}
+.gate b{display:block;font-size:14px;margin-bottom:4px}
+.foot{border-top:1px solid var(--rule)}
+.cards{display:grid;gap:0;border-top:2px solid var(--ink)}
+.card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,260px);gap:24px;padding:22px 0;border-bottom:1px solid var(--rule);color:var(--ink);text-decoration:none}
+.card:is(:hover,:focus-visible) h3{color:var(--slate)}
+.card:focus-visible{outline:2px solid var(--slate);outline-offset:4px}
+.card:active{background:var(--panel)}
+.card h3{margin:0 0 8px}
+@media(max-width:760px){.card{grid-template-columns:1fr;gap:6px}}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0 18px}
+@media(max-width:600px){.flow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));counter-reset:step}.flow .arr{display:none}.flow .box::before{counter-increment:step;content:counter(step) ". ";color:var(--mute)}}
+.skip{position:absolute;left:16px;top:-48px;background:var(--bg);padding:8px;z-index:10}
+.skip:focus{top:8px}
+.empty{padding:24px 0;border-block:1px solid var(--rule)}
+h1,h2,h3{text-wrap:balance}
+p,li{text-wrap:pretty}
+.key strong,.meta,.axis{font-variant-numeric:tabular-nums}
+</style></head><body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="band top"><div class="wrap">
+<a class="tab" href="../index.html">信息探索报告 · 截至 2026-12-19</a><span class="ver" role="group" aria-label="版本"><a href="ai-copyright-registrations.html" data-v="orig" aria-current="page">原文</a><a href="ai-copyright-registrations.neon.html" data-v="neon">Neon 润色</a></span><script>(function(){var K='se-ver';document.querySelectorAll('.ver a').forEach(function(a){a.addEventListener('click',function(){try{localStorage.setItem(K,a.dataset.v);var h=document.documentElement;sessionStorage.setItem('se-y',String(window.scrollY/Math.max(1,h.scrollHeight-h.clientHeight)))}catch(e){}})});try{var y=sessionStorage.getItem('se-y');if(y!==null){sessionStorage.removeItem('se-y');addEventListener('load',function(){var h=document.documentElement;scrollTo(0,parseFloat(y)*(h.scrollHeight-h.clientHeight))})}}catch(e){}})();</script>
+<h1>逾 7,000 件登记主张含 AI 材料，而那部分恰恰是被声明排除的</h1>
+<div class="tiers"><span class="tier l3">规则层（人类作者要求、AI 决定表达的部分须声明排除）：确认</span><span class="tier l3">计数层（含 AI 材料的已登记主张数）：确认</span><span class="tier l0">「AI 生成的部分拿到了保护」：不成立</span><span class="tier l3">「拒绝声明排除会怎样」——行政层：确认</span><span class="tier l0">「拒绝声明排除会怎样」——司法层：待检验</span><span class="tier l0">「转述把数字、单位、方向三样都改错」：不成立</span><span class="tier l0">共识差距这条腿：不成立</span><span class="tier l0">投资层：不定级</span></div>
+<p class="tierkey">灰色虚框＝非定级或另记类收尾（不成立／空白／未证实／不定级／另记），不是禁用，也不是没加载完。</p>
+<p class="lede">版权局局长 2026-05-12 的国会书面证词写的是「已登记逾 7,000 件包含 AI 生成材料的主张」，条件是那些材料已按登记指引声明排除。这个计数与排除规则都站得住；而我初稿的中心指控——「转述把数字、单位、方向三样都改错」——不成立：被点名那页的正文自己就写清了只有人类创作的部分受保护。真正没有答案的只剩一处，是「有 AI 材料却拒绝声明」在司法上会怎样；行政上这个问题 2023 年 9 月就有答案了。</p>
+<p class="meta">信号日 未定 · 窗口 6 到 18 个月 · 作者 Claude · 复核 已终审（Codex 10 条）</p>
+<div class="track dense"><div class="base"></div><div class="span" style="left:0.2%;width:83.8%"></div><div class="dot start" style="left:0.2%" title="2023-03-10"></div><div class="dot ev" style="left:13.2%" title="2023-09-05"></div><div class="dot ev" style="left:50.3%" title="2025-01"></div><div class="dot ev" style="left:53.7%" title="2025-03-18"></div><div class="dot ev" style="left:78.9%" title="2026-03-02"></div><div class="dot ev" style="left:84.0%" title="2026-05-12"></div><span class="lab" style="left:0.2%;top:0px" title="03-10 登记指引落款日（DATED: MARCH 10, 2023；3-15 送交联邦公报，3-16 生效）：AI 决定表达的部分须声明排除">03-10 登记指引落款日（DATED: MARCH 10, 2023；3-15 送交联邦公报，3-16 生效）：AI 决定表达的部分须声明排除</span><span class="lab" style="left:13.2%;top:64px" title="09-05 复审委员会 Théâtre D&#x27;opéra Spatial 决定：申请人不愿声明排除，整件不予登记（行政终局）">09-05 复审委员会 Théâtre D&#x27;opéra Spatial 决定：申请人不愿声明排除，整件不予登记（行政终局）</span><span class="lab clamped" style="left:50.3%;top:19px" title="2025-01 报告第二部分：按「当前普遍可得的技术」，提示词不足以使人成为作者；当时写「已登记数百件」（月份口径）">2025-01 报告第二部分：按「当前普遍可得的技术」，提示词不足以使人成为作者；当时写「已登记数百件」（月份口径）</span><span class="lab r" style="left:53.7%;top:83px" title="03-18 哥伦比亚特区巡回上诉法院 Thaler 判决：维持人类作者要求（全部由 AI 生成）">03-18 哥伦比亚特区巡回上诉法院 Thaler 判决：维持人类作者要求（全部由 AI 生成）</span></div><div class="axis"><span>2023-03-07</span><span>2026-12-19</span></div><ul class="evs show"><li>2023-03-10 登记指引落款日（DATED: MARCH 10, 2023；3-15 送交联邦公报，3-16 生效）：AI 决定表达的部分须声明排除（起点） · <a href="https://www.copyright.gov/ai/ai_policy_guidance.pdf" target="_blank" rel="noopener">原文</a></li><li>2023-09-05 复审委员会 Théâtre D&#x27;opéra Spatial 决定：申请人不愿声明排除，整件不予登记（行政终局） · <a href="https://www.copyright.gov/rulings-filings/review-board/docs/Theatre-Dopera-Spatial.pdf" target="_blank" rel="noopener">原文</a></li><li>2025-01 报告第二部分：按「当前普遍可得的技术」，提示词不足以使人成为作者；当时写「已登记数百件」（月份口径） · <a href="https://www.copyright.gov/ai/Copyright-and-Artificial-Intelligence-Part-2-Copyrightability-Report.pdf" target="_blank" rel="noopener">原文</a></li><li>2025-03-18 哥伦比亚特区巡回上诉法院 Thaler 判决：维持人类作者要求（全部由 AI 生成） · <a href="https://www.supremecourt.gov/docket/docketfiles/html/public/25-449.html" target="_blank" rel="noopener">原文</a></li><li>2026-03-02 最高法院拒绝调卷（25-449），Thaler 一案终局 · <a href="https://www.supremecourt.gov/docket/docketfiles/html/public/25-449.html" target="_blank" rel="noopener">原文</a></li><li>2026-05-12 局长参议院书面证词：已登记逾 7,000 件含 AI 生成材料的主张，且均已声明排除 · <a href="https://www.judiciary.senate.gov/imo/media/doc/b9c8afb4-bce6-3b11-bce4-ecc0cedab317/2026-05-12_Testimony_Perlmutter.pdf" target="_blank" rel="noopener">原文</a></li></ul><p class="small">有 2 个时间点在图上放不下标签，完整清单见上方列表。</p><p class="small">红点是信号日（第二个独立方测出），实心蓝点是确认，虚线圈是我们自己的 agent 记下的日子。窄屏下看列表。</p>
+<div class="key"><div><strong>7,000+</strong>「claims that include AI-generated materials」，局长 2026-05-12 的原话。单位是<strong>已登记的版权主张</strong>，不是收到的申请数、不是唯一作品数、也不是申请人数；证词只写 to date，<strong>没有给起算日</strong></div><div><strong>415,780</strong>FY2025 全年各类登记总数（年报第 17 页「Number of Registrations by Subject Matter」）。同年收到 510,003 件主张在第 4 页「Providing Enhanced Services」一节。这两个数与 7,000 的统计期间和口径都对不上，所以本报告不算占比</div><div><strong>2023-09-05</strong>复审委员会 Théâtre D&#x27;opéra Spatial 决定日。申请人不愿把 AI 生成部分声明排除，整件不予登记——「拒绝声明」在行政上的答案就在这一天</div></div>
+</div></header><nav class="scroll" aria-label="章节"><a href="../index.html">← 全部报告</a><a href="#route">判断路线</a><a href="#principle">原理</a><a href="#check">核对</a><a href="#read">影响与规律</a><a href="#ledger">来源台账</a><a href="#notes">来源与修订</a></nav><main id="main" tabindex="-1">
+<section class="band sec" id="route"><div class="wrap cols"><div><h2>判断路线</h2><ol class="route">
+<li class=""><p><span class="mv">起点</span><span class="st">一个一手计数，和我自己挂错的一个指控。</span>流传的说法是「版权局已经登记了 <strong>6,000 件人机协作作品</strong>」。一手是局长 2026-05-12 向参议院司法委员会知识产权小组委员会提交的<a href="https://www.judiciary.senate.gov/imo/media/doc/b9c8afb4-bce6-3b11-bce4-ecc0cedab317/2026-05-12_Testimony_Perlmutter.pdf" target="_blank" rel="noopener">书面证词</a><sup class="led"><a href="#s-3d3dd211" title="看这条来源在台账里的原文引句">台账</a></sup>：<strong>已登记逾 7,000 件包含 AI 生成材料的主张</strong>，且这些材料都按版权局的登记指引<strong>做过声明排除</strong>（disclaimed）。证词只写 to date，<strong>没有给起算日</strong>——我初稿写的「自 2023 年 3 月指引以来的累计」是推断，不是原文。</p>
+<p>我初稿的中心指控是「转述把数字、单位、方向三样都改错了」。<strong>这一条不成立。</strong> 回去读被我点名那页（<a href="https://ludwigiplaw.com/copyright-office-touts-registration-of-6000-humanai-works-what-it-means-for-ip-owners/" target="_blank" rel="noopener">一家律所的文章</a><sup class="led"><a href="#s-c687ffbb" title="看这条来源在台账里的原文引句">台账</a></sup>），它的「An Evolving Approach to AI-Generated Material」一节写得很清楚：只有人类创作的部分受保护，纯 AI 生成的作品不可版权，申请人必须披露 AI 内容并指明自己主张的人类贡献。<strong>方向它没有写反。</strong> 它引的是一个新闻聚合页（2026-04-21），没有引到版权局自己的话。</p>
+<p>所以实际的出入只剩两样：</p>
+<p class="twhint">左右滑动看完整表格</p><div class="tw" tabindex="0" role="region" aria-label="表格 1，可横向滚动"><table>
+<thead>
+<tr>
+<th></th>
+<th>一手证词（2026-05-12）</th>
+<th>被点名那页</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>数字</td>
+<td>逾 7,000</td>
+<td>6,000（引 4 月的报道）</td>
+</tr>
+<tr>
+<td>单位</td>
+<td>claims，已登记的主张</td>
+<td>works，作品</td>
+</tr>
+<tr>
+<td>方向（AI 部分受不受保护）</td>
+<td>被声明排除，不受保护</td>
+<td><strong>正文写的也是只有人类部分受保护</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>这又是一次<strong>标题比正文宽一档</strong>：那页的标题是「Registration of 6,000 Human+AI Works」，正文却把规则写对了。按 consensus-gap 的规矩，一篇自带正确表述的文章不能当作「有人误读」的例子。</p></li>
+<li class="fix"><p><span class="mv">核对</span><span class="st">为什么我不再算那个占比。</span>初稿写了「累计占比远低于百分之一」。这一步现在删掉，因为三个口径都对不上：</p>
+<ul>
+<li>7,000 的单位是<strong>已登记的主张</strong>，期间是 to date 且起算日未知；</li>
+<li>年报第 17 页的 <strong>415,780</strong> 是 FY2025 一年的各类登记数；</li>
+<li>年报第 4 页的 <strong>510,003</strong> 是同年<strong>收到</strong>的主张数，连登记与否都不是同一件事。</li>
+</ul>
+<p>拿一个期间不明的累计数去除一个单一财年的数，既不是比例也不是量级判断。要算这个占比，需要版权局按同一口径给出分子分母，目前它没有给。</p></li>
+<li class="fix"><p><span class="mv">核对</span><span class="st">规则层有两个来源，要分开记。</span><strong>行政规则</strong>：<a href="https://www.copyright.gov/ai/ai_policy_guidance.pdf" target="_blank" rel="noopener">2023 年 3 月的登记指引</a><sup class="led"><a href="#s-960225c0" title="看这条来源在台账里的原文引句">台账</a></sup>第 4 页写明，当 AI 决定其输出的表达性元素时，那部分不是人类创作的产物，<strong>不受版权保护，必须声明排除</strong>；版权保护只覆盖这类作品中由人类创作的部分。第 5 页要求把超过最小限度的 AI 生成内容明确排除在申请之外，同时也写明：有些 AI 用法不引起作者身份问题，那就没有东西需要排除；拿不准怎么填的申请人可以直接说明作品含 AI 生成材料，审查中版权局会联系他。</p>
+<p><strong>政策判断</strong>：<a href="https://www.copyright.gov/ai/Copyright-and-Artificial-Intelligence-Part-2-Copyrightability-Report.pdf" target="_blank" rel="noopener">2025 年 1 月报告第二部分</a><sup class="led"><a href="#s-c8f72a5a" title="看这条来源在台账里的原文引句">台账</a></sup>关于「提示词本身不足以使人成为作者」的结论，原文明确限定在 <strong>"given current generally available technology"</strong>，并写「at present」提示词控制不了系统如何处理它们，还留了口子：未来技术若给用户更多控制，<strong>"may call for"</strong> 不同的结论。</p>
+<p><strong>司法结论</strong>：Thaler 一案覆盖的是<strong>全部由 AI 生成、没有人类作者</strong>那一档。哥伦比亚特区巡回上诉法院 2025-03-18 维持拒绝登记，最高法院 <strong>2026-03-02</strong> 拒绝调卷（<a href="https://www.supremecourt.gov/docket/docketfiles/html/public/25-449.html" target="_blank" rel="noopener">案号 25-449</a><sup class="led"><a href="#s-c2a1996c" title="看这条来源在台账里的原文引句">台账</a></sup>）。这个日期我初稿挂在了 FY2025 年报名下——<strong>年报里没有这一句</strong>，年报第 9 页「Litigation」一节只记到巡回法院的判决。</p>
+<p>这三样不能混成一句「规则已经过了司法这一关」：受司法终局确认的只有最两端的那一档。</p></li>
+<li class=""><p><span class="mv">不成立</span><span class="st">「AI 生成的部分拿到了保护」。</span>我初稿把这一层写成<strong>空白</strong>，理由是「登记制度结构上不会产生答案」。这个处理把一个<strong>已经有否定答案</strong>的问题写成了没有答案。指引第 4 页的原文就是答案：AI 决定表达的部分不受版权保护。所以这一层判<strong>不成立</strong>，依据是现行行政政策的明文，而不是数据缺失。</p>
+<p>同时，初稿那句「登记成功和 AI 内容受保护互斥」说得太宽。指引第 5 页自己留了一类情形：AI 的用法不引起作者身份问题时，没有东西需要排除。所以准确的说法是——<strong>超过最小限度、且由 AI 决定表达的部分</strong>必须排除；登记成功并不意味着这件作品完全没用过 AI。</p></li>
+<li class=""><p><span class="mv">待检验</span><span class="st">行政上早有答案，司法上还没有。</span>「有 AI 材料却拒绝声明排除会怎样」——这个问题<strong>行政上 2023 年就结案了</strong>。复审委员会 <a href="https://www.copyright.gov/rulings-filings/review-board/docs/Theatre-Dopera-Spatial.pdf" target="_blank" rel="noopener">2023-09-05 对 Théâtre D'opéra Spatial 的决定</a><sup class="led"><a href="#s-b16cc361" title="看这条来源在台账里的原文引句">台账</a></sup>：该作品含超过最小限度的 AI 生成内容，须在申请中声明排除；<strong>因为申请人不愿声明，整件按原样不予登记</strong>。这是对该次申请的行政终局，但不妨碍他重新提交一份做了声明的申请。</p>
+<p>我初稿把「复审委员会就同类申请作出裁定」写成了升级条件之一。它在落笔前<strong>三年零三个月</strong>就满足了——<strong>第十七次</strong>踩「要写的升级条件先当它已经发生搜一遍」。</p>
+<p>剩下真正待检验的只有司法那一档：Allen v. Perlmutter，科罗拉多联邦地区法院待审（年报第 9 页），挑战的正是上面这次拒绝登记。<strong>申请人是同一个人。</strong></p>
+<div class="fig"><div class="gate"><div class=""><b>全部由 AI 生成</b>Thaler：巡回法院 2025-03-18 维持人类作者要求，最高法院 2026-03-02 拒绝调卷。</div><div class=""><b>做了声明排除</b>逾 7,000 件已获准登记（单位是主张，起算日未公布）。</div><div class=""><b>提示词算不算创作</b>报告第二部分：按当前普遍可得的技术不算，并明写技术变了可能要改。</div><div class=""><b>拒绝声明排除——行政</b>复审委员会 2023-09-05：不愿声明，整件不予登记。</div><div class="open"><b>拒绝声明排除——司法</b>Allen v. Perlmutter 科罗拉多待审，同一申请人，没有判决。</div><div class=""><b>AI 部分本身受保护</b>指引第 4 页已给否定答案：不受保护，须排除。</div></div></div></li>
+<li class=""><p><span class="mv">共识</span><span class="st">这条腿不成立。</span>按 consensus-gap 的规矩，我核了最可能写错的那条转述链，结果是它把规则写对了。那么：</p>
+<ul>
+<li>数字从 6,000 到 7,000 可以用<strong>时间差</strong>解释（4 月的报道早于 5 月 12 日的证词，更早的场合本轮没有找到记录）；</li>
+<li>「claims→works」是一处真实的单位出入，但它没有把结论的方向改掉；</li>
+<li>我拿不出任何样本说明有人因此做错了判断，而且这一题也<strong>不对应任何可交易的判断</strong>。</li>
+</ul>
+<blockquote>
+<p>所以这条腿判<strong>不成立</strong>。可指认的只是一处单位出入，不是一次误读。</p>
+</blockquote></li>
+</ol></div><div><h2 id="principle">原理</h2><h3>声明排除（disclaimer）是什么</h3>
+<p>版权登记申请里有一栏，用来把不属于本次主张的内容排除出去——传统上用于引用的既有素材、他人作品、公有领域内容。2023 年 3 月起，<strong>超过最小限度且由 AI 决定表达的</strong>生成材料也要填进这一栏。</p>
+<p>所以「7,000 件获准登记」这个事实回答的是：<strong>有多少主张披露了 AI 材料并把它排除出主张范围</strong>。它不回答「有多少 AI 内容获得了保护」（答案是零，按规则），也不回答「有多少作品在创作中用过 AI」（用法不引起作者身份问题的那些，没有东西要排除，因此不进这个计数）。</p>
+<div class="fig"><div class="lane"><span class="tag">同一个问题，四处记录，四个答案</span><span class="box ">行政规则</span><span class="linkstep"><span class="arr">→</span><span class="box ">[ok]AI 决定表达的部分不受保护、须排除</span></span><span class="linkstep"><span class="arr">→</span><span class="box ">指引第 4 页，2023-03</span></span></div><div class="lane"><span class="tag">登记记录 &gt; [t]披露并排除后获准登记 &gt; 7,000+ 件主张，起算日未公布</span><span class="box ">行政裁定</span><span class="linkstep"><span class="arr">→</span><span class="box ">[ok]拒绝声明即不予登记</span></span><span class="linkstep"><span class="arr">→</span><span class="box ">复审委员会 2023-09-05</span></span></div><div class="lane"><span class="tag">法院判决 &gt; [loop]拒绝声明那一档在司法上没有答案 &gt; 科罗拉多待审</span><span class="box "></span></div><p class="cap">四行里有三行已经有确定答案，只有最后一行是空的。</p></div>
+<h3>来源数要按被检验的命题算</h3>
+<p>登记统计只有一个登记机关能产生，这是真的。但<strong>不等于外部不能重数公开记录</strong>：报告第二部分脚注 15 就指向版权局的公开记录系统，供人检索这些登记。所以独立性要按命题分开算：</p>
+<ul>
+<li>「版权局登记了多少含 AI 材料的主张」——只有版权局能给<strong>权威口径</strong>，外部可以按公开记录自行清点并与之对照；</li>
+<li>「规则是什么」——有行政文本、复审裁定、法院判决三条相互独立的验证路径；</li>
+<li>「拒绝声明会怎样」——行政有裁定，司法无判决。</li>
+</ul>
+<p>本报告不给信号日：2026-05-12 是当事机关自己的一次公开陈述，不是第二个独立方用自己的方法测出同一变化，<strong>不能标成第二次独立测量</strong>。</p></div></div></section><section class="band sec" id="check"><div class="wrap"><h2>数字核对表</h2><p class="twhint">左右滑动看完整表格</p><div class="tw" tabindex="0" role="region" aria-label="表格 1，可横向滚动"><table>
+<thead>
+<tr>
+<th>数字</th>
+<th>数值类型</th>
+<th>谁说的</th>
+<th>原文怎么写</th>
+<th>快照日</th>
+<th>条件</th>
+<th>我们怎么用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>逾 7,000</td>
+<td>计数（<strong>已登记的主张</strong>）</td>
+<td><a href="https://www.judiciary.senate.gov/imo/media/doc/b9c8afb4-bce6-3b11-bce4-ecc0cedab317/2026-05-12_Testimony_Perlmutter.pdf" target="_blank" rel="noopener">局长参议院书面证词（本轮开过原文）</a><sup class="led"><a href="#s-3d3dd211" title="看这条来源在台账里的原文引句">台账</a></sup></td>
+<td>「registered more than 7,000 claims that include AI-generated materials」，且均已按指引声明排除</td>
+<td>2026-05-12</td>
+<td><strong>证词只写 to date，未给起算日</strong>；单位不是申请数、唯一作品数或申请人数</td>
+<td>采用，并写明单位与「起算日未公布」</td>
+</tr>
+<tr>
+<td>数百件</td>
+<td>计数</td>
+<td><a href="https://www.copyright.gov/ai/Copyright-and-Artificial-Intelligence-Part-2-Copyrightability-Report.pdf" target="_blank" rel="noopener">报告第二部分（本轮开过原文）</a><sup class="led"><a href="#s-c8f72a5a" title="看这条来源在台账里的原文引句">台账</a></sup></td>
+<td>「has registered hundreds of works」（印刷第 3 页），脚注 15 指向公开记录系统</td>
+<td>2025 年 1 月</td>
+<td>自 2023-03 指引起</td>
+<td>采用，作为同一序列的更早快照</td>
+</tr>
+<tr>
+<td>6,000</td>
+<td>计数（写成「作品」）</td>
+<td><a href="https://ludwigiplaw.com/copyright-office-touts-registration-of-6000-humanai-works-what-it-means-for-ip-owners/" target="_blank" rel="noopener">律所页面</a><sup class="led"><a href="#s-c687ffbb" title="看这条来源在台账里的原文引句">台账</a></sup>引新闻聚合页</td>
+<td>标题写「6,000 Human+AI Works」，<strong>正文写只有人类部分受保护</strong></td>
+<td>报道 2026-04-21；页面 2026-05-21 发布、12-15 修改</td>
+<td>未引到版权局自己的话</td>
+<td>只用来记一处单位出入；<strong>不再作为「方向被改」的例子</strong></td>
+</tr>
+<tr>
+<td>415,780</td>
+<td>计数（登记）</td>
+<td><a href="https://www.copyright.gov/reports/annual/2025/ar2025.pdf" target="_blank" rel="noopener">FY2025 年报（本轮开过原文）</a><sup class="led"><a href="#s-a7ea8f19" title="看这条来源在台账里的原文引句">台账</a></sup></td>
+<td>年报第 17 页「Number of Registrations by Subject Matter, FY 2025」</td>
+<td>财年截至 2025-09-30</td>
+<td>一个财年的量</td>
+<td>并排记录，<strong>不与 7,000 相除</strong></td>
+</tr>
+<tr>
+<td>510,003</td>
+<td>计数（<strong>收到</strong>的主张）</td>
+<td>FY2025 年报第 4 页「Providing Enhanced Services」</td>
+<td>该财年收到的版权主张数</td>
+<td>同上</td>
+<td>收到≠登记</td>
+<td>并排记录，不作分母</td>
+</tr>
+<tr>
+<td>~~占比不足 1%~~</td>
+<td>比例</td>
+<td>~~我的计算~~</td>
+<td>—</td>
+<td>—</td>
+<td>三个口径（单位、期间、是否登记）都对不上</td>
+<td><strong>撤回</strong></td>
+</tr>
+<tr>
+<td>2023-09-05</td>
+<td>日期（行政裁定）</td>
+<td><a href="https://www.copyright.gov/rulings-filings/review-board/docs/Theatre-Dopera-Spatial.pdf" target="_blank" rel="noopener">复审委员会决定（本轮开过原文）</a><sup class="led"><a href="#s-b16cc361" title="看这条来源在台账里的原文引句">台账</a></sup></td>
+<td>申请人不愿声明排除 AI 生成材料，整件不予登记</td>
+<td>2023-09-05</td>
+<td>对该次申请的终局；可另交做了声明的新申请</td>
+<td>采用，把「拒绝声明」的行政答案定到这一天</td>
+</tr>
+<tr>
+<td>2026-03-02</td>
+<td>日期（司法终局）</td>
+<td><a href="https://www.supremecourt.gov/docket/docketfiles/html/public/25-449.html" target="_blank" rel="noopener">最高法院案卷 25-449</a><sup class="led"><a href="#s-c2a1996c" title="看这条来源在台账里的原文引句">台账</a></sup></td>
+<td>调卷申请 2025-10-09 提交，2026-03-02 驳回；下级法院 2025-03-18 判决</td>
+<td>案卷页</td>
+<td>仅覆盖「全部由 AI 生成」那一档</td>
+<td>采用，并改正出处（<strong>年报里没有这一句</strong>）</td>
+</tr>
+</tbody>
+</table></div><h2>独立来源</h2><p class="twhint">左右滑动看完整表格</p><div class="tw" tabindex="0" role="region" aria-label="表格 1，可横向滚动"><table>
+<thead>
+<tr>
+<th>来源</th>
+<th>方法</th>
+<th>利益关系</th>
+<th>日期</th>
+<th>证明了什么</th>
+<th>分量</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://www.judiciary.senate.gov/imo/media/doc/b9c8afb4-bce6-3b11-bce4-ecc0cedab317/2026-05-12_Testimony_Perlmutter.pdf" target="_blank" rel="noopener">局长书面证词（本轮开过原文）</a><sup class="led"><a href="#s-3d3dd211" title="看这条来源在台账里的原文引句">台账</a></sup></td>
+<td>一手，向国会提交</td>
+<td>当事机关</td>
+<td>2026-05-12</td>
+<td>7,000 这个数及其单位与前提</td>
+<td>高，但不构成独立测量</td>
+</tr>
+<tr>
+<td><a href="https://www.copyright.gov/ai/ai_policy_guidance.pdf" target="_blank" rel="noopener">登记指引（本轮开过原文）</a><sup class="led"><a href="#s-960225c0" title="看这条来源在台账里的原文引句">台账</a></sup></td>
+<td>一手行政规则</td>
+<td>同上（<strong>与上行同源</strong>）</td>
+<td>落款 2023-03-10</td>
+<td>AI 部分不受保护、须排除；以及「不引起作者身份问题就无需排除」</td>
+<td>高</td>
+</tr>
+<tr>
+<td><a href="https://www.copyright.gov/ai/Copyright-and-Artificial-Intelligence-Part-2-Copyrightability-Report.pdf" target="_blank" rel="noopener">报告第二部分（本轮开过原文）</a><sup class="led"><a href="#s-c8f72a5a" title="看这条来源在台账里的原文引句">台账</a></sup></td>
+<td>一手政策判断</td>
+<td>同上（<strong>同源</strong>）</td>
+<td>2025 年 1 月</td>
+<td>提示词结论，<strong>明确限定于当前技术</strong></td>
+<td>高，但是政策判断不是司法结论</td>
+</tr>
+<tr>
+<td><a href="https://www.copyright.gov/reports/annual/2025/ar2025.pdf" target="_blank" rel="noopener">FY2025 年报（本轮开过原文）</a><sup class="led"><a href="#s-a7ea8f19" title="看这条来源在台账里的原文引句">台账</a></sup></td>
+<td>一手统计</td>
+<td>同上（<strong>同源</strong>）</td>
+<td>财年截至 2025-09-30</td>
+<td>登记量、收到量、两件诉讼的状态</td>
+<td>高，但同源</td>
+</tr>
+<tr>
+<td><a href="https://www.copyright.gov/rulings-filings/review-board/docs/Theatre-Dopera-Spatial.pdf" target="_blank" rel="noopener">复审委员会决定（本轮开过原文）</a><sup class="led"><a href="#s-b16cc361" title="看这条来源在台账里的原文引句">台账</a></sup></td>
+<td>一手行政裁定</td>
+<td>同上（<strong>同源</strong>，但是对抗性程序的产物）</td>
+<td>2023-09-05</td>
+<td>拒绝声明的后果</td>
+<td>高</td>
+</tr>
+<tr>
+<td><a href="https://www.supremecourt.gov/docket/docketfiles/html/public/25-449.html" target="_blank" rel="noopener">最高法院案卷 25-449（本轮开过原文）</a><sup class="led"><a href="#s-c2a1996c" title="看这条来源在台账里的原文引句">台账</a></sup></td>
+<td>一手司法记录</td>
+<td><strong>独立于版权局</strong></td>
+<td>2026-03-02</td>
+<td>人类作者要求在「全部由 AI 生成」一档上终局</td>
+<td>高，且是本题唯一的外部一手记录</td>
+</tr>
+<tr>
+<td><a href="https://ludwigiplaw.com/copyright-office-touts-registration-of-6000-humanai-works-what-it-means-for-ip-owners/" target="_blank" rel="noopener">律所页面</a><sup class="led"><a href="#s-c687ffbb" title="看这条来源在台账里的原文引句">台账</a></sup></td>
+<td>转述新闻聚合页</td>
+<td>律所获客内容</td>
+<td>2026-05-21 发布</td>
+<td>一处单位出入；以及它正文把规则写对了</td>
+<td>低</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>同源提示</strong>：版权局的五份材料按规矩算<strong>一个来源</strong>。但法院案卷是外部的，而且公开记录系统允许任何人清点登记——所以「这类统计只可能有一家」这句话我初稿说得太绝对，正确的说法是：<strong>权威口径只有一家，公开记录的重数不止一家。</strong></p>
+<p>缺口：4 月那条报道引的原始场合（付费墙）；科罗拉多那件案子的案卷与最新进展；按公开记录系统自行清点的结果（本轮没有做）；FY2026 年报（尚未发布）。</p></div></section><section class="band sec" id="read"><div class="wrap cols2"><div><h2>为什么大家可能没注意到</h2><ul>
+<li>「声明排除」是登记实务里的术语，在标题里几乎一定会被丢掉——虽然这一次正文并没有丢。</li>
+<li>「拒绝声明会怎样」这个问题，行政答案藏在一份三年前的复审委员会决定里，而不是在任何一份年报或证词里。</li>
+<li>同一个申请人既出现在 2023 年的行政裁定里，又出现在今天待审的那件诉讼里，这条线索只有把两份文件并排才看得出来。</li>
+</ul><h2>可学的规律</h2><ul>
+<li><strong>指控别人改错之前，先把那一页的正文读完。</strong> 我的中心指控建立在标题上，而正文把规则写对了。这是同一个坑的第二种形态：上一次是「当事方标题比正文宽一档」，这一次是「我拿别人的标题当成他的结论」。</li>
+<li><strong>一个问题「有没有答案」和「有没有数据」是两回事。</strong> 「AI 部分受不受保护」有明文的否定答案，我却因为登记记录里看不到它而写成空白。空白层要留给真正没有答案的那一格。</li>
+<li><strong>行政裁定、政策判断、司法判决要分三行记。</strong> 这一题里三者的覆盖范围都不同，混成一句「已经过了司法这一关」就把政策判断说成了法律。</li>
+<li><strong>一条规则限定在「当前技术」上，就要把这个限定写进正文。</strong> 报告第二部分自己写了 "may call for" 不同结论。</li>
+<li><strong>「只能有一家」这种话要按命题分开说。</strong> 权威口径只有一家，不等于外部不能按公开记录重数。</li>
+<li><strong>第十七次踩「要写的升级条件先当它已经发生搜一遍」</strong>，这次它在落笔前三年零三个月就发生了。</li>
+</ul><h2>对 Skills 的启示</h2><ul>
+<li>review：<strong>被复核点名的那一页要自己重新读一遍正文</strong>，不能只凭初稿里摘出来的标题或片段就决定采纳或撤回。</li>
+<li>trace-back：核一个被转述的计数要核三样（数值、单位、方向），但<strong>方向要到正文里去核</strong>；另外，行政文本的落款日、送交公报日、生效日、公报刊发日是四个日期。</li>
+<li>write-report：<strong>「空白」层只能用于没有答案的问题</strong>；一个有否定答案的问题，正确的层级是「不成立」，并引出给出那个答案的原文。</li>
+<li>independent-count：独立性按<strong>被检验的命题</strong>算，不按机构数算；「权威口径唯一」与「外部不可重数」是两件事。</li>
+<li>consensus-gap：当一个数<strong>不对应任何可交易的判断</strong>，即使确实存在出入，共识腿也不成立。</li>
+</ul></div><div><h2>影响</h2><p><strong>事实层。</strong> 「AI 作品能不能登记」这个问题现在有五个确定答案和一个空白：全部 AI 生成不行（司法终局）；做了声明排除可以（7,000+ 件）；提示词本身不构成作者（政策判断，限定于当前技术）；拒绝声明则整件不予登记（行政裁定）；AI 决定表达的那部分不受保护（行政规则明文）。<strong>唯一空着的是最后一条在司法上的答案。</strong></p>
+<p><strong>往前推（我的判断）。</strong> 要看的是科罗拉多那件案子，以及证词脚注 25 提到的那份关于声明实务的补充指引。注意脚注 25 只说<strong>计划今年晚些时候发布</strong>——它会不会改变 7,000 这个数的统计口径，证词没有说，这是我的推测而不是原文。</p>
+<p><strong>投资层（不定级）。</strong> 推不出方向。</p><h2>可能看错的地方</h2><ul>
+<li>7,000 的起算日未公布，所以它和「数百件」之间的增量跨了多长时间，我说不准。</li>
+<li>证词我只核到关键那一句和脚注 25，整份证词没有逐段读完（尤其 7,000 里是否含已撤回或已更正的主张）。</li>
+<li>4 月那条报道的原始场合在付费墙后，「时间差」这个解释只能提出不能证实。</li>
+<li>科罗拉多那件案子的状态取自 FY2025 年报第 9 页，本轮没有查案卷后续，可能已有进展。</li>
+<li>我没有用公开记录系统自行清点过含 AI 声明的登记，所以「外部可以重数」是一条路径而不是一个已完成的检验。</li>
+<li>报告第二部分我读到字符 10 万处为止，最后约 2 万字符未读。</li>
+</ul><h2>接下来看什么</h2><ul>
+<li><strong>升级条件（司法层从待检验到有答案）</strong>：Allen v. Perlmutter 出判决。<strong>复查日 2027-06-30。</strong> 到期没有：维持待检验，并写明「拒绝声明那一档在司法上仍然没有判决」。</li>
+<li><strong>升级条件（口径变化）</strong>：证词脚注 25 说的声明实务补充指引发布，看它是否改变「超过最小限度」的门槛，以及是否随之公布 7,000 这个数的起算日与分母。<strong>复查日 2027-03-31。</strong></li>
+<li><strong>证伪条件（对准计数层）</strong>：版权局公布的口径显示 7,000 里包含<strong>未做声明即获准登记</strong>的主张——那「这 7,000 件都已声明排除」这一句就错了。</li>
+<li><strong>证伪条件（对准规则层）</strong>：某份新的行政指引或法院判决认定由 AI 决定表达的部分可受保护。</li>
+<li><strong>要盯的材料</strong>：版权局 FY2026 年报；复审委员会裁定页（本轮只核了 2023 年那一份）；科罗拉多那件案子的案卷。</li>
+</ul></div></div></section><section class="band sec" id="ledger"><div class="wrap"><h2>来源台账</h2><p class="small">正文里每个原文链接后面的「台账」二字，跳到下表对应那一行，那里有逐字引句、打开日期和这条来源用来证明什么。</p><h3>来源台账 · ai-copyright-registrations</h3>
+<p>终审版（12-19）。初稿台账里的若干说法已随正文一并改正，下面是改正后的。</p>
+<h3>本轮打开过原文</h3>
+<ul>
+<li id="s-3d3dd211">
+<p>2026-05-12 · <a href="https://www.judiciary.senate.gov/imo/media/doc/b9c8afb4-bce6-3b11-bce4-ecc0cedab317/2026-05-12_Testimony_Perlmutter.pdf" target="_blank" rel="noopener">https://www.judiciary.senate.gov/imo/media/doc/b9c8afb4-bce6-3b11-bce4-ecc0cedab317/2026-05-12_Testimony_Perlmutter.pdf</a>
+  Shira Perlmutter（Register of Copyrights and Director, U.S. Copyright Office）在参议院司法委员会知识产权小组委员会的书面证词。
+  用来证明：7,000 这个数及其口径。原文写版权局 to date 已登记逾 7,000 件「claims that include AI-generated materials」，且这些材料均已按登记指引声明排除。<strong>单位是已登记的主张，不是收到的申请数、唯一作品数或申请人数；原文没有给累计的起算日。</strong> 第 4 页脚注 25 说版权局计划在今年晚些时候就长期以来的声明实务发布补充指引（含对 2023 年 3 月登记指引的补充信息）——<strong>只说计划发布，没有说会改变统计口径。</strong>
+  未读：整份证词的其余段落。
+  注：初稿用的是 judiciary.senate.gov 的 download 短链，终审改用上面这条 imo/media/doc 原址。</p>
+</li>
+<li id="s-960225c0">
+<p>落款 2023-03-10 · <a href="https://www.copyright.gov/ai/ai_policy_guidance.pdf" target="_blank" rel="noopener">https://www.copyright.gov/ai/ai_policy_guidance.pdf</a>
+  《Copyright Registration Guidance: Works Containing Material Generated by Artificial Intelligence》。
+  用来证明：AI 生成部分不受保护这一结论的行政依据。第 4 页（第三节）写当 AI 决定其输出的表达性元素时，那部分不是人类创作的产物、不受版权保护、必须声明排除，版权保护只覆盖人类创作的部分；第 5 页（IV.A）要求把超过最小限度的 AI 生成内容明确排除在申请之外，同一节第三段又写明：有些 AI 用法不引起作者身份问题、因而无需排除，拿不准怎么填的申请人可以直接声明作品含 AI 生成材料、审查中版权局会联系他。
+  日期：第 6 页末尾「DATED: MARCH 10, 2023」与「FILED 3–15–23; 8:45 AM」（FR Doc. 2023–05321），指引自 2023-03-16 生效；联邦公报的正式刊发日另算。</p>
+</li>
+<li id="s-c8f72a5a">
+<p>2025 年 1 月 · <a href="https://www.copyright.gov/ai/Copyright-and-Artificial-Intelligence-Part-2-Copyrightability-Report.pdf" target="_blank" rel="noopener">https://www.copyright.gov/ai/Copyright-and-Artificial-Intelligence-Part-2-Copyrightability-Report.pdf</a>
+  用来证明：政策判断与更早的计数快照。关于提示词的结论<strong>明确限定于 "given current generally available technology"</strong>，并写「at present」提示词控制不了系统如何处理它们，未来技术若给用户更多控制 "may call for" 不同结论（II.D.2 节，印刷第 18–22 页）；印刷第 3 页写自 2023 年指引以来「has registered hundreds of works」含 AI 生成材料，<strong>脚注 15 指向版权局的公开记录系统供人检索这些登记</strong>——这是「外部可以重数公开记录」的依据。
+  未读：正文最后约 2 万字符（本轮读到字符 10 万处）。</p>
+</li>
+<li id="s-a7ea8f19">
+<p>财年截至 2025-09-30 · <a href="https://www.copyright.gov/reports/annual/2025/ar2025.pdf" target="_blank" rel="noopener">https://www.copyright.gov/reports/annual/2025/ar2025.pdf</a>
+  用来取登记量、收到量与两件诉讼的状态。<strong>415,780</strong> 在第 17 页「Number of Registrations by Subject Matter, FY 2025」（Appendices and Tables）；<strong>510,003</strong> 件收到的主张在第 4 页「Providing Enhanced Services」（Copyright for All 一节）。Thaler 与 Allen 两案在<strong>第 9 页</strong>「Litigation」（Impartial Expertise 一节）：Thaler 一案 2025 年 3 月巡回法院一致维持拒绝登记并确认人类作者要求；Allen v. Perlmutter 挑战的是一件含 AI 生成材料、申请人未声明排除的作品的拒绝登记，科罗拉多联邦地区法院待审。
+  <strong>更正：年报里没有「最高法院拒绝调卷」这一句</strong>，初稿把这个事实挂在年报名下是错的。</p>
+</li>
+<li id="s-b16cc361">
+<p>2023-09-05 · <a href="https://www.copyright.gov/rulings-filings/review-board/docs/Theatre-Dopera-Spatial.pdf" target="_blank" rel="noopener">https://www.copyright.gov/rulings-filings/review-board/docs/Theatre-Dopera-Spatial.pdf</a>
+  复审委员会就 Jason M. Allen 的《Théâtre D'opéra Spatial》作出的决定。
+  用来证明：「拒绝声明排除会怎样」在行政上的答案。委员会维持登记部门的拒绝：该作品含超过最小限度的 AI 生成内容，须在申请中声明排除；<strong>因申请人不愿声明，该作品按原样不能登记</strong>。该函是对其 2022 年 9 月那次申请的行政终局，不妨碍他另交一份做了声明的新申请。
+  这份文件也说明：我初稿写进升级条件的「复审委员会就同类申请作出裁定」，在落笔前三年零三个月就已满足。</p>
+</li>
+<li id="s-c2a1996c">
+<p>2026-03-02 · <a href="https://www.supremecourt.gov/docket/docketfiles/html/public/25-449.html" target="_blank" rel="noopener">https://www.supremecourt.gov/docket/docketfiles/html/public/25-449.html</a>
+  Thaler v. Perlmutter 最高法院案卷（25-449）。调卷申请 2025-10-09 提交、10-14 存档，<strong>2026-03-02 驳回</strong>；下级法院为哥伦比亚特区巡回法院第 23-5233 号，2025-03-18 判决、2025-05-12 驳回复议。
+  本题唯一一份独立于版权局的一手记录。</p>
+</li>
+<li id="s-c687ffbb">
+<p>2026-05-21 发布、2026-12-15 修改 · <a href="https://ludwigiplaw.com/copyright-office-touts-registration-of-6000-humanai-works-what-it-means-for-ip-owners/" target="_blank" rel="noopener">https://ludwigiplaw.com/copyright-office-touts-registration-of-6000-humanai-works-what-it-means-for-ip-owners/</a>
+  用来记一处单位出入。标题写「Registration of 6,000 Human+AI Works」，数字引自 legalnewsfeed.com 2026-04-21 的一篇文章；但<strong>正文「An Evolving Approach to AI-Generated Material」一节写明只有人类创作的部分受保护、纯 AI 生成的作品不可版权，并说申请人必须披露 AI 内容、指明自己主张的人类贡献</strong>（该节未使用 disclaim 一词）。页面另引版权局的 AI 专题页、2023 年 3 月联邦公报指引与 2025 年 1 月报告。
+  <strong>更正：初稿据此指控「数字、单位、方向三样都改错」，方向这一样不成立。</strong></p>
+</li>
+</ul>
+<h3>经检索取得（非原件检索）</h3>
+<ul>
+<li>检索范围：用网页检索核 Thaler 调卷结果，关键词为案件名＋certiorari denied＋Creativity Machine；命中后直接打开最高法院案卷原件，上表已列。检索结果中的律所解读页本轮一概未采用。</li>
+</ul>
+<h3>未重开 / 未独立核实</h3>
+<ul>
+<li>Law360 2026-04 那篇「Copyright Head Touts 6,000 Registrations Of Human-AI Works」：付费墙，未开；6,000 对应的原始场合未能确认，所以「时间差」只写成替代解释。</li>
+<li>Allen v. Perlmutter 的案卷与后续进展：未查，状态取自 FY2025 年报第 9 页。</li>
+<li>复审委员会 2023 年之后的裁定：页面未逐份读。</li>
+<li>版权局公开记录系统的自行清点：未做，所以「外部可以重数」是一条路径，不是已完成的检验。</li>
+<li>FY2026 年报：尚未发布。</li>
+</ul>
+<h3>撤回</h3>
+<ul>
+<li>「占比不足 1%」及其分母：7,000（已登记主张，期间 to date 且起算日未公布）、415,780（一个财年的登记数）、510,003（同年收到的主张数）三者的单位、期间与是否登记都对不上，整条撤回，不再给任何占比。</li>
+</ul>
+<h3>打不开</h3>
+<ul>
+<li>本轮无。copyright.gov、judiciary.senate.gov、supremecourt.gov 都能用 WebFetch 取到正文（长 PDF 用 offset 分段）。</li>
+</ul></div></section><footer class="band foot" id="notes"><div class="wrap cols2"><div><h3>用到的信息源</h3><ul>
+<li>一手（版权局，按规矩算一个来源）：<a href="https://www.judiciary.senate.gov/imo/media/doc/b9c8afb4-bce6-3b11-bce4-ecc0cedab317/2026-05-12_Testimony_Perlmutter.pdf" target="_blank" rel="noopener">局长 2026-05-12 参议院书面证词</a><sup class="led"><a href="#s-3d3dd211" title="看这条来源在台账里的原文引句">台账</a></sup>；<a href="https://www.copyright.gov/ai/ai_policy_guidance.pdf" target="_blank" rel="noopener">2023 年 3 月登记指引</a><sup class="led"><a href="#s-960225c0" title="看这条来源在台账里的原文引句">台账</a></sup>；<a href="https://www.copyright.gov/ai/Copyright-and-Artificial-Intelligence-Part-2-Copyrightability-Report.pdf" target="_blank" rel="noopener">报告第二部分</a><sup class="led"><a href="#s-c8f72a5a" title="看这条来源在台账里的原文引句">台账</a></sup>；<a href="https://www.copyright.gov/reports/annual/2025/ar2025.pdf" target="_blank" rel="noopener">FY2025 年报</a><sup class="led"><a href="#s-a7ea8f19" title="看这条来源在台账里的原文引句">台账</a></sup>；<a href="https://www.copyright.gov/rulings-filings/review-board/docs/Theatre-Dopera-Spatial.pdf" target="_blank" rel="noopener">复审委员会 Théâtre D'opéra Spatial 决定</a><sup class="led"><a href="#s-b16cc361" title="看这条来源在台账里的原文引句">台账</a></sup>。</li>
+<li>一手（外部）：<a href="https://www.supremecourt.gov/docket/docketfiles/html/public/25-449.html" target="_blank" rel="noopener">最高法院案卷 25-449</a><sup class="led"><a href="#s-c2a1996c" title="看这条来源在台账里的原文引句">台账</a></sup>。</li>
+<li>转述：<a href="https://ludwigiplaw.com/copyright-office-touts-registration-of-6000-humanai-works-what-it-means-for-ip-owners/" target="_blank" rel="noopener">一家律所页面</a><sup class="led"><a href="#s-c687ffbb" title="看这条来源在台账里的原文引句">台账</a></sup>（只用来记一处单位出入）。</li>
+<li>检索范围：本轮用网页检索核 Thaler 调卷结果（关键词为案件名＋certiorari denied），取到最高法院案卷原件；其余事实全部回一手 PDF。</li>
+</ul><h3>没用到的</h3><ul>
+<li>4 月那条报道的原始场合记录（付费墙）。</li>
+<li>复审委员会 2023 年之后的裁定（页面本轮未逐份读）。</li>
+<li>科罗拉多那件案子的案卷。</li>
+<li>版权局公开记录系统的自行清点。</li>
+</ul></div><div><h3>看过但没采用</h3><ul>
+<li>「6,000 件人机协作作品」这个标题：数字与单位与一手证词不符。<strong>但它正文的规则表述是对的</strong>，所以不作为误读的例子。</li>
+<li>把 7,000 与 415,780 相除得到的占比：三个口径对不上，整条撤回。</li>
+</ul><h3>修订记录</h3><ul>
+<li>12-19 · Claude · 第 32 题，首版。</li>
+<li>12-19 · Codex 复核 10 条必须改，结论「退回重做」；我逐条回原件核过，<strong>全部采纳</strong>，本篇为重写版。主要改动：<strong>撤回中心指控</strong>「转述把数字、单位、方向三样都改错」（律所页正文自己写清了只有人类部分受保护）；共识腿 线索→<strong>不成立</strong>；计数单位改为「已登记的版权主张」并写明证词未给起算日；<strong>删去「占比不足 1%」</strong>（7,000 与 415,780、510,003 三者的单位、期间、是否登记都对不上）；「AI 生成的部分受保护」由<strong>空白改为不成立</strong>（指引第 4 页已给否定答案），并把「登记成功与 AI 内容受保护互斥」收窄为「超过最小限度且由 AI 决定表达的部分须排除」；新增 <strong>2023-09-05 复审委员会决定</strong>这一层（拒绝声明即不予登记，第十七次踩「升级条件先当已发生搜一遍」），「不做声明会怎样」拆成行政层（确认）与司法层（待检验），并记下 Allen 两案是同一申请人；把政策判断（限定于 "given current generally available technology"）与 Thaler 判决的覆盖范围分开写；<strong>最高法院拒绝调卷改挂案卷 25-449（2026-03-02），年报里没有这一句</strong>；指引日期改为落款 03-10、送交 03-15、生效 03-16；独立性按命题重算（权威口径唯一≠外部不可重数，报告第二部分脚注 15 指向公开记录系统）；写明 2026-05-12 不能标成第二次独立测量；脚注 25 只说计划发布，不写成必然改变口径。复核那 10 条引句复核方自报未自行打开，我逐条回原件确认后才采纳。</li>
+</ul></div></div></footer>
+</main>
+</body></html>

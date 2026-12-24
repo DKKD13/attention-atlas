@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>「AI 官司占投资者损失七成三」：那个数是市值变动，发布方写明它不衡量责任与潜在赔偿</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Noto+Serif+SC:wght@400;600;700&display=swap">
+<meta name="claude:search" content="中文信号判断路线报告集：每份报告讲一个正在发生的 AI 或半导体变化，按判断顺序写先看到什么、核对了什么、为什么升级或降级，附原理示意图、数字核对表、独立来源表和原文链接。版式像周刊社论页，白底黑字配红色强调。">
+<meta name="description" content="2026 年上半年有 15 起与 AI 有关的证券集体诉讼（2020 到 2025 年分别是 5、8、6、7、15、16 起），这一层确认。被引用的「七成三」出自同一份半年报：这 15 起的「披露美元损失」（DDL）3,850 亿美元，占当期 DDL 指数 5,290 亿美元的 73%。DDL 的定义是被告公司在集体诉讼期结束前后各一个交易日之间的市值变动，报告写明它「不应被视为责任的指标或潜在赔偿的衡量」。报告没有说它「不代表损失」，初稿标题把这句话说宽了。结果侧也要改：九份驳回动议决定全部「全部或部分」准予驳回，但其中两案有部分主张留了下来；同一发布方的年报显示，2021、2022 年立案的 AI 相关案件和解率更高、驳回率更低。所以「结果一路缩水」这条链不成立。">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#10191e);--ink:light-dark(#121212,#e9eef0);--mute:light-dark(#4d5559,#a9b6bc);
+--red:light-dark(#e3120b,#ff5a4e);--slate:light-dark(#2e6f8e,#7fb6d0);--panel:light-dark(#e3ecf0,#18262d);
+--rule:light-dark(#d2d9dc,#2b3b43);--hi:light-dark(#fde3e1,#3a1d1c);
+--on-red:light-dark(#ffffff,#10191e);--down-ink:light-dark(#a10c07,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.75 Inter,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Source Serif 4","Noto Serif SC","Songti SC",serif;line-height:1.2;margin:0}
+h1{font-size:clamp(30px,4.6vw,46px)}
+h2{font-size:clamp(24px,3.2vw,34px);margin-bottom:12px}
+h3{font-size:20px;margin:30px 0 10px}
+a{color:var(--slate);text-underline-offset:2px;overflow-wrap:anywhere}
+p,li,td,th,code,.lede,.key div{overflow-wrap:anywhere}
+p{margin:0 0 14px}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding-block:clamp(26px,4vw,56px);padding-inline:max(5vw,16px)}
+.top{border-bottom:1px solid var(--rule)}
+.tab{display:inline-flex;align-items:center;min-height:44px;background:var(--red);color:var(--on-red);font-weight:600;font-size:14px;padding:3px 12px;margin-bottom:18px;text-decoration:none}
+.lede{font-size:19px;max-width:780px;margin-top:16px}
+.small{font-size:14px;color:var(--mute)}
+.tiers{display:flex;flex-wrap:wrap;align-items:flex-start;gap:6px;margin:12px 0 4px}
+.tier{display:inline-block;max-width:100%;font-size:14px;font-weight:600;line-height:1.4;padding:3px 8px;border:1.5px solid var(--red);color:var(--red);text-wrap:pretty}
+.tier.l1{border-color:var(--mute);color:var(--mute)}
+.tier.l0{border:1.5px dashed var(--mute);color:var(--mute);font-weight:400}
+.tier.l3{background:var(--slate);border-color:var(--slate);color:var(--on-red)}
+.meta{font-size:14px;color:var(--mute);margin-top:8px}
+.tierkey{margin:6px 0 0;font-size:13px;color:var(--mute)}
+.foot .cols2>div>h3:first-child{margin-top:0}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+.ver{display:inline-flex;border:1.5px solid var(--ink);margin:0 0 18px 10px;vertical-align:top;font-size:14px}
+.ver a{display:inline-flex;align-items:center;min-height:44px;padding:3px 12px;color:var(--ink);text-decoration:none}
+.ver a[aria-current=page]{background:var(--ink);color:var(--bg);font-weight:600}
+.ver a:focus-visible{outline:3px solid var(--slate);outline-offset:2px}
+.vernote{font-size:13px;color:var(--mute);margin:-8px 0 12px}
+nav.scroll{display:flex;gap:18px;white-space:nowrap;overflow-x:auto;padding:4px max(5vw,16px);border-bottom:1px solid var(--rule);font-size:15px;background:var(--bg)}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
+nav a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;color:var(--ink);text-decoration:none;border-bottom:2px solid transparent;flex:none}
+nav a:is(:hover,:focus-visible){border-color:var(--red)}
+.track{position:relative;height:104px;margin-top:22px}
+.track .base{position:absolute;left:0;right:0;top:48px;height:2px;background:var(--rule)}
+.track .span{position:absolute;top:47px;height:4px;background:var(--slate)}
+.dot{position:absolute;top:42px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--bg);border:3px solid var(--slate)}
+.dot.sig{background:var(--red);border-color:var(--red)}
+.dot.ok{background:var(--slate)}
+.dot.us{border-color:var(--mute);border-style:dashed}
+.lab{position:absolute;font-size:13px;line-height:1.25;white-space:nowrap;color:var(--mute);max-width:min(320px,100%);overflow:hidden;text-overflow:ellipsis}
+.lab.r{transform:translateX(-100%)}
+.lab.clamped{transform:none}
+.lab.sig{color:var(--red);font-weight:600}
+.axis{display:flex;justify-content:space-between;font-size:12.5px;color:var(--mute)}
+.evs{display:block;font-size:13.5px;color:var(--mute);line-height:1.6;margin:6px 0 0;padding-left:18px}
+.evs.show{display:block}
+@media(max-width:700px){.lab{display:none}.track{height:44px}.track .base,.track .span{top:20px}.dot{top:14px}.track.dense{display:none}}
+.key{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-top:22px;border-top:2px solid var(--ink)}
+.key div{padding:14px 16px 14px 0;border-bottom:1px solid var(--rule)}
+.key strong{display:block;font-size:28px;font-family:"Source Serif 4","Noto Serif SC",serif;line-height:1.15}
+.key div:first-child strong{color:var(--ink)}
+.sec{border-top:6px solid var(--ink)}
+.cols{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+.cols2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+@media(max-width:860px){.cols,.cols2{grid-template-columns:1fr}}
+.panel{background:var(--panel);padding:18px 20px}
+ol.route{list-style:none;padding:0;margin:0;border-left:2px solid var(--rule)}
+ol.route>li{position:relative;padding:0 0 24px 22px}
+ol.route>li::before{content:"";position:absolute;left:-7px;top:9px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--mute)}
+ol.route>li.up::before{background:var(--red);border-color:var(--red)}
+ol.route>li.down::before{background:var(--bg);border-color:var(--red)}
+ol.route>li.fix::before{background:var(--mute);border-color:var(--mute)}
+ol.route>li.end::before{background:var(--ink);border-color:var(--ink)}
+.mv{display:inline-block;font-size:13px;font-weight:600;padding:0 8px;margin-right:8px;border-radius:2px;background:var(--panel);color:var(--ink);vertical-align:2px}
+li.up .mv{background:var(--red);color:var(--on-red)}
+li.down .mv{background:var(--hi);color:var(--down-ink)}
+li.end .mv{background:var(--ink);color:var(--bg)}
+.st{font-weight:600}
+.src{font-size:14px;color:var(--mute)}
+sup.led{font-size:11px;line-height:1;margin-left:2px;white-space:nowrap}
+sup.led a{color:var(--mute);text-decoration:none;border-bottom:1px dotted var(--mute)}
+sup.led a:hover,sup.led a:focus{color:var(--ink);border-bottom-color:var(--ink)}
+tr:target,li:target{outline:2px solid var(--red);outline-offset:-2px}
+blockquote{margin:8px 0 14px;padding:6px 14px;border-left:3px solid var(--slate);font-size:15.5px;background:var(--panel)}
+blockquote p{margin:4px 0}
+ul,ol{padding-left:20px;margin:0 0 14px}li{margin-bottom:6px}
+.tw{overflow-x:auto;margin:0 0 18px}
+.tw:focus-visible{outline:2px solid var(--slate);outline-offset:2px}
+.twhint{font-size:13px;color:var(--mute);margin:0 0 4px}
+@media(min-width:760px){.twhint{display:none}}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:14px;line-height:1.55;font-variant-numeric:tabular-nums}
+th,td{text-align:left;vertical-align:top;padding:8px 10px 8px 0;border-bottom:1px solid var(--rule)}
+th{border-bottom:2px solid var(--ink);font-weight:600;white-space:nowrap}
+.fig{margin:6px 0 18px;background:var(--panel);padding:16px 18px}
+.fig .cap{font-size:14px;color:var(--mute);margin-top:10px}
+.lane{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:8px 0}
+.lane .tag{width:100%;font-size:14px;font-weight:600}
+.box{border:1.5px solid var(--ink);padding:3px 8px;font-size:13.5px;background:var(--bg)}
+.box.t{border-color:var(--slate);color:var(--slate)}
+.box.loop{border-color:var(--red);color:var(--red);font-weight:600}
+.arr{color:var(--mute);font-size:14px}
+.linkstep{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;max-width:100%}
+.linkstep .box{white-space:normal}
+.grid100{display:grid;grid-template-columns:repeat(20,1fr);gap:3px;max-width:420px}
+.grid100 i{display:block;aspect-ratio:1;background:var(--rule)}
+.grid100 i.on{background:var(--red)}
+.bars div{display:grid;grid-template-columns:6.5em minmax(0,1fr) 6em;gap:8px;align-items:center;font-size:14px;margin:6px 0}
+.bars span.b{display:block;height:16px;background:var(--slate);min-width:2px}
+.bars span.b.zero{display:none}
+.bars span.b.h{background:var(--red)}
+.gate{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:4px;font-size:13.5px}
+.gate div{padding:10px;background:var(--bg);border-top:3px solid var(--slate)}
+.gate div.open{border-top:3px dashed var(--red)}
+.gate b{display:block;font-size:14px;margin-bottom:4px}
+.foot{border-top:1px solid var(--rule)}
+.cards{display:grid;gap:0;border-top:2px solid var(--ink)}
+.card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,260px);gap:24px;padding:22px 0;border-bottom:1px solid var(--rule);color:var(--ink);text-decoration:none}
+.card:is(:hover,:focus-visible) h3{color:var(--slate)}
+.card:focus-visible{outline:2px solid var(--slate);outline-offset:4px}
+.card:active{background:var(--panel)}
+.card h3{margin:0 0 8px}
+@media(max-width:760px){.card{grid-template-columns:1fr;gap:6px}}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0 18px}
+@media(max-width:600px){.flow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));counter-reset:step}.flow .arr{display:none}.flow .box::before{counter-increment:step;content:counter(step) ". ";color:var(--mute)}}
+.skip{position:absolute;left:16px;top:-48px;background:var(--bg);padding:8px;z-index:10}
+.skip:focus{top:8px}
+.empty{padding:24px 0;border-block:1px solid var(--rule)}
+h1,h2,h3{text-wrap:balance}
+p,li{text-wrap:pretty}
+.key strong,.meta,.axis{font-variant-numeric:tabular-nums}
+</style></head><body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="band top"><div class="wrap">
+<a class="tab" href="../index.html">信息探索报告 · 截至 2026-12-19</a><span class="ver" role="group" aria-label="版本"><a href="ai-securities-suits-dollar-loss.html" data-v="orig">原文</a><a href="ai-securities-suits-dollar-loss.neon.html" data-v="neon" aria-current="page">Neon 润色</a></span><p class="vernote">这一版由 gemini-4-neon 只改了文字：26 段改写，0 段没通过数字和名称核对、保留原文。标题、摘要句、表格、时间线、数字卡片、链接和引文都与原文逐字相同。</p><script>(function(){var K='se-ver';document.querySelectorAll('.ver a').forEach(function(a){a.addEventListener('click',function(){try{localStorage.setItem(K,a.dataset.v);var h=document.documentElement;sessionStorage.setItem('se-y',String(window.scrollY/Math.max(1,h.scrollHeight-h.clientHeight)))}catch(e){}})});try{var y=sessionStorage.getItem('se-y');if(y!==null){sessionStorage.removeItem('se-y');addEventListener('load',function(){var h=document.documentElement;scrollTo(0,parseFloat(y)*(h.scrollHeight-h.clientHeight))})}}catch(e){}})();</script>
+<h1>「AI 官司占投资者损失七成三」：那个数是市值变动，发布方写明它不衡量责任与潜在赔偿</h1>
+<div class="tiers"><span class="tier l3">案件量层（AI 相关证券集体诉讼的件数）：确认</span><span class="tier l3">口径层（DDL 是市值变动，发布方写明不衡量责任与潜在赔偿）：确认</span><span class="tier l0">「发布方说它不代表损失」：不成立（原件只说不衡量责任与潜在赔偿）</span><span class="tier l3">动议层（九份驳回动议决定全部全部或部分准予，两案部分主张留下）：确认</span><span class="tier l3">整案结果层（2021、2022 年立案的 AI 案件和解率更高、驳回率更低）：确认</span><span class="tier l0">「从市值变动到实际赔付一路缩水三个数量级」：不成立（不同批次、不同对象，没有统一的比较基准）</span><span class="tier l1">和解金额层（八起中位数约 407.5 万美元）：线索（样本小，对照组口径与期间不同）</span><span class="tier l0">共识层（把 DDL 写成「投资者损失」）：不定级</span></div>
+<p class="tierkey">灰色虚框＝非定级或另记类收尾（不成立／空白／未证实／不定级／另记），不是禁用，也不是没加载完。</p>
+<p class="lede">2026 年上半年有 15 起与 AI 有关的证券集体诉讼（2020 到 2025 年分别是 5、8、6、7、15、16 起），这一层确认。被引用的「七成三」出自同一份半年报：这 15 起的「披露美元损失」（DDL）3,850 亿美元，占当期 DDL 指数 5,290 亿美元的 73%。DDL 的定义是被告公司在集体诉讼期结束前后各一个交易日之间的市值变动，报告写明它「不应被视为责任的指标或潜在赔偿的衡量」。报告没有说它「不代表损失」，初稿标题把这句话说宽了。结果侧也要改：九份驳回动议决定全部「全部或部分」准予驳回，但其中两案有部分主张留了下来；同一发布方的年报显示，2021、2022 年立案的 AI 相关案件和解率更高、驳回率更低。所以「结果一路缩水」这条链不成立。</p>
+<p class="meta">信号日 未定 · 窗口 6 到 12 个月 · 作者 Claude · 复核 Codex（退回重做）→ Claude 终审</p>
+<div class="track dense"><div class="base"></div><div class="span" style="left:0.7%;width:80.7%"></div><div class="dot ev" style="left:0.7%" title="2025-10-08"></div><div class="dot ev" style="left:23.4%" title="2026-01-16"></div><div class="dot ev" style="left:26.6%" title="2026-01-30"></div><div class="dot start" style="left:63.4%" title="2026-07-11"></div><div class="dot ok" style="left:81.4%" title="2026-09-28"></div><span class="lab r" style="left:63.4%;top:0px" title="07-11 半年报的数据核定日：2026 上半年 15 起，DDL 3,850 亿美元占指数 73%">07-11 半年报的数据核定日：2026 上半年 15 起，DDL 3,850 亿美元占指数 73%</span><span class="lab r" style="left:81.4%;top:64px" title="09-28 一处转述把它写成「全年 5,290 亿美元披露投资者损失的 73%」">09-28 一处转述把它写成「全年 5,290 亿美元披露投资者损失的 73%」</span><span class="lab" style="left:0.7%;top:19px" title="10-08 律所统计：2023-01-01 至 2025-06-30 立案的 AI 证券案，九份驳回动议决定全部全部或部分准予；两案部分主张留下">10-08 律所统计：2023-01-01 至 2025-06-30 立案的 AI 证券案，九份驳回动议决定全部全部或部分准予；两案部分主张留下</span><span class="lab" style="left:23.4%;top:83px" title="01-16 年报的案件状态核定日：2021、2022 年立案的 AI 相关案件和解率高于、驳回率低于其他案件">01-16 年报的案件状态核定日：2021、2022 年立案的 AI 相关案件和解率高于、驳回率低于其他案件</span></div><div class="axis"><span>2025-10-05</span><span>2026-12-19</span></div><ul class="evs show"><li>2025-10-08 律所统计：2023-01-01 至 2025-06-30 立案的 AI 证券案，九份驳回动议决定全部全部或部分准予；两案部分主张留下 · <a href="https://www.alston.com/en/insights/publications/2025/10/3-trends-from-ai-related-class-action-dismissals" target="_blank" rel="noopener">原文</a></li><li>2026-01-16 年报的案件状态核定日：2021、2022 年立案的 AI 相关案件和解率高于、驳回率低于其他案件 · <a href="https://www.cornerstone.com/insights/reports/securities-class-action-filings-2025-year-in-review" target="_blank" rel="noopener">原文</a></li><li>2026-01-30 第二家机构的和解数据核定日：八起已了结的 AI 相关和解，中位数 4,075,000 美元 · <a href="https://secretariat-intl.com/wp-content/uploads/2026/02/Secretariat-Trends-in-AI-Related-Securities-Class-Actions-Through-2025.pdf" target="_blank" rel="noopener">原文</a></li><li>2026-07-11 半年报的数据核定日：2026 上半年 15 起，DDL 3,850 亿美元占指数 73%（起点） · <a href="https://www.cornerstone.com/wp-content/uploads/2026/07/Securities-Class-Action-Filings-2026-Midyear-Assessment.pdf" target="_blank" rel="noopener">原文</a></li><li>2026-09-28 一处转述把它写成「全年 5,290 亿美元披露投资者损失的 73%」（确认） · <a href="https://businessleaderscoach.com/intel-wire/ai-related-securities-lawsuits-are-on-pace-to-nearly-double-this-year-and-theyre-73-of-all-investor-losses/" target="_blank" rel="noopener">原文</a></li></ul><p class="small">有 1 个时间点在图上放不下标签，完整清单见上方列表。</p><p class="small">红点是信号日（第二个独立方测出），实心蓝点是确认，虚线圈是我们自己的 agent 记下的日子。窄屏下看列表。</p>
+<div class="key"><div><strong>3,850 亿 / 5,290 亿美元</strong>2026 上半年 15 起 AI 相关诉讼的 DDL 与当期 DDL 指数。DDL 是市值变动；报告写明它不应被视为责任指标或潜在赔偿的衡量</div><div><strong>9 份决定 / 2 案留下部分主张</strong>2023-01-01 至 2025-06-30 立案的 AI 证券案里的驳回动议决定：全部「全部或部分」准予，通用汽车与 GigaCloud 两案有主张未被驳回</div><div><strong>51 对 57</strong>两家机构对 2020–2025 年「AI 相关」件数的计数。差的 6 起没有逐案对平</div></div>
+</div></header><nav class="scroll" aria-label="章节"><a href="../index.html">← 全部报告</a><a href="#route">判断路线</a><a href="#principle">原理</a><a href="#check">核对</a><a href="#read">影响与规律</a><a href="#ledger">来源台账</a><a href="#notes">来源与修订</a></nav><main id="main" tabindex="-1">
+<section class="band sec" id="route"><div class="wrap cols"><div><h2>判断路线</h2><ol class="route">
+<li class=""><p><span class="mv">起点</span><span class="st">一个被引用的比例。</span>「AI 相关的证券官司占了投资者损失的七成三」。本轮能逐字指名的出处是一处 2026-09-28 的页面（见「找共识」）。初稿写「下半年到处都是」，没有给出范围和样本，撤回。按规矩，先去发布方原件看这个 73% 的分子分母各是什么。</p></li>
+<li class="fix"><p><span class="mv">核对</span><span class="st">件数是真的，而且逐年可查。</span>半年报显示，2026 年上半年有 15 起 AI 相关立案（第 2 页）。图 2 的逐年数据是：2020 年 5 起、2021 年 8 起、2022 年 6 起、2023 年 7 起、2024 年 15 起、2025 年 16 起。三个日期分开记：<strong>数据核定日 2026-07-11</strong>（第 30 页 "based on data identified as of July 11, 2026"，样本覆盖到 2026-06-30 的立案）；<strong>发布日</strong>报告本身没有印，文件上传目录是 2026 年 7 月；<strong>我的观察日</strong> 2026-12-19。</p>
+<p class="src">来源：<a href="https://www.cornerstone.com/wp-content/uploads/2026/07/Securities-Class-Action-Filings-2026-Midyear-Assessment.pdf" target="_blank" rel="noopener">半年报</a><sup class="led"><a href="#s-cba33d9d" title="看这条来源在台账里的原文引句">台账</a></sup></p></li>
+<li class="fix"><p><span class="mv">核对</span><span class="st">73% 的分子是市值变动；发布方没有说它「不代表损失」。</span>同一份报告：「DDL from these filings ($385 billion) made up 73% of the DDL Index in 2026 H1.」当期 DDL 指数为 <strong>5,290 亿美元</strong>（2026 年美元，第 1、7 页）。另一指标 MDL 也是 73%（1.349 万亿美元）。</p>
+<p>DDL 的定义（第 7、21 页，转述）：从集体诉讼期结束前一个交易日到结束后一个交易日，被告公司的市值变动。报告还说，它估计的是期末披露全部信息的影响，包括与指控无关的信息。限定句逐字是：</p>
+<blockquote>
+<p>"DDL should not be considered an indicator of liability or measure of potential damages."</p>
+</blockquote>
+<p>这句话说的是<strong>不衡量责任、不衡量潜在赔偿</strong>。初稿标题写成「发布方自己写了它不代表损失」，正文又说「任何把它当成损失的说法，追到底都和原文冲突」，这两处都比原件宽了一档：报告没有说 DDL 不是一种损失，它的名字里就有 loss，只是限定了它不能拿来当赔偿或责任用。改为：<strong>DDL 是市值变动口径，发布方写明它不衡量责任与潜在赔偿</strong>。</p></li>
+<li class="fix"><p><span class="mv">核对</span><span class="st">第二家机构按自己的规则数出 51 起，差的 6 起没有对平。</span>第二家机构的规则（第 1 页及脚注 1–2）：须主张 Rule 10b-5 和／或 Section 11。起点是斯坦福证券集体诉讼库的 53 起，先去掉 7 起没有 AI 具体指控的（DouYu、First American、Humana、Match Group、Sema4、SoundHound AI、Zymergen），再补上 2025 年下半年自行审阅的起诉状，得到 2020–2025 年 51 起，其中 2025 年 16 起为历年最高。三类主题为 AI 粉饰 33、未披露风险 18、算法失效 6，可多归。</p>
+<p>半年报逐年之和是 57（我自己加的）。初稿说「差 6 起，差在入选规则」，这是推断：脚注只列了剔除的 7 起，报告没有写补入的件数（53 − 7 ＋ 补入 ＝ 51，补入约 5 起是我倒推的）；两份数据的核定日也相差约半年；两家的「AI 相关」底库也不同（一家从斯坦福库的 AI 标签出发，一家用自己的定义）。<strong>没有逐案对平，不能写成已确认全是入选规则造成的。</strong></p>
+<p class="src">来源：<a href="https://secretariat-intl.com/wp-content/uploads/2026/02/Secretariat-Trends-in-AI-Related-Securities-Class-Actions-Through-2025.pdf" target="_blank" rel="noopener">第二家机构的分析</a><sup class="led"><a href="#s-b535f4e2" title="看这条来源在台账里的原文引句">台账</a></sup></p></li>
+<li class=""><p><span class="mv">改判</span><span class="st">「九次实体裁定」是九份驳回动议决定，不是九案败诉。</span>初稿写「九次实体裁定，法院全部全部或部分准予驳回」，并把「出现首例越过驳回阶段的案件」放进升级条件。原统计（律所 2025-10-08 的文章，第二家机构转引时标为 Law360，脚注链到这篇）写的是：</p>
+<ul>
+<li>范围：<strong>立案于 2023-01-01 至 2025-06-30</strong> 的 AI 相关证券集体诉讼中，已作出的九份驳回动议决定。</li>
+<li>结果："In all nine cases during this period, the courts granted a defendant's motion to dismiss in whole or in part."</li>
+<li><strong>部分驳回意味着有主张留下</strong>：通用汽车（Cruise）一案中，法院基于 "human out of the loop" 的陈述 "declined to dismiss the claims"；GigaCloud 一案中，法院认为原告 "sufficiently pled" 关于 AI 软件的陈述不实。</li>
+</ul>
+<p>所以：(1) 这是<strong>动议层</strong>的九份决定，不是<strong>案件层</strong>的九个结局；(2) 「首例越过驳回阶段」按通常读法<strong>已经发生</strong>，不能留在升级条件里等；(3) 原统计限定在一个立案队列里，不能外推到全部 AI 案件。</p>
+<p class="src">来源：<a href="https://www.alston.com/en/insights/publications/2025/10/3-trends-from-ai-related-class-action-dismissals" target="_blank" rel="noopener">律所文章</a><sup class="led"><a href="#s-0d75d0ea" title="看这条来源在台账里的原文引句">台账</a></sup></p></li>
+<li class=""><p><span class="mv">补上</span><span class="st">同一发布方的整案结果：AI 案件和解率更高、驳回率更低。</span>初稿只摆了较弱的那一面。半年报发布方在 2025 年年报里，有整案结果的批次统计（案件状态核定日 2026-01-16，转述）：<strong>2021 和 2022 年立案的 AI 相关核心联邦案件，和解率高于、驳回率低于其他核心联邦案件</strong>；2025 年那批大多仍在进行，没有纳入比较。作为背景，1997–2025 年全部核心联邦案件中，46% 和解、45% 驳回、8% 仍在进行。年报网页的图表我取不到逐格数值，只用这句方向性结论。</p>
+<p>这与「九份动议决定全部准予」并不冲突：一个是 2023 年以后立案的队列在动议层的结果，一个是 2021、2022 年立案的队列在整案层的结果。两者合起来的意思是：<strong>AI 案件并没有被证明「立不住」</strong>。</p>
+<p class="src">来源：<a href="https://www.cornerstone.com/insights/reports/securities-class-action-filings-2025-year-in-review" target="_blank" rel="noopener">年报页面</a><sup class="led"><a href="#s-7d4a9a36" title="看这条来源在台账里的原文引句">台账</a></sup></p></li>
+<li class="fix"><p><span class="mv">核对</span><span class="st">和解金额：八起已了结，口径要写全。</span>第二家机构（第 8–9 页、脚注 24–25）：<strong>截至 2026-01-30 已了结（finalized）的八起</strong> AI 相关和解，中位数为 <strong>4,075,000 美元</strong>、平均为 <strong>32,976,250 美元</strong>。报告没有说是否已获法院最终批准、是否已付款。正文另举 Aterian 约 130 万美元、TuSimple 1.89 亿美元为例，但<strong>没有说这两起在八起之内</strong>。对照组「全部证券集体诉讼近年中位数近 1,300 万美元」来自 ISS 和解数据，限于 10b-5 和／或 Section 11 且有正现金和解的案件，<strong>期间没有写</strong>。</p>
+<p>所以「AI 这类反而更低」只能写成线索：八起样本小，对照组的期间与入选条件都和 AI 这八起不一样。</p></li>
+<li class=""><p><span class="mv">撤回</span><span class="st">「一路缩水三个数量级」那条链。</span>初稿的示意图把「DDL 3,850 亿 → 九次裁定全部驳回 → 少数和解 → 八起中位数 407.5 万」串成一条线，配了一张四根柱子的量级图。这条链不成立：</p>
+<p class="twhint">左右滑动看完整表格</p><div class="tw" tabindex="0" role="region" aria-label="表格 1，可横向滚动"><table>
+<thead>
+<tr>
+<th>数</th>
+<th>是什么</th>
+<th>覆盖哪些案子</th>
+<th>时间</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3,850 亿美元</td>
+<td>市值变动（DDL）之和</td>
+<td>2026 上半年立案的 15 起</td>
+<td>核定 2026-07-11</td>
+</tr>
+<tr>
+<td>9 份决定</td>
+<td>驳回动议的裁定</td>
+<td>2023-01-01 至 2025-06-30 立案、已有决定的案子</td>
+<td>截至 2025-10-08</td>
+</tr>
+<tr>
+<td>八起中位数 4,075,000 美元</td>
+<td>已了结和解金</td>
+<td>截至 2026-01-30 已了结的八起，多为更早立案</td>
+<td>核定 2026-01-30</td>
+</tr>
+<tr>
+<td>近 1,300 万美元</td>
+<td>和解中位数</td>
+<td>全部证券集体诉讼（ISS，期间未写）</td>
+<td>未写</td>
+</tr>
+</tbody>
+</table></div>
+<p>四个数覆盖的案子没有一起确认过重叠，期间也不同，<strong>没有统一的比较对象</strong>，所以「差三个数量级」不是一个成立的比较。能说的只是：DDL 按定义就不是赔偿的估计，不要拿它去和和解金比。</p></li>
+<li class="fix"><p><span class="mv">找共识</span><span class="st">能指名一处改写，未证实有人因此误判。</span>2026-09-28 的页面（本轮重开可读）标题「AI-Related Securities Lawsuits Are on Pace to Nearly Double This Year, and They're 73% of All Investor Losses」，正文说 AI 相关立案占证券集体诉讼的 13%，却 "accounted for 73% of the year's $529 billion in disclosed investor losses"；全篇没有出现 DDL 或市值。这里有两处偏差：把市值变动写成「investor losses」，把上半年的指数写成「the year's」。</p>
+<p>但这只是一页，我拿不出哪一位投资者或机构据此做了决定，也没有第二个样本。共识层维持<strong>不定级</strong>，不写「市场普遍误读」。</p></li>
+</ol></div><div><h2 id="principle">原理</h2><h3>一个证券集体诉讼走到哪一步，看哪一个数</h3>
+<div class="fig"><div class="lane"><span class="tag">立案</span><span class="box ">起诉状提出</span><span class="linkstep"><span class="arr">→</span><span class="box t">计入件数与 DDL（市值变动，不是赔偿）</span></span></div><div class="lane"><span class="tag">驳回动议</span><span class="box ">法院决定</span><span class="linkstep"><span class="arr">→</span><span class="box t">全部驳回／部分驳回（部分主张留下）／驳回申请被否</span></span></div><div class="lane"><span class="tag">整案结局</span><span class="box ">和解或驳回或仍在进行</span><span class="linkstep"><span class="arr">→</span><span class="box t">按立案年份批次统计</span></span></div><p class="cap">三行是三个不同的观察点，各自有自己的数。同一个案子会依次经过，但本报告里的各个数来自不同批次的案子，不能串成一条链。</p></div></div></div></section><section class="band sec" id="check"><div class="wrap"><h2>数字核对表</h2><p class="twhint">左右滑动看完整表格</p><div class="tw" tabindex="0" role="region" aria-label="表格 1，可横向滚动"><table>
+<thead>
+<tr>
+<th>数字</th>
+<th>数值类型</th>
+<th>谁说的</th>
+<th>原文怎么写</th>
+<th>条件</th>
+<th>我们怎么用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>15 起</td>
+<td>件数</td>
+<td>半年报第 2 页</td>
+<td>2026 上半年 AI 相关立案</td>
+<td>核定 2026-07-11</td>
+<td>采用</td>
+</tr>
+<tr>
+<td>5 / 8 / 6 / 7 / 15 / 16</td>
+<td>件数</td>
+<td>半年报图 2</td>
+<td>2020 至 2025 年逐年</td>
+<td>同上</td>
+<td>采用</td>
+</tr>
+<tr>
+<td>57</td>
+<td>件数之和</td>
+<td><strong>我的计算</strong></td>
+<td>上一行相加</td>
+<td>半年报定义</td>
+<td>采用，标明自加</td>
+</tr>
+<tr>
+<td>3,850 亿美元 / 73%</td>
+<td>市值变动</td>
+<td>半年报</td>
+<td>"DDL from these filings ($385 billion) made up 73% of the DDL Index in 2026 H1."</td>
+<td>必须带定义</td>
+<td>采用</td>
+</tr>
+<tr>
+<td>5,290 亿美元</td>
+<td>市值变动指数</td>
+<td>半年报第 1、7 页</td>
+<td>2026 上半年 DDL 指数，2026 年美元</td>
+<td>上半年，不是全年</td>
+<td>采用</td>
+</tr>
+<tr>
+<td>限定句</td>
+<td>定性</td>
+<td>半年报第 21 页</td>
+<td>"DDL should not be considered an indicator of liability or measure of potential damages."</td>
+<td>不衡量责任与潜在赔偿</td>
+<td>采用；不扩成「不代表损失」</td>
+</tr>
+<tr>
+<td>51 起</td>
+<td>件数</td>
+<td>第二家机构第 1 页</td>
+<td>2020–2025</td>
+<td>53 起去掉 7 起，补入数未写</td>
+<td>采用</td>
+</tr>
+<tr>
+<td>33 / 18 / 6</td>
+<td>件数</td>
+<td>同上</td>
+<td>三类主题，可多归</td>
+<td>—</td>
+<td>采用</td>
+</tr>
+<tr>
+<td>9 份决定</td>
+<td>动议决定数</td>
+<td>律所 2025-10-08</td>
+<td>"In all nine cases during this period, the courts granted a defendant's motion to dismiss in whole or in part."</td>
+<td>立案于 2023-01-01 至 2025-06-30</td>
+<td>采用为动议层，不当案件层</td>
+</tr>
+<tr>
+<td>2 案</td>
+<td>部分主张留下</td>
+<td>同上</td>
+<td>通用汽车 "declined to dismiss the claims"；GigaCloud "sufficiently pled"</td>
+<td>同上</td>
+<td>采用</td>
+</tr>
+<tr>
+<td>4,075,000 / 32,976,250 美元</td>
+<td>和解中位数／平均</td>
+<td>第二家机构脚注 24</td>
+<td>八起 "finalized as of January 30, 2026"</td>
+<td>是否批准、是否已付款未写</td>
+<td>采用为线索</td>
+</tr>
+<tr>
+<td>近 1,300 万美元</td>
+<td>和解中位数</td>
+<td>第二家机构引 ISS</td>
+<td>全部证券集体诉讼，限 10b-5／Section 11 正现金和解</td>
+<td>期间未写</td>
+<td>只作背景</td>
+</tr>
+</tbody>
+</table></div><h2>独立来源</h2><p>按命题拆，不按机构名数：</p>
+<p class="twhint">左右滑动看完整表格</p><div class="tw" tabindex="0" role="region" aria-label="表格 1，可横向滚动"><table>
+<thead>
+<tr>
+<th>命题</th>
+<th>来源</th>
+<th>是否独立</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AI 相关件数在增长</td>
+<td>半年报（底层为斯坦福证券集体诉讼库）；第二家机构（起点也是斯坦福库，另加自审）</td>
+<td>共用同一个案件库的起点，<strong>算一个数据源、两套筛选规则</strong>；第二家没有复现 15 或 57 这个数</td>
+</tr>
+<tr>
+<td>73% 与 DDL 定义</td>
+<td>只有半年报</td>
+<td>一家；第二家机构没有计算 DDL</td>
+</tr>
+<tr>
+<td>驳回动议的结果</td>
+<td>律所 2025-10-08 统计</td>
+<td>一家；第二家机构是转引，<strong>不是第二次测量</strong></td>
+</tr>
+<tr>
+<td>整案结果的批次比较</td>
+<td>半年报的发布方的 2025 年年报</td>
+<td>一家</td>
+</tr>
+<tr>
+<td>和解金额</td>
+<td>第二家机构（八起）；对照组来自 ISS</td>
+<td>两个来源回答的是两个不同的问题</td>
+</tr>
+</tbody>
+</table></div>
+<p>所以初稿「第二家机构按自己的定义重数一遍＝第二次测量＝信号日」不成立：它多了一个机构名，但没有复现同一个数。整份白皮书也不能压成「一个案件库」：它的和解与驳回部分各有出处。信号日改为<strong>未定</strong>。</p></div></section><section class="band sec" id="read"><div class="wrap cols2"><div><h2>为什么大家可能没注意到</h2><ul>
+<li>「disclosed dollar loss」的名字里就有 loss，省掉前两个词就成了「披露的损失」。</li>
+<li>限定句印在附录的定义处，引用者通常只取那一个百分比。</li>
+<li>动议层和整案层的结果分别发表在不同机构、不同年份的材料里。</li>
+</ul><h2>可学的规律</h2><ul>
+<li><strong>限定句说多少就引多少。</strong> 「不衡量责任与潜在赔偿」不能扩成「不代表损失」。</li>
+<li><strong>动议层的决定不是案件层的结局。</strong> 「全部或部分准予驳回」里的「部分」意味着有主张留下；把动议决定当案件结局，就会把已经发生的事放进升级条件。</li>
+<li><strong>不同批次的数不能串成一条链。</strong> 每个数先写清覆盖哪些案子、什么时间，再决定能不能比较。</li>
+<li><strong>同一发布方的较强结果要和较弱结果一起摆。</strong></li>
+<li><strong>多一个机构名不等于多一次测量。</strong> 独立性按命题算：第二家要复现同一个数，才算第二次测量。</li>
+</ul><h2>对 Skills 的启示</h2><ul>
+<li><code>trace-back</code>：引免责或限定句时，逐字引并只按它的字面范围转述；数据核定日、发布日、观察日分三行。</li>
+<li><code>write-report</code>：涉及诉讼结果，先分动议层与整案层，再分立案批次；不同批次的数不画成一条链。</li>
+<li><code>independent-count</code>：按命题列来源表；转引统计不是第二次测量；共用案件库的两家只算一个数据源。</li>
+<li><code>review</code>：升级条件写之前先搜一遍「已经发生了没有」，这一题的「首例越过驳回阶段」在报告之前一年多就已发生。</li>
+</ul></div><div><h2>影响</h2><p><strong>案件量层。</strong> AI 相关证券诉讼确实在增长，2026 上半年 15 起。</p>
+<p><strong>口径层。</strong> 3,850 亿美元是市值变动之和，发布方写明它不衡量责任与潜在赔偿。拿它当赔偿规模，与原文的限定冲突；拿它叫「损失」，原文没有禁止，但会丢掉定义。</p>
+<p><strong>结果层。</strong> 动议层：2023 年以后立案的队列里，九份决定全都是全部或部分准予驳回，两案有主张留下。整案层：2021、2022 年立案的 AI 案件和解率更高、驳回率更低。两者合起来不支持「AI 官司立不住」。</p>
+<p><strong>共识层（不定级）。</strong> 能逐字指名一处改写，未证实有人因此误判。</p>
+<p><strong>价格层（另记）。</strong> 不适用：DDL 本身由股价构成，拿它再解释股价是循环论证。</p><h2>可能看错的地方</h2><ul>
+<li>年报整案结果那句是网页文字的方向性结论，图 5 的逐格数字我没取到；如果某一年的差距很小，「更高、更低」的分量要打折。</li>
+<li>51 与 57 的差额没有逐案对平，补入约 5 起是我倒推的。</li>
+<li>律所统计只到 2025-10-08，之后的驳回动议决定没有纳入；GigaCloud 等几份决定的年份，文章没写全。</li>
+<li>八起和解是哪八起，报告没有列；Aterian 与 TuSimple 是否在内不知道。</li>
+</ul><h2>接下来看什么</h2><ul>
+<li><strong>整案结果的下一批</strong>：半年报发布方的 2026 年年报（通常次年 1–2 月）是否给出 2023、2024 年立案 AI 案件的和解／驳回比例。<strong>复查日 2027-03-31。</strong> 到期没有：写明「只有 2021、2022 两个批次」，整案结果层维持确认但范围不扩。</li>
+<li><strong>动议层的更新统计</strong>：2025-06-30 之后立案的 AI 案件，在驳回动议决定里有没有出现驳回申请被整体否决的案子。<strong>复查日 2027-06-19。</strong> 到期没有新的统计：维持「截至 2025-10-08 九份」，不外推。</li>
+<li><strong>和解样本</strong>：已了结的 AI 相关和解是否达到二十起，并有同期、同入选条件的对照组。<strong>复查日 2027-06-19。</strong> 到期仍不足：和解金额层维持线索。</li>
+<li><strong>对平 51 与 57</strong>：逐案比对两家名单，拆出定义差、截止日差、补录差各占几起。<strong>复查日 2027-03-31。</strong> 到期没做：维持「未对平」。</li>
+<li><strong>证伪条件</strong>：年报批次数据显示 AI 案件驳回率高于其他案件（推翻整案结果层的方向）；或发布方改写 DDL 定义与限定句（口径层要重写）。</li>
+</ul></div></div></section><section class="band sec" id="ledger"><div class="wrap"><h2>来源台账</h2><p class="small">正文里每个原文链接后面的「台账」二字，跳到下表对应那一行，那里有逐字引句、打开日期和这条来源用来证明什么。</p><h3>用到的源（ai-securities-suits-dollar-loss）</h3>
+<p>一行一个：日期 · 链接 · 用来证明什么 · 原文关键句。<strong>带英文引号的是逐字，其余是转述</strong>（终审时按复核意见逐项改标）。</p>
+<h3>本轮打开过的</h3>
+<ul>
+<li id="s-cba33d9d">数据截至 2026-07-11 · <a href="https://www.cornerstone.com/wp-content/uploads/2026/07/Securities-Class-Action-Filings-2026-Midyear-Assessment.pdf" target="_blank" rel="noopener">https://www.cornerstone.com/wp-content/uploads/2026/07/Securities-Class-Action-Filings-2026-Midyear-Assessment.pdf</a> · 件数、两个美元指数及其定义与免责 · "There were 15 AI-related filings in 2026 H1." / 图 2 逐年：2020 年 5、2021 年 8、2022 年 6、2023 年 7、2024 年 15、2025 年 16 / "DDL from these filings ($385 billion) made up 73% of the DDL Index in 2026 H1." / "MDL from these filings ($1,349 billion) made up 73% of the MDL Index in 2026 H1." / DDL 定义："DDL is the dollar-value change in the defendant firm's market capitalization"，测量区间为集体诉讼期结束前一交易日与结束后一交易日之间 / <strong>"DDL should not be considered an indicator of liability or measure of potential damages."</strong> / 「AI 相关」定义（图 5 注）：涉案公司开发 AI 模型、生产相关硬件或在业务中使用 AI，且指控与 AI 或未披露的 AI 风险有关 / "The analysis in this report is based on data identified as of July 11, 2026."</li>
+<li id="s-b535f4e2">和解数据核定 2026-01-30（脚注 24），无发布日 · <a href="https://secretariat-intl.com/wp-content/uploads/2026/02/Secretariat-Trends-in-AI-Related-Securities-Class-Actions-Through-2025.pdf" target="_blank" rel="noopener">https://secretariat-intl.com/wp-content/uploads/2026/02/Secretariat-Trends-in-AI-Related-Securities-Class-Actions-Through-2025.pdf</a> · 第二套入选规则下的件数、主题分布与结果侧 · 以下整行为<strong>转述</strong>，不是逐字：2020 至 2025 年共 51 起带 AI 相关指控的证券集体诉讼，2025 年 16 起为历年最高 / 样本起点为同一公开案件库中至 2025 上半年的 53 起，筛出带 AI 具体指控者，并自行补充 2025 下半年 / 定义：须主张 Rule 10b-5 和／或 Section 11，且落入三类主题之一——AI 粉饰（夸大 AI 能力）、未披露 AI 风险或局限、AI 算法失效 / 主题分布（可多归）：AI 粉饰 33（65%）、未披露风险 18（35%）、算法失效 6（12%） / 九份驳回动议决定（第 8 页，正文标为 Law360 的分析，脚注 23 链到律所文章），全部全部或部分准予驳回，多为不带偏见 / 和解区间约 130 万美元（Aterian）至约 1.89 亿美元（TuSimple）；八起已终结的 AI 相关和解中位数约 407.5 万美元，全部证券集体诉讼中位数接近 1,300 万美元，发布方自注样本小</li>
+<li id="s-8f3bd495">2026-09-28 · <a href="https://businessleaderscoach.com/intel-wire/ai-related-securities-lawsuits-are-on-pace-to-nearly-double-this-year-and-theyre-73-of-all-investor-losses/" target="_blank" rel="noopener">https://businessleaderscoach.com/intel-wire/ai-related-securities-lawsuits-are-on-pace-to-nearly-double-this-year-and-theyre-73-of-all-investor-losses/</a> · 被指名的口径替换 · 标题 "AI-Related Securities Lawsuits Are on Pace to Nearly Double This Year, and They're 73% of All Investor Losses" / 横幅 "73% OF DISCLOSED INVESTOR LOSSES CAME FROM AI-RELATED LAWSUITS" / 正文 "accounted for 73% of the year's $529 billion in disclosed investor losses" / 全篇未出现 "DDL" 或「市值变动」，也没有发布方那句「不代表责任、不衡量潜在赔偿」/ 引用来源写的是该经济咨询机构与该案件库</li>
+</ul>
+<h3>打不开或未打开</h3>
+<ul>
+<li>公开案件库本体的逐案检索：本轮未自行查询，所以两家机构的件数差异中有多少来自数据截止日、有多少来自定义，没有拆开。</li>
+<li>任何单一案件的起诉状或裁定原文：未打开。</li>
+</ul>
+<h3>终审补充（12-20，Codex 复核退回重做后重开）</h3>
+<ul>
+<li>半年报重开：DDL 指数 2026 上半年 5,290 亿美元（第 1、7 页，2026 年美元）；DDL 定义与限定句在第 7、21 页，限定句逐字 "DDL should not be considered an indicator of liability or measure of potential damages."，报告没有「DDL 不是损失」的说法（转述）；样本覆盖到 2026-06-30 立案，数据核定 2026-07-11（第 30 页）；报告本身无发布日。上一段里 "DDL is the dollar-value change…" 与 "There were 15 AI-related filings in 2026 H1." 两句本轮没有逐字重核，按转述看待。</li>
+<li>第二家机构白皮书重开（转述）：53 起来自斯坦福库，剔除 7 起（DouYu、First American、Humana、Match Group、Sema4、SoundHound AI、Zymergen），补入 2025 下半年自审案件，补入件数未写；八起 AI 和解 "finalized as of January 30, 2026"（脚注 24，逐字），中位数 4,075,000、平均 32,976,250 美元，是否批准与付款未写；Aterian、TuSimple 未说明是否在八起内；近 1,300 万美元对照来自 ISS，限 10b-5／Section 11 正现金和解，期间未写（脚注 25）；第 6 页 GM/Cruise "the court allowed an allegation to proceed"。</li>
+<li id="s-0d75d0ea">2025-10-08 · <a href="https://www.alston.com/en/insights/publications/2025/10/3-trends-from-ai-related-class-action-dismissals" target="_blank" rel="noopener">https://www.alston.com/en/insights/publications/2025/10/3-trends-from-ai-related-class-action-dismissals</a> · 九份决定的原统计 · 立案范围 "filed between Jan. 1, 2023, and June 30, 2025"；"In all nine cases during this period, the courts granted a defendant's motion to dismiss in whole or in part."；通用汽车 "declined to dismiss the claims"；GigaCloud "sufficiently pled"。作者 Courtney Quirós、Sierra Shear、Lauren Funk。</li>
+<li id="s-7d4a9a36">案件状态核定 2026-01-16 · <a href="https://www.cornerstone.com/insights/reports/securities-class-action-filings-2025-year-in-review" target="_blank" rel="noopener">https://www.cornerstone.com/insights/reports/securities-class-action-filings-2025-year-in-review</a> · 同一发布方的整案结果批次（转述）：2021、2022 年立案的 AI 相关核心联邦案件和解率高于、驳回率低于其他核心联邦案件；1997–2025 全部核心联邦案件 46% 和解、45% 驳回、8% 进行中。图 5 逐格数字未取到。</li>
+<li>2026-09-28 转述页本轮重开可读：正文同时写 AI 立案占 13%；"the year's" 把上半年指数写成全年；全篇无 DDL 与市值。</li>
+</ul></div></section><footer class="band foot" id="notes"><div class="wrap cols2"><div><h3>用到的信息源</h3><ul>
+<li>一手：证券集体诉讼半年报（核定 2026-07-11）；同一发布方 2025 年年报网页（状态核定 2026-01-16）；第二家机构的 AI 相关诉讼分析（和解数据核定 2026-01-30）；律所 2025-10-08 驳回动议统计。</li>
+<li>二手：一处把该比例改写成「投资者损失」的页面（2026-09-28）。</li>
+</ul><h3>没用到的</h3><ul>
+<li>案件库本体的逐案检索。</li>
+<li>年报图 5 的逐格数字。</li>
+<li>任何单一案件的起诉状或裁定原文。</li>
+</ul></div><div><h3>看过但没采用</h3><ul>
+<li>把 DDL 与和解金额相除得出「赔付率」的说法。</li>
+<li>「AI 官司立不住」式的概括。</li>
+</ul><h3>修订记录</h3><ul>
+<li>2026-12-19 · Claude · 初稿。</li>
+<li>2026-12-20 · Claude · 终审（Codex 11 条，退回重做）。本轮重开：半年报（第 1、2、7、21、30 页：15 起、逐年数、DDL 指数 5,290 亿、定义与限定句、核定日）；第二家机构白皮书（第 1、6、8–9 页及脚注 1–2、21–25：53 起去 7 起的名单、九份决定转引 Law360 而脚注链到律所文章、八起 finalized 截至 01-30、中位数与平均、ISS 对照口径）；律所 2025-10-08 原文（立案队列 2023-01-01 至 2025-06-30，通用汽车与 GigaCloud 部分主张留下）；同一发布方 2025 年年报网页（2021、2022 批次 AI 案件和解率更高、驳回率更低）；2026-09-28 转述页（另记 "the year's" 把上半年写成全年）。撤回：标题「发布方写了它不代表损失」；「任何当成损失的说法都与原文冲突」；「一路缩水三个数量级」及两张图；「九次实体裁定」改为九份驳回动议决定；升级条件「首例越过驳回阶段」（已发生）；「51 对 57 差在入选规则」改为未对平；「下半年到处都是」；信号日 2026-02 改未定（第二家没有复现同一个数）。补上：同一发布方的整案结果批次统计。</li>
+</ul></div></div></footer>
+</main>
+</body></html>

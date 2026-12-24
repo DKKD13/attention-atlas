@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>水的争论用的是年总量，卡住项目的是峰值容量</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Noto+Serif+SC:wght@400;600;700&display=swap">
+<meta name="claude:search" content="中文信号判断路线报告集：每份报告讲一个正在发生的 AI 或半导体变化，按判断顺序写先看到什么、核对了什么、为什么升级或降级，附原理示意图、数字核对表、独立来源表和原文链接。版式像周刊社论页，白底黑字配红色强调。">
+<meta name="description" content="全美数据中心 2023 年直接耗水 660 亿升，这个数是确凿的，也确实回答不了任何一个本地问题。要注意那个「占全国消耗性用水不足 1%」的分子不是它——智库原文是把直接 174 亿加仑与间接 2,110 亿加仑相加之后才说「不足 1%」。真正在动的是另一套口径——峰值容量：一份 3 月的论文估出到 2030 年要新增 6.97 亿到 14.51 亿加仑/日的供水能力，而加州今年立法把这笔扩容成本全额锁回申请方（佛州那部法做的是另外三件事：取水许可强制听证、达标即强制用再生水，以及给公用电力公司新设一条电力大负荷电价）。">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#10191e);--ink:light-dark(#121212,#e9eef0);--mute:light-dark(#4d5559,#a9b6bc);
+--red:light-dark(#e3120b,#ff5a4e);--slate:light-dark(#2e6f8e,#7fb6d0);--panel:light-dark(#e3ecf0,#18262d);
+--rule:light-dark(#d2d9dc,#2b3b43);--hi:light-dark(#fde3e1,#3a1d1c);
+--on-red:light-dark(#ffffff,#10191e);--down-ink:light-dark(#a10c07,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.75 Inter,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Source Serif 4","Noto Serif SC","Songti SC",serif;line-height:1.2;margin:0}
+h1{font-size:clamp(30px,4.6vw,46px)}
+h2{font-size:clamp(24px,3.2vw,34px);margin-bottom:12px}
+h3{font-size:20px;margin:30px 0 10px}
+a{color:var(--slate);text-underline-offset:2px;overflow-wrap:anywhere}
+p,li,td,th,code,.lede,.key div{overflow-wrap:anywhere}
+p{margin:0 0 14px}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding-block:clamp(26px,4vw,56px);padding-inline:max(5vw,16px)}
+.top{border-bottom:1px solid var(--rule)}
+.tab{display:inline-flex;align-items:center;min-height:44px;background:var(--red);color:var(--on-red);font-weight:600;font-size:14px;padding:3px 12px;margin-bottom:18px;text-decoration:none}
+.lede{font-size:19px;max-width:780px;margin-top:16px}
+.small{font-size:14px;color:var(--mute)}
+.tiers{display:flex;flex-wrap:wrap;align-items:flex-start;gap:6px;margin:12px 0 4px}
+.tier{display:inline-block;max-width:100%;font-size:14px;font-weight:600;line-height:1.4;padding:3px 8px;border:1.5px solid var(--red);color:var(--red);text-wrap:pretty}
+.tier.l1{border-color:var(--mute);color:var(--mute)}
+.tier.l0{border:1.5px dashed var(--mute);color:var(--mute);font-weight:400}
+.tier.l3{background:var(--slate);border-color:var(--slate);color:var(--on-red)}
+.meta{font-size:14px;color:var(--mute);margin-top:8px}
+.tierkey{margin:6px 0 0;font-size:13px;color:var(--mute)}
+.foot .cols2>div>h3:first-child{margin-top:0}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+.ver{display:inline-flex;border:1.5px solid var(--ink);margin:0 0 18px 10px;vertical-align:top;font-size:14px}
+.ver a{display:inline-flex;align-items:center;min-height:44px;padding:3px 12px;color:var(--ink);text-decoration:none}
+.ver a[aria-current=page]{background:var(--ink);color:var(--bg);font-weight:600}
+.ver a:focus-visible{outline:3px solid var(--slate);outline-offset:2px}
+.vernote{font-size:13px;color:var(--mute);margin:-8px 0 12px}
+nav.scroll{display:flex;gap:18px;white-space:nowrap;overflow-x:auto;padding:4px max(5vw,16px);border-bottom:1px solid var(--rule);font-size:15px;background:var(--bg)}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
+nav a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;color:var(--ink);text-decoration:none;border-bottom:2px solid transparent;flex:none}
+nav a:is(:hover,:focus-visible){border-color:var(--red)}
+.track{position:relative;height:104px;margin-top:22px}
+.track .base{position:absolute;left:0;right:0;top:48px;height:2px;background:var(--rule)}
+.track .span{position:absolute;top:47px;height:4px;background:var(--slate)}
+.dot{position:absolute;top:42px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--bg);border:3px solid var(--slate)}
+.dot.sig{background:var(--red);border-color:var(--red)}
+.dot.ok{background:var(--slate)}
+.dot.us{border-color:var(--mute);border-style:dashed}
+.lab{position:absolute;font-size:13px;line-height:1.25;white-space:nowrap;color:var(--mute);max-width:min(320px,100%);overflow:hidden;text-overflow:ellipsis}
+.lab.r{transform:translateX(-100%)}
+.lab.clamped{transform:none}
+.lab.sig{color:var(--red);font-weight:600}
+.axis{display:flex;justify-content:space-between;font-size:12.5px;color:var(--mute)}
+.evs{display:block;font-size:13.5px;color:var(--mute);line-height:1.6;margin:6px 0 0;padding-left:18px}
+.evs.show{display:block}
+@media(max-width:700px){.lab{display:none}.track{height:44px}.track .base,.track .span{top:20px}.dot{top:14px}.track.dense{display:none}}
+.key{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-top:22px;border-top:2px solid var(--ink)}
+.key div{padding:14px 16px 14px 0;border-bottom:1px solid var(--rule)}
+.key strong{display:block;font-size:28px;font-family:"Source Serif 4","Noto Serif SC",serif;line-height:1.15}
+.key div:first-child strong{color:var(--ink)}
+.sec{border-top:6px solid var(--ink)}
+.cols{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+.cols2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+@media(max-width:860px){.cols,.cols2{grid-template-columns:1fr}}
+.panel{background:var(--panel);padding:18px 20px}
+ol.route{list-style:none;padding:0;margin:0;border-left:2px solid var(--rule)}
+ol.route>li{position:relative;padding:0 0 24px 22px}
+ol.route>li::before{content:"";position:absolute;left:-7px;top:9px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--mute)}
+ol.route>li.up::before{background:var(--red);border-color:var(--red)}
+ol.route>li.down::before{background:var(--bg);border-color:var(--red)}
+ol.route>li.fix::before{background:var(--mute);border-color:var(--mute)}
+ol.route>li.end::before{background:var(--ink);border-color:var(--ink)}
+.mv{display:inline-block;font-size:13px;font-weight:600;padding:0 8px;margin-right:8px;border-radius:2px;background:var(--panel);color:var(--ink);vertical-align:2px}
+li.up .mv{background:var(--red);color:var(--on-red)}
+li.down .mv{background:var(--hi);color:var(--down-ink)}
+li.end .mv{background:var(--ink);color:var(--bg)}
+.st{font-weight:600}
+.src{font-size:14px;color:var(--mute)}
+sup.led{font-size:11px;line-height:1;margin-left:2px;white-space:nowrap}
+sup.led a{color:var(--mute);text-decoration:none;border-bottom:1px dotted var(--mute)}
+sup.led a:hover,sup.led a:focus{color:var(--ink);border-bottom-color:var(--ink)}
+tr:target,li:target{outline:2px solid var(--red);outline-offset:-2px}
+blockquote{margin:8px 0 14px;padding:6px 14px;border-left:3px solid var(--slate);font-size:15.5px;background:var(--panel)}
+blockquote p{margin:4px 0}
+ul,ol{padding-left:20px;margin:0 0 14px}li{margin-bottom:6px}
+.tw{overflow-x:auto;margin:0 0 18px}
+.tw:focus-visible{outline:2px solid var(--slate);outline-offset:2px}
+.twhint{font-size:13px;color:var(--mute);margin:0 0 4px}
+@media(min-width:760px){.twhint{display:none}}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:14px;line-height:1.55;font-variant-numeric:tabular-nums}
+th,td{text-align:left;vertical-align:top;padding:8px 10px 8px 0;border-bottom:1px solid var(--rule)}
+th{border-bottom:2px solid var(--ink);font-weight:600;white-space:nowrap}
+.fig{margin:6px 0 18px;background:var(--panel);padding:16px 18px}
+.fig .cap{font-size:14px;color:var(--mute);margin-top:10px}
+.lane{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:8px 0}
+.lane .tag{width:100%;font-size:14px;font-weight:600}
+.box{border:1.5px solid var(--ink);padding:3px 8px;font-size:13.5px;background:var(--bg)}
+.box.t{border-color:var(--slate);color:var(--slate)}
+.box.loop{border-color:var(--red);color:var(--red);font-weight:600}
+.arr{color:var(--mute);font-size:14px}
+.linkstep{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;max-width:100%}
+.linkstep .box{white-space:normal}
+.grid100{display:grid;grid-template-columns:repeat(20,1fr);gap:3px;max-width:420px}
+.grid100 i{display:block;aspect-ratio:1;background:var(--rule)}
+.grid100 i.on{background:var(--red)}
+.bars div{display:grid;grid-template-columns:6.5em minmax(0,1fr) 6em;gap:8px;align-items:center;font-size:14px;margin:6px 0}
+.bars span.b{display:block;height:16px;background:var(--slate);min-width:2px}
+.bars span.b.zero{display:none}
+.bars span.b.h{background:var(--red)}
+.gate{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:4px;font-size:13.5px}
+.gate div{padding:10px;background:var(--bg);border-top:3px solid var(--slate)}
+.gate div.open{border-top:3px dashed var(--red)}
+.gate b{display:block;font-size:14px;margin-bottom:4px}
+.foot{border-top:1px solid var(--rule)}
+.cards{display:grid;gap:0;border-top:2px solid var(--ink)}
+.card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,260px);gap:24px;padding:22px 0;border-bottom:1px solid var(--rule);color:var(--ink);text-decoration:none}
+.card:is(:hover,:focus-visible) h3{color:var(--slate)}
+.card:focus-visible{outline:2px solid var(--slate);outline-offset:4px}
+.card:active{background:var(--panel)}
+.card h3{margin:0 0 8px}
+@media(max-width:760px){.card{grid-template-columns:1fr;gap:6px}}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0 18px}
+@media(max-width:600px){.flow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));counter-reset:step}.flow .arr{display:none}.flow .box::before{counter-increment:step;content:counter(step) ". ";color:var(--mute)}}
+.skip{position:absolute;left:16px;top:-48px;background:var(--bg);padding:8px;z-index:10}
+.skip:focus{top:8px}
+.empty{padding:24px 0;border-block:1px solid var(--rule)}
+h1,h2,h3{text-wrap:balance}
+p,li{text-wrap:pretty}
+.key strong,.meta,.axis{font-variant-numeric:tabular-nums}
+</style></head><body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="band top"><div class="wrap">
+<a class="tab" href="../index.html">信息探索报告 · 截至 2026-12-19</a><span class="ver" role="group" aria-label="版本"><a href="datacenter-water-peak.html" data-v="orig">原文</a><a href="datacenter-water-peak.neon.html" data-v="neon" aria-current="page">Neon 润色</a></span><p class="vernote">这一版由 gemini-4-neon 只改了文字：39 段改写，0 段没通过数字和名称核对、保留原文。标题、摘要句、表格、时间线、数字卡片、链接和引文都与原文逐字相同。</p><script>(function(){var K='se-ver';document.querySelectorAll('.ver a').forEach(function(a){a.addEventListener('click',function(){try{localStorage.setItem(K,a.dataset.v);var h=document.documentElement;sessionStorage.setItem('se-y',String(window.scrollY/Math.max(1,h.scrollHeight-h.clientHeight)))}catch(e){}})});try{var y=sessionStorage.getItem('se-y');if(y!==null){sessionStorage.removeItem('se-y');addEventListener('load',function(){var h=document.documentElement;scrollTo(0,parseFloat(y)*(h.scrollHeight-h.clientHeight))})}}catch(e){}})();</script>
+<h1>水的争论用的是年总量，卡住项目的是峰值容量</h1>
+<div class="tiers"><span class="tier l3">直接耗水的量级（全国口径）：确认</span><span class="tier l3">制度层（加州把扩容成本全额锁回申请方、以「最大峰值用水」为触发）：确认</span><span class="tier l0">佛州那部法把水务扩容成本锁回项目方：不成立</span><span class="tier l1">约束点是峰值容量而不是年总量：线索</span><span class="tier l0">全国层面的实际计量：空白</span><span class="tier l3">本地按时段的记录：确认（但是规划与情景，不是逐时实测）</span><span class="tier l0">共识差距这条腿：不成立</span><span class="tier l0">投资层：不定级</span></div>
+<p class="tierkey">灰色虚框＝非定级或另记类收尾（不成立／空白／未证实／不定级／另记），不是禁用，也不是没加载完。</p>
+<p class="lede">全美数据中心 2023 年直接耗水 660 亿升，这个数是确凿的，也确实回答不了任何一个本地问题。要注意那个「占全国消耗性用水不足 1%」的分子不是它——智库原文是把直接 174 亿加仑与间接 2,110 亿加仑相加之后才说「不足 1%」。真正在动的是另一套口径——峰值容量：一份 3 月的论文估出到 2030 年要新增 6.97 亿到 14.51 亿加仑/日的供水能力，而加州今年立法把这笔扩容成本全额锁回申请方（佛州那部法做的是另外三件事：取水许可强制听证、达标即强制用再生水，以及给公用电力公司新设一条<strong>电力</strong>大负荷电价）。</p>
+<p class="meta">信号日 未定 · 窗口 6 到 18 个月 · 作者 Claude · 复核 已终审（Codex 10 条）</p>
+<div class="track"><div class="base"></div><div class="span" style="left:0.4%;width:87.2%"></div><div class="dot start" style="left:0.4%" title="2024-12"></div><div class="dot ev" style="left:51.0%" title="2025-12"></div><div class="dot ev" style="left:59.6%" title="2026-03-03"></div><div class="dot ev" style="left:68.7%" title="2026-05-07"></div><div class="dot ev" style="left:80.4%" title="2026-07"></div><div class="dot ev" style="left:87.7%" title="2026-09-21"></div><span class="lab" style="left:0.4%;top:0px" title="2024-12 国家实验室报告：2023 年直接耗水 660 亿升，WUE 是模拟值不是实测（月份口径）">2024-12 国家实验室报告：2023 年直接耗水 660 亿升，WUE 是模拟值不是实测（月份口径）</span><span class="lab clamped" style="left:51.0%;top:0px" title="2025-12 华盛顿都会区供水研究：给出数据中心的年用量与峰值日情景，以及月度季节调整系数">2025-12 华盛顿都会区供水研究：给出数据中心的年用量与<strong>峰值日</strong>情景，以及月度季节调整系数</span><span class="lab" style="left:59.6%;top:64px" title="03-03 论文把口径换成峰值容量：到 2030 年需新增 697–1,451 MGD">03-03 论文把口径换成峰值容量：到 2030 年需新增 697–1,451 MGD</span><span class="lab r" style="left:68.7%;top:19px" title="05-07 佛州 SB 484 成法：大型数据中心取水许可必须开听证会，达标即强制用再生水">05-07 佛州 SB 484 成法：大型数据中心取水许可必须开听证会，达标即强制用再生水</span><span class="lab r" style="left:80.4%;top:83px" title="2026-07 智库报告：「没有关于数据中心耗水的准确全国数据」（月份口径）">2026-07 智库报告：「没有关于数据中心耗水的准确全国数据」（月份口径）</span></div><div class="axis"><span>2024-12-28</span><span>2026-12-19</span></div><ul class="evs show"><li>2024-12 国家实验室报告：2023 年直接耗水 660 亿升，WUE 是模拟值不是实测（月份口径）（起点） · <a href="https://climate.mit.edu/sites/default/files/2025-02/lbnl-2024-united-states-data-center-energy-usage-report.pdf" target="_blank" rel="noopener">原文</a></li><li>2025-12 华盛顿都会区供水研究：给出数据中心的年用量与<strong>峰值日</strong>情景，以及月度季节调整系数 · <a href="https://www.potomacriver.org/wp-content/uploads/2025/12/2025_WMA_Water_Supply_Study_ICPRB_Dec-2025-export.pdf" target="_blank" rel="noopener">原文</a></li><li>2026-03-03 论文把口径换成峰值容量：到 2030 年需新增 697–1,451 MGD · <a href="https://arxiv.org/abs/2603.02705" target="_blank" rel="noopener">原文</a></li><li>2026-05-07 佛州 SB 484 成法：大型数据中心取水许可必须开听证会，达标即强制用再生水 · <a href="https://laws.flrules.org/files/Ch_2026-065.pdf" target="_blank" rel="noopener">原文</a></li><li>2026-07 智库报告：「没有关于数据中心耗水的准确全国数据」（月份口径） · <a href="https://www2.itif.org/2026-data-centers-water.pdf" target="_blank" rel="noopener">原文</a></li><li>2026-09-21 加州 AB 2469 签署存档（2026 年第 436 章）：按「最大峰值用水」触发，扩容成本全额由申请方承担 · <a href="https://legiscan.com/CA/text/AB2469/id/3459423" target="_blank" rel="noopener">原文</a></li></ul><p class="small">有 1 个时间点在图上放不下标签，完整清单见上方列表。</p><p class="small">红点是信号日（第二个独立方测出），实心蓝点是确认，虚线圈是我们自己的 agent 记下的日子。窄屏下看列表。</p>
+<div class="key"><div><strong>660 亿升</strong>2023 年全美数据中心直接耗水，国家实验室报告原件的单位就是升；流传的 174 亿加仑是换算值。其中超大规模与托管占 84%</div><div><strong>697–1,451</strong>百万加仑/日。到 2030 年按 2024 年用水强度推算需要新增的供水能力。这是容量口径，不是年用量</div><div><strong>3 到 10</strong>论文给的峰值系数区间——但这个区间里混着三类东西：实测比（The Dalles 2.21、Prince William 10）、由月度数据推的下限（≥2.19、≥6.45）、以及申请量推出的规划系数（威斯康星 &gt;30、Leesburg 约 8）。全国推算用的 4.5 是它另取的保守值</div><div><strong>不足 1%</strong>智库那句话的分子是<strong>直接 174 亿加仑 + 间接 2,110 亿加仑</strong>，不是直接那一项；分母是地质调查局的全国消耗性用水评估（覆盖约九成取水量）</div></div>
+</div></header><nav class="scroll" aria-label="章节"><a href="../index.html">← 全部报告</a><a href="#route">判断路线</a><a href="#principle">原理</a><a href="#check">核对</a><a href="#read">影响与规律</a><a href="#ledger">来源台账</a><a href="#notes">来源与修订</a></nav><main id="main" tabindex="-1">
+<section class="band sec" id="route"><div class="wrap cols"><div><h2>判断路线</h2><ol class="route">
+<li class=""><p><span class="mv">起点</span><span class="st">一个确凿的数，和一个它答不了的问题。</span>「数据中心耗水」的争论里，最常被拿来收尾的是一个全国占比：<strong>不足 1%</strong>。这个数站得住：国家实验室 <a href="https://climate.mit.edu/sites/default/files/2025-02/lbnl-2024-united-states-data-center-energy-usage-report.pdf" target="_blank" rel="noopener">2024 年 12 月那份报告</a><sup class="led"><a href="#s-449008d4" title="看这条来源在台账里的原文引句">台账</a></sup>给出 2023 年全美数据中心直接耗水 <strong>660 亿升</strong>（原件的单位就是升，流传的 174 亿加仑是换算）。</p>
+<p><strong>但那句「不足 1%」的分子，初稿挂错了。</strong> 回到<a href="https://www2.itif.org/2026-data-centers-water.pdf" target="_blank" rel="noopener">智库报告</a><sup class="led"><a href="#s-c810799f" title="看这条来源在台账里的原文引句">台账</a></sup>第 3 页「WATER CONSUMPTION」一节第二段：它先写直接耗水 <strong>174 亿加仑/年（2023）</strong>，再写发电所需的间接耗水 <strong>2,110 亿加仑</strong>（约为直接的 12 倍），然后用 <strong>"All told"</strong> 引出两者合计，才说这合计量「would amount to less than 1 percent of total U.S. water consumption」。分母是联邦地质调查局最近一次全国消耗性用水评估（覆盖约九成全国取水量）。</p>
+<p>所以「不足 1%」说的是<strong>直接加间接之后</strong>的占比，不是直接那一项。初稿把它写成直接耗水的占比，低估了这句话实际覆盖的范围。</p>
+<p>但一个全国年总量，回答不了任何一个本地问题：某个县的供水厂能不能扛住、夏天最热那几天够不够、管网要不要扩。这一题查的就是<strong>另一套口径什么时候开始被用，以及谁为它付钱</strong>。</p></li>
+<li class=""><p><span class="mv">核对一</span><span class="st">原件自己说这是模拟值。</span>先把第一个数的性质写清楚。那份报告第 4 节定义的 WUE（site）是<strong>每千瓦时多少升、按模型算出来的，不是实测</strong>。报告自己对模拟值的限定是，这些系统「are commissioned and operate as designed」。所以 660 亿升是一个自下而上的推算，不是水表读数。</p>
+<p>智库 <a href="https://www2.itif.org/2026-data-centers-water.pdf" target="_blank" rel="noopener">2026 年 7 月那份报告</a><sup class="led"><a href="#s-c810799f" title="看这条来源在台账里的原文引句">台账</a></sup>把这件事说得更直白：</p>
+<blockquote>
+<p>「There is no accurate national data on water consumption by data centers.」</p>
+</blockquote>
+<p>同一份报告还写明，间接用水（发电环节）的数据「even more challenging」，并且它引的两类估算「may be outdated」「may well need adjustment」。</p></li>
+<li class=""><p><span class="mv">核对二</span><span class="st">间接用水有两个数，差五十倍，而且不能比。</span>这里有一对特别容易被放在一起的数：</p>
+<ul>
+<li>国家实验室口径的间接用水 <strong>2,110 亿加仑/年</strong>，约为直接用水的 12 倍（<strong>本轮我没有取到原件这一页，这个数来自智库的转述</strong>）；</li>
+<li>同一份智库报告第 4 页第四个项目符号，按联邦地质调查局与国家实验室的估计（剔除水电后，火电均值 <strong>0.47 加仑/千瓦时</strong>）算出：<strong>"generating one additional gigawatt-hour (GWh) requires 474,230 gallons"</strong>，并把它年化成 <strong>"around just over 4 billion gallons annually in additional indirect water consumption"</strong>。</li>
+</ul>
+<p><strong>这两个数不能相减，也不能互相否定，而且年化这一步是原文自己做的</strong>：前者是存量电力对应的全部间接用水，后者是按<strong>新增</strong>电量年化出来的增量。把它们并排当成「同一件事的两个估计」，就会得出「差五十倍、所以谁都不可信」这种假结论。同一份报告还给了区域差：太平洋西北地区约 <strong>2.1 加仑/千瓦时</strong>，光伏为主的加州约 <strong>0.13</strong>，差十六倍——这说明「间接用水」这个词本身，在不同电网下不是同一个量。</p></li>
+<li class="up"><p><span class="mv">升级</span><span class="st">口径换成峰值容量。</span>2026-03-03 的<a href="https://arxiv.org/abs/2603.02705" target="_blank" rel="noopener">一篇论文</a><sup class="led"><a href="#s-4aab58c1" title="看这条来源在台账里的原文引句">台账</a></sup>（Han、Li、Wierman、Ren，加州大学河滨分校 / 罗彻斯特理工 / 加州理工）把问题从「一年用多少」换成「要建多大的能力」：</p>
+<ul>
+<li>如果 2024 年的用水强度不变，到 2030 年，美国数据中心需要新增 <strong>697–1,451 MGD</strong>（百万加仑/日）的供水能力；在用水强度每年降 10% 的乐观情形下，降到 <strong>227–604 MGD</strong>；</li>
+<li>对应的基建估值「on the order of $10 billion」，高增长情形最高 <strong>580 亿美元</strong>（按 17 个公共供水工程算出的每 MGD 1,000 万到 4,000 万美元）；</li>
+<li><strong>核心是峰值</strong>：论文给出的峰值系数区间是 <strong>3 到 10</strong>，全国推算时另取 <strong>4.5</strong>；这个区间的构成见下一节——<strong>初稿把三类不同的东西混成了一个数</strong>；</li>
+<li>年总量这一侧，它自己给的结论和前面那个「不足 1%」方向一致：到 2030 年，约占公共供水取水量的 <strong>0.6–1.1%</strong>、消耗性用水的 <strong>4–7%</strong>。</li>
+</ul>
+<p>论文的方法值得单独记一句：用水强度<strong>不是模拟的</strong>，而是取自五家超大规模运营商和七家托管商 2024 年的可持续发展报告（原话是 "Rather than relying on simulated WUE models"）。</p></li>
+<li class=""><p><span class="mv">核对三</span><span class="st">「峰值系数 3 到 10」里混着三类东西。</span>这是本轮改得最多的一处。回到论文 §3.1.2，它把来源分开讨论（还按冷却方式分节：蒸发冷却塔、带蒸发辅助的干冷，以及用于规划的峰值系数）。我初稿把它们并成了一个区间：</p>
+<ul>
+<li><strong>实测的峰均比</strong>：The Dalles 某片区「exhibits a measured peaking factor of 2.21」；Prince William 的供水服务区某份报告「reaches 10 in 2024」——后者是一个集群的实测值，不是规划值。</li>
+<li><strong>由月度数据推出的下限</strong>：凤凰城的冷却塔按月度 WUE 峰均比约 1.46，乘以监管指引里的 <strong>1.5</strong> 这个「最低调整系数」（把平均日换算成最大日），得到「at least 2.19」。西得梅因的带蒸发辅助干冷按月取水比 4.30，同样乘 1.5 得「at least 6.45」；而且论文注明其中含生活用水，真实值可能更高。</li>
+<li><strong>由申请量推出的规划系数</strong>：威斯康星某案申请 0.7 MGD，平均约 23,000 加仑/日，「implies a peaking factor exceeding 30」；Leesburg「approximately 8 or higher」；印第安纳「6.3 or higher」。</li>
+</ul>
+<p>而全国推算用的 <strong>4.5</strong> 出自 §4.2.3：论文「conservatively adopt an average peaking factor of 4.5」，理由是数据中心「often provision water capacity with worst-case considerations and redundancy」。同一节自己写了两条限定，初稿一条都没写：<strong>单个数据中心的实际峰值日用水可能低于它的容量需求</strong>，而且各地的峰值日<strong>不一定落在同一天</strong>。</p>
+<blockquote>
+<p>所以那个 697–1,451 MGD 是一个<strong>容量配置之和</strong>，不是「全国某一天真的会同时用这么多水」。这一句必须跟着那个数走。</p>
+</blockquote>
+<p>论文还写明：蒸发冷却「can improve the annual water efficiency while simultaneously increasing the peaking factor」——年效率和峰值系数可以朝相反方向走。</p>
+<p>它自己划的界也很清楚：运营商「rarely disclose their peak water requirements」，所以峰值系数只能靠少数几个案例；只算直接取水（范围一），不含电力和供应链；是全国口径，本地影响「disproportionately larger」。</p>
+<blockquote>
+<p>所以这一层给<strong>线索</strong>：口径是新的，方法可复现，用水强度来自厂商自己的披露。但峰值这个关键参数由三类不同来源拼成，全国推算用的 4.5 是作者自取的保守值。而且按本项目的定义，共识那条腿不成立时，任何一层都不能定成信号。</p>
+</blockquote></li>
+<li class=""><p><span class="mv">撤回</span><span class="st">「只有一家量过峰值」「没有任何本地按时段的记录」，这两句都不成立。</span>本地按时段的材料早就有。华盛顿都会区 <strong>2025 年 12 月</strong>那份供水研究（跨州河流委员会 CO-OP 部门，报告号 ICP-596，覆盖 WMA 取水口以上的波托马克河流域及都会区本身）里：</p>
+<ul>
+<li>图 6-5 给的是数据中心 <strong>2025 到 2050 年的年用量与峰值日用水</strong>，分低、中、高三种情景；</li>
+<li>附录表 A.3-2 是 <strong>「数据中心用水季节变化的月度调整系数」</strong>，表 A.3-1 是 2025–2050 的预测；</li>
+<li>执行摘要写明，目前上游数据中心的消耗性用水「less than 0.1 percent」；2050 年的中情景下，总量 117 MGD，其中数据中心 4.7 MGD，「about four percent of the total」。</li>
+</ul>
+<p>要说清楚的是<strong>它的性质</strong>：这些是按情景做的规划预测加月度调整系数，<strong>不是逐时水表读数</strong>。所以准确的写法是：<strong>本地按时段的规划记录已经有了（确认），逐时实测仍然没有公开（空白）</strong>——而不是初稿那句「没有任何本地按时段实测」。</p>
+<p class="src">来源：<a href="https://www.potomacriver.org/wp-content/uploads/2025/12/2025_WMA_Water_Supply_Study_ICPRB_Dec-2025-export.pdf" target="_blank" rel="noopener">2025 年华盛顿都会区供水研究</a><sup class="led"><a href="#s-45645836" title="看这条来源在台账里的原文引句">台账</a></sup></p></li>
+<li class=""><p><span class="mv">代价</span><span class="st">把钱锁回申请方的只有加州一个州。</span>这一题最硬的证据不在论文里，在法律里——但初稿把两部法说成同一件事，<strong>这一处撤回</strong>。</p>
+<p><strong><a href="https://laws.flrules.org/files/Ch_2026-065.pdf" target="_blank" rel="noopener">佛罗里达 SB 484（2026 年第 65 章</a><sup class="led"><a href="#s-9df013c1" title="看这条来源在台账里的原文引句">台账</a></sup>，2026-05-07 签署并存档，2026-07-01 生效）</strong>：
+- 日均取水达 <strong>10 万加仑</strong>以上的申请，必须列出全部水源与损耗，并提交节水计划，该计划「at a minimum」须「incorporates recycling cooling water before discharge or disposal」；
+- 「may not approve a permit application made under this part by a largescale data center without a hearing」——<strong>大型数据中心的取水许可一律要开听证会</strong>；
+- 条件满足时「shall require the use of reclaimed water」，是强制不是鼓励；
+- 政府问责机构（OPPAGA）须在 <strong>2027-07-01 前</strong>提交一份独立的跨学科政策研究，报送州长与两院议长。内容涵盖经济与税收影响、土地与水等自然资源的使用、能源使用与电价影响、公共健康与安全，并提出选址与缓解建议——<strong>但它没有要求任何指定的峰值用水测量</strong>；
+- <strong>这部法里真正写了「成本全额由用户承担」的那一条，管的是电，不是水</strong>：第 3 节新设 §366.043「Large load tariffs for public electric utilities」，要求公用电力公司在大负荷电价与服务条款里，确保大负荷客户承担其全部服务成本（并禁止特定外国实体接受服务）。初稿把它读成了水务扩容成本；
+- 另记一个口径细节：这部法里「大型数据中心」的峰值门槛 <strong>50 兆瓦</strong>（§373.203(4)）是<strong>用电</strong>口径，定义为最高的 15 分钟平均负荷，不是用水口径。</p>
+<p><strong><a href="https://legiscan.com/CA/text/AB2469/id/3459423" target="_blank" rel="noopener">加州 AB 2469</a><sup class="led"><a href="#s-f263587c" title="看这条来源在台账里的原文引句">台账</a></sup>（2026 年第 436 章，题为「Data centers: water use disclosures.」，2026-09-21 由州长签署并向州务卿存档）</strong>，第 1 节新增《政府法典》第 65964.7 条：
+- 触发条件写的就是峰值——第 (b) 款逐字「would result in the construction, or expansion that increases the maximum peak water use, of a data center」；
+- 申请方须向地方政府提交供水评估、用水预测与节水措施，<strong>自 2028-01-01 起</strong>（第 (b)(1)(B) 款原文 "Beginning January 1, 2028"）另须提交缺水预案；
+- 成本那一条是第 <strong>(b)(2)</strong> 款，逐字开头为「The applicant assumes responsibility for the full cost of any required water conveyance, treatment or storage」，并涵盖配水设施的改造，额度「as determined by the applicable water supplier」。<strong>初稿给这句加了英文引号，但那不是法条原文</strong>，现已换成逐字文本；
+- 同时写明，满足这些条件也不保证批准。
+- 生效日：法条文本里没有写整章的生效日。按惯例，加州无紧急条款的成法自次年 1 月 1 日生效（有律所综述把这批数据中心法案统一写成 2027-01-01 生效）。<strong>本轮没有在官方文本里核到这一句</strong>，所以只按惯例记，并标明未核。</p>
+<div class="fig"><div class="gate"><div class=""><b>全国年总量有数</b>660 亿升（2023，模拟值）、占比不足 1%，口径一致。</div><div class=""><b>成本锁回申请方</b>只有加州：申请方全额承担水务扩容成本。佛州做的是强制听证与强制再生水，它那条「全额成本」管的是电。</div><div class=""><b>本地按时段的记录</b>都会区供水研究给出峰值日情景与月度季节调整系数（规划口径）。</div><div class="open"><b>全国有逐时实测</b>「没有关于数据中心耗水的准确全国数据」；两部新法都不要求公开用水数据。</div></div><p class="cap">前三道是已经发生的事实（第二道只适用于加州），最后一道卡在「没有计量」，不是卡在证据不足。第三道要注意性质：是规划预测与季节系数，不是水表读数。</p></div></li>
+<li class=""><p><span class="mv">共识</span><span class="st">两边讲的是不同的地理层级，所以这条腿不成立。</span>一侧是「一次对话耗一瓶水、数据中心抽干水源」，一侧是「全国占比不足 1%」。看上去针锋相对，但：</p>
+<ul>
+<li>「不足 1%」是<strong>全国消耗性用水</strong>的分母，它是对的；</li>
+<li>本地担忧问的是<strong>某个供水系统在峰值时段</strong>的余量，而论文自己写明「local impacts may be disproportionately larger」。</li>
+</ul>
+<p>按 consensus-gap 的规矩，我需要指名一个群体和一句被误读的原句，才能说这条腿成立。但我找不到：智库那份报告标题就叫「问题是可解的」，论文也主动写明本地影响可能不成比例。</p>
+<p><strong>初稿在这里替外界补写了两句话，现在删掉</strong>：「两个结论各自成立」是我的判断，不是任何一方的表述；「一次对话耗一瓶水」这个说法<strong>我没有打开它的出处</strong>，也没有取任何新闻样本，所以不能用它来代表某一侧的立场。</p>
+<blockquote>
+<p><strong>这条腿判不成立。</strong> 更有解释力的说法是：这个争论缺的不是立场，是<strong>一个按供水系统、按时段统计的分母</strong>，而那个分母现在不存在。</p>
+</blockquote></li>
+</ol></div><div><h2 id="principle">原理</h2><h3>取水、耗水、间接用水是三个量</h3>
+<ul>
+<li><strong>取水（withdrawal）</strong>：从水源取走，大部分会还回去；</li>
+<li><strong>耗水（consumption）</strong>：蒸发或进入产品而不再回到本地水系，智库那份报告原话是「lost to the local supply through evaporation or other industrial processes」；</li>
+<li><strong>间接用水</strong>：发电环节的耗水，随电网结构差十几倍。</li>
+</ul>
+<p>一条「用了多少水」的新闻，如果不说是哪一个，数字可以差一个量级。</p>
+<div class="fig"><div class="lane"><span class="tag">同一个设施，四套口径</span><span class="box ">年耗水总量</span><span class="linkstep"><span class="arr">→</span><span class="box t">自下而上按 WUE 模拟</span></span><span class="linkstep"><span class="arr">→</span><span class="box ">660 亿升（2023）</span></span></div><div class="lane"><span class="tag">全国占比 &gt; [t]分母是全国消耗性用水 &gt; 不足 1%</span><span class="box ">峰值容量</span><span class="linkstep"><span class="arr">→</span><span class="box ">[ok]厂商披露的强度 × 峰值系数 3–10</span></span><span class="linkstep"><span class="arr">→</span><span class="box ">697–1,451 MGD（2030）</span></span></div><div class="lane"><span class="tag">实测水表 &gt; [loop]没有任何全国口径 &gt; 不存在</span><span class="box "></span></div><p class="cap">前三套都有人给过数，第四套没有。两部新法要求申请方向地方政府提交材料，但都不要求向公众公开用水数据。</p></div>
+<h3>为什么峰值是硬约束</h3>
+<p>供水系统按峰值建，不按平均值建。同样一年用一亿加仑，峰值系数 3 和峰值系数 10 要建的取水口、泵站、管径完全不同；在加州新法下，这笔钱由申请方全额承担。<strong>所以峰值系数是直接决定项目成本的参数，而它恰恰是运营商最少披露的那一个。</strong></p></div></div></section><section class="band sec" id="check"><div class="wrap"><h2>数字核对表</h2><p class="twhint">左右滑动看完整表格</p><div class="tw" tabindex="0" role="region" aria-label="表格 1，可横向滚动"><table>
+<thead>
+<tr>
+<th>数字</th>
+<th>数值类型</th>
+<th>谁说的</th>
+<th>原文怎么写</th>
+<th>快照日</th>
+<th>条件</th>
+<th>我们怎么用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>660 亿升</td>
+<td>流量（年耗水）</td>
+<td><a href="https://climate.mit.edu/sites/default/files/2025-02/lbnl-2024-united-states-data-center-energy-usage-report.pdf" target="_blank" rel="noopener">国家实验室报告（本轮取到这一页）</a><sup class="led"><a href="#s-449008d4" title="看这条来源在台账里的原文引句">台账</a></sup></td>
+<td>「By 2023, hyperscale and colocation account for 84% of the 66-billion-liter total.」</td>
+<td>2024 年 12 月</td>
+<td><strong>WUE 是模拟值不是实测</strong>；直接用水</td>
+<td>采用，并写明单位是升、174 亿加仑是换算</td>
+</tr>
+<tr>
+<td>不足 1%</td>
+<td>比例</td>
+<td><a href="https://www2.itif.org/2026-data-centers-water.pdf" target="_blank" rel="noopener">智库报告</a><sup class="led"><a href="#s-c810799f" title="看这条来源在台账里的原文引句">台账</a></sup> 第 3 页第 2 段</td>
+<td>先列直接 174 亿加仑、间接 2,110 亿加仑，再用 "All told" 引出合计，才说「less than 1 percent of total U.S. water consumption」</td>
+<td>2026 年 7 月</td>
+<td><strong>分子是直接 + 间接之和</strong>，不是直接那一项；分母是联邦地质调查局的全国消耗性用水评估（覆盖约 90% 的全国取水）</td>
+<td>采用；<strong>初稿把分子挂在直接耗水上，已改</strong></td>
+</tr>
+<tr>
+<td>2,110 亿加仑</td>
+<td>流量（间接用水）</td>
+<td>国家实验室，<strong>经智库转述</strong></td>
+<td>约为直接用水的 12 倍</td>
+<td>同上</td>
+<td><strong>本轮未取到原件这一页</strong></td>
+<td>采用但标「未独立核实」</td>
+</tr>
+<tr>
+<td>约 40 亿加仑</td>
+<td>流量（增量间接用水，已年化）</td>
+<td>智库报告第 4 页第 4 个项目符号</td>
+<td>「generating one additional gigawatt-hour (GWh) requires 474,230 gallons」，年化为「around just over 4 billion gallons annually in additional indirect water consumption」</td>
+<td>同上</td>
+<td>剔除水电后火电均值 0.47 加仑/千瓦时；<strong>按新增电量年化，与上一行不是同一个问题</strong></td>
+<td>采用；<strong>年化这一步是原文自己做的</strong>，不是我推的</td>
+</tr>
+<tr>
+<td>2.1 vs 0.13</td>
+<td>强度（加仑/千瓦时）</td>
+<td>同上</td>
+<td>太平洋西北地区对光伏为主的加州</td>
+<td>同上</td>
+<td>区域差十六倍</td>
+<td>采用</td>
+</tr>
+<tr>
+<td>697–1,451 MGD</td>
+<td>容量（新增供水能力）</td>
+<td><a href="https://arxiv.org/abs/2603.02705" target="_blank" rel="noopener">arXiv 2603.02705</a><sup class="led"><a href="#s-4aab58c1" title="看这条来源在台账里的原文引句">台账</a></sup></td>
+<td>2024 年强度不变、到 2030 年</td>
+<td>2026-03-03</td>
+<td>基准情形；乐观情形 227–604</td>
+<td>采用</td>
+</tr>
+<tr>
+<td>2.21 / 10</td>
+<td><strong>实测</strong>峰均比</td>
+<td>arXiv 2603.02705 §3.1.2</td>
+<td>The Dalles 某片区「exhibits a measured peaking factor of 2.21」；Prince William 服务区某报告「reaches 10 in 2024」</td>
+<td>2026-03-03</td>
+<td>一个是片区实测，一个是集群实测</td>
+<td>采用；<strong>这一类要和下面两类分开记</strong></td>
+</tr>
+<tr>
+<td>≥2.19 / ≥6.45</td>
+<td><strong>由月度数据推的下限</strong></td>
+<td>同上</td>
+<td>凤凰城冷却塔月度比 1.46 × 1.5；西得梅因带蒸发辅助干冷月度取水比 4.30 × 1.5</td>
+<td>同上</td>
+<td>1.5 是监管指引里把平均日换成最大日的<strong>最低调整系数</strong>；西得梅因那组含生活用水</td>
+<td>采用，必须写「下限」</td>
+</tr>
+<tr>
+<td>&gt;30 / 约 8 / 6.3</td>
+<td><strong>由申请量推的规划系数</strong></td>
+<td>同上</td>
+<td>威斯康星「implies a peaking factor exceeding 30」；Leesburg「approximately 8 or higher」；印第安纳「6.3 or higher」</td>
+<td>同上</td>
+<td>申请量含冗余，论文另写数据中心「often request more water than their actual demand to hedge against extreme heat events」</td>
+<td>采用；<strong>不可与实测比混用</strong></td>
+</tr>
+<tr>
+<td>4.5</td>
+<td>全国推算用的保守取值</td>
+<td>同上 §4.2.3</td>
+<td>「conservatively adopt an average peaking factor of 4.5」，理由是「often provision water capacity with worst-case considerations and redundancy」</td>
+<td>同上</td>
+<td>同节自写两条限定：单个数据中心的实际峰值日用水<strong>可能低于</strong>其容量需求；各地峰值日<strong>不一定落在同一天</strong></td>
+<td>采用；<strong>697–1,451 MGD 因此是容量配置之和，不是同日峰值</strong></td>
+</tr>
+<tr>
+<td>0.6–1.1% / 4–7%</td>
+<td>比例</td>
+<td>同上</td>
+<td>到 2030 年占公共供水取水量 / 消耗性用水</td>
+<td>同上</td>
+<td>全国口径</td>
+<td>采用，与「不足 1%」方向一致</td>
+</tr>
+<tr>
+<td>100 亿 / 580 亿美元</td>
+<td>估值</td>
+<td>同上</td>
+<td>每 MGD 1,000 万到 4,000 万美元，取自 17 个公共供水工程</td>
+<td>同上</td>
+<td>作者自写「should not be interpreted as the actual financial obligations」</td>
+<td>采用，标明不是实际义务</td>
+</tr>
+<tr>
+<td>10 万加仑/日</td>
+<td>门槛</td>
+<td><a href="https://laws.flrules.org/files/Ch_2026-065.pdf" target="_blank" rel="noopener">佛州第 2026-65 章（本轮开过原文）</a><sup class="led"><a href="#s-9df013c1" title="看这条来源在台账里的原文引句">台账</a></sup></td>
+<td>「an allocation of at least an average daily flow of 100,000 gallons of water per day」</td>
+<td>2026-05-07</td>
+<td>法条门槛，不是用量</td>
+<td>采用</td>
+</tr>
+<tr>
+<td>「the applicant must take on the full cost…」</td>
+<td>我初稿加了引号的句子</td>
+<td>—</td>
+<td><strong>不是法条原文</strong></td>
+<td>—</td>
+<td>法条原句见下一行</td>
+<td><strong>撤回</strong></td>
+</tr>
+<tr>
+<td>第 65964.7(b)(2) 条</td>
+<td>法条原文</td>
+<td><a href="https://legiscan.com/CA/text/AB2469/id/3459423" target="_blank" rel="noopener">加州 AB 2469 定稿文本</a><sup class="led"><a href="#s-f263587c" title="看这条来源在台账里的原文引句">台账</a></sup></td>
+<td>「The applicant assumes responsibility for the full cost of any required water conveyance, treatment or storage」（并及于配水设施改造，额度「as determined by the applicable water supplier」）</td>
+<td>2026-09-21 签署存档，2026 年第 436 章</td>
+<td>触发条件为「construction, or expansion that increases the maximum peak water use」；缺水预案自 2028-01-01 起</td>
+<td>采用为逐字条文</td>
+</tr>
+<tr>
+<td>§366.043</td>
+<td>法条原文</td>
+<td>佛州第 2026-65 章第 3 节</td>
+<td>「Large load tariffs for public electric utilities」，要求大负荷客户承担其全部服务成本</td>
+<td>2026-05-07</td>
+<td><strong>管的是电，不是水</strong></td>
+<td>采用；<strong>初稿把它当成水务扩容成本，已撤回</strong></td>
+</tr>
+<tr>
+<td>50 兆瓦</td>
+<td>门槛</td>
+<td>同上 §373.203(4)</td>
+<td>「大型数据中心」的峰值门槛，定义为最高的 15 分钟平均负荷</td>
+<td>同上</td>
+<td><strong>用电口径，不是用水口径</strong></td>
+<td>采用为口径对照</td>
+</tr>
+<tr>
+<td>峰值日情景 / 月度调整系数</td>
+<td>规划预测</td>
+<td><a href="https://www.potomacriver.org/wp-content/uploads/2025/12/2025_WMA_Water_Supply_Study_ICPRB_Dec-2025-export.pdf" target="_blank" rel="noopener">2025 年华盛顿都会区供水研究</a><sup class="led"><a href="#s-45645836" title="看这条来源在台账里的原文引句">台账</a></sup>（报告号 ICP-596）</td>
+<td>图 6-5 给 2025–2050 年用量与<strong>峰值日</strong>三情景；附录表 A.3-2 为「数据中心用水季节变化的月度调整系数」</td>
+<td>2025 年 12 月</td>
+<td><strong>是规划预测与季节系数，不是水表读数</strong></td>
+<td>采用；<strong>据此撤回初稿「没有任何本地按时段的记录」</strong></td>
+</tr>
+<tr>
+<td>不足 0.1% / 4.7 MGD（占 117 MGD 约 4%）</td>
+<td>比例与流量</td>
+<td>同上，执行摘要</td>
+<td>目前上游数据中心消耗性用水「less than 0.1 percent」；2050 中情景数据中心 4.7 MGD、「about four percent of the total」</td>
+<td>同上</td>
+<td>流域与都会区口径</td>
+<td>采用为本地量级参照</td>
+</tr>
+<tr>
+<td>约 100 部法案 / 39 个州</td>
+<td>计数</td>
+<td>一家行业刊物</td>
+<td>—</td>
+<td>—</td>
+<td><strong>本轮未核</strong></td>
+<td>不采用</td>
+</tr>
+</tbody>
+</table></div><h2>独立来源</h2><p class="twhint">左右滑动看完整表格</p><div class="tw" tabindex="0" role="region" aria-label="表格 1，可横向滚动"><table>
+<thead>
+<tr>
+<th>来源</th>
+<th>方法</th>
+<th>利益关系</th>
+<th>日期</th>
+<th>证明了什么</th>
+<th>分量</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://laws.flrules.org/files/Ch_2026-065.pdf" target="_blank" rel="noopener">佛州第 2026-65 章（本轮开过原文）</a><sup class="led"><a href="#s-9df013c1" title="看这条来源在台账里的原文引句">台账</a></sup></td>
+<td>一手法条</td>
+<td>—</td>
+<td>2026-05-07 签署</td>
+<td>强制听证、强制再生水、10 万加仑门槛、2027-07-01 独立研究</td>
+<td>高</td>
+</tr>
+<tr>
+<td><a href="https://legiscan.com/CA/text/AB2469/id/3459423" target="_blank" rel="noopener">加州第 436 章 / AB 2469 定稿文本</a><sup class="led"><a href="#s-f263587c" title="看这条来源在台账里的原文引句">台账</a></sup></td>
+<td>一手法条，<strong>本轮已取到条文原句</strong></td>
+<td>—</td>
+<td>2026-09-21 签署存档</td>
+<td>按最大峰值用水触发、第 (b)(2) 款的全额成本责任、2028-01-01 起的缺水预案</td>
+<td>高（官方站点 leginfo 本环境按 robots 拒绝抓取，读的是法案文本镜像）</td>
+</tr>
+<tr>
+<td><a href="https://www.potomacriver.org/wp-content/uploads/2025/12/2025_WMA_Water_Supply_Study_ICPRB_Dec-2025-export.pdf" target="_blank" rel="noopener">2025 年华盛顿都会区供水研究</a><sup class="led"><a href="#s-45645836" title="看这条来源在台账里的原文引句">台账</a></sup></td>
+<td>跨州河流委员会的供水规划研究，含峰值日情景与月度系数</td>
+<td>流域管理机构</td>
+<td>2025 年 12 月</td>
+<td>本地按时段的记录已经存在（规划口径）</td>
+<td>高（但本轮只读到前十万字符，表内具体数值未取）</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2603.02705" target="_blank" rel="noopener">arXiv 2603.02705（本轮开过 PDF 正文）</a><sup class="led"><a href="#s-4aab58c1" title="看这条来源在台账里的原文引句">台账</a></sup></td>
+<td>厂商披露的用水强度 + 公开记录的峰值系数</td>
+<td>学术，无商业方向</td>
+<td>2026-03-03</td>
+<td>峰值容量这套口径</td>
+<td>中（只有一家，峰值样本稀少）</td>
+</tr>
+<tr>
+<td><a href="https://climate.mit.edu/sites/default/files/2025-02/lbnl-2024-united-states-data-center-energy-usage-report.pdf" target="_blank" rel="noopener">国家实验室报告（本轮取到水那一节）</a><sup class="led"><a href="#s-449008d4" title="看这条来源在台账里的原文引句">台账</a></sup></td>
+<td>自下而上的 WUE 模拟</td>
+<td>政府实验室</td>
+<td>2024 年 12 月</td>
+<td>全国年耗水量级</td>
+<td>高（但自述是模拟值）</td>
+</tr>
+<tr>
+<td><a href="https://www2.itif.org/2026-data-centers-water.pdf" target="_blank" rel="noopener">智库报告（本轮开过 PDF）</a><sup class="led"><a href="#s-c810799f" title="看这条来源在台账里的原文引句">台账</a></sup></td>
+<td>综述 + 用联邦统计重算</td>
+<td>产业政策倾向明显（标题即「问题是可解的」）</td>
+<td>2026 年 7 月</td>
+<td>「没有准确的全国数据」这句自述</td>
+<td>中（方向性利益存在，但这句对它自己的论点不利）</td>
+</tr>
+</tbody>
+</table></div>
+<p>归并说明：论文与智库报告都是在重算联邦统计，不构成互相检验；两部州法是两个主体的独立立法，但<strong>做的不是同一件事</strong>（加州锁水务扩容成本，佛州管听证、再生水与电力大负荷电价）。</p>
+<p>缺口：国家实验室报告间接用水那一页（<strong>本轮仍未读到</strong>，复核指出它在第 57 页附近的第 5 节，我按偏移读到的那段只到直接用水就被截断）；任何一个供水系统按时段公布的数据中心用水<strong>实测读数</strong>（规划预测已有，实测仍无）。</p></div></section><section class="band sec" id="read"><div class="wrap cols2"><div><h2>为什么大家可能没注意到</h2><ul>
+<li>峰值容量是供水工程里的常识，但它不出现在任何一条「耗水多少」的新闻里。</li>
+<li>两部新法的核心条款都藏在许可程序里（听证、成本分摊），没有一个可以做标题的数字。</li>
+<li>真正会产出数据的那一条——佛州 2027-07-01 的独立研究——还要半年多。</li>
+</ul><h2>可学的规律</h2><ul>
+<li><strong>「占全国比例很小」和「本地扛不住」可以同时为真。</strong> 遇到这种对立，先问两边分母覆盖的是不是同一个地理层级，再决定要不要找误判。</li>
+<li><strong>一个量的三种口径（取水／耗水／间接）不换算就不能放在一起。</strong> 尤其是间接用水，存量口径和增量口径差一个量级以上。</li>
+<li><strong>找代价要去看许可程序，不要只看数字条款。</strong> 这一题最硬的两处——强制听证、扩容成本全额承担——都没有数字。</li>
+<li><strong>供水、电网这类基建题，先问约束是总量还是峰值。</strong> 答案通常是峰值，而公开数据通常只有总量。</li>
+</ul><h2>对 Skills 的启示</h2><ul>
+<li>scout：基建类题目一律先问「约束是总量还是峰值／容量」，再去找哪一侧有公开数据；两侧口径不同时，缺的那一侧往往就是空白层。<strong>但写「某一侧没有记录」之前，要去流域／都会区一级的供水规划研究里搜一遍</strong>——这类研究不在新闻里，却常常早就把峰值日和季节系数做好了。</li>
+<li>independent-count：<strong>一个「区间」如果是由实测、推算和申请量拼起来的，就不是一个区间</strong>，要分三类列；由申请量推出的系数含冗余，不能与实测比混用。</li>
+<li>trace-back：<strong>一部法里写着「全额成本由用户承担」，先看它管的是哪一种资源</strong>。本题里佛州那条管的是电（§366.043 大负荷电价），我初稿读成了水。</li>
+<li>write-report：<strong>占比类句子要核的是分子不是分母</strong>。「不足 1%」这句的分子是直接加间接之和，初稿挂在直接那一项上。</li>
+<li>consensus-gap：两个方向相反的结论，先比<strong>分母覆盖的地理层级和时间粒度</strong>，再比数值；层级不同就不是共识差距。</li>
+<li>write-report：引一个换算过的数字时，写明原件的单位（这一题原件是升，流传的是加仑）。</li>
+</ul></div><div><h2>影响</h2><p><strong>事实层。</strong> 「数据中心耗水」目前没有任何按供水系统、按时段统计的实测口径；现有的三套数（年总量、全国占比、峰值容量推算）各自成立，但谁都不能用来回答另外两个问题。</p>
+<p><strong>往前推（我的判断）。</strong> 成本已经被两个州明确锁回项目方（加州是「全额」），这会先体现在选址上——往有再生水可用、峰值余量大的地方走，而不是先体现在总用水量上。要看的是，第三个州会不会抄加州那条「全额承担扩容成本」。</p>
+<p><strong>投资层（不定级）。</strong> 推不出方向。本轮没有取任何一家运营商的资本开支或选址变化数据。</p><h2>可能看错的地方</h2><ul>
+<li>初稿有三处断言被本轮推翻，都是我自己的推论问题，不是材料的问题：<strong>「两个州都把水务扩容成本锁回项目方」</strong>（佛州那条全额成本条款管的是电）、<strong>「没有任何本地按时段的记录」</strong>（都会区供水研究 2025 年 12 月就有峰值日情景与月度系数）、<strong>「只有一家量过峰值」</strong>（该论文引用的公开记录里，实测峰均比就有两处）。</li>
+<li>加州法条我读的是法案文本镜像，官方站点在本环境里按 robots 规则拒绝抓取。整章的生效日没有在文本里核到，所以只按加州惯例记为次年 1 月 1 日，并标明未核。</li>
+<li>国家实验室报告里间接用水那一页仍然没取到（复核指出在第 57 页附近），2,110 亿加仑只有智库的转述。</li>
+<li>都会区那份研究我只读到前十万字符，图 6-5 与表 A.3-1、A.3-2 的具体数值没有取到。所以「本地按时段的记录」这一层，我只能确认它存在、确认它是规划口径，不能引用它的峰值数值。</li>
+<li>峰值系数那三类数都来自同一篇论文所引的公开记录，我没有去打开它们各自的原件。</li>
+<li>智库那份报告有明显的产业政策倾向，我只引了它对自己论点不利的那句（没有准确的全国数据），以及它用联邦统计做的重算。</li>
+<li>「约 100 部法案、39 个州」这个数没核，所以「多州立法」这个说法在本报告里只由两个州支撑。</li>
+</ul><h2>接下来看什么</h2><ul>
+<li><strong>（已满足，写进基线）</strong> 初稿写的「出现本地按时段的记录」这条等待条件，落笔前一年就已经发生（都会区供水研究，2025 年 12 月）。这是第十六次：定稿前去搜该搜的升级条件，结果发现已经成真。</li>
+<li><strong>升级条件（峰值这一层从线索往上）</strong>：供水系统或州级机构公布数据中心用户的<strong>按时段实测读数</strong>（不是规划预测、不是申请量）。<strong>复查日 2027-07-31</strong>（佛州那份独立研究应已交）。到期没有：维持线索，并写明「规划口径的记录有了，实测仍然没有」。</li>
+<li><strong>升级条件（制度层扩散）</strong>：<strong>第二个州</strong>把「水务扩容成本全额由申请方承担」写进法律——目前只有加州一个。<strong>复查日 2027-06-30。</strong></li>
+<li><strong>证伪条件（锁定对象与口径）</strong>：要推翻「约束点是峰值容量」，需要<strong>同一类口径</strong>的证据：某个供水系统公布的数据中心<strong>实测</strong>峰均比，与普通工业用户相当。规划申请量不算，因为申请量含冗余；月度推算的下限也不算，因为那是下限。另外，<strong>佛州那份独立研究按法条并不要求测峰值用水</strong>，所以它交卷时很可能给不出这个数；到期要看有没有别的来源，而不是等它。</li>
+<li><strong>要盯的材料</strong>：佛州政府问责机构 2027-07-01 的研究；加州各地方政府收到的供水评估（公开记录申请）；运营商可持续发展报告里有没有开始披露峰值。</li>
+</ul></div></div></section><section class="band sec" id="ledger"><div class="wrap"><h2>来源台账</h2><p class="small">正文里每个原文链接后面的「台账」二字，跳到下表对应那一行，那里有逐字引句、打开日期和这条来源用来证明什么。</p><h3>来源台账 · datacenter-water-peak</h3>
+<h3>本轮打开过原文</h3>
+<ul>
+<li id="s-9df013c1">
+<p>2026-05-07 签署存档，2026-07-01 生效 · <a href="https://laws.flrules.org/files/Ch_2026-065.pdf" target="_blank" rel="noopener">https://laws.flrules.org/files/Ch_2026-065.pdf</a>
+  佛州 2026 年第 65 章（SB 484）。用来证明：许可程序里的硬约束。
+  原文：s.373.262(4)(a)「an allocation of at least an average daily flow of 100,000 gallons of water per day」、节水计划「at a minimum」须「incorporates recycling cooling water before discharge or disposal」；s.373.262(4)(b)「may not approve a permit application made under this part by a largescale data center without a hearing」；s.373.262(3)「shall require the use of reclaimed water」；s.7 政府问责机构（OPPAGA）须委托一项独立的跨学科政策研究并「submit the study to the Governor, the President of the Senate, and the Speaker of the House of Representatives」，2027-07-01 前，内容涵盖经济与税收影响、土地与水等自然资源使用、能源使用与电价影响、公共健康与安全，并提出选址与缓解建议——<strong>该节不要求任何峰值用水测量</strong>；s.8 一般生效日 2026-07-01（第 1、4、8 节自成法之日起生效）。该法不要求公开任何用水数据。
+  <strong>本轮新核到并据此改正正文的两点</strong>：第 3 节新设 <strong>§366.043「Large load tariffs for public electric utilities」</strong>，要求公用电力公司在大负荷电价与服务条款里确保大负荷客户承担其<strong>全部服务成本</strong>（并禁止特定外国实体接受服务）——<strong>管的是电不是水</strong>，初稿把它读成了水务扩容成本；§373.203(4) 里「大型数据中心」的 <strong>50 兆瓦</strong>门槛是<strong>用电</strong>口径，定义为最高的 15 分钟平均负荷。</p>
+</li>
+<li id="s-4aab58c1">
+<p>v1 2026-03-03 · <a href="https://arxiv.org/abs/2603.02705" target="_blank" rel="noopener">https://arxiv.org/abs/2603.02705</a> ，正文取自 <a href="https://arxiv.org/pdf/2603.02705v1" target="_blank" rel="noopener">https://arxiv.org/pdf/2603.02705v1</a>
+  「Small Bottle, Big Pipe: Quantifying and Addressing the Impact of Data Centers on Public Water Systems」，Han（UC Riverside）/ Li（RIT）/ Wierman（Caltech）/ Ren（UC Riverside）。
+  用来证明：峰值容量这套口径。原文「697–1,451 million gallons per day (MGD)」；乐观情形 227–604 MGD；「on the order of $10 billion」，高增长最高 580 亿；峰值系数区间「3 to 10」——<strong>本轮按 §3.1.2 拆开</strong>：实测比 The Dalles「exhibits a measured peaking factor of 2.21」、Prince William 服务区某报告「reaches 10 in 2024」；由月度数据推的下限 凤凰城冷却塔 1.46 × 监管指引的 1.5「最低调整系数」=「at least 2.19」、西得梅因带蒸发辅助干冷 4.30 × 1.5 =「at least 6.45」（含生活用水）；由申请量推的规划系数 威斯康星「implies a peaking factor exceeding 30」、Leesburg「approximately 8 or higher」、印第安纳「6.3 or higher」。§3.1.2 按冷却方式分节，并写明带蒸发辅助的系统「generally exhibit substantially higher peaking factors」。全国推算用的 4.5 出自 <strong>§4.2.3</strong>：「conservatively adopt an average peaking factor of 4.5」，理由「often provision water capacity with worst-case considerations and redundancy」，同节两条限定「an individual data center's actual peak daily water use can be lower than its total capacity requirement」与各地峰值日「may not align nationally on the same day」，另记蒸发冷却「can improve the annual water efficiency while simultaneously increasing the peaking factor」。另有「data centers often request more water than their actual demand to hedge against extreme heat events」。到 2030 年占公共供水取水量 0.6–1.1%、消耗性用水 4–7%；用水强度取自五家超大规模运营商与七家托管商 2024 年可持续发展报告，「Rather than relying on simulated WUE models」；每 MGD 1,000 万到 4,000 万美元，取自 17 个公共供水工程。
+  自述限制：运营商「rarely disclose their peak water requirements」；「projection uncertainties inherently remain」；报告「varying levels of reporting quality」；估值「should not be interpreted as the actual financial obligations of data center operators」；只算范围一直接取水，不含电力与供应链，不含消防与生活用水；本地影响「disproportionately larger」。
+  未读：正文最后约 2 万字符。</p>
+</li>
+<li id="s-c810799f">
+<p>2026 年 7 月 · <a href="https://www2.itif.org/2026-data-centers-water.pdf" target="_blank" rel="noopener">https://www2.itif.org/2026-data-centers-water.pdf</a>
+  Robin Gaster, ITIF。用来证明：全国没有实测，以及三套口径的定义。
+  原文「There is no accurate national data on water consumption by data centers.」；耗水定义「lost to the local supply through evaporation or other industrial processes」；第 3 页「WATER CONSUMPTION」第 2 段：先列直接「directly consumed 17.4 billion gallons annually in 2023」（引国家实验室）、间接 211 billion gallons（称为直接的 12 倍），再用 <strong>"All told"</strong> 引出两者合计，才说「would amount to less than 1 percent of total U.S. water consumption」（分母是联邦地质调查局最近一次全国消耗性用水评估，覆盖约 90% 的全国取水）——<strong>所以这句的分子是直接加间接之和，初稿挂在直接那一项上，已改</strong>；第 4 页第 4 个项目符号：剔除水电后火电均值 0.47 加仑/千瓦时，「generating one additional gigawatt-hour (GWh) requires 474,230 gallons」，年化为「around just over 4 billion gallons annually in additional indirect water consumption」（<strong>年化这一步是原文自己做的</strong>）；间接用水「gathering data on indirect consumption through energy generation is even more challenging」「the LBNL estimate may well need adjustment」「USGS and NLR estimates may be outdated」；火电全国均值 0.47 加仑/千瓦时 → 每新增 1 GWh 约 474,230 加仑，「just over 4 billion gallons annually」；区域差 2.1（太平洋西北）到 0.13（加州）加仑/千瓦时；火电侧「&gt; 60% of U.S. thermoelectric capacity」用湿式循环冷却塔。</p>
+</li>
+<li id="s-449008d4">
+<p>2024 年 12 月 · <a href="https://climate.mit.edu/sites/default/files/2025-02/lbnl-2024-united-states-data-center-energy-usage-report.pdf" target="_blank" rel="noopener">https://climate.mit.edu/sites/default/files/2025-02/lbnl-2024-united-states-data-center-energy-usage-report.pdf</a> （offset 100000 读到第 5 节）
+  用来证明：全国年耗水量级与它的性质。原文「By 2023, hyperscale and colocation account for 84% of the 66-billion-liter total.」；第 4 节定义 WUE(site) 为每千瓦时多少升、模型算出，模拟值的前提是系统「are commissioned and operate as designed」。
+  我的换算：660 亿升 ÷ 3.78541 ≈ 174 亿加仑。</p>
+</li>
+<li id="s-f263587c">
+<p>2026-09-21 签署并向州务卿存档（2026 年第 436 章，题为「Data centers: water use disclosures.」） · <a href="https://legiscan.com/CA/text/AB2469/id/3459423" target="_blank" rel="noopener">https://legiscan.com/CA/text/AB2469/id/3459423</a>
+  加州 AB 2469 定稿文本。用来证明：按峰值触发、成本全额锁回申请方。<strong>本轮已取到条文原句</strong>：第 1 节新增《政府法典》第 65964.7 条，第 (b) 款触发语「would result in the construction, or expansion that increases the maximum peak water use, of a data center」；第 <strong>(b)(2)</strong> 款「The applicant assumes responsibility for the full cost of any required water conveyance, treatment or storage」（并及于配水设施改造，额度「as determined by the applicable water supplier」）；第 (b)(1)(B) 款缺水预案自「Beginning January 1, 2028」起。整章的生效日<strong>条文里没有写</strong>。
+  <strong>注意：加州官方站 leginfo.legislature.ca.gov 在本环境里按 robots 规则拒绝抓取，读的是法案文本镜像；初稿读的是立法追踪页（<a href="https://calmatters.digitaldemocracy.org/bills/b-30233" target="_blank" rel="noopener">https://calmatters.digitaldemocracy.org/bills/b-30233</a>）的整理，并给那句成本条款加了英文引号——那不是法条原文，已撤回。</strong></p>
+</li>
+<li id="s-45645836">
+<p>2025 年 12 月 · <a href="https://www.potomacriver.org/wp-content/uploads/2025/12/2025_WMA_Water_Supply_Study_ICPRB_Dec-2025-export.pdf" target="_blank" rel="noopener">https://www.potomacriver.org/wp-content/uploads/2025/12/2025_WMA_Water_Supply_Study_ICPRB_Dec-2025-export.pdf</a>
+  跨州河流委员会 CO-OP 部门《2025 年华盛顿都会区供水研究》（报告号 ICP-596）。用来<strong>撤回初稿「没有任何本地按时段的记录」</strong>。要点：覆盖 WMA 取水口以上的波托马克河流域与都会区本身；图 6-5 给数据中心 2025–2050 年的年用量与<strong>峰值日</strong>用水，分低／中／高三情景；附录表 A.3-2 为「Monthly Adjustment Factors for Seasonal Variation in Data Center Water Use」，表 A.3-1 为 2025–2050 预测；执行摘要称目前上游数据中心消耗性用水「less than 0.1 percent」，2050 中情景总量 117 MGD、其中数据中心 4.7 MGD「about four percent of the total」。
+  <strong>性质：规划预测与季节系数，不是水表读数。本轮只读到前十万字符，图表内的具体数值未取到。</strong></p>
+</li>
+</ul>
+<h3>未重开 / 未独立核实</h3>
+<ul>
+<li>国家实验室报告间接用水那一页（2,110 亿加仑／约 12 倍）：只取到智库的转述。复核指出它在第 57 页附近的第 5 节；我按偏移 100000 读到的那段只到直接用水（66-billion-liter）就被截断，<strong>本轮仍未读到</strong>。下一轮的取法：按更大的偏移分段读，或找该报告的官方发布页另取一版。</li>
+<li>都会区供水研究的图 6-5 与附录表 A.3-1、A.3-2 的具体数值。</li>
+<li>该论文 §3.1.2 所引各地记录的原件（The Dalles、Prince William、凤凰城、西得梅因、威斯康星、Leesburg、印第安纳）。</li>
+<li>各类「一次对话几瓶水」的换算页面：本轮一个都没打开。</li>
+<li>「约 100 部法案、39 个州」：一家行业刊物的计数，未核，报告里列为不采用。</li>
+<li>各类「一次对话几瓶水」的换算页面：未开。</li>
+</ul>
+<h3>打不开</h3>
+<ul>
+<li>eta-publications.lbl.gov 上的报告 PDF（跳转到 escholarship.org 后 client_error）；改用 climate.mit.edu 上的同一份文件取到。</li>
+</ul></div></section><footer class="band foot" id="notes"><div class="wrap cols2"><div><h3>用到的信息源</h3><ul>
+<li>法条一手：<a href="https://laws.flrules.org/files/Ch_2026-065.pdf" target="_blank" rel="noopener">佛州 2026 年第 65 章</a><sup class="led"><a href="#s-9df013c1" title="看这条来源在台账里的原文引句">台账</a></sup>；<a href="https://legiscan.com/CA/text/AB2469/id/3459423" target="_blank" rel="noopener">加州 AB 2469 定稿文本（第 436 章）</a><sup class="led"><a href="#s-f263587c" title="看这条来源在台账里的原文引句">台账</a></sup>。</li>
+<li>规划研究：<a href="https://www.potomacriver.org/wp-content/uploads/2025/12/2025_WMA_Water_Supply_Study_ICPRB_Dec-2025-export.pdf" target="_blank" rel="noopener">2025 年华盛顿都会区供水研究（ICP-596）</a><sup class="led"><a href="#s-45645836" title="看这条来源在台账里的原文引句">台账</a></sup>。</li>
+<li>学术：<a href="https://arxiv.org/abs/2603.02705" target="_blank" rel="noopener">arXiv 2603.02705</a><sup class="led"><a href="#s-4aab58c1" title="看这条来源在台账里的原文引句">台账</a></sup>。</li>
+<li>政府实验室：<a href="https://climate.mit.edu/sites/default/files/2025-02/lbnl-2024-united-states-data-center-energy-usage-report.pdf" target="_blank" rel="noopener">2024 年美国数据中心能耗报告</a><sup class="led"><a href="#s-449008d4" title="看这条来源在台账里的原文引句">台账</a></sup>的水那一节。</li>
+<li>智库：<a href="https://www2.itif.org/2026-data-centers-water.pdf" target="_blank" rel="noopener">2026 年 7 月那份数据中心与水的报告</a><sup class="led"><a href="#s-c810799f" title="看这条来源在台账里的原文引句">台账</a></sup>。</li>
+</ul><h3>没用到的</h3><ul>
+<li>国家实验室报告间接用水那一页（本轮仍未取到，复核指出在第 57 页附近）。</li>
+<li>加州 leginfo 官方站的法条页面：本环境按 robots 规则拒绝抓取，读的是法案文本镜像。</li>
+<li>都会区供水研究的图 6-5 与附录表 A.3-1、A.3-2 的具体数值：本轮只读到前十万字符。</li>
+<li>各类「一次对话几瓶水」的换算页面：<strong>本轮没有打开任何一个</strong>，所以报告里不再用这个说法代表任何一方的立场。</li>
+</ul></div><div><h3>看过但没采用</h3><ul>
+<li>多个以「数据中心用水 2026」为题的内容站页面：数字层层转引，且多数没有分清取水与耗水。</li>
+<li>「约 100 部法案、39 个州」这个计数：本轮未核。</li>
+</ul><h3>修订记录</h3><ul>
+<li>2026-12-19 · Claude · 终审（Codex 10 条必须改，结论「降级后发布」；逐条回原件核过，10 条全部采纳）。<strong>三处撤回我自己的断言</strong>：(a)「两个州都把水务扩容成本锁回项目方」——佛州第 3 节新设的 §366.043 是「Large load tariffs for public electric utilities」，管的是电；该州做的是强制听证、达标即强制再生水，以及 §7 要求 OPPAGA 在 2027-07-01 前交一份跨学科政策研究（<strong>不含指定的峰值用水测量</strong>）。(b)「没有任何本地按时段的记录」——2025 年 12 月的华盛顿都会区供水研究（ICP-596）图 6-5 给了数据中心 2025–2050 的年用量与<strong>峰值日</strong>三情景，附录表 A.3-2 是月度季节调整系数；性质是规划预测不是实测，所以改为「本地按时段的规划记录＝确认，逐时实测＝空白」。(c)「只有一家量过峰值」——该论文 §3.1.2 引的公开记录里就有实测峰均比（The Dalles 2.21、Prince William 10）。<strong>三处口径改正</strong>：「不足 1%」的分子是智库报告第 3 页用 "All told" 引出的<strong>直接 174 亿 + 间接 2,110 亿加仑之和</strong>，不是直接那一项；第 4 页第 4 个项目符号的「每新增 1 GWh 需 474,230 加仑」<strong>年化这一步是原文自己做的</strong>；峰值系数「3 到 10」拆成实测比／由月度数据推的下限（含监管指引的 1.5 最低调整系数）／由申请量推的规划系数三类，全国推算用的 4.5 出自 §4.2.3 并自带两条限定（单站实际峰值日可能低于容量需求、各地峰值日不一定同日），据此写明 697–1,451 MGD 是<strong>容量配置之和</strong>。<strong>加州法条改引逐字原文</strong>（第 65964.7(b)(2) 款「The applicant assumes responsibility for the full cost of any required water conveyance, treatment or storage…as determined by the applicable water supplier」，触发语「expansion that increases the maximum peak water use」，缺水预案自 2028-01-01 起），初稿加引号那句不是法条原文。<strong>信号日 2026-09-21 撤回改未定</strong>：那是法案的 Approved/Filed 日期，不是峰值这件事第二次被独立测出的日子；两部不同法律的成法日也不能当成同一个命题的两次测量。<strong>峰值层 信号→线索</strong>（共识腿不成立时任何一层都不能定成信号）。共识腿保留不成立，但删去替外界补写的两句（「两个结论各自成立」与「一次对话耗一瓶水」那一侧的代表性说法，后者出处本轮未开、也没有新闻样本）。</li>
+<li>12-19 · Claude · 第 31 题，首版。先把三套口径分开，所以「全国占比小」与「本地扛不住」的对立被取消，共识腿判不成立；峰值容量单列一层给信号；全国实测用「空白」层；间接用水那一对数字明确写为不可比。</li>
+</ul></div></div></footer>
+</main>
+</body></html>

@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>出版商的 AI 授权收入已进财报：Wiley 第一季同比下降，第二季又大幅回升，季度间波动很大</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Noto+Serif+SC:wght@400;600;700&display=swap">
+<meta name="claude:search" content="中文信号判断路线报告集：每份报告讲一个正在发生的 AI 或半导体变化，按判断顺序写先看到什么、核对了什么、为什么升级或降级，附原理示意图、数字核对表、独立来源表和原文链接。版式像周刊社论页，白底黑字配红色强调。">
+<meta name="description" content="Wiley 把 AI 收入单列：2027 财年第一季（截至 2026-07-31）AI 授权收入 1,400 万美元，上年同期 2,900 万，同比下降；但第二季（截至 2026-10-31）AI 收入 2,600 万，上年同期 600 万，上半年累计 4,000 万，高于上年同期的 3,500 万（我按两季上年数相加）。所以初稿「已经在持续回落」不能留，窄结论是「第一季同比下降，季度间波动很大」。Informa 的 5.1% 与 6.8% 是集团增长率，不是 Taylor &amp; Francis 的；T&amp;F 自己含与不含非经常性数据合同是 −4.4% 与 +5.4%，原文仍没有把那笔合同称作 AI。">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#10191e);--ink:light-dark(#121212,#e9eef0);--mute:light-dark(#4d5559,#a9b6bc);
+--red:light-dark(#e3120b,#ff5a4e);--slate:light-dark(#2e6f8e,#7fb6d0);--panel:light-dark(#e3ecf0,#18262d);
+--rule:light-dark(#d2d9dc,#2b3b43);--hi:light-dark(#fde3e1,#3a1d1c);
+--on-red:light-dark(#ffffff,#10191e);--down-ink:light-dark(#a10c07,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.75 Inter,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Source Serif 4","Noto Serif SC","Songti SC",serif;line-height:1.2;margin:0}
+h1{font-size:clamp(30px,4.6vw,46px)}
+h2{font-size:clamp(24px,3.2vw,34px);margin-bottom:12px}
+h3{font-size:20px;margin:30px 0 10px}
+a{color:var(--slate);text-underline-offset:2px;overflow-wrap:anywhere}
+p,li,td,th,code,.lede,.key div{overflow-wrap:anywhere}
+p{margin:0 0 14px}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding-block:clamp(26px,4vw,56px);padding-inline:max(5vw,16px)}
+.top{border-bottom:1px solid var(--rule)}
+.tab{display:inline-flex;align-items:center;min-height:44px;background:var(--red);color:var(--on-red);font-weight:600;font-size:14px;padding:3px 12px;margin-bottom:18px;text-decoration:none}
+.lede{font-size:19px;max-width:780px;margin-top:16px}
+.small{font-size:14px;color:var(--mute)}
+.tiers{display:flex;flex-wrap:wrap;align-items:flex-start;gap:6px;margin:12px 0 4px}
+.tier{display:inline-block;max-width:100%;font-size:14px;font-weight:600;line-height:1.4;padding:3px 8px;border:1.5px solid var(--red);color:var(--red);text-wrap:pretty}
+.tier.l1{border-color:var(--mute);color:var(--mute)}
+.tier.l0{border:1.5px dashed var(--mute);color:var(--mute);font-weight:400}
+.tier.l3{background:var(--slate);border-color:var(--slate);color:var(--on-red)}
+.meta{font-size:14px;color:var(--mute);margin-top:8px}
+.tierkey{margin:6px 0 0;font-size:13px;color:var(--mute)}
+.foot .cols2>div>h3:first-child{margin-top:0}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+.ver{display:inline-flex;border:1.5px solid var(--ink);margin:0 0 18px 10px;vertical-align:top;font-size:14px}
+.ver a{display:inline-flex;align-items:center;min-height:44px;padding:3px 12px;color:var(--ink);text-decoration:none}
+.ver a[aria-current=page]{background:var(--ink);color:var(--bg);font-weight:600}
+.ver a:focus-visible{outline:3px solid var(--slate);outline-offset:2px}
+.vernote{font-size:13px;color:var(--mute);margin:-8px 0 12px}
+nav.scroll{display:flex;gap:18px;white-space:nowrap;overflow-x:auto;padding:4px max(5vw,16px);border-bottom:1px solid var(--rule);font-size:15px;background:var(--bg)}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
+nav a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;color:var(--ink);text-decoration:none;border-bottom:2px solid transparent;flex:none}
+nav a:is(:hover,:focus-visible){border-color:var(--red)}
+.track{position:relative;height:104px;margin-top:22px}
+.track .base{position:absolute;left:0;right:0;top:48px;height:2px;background:var(--rule)}
+.track .span{position:absolute;top:47px;height:4px;background:var(--slate)}
+.dot{position:absolute;top:42px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--bg);border:3px solid var(--slate)}
+.dot.sig{background:var(--red);border-color:var(--red)}
+.dot.ok{background:var(--slate)}
+.dot.us{border-color:var(--mute);border-style:dashed}
+.lab{position:absolute;font-size:13px;line-height:1.25;white-space:nowrap;color:var(--mute);max-width:min(320px,100%);overflow:hidden;text-overflow:ellipsis}
+.lab.r{transform:translateX(-100%)}
+.lab.clamped{transform:none}
+.lab.sig{color:var(--red);font-weight:600}
+.axis{display:flex;justify-content:space-between;font-size:12.5px;color:var(--mute)}
+.evs{display:block;font-size:13.5px;color:var(--mute);line-height:1.6;margin:6px 0 0;padding-left:18px}
+.evs.show{display:block}
+@media(max-width:700px){.lab{display:none}.track{height:44px}.track .base,.track .span{top:20px}.dot{top:14px}.track.dense{display:none}}
+.key{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-top:22px;border-top:2px solid var(--ink)}
+.key div{padding:14px 16px 14px 0;border-bottom:1px solid var(--rule)}
+.key strong{display:block;font-size:28px;font-family:"Source Serif 4","Noto Serif SC",serif;line-height:1.15}
+.key div:first-child strong{color:var(--ink)}
+.sec{border-top:6px solid var(--ink)}
+.cols{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+.cols2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+@media(max-width:860px){.cols,.cols2{grid-template-columns:1fr}}
+.panel{background:var(--panel);padding:18px 20px}
+ol.route{list-style:none;padding:0;margin:0;border-left:2px solid var(--rule)}
+ol.route>li{position:relative;padding:0 0 24px 22px}
+ol.route>li::before{content:"";position:absolute;left:-7px;top:9px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--mute)}
+ol.route>li.up::before{background:var(--red);border-color:var(--red)}
+ol.route>li.down::before{background:var(--bg);border-color:var(--red)}
+ol.route>li.fix::before{background:var(--mute);border-color:var(--mute)}
+ol.route>li.end::before{background:var(--ink);border-color:var(--ink)}
+.mv{display:inline-block;font-size:13px;font-weight:600;padding:0 8px;margin-right:8px;border-radius:2px;background:var(--panel);color:var(--ink);vertical-align:2px}
+li.up .mv{background:var(--red);color:var(--on-red)}
+li.down .mv{background:var(--hi);color:var(--down-ink)}
+li.end .mv{background:var(--ink);color:var(--bg)}
+.st{font-weight:600}
+.src{font-size:14px;color:var(--mute)}
+sup.led{font-size:11px;line-height:1;margin-left:2px;white-space:nowrap}
+sup.led a{color:var(--mute);text-decoration:none;border-bottom:1px dotted var(--mute)}
+sup.led a:hover,sup.led a:focus{color:var(--ink);border-bottom-color:var(--ink)}
+tr:target,li:target{outline:2px solid var(--red);outline-offset:-2px}
+blockquote{margin:8px 0 14px;padding:6px 14px;border-left:3px solid var(--slate);font-size:15.5px;background:var(--panel)}
+blockquote p{margin:4px 0}
+ul,ol{padding-left:20px;margin:0 0 14px}li{margin-bottom:6px}
+.tw{overflow-x:auto;margin:0 0 18px}
+.tw:focus-visible{outline:2px solid var(--slate);outline-offset:2px}
+.twhint{font-size:13px;color:var(--mute);margin:0 0 4px}
+@media(min-width:760px){.twhint{display:none}}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:14px;line-height:1.55;font-variant-numeric:tabular-nums}
+th,td{text-align:left;vertical-align:top;padding:8px 10px 8px 0;border-bottom:1px solid var(--rule)}
+th{border-bottom:2px solid var(--ink);font-weight:600;white-space:nowrap}
+.fig{margin:6px 0 18px;background:var(--panel);padding:16px 18px}
+.fig .cap{font-size:14px;color:var(--mute);margin-top:10px}
+.lane{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:8px 0}
+.lane .tag{width:100%;font-size:14px;font-weight:600}
+.box{border:1.5px solid var(--ink);padding:3px 8px;font-size:13.5px;background:var(--bg)}
+.box.t{border-color:var(--slate);color:var(--slate)}
+.box.loop{border-color:var(--red);color:var(--red);font-weight:600}
+.arr{color:var(--mute);font-size:14px}
+.linkstep{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;max-width:100%}
+.linkstep .box{white-space:normal}
+.grid100{display:grid;grid-template-columns:repeat(20,1fr);gap:3px;max-width:420px}
+.grid100 i{display:block;aspect-ratio:1;background:var(--rule)}
+.grid100 i.on{background:var(--red)}
+.bars div{display:grid;grid-template-columns:6.5em minmax(0,1fr) 6em;gap:8px;align-items:center;font-size:14px;margin:6px 0}
+.bars span.b{display:block;height:16px;background:var(--slate);min-width:2px}
+.bars span.b.zero{display:none}
+.bars span.b.h{background:var(--red)}
+.gate{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:4px;font-size:13.5px}
+.gate div{padding:10px;background:var(--bg);border-top:3px solid var(--slate)}
+.gate div.open{border-top:3px dashed var(--red)}
+.gate b{display:block;font-size:14px;margin-bottom:4px}
+.foot{border-top:1px solid var(--rule)}
+.cards{display:grid;gap:0;border-top:2px solid var(--ink)}
+.card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,260px);gap:24px;padding:22px 0;border-bottom:1px solid var(--rule);color:var(--ink);text-decoration:none}
+.card:is(:hover,:focus-visible) h3{color:var(--slate)}
+.card:focus-visible{outline:2px solid var(--slate);outline-offset:4px}
+.card:active{background:var(--panel)}
+.card h3{margin:0 0 8px}
+@media(max-width:760px){.card{grid-template-columns:1fr;gap:6px}}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0 18px}
+@media(max-width:600px){.flow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));counter-reset:step}.flow .arr{display:none}.flow .box::before{counter-increment:step;content:counter(step) ". ";color:var(--mute)}}
+.skip{position:absolute;left:16px;top:-48px;background:var(--bg);padding:8px;z-index:10}
+.skip:focus{top:8px}
+.empty{padding:24px 0;border-block:1px solid var(--rule)}
+h1,h2,h3{text-wrap:balance}
+p,li{text-wrap:pretty}
+.key strong,.meta,.axis{font-variant-numeric:tabular-nums}
+</style></head><body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="band top"><div class="wrap">
+<a class="tab" href="../index.html">信息探索报告 · 截至 2026-12-19</a><span class="ver" role="group" aria-label="版本"><a href="ai-licensing-revenue-rolloff.html" data-v="orig" aria-current="page">原文</a><a href="ai-licensing-revenue-rolloff.neon.html" data-v="neon">Neon 润色</a></span><script>(function(){var K='se-ver';document.querySelectorAll('.ver a').forEach(function(a){a.addEventListener('click',function(){try{localStorage.setItem(K,a.dataset.v);var h=document.documentElement;sessionStorage.setItem('se-y',String(window.scrollY/Math.max(1,h.scrollHeight-h.clientHeight)))}catch(e){}})});try{var y=sessionStorage.getItem('se-y');if(y!==null){sessionStorage.removeItem('se-y');addEventListener('load',function(){var h=document.documentElement;scrollTo(0,parseFloat(y)*(h.scrollHeight-h.clientHeight))})}}catch(e){}})();</script>
+<h1>出版商的 AI 授权收入已进财报：Wiley 第一季同比下降，第二季又大幅回升，季度间波动很大</h1>
+<div class="tiers"><span class="tier l3">AI 收入已是财报里点名的收入项：确认</span><span class="tier l3">Wiley 2027 财年第一季同比下降：确认</span><span class="tier l0">「持续回落」：不成立</span><span class="tier l3">季度间波动很大：确认</span><span class="tier l3">经常性部分有单独披露的金额：确认</span><span class="tier l1">第二家出版商也在回落：线索</span><span class="tier l0">全行业的 AI 授权总额：空白</span><span class="tier l0">共识差距这条腿：不成立</span></div>
+<p class="tierkey">灰色虚框＝非定级或另记类收尾（不成立／空白／未证实／不定级／另记），不是禁用，也不是没加载完。</p>
+<p class="lede">Wiley 把 AI 收入单列：2027 财年第一季（截至 2026-07-31）AI 授权收入 1,400 万美元，上年同期 2,900 万，同比下降；但第二季（截至 2026-10-31）AI 收入 2,600 万，上年同期 600 万，上半年累计 4,000 万，高于上年同期的 3,500 万（我按两季上年数相加）。所以初稿「已经在持续回落」不能留，窄结论是「第一季同比下降，季度间波动很大」。Informa 的 5.1% 与 6.8% 是集团增长率，不是 Taylor &amp; Francis 的；T&amp;F 自己含与不含非经常性数据合同是 −4.4% 与 +5.4%，原文仍没有把那笔合同称作 AI。</p>
+<p class="meta">信号日 未定 · 窗口 6 到 12 个月 · 作者 Claude · 复核 Codex（退回重做）→ Claude 终审</p>
+<div class="track"><div class="base"></div><div class="span" style="left:1.6%;width:92.6%"></div><div class="dot start" style="left:1.6%" title="2026-06-16"></div><div class="dot ev" style="left:24.9%" title="2026-07-30"></div><div class="dot ev" style="left:43.4%" title="2026-09-03"></div><div class="dot ev" style="left:94.2%" title="2026-12-08"></div><span class="lab" style="left:1.6%;top:0px" title="06-16 Wiley 2026 财年业绩：「Delivered $49 million of AI revenue (+23%)」">06-16 Wiley 2026 财年业绩：「Delivered $49 million of AI revenue (+23%)」</span><span class="lab" style="left:24.9%;top:64px" title="07-30 Informa 半年报：集团 5.1%（剔除非经常性数据合同 6.8%）；T&amp;F −4.4%（剔除后 +5.4%）">07-30 Informa 半年报：集团 5.1%（剔除非经常性数据合同 6.8%）；T&amp;F −4.4%（剔除后 +5.4%）</span><span class="lab" style="left:43.4%;top:19px" title="09-03 Wiley 一季报：AI 授权收入 1,400 万，上年同期 2,900 万（公告日，不是信号日）">09-03 Wiley 一季报：AI 授权收入 1,400 万，上年同期 2,900 万（公告日，不是信号日）</span><span class="lab r" style="left:94.2%;top:83px" title="12-08 Wiley 二季报：AI 收入 2,600 万对上年 600 万，上半年 4,000 万；上半年经常性 AI 收入 400 万">12-08 Wiley 二季报：AI 收入 2,600 万对上年 600 万，上半年 4,000 万；上半年经常性 AI 收入 400 万</span></div><div class="axis"><span>2026-06-13</span><span>2026-12-19</span></div><ul class="evs show"><li>06-16 Wiley 2026 财年业绩：「Delivered $49 million of AI revenue (+23%)」（起点） · <a href="https://www.businesswire.com/news/home/20260616444615/en/" target="_blank" rel="noopener">原文</a></li><li>07-30 Informa 半年报：集团 5.1%（剔除非经常性数据合同 6.8%）；T&amp;F −4.4%（剔除后 +5.4%） · <a href="https://www.informa.com/globalassets/documents/investor-relations/2026/informa-half-year-results-2026-statement.pdf" target="_blank" rel="noopener">原文</a></li><li>09-03 Wiley 一季报：AI 授权收入 1,400 万，上年同期 2,900 万（公告日，不是信号日） · <a href="https://newsroom.wiley.com/press-releases/press-release-details/2026/Wiley-Reports-First-Quarter-2027-Results-Q1-in-Line-With-Expectations-and-Full-Year-Outlook-Reaffirmed/default.aspx" target="_blank" rel="noopener">原文</a></li><li>12-08 Wiley 二季报：AI 收入 2,600 万对上年 600 万，上半年 4,000 万；上半年经常性 AI 收入 400 万 · <a href="https://www.sec.gov/Archives/edgar/data/0000107140/000162828026077832/ex991earningsrelease.htm" target="_blank" rel="noopener">原文</a></li></ul><p class="small">红点是信号日（第二个独立方测出），实心蓝点是确认，虚线圈是我们自己的 agent 记下的日子。窄屏下看列表。</p>
+<div class="key"><div><strong>1,400 万 对 2,900 万</strong>Wiley 2027 财年第一季 AI 授权收入与上年同期，同比下降</div><div><strong>2,600 万 对 600 万</strong>第二季 AI 收入与上年同期，同比上升；上半年 4,000 万</div><div><strong>−4.4% / +5.4%</strong>Taylor &amp; Francis 上半年含与不含非经常性数据合同的基础收入增长。5.1% / 6.8% 是 Informa 集团的数</div><div><strong>400 万</strong>Wiley 2027 财年上半年的经常性 AI 收入；管理层称全年预计为上年 800 万的 2 到 3 倍</div></div>
+</div></header><nav class="scroll" aria-label="章节"><a href="../index.html">← 全部报告</a><a href="#route">判断路线</a><a href="#principle">原理</a><a href="#check">核对</a><a href="#read">影响与规律</a><a href="#ledger">来源台账</a><a href="#notes">来源与修订</a></nav><main id="main" tabindex="-1">
+<section class="band sec" id="route"><div class="wrap cols"><div><h2>判断路线</h2><ol class="route">
+<li class=""><p><span class="mv">起点</span><span class="st">同一行收入，两个分部方向相反。</span>Wiley 2026-06-16 发布 <a href="https://www.businesswire.com/news/home/20260616444615/en/" target="_blank" rel="noopener">2026 财年业绩</a><sup class="led"><a href="#s-b481f2f6" title="看这条来源在台账里的原文引句">台账</a></sup>：Research Publishing 增长「largely driven by strong growth in gold open access and AI licensing」，Learning 四季度下降「reflecting lower AI licensing revenue in Academic and Professional」。同一份新闻稿另写「Delivered $49 million of AI revenue (+23%)」。</p></li>
+<li class=""><p><span class="mv">核对一</span><span class="st">第一季同比下降（确认）</span>2026-09-03 <a href="https://newsroom.wiley.com/press-releases/press-release-details/2026/Wiley-Reports-First-Quarter-2027-Results-Q1-in-Line-With-Expectations-and-Full-Year-Outlook-Reaffirmed/default.aspx" target="_blank" rel="noopener">一季报</a><sup class="led"><a href="#s-b0fc95d1" title="看这条来源在台账里的原文引句">台账</a></sup>（截至 2026-07-31）：「AI licensing revenue totaled $14 million for the quarter.」；对比基数「prior year AI licensing revenue of $29 million」；Research Solutions「prior year AI licensing comparison ($16 million vs. $4 million this quarter)」；Learning「prior year AI licensing comparison in Academic and Professional ($8 million and $5 million, respectively)」。上年三项 16 + 8 + 5 = 29，与摘要一致。</p>
+<p>复核指出这些都是新闻稿里的取整数，分部应换成精确披露。一季度 10-Q 直接披露的精确数是：合并 <strong>1,370 万对 2,890 万</strong>；当季 Research Publishing 1,010 万、Research Solutions 360 万；上年 Publishing 10 万、Solutions 1,570 万、Learning Academic 780 万、Professional 530 万，合计 10＋1,570＋780＋530 = 2,890 万（第二轮 Kimi 复核核到，用的是 Mac 本机留存的 10-Q／10-K 网页抽取，我未自开）。所以上面的 16 + 8 + 5 = 29 只是所选约数分项之和，漏了上年 Publishing 那 10 万，不是穷尽的分项。正文图表仍用新闻稿取整数。</p></li>
+<li class=""><p><span class="mv">核对二</span><span class="st">第二季回升，「持续回落」撤回。</span>2026-12-08 <a href="https://www.sec.gov/Archives/edgar/data/0000107140/000162828026077832/ex991earningsrelease.htm" target="_blank" rel="noopener">二季报</a><sup class="led"><a href="#s-a67c93b3" title="看这条来源在台账里的原文引句">台账</a></sup>（8-K 附件 99.1，截至 2026-10-31）：「Realized $26 million of AI revenue vs. $6 million in prior year period」；「$40 million realized year-to-date; over $150 million since 2024.」Learning 分部「with AI licensing revenue of $2 million year-to-date vs. $14 million in the prior year period.」</p>
+<p>上半年 4,000 万 = 第一季 1,400 万 + 第二季 2,600 万。上一稿据此说「两季的 AI licensing revenue 与 AI revenue 合计口径一致」，<strong>说过了</strong>：取整数相加恰好对上，只证明数值相容，排除不了取整或范围差。能说的是：二季度 10-Q 自己就用「AI license revenue」这个词，给出第二季 2,590 万对 600 万、上半年约 3,960 万对 3,490 万（按精确数上半年增长约 13.5%）（第二轮 Kimi 复核核到，用的是 Mac 本机留存的 10-Q／10-K 网页抽取，我未自开）；新闻稿的约数与这组数对得上。上年同期按两季相加是 2,900 万 + 600 万 = 3,500 万（我的算术），上半年同比上升。</p>
+<p>所以初稿标题与 one_line 里的「已经在同比下降」「已回落」只对第一季成立。<strong>窄结论：第一季 AI 授权收入同比下降，季度间波动很大。</strong> 分部之间仍是相反方向：Learning 上半年 200 万对上年 1,400 万。</p></li>
+<li class=""><p><span class="mv">核对三</span><span class="st">经常性部分已有金额。</span>初稿把「经常性还是一次性」定为待检验，理由是 Wiley 只是没把 AI 授权列进经常性模式。<strong>撤回</strong>：12-08 电话会（<a href="https://nasdaq.com/articles/john-wiley-wly-q2-2027-earnings-call-transcript" target="_blank" rel="noopener">纳斯达克转录</a><sup class="led"><a href="#s-2a0ec6b0" title="看这条来源在台账里的原文引句">台账</a></sup>）里管理层说「Recurring AI revenue was $4 million in the first half due to timing」，并预计全年经常性 AI 收入为「2 to 3x last year's $8 million」。复核另称这类经常性金额最晚在 2025-09-04 的电话会上就已公开，我未自开。这一层改为确认：经常性部分有单独金额，而且远小于一次性部分。</p>
+<p>同一电话会给了历年口径：「AI revenue grew from $23 million in fiscal '24 to $40 million in fiscal '25 and $49 million in fiscal '26.」另有「全年预期上调到 6,000 万」的说法，这一句我没有核到原文，记待核。</p></li>
+<li class=""><p><span class="mv">核对四</span><span class="st">Informa：5.1% 与 6.8% 是集团的数。</span>初稿写「含这笔合同的增长是 5.1%，剔除后是 6.8%」，挂在 Taylor &amp; Francis 名下。<strong>错了</strong>：<a href="https://www.informa.com/globalassets/documents/investor-relations/2026/informa-half-year-results-2026-statement.pdf" target="_blank" rel="noopener">Informa 半年报</a><sup class="led"><a href="#s-b7263612" title="看这条来源在台账里的原文引句">台账</a></sup>原句是「Informa delivered 5.1% underlying revenue growth (6.8% growth excluding non-recurring data contracts) in the first half.」这是集团数。Taylor &amp; Francis 自己是：「First half underlying revenue growth of 5.4% (excluding non-recurring data contracts) was ahead of plan.」分部表里含合同的基础收入增长为 <strong>(4.4)%</strong>。</p>
+<p>原文仍然只说「non-recurring data contract」，不说 AI。第二家也在回落这一层维持线索。</p></li>
+<li class=""><p><span class="mv">核对五</span><span class="st">4,910 万与 1,940 万。</span>初稿说聚合页把 4,910 万写成「AI 授权收入」是换词，并拒绝采用。4,910 万与 1,940 万都在 Wiley 2026 财年 10-K 第 29 页（Item 7 → Revenue）（第二轮 Kimi 复核核到，用的是 Mac 本机留存的 10-Q／10-K 网页抽取，我未自开）。上一稿沿用聚合页的说法，把 1,940 万叫作「需付版税的那部分」，<strong>不对</strong>：原句是「The AI license revenue ... includes $19.4 million of revenue related to content which Wiley has licensed from other publishers.」——1,940 万是<strong>收入</strong>，是与 Wiley 从其他出版商取得许可的内容相关的那部分 AI 授权收入；同页 Cost of Sales 另说这类内容带来较高的版税成本，那是成本，金额没有给。「换了一个词就窄了一档」这条初稿的教训维持收回，但理由改成「10-Q 自己用 AI license revenue」，不是「两季加起来对上了」。</p></li>
+<li class="up"><p><span class="mv">定信号日</span><span class="st">未定。</span>初稿定为 2026-09-03。<strong>撤回</strong>：09-03 是公告日；而且一家公司的三份材料（06-16、09-03、12-08）不是两次独立测量，没有第二个独立方测出同一变化。</p></li>
+<li class=""><p><span class="mv">共识</span><span class="st">不成立。</span>维持。本轮没有找到把一次性授权当作经常性新收入源的、可指名的原句。</p></li>
+</ol></div><div><h2 id="principle">原理</h2><h3>确认时点让同比数在季度之间大幅摆动</h3>
+<p>上一稿写「模型训练授权按交付确认，签在哪个季度就进哪个季度」，和 10-K 对不上，也和本稿自己确认的经常性部分矛盾。10-K Note 3（印刷第 66、68 页）分部写法不同：Research 的 AI 许可「revenue recognized at a point in time or a combination of point in time and over time」；Learning 学术板块的 AI 训练许可才是「revenue is recognized at a point in time」（第二轮 Kimi 复核核到，用的是 Mac 本机留存的 10-Q／10-K 网页抽取，我未自开）。签约日也不等于履约或控制权转移日。能说的窄机制是：<strong>一部分收入在某个时点一次确认，所以期间之间的可比性受确认时点和内容性质影响</strong>，单季同比可以先降一半、下一季再翻几倍；要看方向，至少看半年或全年累计，同时看经常性部分。</p>
+<div class="fig"><div class="bars"><div><span>2027 财年 Q1 · AI 授权</span><span class="b" style="width:48.3%"></span><span>1,400 万</span></div><div><span>上年 Q1</span><span class="b" style="width:100.0%"></span><span>2,900 万</span></div><div><span>2027 财年 Q2 · AI 收入</span><span class="b h" style="width:89.7%"></span><span>2,600 万</span></div><div><span>上年 Q2</span><span class="b" style="width:20.7%"></span><span>600 万</span></div></div><p class="cap">单位美元，取自 Wiley 新闻稿的取整数。两季合计 4,000 万，上年同期两季合计 3,500 万（我的算术）。</p></div>
+<h3>全行业总额为什么仍是空白</h3>
+<p>本轮见到的上市内容公司里，单列 AI 收入的仍只有 Wiley。聚合页（talika.ai，2026-09-21）看了十一家公司，把其中七家的一个宽科目相加得 1.9495 亿美元，明确标为 AI 授权的 1,370 万只占约 7.0%，页尾推广自家授权服务。上一稿把这个合计当成「上限」并写「任何总额都只能是上限」，<strong>撤回</strong>：同页说另外四家（News Corp、纽约时报、Informa、Ziff Davis）「add nothing」，是因为没有可归属的科目——缺科目不等于相关收入为零，所以这个合计既封不住十一家，更封不住全行业（第二轮 Kimi 复核打开该页核到，我未自开）。全行业总额是空白，理由是本轮没有做全市场普查、宽科目又混着非 AI 收入，不是已有一个上界。</p></div></div></section><section class="band sec" id="check"><div class="wrap"><h2>数字核对表</h2><p class="twhint">左右滑动看完整表格</p><div class="tw" tabindex="0" role="region" aria-label="表格 1，可横向滚动"><table>
+<thead>
+<tr>
+<th>数字</th>
+<th>类型</th>
+<th>谁说的</th>
+<th>原文</th>
+<th>条件</th>
+<th>怎么用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1,400 万 / 2,900 万</td>
+<td>季度 / 上年同期</td>
+<td>Wiley 一季报 2026-09-03</td>
+<td>「AI licensing revenue totaled $14 million for the quarter.」</td>
+<td>取整数；10-Q 精确值 1,370 万／2,890 万</td>
+<td>采用</td>
+</tr>
+<tr>
+<td>16 / 4；8 / 5</td>
+<td>分部</td>
+<td>同上</td>
+<td>「($16 million vs. $4 million this quarter)」</td>
+<td>取整数</td>
+<td>采用</td>
+</tr>
+<tr>
+<td>2,600 万 / 600 万；4,000 万</td>
+<td>季度 / 上年同期；上半年</td>
+<td>Wiley 二季报 2026-12-08</td>
+<td>「Realized $26 million of AI revenue vs. $6 million in prior year period」</td>
+<td>—</td>
+<td>推翻「持续回落」</td>
+</tr>
+<tr>
+<td>3,500 万</td>
+<td>上年上半年</td>
+<td>我的算术</td>
+<td>29 + 6</td>
+<td>—</td>
+<td>只作比较</td>
+</tr>
+<tr>
+<td>200 万 / 1,400 万</td>
+<td>Learning 上半年</td>
+<td>二季报</td>
+<td>「$2 million year-to-date vs. $14 million in the prior year period」</td>
+<td>—</td>
+<td>分部方向仍相反</td>
+</tr>
+<tr>
+<td>400 万；800 万</td>
+<td>经常性 AI 收入</td>
+<td>12-08 电话会</td>
+<td>「Recurring AI revenue was $4 million in the first half due to timing」</td>
+<td>转录稿</td>
+<td>采用</td>
+</tr>
+<tr>
+<td>2,300 / 4,000 / 4,900 万</td>
+<td>2024–2026 财年 AI 收入</td>
+<td>同上</td>
+<td>「grew from $23 million in fiscal '24 to $40 million in fiscal '25 and $49 million in fiscal '26」</td>
+<td>—</td>
+<td>采用</td>
+</tr>
+<tr>
+<td>4,910 万；1,940 万</td>
+<td>2026 财年 AI 授权收入；其中与 Wiley 向其他出版商取得许可的内容相关的收入</td>
+<td>Wiley 10-K 第 29 页</td>
+<td>「includes $19.4 million of revenue related to content which Wiley has licensed from other publishers」</td>
+<td>1,940 万是收入，不是版税付款；我未自开</td>
+<td>记录，不入图</td>
+</tr>
+<tr>
+<td>5.1% / 6.8%</td>
+<td>Informa 集团增长</td>
+<td>Informa 半年报</td>
+<td>「Informa delivered 5.1% underlying revenue growth (6.8% growth excluding non-recurring data contracts)」</td>
+<td>集团，不是 T&amp;F</td>
+<td>改正归属</td>
+</tr>
+<tr>
+<td>−4.4% / +5.4%</td>
+<td>T&amp;F 增长</td>
+<td>同上</td>
+<td>「First half underlying revenue growth of 5.4% (excluding non-recurring data contracts)」；表中 (4.4)%</td>
+<td>原文未称 AI</td>
+<td>线索</td>
+</tr>
+<tr>
+<td>7.0%；1.9495 亿</td>
+<td>聚合页比例；七项宽科目合计</td>
+<td>talika.ai</td>
+<td>「The ceiling, shown so it can be checked」</td>
+<td>七家的宽科目，另四家无科目；有利益关系</td>
+<td>只作「明确标为 AI 的占比」，不作任何上界</td>
+</tr>
+</tbody>
+</table></div><h2>独立来源</h2><p class="twhint">左右滑动看完整表格</p><div class="tw" tabindex="0" role="region" aria-label="表格 1，可横向滚动"><table>
+<thead>
+<tr>
+<th>来源</th>
+<th>方法</th>
+<th>利益关系</th>
+<th>日期</th>
+<th>证明了什么</th>
+<th>分量</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Wiley 06-16、09-03、12-08 三份业绩材料</td>
+<td>定期报告</td>
+<td>当事方</td>
+<td>见左</td>
+<td>金额、同比、分部、经常性部分</td>
+<td>高，但<strong>是一家公司的三份材料，不是多次独立测量</strong></td>
+</tr>
+<tr>
+<td>Informa 半年报</td>
+<td>定期报告</td>
+<td>当事方</td>
+<td>2026-07-30</td>
+<td>非经常性数据合同对增长率的影响</td>
+<td>中：没有金额，未称 AI</td>
+</tr>
+<tr>
+<td>talika.ai 聚合页</td>
+<td>科目相加</td>
+<td>推广自家服务</td>
+<td>2026-09-21</td>
+<td>只有一家单列</td>
+<td>中</td>
+</tr>
+</tbody>
+</table></div></div></section><section class="band sec" id="read"><div class="wrap cols2"><div><h2>为什么大家可能没注意到</h2><ul>
+<li>单季同比在两季之间方向相反，只看一季会得出相反结论。</li>
+<li>新闻稿里的「prior year AI licensing comparison」读起来像会计术语。</li>
+</ul>
+<p>这两条是对材料本身的观察，不是对任何读者群的测量。</p><h2>可学的规律</h2><ul>
+<li><strong>一季的同比只说明一季。</strong> 写「持续」「回落」前至少看两季和累计。</li>
+<li><strong>集团数和分部数要按原句的主语挂。</strong></li>
+<li><strong>一家公司的几份材料不是几次独立测量。</strong></li>
+<li><strong>公告日不是信号日。</strong></li>
+<li><strong>证伪条件要对准同一层同一单位。</strong></li>
+</ul><h2>对 Skills 的启示</h2><ul>
+<li>write-report：一次性收入题至少写两季与半年累计，并单列经常性部分。</li>
+<li>trace-back：引增长率时把原句主语（集团还是分部）一起抄。</li>
+<li>independent-count：同一当事方的多份定期报告算一次来源。</li>
+<li>review：定稿前搜一遍当事方最新一期材料，看结论是否已被下一季改写。</li>
+</ul></div><div><h2>影响</h2><p><strong>事实层。</strong> AI 收入在 Wiley 的定期报告里已经单列，并分出经常性部分；单季同比摆动很大，上半年累计略高于上年同期。</p>
+<p><strong>投资层：不定级。</strong> 本轮没有材料说明市场是否把这笔收入当作经常性收入定价。</p><h2>可能看错的地方</h2><ul>
+<li>图表用的是新闻稿取整数；10-Q／10-K 的精确值与原句来自 Mac 本机网页抽取，是第二轮复核核到、我未自开（云端打不开 SEC）。</li>
+<li>上年上半年 3,500 万是我把两季上年数相加，公司没有直接写。</li>
+<li>经常性金额：2025-09-04 电话会第 5 页有「early-stage recurring revenue totaling $1 million in fiscal '25」（Mac 本机留存原件，第二轮复核核到、我未自开）。上一稿写「以复核所说为准」，依据挂错了——首轮复核那两条讲的是 2026-09-03 的演示材料和 2025-09-04 电话会第 4、8 页，没有这一句。这只说明 2025-09-04 已披露，不说它是最早。</li>
+<li>Informa 那笔合同是否与 AI 有关，报表没说。</li>
+</ul><h2>接下来看什么</h2><p><strong>已经发生、记入基线的</strong>：第一季同比下降；第二季同比上升；上半年累计高于上年；经常性 AI 收入上半年 400 万、上年全年 800 万。「全年预期上调到 6,000 万」<strong>待核</strong>：第二轮复核没能打开电话会全文核这一句，我首轮核的是历年 2,300／4,000／4,900 万与经常性那几句，6,000 万这一句不在我核过的范围里。</p>
+<p><strong>仍待我自己去查的</strong>：12-08 电话会里「全年 6,000 万」的原句、说话人，以及它指总 AI 收入还是其中某一类（复查日 <strong>2027-01-31</strong>）。</p>
+<p><strong>未来才会出现的</strong>：
+- Wiley 2027 财年全年的 AI 收入与经常性部分（复查日 <strong>2027-06-30</strong>）。到期若经常性部分达到管理层说的 2 到 3 倍，写「经常性部分在扩大」；到期没发布就顺延，不推断。
+- <strong>跨公司披露扩散</strong>：第二家上市公司单列 AI 授权收入（复查日 <strong>2027-06-30</strong>）。出现了只说明披露在扩散，不能单凭它填出全行业总额；到期没有也不推断样本外没有。
+- <strong>全行业总额</strong>：要先固定样本、期间和逐家纳入规则再算，不随上一条自动抬层。</p>
+<p><strong>证伪条件（同层同单位）</strong>：Wiley 后续披露修正第一季的 1,400 万或上年同期的 2,900 万。全年上升或后一季回升<strong>证伪不了</strong>已经发生的第一季下降，只改变对趋势的描述。</p></div></div></section><section class="band sec" id="ledger"><div class="wrap"><h2>来源台账</h2><p class="small">正文里每个原文链接后面的「台账」二字，跳到下表对应那一行，那里有逐字引句、打开日期和这条来源用来证明什么。</p><h3>来源台账</h3>
+<p>分三段：本轮打开过、未重开、打不开。</p>
+<h3>本轮打开过</h3>
+<p class="twhint">左右滑动看完整表格</p><div class="tw" tabindex="0" role="region" aria-label="来源台账，可横向滚动"><table>
+<thead>
+<tr>
+<th>日期</th>
+<th>链接</th>
+<th>用来证明什么</th>
+<th>原文关键一句（逐字）</th>
+</tr>
+</thead>
+<tbody>
+<tr id="s-b481f2f6">
+<td>2026-06-16（财年截至 2026-04-30）</td>
+<td><a href="https://www.businesswire.com/news/home/20260616444615/en/" target="_blank" rel="noopener">https://www.businesswire.com/news/home/20260616444615/en/</a></td>
+<td>同一行收入在两个分部方向相反；全年那个数用的词是 "AI revenue"</td>
+<td>Research Publishing 增长 "largely driven by strong growth in gold open access and AI licensing."；Learning "reflecting lower AI licensing revenue in Academic and Professional, macro headwinds, and retail channel softness."；全年 Research "growth in recurring revenue models (subscriptions and transformational agreements), gold open access, and AI licensing."；"Delivered $49 million of AI revenue (+23%)"</td>
+</tr>
+<tr id="s-b7263612">
+<td>2026-07-30（截至 2026-06-30）</td>
+<td><a href="https://www.informa.com/globalassets/documents/investor-relations/2026/informa-half-year-results-2026-statement.pdf" target="_blank" rel="noopener">https://www.informa.com/globalassets/documents/investor-relations/2026/informa-half-year-results-2026-statement.pdf</a></td>
+<td>第二家只能给线索：原文没称其为 AI</td>
+<td>"The value of our data and content is continuing to attract licensing interest"；"we are exploring a range of opportunities both with AI companies and other corporates"；"In H1 2025, Taylor &amp; Francis secured a significant non-recurring data contract"；"the absence of any new, non-recurring data contracts in the period"（含该合同增长 5.1%，剔除后 6.8%，无金额）</td>
+</tr>
+<tr id="s-b0fc95d1">
+<td>2026-09-03（截至 2026-07-31）</td>
+<td><a href="https://newsroom.wiley.com/press-releases/press-release-details/2026/Wiley-Reports-First-Quarter-2027-Results-Q1-in-Line-With-Expectations-and-Full-Year-Outlook-Reaffirmed/default.aspx" target="_blank" rel="noopener">https://newsroom.wiley.com/press-releases/press-release-details/2026/Wiley-Reports-First-Quarter-2027-Results-Q1-in-Line-With-Expectations-and-Full-Year-Outlook-Reaffirmed/default.aspx</a></td>
+<td>金额、同比、分部拆分；信号日</td>
+<td>"AI licensing revenue totaled $14 million for the quarter."；"offset by prior year AI licensing revenue of $29 million"；"largely due to prior year AI licensing comparison ($16 million vs. $4 million this quarter)."；"reflecting prior year AI licensing comparison in Academic and Professional ($8 million and $5 million, respectively)"；"The pipeline continues to expand across model training, commercial licensing, and subscription knowledge feeds."</td>
+</tr>
+<tr id="s-1d45e300">
+<td>2026-09-21</td>
+<td><a href="https://talika.ai/signal/ai-data-licensing-revenue-public-companies-q2-2026" target="_blank" rel="noopener">https://talika.ai/signal/ai-data-licensing-revenue-public-companies-q2-2026</a></td>
+<td>除一家外无人单列；7.0% 这个比例；该页自己声明利益关系</td>
+<td>页面自称给的是「上限」约 1.95 亿美元（$194.95M），其中大部分是订阅、会员、新闻聚合分成等非 AI 收入；明确标为 AI 授权的 1,370 万占 7.0%；Wiley 季度 $13.7M、同比 −52.6%、上年 $28.9M；对 Informa 写「未披露金额」「不要根据这句话推算数字」；页尾推广自家授权服务</td>
+</tr>
+</tbody>
+</table></div>
+<h3>未重开</h3>
+<ul>
+<li>Wiley 的 10-K／10-Q 原件——06-16 新闻稿里 4,900 万那句用的词是 "AI revenue"，其口径定义本轮未从财报原件确认。</li>
+<li>Informa 年报里那笔非经常性数据合同的金额，以及它是否与 AI 有关。</li>
+<li>聚合页列举的另外九家公司的报表科目（只核了它对 Wiley 与 Informa 的写法）。</li>
+</ul>
+<h3>打不开</h3>
+<ul>
+<li>本轮无。</li>
+</ul>
+<h3>终审补充（逐字引句；本轮打开日 2026-12-19，括号内为 WebFetch 存档副本日）</h3>
+<ul>
+<li id="s-a67c93b3">Wiley 二季报，8-K 附件 99.1，<a href="https://www.sec.gov/Archives/edgar/data/0000107140/000162828026077832/ex991earningsrelease.htm" target="_blank" rel="noopener">https://www.sec.gov/Archives/edgar/data/0000107140/000162828026077832/ex991earningsrelease.htm</a> （存档 2026-12-09），日期 2026-12-08，季度截至 2026-10-31：「Realized $26 million of AI revenue vs. $6 million in prior year period」；「$40 million realized year-to-date; over $150 million since 2024.」；Learning「with AI licensing revenue of $2 million year-to-date vs. $14 million in the prior year period.」</li>
+<li id="s-2a0ec6b0">Wiley 12-08 电话会转录，<a href="https://nasdaq.com/articles/john-wiley-wly-q2-2027-earnings-call-transcript" target="_blank" rel="noopener">https://nasdaq.com/articles/john-wiley-wly-q2-2027-earnings-call-transcript</a> ：「AI revenue was $26 million in the quarter and $40 million for the first half」；「AI revenue grew from $23 million in fiscal '24 to $40 million in fiscal '25 and $49 million in fiscal '26.」；「Recurring AI revenue was $4 million in the first half due to timing.」全年经常性 AI 收入预计「2 to 3x last year's $8 million」；全年 AI 收入预期上调至 6,000 万。</li>
+<li>Wiley 一季报（存档 2026-12-18）：只有取整数 14 / 29 / 16 / 4 / 8 / 5，未见 13.7 / 28.9 等精确值；该页无「recurring」字样。</li>
+<li>Informa 半年报（存档 2026-12-18）：「Informa delivered 5.1% underlying revenue growth (6.8% growth excluding non-recurring data contracts) in the first half.」（集团）；T&amp;F「First half underlying revenue growth of 5.4% (excluding non-recurring data contracts) was ahead of plan.」，分部表 Underlying revenue growth/(decline) 为 (4.4)%。<strong>初稿把 5.1%/6.8% 挂在 T&amp;F 名下，错。</strong></li>
+<li>复核核到、我未自开：4,910 万与 1,940 万的一手来源；分部精确金额；经常性 AI 金额最晚 2025-09-04 电话会已公开。</li>
+</ul>
+<h3>第二轮终审（2026-12-20，Kimi 复核 5 条必改 + 2 条建议 + 1 条待核，改后发布）</h3>
+<p>复核者 Kimi 在 Mac 上逐条写明本轮是否自己打开原件。以下 Mac 本机文件<strong>由复核打开、我未自开</strong>，路径均在 Mac 的 reviews/evidence/ai-licensing-revenue-rolloff-20261220/ 下；复核文件 sha256 62427eae…。</p>
+<ul>
+<li>web4-readable.txt：Wiley FY2026 10-K Item 7 → Revenue（印刷 p.29）原句 “The AI license revenue ... includes $19.4 million of revenue related to content which Wiley has licensed from other publishers.” → 1,940 万是<strong>收入</strong>构成，不是「需付版税部分」；版税是同页 Cost of Sales 的成本项。同一文件第 39 行起：FY2027 Q1 10-Q 精确值 13.7／28.9，当季 Research Publishing 10.1＋Solutions 3.6，上年 Publishing 0.1＋Solutions 15.7＋Learning Academic 7.8＋Professional 5.3＝28.9。</li>
+<li>web7-readable.txt：FY2027 Q2 10-Q Item 2 → Revenue 直接使用 “AI license revenue”，给 25.9／6.0，半年约 39.6／34.9（约 +13.5%）。取整相加 14＋26＝40 只证明<strong>数值相容</strong>，不证明两种名称各期同口径。</li>
+<li>web9-readable.txt：10-K Note 3（印刷 p.66、p.68）。Research 的 AI 许可 “at a point in time or a combination of point in time and over time”；Learning Academic AI 训练许可 “at a point in time” → 机制段改为分部写确认方式，删去「签在哪季进哪季」。</li>
+<li>talika.txt（Talika 页 “The ceiling, shown so it can be checked” 段）：194.95 百万＝七个入选宽科目之和，四家 “add nothing” 是缺科目、不是零 → 不是十一家或全行业的上界。</li>
+<li>wiley-q1-2026-call.txt：2025-09-04 电话会 p.5 原句 “early-stage recurring revenue totaling $1 million in fiscal '25.” → 改为直接引 p.5，不再写「以复核所说为准」，也不称最早。</li>
+<li>待核：12-08 电话会的历年原句与全年 AI 收入 6,000 万。Nasdaq 全文对复核返回 403，Mac 只存了经常性收入段；幻灯片（wiley-q1-2027-8k-p22.png）可核 23／40／49 但不能替代该引句。正文已把 6,000 万标为待核，不据此下判断。</li>
+<li>建议二采纳：「第二家上市公司单列」（检验披露扩散）与「全行业总额」（需固定样本、期间、纳入规则）拆成两个等待目标。</li>
+</ul></div></section><footer class="band foot" id="notes"><div class="wrap cols2"><div><h3>用到的信息源</h3><ul>
+<li>Wiley 2026 财年业绩新闻稿、2027 财年一季报、二季报（8-K 附件 99.1）、12-08 电话会转录。</li>
+<li>Informa 2026 半年报。</li>
+<li>talika.ai 聚合页（2026-09-21）。</li>
+</ul><h3>没用到的</h3><ul>
+<li>Wiley 10-K、10-Q 原件。</li>
+</ul></div><div><h3>看过但没采用</h3><ul>
+<li>把 1.95 亿当成全行业规模的读法。</li>
+</ul><h3>修订记录</h3><ul>
+<li>12-19 · Claude · 第 37 题，首版。</li>
+<li>12-19 · Codex 复核，结论退回重做。</li>
+<li>12-19 · Claude 终审：采纳。本轮重开原件核过的：Wiley 一季报取整数与分部句；二季报（8-K 附件 99.1，2026-12-08）的 2,600 万对 600 万、上半年 4,000 万、Learning 200 万对 1,400 万；12-08 电话会的经常性 AI 收入 400 万与上年 800 万、历年 2,300/4,000/4,900 万；Informa 半年报 5.1%/6.8% 属集团、T&amp;F 为 −4.4%/+5.4%。撤回：「持续回落」「已回落」、经常性层的待检验、5.1%/6.8% 挂在 T&amp;F 名下、「AI revenue 与 AI licensing revenue 换词即窄一档」、信号日 2026-09-03、把一家公司三份材料当多次测量、把「全年上升或下一季回升」当作对第一季下降的证伪条件。<strong>复核核到、我未自开</strong>：4,910 万与 1,940 万的一手来源、分部精确金额、经常性金额最晚 2025-09-04 已公开。</li>
+<li>2026-12-20 · Claude 第二轮终审（Kimi 二轮复核试点，必须改 5 条，结论改后发布），5 条与 2 条建议全部采纳。<strong>①</strong> 1,940 万改为「与 Wiley 向其他出版商取得许可的内容相关的 AI 授权收入」，是收入不是版税付款（10-K 第 29 页）。<strong>②</strong> 「两季合计口径一致」改为数值相容；改引二季度 10-Q 自用的「AI license revenue」与精确数 2,590／600 万、上半年约 3,960／3,490 万。<strong>③</strong> 原理段改为按 10-K Note 3 分 Research（时点或时点加时段）与 Learning（时点）写确认方式，删「签在哪季进哪季」。<strong>④</strong> Talika 1.9495 亿是七项宽科目合计，四家无科目，删「任何总额都只能是上限」。<strong>⑤</strong> 2025-09-04 经常性 100 万改直接引电话会第 5 页，删「以复核所说为准」。建议：补一季度 10-Q 精确分项（含上年 Publishing 10 万）；把「第二家单列」与「全行业总额」拆成两个目标。待核：「全年 6,000 万」原句未核，改记待核。以上 10-K／10-Q 原句与精确数均来自 Mac 本机网页抽取，复核核到、我未自开。层级不动。</li>
+</ul></div></div></footer>
+</main>
+</body></html>

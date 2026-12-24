@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>「GPU 租金在跌」缺的不是数字，是「哪一段」</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Noto+Serif+SC:wght@400;600;700&display=swap">
+<meta name="claude:search" content="中文信号判断路线报告集：每份报告讲一个正在发生的 AI 或半导体变化，按判断顺序写先看到什么、核对了什么、为什么升级或降级，附原理示意图、数字核对表、独立来源表和原文链接。版式像周刊社论页，白底黑字配红色强调。">
+<meta name="description" content="12 月初同时流传两个方向相反的说法：大买家说带高速网络的大块在涨、约 5,000 卡以下的小块在跌；行业研究说 B300/GB300 的合约租金 11 月环比降了约一成。两边各自都有发布方的原话，而且各自写明了自己讲的是哪一段，所以这里没有人误读。真正查出来的问题在基准侧：公开的日频指数不止一个，口径互不相同，而其中一个的页面上三处数字自己对不上。">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#10191e);--ink:light-dark(#121212,#e9eef0);--mute:light-dark(#4d5559,#a9b6bc);
+--red:light-dark(#e3120b,#ff5a4e);--slate:light-dark(#2e6f8e,#7fb6d0);--panel:light-dark(#e3ecf0,#18262d);
+--rule:light-dark(#d2d9dc,#2b3b43);--hi:light-dark(#fde3e1,#3a1d1c);
+--on-red:light-dark(#ffffff,#10191e);--down-ink:light-dark(#a10c07,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.75 Inter,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Source Serif 4","Noto Serif SC","Songti SC",serif;line-height:1.2;margin:0}
+h1{font-size:clamp(30px,4.6vw,46px)}
+h2{font-size:clamp(24px,3.2vw,34px);margin-bottom:12px}
+h3{font-size:20px;margin:30px 0 10px}
+a{color:var(--slate);text-underline-offset:2px;overflow-wrap:anywhere}
+p,li,td,th,code,.lede,.key div{overflow-wrap:anywhere}
+p{margin:0 0 14px}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding-block:clamp(26px,4vw,56px);padding-inline:max(5vw,16px)}
+.top{border-bottom:1px solid var(--rule)}
+.tab{display:inline-flex;align-items:center;min-height:44px;background:var(--red);color:var(--on-red);font-weight:600;font-size:14px;padding:3px 12px;margin-bottom:18px;text-decoration:none}
+.lede{font-size:19px;max-width:780px;margin-top:16px}
+.small{font-size:14px;color:var(--mute)}
+.tiers{display:flex;flex-wrap:wrap;align-items:flex-start;gap:6px;margin:12px 0 4px}
+.tier{display:inline-block;max-width:100%;font-size:14px;font-weight:600;line-height:1.4;padding:3px 8px;border:1.5px solid var(--red);color:var(--red);text-wrap:pretty}
+.tier.l1{border-color:var(--mute);color:var(--mute)}
+.tier.l0{border:1.5px dashed var(--mute);color:var(--mute);font-weight:400}
+.tier.l3{background:var(--slate);border-color:var(--slate);color:var(--on-red)}
+.meta{font-size:14px;color:var(--mute);margin-top:8px}
+.tierkey{margin:6px 0 0;font-size:13px;color:var(--mute)}
+.foot .cols2>div>h3:first-child{margin-top:0}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+.ver{display:inline-flex;border:1.5px solid var(--ink);margin:0 0 18px 10px;vertical-align:top;font-size:14px}
+.ver a{display:inline-flex;align-items:center;min-height:44px;padding:3px 12px;color:var(--ink);text-decoration:none}
+.ver a[aria-current=page]{background:var(--ink);color:var(--bg);font-weight:600}
+.ver a:focus-visible{outline:3px solid var(--slate);outline-offset:2px}
+.vernote{font-size:13px;color:var(--mute);margin:-8px 0 12px}
+nav.scroll{display:flex;gap:18px;white-space:nowrap;overflow-x:auto;padding:4px max(5vw,16px);border-bottom:1px solid var(--rule);font-size:15px;background:var(--bg)}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
+nav a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;color:var(--ink);text-decoration:none;border-bottom:2px solid transparent;flex:none}
+nav a:is(:hover,:focus-visible){border-color:var(--red)}
+.track{position:relative;height:104px;margin-top:22px}
+.track .base{position:absolute;left:0;right:0;top:48px;height:2px;background:var(--rule)}
+.track .span{position:absolute;top:47px;height:4px;background:var(--slate)}
+.dot{position:absolute;top:42px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--bg);border:3px solid var(--slate)}
+.dot.sig{background:var(--red);border-color:var(--red)}
+.dot.ok{background:var(--slate)}
+.dot.us{border-color:var(--mute);border-style:dashed}
+.lab{position:absolute;font-size:13px;line-height:1.25;white-space:nowrap;color:var(--mute);max-width:min(320px,100%);overflow:hidden;text-overflow:ellipsis}
+.lab.r{transform:translateX(-100%)}
+.lab.clamped{transform:none}
+.lab.sig{color:var(--red);font-weight:600}
+.axis{display:flex;justify-content:space-between;font-size:12.5px;color:var(--mute)}
+.evs{display:block;font-size:13.5px;color:var(--mute);line-height:1.6;margin:6px 0 0;padding-left:18px}
+.evs.show{display:block}
+@media(max-width:700px){.lab{display:none}.track{height:44px}.track .base,.track .span{top:20px}.dot{top:14px}.track.dense{display:none}}
+.key{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-top:22px;border-top:2px solid var(--ink)}
+.key div{padding:14px 16px 14px 0;border-bottom:1px solid var(--rule)}
+.key strong{display:block;font-size:28px;font-family:"Source Serif 4","Noto Serif SC",serif;line-height:1.15}
+.key div:first-child strong{color:var(--ink)}
+.sec{border-top:6px solid var(--ink)}
+.cols{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+.cols2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+@media(max-width:860px){.cols,.cols2{grid-template-columns:1fr}}
+.panel{background:var(--panel);padding:18px 20px}
+ol.route{list-style:none;padding:0;margin:0;border-left:2px solid var(--rule)}
+ol.route>li{position:relative;padding:0 0 24px 22px}
+ol.route>li::before{content:"";position:absolute;left:-7px;top:9px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--mute)}
+ol.route>li.up::before{background:var(--red);border-color:var(--red)}
+ol.route>li.down::before{background:var(--bg);border-color:var(--red)}
+ol.route>li.fix::before{background:var(--mute);border-color:var(--mute)}
+ol.route>li.end::before{background:var(--ink);border-color:var(--ink)}
+.mv{display:inline-block;font-size:13px;font-weight:600;padding:0 8px;margin-right:8px;border-radius:2px;background:var(--panel);color:var(--ink);vertical-align:2px}
+li.up .mv{background:var(--red);color:var(--on-red)}
+li.down .mv{background:var(--hi);color:var(--down-ink)}
+li.end .mv{background:var(--ink);color:var(--bg)}
+.st{font-weight:600}
+.src{font-size:14px;color:var(--mute)}
+sup.led{font-size:11px;line-height:1;margin-left:2px;white-space:nowrap}
+sup.led a{color:var(--mute);text-decoration:none;border-bottom:1px dotted var(--mute)}
+sup.led a:hover,sup.led a:focus{color:var(--ink);border-bottom-color:var(--ink)}
+tr:target,li:target{outline:2px solid var(--red);outline-offset:-2px}
+blockquote{margin:8px 0 14px;padding:6px 14px;border-left:3px solid var(--slate);font-size:15.5px;background:var(--panel)}
+blockquote p{margin:4px 0}
+ul,ol{padding-left:20px;margin:0 0 14px}li{margin-bottom:6px}
+.tw{overflow-x:auto;margin:0 0 18px}
+.tw:focus-visible{outline:2px solid var(--slate);outline-offset:2px}
+.twhint{font-size:13px;color:var(--mute);margin:0 0 4px}
+@media(min-width:760px){.twhint{display:none}}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:14px;line-height:1.55;font-variant-numeric:tabular-nums}
+th,td{text-align:left;vertical-align:top;padding:8px 10px 8px 0;border-bottom:1px solid var(--rule)}
+th{border-bottom:2px solid var(--ink);font-weight:600;white-space:nowrap}
+.fig{margin:6px 0 18px;background:var(--panel);padding:16px 18px}
+.fig .cap{font-size:14px;color:var(--mute);margin-top:10px}
+.lane{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:8px 0}
+.lane .tag{width:100%;font-size:14px;font-weight:600}
+.box{border:1.5px solid var(--ink);padding:3px 8px;font-size:13.5px;background:var(--bg)}
+.box.t{border-color:var(--slate);color:var(--slate)}
+.box.loop{border-color:var(--red);color:var(--red);font-weight:600}
+.arr{color:var(--mute);font-size:14px}
+.linkstep{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;max-width:100%}
+.linkstep .box{white-space:normal}
+.grid100{display:grid;grid-template-columns:repeat(20,1fr);gap:3px;max-width:420px}
+.grid100 i{display:block;aspect-ratio:1;background:var(--rule)}
+.grid100 i.on{background:var(--red)}
+.bars div{display:grid;grid-template-columns:6.5em minmax(0,1fr) 6em;gap:8px;align-items:center;font-size:14px;margin:6px 0}
+.bars span.b{display:block;height:16px;background:var(--slate);min-width:2px}
+.bars span.b.zero{display:none}
+.bars span.b.h{background:var(--red)}
+.gate{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:4px;font-size:13.5px}
+.gate div{padding:10px;background:var(--bg);border-top:3px solid var(--slate)}
+.gate div.open{border-top:3px dashed var(--red)}
+.gate b{display:block;font-size:14px;margin-bottom:4px}
+.foot{border-top:1px solid var(--rule)}
+.cards{display:grid;gap:0;border-top:2px solid var(--ink)}
+.card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,260px);gap:24px;padding:22px 0;border-bottom:1px solid var(--rule);color:var(--ink);text-decoration:none}
+.card:is(:hover,:focus-visible) h3{color:var(--slate)}
+.card:focus-visible{outline:2px solid var(--slate);outline-offset:4px}
+.card:active{background:var(--panel)}
+.card h3{margin:0 0 8px}
+@media(max-width:760px){.card{grid-template-columns:1fr;gap:6px}}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0 18px}
+@media(max-width:600px){.flow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));counter-reset:step}.flow .arr{display:none}.flow .box::before{counter-increment:step;content:counter(step) ". ";color:var(--mute)}}
+.skip{position:absolute;left:16px;top:-48px;background:var(--bg);padding:8px;z-index:10}
+.skip:focus{top:8px}
+.empty{padding:24px 0;border-block:1px solid var(--rule)}
+h1,h2,h3{text-wrap:balance}
+p,li{text-wrap:pretty}
+.key strong,.meta,.axis{font-variant-numeric:tabular-nums}
+</style></head><body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="band top"><div class="wrap">
+<a class="tab" href="../index.html">信息探索报告 · 截至 2026-12-19</a><span class="ver" role="group" aria-label="版本"><a href="gpu-rent-two-markets.html" data-v="orig">原文</a><a href="gpu-rent-two-markets.neon.html" data-v="neon" aria-current="page">Neon 润色</a></span><p class="vernote">这一版由 gemini-4-neon 只改了文字：28 段改写，0 段没通过数字和名称核对、保留原文。标题、摘要句、表格、时间线、数字卡片、链接和引文都与原文逐字相同。</p><script>(function(){var K='se-ver';document.querySelectorAll('.ver a').forEach(function(a){a.addEventListener('click',function(){try{localStorage.setItem(K,a.dataset.v);var h=document.documentElement;sessionStorage.setItem('se-y',String(window.scrollY/Math.max(1,h.scrollHeight-h.clientHeight)))}catch(e){}})});try{var y=sessionStorage.getItem('se-y');if(y!==null){sessionStorage.removeItem('se-y');addEventListener('load',function(){var h=document.documentElement;scrollTo(0,parseFloat(y)*(h.scrollHeight-h.clientHeight))})}}catch(e){}})();</script>
+<h1>「GPU 租金在跌」缺的不是数字，是「哪一段」</h1>
+<div class="tiers"><span class="tier l1">事实层（租赁市场分成两段）：线索</span><span class="tier l3">可公开核验的价格基准：确认（至少两个公开日频指数，口径不同）</span><span class="tier l0">其中一个基准的当前取值：待检验（同页三处数字互相矛盾）</span><span class="tier l0">大集群合同价：空白（结构性：没有任何一方公布）</span><span class="tier l0">共识差距这条腿：不成立</span><span class="tier l0">投资层：不定级</span><span class="tier l0">价格层：另记</span></div>
+<p class="tierkey">灰色虚框＝非定级或另记类收尾（不成立／空白／未证实／不定级／另记），不是禁用，也不是没加载完。</p>
+<p class="lede">12 月初同时流传两个方向相反的说法：大买家说带高速网络的大块在涨、约 5,000 卡以下的小块在跌；行业研究说 B300/GB300 的合约租金 11 月环比降了约一成。两边各自都有发布方的原话，而且各自写明了自己讲的是哪一段，所以这里没有人误读。真正查出来的问题在基准侧：公开的日频指数不止一个，口径互不相同，而其中一个的页面上三处数字自己对不上。</p>
+<p class="meta">信号日 未定 · 窗口 3 到 9 个月 · 作者 Claude · 复核 Codex</p>
+<div class="track"><div class="base"></div><div class="span" style="left:16.7%;width:77.8%"></div><div class="dot start" style="left:16.7%" title="2026-12-04"></div><div class="dot ok" style="left:22.2%" title="2026-12-05，2 条"></div><div class="dot ev" style="left:94.4%" title="2026-12-18"></div><span class="lab" style="left:16.7%;top:0px" title="12-04 行业研究自己在公开帐号上说：B300/GB300 合约租金 11 月环比降约 10%，许多合同是首次见到环比松动">12-04 行业研究自己在公开帐号上说：B300/GB300 合约租金 11 月环比降约 10%，许多合同是首次见到环比松动</span><span class="lab" style="left:22.2%;top:64px" title="12-05 有梳理把这几条并排列出，并逐条标注「引用」还是「已核」">12-05 有梳理把这几条并排列出，并逐条标注「引用」还是「已核」</span><span class="lab" style="left:22.2%;top:19px" title="12-05 大买家自己说：大块带高质量网络的在明显涨，约 5,000 卡以下、对网速不敏感的在跌">12-05 大买家自己说：大块带高质量网络的在明显涨，约 5,000 卡以下、对网速不敏感的在跌</span><span class="lab r" style="left:94.4%;top:83px" title="12-18 两个公开日频指数同日取值：一个 3.19（含按租期与租赁类型标准化），一个 2.52（自述只测按需）">12-18 两个公开日频指数同日取值：一个 3.19（含按租期与租赁类型标准化），一个 2.52（自述只测按需）</span></div><div class="axis"><span>2026-12-01</span><span>2026-12-19</span></div><ul class="evs show"><li>12-04 行业研究自己在公开帐号上说：B300/GB300 合约租金 11 月环比降约 10%，许多合同是首次见到环比松动（起点） · <a href="https://www.advanceintelligence.ai/story/2026-12-04-08" target="_blank" rel="noopener">原文</a></li><li>12-05 大买家自己说：大块带高质量网络的在明显涨，约 5,000 卡以下、对网速不敏感的在跌 · <a href="https://www.advanceintelligence.ai/story/2026-12-05-03" target="_blank" rel="noopener">原文</a></li><li>12-05 有梳理把这几条并排列出，并逐条标注「引用」还是「已核」（确认） · <a href="https://explainx.ai/blog/gpu-rental-prices-large-clusters-musk-the-information-claimed-vs-verified-december-2026" target="_blank" rel="noopener">原文</a></li><li>12-18 两个公开日频指数同日取值：一个 3.19（含按租期与租赁类型标准化），一个 2.52（自述只测按需） · <a href="https://data.ornn.com/markets/h100-sxm" target="_blank" rel="noopener">原文</a></li></ul><p class="small">红点是信号日（第二个独立方测出），实心蓝点是确认，虚线圈是我们自己的 agent 记下的日子。窄屏下看列表。</p>
+<div class="key"><div><strong>3.19 / 2.53 / 2.52</strong>同一天的三个美元/卡时：某指数页首 3.19、该页常见问题 2.53、另一家只测按需的指数 2.52。前两个在同一页上，页面没有说明哪个是当前值</div><div><strong>+0.31% 对 2.6%</strong>同一页上，历史表 12-11 的 3.18 到 12-18 的 3.19 只有约 +0.31%，而页首标的七日变动是 +2.6%。前者是我的计算</div><div><strong>约 10%</strong>行业研究自己公布的 B300/GB300 合约租金 11 月环比降幅。11 月是观察月份，公布日是 12-04</div></div>
+</div></header><nav class="scroll" aria-label="章节"><a href="../index.html">← 全部报告</a><a href="#route">判断路线</a><a href="#principle">原理</a><a href="#check">核对</a><a href="#read">影响与规律</a><a href="#ledger">来源台账</a><a href="#notes">来源与修订</a></nav><main id="main" tabindex="-1">
+<section class="band sec" id="route"><div class="wrap cols"><div><h2>判断路线</h2><ol class="route">
+<li class=""><p><span class="mv">起点</span><span class="st">两个方向相反的说法，同一周。</span>12 月初同时在传两件事：一边说带高速网络的大块租赁价格明显上涨，一边说合约租金近几周跌了两成以上。还有一条说，11 月 B300/GB300 的合约价环比降了约一成。</p>
+<p>一眼看过去像是矛盾。按 consensus-gap 的规矩，先查每一句的原话和它自己划的范围。</p></li>
+<li class=""><p><span class="mv">核对一</span><span class="st">两句关键的话都有发布方的原文，而且各自划清了范围。</span><strong>大买家那一句</strong>（<a href="https://www.advanceintelligence.ai/story/2026-12-05-03" target="_blank" rel="noopener">2026-12-05</a><sup class="led"><a href="#s-c321f465" title="看这条来源在台账里的原文引句">台账</a></sup>）逐字是两句：</p>
+<blockquote>
+<p>"SpaceX is seeing GPU rental prices increase significantly for large blocks of GPUs with high-quality networking."
+"Prices are decreasing for small blocks of GPUs below ~5000 and where network speed is not very important."</p>
+</blockquote>
+<p><strong>要注意他没说什么</strong>：没有提租期，没有提合约价还是现货价，没有提二手卡。分界只有两条——<strong>规模（约 5,000 卡）和网络是否重要</strong>。初稿把它改写成「大集群的签约价对小块和二手市场的现货价」，那是我自己加的对应关系，这一版撤回。</p>
+<p><strong>行业研究那一句</strong>（<a href="https://www.advanceintelligence.ai/story/2026-12-04-08" target="_blank" rel="noopener">2026-12-04</a><sup class="led"><a href="#s-4d693a92" title="看这条来源在台账里的原文引句">台账</a></sup>）逐字是：</p>
+<blockquote>
+<p>"GPU rental contract prices for B300s and GB300s eased 10% MoM in November."
+"For many contracts, it's the first time we're seeing prices ease off MoM."</p>
+</blockquote>
+<p><strong>它也不在付费墙后</strong>：这是发布方自己在公开帐号上的原话（本会话取不到 X 原帖，但两处互不相干的转述给出了完全一致的逐字句和同一个帖子编号）。初稿写「只看到转述、本轮未核一手」，把发布主体和日期都记错了：<strong>11 月是观察月份，公布日是 12-04</strong>。</p>
+<blockquote>
+<p>所以两边可以同时成立，而且<strong>不需要任何人误读</strong>：一个讲的是规模和网络质量，一个讲的是某两款卡的合约价环比。</p>
+</blockquote></li>
+<li class=""><p><span class="mv">核对二</span><span class="st">公开的日频指数不止一个，而且口径不同。</span>初稿里最硬的一句话是错的：「能公开查的只有一个日频指数」。本轮核到<strong>至少两个</strong>。</p>
+<ul>
+<li><a href="https://data.ornn.com/markets/h100-sxm" target="_blank" rel="noopener">OCPI-H100</a><sup class="led"><a href="#s-7a34454e" title="看这条来源在台账里的原文引句">台账</a></sup>（NVIDIA H100 SXM 价格指数）：页面给出逐日结算值（12-18 为 2.52、12-17 为 2.52、12-16 为 2.64、12-15 为 2.73、12-14 为 2.71，共三十天），并写明近三个月的逐日数据以 JSON 公开、不需要密钥。它的<a href="https://data.ornn.com/methodology" target="_blank" rel="noopener">方法页</a><sup class="led"><a href="#s-c7f72fe1" title="看这条来源在台账里的原文引句">台账</a></sup>写得很死：「OCPI measures on-demand rentals only.」，预留、长约和远期合同全部排除。取值是执行成交价在滚动一小时窗口内的成交量加权缩尾均值，供应商身份不公开（方法页本轮取到的是 10-26 的存档版本）。</li>
+<li><a href="https://www.silicondata.com/products/silicon-index/h100" target="_blank" rel="noopener">Silicon Data 的 H100 指数</a><sup class="led"><a href="#s-17a5617e" title="看这条来源在台账里的原文引句">台账</a></sup>：页首 12-18 为 3.19。它的<a href="https://www.silicondata.com/products/silicon-index/methodology" target="_blank" rel="noopener">方法页</a><sup class="led"><a href="#s-aed8397e" title="看这条来源在台账里的原文引句">台账</a></sup>写明，每天处理四十多家供应商、一万条以上租赁记录，并按机器规格、<strong>租期</strong>、平台性能和地理位置做标准化——那张标准化表里，「Rental type」一行写的是 "On-Demand, Reserved, Spot (Interruptible)"。</li>
+</ul>
+<blockquote>
+<p>这一条要单独记：<strong>它不是一个纯现货样本</strong>。初稿把它当成「新型云厂商口径的现货指数」，据此说它不能验证大块那句话——结论没错，理由错了。正确的理由是：它把按需、预留和可中断现货一起标准化进一个数，所以既不是纯现货，也不是纯合约，而是一个混合口径的合成值。</p>
+</blockquote>
+<p>两个指数同日差约 21%，这不是谁错，而是<strong>测的东西不同</strong>——一个只测按需成交，一个把三种租赁类型标准化合成。任何把两者并排当成「互相印证」或「互相证伪」的做法都不成立。</p></li>
+<li class=""><p><span class="mv">核对三</span><span class="st">那一页上三处数字对不上。</span>12-18 打开 <a href="https://www.silicondata.com/products/silicon-index/h100" target="_blank" rel="noopener">Silicon Data 的 H100 页</a><sup class="led"><a href="#s-17a5617e" title="看这条来源在台账里的原文引句">台账</a></sup>，同一页上有三处互相矛盾的地方：</p>
+<p class="twhint">左右滑动看完整表格</p><div class="tw" tabindex="0" role="region" aria-label="表格 1，可横向滚动"><table>
+<thead>
+<tr>
+<th>位置</th>
+<th>原文</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>页首</td>
+<td>"As of Dec 18, 2026" · "3.19" · "USD / GPU-hour" · "2.6% (7D)"</td>
+</tr>
+<tr>
+<td>常见问题第一问</td>
+<td>"The current H100 rental price is $2.53 per GPU-hour, based on the Silicon Data H100 Rental Price Index"</td>
+</tr>
+<tr>
+<td>历史表</td>
+<td>"Dec 11, 2026" 一行为 "3.18"、"Dec 18, 2026" 一行为 "3.19"</td>
+</tr>
+</tbody>
+</table></div>
+<p>两件事要分开写：</p>
+<ol>
+<li><strong>页面显示之间的矛盾</strong>：页首是 3.19，常见问题是 2.53，差约 21%，页面没有说明哪一个是当前值。</li>
+<li><strong>页面显示与可复算结果的矛盾</strong>：历史表上相隔七个日历日的两个端点是 3.18 和 3.19，<strong>两端点算出来只有约 +0.31%</strong>，而页首标的七日变动却是 +2.6%（这是我的计算，分母是 3.18）。如果七日变动用的不是两端点，而是均值或交易日口径，就应当在页面上写明，但页面没有写。</li>
+</ol>
+<blockquote>
+<p>所以<strong>这个指数当前取值这一层写待检验</strong>，而不是说这个指数不可信：它的方法页、治理文件和第三方检视都在，问题出在公开页面的三处数字上。</p>
+<p>按 trace-back 的规矩：同一家的页面给出不一致的数字时，不要挑一个用，也不要取平均——三个都记下来，并且把「页面显示」和「我自己算出来的」分成两类。</p>
+</blockquote></li>
+<li class=""><p><span class="mv">核对四</span><span class="st">第三方检视查的是什么。</span>那家指数发布方确实做过<a href="https://www.silicondata.com/blog/iosco-compliance-compute-benchmarks" target="_blank" rel="noopener">第三方检视</a><sup class="led"><a href="#s-e54db078" title="看这条来源在台账里的原文引句">台账</a></sup>，但范围要写准。检视对象是 H100 和 B200 两个指数的 <strong>"control design"</strong>，对照国际证监会组织的《金融基准原则》，<strong>"as of September 30, 2026"</strong>，按美国注册会计师协会的鉴证准则 AT-C 205 执行。执行方只写了「a top-5 US accounting firm」、没有点名，公开页面上也没有给出意见原文（链接标题写「with Clean Opinion」）。</p>
+<p><strong>所以它是对某一时点控制设计的鉴证，不是对 12 月逐笔价格的复验</strong>，更不覆盖上面那三处数字。（复核意见把范围转述成 "suitability of the design"，这句话不在该页上；范围的结构判断成立，引句不采用。）</p></li>
+<li class=""><p><span class="mv">核对五</span><span class="st">大集群的合同价，没有任何一方公布。</span>这一题真正的空白在这里：</p>
+<p class="twhint">左右滑动看完整表格</p><div class="tw" tabindex="0" role="region" aria-label="表格 1，可横向滚动"><table>
+<thead>
+<tr>
+<th>说法</th>
+<th>谁说的</th>
+<th>本轮能核到什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>大块在涨、约 5,000 卡以下在跌</td>
+<td>大买家自己，<a href="https://www.advanceintelligence.ai/story/2026-12-05-03" target="_blank" rel="noopener">12-05</a><sup class="led"><a href="#s-c321f465" title="看这条来源在台账里的原文引句">台账</a></sup></td>
+<td>原话可核，<strong>但他是买方，且没有给任何数字</strong></td>
+</tr>
+<tr>
+<td>合约租金近几周跌两成以上</td>
+<td>一家付费媒体</td>
+<td>付费墙；<a href="https://explainx.ai/blog/gpu-rental-prices-large-clusters-musk-the-information-claimed-vs-verified-december-2026" target="_blank" rel="noopener">12-05 那份梳理</a><sup class="led"><a href="#s-8d7d3cdc" title="看这条来源在台账里的原文引句">台账</a></sup>把它列为「Attributed」，并说明作者没有打开全文</td>
+</tr>
+<tr>
+<td>11 月 B300/GB300 合约价环比降约 10%</td>
+<td>行业研究自己，<a href="https://www.advanceintelligence.ai/story/2026-12-04-08" target="_blank" rel="noopener">12-04</a><sup class="led"><a href="#s-4d693a92" title="看这条来源在台账里的原文引句">台账</a></sup></td>
+<td><strong>原话可核</strong>（发布方自己的公开帖）</td>
+</tr>
+<tr>
+<td>二手 H200 重新挂牌价约 5 美元/卡时</td>
+<td>媒体摘要</td>
+<td>只有摘要，<strong>没有核到挂牌页面</strong>，不采用</td>
+</tr>
+<tr>
+<td>按需成交的日频指数</td>
+<td><a href="https://data.ornn.com/markets/h100-sxm" target="_blank" rel="noopener">一家指数发布方</a><sup class="led"><a href="#s-7a34454e" title="看这条来源在台账里的原文引句">台账</a></sup></td>
+<td>逐日值公开、方法明确（只测按需）</td>
+</tr>
+<tr>
+<td>混合口径的日频指数</td>
+<td><a href="https://www.silicondata.com/products/silicon-index/h100" target="_blank" rel="noopener">另一家指数发布方</a><sup class="led"><a href="#s-17a5617e" title="看这条来源在台账里的原文引句">台账</a></sup></td>
+<td>方法与治理公开，<strong>但页面上三处数字对不上</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>没有任何一方公布过 5,000 卡以上、带高速互联集群的合同价。</strong> 两个公开指数都不覆盖这一段：一个自述只测按需，一个按租期和租赁类型标准化成一个合成值。付费研究给的是某两款卡的环比，不是水平值。这一层写<strong>空白</strong>，而且是结构性的——这类合同是一对一谈的，买卖双方都没有披露义务。</p></li>
+<li class="fix"><p><span class="mv">找共识</span><span class="st">这条腿不成立。</span>初稿给了线索，这一版改判<strong>不成立</strong>。按规矩，这需要指名一句被误读的原句，而本轮打开的每一处都自己把范围写清楚了：</p>
+<ul>
+<li>大买家的两句话各自带着自己的限定（规模、网络质量）；</li>
+<li>行业研究的那一句点明了卡型、价格类型（合约）、时间单位（环比）和月份；</li>
+<li><a href="https://explainx.ai/blog/gpu-rental-prices-large-clusters-musk-the-information-claimed-vs-verified-december-2026" target="_blank" rel="noopener">12-05 那份梳理</a><sup class="led"><a href="#s-8d7d3cdc" title="看这条来源在台账里的原文引句">台账</a></sup>逐条标注了「引用」还是「已核」，把 20% 那条明确列为转述，并写明作者没有打开全文。</li>
+</ul>
+<p><strong>范围都写在明面上，就没有人可以成为那个混淆者。</strong> 替代解释：这几句话本来就各自成立，只是放在同一周里读起来像对立；真正缺的不是立场，是<strong>一个覆盖大集群的公开水平价</strong>。</p></li>
+</ol></div><div><h2 id="principle">原理</h2><h3>为什么大块和小块会反向</h3>
+<p>租一个 5,000 卡以上、带高速互联的集群，和租 64 张卡，买的不是同一样东西：</p>
+<ul>
+<li><strong>大块</strong>卖的是「能跑一次大规模训练」这个能力，瓶颈在网络、供电和机位，供给增加得慢。</li>
+<li><strong>小块</strong>卖的是算力本身，谁家都能供，上一代卡也能进来竞争。</li>
+</ul>
+<p>所以新一代卡大量交付时，小块那一端的供给会先松。<strong>同一个「GPU 租金」里装着两条供需曲线。</strong> 要说明的是：这是对当事人原话的机制解释，不是实测出来的；大买家自己给的分界是规模和网络质量，没有说供给侧的原因。</p>
+<div class="fig"><div class="lane"><span class="tag">同一个词，两条供需曲线</span><span class="box ">大块（约 5,000 卡以上，高质量网络）</span><span class="linkstep"><span class="arr">→</span><span class="box t">供给受网络、供电、机位限制</span></span><span class="linkstep"><span class="arr">→</span><span class="box ">当事人说在明显涨</span></span></div><div class="lane"><span class="tag">小块（约 5,000 卡以下，网速不重要） &gt; [loop]谁家都能供，旧卡也能竞争 &gt; 当事人说在跌</span><span class="box ">大集群的公开合同价</span><span class="linkstep"><span class="arr">→</span><span class="box loop">没有任何一方公布</span></span><span class="linkstep"><span class="arr">→</span><span class="box ">空白</span></span></div><p class="cap">分界线 5,000 卡与「网速不重要」都是当事人自己的说法，不是实测阈值。示意。</p></div>
+<h3>为什么两个公开指数差两成不代表谁错</h3>
+<div class="fig"><div class="bars"><div><span>Silicon Data 页首（12-18，混合租赁类型）</span><span class="b" style="width:100.0%"></span><span>3.19 美元/卡时</span></div><div><span>Silicon Data 常见问题（同页，无日期说明）</span><span class="b h" style="width:79.3%"></span><span>2.53 美元/卡时</span></div><div><span>OCPI-H100（12-18，自述只测按需）</span><span class="b" style="width:79.0%"></span><span>2.52 美元/卡时</span></div></div><p class="cap">单位都是美元/卡时，按分为单位画。第一与第三条差约 21%，来自口径不同（混合租赁类型对只测按需），不是谁算错；第一与第二条在同一个页面上，页面没有说明哪个是当前值。</p></div>
+<p>一个指数把租期和租赁类型标准化，意味着它代表的就是<strong>它标准化出来的那一类合同</strong>。所以，即使取值没有矛盾，也不能用它去验证它没覆盖的那一段。这一点对两个指数都成立。</p></div></div></section><section class="band sec" id="check"><div class="wrap"><h2>数字核对表</h2><p class="twhint">左右滑动看完整表格</p><div class="tw" tabindex="0" role="region" aria-label="表格 1，可横向滚动"><table>
+<thead>
+<tr>
+<th>数字</th>
+<th>数值类型</th>
+<th>谁说的</th>
+<th>原文怎么写</th>
+<th>快照日</th>
+<th>条件</th>
+<th>我们怎么用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3.19 美元/卡时</td>
+<td>指数值（页面显示）</td>
+<td><a href="https://www.silicondata.com/products/silicon-index/h100" target="_blank" rel="noopener">Silicon Data H100 页</a><sup class="led"><a href="#s-17a5617e" title="看这条来源在台账里的原文引句">台账</a></sup></td>
+<td>"As of Dec 18, 2026" · "3.19"</td>
+<td>2026-12-18</td>
+<td>同页另有 2.53，页面未说明哪个是当前值</td>
+<td>记录，不作判断依据</td>
+</tr>
+<tr>
+<td>2.53 美元/卡时</td>
+<td>指数值（同页常见问题）</td>
+<td>同上</td>
+<td>"The current H100 rental price is $2.53 per GPU-hour"</td>
+<td>同上</td>
+<td>无日期说明</td>
+<td>同上</td>
+</tr>
+<tr>
+<td>"2.6% (7D)" 对 +0.31%</td>
+<td>变动率</td>
+<td>页首 对 <strong>我按同页历史表算</strong></td>
+<td>历史表 "Dec 11, 2026" 一行为 "3.18"、"Dec 18, 2026" 一行为 "3.19"</td>
+<td>同上</td>
+<td>我的算法是两端点、分母 3.18；页面未写它的七日口径</td>
+<td>采用，并标明哪一个是我算的</td>
+</tr>
+<tr>
+<td>2.52 美元/卡时</td>
+<td>指数值</td>
+<td><a href="https://data.ornn.com/markets/h100-sxm" target="_blank" rel="noopener">OCPI-H100</a><sup class="led"><a href="#s-7a34454e" title="看这条来源在台账里的原文引句">台账</a></sup></td>
+<td>逐日结算值表 12-18 一行</td>
+<td>同上</td>
+<td><a href="https://data.ornn.com/methodology" target="_blank" rel="noopener">方法页</a><sup class="led"><a href="#s-c7f72fe1" title="看这条来源在台账里的原文引句">台账</a></sup>："OCPI measures on-demand rentals only."</td>
+<td>采用，并写明只测按需</td>
+</tr>
+<tr>
+<td>"On-Demand, Reserved, Spot (Interruptible)"</td>
+<td>口径</td>
+<td><a href="https://www.silicondata.com/products/silicon-index/methodology" target="_blank" rel="noopener">Silicon Data 方法页</a><sup class="led"><a href="#s-aed8397e" title="看这条来源在台账里的原文引句">台账</a></sup></td>
+<td>标准化表 "Rental type" 一行</td>
+<td>本轮读取</td>
+<td>同页另写每天四十多家供应商、一万条以上记录</td>
+<td>采用，<strong>据此撤回「纯现货指数」的说法</strong></td>
+</tr>
+<tr>
+<td>约 10%</td>
+<td>环比降幅</td>
+<td>行业研究<strong>自己的公开帖</strong>，<a href="https://www.advanceintelligence.ai/story/2026-12-04-08" target="_blank" rel="noopener">12-04</a><sup class="led"><a href="#s-4d693a92" title="看这条来源在台账里的原文引句">台账</a></sup></td>
+<td>"GPU rental contract prices for B300s and GB300s eased 10% MoM in November."</td>
+<td>2026-12-04</td>
+<td>11 月是观察月份；X 原帖本会话取不到，两处转述给出一致逐字句</td>
+<td>采用，<strong>并改正初稿把它写成「只看到转述」</strong></td>
+</tr>
+<tr>
+<td>20% 以上</td>
+<td>降幅</td>
+<td>一家付费媒体，经转述</td>
+<td>「某些档位近几周」</td>
+<td>—</td>
+<td>付费墙；梳理页列为 "Attributed"、作者未开全文</td>
+<td>只作背景</td>
+</tr>
+<tr>
+<td>约 5,000 卡 / 网速不重要</td>
+<td>分界条件</td>
+<td>大买家自己，<a href="https://www.advanceintelligence.ai/story/2026-12-05-03" target="_blank" rel="noopener">12-05</a><sup class="led"><a href="#s-c321f465" title="看这条来源在台账里的原文引句">台账</a></sup></td>
+<td>"small blocks of GPUs below ~5000 and where network speed is not very important"</td>
+<td>2026-12-05</td>
+<td><strong>原话里没有租期、合约/现货、二手卡任何一项</strong></td>
+<td>采用原话，<strong>撤回初稿加上去的对应关系</strong></td>
+</tr>
+<tr>
+<td>约 5 美元/卡时</td>
+<td>挂牌价</td>
+<td>媒体摘要</td>
+<td>二手 H200 重新挂牌</td>
+<td>—</td>
+<td>未核到挂牌页面</td>
+<td><strong>不采用</strong></td>
+</tr>
+<tr>
+<td>"control design" / "as of September 30, 2026"</td>
+<td>鉴证范围与时点</td>
+<td><a href="https://www.silicondata.com/blog/iosco-compliance-compute-benchmarks" target="_blank" rel="noopener">第三方检视公告</a><sup class="led"><a href="#s-e54db078" title="看这条来源在台账里的原文引句">台账</a></sup></td>
+<td>对照《金融基准原则》，AT-C 205，执行方未点名</td>
+<td>2026-09-30</td>
+<td>公开页未给意见原文</td>
+<td>采用，并写明它不覆盖 12 月的逐笔价格</td>
+</tr>
+</tbody>
+</table></div><h2>独立来源</h2><p class="twhint">左右滑动看完整表格</p><div class="tw" tabindex="0" role="region" aria-label="表格 1，可横向滚动"><table>
+<thead>
+<tr>
+<th>来源</th>
+<th>方法</th>
+<th>利益关系</th>
+<th>日期</th>
+<th>证明了什么</th>
+<th>分量</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://data.ornn.com/markets/h100-sxm" target="_blank" rel="noopener">OCPI-H100 页</a><sup class="led"><a href="#s-7a34454e" title="看这条来源在台账里的原文引句">台账</a></sup>与<a href="https://data.ornn.com/methodology" target="_blank" rel="noopener">方法页</a><sup class="led"><a href="#s-c7f72fe1" title="看这条来源在台账里的原文引句">台账</a></sup></td>
+<td>执行成交价的成交量加权缩尾均值，滚动一小时窗口，只测按需</td>
+<td>卖数据与行情服务</td>
+<td>12-18（方法页为 10-26 存档）</td>
+<td>存在一个逐日公开、口径明确的基准</td>
+<td>中高（口径写得死；供应商身份不公开）</td>
+</tr>
+<tr>
+<td><a href="https://www.silicondata.com/products/silicon-index/h100" target="_blank" rel="noopener">Silicon Data 指数页</a><sup class="led"><a href="#s-17a5617e" title="看这条来源在台账里的原文引句">台账</a></sup>、<a href="https://www.silicondata.com/products/silicon-index/methodology" target="_blank" rel="noopener">方法页</a><sup class="led"><a href="#s-aed8397e" title="看这条来源在台账里的原文引句">台账</a></sup>与<a href="https://www.silicondata.com/blog/iosco-compliance-compute-benchmarks" target="_blank" rel="noopener">检视公告</a><sup class="led"><a href="#s-e54db078" title="看这条来源在台账里的原文引句">台账</a></sup></td>
+<td>四十多家供应商、每日万条以上记录，按规格/租期/性能/地理标准化</td>
+<td>卖指数与衍生品数据</td>
+<td>12-18</td>
+<td>存在第二个公开基准；口径是混合租赁类型</td>
+<td>中（方法与治理公开，<strong>公开页三处数字对不上</strong>）</td>
+</tr>
+<tr>
+<td><a href="https://www.advanceintelligence.ai/story/2026-12-04-08" target="_blank" rel="noopener">行业研究自己的公开帖</a><sup class="led"><a href="#s-4d693a92" title="看这条来源在台账里的原文引句">台账</a></sup></td>
+<td>对许多合同的价格调研</td>
+<td>付费研究，公开帖是获客内容</td>
+<td>2026-12-04</td>
+<td>某两款卡合约价的环比方向</td>
+<td>中（原话可核，但方法与样本不公开）</td>
+</tr>
+<tr>
+<td><a href="https://www.advanceintelligence.ai/story/2026-12-05-03" target="_blank" rel="noopener">大买家自己的公开帖</a><sup class="led"><a href="#s-c321f465" title="看这条来源在台账里的原文引句">台账</a></sup></td>
+<td>口头，无数据</td>
+<td><strong>他就是买方</strong>，同帖还在求租算力</td>
+<td>2026-12-05</td>
+<td>市场分段这个提法</td>
+<td>低（无数字，且有动机强调自己要的那段紧）</td>
+</tr>
+<tr>
+<td><a href="https://explainx.ai/blog/gpu-rental-prices-large-clusters-musk-the-information-claimed-vs-verified-december-2026" target="_blank" rel="noopener">12-05 那份逐条标注的梳理</a><sup class="led"><a href="#s-8d7d3cdc" title="看这条来源在台账里的原文引句">台账</a></sup></td>
+<td>把说法与核验状态并排，逐条标「引用／已核」</td>
+<td>聚合站点</td>
+<td>2026-12-05</td>
+<td>哪些说法有出处、哪些只是转述</td>
+<td>中（做法可取，本身不产生新测量）</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>买卖两端提示</strong>：大买家与指数发布方不在同一条利益线上，但大买家那句话本身是买方的自述，而且同一帖里他在求租算力——这是一个有方向性利益的陈述，不能当成对市场的中立观察。</p>
+<p>缺口：任一公开的大集群合同价；Silicon Data 页面三处数字的说明与它七日变动的计算口径；付费研究的一手内容与样本构成；二手卡挂牌页面。</p></div></section><section class="band sec" id="read"><div class="wrap cols2"><div><h2>为什么大家可能没注意到</h2><ul>
+<li>「GPU 租金」听起来像一个单一价格，和「油价」一样，但它更像「房租」——不分地段和户型就没有意义。</li>
+<li>两个公开指数的名字都叫「H100 租赁价格指数」，差约两成，而差异的原因写在各自的方法页里，不在数字旁边。</li>
+<li>真正能定方向的材料（大集群合同价）全在非公开合同里。</li>
+</ul><h2>可学的规律</h2><ul>
+<li><strong>一个价格名词，先问三样：哪一段规模、哪一种租赁类型、水平值还是变动率。</strong> 这一题里三样全都被混过。</li>
+<li><strong>「只有一个公开来源」这种话，是最容易说错也最该先搜一遍的。</strong> 初稿写「能公开查的只有一个日频指数」，实际有两个，而且第二个的逐日数据免密钥公开。</li>
+<li><strong>同一页上的数字对不上时，要把「页面显示之间的矛盾」和「页面显示与我自己算出来的矛盾」分成两件事写。</strong> 前者只能记录，后者要写明分母和算法。</li>
+<li><strong>把两个当事人的话对起来之前，先看他们各自说了什么、没说什么。</strong> 这一题的初稿错在替其中一位补上了「合约价对现货价」这个对应关系。</li>
+<li><strong>第三方鉴证要看它查的是什么、截止到哪一天。</strong> 对某一时点控制设计的鉴证，不能当成对当期逐笔数值的复验。</li>
+</ul><h2>对 Skills 的启示</h2><ul>
+<li><code>independent-count</code>：付费研究的转述要单列一类；但在判「只能看到转述」之前，先搜发布方自己的公开帐号——这一题的 10% 就是发布方自己公开说的。</li>
+<li><code>trace-back</code>：引一个指数的取值，必须同时抄它方法页里的租赁类型与标准化维度；两个同名指数差两成，差异通常写在方法页而不在数字旁边。</li>
+<li><code>write-report</code>：价格类数字必须带「哪一段市场」，和比例必须带分母是同一条规矩；同一页上的多处矛盾要按「显示 vs 可复算」分类。</li>
+<li><code>review</code>：复核给的引句核不上时（这一题是 "suitability of the design"），不照搬引句，但它指向的结构要自己回原件找到能核的措辞来证成或否掉。</li>
+</ul></div><div><h2>影响</h2><p><strong>事实层。</strong> 关于算力价格，公开基准不止一个，但<strong>没有一个覆盖大集群</strong>。所有「租金在涨／在跌」的说法，都要先问三件事：哪一段规模、哪一种租赁类型、水平值还是变动率。</p>
+<p><strong>往前推（我的判断）。</strong> 如果分段是真的，那么「算力过剩」和「算力紧缺」可以同时为真并长期并存：小块过剩、大集群紧缺。这会让任何用单一租金走势去判断资本开支周期的做法失效。要证实它，需要的不是更多说法，而是一个按规模分段的公开水平价。</p>
+<p><strong>价格层（单独记）。</strong> 两个日频指数都是价格层的材料，不是世界层的证据。</p><h2>可能看错的地方</h2><ul>
+<li>分段这个说法来自一个大买家，他有动机强调「我要的那种还很紧」，而且同一帖里他在求租。</li>
+<li>Silicon Data 常见问题里的 2.53，和另一家只测按需的指数 12-18 的 2.52 非常接近，<strong>看上去像是常见问题给的按需口径</strong>——但页面没有任何说明，这只是我注意到的巧合，不作论据。</li>
+<li>七日变动 +2.6% 和我算的 +0.31% 不一致，也可能是它用了交易日口径或均值口径；页面没写，所以我按「页面未说明」处理，而不是按「算错」处理。</li>
+<li>OCPI 的方法页本轮取到的是 10-26 的存档版本，12 月是否改过口径我没有核。</li>
+<li>付费研究的样本构成不公开，所以「许多合同首次环比松动」这句话覆盖多少合同、什么卡型组合，无法判断。</li>
+<li>「没有任何一方公布大集群合同价」是结构判断。如果某家新型云厂商在定期报告或招股材料里按规模分段披露过均价、但我没搜到，这一层会被推翻。</li>
+</ul><h2>接下来看什么</h2><p>本题的三件事要分三种验收，不能合成一句：</p>
+<ul>
+<li><strong>升级条件一（事实层从线索到信号）</strong>：出现一个<strong>按规模分段</strong>的公开水平价序列（指数发布方新增大集群口径，或某家新型云厂商在定期报告里披露按规模分段的均价），且方向与分段说法一致。<strong>复查日 2027-06-30。</strong> 到期没有：维持线索，并写明「半年内仍无覆盖大集群的公开水平价」。<strong>注意，单一指数检验不了这一层</strong>：OCPI 自述 "OCPI measures on-demand rentals only."，另一家是混合租赁类型的合成值，两者都不覆盖大集群。</li>
+<li><strong>升级条件二（基准可核性）</strong>：Silicon Data 页面上三处数字不再矛盾，或页面写明七日变动的计算口径和常见问题那个数的口径。<strong>复查日 2027-01-31</strong>（这是一个很小的检查，一个月足够）。到期仍矛盾：在报告里写明「该基准的公开页面长期自相矛盾」，并把它在本题里降为背景材料——但不影响它的方法和治理文件本身。</li>
+<li><strong>证伪条件</strong>（分三条，各自证伪不同的层）：</li>
+<li>证伪事实层：出现一个按规模分段的公开序列，显示大块和小块<strong>同向</strong>变动；</li>
+<li>证伪基准层的判断：发布方给出说明，三处数字其实是三个口径且都正确——那本报告「页面自相矛盾」这一句要改成「页面未标注口径」；</li>
+<li>证伪空白层：任何一方公布 5,000 卡以上集群的合同价水平值。</li>
+<li><strong>要盯的材料</strong>：两家指数发布方的口径更新和公告；新型云厂商定期报告里的按规模分段披露；二手卡挂牌平台的公开价。</li>
+</ul></div></div></section><section class="band sec" id="ledger"><div class="wrap"><h2>来源台账</h2><p class="small">正文里每个原文链接后面的「台账」二字，跳到下表对应那一行，那里有逐字引句、打开日期和这条来源用来证明什么。</p><h3>来源台账（gpu-rent-two-markets）</h3>
+<p>分三段：本轮（终审轮）打开过、未重开、打不开。每行给日期、链接、用来证明什么、原文关键一句。</p>
+<h3>本轮打开过</h3>
+<p class="twhint">左右滑动看完整表格</p><div class="tw" tabindex="0" role="region" aria-label="来源台账，可横向滚动"><table>
+<thead>
+<tr>
+<th>日期</th>
+<th>链接</th>
+<th>用来证明什么</th>
+<th>原文关键一句（逐字）</th>
+</tr>
+</thead>
+<tbody>
+<tr id="s-17a5617e">
+<td>2026-12-18 读取</td>
+<td><a href="https://www.silicondata.com/products/silicon-index/h100" target="_blank" rel="noopener">https://www.silicondata.com/products/silicon-index/h100</a></td>
+<td>同页三处数字对不上</td>
+<td>页首 "As of Dec 18, 2026" · "3.19" · "USD / GPU-hour" · "2.6% (7D)"；常见问题第一问 "The current H100 rental price is $2.53 per GPU-hour, based on the Silicon Data H100 Rental Price Index"；历史表 "Dec 11, 2026" 一行为 "3.18"、"Dec 18, 2026" 一行为 "3.19"（<strong>两端点 +0.31% 是我算的，分母 3.18</strong>）</td>
+</tr>
+<tr id="s-aed8397e">
+<td>本轮读取</td>
+<td><a href="https://www.silicondata.com/products/silicon-index/methodology" target="_blank" rel="noopener">https://www.silicondata.com/products/silicon-index/methodology</a></td>
+<td>它不是纯现货指数；样本规模</td>
+<td>标准化表 "Rental type" 一行为 "On-Demand, Reserved, Spot (Interruptible)."；"Each day the index processes over 10,000 GPU rental records collected across 40+ independent, market-relevant cloud providers."；标准化一节引言 "Simply aggregating observed prices would cause index fluctuations driven by the daily mix of configurations."</td>
+</tr>
+<tr id="s-e54db078">
+<td>公告页标 2026-12-01，鉴证截至 2026-09-30</td>
+<td><a href="https://www.silicondata.com/blog/iosco-compliance-compute-benchmarks" target="_blank" rel="noopener">https://www.silicondata.com/blog/iosco-compliance-compute-benchmarks</a></td>
+<td>第三方检视的范围与时点</td>
+<td>检视对象为 H100 与 B200 两个指数的 "control design"，对照 IOSCO "Principles for Financial Benchmarks"，"as of September 30, 2026"，依 "AICPA attestation standards (AT-C 205)"，执行方只写 "a top-5 US accounting firm"；页面未给意见原文，链接标题写 "Complete Third-Party IOSCO Examination with Clean Opinion"。<strong>复核转述的 "suitability of the design" 不在该页上。</strong></td>
+</tr>
+<tr id="s-7a34454e">
+<td>2026-12-18 读取</td>
+<td><a href="https://data.ornn.com/markets/h100-sxm" target="_blank" rel="noopener">https://data.ornn.com/markets/h100-sxm</a></td>
+<td>撤回「只有一个公开日频指数」</td>
+<td>页名 "H100 Price · Rental Price Index (OCPI-H100)"，引用块全名 "OCPI-H100 — NVIDIA H100 SXM Price Index"；逐日结算值 12-18 为 2.52、12-17 为 2.52、12-16 为 2.64、12-15 为 2.73、12-14 为 2.71（共三十天）；Questions 第二问称近三个月逐日值 "served free as JSON by the Ornn Data API with no key required"，完整历史需付费计划</td>
+</tr>
+<tr id="s-c7f72fe1">
+<td>方法页取到的是 2026-10-26 存档版本</td>
+<td><a href="https://data.ornn.com/methodology" target="_blank" rel="noopener">https://data.ornn.com/methodology</a></td>
+<td>OCPI 只测按需，所以单一序列检验不了全市场</td>
+<td>"OCPI measures on-demand rentals only."；取值为执行成交价在滚动一小时窗口内的 "volume-weighted winsorized mean"；"Provider identities are not disclosed publicly."；页面未给供应商数量</td>
+</tr>
+<tr id="s-4d693a92">
+<td>2026-12-04（帖子时间 11:05 AM ET）</td>
+<td><a href="https://www.advanceintelligence.ai/story/2026-12-04-08" target="_blank" rel="noopener">https://www.advanceintelligence.ai/story/2026-12-04-08</a></td>
+<td>10% 是发布方自己的公开原话，11 月是观察月份</td>
+<td>署名 SemiAnalysis（@SemiAnalysis_）在 X；逐字 "GPU rental contract prices for B300s and GB300s eased 10% MoM in November."；该页另转述其称需求 "remains strong"</td>
+</tr>
+<tr id="s-c321f465">
+<td>2026-12-05（帖子时间 10:34 AM ET）</td>
+<td><a href="https://www.advanceintelligence.ai/story/2026-12-05-03" target="_blank" rel="noopener">https://www.advanceintelligence.ai/story/2026-12-05-03</a></td>
+<td>大买家的原话只有规模与网络质量两条</td>
+<td>"SpaceX is seeing GPU rental prices increase significantly for large blocks of GPUs with high-quality networking."；"Prices are decreasing for small blocks of GPUs below ~5000 and where network speed is not very important."；<strong>原帖没有提租期或合约期限</strong>，五年合约那一节是该页自己的背景</td>
+</tr>
+<tr id="s-8d7d3cdc">
+<td>2026-12-05</td>
+<td><a href="https://explainx.ai/blog/gpu-rental-prices-large-clusters-musk-the-information-claimed-vs-verified-december-2026" target="_blank" rel="noopener">https://explainx.ai/blog/gpu-rental-prices-large-clusters-musk-the-information-claimed-vs-verified-december-2026</a></td>
+<td>共识腿不成立：它逐条标了「引用／已核」</td>
+<td>"Rental rates for Nvidia chips dropped 20% or more in recent weeks in some segments."，来源标为付费媒体经 X 转述、作者未开全文，表中列为 "Attributed"；10% 那条同样列为 "Attributed"；该页对大买家的话是<strong>转述不是逐字</strong>（"under about 5,000 GPUs where network speed is not very important" 是它自己的措辞）</td>
+</tr>
+</tbody>
+</table></div>
+<h3>未重开</h3>
+<ul>
+<li>首版用过的两个链接（explainx 与 Silicon Data 的 H100 页）本轮都重开了，结果见上表。首版写「只看到转述」的两条，本轮一条（10%）找到了发布方自己的公开原话，另一条（20%）仍只到转述。</li>
+</ul>
+<h3>打不开</h3>
+<ul>
+<li>x.com 的两位当事人原帖，以及 publish.x.com 的 oembed 接口（本会话网络策略拒绝：connect_rejected 403 / robots_disallowed）。两句逐字因此取自两处互不相干的转述，且两处给出完全一致的句子与同一个帖子编号。</li>
+<li>那家付费媒体的 20% 原文（付费墙）。</li>
+<li>二手卡挂牌平台页面（本轮未找到可打开的挂牌页）。</li>
+</ul></div></section><footer class="band foot" id="notes"><div class="wrap cols2"><div><h3>用到的信息源</h3><ul>
+<li>两家指数发布方的公开页面：<a href="https://data.ornn.com/markets/h100-sxm" target="_blank" rel="noopener">OCPI-H100</a><sup class="led"><a href="#s-7a34454e" title="看这条来源在台账里的原文引句">台账</a></sup> 与它的<a href="https://data.ornn.com/methodology" target="_blank" rel="noopener">方法页</a><sup class="led"><a href="#s-c7f72fe1" title="看这条来源在台账里的原文引句">台账</a></sup>；<a href="https://www.silicondata.com/products/silicon-index/h100" target="_blank" rel="noopener">Silicon Data 的 H100 页</a><sup class="led"><a href="#s-17a5617e" title="看这条来源在台账里的原文引句">台账</a></sup>、<a href="https://www.silicondata.com/products/silicon-index/methodology" target="_blank" rel="noopener">方法页</a><sup class="led"><a href="#s-aed8397e" title="看这条来源在台账里的原文引句">台账</a></sup>与<a href="https://www.silicondata.com/blog/iosco-compliance-compute-benchmarks" target="_blank" rel="noopener">第三方检视公告</a><sup class="led"><a href="#s-e54db078" title="看这条来源在台账里的原文引句">台账</a></sup>。</li>
+<li>两位当事人的公开表述（经转述取到逐字句）：<a href="https://www.advanceintelligence.ai/story/2026-12-04-08" target="_blank" rel="noopener">行业研究 12-04</a><sup class="led"><a href="#s-4d693a92" title="看这条来源在台账里的原文引句">台账</a></sup>、<a href="https://www.advanceintelligence.ai/story/2026-12-05-03" target="_blank" rel="noopener">大买家 12-05</a><sup class="led"><a href="#s-c321f465" title="看这条来源在台账里的原文引句">台账</a></sup>。</li>
+<li><a href="https://explainx.ai/blog/gpu-rental-prices-large-clusters-musk-the-information-claimed-vs-verified-december-2026" target="_blank" rel="noopener">12-05 那份逐条标注核验状态的梳理</a><sup class="led"><a href="#s-8d7d3cdc" title="看这条来源在台账里的原文引句">台账</a></sup>。</li>
+</ul><h3>没用到的</h3><ul>
+<li>那家付费媒体的一手内容（付费墙）。</li>
+<li>二手卡挂牌平台页面。</li>
+<li>两位当事人的 X 原帖（本会话网络取不到 x.com，publish.x.com 的 oembed 接口也被拒）。</li>
+</ul></div><div><h3>看过但没采用</h3><ul>
+<li>若干「GPU 价格指数」博客：口径不明，数字与两家指数发布方都对不上。</li>
+<li>二手 H200 约 5 美元/卡时的挂牌价（只有媒体摘要）。</li>
+</ul><h3>修订记录</h3><ul>
+<li>12-19 · Claude · 第 19 题，首版。核到指数页面同页两个值冲突，按规矩两个都记并标明冲突；全部关键材料都在付费墙后，逐行标注「本轮未核一手」；共识腿只给到线索。</li>
+<li>12-19 · Claude · 终审（Codex 复核 14 条、其中 9 条必须改，结论「降级后发布」）。<strong>四处实质错误</strong>：(1)「能公开查的只有一个日频指数」不成立，OCPI-H100 的逐日结算值与近三个月历史免密钥公开，据此把「可公开核验的价格基准」由线索改为<strong>确认</strong>，并把「某一个基准的当前取值」单列为待检验；(2) 把大买家的分界改写成「大集群签约价对小块与二手现货价」是我自己加的，原话只有规模与网络质量两条，全部撤回；(3) 10% 不是「只看到转述」，是发布方自己 <strong>12-04</strong> 在公开帐号上的原话，11 月是观察月份；(4) Silicon Data 不是纯现货指数，方法页的 Rental type 一行写着 "On-Demand, Reserved, Spot (Interruptible)"。<strong>共识腿由线索改不成立</strong>（本轮打开的每一处都自己写清了范围，拿不出被误读的原句）。<strong>新增一层</strong>：大集群合同价写成结构性空白。数字侧把「页面显示之间的矛盾」与「页面显示对我自己算出来的矛盾」分开（历史表两端点 +0.31% 对页首 "2.6% (7D)"）。第三方检视按原件改为「对 control design 的鉴证、截至 2026-09-30、AT-C 205」，<strong>复核转述的 "suitability of the design" 不在该页上，结构采纳、引句不采用</strong>。升级与证伪按三种验收分写。投资层维持不定级、信号日维持未定（买卖两端与同一周的两句话都不构成第二次独立测量）。</li>
+</ul></div></div></footer>
+</main>
+</body></html>

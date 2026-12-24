@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>「推理一年降十三倍」数的是达到同一成绩线的最低价，不是同一个模型，也不是买方账单</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Noto+Serif+SC:wght@400;600;700&display=swap">
+<meta name="claude:search" content="中文信号判断路线报告集：每份报告讲一个正在发生的 AI 或半导体变化，按判断顺序写先看到什么、核对了什么、为什么升级或降级，附原理示意图、数字核对表、独立来源表和原文链接。版式像周刊社论页，白底黑字配红色强调。">
+<meta name="description" content="「同等成绩的推理价格在快速下降」有多家各自测过：a16z 2024-11-12（MMLU 固定门槛，每年约 10 倍），Epoch 2025-03-12（9 到 900 倍，视成绩线而定），MIT 一组 2025-11-28（每年约 5 到 10 倍），Epoch 2026-09-22（每季度约 47%，约每年 13 倍）。初稿把四种东西接成了一条线：固定成绩的 token 单价、固定成绩的评测费用、旗舰输入单价的拟合、真实买方账单。拆开以后，「跑前沿模型越来越贵」只有 MIT 一组的估计（每年 3 到 18 倍），武汉大学那篇的 R² = 0.031 说的是旗舰输入单价拟合不出指数下降，不能拿来当第二家确认。每任务费用有人测过（WeirdML），缺的是真实买方账单的完整序列。">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#10191e);--ink:light-dark(#121212,#e9eef0);--mute:light-dark(#4d5559,#a9b6bc);
+--red:light-dark(#e3120b,#ff5a4e);--slate:light-dark(#2e6f8e,#7fb6d0);--panel:light-dark(#e3ecf0,#18262d);
+--rule:light-dark(#d2d9dc,#2b3b43);--hi:light-dark(#fde3e1,#3a1d1c);
+--on-red:light-dark(#ffffff,#10191e);--down-ink:light-dark(#a10c07,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.75 Inter,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Source Serif 4","Noto Serif SC","Songti SC",serif;line-height:1.2;margin:0}
+h1{font-size:clamp(30px,4.6vw,46px)}
+h2{font-size:clamp(24px,3.2vw,34px);margin-bottom:12px}
+h3{font-size:20px;margin:30px 0 10px}
+a{color:var(--slate);text-underline-offset:2px;overflow-wrap:anywhere}
+p,li,td,th,code,.lede,.key div{overflow-wrap:anywhere}
+p{margin:0 0 14px}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding-block:clamp(26px,4vw,56px);padding-inline:max(5vw,16px)}
+.top{border-bottom:1px solid var(--rule)}
+.tab{display:inline-flex;align-items:center;min-height:44px;background:var(--red);color:var(--on-red);font-weight:600;font-size:14px;padding:3px 12px;margin-bottom:18px;text-decoration:none}
+.lede{font-size:19px;max-width:780px;margin-top:16px}
+.small{font-size:14px;color:var(--mute)}
+.tiers{display:flex;flex-wrap:wrap;align-items:flex-start;gap:6px;margin:12px 0 4px}
+.tier{display:inline-block;max-width:100%;font-size:14px;font-weight:600;line-height:1.4;padding:3px 8px;border:1.5px solid var(--red);color:var(--red);text-wrap:pretty}
+.tier.l1{border-color:var(--mute);color:var(--mute)}
+.tier.l0{border:1.5px dashed var(--mute);color:var(--mute);font-weight:400}
+.tier.l3{background:var(--slate);border-color:var(--slate);color:var(--on-red)}
+.meta{font-size:14px;color:var(--mute);margin-top:8px}
+.tierkey{margin:6px 0 0;font-size:13px;color:var(--mute)}
+.foot .cols2>div>h3:first-child{margin-top:0}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+.ver{display:inline-flex;border:1.5px solid var(--ink);margin:0 0 18px 10px;vertical-align:top;font-size:14px}
+.ver a{display:inline-flex;align-items:center;min-height:44px;padding:3px 12px;color:var(--ink);text-decoration:none}
+.ver a[aria-current=page]{background:var(--ink);color:var(--bg);font-weight:600}
+.ver a:focus-visible{outline:3px solid var(--slate);outline-offset:2px}
+.vernote{font-size:13px;color:var(--mute);margin:-8px 0 12px}
+nav.scroll{display:flex;gap:18px;white-space:nowrap;overflow-x:auto;padding:4px max(5vw,16px);border-bottom:1px solid var(--rule);font-size:15px;background:var(--bg)}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
+nav a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;color:var(--ink);text-decoration:none;border-bottom:2px solid transparent;flex:none}
+nav a:is(:hover,:focus-visible){border-color:var(--red)}
+.track{position:relative;height:104px;margin-top:22px}
+.track .base{position:absolute;left:0;right:0;top:48px;height:2px;background:var(--rule)}
+.track .span{position:absolute;top:47px;height:4px;background:var(--slate)}
+.dot{position:absolute;top:42px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--bg);border:3px solid var(--slate)}
+.dot.sig{background:var(--red);border-color:var(--red)}
+.dot.ok{background:var(--slate)}
+.dot.us{border-color:var(--mute);border-style:dashed}
+.lab{position:absolute;font-size:13px;line-height:1.25;white-space:nowrap;color:var(--mute);max-width:min(320px,100%);overflow:hidden;text-overflow:ellipsis}
+.lab.r{transform:translateX(-100%)}
+.lab.clamped{transform:none}
+.lab.sig{color:var(--red);font-weight:600}
+.axis{display:flex;justify-content:space-between;font-size:12.5px;color:var(--mute)}
+.evs{display:block;font-size:13.5px;color:var(--mute);line-height:1.6;margin:6px 0 0;padding-left:18px}
+.evs.show{display:block}
+@media(max-width:700px){.lab{display:none}.track{height:44px}.track .base,.track .span{top:20px}.dot{top:14px}.track.dense{display:none}}
+.key{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-top:22px;border-top:2px solid var(--ink)}
+.key div{padding:14px 16px 14px 0;border-bottom:1px solid var(--rule)}
+.key strong{display:block;font-size:28px;font-family:"Source Serif 4","Noto Serif SC",serif;line-height:1.15}
+.key div:first-child strong{color:var(--ink)}
+.sec{border-top:6px solid var(--ink)}
+.cols{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+.cols2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+@media(max-width:860px){.cols,.cols2{grid-template-columns:1fr}}
+.panel{background:var(--panel);padding:18px 20px}
+ol.route{list-style:none;padding:0;margin:0;border-left:2px solid var(--rule)}
+ol.route>li{position:relative;padding:0 0 24px 22px}
+ol.route>li::before{content:"";position:absolute;left:-7px;top:9px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--mute)}
+ol.route>li.up::before{background:var(--red);border-color:var(--red)}
+ol.route>li.down::before{background:var(--bg);border-color:var(--red)}
+ol.route>li.fix::before{background:var(--mute);border-color:var(--mute)}
+ol.route>li.end::before{background:var(--ink);border-color:var(--ink)}
+.mv{display:inline-block;font-size:13px;font-weight:600;padding:0 8px;margin-right:8px;border-radius:2px;background:var(--panel);color:var(--ink);vertical-align:2px}
+li.up .mv{background:var(--red);color:var(--on-red)}
+li.down .mv{background:var(--hi);color:var(--down-ink)}
+li.end .mv{background:var(--ink);color:var(--bg)}
+.st{font-weight:600}
+.src{font-size:14px;color:var(--mute)}
+sup.led{font-size:11px;line-height:1;margin-left:2px;white-space:nowrap}
+sup.led a{color:var(--mute);text-decoration:none;border-bottom:1px dotted var(--mute)}
+sup.led a:hover,sup.led a:focus{color:var(--ink);border-bottom-color:var(--ink)}
+tr:target,li:target{outline:2px solid var(--red);outline-offset:-2px}
+blockquote{margin:8px 0 14px;padding:6px 14px;border-left:3px solid var(--slate);font-size:15.5px;background:var(--panel)}
+blockquote p{margin:4px 0}
+ul,ol{padding-left:20px;margin:0 0 14px}li{margin-bottom:6px}
+.tw{overflow-x:auto;margin:0 0 18px}
+.tw:focus-visible{outline:2px solid var(--slate);outline-offset:2px}
+.twhint{font-size:13px;color:var(--mute);margin:0 0 4px}
+@media(min-width:760px){.twhint{display:none}}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:14px;line-height:1.55;font-variant-numeric:tabular-nums}
+th,td{text-align:left;vertical-align:top;padding:8px 10px 8px 0;border-bottom:1px solid var(--rule)}
+th{border-bottom:2px solid var(--ink);font-weight:600;white-space:nowrap}
+.fig{margin:6px 0 18px;background:var(--panel);padding:16px 18px}
+.fig .cap{font-size:14px;color:var(--mute);margin-top:10px}
+.lane{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:8px 0}
+.lane .tag{width:100%;font-size:14px;font-weight:600}
+.box{border:1.5px solid var(--ink);padding:3px 8px;font-size:13.5px;background:var(--bg)}
+.box.t{border-color:var(--slate);color:var(--slate)}
+.box.loop{border-color:var(--red);color:var(--red);font-weight:600}
+.arr{color:var(--mute);font-size:14px}
+.linkstep{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;max-width:100%}
+.linkstep .box{white-space:normal}
+.grid100{display:grid;grid-template-columns:repeat(20,1fr);gap:3px;max-width:420px}
+.grid100 i{display:block;aspect-ratio:1;background:var(--rule)}
+.grid100 i.on{background:var(--red)}
+.bars div{display:grid;grid-template-columns:6.5em minmax(0,1fr) 6em;gap:8px;align-items:center;font-size:14px;margin:6px 0}
+.bars span.b{display:block;height:16px;background:var(--slate);min-width:2px}
+.bars span.b.zero{display:none}
+.bars span.b.h{background:var(--red)}
+.gate{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:4px;font-size:13.5px}
+.gate div{padding:10px;background:var(--bg);border-top:3px solid var(--slate)}
+.gate div.open{border-top:3px dashed var(--red)}
+.gate b{display:block;font-size:14px;margin-bottom:4px}
+.foot{border-top:1px solid var(--rule)}
+.cards{display:grid;gap:0;border-top:2px solid var(--ink)}
+.card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,260px);gap:24px;padding:22px 0;border-bottom:1px solid var(--rule);color:var(--ink);text-decoration:none}
+.card:is(:hover,:focus-visible) h3{color:var(--slate)}
+.card:focus-visible{outline:2px solid var(--slate);outline-offset:4px}
+.card:active{background:var(--panel)}
+.card h3{margin:0 0 8px}
+@media(max-width:760px){.card{grid-template-columns:1fr;gap:6px}}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0 18px}
+@media(max-width:600px){.flow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));counter-reset:step}.flow .arr{display:none}.flow .box::before{counter-increment:step;content:counter(step) ". ";color:var(--mute)}}
+.skip{position:absolute;left:16px;top:-48px;background:var(--bg);padding:8px;z-index:10}
+.skip:focus{top:8px}
+.empty{padding:24px 0;border-block:1px solid var(--rule)}
+h1,h2,h3{text-wrap:balance}
+p,li{text-wrap:pretty}
+.key strong,.meta,.axis{font-variant-numeric:tabular-nums}
+</style></head><body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="band top"><div class="wrap">
+<a class="tab" href="../index.html">信息探索报告 · 截至 2026-12-19</a><span class="ver" role="group" aria-label="版本"><a href="inference-price-per-capability.html" data-v="orig">原文</a><a href="inference-price-per-capability.neon.html" data-v="neon" aria-current="page">Neon 润色</a></span><p class="vernote">这一版由 gemini-4-neon 只改了文字：20 段改写，0 段没通过数字和名称核对、保留原文。标题、摘要句、表格、时间线、数字卡片、链接和引文都与原文逐字相同。</p><script>(function(){var K='se-ver';document.querySelectorAll('.ver a').forEach(function(a){a.addEventListener('click',function(){try{localStorage.setItem(K,a.dataset.v);var h=document.documentElement;sessionStorage.setItem('se-y',String(window.scrollY/Math.max(1,h.scrollHeight-h.clientHeight)))}catch(e){}})});try{var y=sessionStorage.getItem('se-y');if(y!==null){sessionStorage.removeItem('se-y');addEventListener('load',function(){var h=document.documentElement;scrollTo(0,parseFloat(y)*(h.scrollHeight-h.clientHeight))})}}catch(e){}})();</script>
+<h1>「推理一年降十三倍」数的是达到同一成绩线的最低价，不是同一个模型，也不是买方账单</h1>
+<div class="tiers"><span class="tier l3">测量层（达到固定成绩线的最低价在下降）：确认（多家各自测过；至少两家共用 Artificial Analysis 的价格或聚合方法）</span><span class="tier l0">倍数层（一年降几倍）：不定级（基准、成绩线、计价口径、平均方法都影响数值）</span><span class="tier l1">前沿层（跑前沿模型的开销在上升）：线索（只有 MIT 一组的估计）</span><span class="tier l0">「旗舰价 R² = 0.031 证明越来越贵」：不成立（那是输入单价的指数下降拟合不出来）</span><span class="tier l3">每任务费用：确认（WeirdML 已报告）</span><span class="tier l0">真实买方账单：空白（没有完整序列）</span><span class="tier l0">共识差距这条腿：不成立</span><span class="tier l0">投资层：不定级</span></div>
+<p class="tierkey">灰色虚框＝非定级或另记类收尾（不成立／空白／未证实／不定级／另记），不是禁用，也不是没加载完。</p>
+<p class="lede">「同等成绩的推理价格在快速下降」有多家各自测过：a16z 2024-11-12（MMLU 固定门槛，每年约 10 倍），Epoch 2025-03-12（9 到 900 倍，视成绩线而定），MIT 一组 2025-11-28（每年约 5 到 10 倍），Epoch 2026-09-22（每季度约 47%，约每年 13 倍）。初稿把四种东西接成了一条线：固定成绩的 token 单价、固定成绩的评测费用、旗舰输入单价的拟合、真实买方账单。拆开以后，「跑前沿模型越来越贵」只有 MIT 一组的估计（每年 3 到 18 倍），武汉大学那篇的 R² = 0.031 说的是旗舰输入单价拟合不出指数下降，不能拿来当第二家确认。每任务费用有人测过（WeirdML），缺的是真实买方账单的完整序列。</p>
+<p class="meta">信号日 未定 · 窗口 6 到 12 个月 · 作者 Claude · 复核 Codex（退回重做）→ Claude 终审</p>
+<div class="track dense"><div class="base"></div><div class="span" style="left:0.4%;width:88.2%"></div><div class="dot start" style="left:0.4%" title="2024-11-12"></div><div class="dot ev" style="left:16.0%" title="2025-03-12"></div><div class="dot ev" style="left:40.5%" title="2025-09-17"></div><div class="dot ev" style="left:49.9%" title="2025-11-28"></div><div class="dot ev" style="left:64.8%" title="2026-03-23"></div><div class="dot ev" style="left:65.7%" title="2026-03-30"></div><div class="dot ok" style="left:88.6%" title="2026-09-22"></div><span class="lab" style="left:0.4%;top:0px" title="11-12 a16z：固定 MMLU 门槛（42 与 83），同等性能的成本每年约降 10 倍；价格取自互联网档案">11-12 a16z：固定 MMLU 门槛（42 与 83），同等性能的成本每年约降 10 倍；价格取自互联网档案</span><span class="lab r" style="left:88.6%;top:0px" title="09-22 Epoch 第二版：每季度约 47%、约每年 13 倍">09-22 Epoch 第二版：每季度约 47%、约每年 13 倍</span><span class="lab" style="left:16.0%;top:64px" title="03-12 Epoch 第一版：GPT-4 级 GPQA 成绩每年降 40 倍；跨里程碑 9 到 900 倍">03-12 Epoch 第一版：GPT-4 级 GPQA 成绩每年降 40 倍；跨里程碑 9 到 900 倍</span><span class="lab" style="left:40.5%;top:19px" title="09-17 Ihle：WeirdML 每任务平均费用，两年里常降超过 100 倍">09-17 Ihle：WeirdML 每任务平均费用，两年里常降超过 100 倍</span><span class="lab clamped" style="left:49.9%;top:83px" title="11-28 MIT 一组 v1：固定基准成绩每年约 5 到 10 倍；算法效率约 3 倍；跑前沿模型每年上升 3 到 18 倍">11-28 MIT 一组 v1：固定基准成绩每年约 5 到 10 倍；算法效率约 3 倍；跑前沿模型每年上升 3 到 18 倍</span></div><div class="axis"><span>2024-11-09</span><span>2026-12-19</span></div><ul class="evs show"><li>2024-11-12 a16z：固定 MMLU 门槛（42 与 83），同等性能的成本每年约降 10 倍；价格取自互联网档案（起点） · <a href="https://a16z.com/llmflation-llm-inference-cost/" target="_blank" rel="noopener">原文</a></li><li>2025-03-12 Epoch 第一版：GPT-4 级 GPQA 成绩每年降 40 倍；跨里程碑 9 到 900 倍 · <a href="https://epoch.ai/data-insights/llm-inference-price-trends" target="_blank" rel="noopener">原文</a></li><li>2025-09-17 Ihle：WeirdML 每任务平均费用，两年里常降超过 100 倍 · <a href="https://www.lesswrong.com/posts/ifSBamvobbyB9KWjK/inference-costs-for-hard-coding-tasks-halve-roughly-every" target="_blank" rel="noopener">原文</a></li><li>2025-11-28 MIT 一组 v1：固定基准成绩每年约 5 到 10 倍；算法效率约 3 倍；跑前沿模型每年上升 3 到 18 倍 · <a href="https://arxiv.org/abs/2511.23455v1" target="_blank" rel="noopener">原文</a></li><li>2026-03-23 MIT 一组 v2：历史报价取自 Artificial Analysis；GPQA 年降因子 5.315（90% 区间 2.449–11.534） · <a href="https://arxiv.org/html/2511.23455v2" target="_blank" rel="noopener">原文</a></li><li>2026-03-30 武汉大学 Du：GPT-3 输入价到 Gemini 2.0 Flash 输入价约 600 倍；旗舰输入价指数拟合 R² = 0.031 · <a href="https://arxiv.org/html/2603.28576v1" target="_blank" rel="noopener">原文</a></li><li>2026-09-22 Epoch 第二版：每季度约 47%、约每年 13 倍（确认） · <a href="https://epoch.ai/publications/the-plunging-price-of-thought" target="_blank" rel="noopener">原文</a></li></ul><p class="small">有 2 个时间点在图上放不下标签，完整清单见上方列表。</p><p class="small">红点是信号日（第二个独立方测出），实心蓝点是确认，虚线圈是我们自己的 agent 记下的日子。窄屏下看列表。</p>
+<div class="key"><div><strong>47% / 季度</strong>Epoch 2026-09-22：达到某一成绩水平的成本自 2023 年起每季度约降 47%，约每年 13 倍。换平均方法，GPQA 示例落在 42.9% 到 58.0%</div><div><strong>5.315 倍 / 年</strong>MIT 一组 v2 附录 C 表 1，GPQA 的年降因子，90% 区间 2.449 到 11.534。口径不统一和统计不确定性同时存在</div><div><strong>R² = 0.031</strong>Du 对旗舰档输入单价做指数下降拟合（12 个观测）。说明拟合不出平滑下降，不说明在涨</div></div>
+</div></header><nav class="scroll" aria-label="章节"><a href="../index.html">← 全部报告</a><a href="#route">判断路线</a><a href="#principle">原理</a><a href="#check">核对</a><a href="#read">影响与规律</a><a href="#ledger">来源台账</a><a href="#notes">来源与修订</a></nav><main id="main" tabindex="-1">
+<section class="band sec" id="route"><div class="wrap cols"><div><h2>判断路线</h2><ol class="route">
+<li class=""><p><span class="mv">起点</span><span class="st">一个被引用的倍数，和它背后的四种东西。</span>「AI 推理成本一年降 13 倍」出自 Epoch 2026-09-22 的《The plunging price of thought》，原句："The cost of achieving a given level of AI performance has fallen about 47% per quarter since 2023, or 13× per year."</p>
+<p>初稿把下面四种东西接成了一条线，这里先拆开：</p>
+<p class="twhint">左右滑动看完整表格</p><div class="tw" tabindex="0" role="region" aria-label="表格 1，可横向滚动"><table>
+<thead>
+<tr>
+<th>东西</th>
+<th>例子</th>
+<th>单位</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>固定成绩线的 token 单价</td>
+<td>a16z（MMLU 42/83）、Epoch 2025、MIT 一组</td>
+<td>每百万 token 的价格，在达标模型里取最低</td>
+</tr>
+<tr>
+<td>固定成绩线的评测费用</td>
+<td>Epoch 2026（按每题 token 消耗算一次跑分的美元成本）</td>
+<td>跑完一套题的钱</td>
+</tr>
+<tr>
+<td>某一档的输入单价拟合</td>
+<td>Du 的旗舰档</td>
+<td>输入价随时间的指数拟合</td>
+</tr>
+<tr>
+<td>每任务费用 / 真实账单</td>
+<td>Ihle 的 WeirdML 每任务平均费用；买方账单</td>
+<td>一个任务或一个月实际花的钱</td>
+</tr>
+</tbody>
+</table></div></li>
+<li class="fix"><p><span class="mv">核对</span><span class="st">测量不止三家，最早的是 2024-11-12。</span>初稿写「最早 2025-03，第二家 2025-11」，没查完。<a href="https://a16z.com/llmflation-llm-inference-cost/" target="_blank" rel="noopener">a16z 2024-11-12</a><sup class="led"><a href="#s-b1f331cc" title="看这条来源在台账里的原文引句">台账</a></sup>（Guido Appenzeller）："For an LLM of equivalent performance, the cost is decreasing by 10x every year."。方法（转述）：每月找达到 MMLU 42 分和 83 分的最便宜模型，历史价格取自互联网档案，输入输出价不同时取平均。42 分那条线从 GPT-3 的每百万 60 美元降到 0.06 美元，约 1,000 倍，用了三年。</p>
+<p class="twhint">左右滑动看完整表格</p><div class="tw" tabindex="0" role="region" aria-label="表格 1，可横向滚动"><table>
+<thead>
+<tr>
+<th>谁</th>
+<th>日期</th>
+<th>结论</th>
+<th>固定的是什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>a16z</td>
+<td>2024-11-12</td>
+<td>每年约 10 倍</td>
+<td>MMLU 42 / 83</td>
+</tr>
+<tr>
+<td>Epoch 第一版</td>
+<td>2025-03-12</td>
+<td>GPT-4 级 GPQA 成绩每年 40 倍；跨里程碑 9 到 900 倍</td>
+<td>各基准的成绩线</td>
+</tr>
+<tr>
+<td>MIT 一组（Gundlach、Lynch、Mertens、Thompson）</td>
+<td>v1 2025-11-28</td>
+<td>每年约 5 到 10 倍</td>
+<td>多个基准的成绩</td>
+</tr>
+<tr>
+<td>Epoch 第二版</td>
+<td>2026-09-22</td>
+<td>每季度约 47%，约每年 13 倍</td>
+<td>五个基准的成绩线，按评测费用</td>
+</tr>
+</tbody>
+</table></div>
+<p>初稿说 MIT 一组的定量结果出自 2026-03-23 的 v2，但 v1（2025-11-28）摘要里已经有："around 5× to 10× per year"、"algorithmic efficiency progress is around 3× per year"、"the price of running frontier models is rising between 3× to 18× per year"。所以这些数从 v1 起就有，不能倒放到 v2。</p></li>
+<li class="fix"><p><span class="mv">核对</span><span class="st">分母是成绩线，而且换模型和改价都算。</span>Epoch 2026 的曲线描述的是「每次都换到达标最便宜者」的用户，Epoch 自己写："when real users do not switch models so often, and therefore do not reap quite the same savings."。没有 API 的开源权重模型，用租用硬件的成本，原句是 "In each of these cases, the discrepancy between our direct costs and API pricing was less than 30%."。<strong>初稿台账里那句 "within 30% of API prices for five models that had both" 不是原文，是我合成的，撤回。</strong></p>
+<p>初稿在原理一节写「换模型，不是降价」「已发布模型的官方报价通常不降」。查 Mac 本机文件 reviews/evidence/inference-price-per-capability-20261220/epoch-2025.html（https://epoch.ai/data-insights/llm-inference-price-trends，2026-12-19T17:44:23Z 取得，HTTP 200，789,289 字节，sha256 d2b24e2f…677852），Epoch 2025 数据说明 Data 第 1 段逐字是："If the price of an LLM changed after its initial release, then we recorded that as a unique observation with the same model name, but a new price and "release" date."。第 2 段逐字是："All prices were a 3:1 weighted average of input and output token prices."，并写明聚合 "according to Artificial Analysis' methodology"，有一方 API 用一方价，没有则取各供应商中位数。这一段<strong>没有写「每百万 token」这个单位</strong>，复核转述里带的单位不挂在这句上。「改价」是来源自己纳入的通道，那两句撤回。</p></li>
+<li class="fix"><p><span class="mv">核对</span><span class="st">倍数为什么定不了级。</span></p><ul>
+<li>Epoch 2026 局限第 5 项（共 6 项）说平均方法有很多种，图 7 用 GPQA Diamond 作示例："The other options yield 42.9–58.0%."。这个区间的主体是 <strong>GPQA 示例</strong>，不是整体结论的区间；初稿把它写成整体的替代算法区间，改正。</li>
+<li>MIT 一组 v2 附录 C 表 1 里，GPQA-Diamond（Pareto Restricted, All License）的年降因子是 <strong>5.315</strong>，90% 置信区间 <strong>[2.449, 11.534]</strong>，n = 53。所以除了口径不统一，统计不确定性本身就很大。</li>
+<li>MIT 一组 v2 §2.1："We collect data on input and output token prices over time by gathering Internet Archive data from Artificial Analysis."</li>
+</ul></li>
+<li class=""><p><span class="mv">改判</span><span class="st">「前沿越来越贵」只有一家，R² = 0.031 不是第二家。</span>初稿把 MIT 的「跑前沿模型每年上升 3 到 18 倍」和 Du 的「旗舰价 R² = 0.031」拼成「两方各自测到」。Du（<a href="https://arxiv.org/html/2603.28576v1" target="_blank" rel="noopener">arXiv 2603.28576v1</a><sup class="led"><a href="#s-959f09c5" title="看这条来源在台账里的原文引句">台账</a></sup>）§3.2 把旗舰档定义为输入价高于每百万 5 美元。§4.2 式 (6) 对旗舰输入价做指数下降拟合，P = 15.79·e^(−0.193t)；表 2 旗舰行有 12 个观测（2024.03 至 2026.01），R² = 0.031。作者据此说，指数下降对旗舰档基本不适用。<strong>拟合不出下降，不等于在涨。</strong>所以前沿层只剩 MIT 一组的估计，降为<strong>线索</strong>。</p></li>
+<li class=""><p><span class="mv">改正</span><span class="st">600 倍的两个端点。</span>初稿写「名义最低 token 价五年半降约 600 倍」。Du §4.1 的端点是 <strong>GPT-3 输入价每百万 60 美元（2020-06）</strong> 和 <strong>Gemini 2.0 Flash 输入价 0.10 美元（2025-02）</strong>，都是输入价，不是「五年半里的最低价」序列。另记：Du 的引言把 Gemini 2.0 Flash 的时间写成 "By early 2026"，与 §4.1 的 2025-02 不一致。</p></li>
+<li class=""><p><span class="mv">改正</span><span class="st">推理溢价的时间顺序与反弹。</span>初稿写「入场后约两个季度内由 83 倍降至约 0.5 倍」。Du §4.4 表 3 的四行依次是：2024Q3 <strong>83.3</strong>、2024Q4 <strong>18.8</strong>、2025Q1 <strong>0.51</strong>、2025Q2 <strong>23.4</strong>。最后一季反弹回 23.4 倍，初稿漏了。31.5 是这四个比值的<strong>简单平均</strong>，一个只持续一季的 0.51 和其他季度同权。</p></li>
+<li class=""><p><span class="mv">改正</span><span class="st">「每任务费用没人测」与「真实账单缺序列」分开。</span>初稿写「没有任何一方公布每个任务实际花了多少的序列」。Ihle 2025-09-17 的文章（<a href="https://www.lesswrong.com/posts/ifSBamvobbyB9KWjK/inference-costs-for-hard-coding-tasks-halve-roughly-every" target="_blank" rel="noopener">链接</a><sup class="led"><a href="#s-2e46f790" title="看这条来源在台账里的原文引句">台账</a></sup>）在 The WeirdML data 一节给出图表，图注 "the average cost to solve a single task (in 5 iterations/model calls)"，正文说费用 "has dropped dramatically, often by &gt;100x over two years"。所以<strong>每任务费用有人测</strong>，还缺的是<strong>真实买方账单</strong>的完整序列。</p></li>
+<li class=""><p><span class="mv">撤回</span><span class="st">信号日 2025-11-28。</span>初稿的判据是「数不同就是独立、数相同就疑似照抄」，但这不能当判据。MIT v2 §2.1 写明历史报价取自 Artificial Analysis。Epoch 2025 按 Artificial Analysis 的方法聚合，36 个观察里有 9 个（GPT-3、GPT-3.5、Llama 2）由 Epoch 自己补价（同一 Mac 本机文件，Data 第 1 段）。a16z 用互联网档案。也就是说，至少两家共用 Artificial Analysis 的价格或聚合方法，独立性只到「方法相近、各自重做」。信号日改为<strong>未定</strong>。</p></li>
+<li class=""><p><span class="mv">共识腿</span><span class="st">不成立，也不替外界下结论。</span>TechSpot 2026-10-01 的转述（<a href="https://www.techspot.com/news/114055-cost-ai-performance-falling-fast-could-reshape-entire.html" target="_blank" rel="noopener">链接</a><sup class="led"><a href="#s-97c78981" title="看这条来源在台账里的原文引句">台账</a></sup>）第 3 段说，分析不看平均价格，而是 "tracks what it costs to get a model to perform at a certain standard"；第 4 段给出 GPQA Diamond 上 "at least 81.25%" 这条线。它自己交代了指标边界。初稿在判了不成立之后，又写「真正把 13 倍当成自己账单会降 13 倍的多半是二手聚合页」「买方其实知道账单在涨」，这两句没有样本，删掉。</p></li>
+<li class=""><p><span class="st">分开层级。</span></p><ul>
+<li><strong>测量层</strong>：确认。</li>
+<li><strong>倍数层</strong>：不定级。</li>
+<li><strong>前沿层</strong>：线索。</li>
+<li><strong>「R² = 0.031 证明越来越贵」</strong>：不成立。</li>
+<li><strong>每任务费用</strong>：确认（WeirdML）。</li>
+<li><strong>真实买方账单</strong>：空白。</li>
+<li><strong>共识腿</strong>：不成立。</li>
+<li><strong>投资层</strong>：不定级。</li>
+</ul></li>
+</ol></div><div><h2 id="principle">原理</h2><h3>四条线各自在动</h3>
+<div class="fig"><div class="lane"><span class="tag">四种东西，四条线</span><span class="box ">固定成绩线的最低单价</span><span class="linkstep"><span class="arr">→</span><span class="box t">更便宜的模型越过成绩线，或已发布模型改价</span></span><span class="linkstep"><span class="arr">→</span><span class="box ">两种通道都算</span></span></div><div class="lane"><span class="tag">固定成绩线的评测费用 &gt; [t]按每题 token 消耗算跑一次分的钱 &gt; Epoch 2026 的 47%／季度</span><span class="box ">某一档的输入单价拟合</span><span class="linkstep"><span class="arr">→</span><span class="box t">旗舰档指数拟合 R² = 0.031</span></span><span class="linkstep"><span class="arr">→</span><span class="box ">拟合不出下降，不等于上涨</span></span></div><div class="lane"><span class="tag">每任务费用与真实账单 &gt; [loop]WeirdML 有每任务费用 &gt; 买方账单缺完整序列</span><span class="box "></span></div><p class="cap">按各来源自己的定义画的示意。四条线回答四个问题，不能接成一条。</p></div>
+<h3>为什么账单可以在单价下降时上涨</h3>
+<p>账单是价格乘用量。推理模型每道题消耗的 token 更多，agent 把一次提问拆成多次调用。所以「每百万 token 更便宜」和「这个月花得更多」可以同时为真；后一半目前没有公开的完整序列。</p></div></div></section><section class="band sec" id="check"><div class="wrap"><h2>数字核对表</h2><p class="twhint">左右滑动看完整表格</p><div class="tw" tabindex="0" role="region" aria-label="表格 1，可横向滚动"><table>
+<thead>
+<tr>
+<th>数字</th>
+<th>数值类型</th>
+<th>谁说的</th>
+<th>原文 / 位置</th>
+<th>条件</th>
+<th>我们怎么用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>每年约 10 倍</td>
+<td>固定 MMLU 线最低价</td>
+<td>a16z 2024-11-12</td>
+<td>"the cost is decreasing by 10x every year"</td>
+<td>MMLU 42 / 83；输入输出价取平均</td>
+<td>采用</td>
+</tr>
+<tr>
+<td>每年 40 倍；9 到 900 倍</td>
+<td>固定成绩线最低价</td>
+<td>Epoch 2025-03-12</td>
+<td>"fell by 40x per year"；"ranging from 9x to 900x per year"</td>
+<td>视成绩线而定</td>
+<td>采用</td>
+</tr>
+<tr>
+<td>每年约 5 到 10 倍</td>
+<td>固定基准成绩价</td>
+<td>MIT v1 2025-11-28 摘要</td>
+<td>"around 5× to 10× per year"</td>
+<td>v1 已有</td>
+<td>采用</td>
+</tr>
+<tr>
+<td>5.315 [2.449, 11.534]</td>
+<td>GPQA 年降因子与 90% 区间</td>
+<td>MIT v2 附录 C 表 1</td>
+<td>n = 53</td>
+<td>Pareto Restricted, All License</td>
+<td>采用</td>
+</tr>
+<tr>
+<td>每年上升 3 到 18 倍</td>
+<td>跑前沿模型的价格</td>
+<td>MIT v1 摘要</td>
+<td>"rising between 3× to 18× per year"</td>
+<td>只有这一家</td>
+<td>采用为线索</td>
+</tr>
+<tr>
+<td>47% / 季度；约 13 倍 / 年</td>
+<td>固定成绩线评测费用</td>
+<td>Epoch 2026-09-22</td>
+<td>见上</td>
+<td>五个基准</td>
+<td>采用</td>
+</tr>
+<tr>
+<td>42.9%–58.0%</td>
+<td>平均方法敏感性</td>
+<td>Epoch 2026 局限第 5 项、图 7</td>
+<td>"The other options yield 42.9–58.0%."</td>
+<td>GPQA 示例</td>
+<td>采用，写明是示例</td>
+</tr>
+<tr>
+<td>小于 30%</td>
+<td>自算成本与 API 价差</td>
+<td>Epoch 2026</td>
+<td>"the discrepancy between our direct costs and API pricing was less than 30%"</td>
+<td>两者都有的模型</td>
+<td>采用；合成引句已撤</td>
+</tr>
+<tr>
+<td>约 600 倍</td>
+<td>两个输入价端点之比</td>
+<td>Du §4.1</td>
+<td>60 美元（GPT-3，2020-06）对 0.10 美元（Gemini 2.0 Flash，2025-02）</td>
+<td>输入价，两个点</td>
+<td>采用</td>
+</tr>
+<tr>
+<td>R² = 0.031</td>
+<td>旗舰输入价指数拟合</td>
+<td>Du §4.2 式 (6)、表 2</td>
+<td>P = 15.79·e^(−0.193t)，12 个观测</td>
+<td>旗舰 = 输入价 &gt; 5 美元</td>
+<td>采用为「拟合不出下降」</td>
+</tr>
+<tr>
+<td>83.3 / 18.8 / 0.51 / 23.4；31.5</td>
+<td>推理溢价</td>
+<td>Du §4.4 表 3</td>
+<td>2024Q3 至 2025Q2</td>
+<td>31.5 是简单平均</td>
+<td>采用，写全顺序</td>
+</tr>
+<tr>
+<td>每任务平均费用</td>
+<td>每任务费用</td>
+<td>Ihle 2025-09-17</td>
+<td>"the average cost to solve a single task (in 5 iterations/model calls)"</td>
+<td>WeirdML</td>
+<td>采用</td>
+</tr>
+</tbody>
+</table></div><h2>独立来源</h2><p>按命题拆：</p>
+<p class="twhint">左右滑动看完整表格</p><div class="tw" tabindex="0" role="region" aria-label="表格 1，可横向滚动"><table>
+<thead>
+<tr>
+<th>命题</th>
+<th>来源</th>
+<th>独立性</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>固定成绩线的最低价在降</td>
+<td>a16z、Epoch 2025、MIT 一组、Epoch 2026</td>
+<td>价格源部分重叠（MIT 用 Artificial Analysis 数据；Epoch 2025 按 Artificial Analysis 方法聚合、自补 9/36；a16z 用互联网档案）；a16z 是价格源最不重叠的一家</td>
+</tr>
+<tr>
+<td>跑前沿模型越来越贵</td>
+<td>只有 MIT 一组</td>
+<td>一家</td>
+</tr>
+<tr>
+<td>每任务费用在降</td>
+<td>Ihle（WeirdML）</td>
+<td>一家</td>
+</tr>
+<tr>
+<td>真实买方账单</td>
+<td>无</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div></div></section><section class="band sec" id="read"><div class="wrap cols2"><div><h2>为什么大家可能没注意到</h2><ul>
+<li>四种东西在转述里都会变成「推理成本」。</li>
+<li>敏感性区间、置信区间写在局限和附录里。</li>
+<li>每任务费用和买方账单常被当成一回事。</li>
+</ul><h2>可学的规律</h2><ul>
+<li><strong>逐字栏只放逐字。</strong> 合成的句子不能进引号。</li>
+<li><strong>日期分发布日和访问日。</strong></li>
+<li><strong>四种东西先拆开再比。</strong></li>
+<li><strong>拟合不出下降不等于在涨。</strong></li>
+<li><strong>一个比值序列要写全顺序，包括反弹。</strong></li>
+<li><strong>简单平均要说出来。</strong></li>
+<li><strong>独立性看数据源，不看数值是否相同。</strong></li>
+</ul><h2>对 Skills 的启示</h2><ul>
+<li><code>trace-back</code>：台账逐字栏写完后，逐条回原页搜原句，搜不到就改成转述。</li>
+<li><code>independent-count</code>：删去「数不同即独立、数相同即照抄」；按价格源判。</li>
+<li><code>write-report</code>：把「单价、评测费用、某档拟合、每任务费用、账单」列成固定的五格。</li>
+<li><code>review</code>：判了共识腿不成立以后，不再在别处替外界下结论。</li>
+</ul></div><div><h2>影响</h2><p><strong>事实层。</strong> 达到固定成绩线的最低价在下降，有多家各自测过；倍数随口径变，从每年约 5 倍到几百倍都有。</p>
+<p><strong>往前推（我的判断）。</strong> 对买方，更有用的不是单价曲线，而是每任务费用与账单。前者已经有人开始测（WeirdML），后者还没有公开的完整序列。</p>
+<p><strong>投资层：不定级。</strong></p><h2>可能看错的地方</h2><ul>
+<li>Epoch 2025 的 3:1 加权与改价纳入规则，已由 Mac 本机文件核到原句；原句不带「每百万 token」单位。</li>
+<li>MIT 一组 v2 只读到前十万字符；3 到 18 倍的上下端对应哪些模型没核。</li>
+<li>Du 文中 Gemini 2.0 Flash 的时间前后不一致（2025-02 与 "By early 2026"）。</li>
+<li>Ihle 文中每任务费用的具体美元数没在正文里读到，只有图注与 "&gt;100x over two years"。</li>
+</ul><h2>接下来看什么</h2><ul>
+<li><strong>前沿层的第二家</strong>：另一方用自己的数据估计「跑前沿模型的价格」随时间的变化。<strong>复查日 2027-06-30。</strong> 到期没有：维持线索。</li>
+<li><strong>真实买方账单</strong>：出现跨期、跨买方的推理支出序列（例如云厂商或支出管理平台公开的汇总）。<strong>复查日 2027-06-30。</strong> 到期没有：维持空白。</li>
+<li><strong>Epoch 下一版</strong>：是否给出标准误或改变平均方法。<strong>复查日 2027-03-31。</strong></li>
+<li><strong>证伪条件（对齐时间、单位、逻辑）</strong>：如果同一来源在 2027 年的数据里，用同一成绩线和同一计价口径测到最低价不再下降（例如年降因子的 90% 区间包含 1），就推翻测量层在该口径下的延续。如果第二家用自己的数据测到前沿运行价格下降，就推翻前沿层的方向。</li>
+</ul></div></div></section><section class="band sec" id="ledger"><div class="wrap"><h2>来源台账</h2><p class="small">正文里每个原文链接后面的「台账」二字，跳到下表对应那一行，那里有逐字引句、打开日期和这条来源用来证明什么。</p><h3>来源台账</h3>
+<p>分三段：本轮打开过、未重开、打不开。日期分两列：<strong>发布日</strong>是来源自己写的日期，<strong>打开日</strong>是我取到它的日期，两者不混用。逐字栏只放原文逐字；转述一律标「转述」。</p>
+<h3>本轮打开过</h3>
+<p class="twhint">左右滑动看完整表格</p><div class="tw" tabindex="0" role="region" aria-label="来源台账，可横向滚动"><table>
+<thead>
+<tr>
+<th>发布日</th>
+<th>打开日</th>
+<th>链接</th>
+<th>用来证明什么</th>
+<th>原文关键一句（逐字；转述另标）</th>
+</tr>
+</thead>
+<tbody>
+<tr id="s-915c4118">
+<td>2026-09-22</td>
+<td>2026-12-19</td>
+<td><a href="https://epoch.ai/publications/the-plunging-price-of-thought" target="_blank" rel="noopener">https://epoch.ai/publications/the-plunging-price-of-thought</a></td>
+<td>13 倍的出处、方法与它自己的限定</td>
+<td>"The cost of achieving a given level of AI performance has fallen about 47% per quarter since 2023, or 13× per year."；"we are comparing apples and oranges"；"real users do not switch models so often"；开源权重无 API 者用租用硬件成本：<strong>"In each of these cases, the discrepancy between our direct costs and API pricing was less than 30%."</strong>；局限一节第 5 条，GPQA 图 7："The other options yield 42.9–58.0%."（转述：局限共列 6 条，含 benchmaxxing、窗口短、未报标准误）</td>
+</tr>
+<tr id="s-f500c219">
+<td>2025-03-12</td>
+<td>2026-12-19</td>
+<td><a href="https://epoch.ai/data-insights/llm-inference-price-trends" target="_blank" rel="noopener">https://epoch.ai/data-insights/llm-inference-price-trends</a></td>
+<td>倍数取决于成绩线</td>
+<td>"the price to achieve GPT-4's performance on a set of PhD-level science questions fell by 40x per year"；"The rate of decline varies dramatically depending on the performance milestone, ranging from 9x to 900x per year."；"The fastest price drops in that range have occurred in the past year, so it's less clear that those will persist."</td>
+</tr>
+<tr id="s-f500c219-2">
+<td>2025-03-12</td>
+<td>2026-12-19（Mac）</td>
+<td>Mac 本机文件 reviews/evidence/inference-price-per-capability-20261220/epoch-2025.html（<a href="https://epoch.ai/data-insights/llm-inference-price-trends" target="_blank" rel="noopener">https://epoch.ai/data-insights/llm-inference-price-trends</a>，2026-12-19T17:44:23Z 取得，HTTP 200，789,289 字节，sha256 d2b24e2f…677852）</td>
+<td>改价纳入规则、计价加权、聚合方法、自补价格</td>
+<td>Data 第 1 段 "If the price of an LLM changed after its initial release, then we recorded that as a unique observation with the same model name, but a new price and "release" date."；"These prices made up 9 of the 36 unique observations shown in this data insight."；Data 第 2 段 "All prices were a 3:1 weighted average of input and output token prices."（原句无「每百万 token」单位）</td>
+</tr>
+<tr id="s-b1f331cc">
+<td>2024-11-12</td>
+<td>2026-12-19</td>
+<td><a href="https://a16z.com/llmflation-llm-inference-cost/" target="_blank" rel="noopener">https://a16z.com/llmflation-llm-inference-cost/</a></td>
+<td>比 Epoch 更早的第一家固定门槛测量</td>
+<td>"For an LLM of equivalent performance, the cost is decreasing by 10x every year."（转述：作者 Guido Appenzeller；MMLU 42 与 83 两条线；历史价格取自互联网档案；输入输出价取平均）</td>
+</tr>
+<tr id="s-2e46f790">
+<td>2025-09-17</td>
+<td>2026-12-19</td>
+<td><a href="https://www.lesswrong.com/posts/ifSBamvobbyB9KWjK/inference-costs-for-hard-coding-tasks-halve-roughly-every" target="_blank" rel="noopener">https://www.lesswrong.com/posts/ifSBamvobbyB9KWjK/inference-costs-for-hard-coding-tasks-halve-roughly-every</a></td>
+<td>每任务费用已有人测</td>
+<td>图注 "the average cost to solve a single task (in 5 iterations/model calls)"；正文 "often by &gt;100x over two years"（作者 Ihle，WeirdML）</td>
+</tr>
+<tr id="s-9096376c">
+<td>2025-11-28（v1）</td>
+<td>2026-12-19</td>
+<td><a href="https://arxiv.org/abs/2511.23455v1" target="_blank" rel="noopener">https://arxiv.org/abs/2511.23455v1</a></td>
+<td>第二组、前沿运行开销上升的唯一估计</td>
+<td>转述（摘要）：固定基准成绩下价格每年约降 5–10 倍；算法效率每年约 3 倍；跑前沿模型的成本每年升 3–18 倍。作者 Gundlach、Lynch、Mertens、Thompson</td>
+</tr>
+<tr id="s-3397224d">
+<td>2026-03-23（v2）</td>
+<td>2026-12-19</td>
+<td><a href="https://arxiv.org/html/2511.23455v2" target="_blank" rel="noopener">https://arxiv.org/html/2511.23455v2</a></td>
+<td>价格来源与区间</td>
+<td>§2.1 "Internet Archive data from Artificial Analysis"；附录 C 表 1 GPQA 年降因子 5.315，90% 区间 [2.449, 11.534]，n = 53</td>
+</tr>
+<tr id="s-959f09c5">
+<td>2026-03-30</td>
+<td>2026-12-19</td>
+<td><a href="https://arxiv.org/html/2603.28576v1" target="_blank" rel="noopener">https://arxiv.org/html/2603.28576v1</a></td>
+<td>名义口径端点；旗舰输入价拟合不出指数下降</td>
+<td>转述：§4.1 端点 GPT-3 输入价每百万 $60（2020-06）到 Gemini 2.0 Flash $0.10（2025-02）；§4.2 式 (6) P = 15.79·e^(−0.193t)，R² = 0.031，12 个观测；§4.4 推理溢价 83.3 / 18.8 / 0.51 / 23.4，31.5 为简单平均。作者 Mingdeng Du</td>
+</tr>
+<tr id="s-97c78981">
+<td>2026-10-01</td>
+<td>2026-12-19</td>
+<td><a href="https://www.techspot.com/news/114055-cost-ai-performance-falling-fast-could-reshape-entire.html" target="_blank" rel="noopener">https://www.techspot.com/news/114055-cost-ai-performance-falling-fast-could-reshape-entire.html</a></td>
+<td>转述方带了限定 → 共识腿不成立</td>
+<td>"there are reasons to be careful with those comparisons"；"price is not the only reason companies choose an AI provider"（转述：第 3–4 段解释了指标是 GPQA Diamond ≥81.25% 的最便宜模型，并点名 benchmaxxing）</td>
+</tr>
+</tbody>
+</table></div>
+<h3>终审撤回</h3>
+<ul>
+<li>初稿逐字栏里的 "within 30% of API prices for five models that had both" <strong>不是原文</strong>，是我合成的；原文见上表第一行粗体句，原文没有写「五个模型」。</li>
+<li>初稿日期栏把发布日与访问日混在一列，已拆开。</li>
+</ul>
+<h3>未重开</h3>
+<ul>
+<li>各厂商官网的历史报价页。</li>
+<li>Artificial Analysis 自己的指标页。</li>
+<li>写成「一年 50 倍」的聚合站点正文（只见标题）。</li>
+</ul>
+<h3>打不开</h3>
+<ul>
+<li>Tom's Hardware 那篇（URL 过长被 WebFetch 拒绝），改用 TechSpot 判共识腿。</li>
+</ul></div></section><footer class="band foot" id="notes"><div class="wrap cols2"><div><h3>用到的信息源</h3><ul>
+<li>Epoch 2026-09-22 报告；Epoch 2025-03-12 数据洞察。</li>
+<li>MIT 一组 arXiv 2511.23455 v1（2025-11-28）与 v2（2026-03-23）。</li>
+<li>Du arXiv 2603.28576v1（2026-03-30）。</li>
+<li>a16z 2024-11-12；Ihle 2025-09-17。</li>
+<li>TechSpot 2026-10-01。</li>
+</ul><h3>没用到的</h3><ul>
+<li>Epoch 2025 数据说明的方法段（读取截断）。</li>
+<li>各厂商官网的历史报价页。</li>
+<li>Artificial Analysis 自己的指标页。</li>
+</ul></div><div><h3>看过但没采用</h3><ul>
+<li>把同一件事写成「一年 50 倍」的聚合页（只见标题）。</li>
+</ul><h3>修订记录</h3><ul>
+<li>2026-12-19 · Claude · 初稿。</li>
+<li>2026-12-20 · Claude · 终审（Codex 14 条，退回重做）。本轮重开：Epoch 2026（30% 原句、局限 6 项、42.9–58.0% 属 GPQA 示例图 7、47% 原句）；Epoch 2025（40 倍、9–900 倍原句）；MIT v1 摘要三个数；MIT v2 §2.1（Artificial Analysis）与附录 C 表 1（5.315，[2.449, 11.534]）；Du §3.2、§4.1、§4.2 式 (6)、表 2、§4.4 表 3；a16z 2024-11-12 方法；Ihle 2025-09-17；TechSpot 第 3–4 段。撤回：台账合成引句 "within 30% of API prices for five models that had both"；前沿层两家确认（降为线索）；R² = 0.031 作为越来越贵的证据；600 倍是五年半最低价；推理溢价漏写 2025Q2 反弹与简单平均；最早 2025-03；把 v2 结果倒放到 v1；以数值异同判独立（信号日 2025-11-28 改未定）；「换模型，不是降价」；「每任务费用没人测」；共识腿判定后的两句无样本推断；台账日期混用发布日与访问日。Epoch 2025 的 3:1 加权与改价纳入规则先标复核核到、我未自开，随后由 Mac 本机文件（sha256 d2b24e2f…）核到，并收窄：原句无「每百万 token」单位；补记 Epoch 自补 9/36 个观察、聚合沿用 Artificial Analysis 方法。</li>
+</ul></div></div></footer>
+</main>
+</body></html>

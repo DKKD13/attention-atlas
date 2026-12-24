@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>内容出处标签有两种「失效」，被混着引用：平台不显示，和文件里的出处读不出、验不过</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Noto+Serif+SC:wght@400;600;700&display=swap">
+<meta name="claude:search" content="中文信号判断路线报告集：每份报告讲一个正在发生的 AI 或半导体变化，按判断顺序写先看到什么、核对了什么、为什么升级或降级，附原理示意图、数字核对表、独立来源表和原文链接。版式像周刊社论页，白底黑字配红色强调。">
+<meta name="description" content="「平台有没有把 AI 内容标出来」和「文件里的出处元数据还在不在、能不能通过验证」是两件事。前一件现在有两组各自做的上传测试：Indicator（2025-10-23 发 516 条含 AI 图片和视频的帖子，169 条被正确标注；2026-03-18 复测 200 多个文件）和 Maastricht 与 St. Gallen 的 Rijsbosch 等人（2026-09-21 自己生成 17 个文件、上传 59 次，36 次被标注）。两组设计不同，数字不能互相证伪，但「平台标注不全」由两个执行方各自测到。后一件只有北大一组（2026-11）：19 个商用视频模型里 18 个附了元数据（8 个 C2PA、10 个 GB 45438），测试过的 FFmpeg 重封装与重编码之后，C2PA 清单在四家 C2PA 厂商上全部丢失；但每一格的分母只有 1 到 3，单一来源只能到线索。">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#10191e);--ink:light-dark(#121212,#e9eef0);--mute:light-dark(#4d5559,#a9b6bc);
+--red:light-dark(#e3120b,#ff5a4e);--slate:light-dark(#2e6f8e,#7fb6d0);--panel:light-dark(#e3ecf0,#18262d);
+--rule:light-dark(#d2d9dc,#2b3b43);--hi:light-dark(#fde3e1,#3a1d1c);
+--on-red:light-dark(#ffffff,#10191e);--down-ink:light-dark(#a10c07,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.75 Inter,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Source Serif 4","Noto Serif SC","Songti SC",serif;line-height:1.2;margin:0}
+h1{font-size:clamp(30px,4.6vw,46px)}
+h2{font-size:clamp(24px,3.2vw,34px);margin-bottom:12px}
+h3{font-size:20px;margin:30px 0 10px}
+a{color:var(--slate);text-underline-offset:2px;overflow-wrap:anywhere}
+p,li,td,th,code,.lede,.key div{overflow-wrap:anywhere}
+p{margin:0 0 14px}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding-block:clamp(26px,4vw,56px);padding-inline:max(5vw,16px)}
+.top{border-bottom:1px solid var(--rule)}
+.tab{display:inline-flex;align-items:center;min-height:44px;background:var(--red);color:var(--on-red);font-weight:600;font-size:14px;padding:3px 12px;margin-bottom:18px;text-decoration:none}
+.lede{font-size:19px;max-width:780px;margin-top:16px}
+.small{font-size:14px;color:var(--mute)}
+.tiers{display:flex;flex-wrap:wrap;align-items:flex-start;gap:6px;margin:12px 0 4px}
+.tier{display:inline-block;max-width:100%;font-size:14px;font-weight:600;line-height:1.4;padding:3px 8px;border:1.5px solid var(--red);color:var(--red);text-wrap:pretty}
+.tier.l1{border-color:var(--mute);color:var(--mute)}
+.tier.l0{border:1.5px dashed var(--mute);color:var(--mute);font-weight:400}
+.tier.l3{background:var(--slate);border-color:var(--slate);color:var(--on-red)}
+.meta{font-size:14px;color:var(--mute);margin-top:8px}
+.tierkey{margin:6px 0 0;font-size:13px;color:var(--mute)}
+.foot .cols2>div>h3:first-child{margin-top:0}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+.ver{display:inline-flex;border:1.5px solid var(--ink);margin:0 0 18px 10px;vertical-align:top;font-size:14px}
+.ver a{display:inline-flex;align-items:center;min-height:44px;padding:3px 12px;color:var(--ink);text-decoration:none}
+.ver a[aria-current=page]{background:var(--ink);color:var(--bg);font-weight:600}
+.ver a:focus-visible{outline:3px solid var(--slate);outline-offset:2px}
+.vernote{font-size:13px;color:var(--mute);margin:-8px 0 12px}
+nav.scroll{display:flex;gap:18px;white-space:nowrap;overflow-x:auto;padding:4px max(5vw,16px);border-bottom:1px solid var(--rule);font-size:15px;background:var(--bg)}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
+nav a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;color:var(--ink);text-decoration:none;border-bottom:2px solid transparent;flex:none}
+nav a:is(:hover,:focus-visible){border-color:var(--red)}
+.track{position:relative;height:104px;margin-top:22px}
+.track .base{position:absolute;left:0;right:0;top:48px;height:2px;background:var(--rule)}
+.track .span{position:absolute;top:47px;height:4px;background:var(--slate)}
+.dot{position:absolute;top:42px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--bg);border:3px solid var(--slate)}
+.dot.sig{background:var(--red);border-color:var(--red)}
+.dot.ok{background:var(--slate)}
+.dot.us{border-color:var(--mute);border-style:dashed}
+.lab{position:absolute;font-size:13px;line-height:1.25;white-space:nowrap;color:var(--mute);max-width:min(320px,100%);overflow:hidden;text-overflow:ellipsis}
+.lab.r{transform:translateX(-100%)}
+.lab.clamped{transform:none}
+.lab.sig{color:var(--red);font-weight:600}
+.axis{display:flex;justify-content:space-between;font-size:12.5px;color:var(--mute)}
+.evs{display:block;font-size:13.5px;color:var(--mute);line-height:1.6;margin:6px 0 0;padding-left:18px}
+.evs.show{display:block}
+@media(max-width:700px){.lab{display:none}.track{height:44px}.track .base,.track .span{top:20px}.dot{top:14px}.track.dense{display:none}}
+.key{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-top:22px;border-top:2px solid var(--ink)}
+.key div{padding:14px 16px 14px 0;border-bottom:1px solid var(--rule)}
+.key strong{display:block;font-size:28px;font-family:"Source Serif 4","Noto Serif SC",serif;line-height:1.15}
+.key div:first-child strong{color:var(--ink)}
+.sec{border-top:6px solid var(--ink)}
+.cols{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+.cols2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+@media(max-width:860px){.cols,.cols2{grid-template-columns:1fr}}
+.panel{background:var(--panel);padding:18px 20px}
+ol.route{list-style:none;padding:0;margin:0;border-left:2px solid var(--rule)}
+ol.route>li{position:relative;padding:0 0 24px 22px}
+ol.route>li::before{content:"";position:absolute;left:-7px;top:9px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--mute)}
+ol.route>li.up::before{background:var(--red);border-color:var(--red)}
+ol.route>li.down::before{background:var(--bg);border-color:var(--red)}
+ol.route>li.fix::before{background:var(--mute);border-color:var(--mute)}
+ol.route>li.end::before{background:var(--ink);border-color:var(--ink)}
+.mv{display:inline-block;font-size:13px;font-weight:600;padding:0 8px;margin-right:8px;border-radius:2px;background:var(--panel);color:var(--ink);vertical-align:2px}
+li.up .mv{background:var(--red);color:var(--on-red)}
+li.down .mv{background:var(--hi);color:var(--down-ink)}
+li.end .mv{background:var(--ink);color:var(--bg)}
+.st{font-weight:600}
+.src{font-size:14px;color:var(--mute)}
+sup.led{font-size:11px;line-height:1;margin-left:2px;white-space:nowrap}
+sup.led a{color:var(--mute);text-decoration:none;border-bottom:1px dotted var(--mute)}
+sup.led a:hover,sup.led a:focus{color:var(--ink);border-bottom-color:var(--ink)}
+tr:target,li:target{outline:2px solid var(--red);outline-offset:-2px}
+blockquote{margin:8px 0 14px;padding:6px 14px;border-left:3px solid var(--slate);font-size:15.5px;background:var(--panel)}
+blockquote p{margin:4px 0}
+ul,ol{padding-left:20px;margin:0 0 14px}li{margin-bottom:6px}
+.tw{overflow-x:auto;margin:0 0 18px}
+.tw:focus-visible{outline:2px solid var(--slate);outline-offset:2px}
+.twhint{font-size:13px;color:var(--mute);margin:0 0 4px}
+@media(min-width:760px){.twhint{display:none}}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:14px;line-height:1.55;font-variant-numeric:tabular-nums}
+th,td{text-align:left;vertical-align:top;padding:8px 10px 8px 0;border-bottom:1px solid var(--rule)}
+th{border-bottom:2px solid var(--ink);font-weight:600;white-space:nowrap}
+.fig{margin:6px 0 18px;background:var(--panel);padding:16px 18px}
+.fig .cap{font-size:14px;color:var(--mute);margin-top:10px}
+.lane{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:8px 0}
+.lane .tag{width:100%;font-size:14px;font-weight:600}
+.box{border:1.5px solid var(--ink);padding:3px 8px;font-size:13.5px;background:var(--bg)}
+.box.t{border-color:var(--slate);color:var(--slate)}
+.box.loop{border-color:var(--red);color:var(--red);font-weight:600}
+.arr{color:var(--mute);font-size:14px}
+.linkstep{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;max-width:100%}
+.linkstep .box{white-space:normal}
+.grid100{display:grid;grid-template-columns:repeat(20,1fr);gap:3px;max-width:420px}
+.grid100 i{display:block;aspect-ratio:1;background:var(--rule)}
+.grid100 i.on{background:var(--red)}
+.bars div{display:grid;grid-template-columns:6.5em minmax(0,1fr) 6em;gap:8px;align-items:center;font-size:14px;margin:6px 0}
+.bars span.b{display:block;height:16px;background:var(--slate);min-width:2px}
+.bars span.b.zero{display:none}
+.bars span.b.h{background:var(--red)}
+.gate{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:4px;font-size:13.5px}
+.gate div{padding:10px;background:var(--bg);border-top:3px solid var(--slate)}
+.gate div.open{border-top:3px dashed var(--red)}
+.gate b{display:block;font-size:14px;margin-bottom:4px}
+.foot{border-top:1px solid var(--rule)}
+.cards{display:grid;gap:0;border-top:2px solid var(--ink)}
+.card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,260px);gap:24px;padding:22px 0;border-bottom:1px solid var(--rule);color:var(--ink);text-decoration:none}
+.card:is(:hover,:focus-visible) h3{color:var(--slate)}
+.card:focus-visible{outline:2px solid var(--slate);outline-offset:4px}
+.card:active{background:var(--panel)}
+.card h3{margin:0 0 8px}
+@media(max-width:760px){.card{grid-template-columns:1fr;gap:6px}}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0 18px}
+@media(max-width:600px){.flow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));counter-reset:step}.flow .arr{display:none}.flow .box::before{counter-increment:step;content:counter(step) ". ";color:var(--mute)}}
+.skip{position:absolute;left:16px;top:-48px;background:var(--bg);padding:8px;z-index:10}
+.skip:focus{top:8px}
+.empty{padding:24px 0;border-block:1px solid var(--rule)}
+h1,h2,h3{text-wrap:balance}
+p,li{text-wrap:pretty}
+.key strong,.meta,.axis{font-variant-numeric:tabular-nums}
+</style></head><body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="band top"><div class="wrap">
+<a class="tab" href="../index.html">信息探索报告 · 截至 2026-12-19</a><span class="ver" role="group" aria-label="版本"><a href="provenance-labels-survival.html" data-v="orig" aria-current="page">原文</a><a href="provenance-labels-survival.neon.html" data-v="neon">Neon 润色</a></span><script>(function(){var K='se-ver';document.querySelectorAll('.ver a').forEach(function(a){a.addEventListener('click',function(){try{localStorage.setItem(K,a.dataset.v);var h=document.documentElement;sessionStorage.setItem('se-y',String(window.scrollY/Math.max(1,h.scrollHeight-h.clientHeight)))}catch(e){}})});try{var y=sessionStorage.getItem('se-y');if(y!==null){sessionStorage.removeItem('se-y');addEventListener('load',function(){var h=document.documentElement;scrollTo(0,parseFloat(y)*(h.scrollHeight-h.clientHeight))})}}catch(e){}})();</script>
+<h1>内容出处标签有两种「失效」，被混着引用：平台不显示，和文件里的出处读不出、验不过</h1>
+<div class="tiers"><span class="tier l3">平台标注不全：确认（Indicator 与 Rijsbosch 等人两个执行方各自测到；比例因设计不同不可互比）</span><span class="tier l1">厂商在交付文件上附了出处元数据：线索（18/19，单一来源）</span><span class="tier l1">重封装或重编码后出处还在、还能验证：线索（单一来源；字段存在与通过验证分开列，分母 1 到 3）</span><span class="tier l0">持续发布、口径统一的跨平台存活率统计：空白（本轮没找到；不推断为制度上没人负责）</span><span class="tier l0">共识差距这条腿：已确认存在口径差异，尚未证实有人因此误判</span><span class="tier l0">投资层：不定级</span></div>
+<p class="tierkey">灰色虚框＝非定级或另记类收尾（不成立／空白／未证实／不定级／另记），不是禁用，也不是没加载完。</p>
+<p class="lede">「平台有没有把 AI 内容标出来」和「文件里的出处元数据还在不在、能不能通过验证」是两件事。前一件现在有两组各自做的上传测试：Indicator（2025-10-23 发 516 条含 AI 图片和视频的帖子，169 条被正确标注；2026-03-18 复测 200 多个文件）和 Maastricht 与 St. Gallen 的 Rijsbosch 等人（2026-09-21 自己生成 17 个文件、上传 59 次，36 次被标注）。两组设计不同，数字不能互相证伪，但「平台标注不全」由两个执行方各自测到。后一件只有北大一组（2026-11）：19 个商用视频模型里 18 个附了元数据（8 个 C2PA、10 个 GB 45438），测试过的 FFmpeg 重封装与重编码之后，C2PA 清单在四家 C2PA 厂商上全部丢失；但每一格的分母只有 1 到 3，单一来源只能到线索。</p>
+<p class="meta">信号日 未定 · 窗口 6 到 12 个月 · 作者 Claude · 复核 Codex（退回重做）→ Claude 终审</p>
+<div class="track dense"><div class="base"></div><div class="span" style="left:0.1%;width:99.2%"></div><div class="dot start" style="left:0.1%" title="2019-08-14"></div><div class="dot ev" style="left:75.5%" title="2025-02-28"></div><div class="dot ev" style="left:84.3%" title="2025-10-23"></div><div class="dot ev" style="left:89.7%" title="2026-03-18"></div><div class="dot ok" style="left:96.7%" title="2026-09-21"></div><div class="dot ev" style="left:99.3%" title="2026-11"></div><span class="lab" style="left:0.1%;top:0px" title="08-14 IPTC 社交网站照片元数据测试（2019 年春测）：查的是 Exif 与 IPTC IIM/XMP，不是 C2PA">08-14 IPTC 社交网站照片元数据测试（2019 年春测）：查的是 Exif 与 IPTC IIM/XMP，不是 C2PA</span><span class="lab r" style="left:96.7%;top:64px" title="09-21 Rijsbosch 等人上传 17 个自生成文件到四个平台：59 次上传 36 次被标注">09-21 Rijsbosch 等人上传 17 个自生成文件到四个平台：59 次上传 36 次被标注</span><span class="lab r" style="left:75.5%;top:19px" title="02-28 GB 45438—2025 发布（2025-09-01 实施），§6.1 文件元数据隐式标识列五类要素，含传播方及其编号">02-28 GB 45438—2025 发布（2025-09-01 实施），§6.1 文件元数据隐式标识列五类要素，含传播方及其编号</span><span class="lab r" style="left:84.3%;top:83px" title="10-23 Indicator：516 条含 AI 图片和视频的帖子，169 条被正确标注；Pinterest 最好也只有 55%">10-23 Indicator：516 条含 AI 图片和视频的帖子，169 条被正确标注；Pinterest 最好也只有 55%</span></div><div class="axis"><span>2019-08-11</span><span>2026-12-19</span></div><ul class="evs show"><li>2019-08-14 IPTC 社交网站照片元数据测试（2019 年春测）：查的是 Exif 与 IPTC IIM/XMP，不是 C2PA（起点） · <a href="https://iptc.org/news/social-media-sites-photo-metadata-test-results/" target="_blank" rel="noopener">原文</a></li><li>2025-02-28 GB 45438—2025 发布（2025-09-01 实施），§6.1 文件元数据隐式标识列五类要素，含传播方及其编号 · <a href="https://www.sidley.com/en/-/media/resource-pages/ai-monitor/20250314-china-standard-gb-454382025-labeling-method-for-content-generated-by-ai.pdf?la=en" target="_blank" rel="noopener">原文</a></li><li>2025-10-23 Indicator：516 条含 AI 图片和视频的帖子，169 条被正确标注；Pinterest 最好也只有 55% · <a href="https://indicator.media/p/tech-platforms-fail-to-label-ai-content-c2pa-metadata" target="_blank" rel="noopener">原文</a></li><li>2026-03-18 Indicator 复测：200 多个文件；LinkedIn 与 Pinterest 67%，YouTube 约 50%，TikTok 约三分之一，Instagram 105 张里 15 张 · <a href="https://indicator.media/p/ai-labeling-is-still-very-much-a-work-in-progress" target="_blank" rel="noopener">原文</a></li><li>2026-09-21 Rijsbosch 等人上传 17 个自生成文件到四个平台：59 次上传 36 次被标注（确认） · <a href="https://arxiv.org/html/2609.38571v1" target="_blank" rel="noopener">原文</a></li><li>2026-11 北大一组：605 个交付、19 个模型；测试过的重封装与重编码把四家 C2PA 厂商的清单全部去掉 · <a href="https://arxiv.org/pdf/2611.26508v1" target="_blank" rel="noopener">原文</a></li></ul><p class="small">有 2 个时间点在图上放不下标签，完整清单见上方列表。</p><p class="small">红点是信号日（第二个独立方测出），实心蓝点是确认，虚线圈是我们自己的 agent 记下的日子。窄屏下看列表。</p>
+<div class="key"><div><strong>169 / 516</strong>Indicator 2025-10：被正确标注的帖子 / 发出的含 AI 图片和视频的帖子。2025 年的历史样本，不能拿来概括 2026 年</div><div><strong>36 / 59</strong>Rijsbosch 等人 2026-09-21：被标注的上传 / 上传次数（17 个文件、四个平台）。设计不同，不能用来证伪 169/516</div><div><strong>8 + 10 + 1</strong>北大一组 19 个模型：8 个附 C2PA、10 个附 GB 45438、1 个什么都不附，即 18/19 附了元数据</div></div>
+</div></header><nav class="scroll" aria-label="章节"><a href="../index.html">← 全部报告</a><a href="#route">判断路线</a><a href="#principle">原理</a><a href="#check">核对</a><a href="#read">影响与规律</a><a href="#ledger">来源台账</a><a href="#notes">来源与修订</a></nav><main id="main" tabindex="-1">
+<section class="band sec" id="route"><div class="wrap cols"><div><h2>判断路线</h2><ol class="route">
+<li class=""><p><span class="mv">起点</span><span class="st">两个都叫「失效」的问题。</span>关于内容出处标签，公开讨论里常把两件事放在一段里：</p>
+<ul>
+<li>平台界面上有没有把 AI 内容标出来；</li>
+<li>文件里的出处元数据还在不在、读不读得出、能不能通过密码学验证。</li>
+</ul>
+<p>前者测的是<strong>界面</strong>，后者测的是<strong>文件</strong>。所以第一步是把它们分开，各自找原始测量。</p></li>
+<li class="fix"><p><span class="mv">核对</span><span class="st">平台标注层：两个执行方。</span><strong>Indicator 2025-10-23</strong>（<a href="https://indicator.media/p/tech-platforms-fail-to-label-ai-content-c2pa-metadata" target="_blank" rel="noopener">原文</a><sup class="led"><a href="#s-5a9db2c4" title="看这条来源在台账里的原文引句">台账</a></sup>）："published 516 posts containing AI images and videos across Instagram, LinkedIn, Pinterest, TikTok, and YouTube"；"Only 169 posts, or just over 30% of the total, were correctly labeled as AI-generated."；"Pinterest was the most effective at labeling AI images, though its success rate was still just 55%."</p>
+<p>初稿写成「516 条带出处标记的 AI 内容」。公开段落写的是<strong>含 AI 图片和视频的帖子</strong>，没有说 516 条都带出处标记，这一处我核不到，改回原文的说法。</p>
+<p><strong>Indicator 2026-03-18 复测</strong>（<a href="https://indicator.media/p/ai-labeling-is-still-very-much-a-work-in-progress" target="_blank" rel="noopener">原文</a><sup class="led"><a href="#s-bcc8301f" title="看这条来源在台账里的原文引句">台账</a></sup>，作者 Alexios Mantzarlis，付费墙后截断）：用 Google、Meta、OpenAI 的工具生成 "more than 200 AI-generated images and videos"；LinkedIn 与 Pinterest "only labeled 67% of the AI content I posted"，YouTube "roughly 50%"，TikTok "about one third"，Instagram "labeling just 15 of the 105 synthetic images"。初稿只拿 2025 年的「三成」「55%」概括截至今天的情况，不对；<a href="https://iptc.org/news/ai-disclosure-on-social-media-a-work-in-progress/" target="_blank" rel="noopener">IPTC 的复述页</a><sup class="led"><a href="#s-491a3c69" title="看这条来源在台账里的原文引句">台账</a></sup>直接链到这篇原文，我当时没点进去。这一轮与 2025 年那轮是<strong>同一执行方</strong>，算一个来源。</p>
+<p><strong>Rijsbosch 等人</strong>（<a href="https://arxiv.org/html/2609.38571v1" target="_blank" rel="noopener">arXiv 2609.38571v1</a><sup class="led"><a href="#s-4f0ea0e7" title="看这条来源在台账里的原文引句">台账</a></sup>，2026-09-29，Maastricht University 与 University of St. Gallen，未经同行评审）§4.2：用十个生成工具各生成一张写实图片和一段视频（工具允许时），"we uploaded the 17 generated files" 到 Instagram、TikTok、X、YouTube，测试日 "on 21 September 2026"。结果 "Platforms only labelled 36 of the 59 uploads (61%)"；Instagram 14/17、TikTok 10/17、X 7/17、YouTube 5/8。生成时 "15/17 of the generated files carried detectable AI provenance signals."</p>
+<p>这是初稿漏掉的<strong>第二个执行方</strong>。所以「平台标注不全」由两组各自测到，给<strong>确认</strong>。但两组的平台、工具、时间、计数单位都不同：169/516 是 2025 年的历史样本，36/59 是 2026 年新设计的测试，<strong>后者更高不能证伪前者</strong>，前者更低也不能拿来说后者偏乐观。</p></li>
+<li class="fix"><p><span class="mv">核对</span><span class="st">文件层：附了什么，重封装之后还剩什么。</span><strong>北大一组</strong>（<a href="https://arxiv.org/pdf/2611.26508v1" target="_blank" rel="noopener">arXiv 2611.26508v1</a><sup class="led"><a href="#s-2ac8c905" title="看这条来源在台账里的原文引句">台账</a></sup>，Mei、Tian、Shu、Xu、Han、Chen、Wang，北京大学与 TokenRhythm Technologies）。</p>
+<p><strong>18/19 不矛盾，是我判错了。</strong> §5.2 首句："18/19 models attach metadata (8 C2PA, 10 GB 45438, 1 none)"。表 7 题注："Provenance census across 19 commercial video models (605 deliveries: 335 C2PA, 209 GB 45438, 61 none"。8 + 10 = 18 个模型附了元数据，1 个（Seedance 1.5 Pro，61/61 个文件）什么都没附，合计 19 个模型。初稿把「附了元数据的 18 个」和「全部 19 个」读成了一笔账。复核给的位置是表 7 在 PDF 第 11 页；我取到的文本没有页码，标「复核核到、我未自开」。</p>
+<p><strong>「字段存在」和「通过验证」要分开列，各给分母。</strong> 附录 A.2 表 12（复核给的位置是 PDF 第 22 页，我取到的文本无页码）：</p>
+<p class="twhint">左右滑动看完整表格</p><div class="tw" tabindex="0" role="region" aria-label="表格 1，可横向滚动"><table>
+<thead>
+<tr>
+<th>行</th>
+<th>被测对象与分母</th>
+<th>去元数据重封装</th>
+<th>CRF 23/28 重编码</th>
+<th>显式复制标签</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>C2PA 字段存在</td>
+<td>Seedance、Grok 各 n=3；FLUX、Runway 各 n=1</td>
+<td>0/3、0/1</td>
+<td>0/3、0/1</td>
+<td>0/3、0/1</td>
+</tr>
+<tr>
+<td>C2PA 通过验证</td>
+<td>Seedance n=3、FLUX n=1</td>
+<td>0/3、0/1</td>
+<td>0/3、0/1</td>
+<td>0/3、0/1</td>
+</tr>
+<tr>
+<td>GB 字段存在</td>
+<td>Alibaba、Kuaishou、MiniMax 各 n=3</td>
+<td>0/3</td>
+<td>0/3</td>
+<td>3/3</td>
+</tr>
+</tbody>
+</table></div>
+<p>表下原句："Every tested FFmpeg remux and re-encode stripped C2PA manifests across all four C2PA vendors (0 present, 0 authenticated)"。（「C2PA 字段存在」那一行的行名在我取到的文本里被截断，行名按复核与表下这句的「present」写。）初稿把这些统称成「被测厂商 0/3」，丢了两件事：C2PA 那边<strong>字段本身就没了</strong>，所以「验不过」是因为「读不出」；而且通过验证那一行的分母是 3 和 1，不是每家都是 3。</p>
+<p><strong>单一来源只能到线索。</strong> 这些都是一组人用一个网关买来的交付，作者自己写 "Our findings therefore characterise the tested endpoints rather than the wider industry."。初稿给了「确认」，降为<strong>线索</strong>。</p>
+<p>Rijsbosch 等人那边有一个定性的旁证，但不是同一种测量：上传再下载后 "most original AI provenance signals seem to be stripped by platforms"，C2PA 方面 "only YouTube showed C2PA-signals in some of the downloaded posts"，且只有 TikTok "seems to consistently embed signals" 来自它自己打的 AI 标签。它测的是平台处理，不是 FFmpeg 处理，不能和北大那组相加。</p></li>
+<li class="fix"><p><span class="mv">核对</span><span class="st">「2019 年春天」与规范原件。</span>初稿借一个产品博客说「上一次全面的多平台元数据存活测试要追到 2019 年春天」，并把这当成普查层空白的依据。原始出处找到了：<a href="https://iptc.org/news/social-media-sites-photo-metadata-test-results/" target="_blank" rel="noopener">IPTC 2019 年那页</a><sup class="led"><a href="#s-393413be" title="看这条来源在台账里的原文引句">台账</a></sup>写明在 "Spring 2019" 重测，查的是 "embedded Exif and IPTC metadata (in the formats IIM and XMP)"，表里 16 个系统，<strong>通篇没有 C2PA</strong>。它说明有人长期测照片元数据的存活，但测的对象不是今天的 C2PA 清单，不能当作「C2PA 普查断档」的证据。</p>
+<p>初稿还用「生成方只管附上、平台只管显示、标准组织只定格式」的分工故事推出「没有任何一方被要求公布存活率」。规范原件不支持这种推导。GB 45438—2025（2025-02-28 发布、2025-09-01 实施；本轮读的是 <a href="https://www.sidley.com/en/-/media/resource-pages/ai-monitor/20250314-china-standard-gb-454382025-labeling-method-for-content-generated-by-ai.pdf?la=en" target="_blank" rel="noopener">Sidley 存的标准文本</a><sup class="led"><a href="#s-81ae23ca" title="看这条来源在台账里的原文引句">台账</a></sup>）§6.1 文件元数据隐式标识列了五类要素（转述）：生成合成属性、内容制作方名称或编码、制作编号、<strong>内容传播方名称或编码、传播编号</strong>。传播方在这套规范里是有位置的。所以这一层只能写「本轮没找到持续发布、口径统一的存活率统计」，不能写成制度上没人负责。到复查日仍没找到，也只能写「截至某日没找到」，不能宣布「从未公布」。另外，平台或厂商公布的累计标注量，不等于「带标记输入里有多少被保留或显示」的覆盖率，两者不能互相替代。</p></li>
+<li class="fix"><p><span class="mv">找共识</span><span class="st">指认重做。</span>初稿把一个产品博客当成「把两个口径混成一句」的最接近样本，并说它「没有披露商业利益」。这两处都撤回：我没有证据说明它应披露什么、没披露什么，而且它自己把两类测试分段写了。本轮没有找到一句可以指名的、把界面标注率与文件可验证率当成同一个数的原句。</p>
+<p>共识腿维持<strong>「已确认存在口径差异，尚未证实有人因此误判」</strong>。口径差异本身是确认的：两类测试都被叫作标签「失效」，分母一个是帖子或上传次数，一个是每家一到三个交付文件。替代解释：两类测试常出现在同一篇综述里，因为它们回答同一个实际问题的两半，混着引用不等于混着理解。</p></li>
+<li class=""><p><span class="st">分开层级。</span></p><ul>
+<li><strong>平台标注不全</strong>：<strong>确认</strong>（两个执行方）。</li>
+<li><strong>厂商附元数据</strong>：<strong>线索</strong>（18/19，单一来源）。</li>
+<li><strong>重封装或重编码后出处还在、还能验证</strong>：<strong>线索</strong>（单一来源，分母 1 到 3）。</li>
+<li><strong>持续发布的跨平台存活率统计</strong>：<strong>空白</strong>（没找到，不推断原因）。</li>
+<li><strong>共识差距</strong>：<strong>已确认口径差异，尚未证实误判</strong>。</li>
+<li><strong>投资层</strong>：<strong>不定级</strong>。</li>
+</ul></li>
+</ol></div><div><h2 id="principle">原理</h2><h3>一份出处要过几道关</h3>
+<div class="fig"><div class="gate"><div class=""><b>生成端附上元数据</b>北大一组：19 个模型里 18 个附了（8 个 C2PA、10 个 GB 45438）。单一来源。</div><div class="open"><b>平台把标注显示出来</b>两个执行方都测到不全：169/516（2025-10），36/59（2026-09-21）。</div><div class="open"><b>上传再下载后出处还在</b>Rijsbosch 等人：多数原始信号被去掉，C2PA 只在 YouTube 部分下载里见到。</div><div class="open"><b>重封装或重编码后出处还在、能验证</b>北大一组：测试过的 FFmpeg 处理把四家 C2PA 清单全部去掉；GB 标签只有显式复制时保留。</div><div class="open"><b>持续发布、口径统一的存活率统计</b>本轮没找到。</div></div><p class="cap">实线是本轮核到成立的。第二道测界面，第三、四道测文件，不能互相换算。</p></div>
+<h3>两组平台测试为什么不能互相证伪</h3>
+<div class="fig"><div class="bars"><div><span>Indicator 2025-10（516 帖）</span><span class="b" style="width:54.1%"></span><span>169/516</span></div><div><span>Indicator 2025-10 最好的平台</span><span class="b" style="width:90.2%"></span><span>Pinterest 55%</span></div><div><span>Rijsbosch 等人 2026-09-21（59 次上传）</span><span class="b h" style="width:100.0%"></span><span>36/59</span></div></div><p class="cap">三个数的平台、工具、时间、分母各不相同，放在一起只为看量级。36/59 更高不说明平台变好了，也不证伪 2025 年的样本。</p></div></div></div></section><section class="band sec" id="check"><div class="wrap"><h2>数字核对表</h2><p class="twhint">左右滑动看完整表格</p><div class="tw" tabindex="0" role="region" aria-label="表格 1，可横向滚动"><table>
+<thead>
+<tr>
+<th>数字</th>
+<th>数值类型</th>
+<th>谁说的</th>
+<th>原文怎么写</th>
+<th>条件</th>
+<th>我们怎么用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>516 / 169</td>
+<td>计数</td>
+<td>Indicator 2025-10-23</td>
+<td>"published 516 posts containing AI images and videos"；"Only 169 posts, or just over 30% of the total, were correctly labeled as AI-generated."</td>
+<td>五个平台、三周；没写都带出处标记</td>
+<td>采用，按原文口径</td>
+</tr>
+<tr>
+<td>55%</td>
+<td>比例</td>
+<td>同上</td>
+<td>"its success rate was still just 55%"</td>
+<td>Pinterest，AI 图片</td>
+<td>采用</td>
+</tr>
+<tr>
+<td>200 多个；67% / 约 50% / 约三分之一 / 15 of 105</td>
+<td>计数与比例</td>
+<td>Indicator 2026-03-18</td>
+<td>"more than 200 AI-generated images and videos"；"only labeled 67%"；"roughly 50%"；"about one third"；"labeling just 15 of the 105 synthetic images"</td>
+<td>同一执行方；付费墙后方法未读到</td>
+<td>采用，不另计来源</td>
+</tr>
+<tr>
+<td>17 个文件 / 59 次上传 / 36 次</td>
+<td>计数</td>
+<td>Rijsbosch 等人 §4.2</td>
+<td>"we uploaded the 17 generated files"；"Platforms only labelled 36 of the 59 uploads (61%)"</td>
+<td>2026-09-21，四个平台</td>
+<td>采用，第二个执行方</td>
+</tr>
+<tr>
+<td>15/17</td>
+<td>计数</td>
+<td>同上</td>
+<td>"15/17 of the generated files carried detectable AI provenance signals."</td>
+<td>生成时</td>
+<td>采用</td>
+</tr>
+<tr>
+<td>18/19（8 + 10 + 1）</td>
+<td>计数</td>
+<td>北大一组 §5.2、表 7</td>
+<td>"18/19 models attach metadata (8 C2PA, 10 GB 45438, 1 none)"</td>
+<td>18 是附了的，19 是全部</td>
+<td>采用，不矛盾</td>
+</tr>
+<tr>
+<td>605 = 335 + 209 + 61</td>
+<td>计数</td>
+<td>同上表 7 题注</td>
+<td>"605 deliveries: 335 C2PA, 209 GB 45438, 61 none"</td>
+<td>交付文件数</td>
+<td>采用</td>
+</tr>
+<tr>
+<td>表 12 各格</td>
+<td>计数</td>
+<td>同上附录 A.2</td>
+<td>见正文表；"0 present, 0 authenticated"</td>
+<td>分母 1 到 3</td>
+<td>采用，字段存在与通过验证分开</td>
+</tr>
+<tr>
+<td>2019 年春</td>
+<td>日期</td>
+<td>IPTC 2019 页</td>
+<td>"again in Spring 2019"；"embedded Exif and IPTC metadata (in the formats IIM and XMP)"</td>
+<td>不含 C2PA</td>
+<td>采用，但不当作 C2PA 普查断档的证据</td>
+</tr>
+<tr>
+<td>§6.1 五类要素</td>
+<td>规范</td>
+<td>GB 45438—2025</td>
+<td>转述：属性、制作方及编号、传播方及编号</td>
+<td>2025-09-01 实施</td>
+<td>进基线</td>
+</tr>
+</tbody>
+</table></div><h2>独立来源</h2><p class="twhint">左右滑动看完整表格</p><div class="tw" tabindex="0" role="region" aria-label="表格 1，可横向滚动"><table>
+<thead>
+<tr>
+<th>来源</th>
+<th>方法</th>
+<th>利益关系</th>
+<th>日期</th>
+<th>证明了什么</th>
+<th>分量</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://indicator.media/p/tech-platforms-fail-to-label-ai-content-c2pa-metadata" target="_blank" rel="noopener">Indicator 2025-10-23</a><sup class="led"><a href="#s-5a9db2c4" title="看这条来源在台账里的原文引句">台账</a></sup></td>
+<td>发帖后看平台标注</td>
+<td>独立刊物；披露作者之一也在 Cornell 任职</td>
+<td>2025-10-23</td>
+<td>平台标注不全（2025 年样本）</td>
+<td>高</td>
+</tr>
+<tr>
+<td><a href="https://indicator.media/p/ai-labeling-is-still-very-much-a-work-in-progress" target="_blank" rel="noopener">Indicator 2026-03-18</a><sup class="led"><a href="#s-bcc8301f" title="看这条来源在台账里的原文引句">台账</a></sup></td>
+<td>同上，复测</td>
+<td>同上</td>
+<td>2026-03-18</td>
+<td>2026 年初的分平台比例</td>
+<td>与上条合计一个来源</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/html/2609.38571v1" target="_blank" rel="noopener">Rijsbosch 等人</a><sup class="led"><a href="#s-4f0ea0e7" title="看这条来源在台账里的原文引句">台账</a></sup></td>
+<td>自生成 17 个文件上传四平台，再下载检查</td>
+<td>学术，未同行评审</td>
+<td>2026-09-29（测试 09-21）</td>
+<td>平台标注不全；上传后多数信号被去掉</td>
+<td>高（第二个执行方）</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/pdf/2611.26508v1" target="_blank" rel="noopener">北大一组</a><sup class="led"><a href="#s-2ac8c905" title="看这条来源在台账里的原文引句">台账</a></sup></td>
+<td>买 605 个交付，做 FFmpeg 处理，再用严格验证器</td>
+<td>学术与一家公司合作</td>
+<td>2026 年 11 月</td>
+<td>附元数据的比例；处理后字段与验证都没了</td>
+<td>中高（单一来源，分母小）</td>
+</tr>
+<tr>
+<td><a href="https://iptc.org/news/social-media-sites-photo-metadata-test-results/" target="_blank" rel="noopener">IPTC 2019</a><sup class="led"><a href="#s-393413be" title="看这条来源在台账里的原文引句">台账</a></sup></td>
+<td>社交网站照片元数据测试</td>
+<td>标准组织</td>
+<td>2019 年春测，页面 2019-08-14</td>
+<td>有人长期测照片元数据，但不是 C2PA</td>
+<td>只作背景</td>
+</tr>
+<tr>
+<td><a href="https://www.sidley.com/en/-/media/resource-pages/ai-monitor/20250314-china-standard-gb-454382025-labeling-method-for-content-generated-by-ai.pdf?la=en" target="_blank" rel="noopener">GB 45438—2025 文本</a><sup class="led"><a href="#s-81ae23ca" title="看这条来源在台账里的原文引句">台账</a></sup></td>
+<td>规范原件</td>
+<td>国家标准</td>
+<td>2025-02-28</td>
+<td>元数据要素里有传播方</td>
+<td>基线</td>
+</tr>
+</tbody>
+</table></div>
+<p>缺口：平台方自己公布的、按带标记输入计算的标注覆盖率；北大一组结果的第二组复现；Indicator 两轮付费墙后的方法说明。</p></div></section><section class="band sec" id="read"><div class="wrap cols2"><div><h2>为什么大家可能没注意到</h2><ul>
+<li>两类测试都被叫作标签「失效」，但一个测界面，一个测文件。</li>
+<li>平台测试里同一家刊物的两轮，经第三方报道后看起来像两家；真正的第二家（Rijsbosch 等人）是一篇法学与计算机合作的预印本，不在常见的科技新闻里。</li>
+<li>文件层的测量要花钱买交付文件，分母很小。</li>
+</ul><h2>可学的规律</h2><ul>
+<li><strong>一个数先问分母是谁。</strong> 18/19 的 18 是附了的，19 是全部；我把两个口径读成一笔账，还说别人对不上。</li>
+<li><strong>「失效」要拆成字段存在和通过验证。</strong> 读不出和验不过是两件事，分母也不同。</li>
+<li><strong>单一来源最高到线索。</strong> 一组人的实验再细也一样。</li>
+<li><strong>找第二个执行方要找到预印本层。</strong> 科技新闻里只看得到一家刊物。</li>
+<li><strong>「上一次全面测试是某年」要追到原始测试，再看它测的是不是同一个对象。</strong></li>
+<li><strong>规范原件进基线，不能用分工故事推导制度空白。</strong></li>
+<li><strong>证伪不能跨层，也不能跨时点。</strong></li>
+</ul><h2>对 Skills 的启示</h2><ul>
+<li><code>review</code>：自己说「分项与合计对不上」之前，先把题注和表格的计数单位逐个对上。</li>
+<li><code>independent-count</code>：单一来源最高线索；同一执行方的复测合计一个来源；不同设计的两组测试可以共同确认方向，但不能互相证伪比例。</li>
+<li><code>trace-back</code>：复述页链到的原文要点进去；「上一次全面测试」追到原始测试并核测量对象。</li>
+<li><code>write-report</code>：没找到写「截至某日没找到」，不写「从未公布」；不用分工故事推导制度空白，先读规范原件。</li>
+</ul></div><div><h2>影响</h2><p><strong>事实层。</strong> 平台把 AI 内容标全了吗？两个执行方各自测到没有，2025 年约三成、2026 年 9 月一组测到约六成，设计不同不可互比。文件里的出处能不能扛过常见处理？一组人的测试说，在被测端点上，测试过的重封装与重编码会把 C2PA 清单整个去掉，国标标签只有在显式复制时才留下；这是线索。</p>
+<p><strong>往前推（我的判断）。</strong> 最先能把文件层从线索推到确认的，是另一组人用自己的交付文件复现字段存在与通过验证两行。平台层要再往前，需要平台按「带标记的输入」公布标注覆盖率，而不是累计标注量。</p>
+<p><strong>投资层：不定级。</strong></p><h2>可能看错的地方</h2><ul>
+<li>北大一组表 7、表 12 的 PDF 页码是复核给的，我取到的文本没有页码；表 12「字段存在」那一行的行名在我取到的文本里被截断。</li>
+<li>Indicator 两轮都有付费墙，方法与限制没读全。</li>
+<li>Rijsbosch 等人的文本我只读到前十万字符，后面的部分没有读。</li>
+<li>GB 45438 的条文我读的是律所存的标准文本，不是标准出版社的版本；§6.1 的要素是转述。</li>
+<li>表 12 里 Seedance 出现在 C2PA 行，而表 7 里 Seedance 1.5 Pro 是「none」；可能是不同版本的模型，本轮没有核清。</li>
+</ul><h2>接下来看什么</h2><ul>
+<li><strong>文件层的第二组复现</strong>：另一组人自购交付文件，分别报告处理后的字段存在与通过验证。<strong>复查日 2027-06-30。</strong> 到期没有：文件层维持线索，并写明「截至 2027-06-30 未见第二组复现」，不写「没人做过」。</li>
+<li><strong>平台公布覆盖率</strong>：任何平台按带标记输入公布标注率。<strong>复查日 2027-06-30。</strong> 到期没有：写「截至该日未见」，并注明累计标注量不能替代。</li>
+<li><strong>Rijsbosch 等人的版本更新或同行评审版本</strong>：看 36/59 的设计与结果是否修订。<strong>复查日 2027-03-31。</strong> 到期没有：照用 v1，并写明未经同行评审。</li>
+<li><strong>GB 45438 的传播方要素有没有被测</strong>：有没有人测过平台在传播时是否写入传播方名称与传播编号。<strong>复查日 2027-03-31。</strong> 到期没有：这一点写入缺口。</li>
+<li><strong>证伪条件</strong>（按层写）：平台层——出现一组按带标记输入计算、覆盖多数主要平台、显示率接近全部的测试，推翻「标注不全」在该时点成立；文件层——另一组复现显示测试过的处理后 C2PA 字段仍在并能通过验证，推翻北大一组那几格。169/516 是 2025 年的历史样本，任何 2026 年的新结果都只能更新现状，不能证伪它。</li>
+</ul></div></div></section><section class="band sec" id="ledger"><div class="wrap"><h2>来源台账</h2><p class="small">正文里每个原文链接后面的「台账」二字，跳到下表对应那一行，那里有逐字引句、打开日期和这条来源用来证明什么。</p><h3>来源台账</h3>
+<p>分三段：本轮打开过、未重开、打不开。<strong>发布日</strong>是来源自己写的日期，<strong>打开日</strong>是我取到它的日期（WebFetch 取的是存档副本，存档时间另注）。逐字栏只放原文逐字；转述一律标「转述」。</p>
+<h3>本轮打开过</h3>
+<p class="twhint">左右滑动看完整表格</p><div class="tw" tabindex="0" role="region" aria-label="来源台账，可横向滚动"><table>
+<thead>
+<tr>
+<th>发布日</th>
+<th>打开日</th>
+<th>链接</th>
+<th>用来证明什么</th>
+<th>原文关键一句（逐字；转述另标）</th>
+</tr>
+</thead>
+<tbody>
+<tr id="s-5a9db2c4">
+<td>2025-10-23</td>
+<td>2026-12-19</td>
+<td><a href="https://indicator.media/p/tech-platforms-fail-to-label-ai-content-c2pa-metadata" target="_blank" rel="noopener">https://indicator.media/p/tech-platforms-fail-to-label-ai-content-c2pa-metadata</a></td>
+<td>平台标注不全（2025 年样本）；516 的口径</td>
+<td>"published 516 posts containing AI images and videos across Instagram, LinkedIn, Pinterest, TikTok, and YouTube"；"Only 169 posts, or just over 30% of the total, were correctly labeled as AI-generated."；"Pinterest was the most effective at labeling AI images, though its success rate was still just 55%."；"(Disclosure: Alexios also works at Cornell University.)"</td>
+</tr>
+<tr id="s-bcc8301f">
+<td>2026-03-18</td>
+<td>2026-12-19</td>
+<td><a href="https://indicator.media/p/ai-labeling-is-still-very-much-a-work-in-progress" target="_blank" rel="noopener">https://indicator.media/p/ai-labeling-is-still-very-much-a-work-in-progress</a></td>
+<td>同一执行方的复测</td>
+<td>"more than 200 AI-generated images and videos using Google, Meta, and OpenAI tools"；"only labeled 67% of the AI content I posted"（LinkedIn、Pinterest）；"roughly 50%"（YouTube）；"about one third"（TikTok）；"labeling just 15 of the 105 synthetic images"（Instagram）。付费墙后截断</td>
+</tr>
+<tr id="s-491a3c69">
+<td>2026-03-18</td>
+<td>2026-12-19</td>
+<td><a href="https://iptc.org/news/ai-disclosure-on-social-media-a-work-in-progress/" target="_blank" rel="noopener">https://iptc.org/news/ai-disclosure-on-social-media-a-work-in-progress/</a></td>
+<td>只用来找原文</td>
+<td>"an update to a previous study conducted in October"（链到上一行原文）</td>
+</tr>
+<tr id="s-4f0ea0e7">
+<td>2026-09-29（v1；测试 2026-09-21）</td>
+<td>2026-12-19</td>
+<td><a href="https://arxiv.org/html/2609.38571v1" target="_blank" rel="noopener">https://arxiv.org/html/2609.38571v1</a></td>
+<td>第二个平台测试执行方；上传后信号被去掉</td>
+<td>§4.2："on 21 September 2026"；"we uploaded the 17 generated files"；"Platforms only labelled 36 of the 59 uploads (61%)"；"15/17 of the generated files carried detectable AI provenance signals."；"most original AI provenance signals seem to be stripped by platforms"；"only YouTube showed C2PA-signals in some of the downloaded posts"。转述：Instagram 14/17、TikTok 10/17、X 7/17、YouTube 5/8；作者 Rijsbosch、Bekavac、Tari、van Dijck、Kollnig，Maastricht University 与 University St. Gallen；未经同行评审。只读到前十万字符</td>
+</tr>
+<tr id="s-2ac8c905">
+<td>2026 年 11 月</td>
+<td>2026-12-19</td>
+<td><a href="https://arxiv.org/pdf/2611.26508v1" target="_blank" rel="noopener">https://arxiv.org/pdf/2611.26508v1</a></td>
+<td>文件层：附元数据、处理后字段与验证</td>
+<td>§5.2："18/19 models attach metadata (8 C2PA, 10 GB 45438, 1 none)"；表 7 题注："Provenance census across 19 commercial video models (605 deliveries: 335 C2PA, 209 GB 45438, 61 none"；表 12 下："Every tested FFmpeg remux and re-encode stripped C2PA manifests across all four C2PA vendors (0 present, 0 authenticated)"；"Our findings therefore characterise the tested endpoints rather than the wider industry."。转述：表 12 C2PA auth. 行 Seedance n=3、FLUX n=1；字段行 Seedance、Grok 各 n=3，FLUX、Runway 各 n=1；GB 字段行 Alibaba、Kuaishou、MiniMax 各 n=3，显式复制时 3/3。作者 Mei 等，北京大学与 TokenRhythm Technologies。存档副本 2026-12-01，无页码</td>
+</tr>
+<tr id="s-393413be">
+<td>2019-08-14（页面修改时间；2019 年春测）</td>
+<td>2026-12-19</td>
+<td><a href="https://iptc.org/news/social-media-sites-photo-metadata-test-results/" target="_blank" rel="noopener">https://iptc.org/news/social-media-sites-photo-metadata-test-results/</a></td>
+<td>「2019 年春天」的原始出处；测量对象不是 C2PA</td>
+<td>"again in Spring 2019"；"embedded Exif and IPTC metadata (in the formats IIM and XMP)"；转述：表里 16 个系统，通篇无 C2PA</td>
+</tr>
+<tr id="s-81ae23ca">
+<td>2025-02-28（实施 2025-09-01）</td>
+<td>2026-12-19</td>
+<td><a href="https://www.sidley.com/en/-/media/resource-pages/ai-monitor/20250314-china-standard-gb-454382025-labeling-method-for-content-generated-by-ai.pdf?la=en" target="_blank" rel="noopener">https://www.sidley.com/en/-/media/resource-pages/ai-monitor/20250314-china-standard-gb-454382025-labeling-method-for-content-generated-by-ai.pdf?la=en</a></td>
+<td>GB 45438—2025 §6.1 进基线</td>
+<td>"生成合成标签要素:内容的人工智能生成合成属性信息"；转述：其余四类为内容制作方名称或编码、制作编号、内容传播方名称或编码、传播编号；每个文件只保留一个元数据隐式标识</td>
+</tr>
+</tbody>
+</table></div>
+<h3>复核核到、我未自开</h3>
+<ul>
+<li>北大一组表 7 在 PDF 第 11 页、表 12 在 PDF 第 22 页（我取到的文本无页码）。</li>
+</ul>
+<h3>终审撤回</h3>
+<ul>
+<li>初稿逐字栏把 516 写成「带出处标记」的帖子；公开原文是 "516 posts containing AI images and videos"。</li>
+<li>初稿把一个产品博客（chekr.io）当作「2019 年春天」的出处和共识腿的指认样本，并说它未披露商业利益；改引 IPTC 原页，撤回指认与「未披露」一句。</li>
+<li>初稿把「18/19」与「8 + 10 + 1」记为原文内部矛盾；是我把两个分母读成一笔账。</li>
+</ul>
+<h3>未重开</h3>
+<ul>
+<li>两轮 Indicator 付费墙后的方法说明。</li>
+<li>Rijsbosch 等人 v1 前十万字符之后的部分。</li>
+</ul>
+<h3>打不开</h3>
+<ul>
+<li>本轮无。</li>
+</ul></div></section><footer class="band foot" id="notes"><div class="wrap cols2"><div><h3>用到的信息源</h3><ul>
+<li><a href="https://indicator.media/p/tech-platforms-fail-to-label-ai-content-c2pa-metadata" target="_blank" rel="noopener">Indicator 2025-10-23</a><sup class="led"><a href="#s-5a9db2c4" title="看这条来源在台账里的原文引句">台账</a></sup>、<a href="https://indicator.media/p/ai-labeling-is-still-very-much-a-work-in-progress" target="_blank" rel="noopener">Indicator 2026-03-18</a><sup class="led"><a href="#s-bcc8301f" title="看这条来源在台账里的原文引句">台账</a></sup>。</li>
+<li><a href="https://iptc.org/news/ai-disclosure-on-social-media-a-work-in-progress/" target="_blank" rel="noopener">IPTC 2026-03-18 复述页</a><sup class="led"><a href="#s-491a3c69" title="看这条来源在台账里的原文引句">台账</a></sup>（只用来找原文）。</li>
+<li><a href="https://arxiv.org/html/2609.38571v1" target="_blank" rel="noopener">Rijsbosch 等人 arXiv 2609.38571v1</a><sup class="led"><a href="#s-4f0ea0e7" title="看这条来源在台账里的原文引句">台账</a></sup>。</li>
+<li><a href="https://arxiv.org/pdf/2611.26508v1" target="_blank" rel="noopener">北大一组 arXiv 2611.26508v1</a><sup class="led"><a href="#s-2ac8c905" title="看这条来源在台账里的原文引句">台账</a></sup>。</li>
+<li><a href="https://iptc.org/news/social-media-sites-photo-metadata-test-results/" target="_blank" rel="noopener">IPTC 2019 社交网站照片元数据测试</a><sup class="led"><a href="#s-393413be" title="看这条来源在台账里的原文引句">台账</a></sup>。</li>
+<li><a href="https://www.sidley.com/en/-/media/resource-pages/ai-monitor/20250314-china-standard-gb-454382025-labeling-method-for-content-generated-by-ai.pdf?la=en" target="_blank" rel="noopener">GB 45438—2025 文本（Sidley 存档）</a><sup class="led"><a href="#s-81ae23ca" title="看这条来源在台账里的原文引句">台账</a></sup>。</li>
+</ul><h3>没用到的</h3><ul>
+<li>两轮 Indicator 付费墙后的方法说明。</li>
+<li>平台方自己的标注覆盖率（没找到）。</li>
+</ul></div><div><h3>看过但没采用</h3><ul>
+<li>一个产品博客对两类测试的整理：初稿拿它当指认样本、并说它未披露商业利益，两处都撤回；「2019 年春天」改引 IPTC 原页。</li>
+</ul><h3>修订记录</h3><ul>
+<li>12-19 · Claude · 第 39 题，首版。</li>
+<li>12-20 · Claude · 终审（Codex 11 条，退回重做）。撤回「18/19 与 8+10+1 对不上」（18 是附了的模型数，19 是全部，表 7 题注 605 = 335 + 209 + 61）；补第二个平台测试执行方 Rijsbosch 等人（2026-09-21，36/59），平台层因此由「只有一家」改为两个执行方确认，同时写明两组不可互相证伪；表 12 拆成字段存在与通过验证两行并给分母（Seedance n=3、FLUX n=1 等），文件层两层由确认降为线索（单一来源）；补 Indicator 2026-03-18 原文（200 多个文件、分平台比例）；516 改回「含 AI 图片和视频的帖子」；撤回对产品博客的指认与「未披露商业利益」；「2019 年春天」改引 IPTC 原页，并写明它查的是 Exif 与 IPTC IIM/XMP、不是 C2PA；GB 45438 §6.1 进基线，撤回「没有任何一方被要求公布存活率」的分工推导；证伪条件按层与时点分开。复核核到、我未自开：表 7 在 PDF 第 11 页、表 12 在 PDF 第 22 页。</li>
+</ul></div></div></footer>
+</main>
+</body></html>

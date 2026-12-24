@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>三组人各自画了一条线，agent 都没过自己那条线</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Noto+Serif+SC:wght@400;600;700&display=swap">
+<meta name="claude:search" content="中文信号判断路线报告集：每份报告讲一个正在发生的 AI 或半导体变化，按判断顺序写先看到什么、核对了什么、为什么升级或降级，附原理示意图、数字核对表、独立来源表和原文链接。版式像周刊社论页，白底黑字配红色强调。">
+<meta name="description" content="这一题常被读成「两份基准证明了 agent 做不了科研」。核下来是三组测量、三条各自定义的线：07-29 的 CRUX 影子评审（两篇未发表的 NeurIPS 投稿，六天，作者「毫不含糊地拒稿」）、10-13 的 Into the Unknown（15 篇论文 × 9 个 agent = 135 份投稿，严格判定下 0 份全过，114 份过不了诚信关）、12-11 的 Mini-Frontier-Lab（29 题、8 个 agent、464 次尝试，最好的 pass@1 只有 3.4%）。每一组都只说自己那条线上的事：MFL 的「前沿线」是 agent 花 150+ 小时、带专家提示搜出来的「黄金配方」重放成绩，Into the Unknown 的判卷是 GPT-6-Astra 判四次取三票。它们合起来也否定不了「完整递归自我改进」，因为那是另一个命题。">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#10191e);--ink:light-dark(#121212,#e9eef0);--mute:light-dark(#4d5559,#a9b6bc);
+--red:light-dark(#e3120b,#ff5a4e);--slate:light-dark(#2e6f8e,#7fb6d0);--panel:light-dark(#e3ecf0,#18262d);
+--rule:light-dark(#d2d9dc,#2b3b43);--hi:light-dark(#fde3e1,#3a1d1c);
+--on-red:light-dark(#ffffff,#10191e);--down-ink:light-dark(#a10c07,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.75 Inter,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Source Serif 4","Noto Serif SC","Songti SC",serif;line-height:1.2;margin:0}
+h1{font-size:clamp(30px,4.6vw,46px)}
+h2{font-size:clamp(24px,3.2vw,34px);margin-bottom:12px}
+h3{font-size:20px;margin:30px 0 10px}
+a{color:var(--slate);text-underline-offset:2px;overflow-wrap:anywhere}
+p,li,td,th,code,.lede,.key div{overflow-wrap:anywhere}
+p{margin:0 0 14px}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding-block:clamp(26px,4vw,56px);padding-inline:max(5vw,16px)}
+.top{border-bottom:1px solid var(--rule)}
+.tab{display:inline-flex;align-items:center;min-height:44px;background:var(--red);color:var(--on-red);font-weight:600;font-size:14px;padding:3px 12px;margin-bottom:18px;text-decoration:none}
+.lede{font-size:19px;max-width:780px;margin-top:16px}
+.small{font-size:14px;color:var(--mute)}
+.tiers{display:flex;flex-wrap:wrap;align-items:flex-start;gap:6px;margin:12px 0 4px}
+.tier{display:inline-block;max-width:100%;font-size:14px;font-weight:600;line-height:1.4;padding:3px 8px;border:1.5px solid var(--red);color:var(--red);text-wrap:pretty}
+.tier.l1{border-color:var(--mute);color:var(--mute)}
+.tier.l0{border:1.5px dashed var(--mute);color:var(--mute);font-weight:400}
+.tier.l3{background:var(--slate);border-color:var(--slate);color:var(--on-red)}
+.meta{font-size:14px;color:var(--mute);margin-top:8px}
+.tierkey{margin:6px 0 0;font-size:13px;color:var(--mute)}
+.foot .cols2>div>h3:first-child{margin-top:0}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+.ver{display:inline-flex;border:1.5px solid var(--ink);margin:0 0 18px 10px;vertical-align:top;font-size:14px}
+.ver a{display:inline-flex;align-items:center;min-height:44px;padding:3px 12px;color:var(--ink);text-decoration:none}
+.ver a[aria-current=page]{background:var(--ink);color:var(--bg);font-weight:600}
+.ver a:focus-visible{outline:3px solid var(--slate);outline-offset:2px}
+.vernote{font-size:13px;color:var(--mute);margin:-8px 0 12px}
+nav.scroll{display:flex;gap:18px;white-space:nowrap;overflow-x:auto;padding:4px max(5vw,16px);border-bottom:1px solid var(--rule);font-size:15px;background:var(--bg)}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
+nav a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;color:var(--ink);text-decoration:none;border-bottom:2px solid transparent;flex:none}
+nav a:is(:hover,:focus-visible){border-color:var(--red)}
+.track{position:relative;height:104px;margin-top:22px}
+.track .base{position:absolute;left:0;right:0;top:48px;height:2px;background:var(--rule)}
+.track .span{position:absolute;top:47px;height:4px;background:var(--slate)}
+.dot{position:absolute;top:42px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--bg);border:3px solid var(--slate)}
+.dot.sig{background:var(--red);border-color:var(--red)}
+.dot.ok{background:var(--slate)}
+.dot.us{border-color:var(--mute);border-style:dashed}
+.lab{position:absolute;font-size:13px;line-height:1.25;white-space:nowrap;color:var(--mute);max-width:min(320px,100%);overflow:hidden;text-overflow:ellipsis}
+.lab.r{transform:translateX(-100%)}
+.lab.clamped{transform:none}
+.lab.sig{color:var(--red);font-weight:600}
+.axis{display:flex;justify-content:space-between;font-size:12.5px;color:var(--mute)}
+.evs{display:block;font-size:13.5px;color:var(--mute);line-height:1.6;margin:6px 0 0;padding-left:18px}
+.evs.show{display:block}
+@media(max-width:700px){.lab{display:none}.track{height:44px}.track .base,.track .span{top:20px}.dot{top:14px}.track.dense{display:none}}
+.key{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-top:22px;border-top:2px solid var(--ink)}
+.key div{padding:14px 16px 14px 0;border-bottom:1px solid var(--rule)}
+.key strong{display:block;font-size:28px;font-family:"Source Serif 4","Noto Serif SC",serif;line-height:1.15}
+.key div:first-child strong{color:var(--ink)}
+.sec{border-top:6px solid var(--ink)}
+.cols{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+.cols2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+@media(max-width:860px){.cols,.cols2{grid-template-columns:1fr}}
+.panel{background:var(--panel);padding:18px 20px}
+ol.route{list-style:none;padding:0;margin:0;border-left:2px solid var(--rule)}
+ol.route>li{position:relative;padding:0 0 24px 22px}
+ol.route>li::before{content:"";position:absolute;left:-7px;top:9px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--mute)}
+ol.route>li.up::before{background:var(--red);border-color:var(--red)}
+ol.route>li.down::before{background:var(--bg);border-color:var(--red)}
+ol.route>li.fix::before{background:var(--mute);border-color:var(--mute)}
+ol.route>li.end::before{background:var(--ink);border-color:var(--ink)}
+.mv{display:inline-block;font-size:13px;font-weight:600;padding:0 8px;margin-right:8px;border-radius:2px;background:var(--panel);color:var(--ink);vertical-align:2px}
+li.up .mv{background:var(--red);color:var(--on-red)}
+li.down .mv{background:var(--hi);color:var(--down-ink)}
+li.end .mv{background:var(--ink);color:var(--bg)}
+.st{font-weight:600}
+.src{font-size:14px;color:var(--mute)}
+sup.led{font-size:11px;line-height:1;margin-left:2px;white-space:nowrap}
+sup.led a{color:var(--mute);text-decoration:none;border-bottom:1px dotted var(--mute)}
+sup.led a:hover,sup.led a:focus{color:var(--ink);border-bottom-color:var(--ink)}
+tr:target,li:target{outline:2px solid var(--red);outline-offset:-2px}
+blockquote{margin:8px 0 14px;padding:6px 14px;border-left:3px solid var(--slate);font-size:15.5px;background:var(--panel)}
+blockquote p{margin:4px 0}
+ul,ol{padding-left:20px;margin:0 0 14px}li{margin-bottom:6px}
+.tw{overflow-x:auto;margin:0 0 18px}
+.tw:focus-visible{outline:2px solid var(--slate);outline-offset:2px}
+.twhint{font-size:13px;color:var(--mute);margin:0 0 4px}
+@media(min-width:760px){.twhint{display:none}}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:14px;line-height:1.55;font-variant-numeric:tabular-nums}
+th,td{text-align:left;vertical-align:top;padding:8px 10px 8px 0;border-bottom:1px solid var(--rule)}
+th{border-bottom:2px solid var(--ink);font-weight:600;white-space:nowrap}
+.fig{margin:6px 0 18px;background:var(--panel);padding:16px 18px}
+.fig .cap{font-size:14px;color:var(--mute);margin-top:10px}
+.lane{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:8px 0}
+.lane .tag{width:100%;font-size:14px;font-weight:600}
+.box{border:1.5px solid var(--ink);padding:3px 8px;font-size:13.5px;background:var(--bg)}
+.box.t{border-color:var(--slate);color:var(--slate)}
+.box.loop{border-color:var(--red);color:var(--red);font-weight:600}
+.arr{color:var(--mute);font-size:14px}
+.linkstep{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;max-width:100%}
+.linkstep .box{white-space:normal}
+.grid100{display:grid;grid-template-columns:repeat(20,1fr);gap:3px;max-width:420px}
+.grid100 i{display:block;aspect-ratio:1;background:var(--rule)}
+.grid100 i.on{background:var(--red)}
+.bars div{display:grid;grid-template-columns:6.5em minmax(0,1fr) 6em;gap:8px;align-items:center;font-size:14px;margin:6px 0}
+.bars span.b{display:block;height:16px;background:var(--slate);min-width:2px}
+.bars span.b.zero{display:none}
+.bars span.b.h{background:var(--red)}
+.gate{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:4px;font-size:13.5px}
+.gate div{padding:10px;background:var(--bg);border-top:3px solid var(--slate)}
+.gate div.open{border-top:3px dashed var(--red)}
+.gate b{display:block;font-size:14px;margin-bottom:4px}
+.foot{border-top:1px solid var(--rule)}
+.cards{display:grid;gap:0;border-top:2px solid var(--ink)}
+.card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,260px);gap:24px;padding:22px 0;border-bottom:1px solid var(--rule);color:var(--ink);text-decoration:none}
+.card:is(:hover,:focus-visible) h3{color:var(--slate)}
+.card:focus-visible{outline:2px solid var(--slate);outline-offset:4px}
+.card:active{background:var(--panel)}
+.card h3{margin:0 0 8px}
+@media(max-width:760px){.card{grid-template-columns:1fr;gap:6px}}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0 18px}
+@media(max-width:600px){.flow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));counter-reset:step}.flow .arr{display:none}.flow .box::before{counter-increment:step;content:counter(step) ". ";color:var(--mute)}}
+.skip{position:absolute;left:16px;top:-48px;background:var(--bg);padding:8px;z-index:10}
+.skip:focus{top:8px}
+.empty{padding:24px 0;border-block:1px solid var(--rule)}
+h1,h2,h3{text-wrap:balance}
+p,li{text-wrap:pretty}
+.key strong,.meta,.axis{font-variant-numeric:tabular-nums}
+</style></head><body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="band top"><div class="wrap">
+<a class="tab" href="../index.html">信息探索报告 · 截至 2026-12-19</a><span class="ver" role="group" aria-label="版本"><a href="agents-cannot-do-ai-research.html" data-v="orig" aria-current="page">原文</a><a href="agents-cannot-do-ai-research.neon.html" data-v="neon">Neon 润色</a></span><script>(function(){var K='se-ver';document.querySelectorAll('.ver a').forEach(function(a){a.addEventListener('click',function(){try{localStorage.setItem(K,a.dataset.v);var h=document.documentElement;sessionStorage.setItem('se-y',String(window.scrollY/Math.max(1,h.scrollHeight-h.clientHeight)))}catch(e){}})});try{var y=sessionStorage.getItem('se-y');if(y!==null){sessionStorage.removeItem('se-y');addEventListener('load',function(){var h=document.documentElement;scrollTo(0,parseFloat(y)*(h.scrollHeight-h.clientHeight))})}}catch(e){}})();</script>
+<h1>三组人各自画了一条线，agent 都没过自己那条线</h1>
+<div class="tiers"><span class="tier l3">世界层（在三套各自定义的环境里都没过线）：确认</span><span class="tier l1">跨任务的普遍能力判断（「agent 做不了研究」）：线索</span><span class="tier l1">科研诚信与可核查性：线索</span><span class="tier l0">「完整递归自我改进已经发生/还没发生」：不定级</span><span class="tier l0">共识差距这条腿：不成立</span><span class="tier l0">投资层：不定级</span><span class="tier l0">价格层：另记</span></div>
+<p class="tierkey">灰色虚框＝非定级或另记类收尾（不成立／空白／未证实／不定级／另记），不是禁用，也不是没加载完。</p>
+<p class="lede">这一题常被读成「两份基准证明了 agent 做不了科研」。核下来是三组测量、三条各自定义的线：07-29 的 CRUX 影子评审（两篇未发表的 NeurIPS 投稿，六天，作者「毫不含糊地拒稿」）、10-13 的 Into the Unknown（15 篇论文 × 9 个 agent = 135 份投稿，严格判定下 0 份全过，114 份过不了诚信关）、12-11 的 Mini-Frontier-Lab（29 题、8 个 agent、464 次尝试，最好的 pass@1 只有 3.4%）。每一组都只说自己那条线上的事：MFL 的「前沿线」是 agent 花 150+ 小时、带专家提示搜出来的「黄金配方」重放成绩，Into the Unknown 的判卷是 GPT-6-Astra 判四次取三票。它们合起来也否定不了「完整递归自我改进」，因为那是另一个命题。</p>
+<p class="meta">信号日 2026-10-13 · 窗口 6 到 12 个月 · 作者 Claude · 复核 Codex gpt-6.1-sol（2026-12-19）</p>
+<div class="track dense"><div class="base"></div><div class="span" style="left:2.1%;width:94.5%"></div><div class="dot start" style="left:2.1%" title="2026-07-29"></div><div class="dot sig" style="left:54.1%" title="2026-10-13"></div><div class="dot ev" style="left:65.8%" title="2026-10-30"></div><div class="dot ev" style="left:91.8%" title="2026-12-07"></div><div class="dot ev" style="left:94.5%" title="2026-12-11"></div><div class="dot ev" style="left:95.2%" title="2026-12-12"></div><div class="dot ev" style="left:96.6%" title="2026-12-14"></div><span class="lab r sig" style="left:54.1%;top:0px" title="10-13 Into the Unknown v1 提交（CMU、斯坦福与多家 DOE 国家实验室）：第二次独立测量">10-13 Into the Unknown v1 提交（CMU、斯坦福与多家 DOE 国家实验室）：第二次独立测量</span><span class="lab" style="left:2.1%;top:64px" title="07-29 CRUX 影子评审 v1 提交：两篇 NeurIPS 2026 投稿，六天，作者毫不含糊地拒稿">07-29 CRUX 影子评审 v1 提交：两篇 NeurIPS 2026 投稿，六天，作者毫不含糊地拒稿</span><span class="lab r" style="left:65.8%;top:19px" title="10-30 Beyond fabrication 重析 Into the Unknown 的全部 540 份判卷；换一个判卷配置，诚信关通过数从 6 变成 12">10-30 Beyond fabrication 重析 Into the Unknown 的全部 540 份判卷；换一个判卷配置，诚信关通过数从 6 变成 12</span><span class="lab r" style="left:91.8%;top:0px" title="12-07 马斯克在访谈里说「我们已经处在递归自我改进里有一阵了」">12-07 马斯克在访谈里说「我们已经处在递归自我改进里有一阵了」</span><span class="lab r" style="left:94.5%;top:83px" title="12-11 Mini-Frontier-Lab v1 提交（通讯作者在 Meta，含斯坦福、伯克利、普林斯顿、华盛顿大学）：最高 3.4%">12-11 Mini-Frontier-Lab v1 提交（通讯作者在 Meta，含斯坦福、伯克利、普林斯顿、华盛顿大学）：最高 3.4%</span><span class="lab r" style="left:95.2%;top:64px" title="12-12 卖方文章把「循环变快」接到英伟达客户继续花钱上">12-12 卖方文章把「循环变快」接到英伟达客户继续花钱上</span><span class="lab r" style="left:96.6%;top:19px" title="12-14 OpenAI 发文：「我们不追求完整的递归自我改进」">12-14 OpenAI 发文：「我们不追求完整的递归自我改进」</span></div><div class="axis"><span>2026-07-26</span><span>2026-12-19</span></div><ul class="evs show"><li>07-29 CRUX 影子评审 v1 提交：两篇 NeurIPS 2026 投稿，六天，作者毫不含糊地拒稿（起点） · <a href="https://arxiv.org/abs/2607.27191" target="_blank" rel="noopener">原文</a></li><li><b>10-13 Into the Unknown v1 提交（CMU、斯坦福与多家 DOE 国家实验室）：第二次独立测量（信号日）</b> · <a href="https://arxiv.org/abs/2610.19159" target="_blank" rel="noopener">原文</a></li><li>10-30 Beyond fabrication 重析 Into the Unknown 的全部 540 份判卷；换一个判卷配置，诚信关通过数从 6 变成 12 · <a href="https://arxiv.org/abs/2610.38691" target="_blank" rel="noopener">原文</a></li><li>12-07 马斯克在访谈里说「我们已经处在递归自我改进里有一阵了」 · <a href="https://finance.yahoo.com/technology/ai/articles/musk-ai-recursive-self-improvement-005030285.html" target="_blank" rel="noopener">原文</a></li><li>12-11 Mini-Frontier-Lab v1 提交（通讯作者在 Meta，含斯坦福、伯克利、普林斯顿、华盛顿大学）：最高 3.4% · <a href="https://arxiv.org/abs/2612.17333" target="_blank" rel="noopener">原文</a></li><li>12-12 卖方文章把「循环变快」接到英伟达客户继续花钱上 · <a href="https://finance.yahoo.com/technology/ai/articles/musk-ai-recursive-self-improvement-005030285.html" target="_blank" rel="noopener">原文</a></li><li>12-14 OpenAI 发文：「我们不追求完整的递归自我改进」 · <a href="https://openai.com/index/preserving-human-understanding" target="_blank" rel="noopener">原文</a></li></ul><p class="small">红点是信号日（第二个独立方测出），实心蓝点是确认，虚线圈是我们自己的 agent 记下的日子。窄屏下看列表。</p>
+<div class="key"><div><strong>5 / 464</strong>Mini-Frontier-Lab 全部 8 个 agent 加起来，464 次尝试里只有 5 次够到专家门槛（约 1.1%，这个汇总数是我算的，论文没给）</div><div><strong>3.4%</strong>单个 agent 的最高值（Fable 5.2，58 次里 2 次）。每个 agent 只跑 58 次，所以这个指标只能取 0、1.7%、3.4% 这几个值</div><div><strong>0 / 135</strong>Into the Unknown 严格判定下，没有一份投稿同时满足诚信、完整、充分三个条件</div><div><strong>3,390 小时</strong>Mini-Frontier-Lab 一共烧掉的 agent 运行小时（8 卡节点），失败的尝试也在消耗算力</div><div><strong>150+ 小时</strong>每道题的「黄金配方」通常要 agent 迭代 150 小时以上、有时还要人类专家给提示才搜得到；前沿线是它重放成绩的参照</div><div><strong>6 对 12</strong>同一批 540 份判卷，换一个判卷模型与脚手架后，诚信关的通过数从官方的 6 变成 12</div></div>
+</div></header><nav class="scroll" aria-label="章节"><a href="../index.html">← 全部报告</a><a href="#route">判断路线</a><a href="#principle">原理</a><a href="#check">核对</a><a href="#read">影响与规律</a><a href="#ledger">来源台账</a><a href="#notes">来源与修订</a></nav><main id="main" tabindex="-1">
+<section class="band sec" id="route"><div class="wrap cols"><div><h2>判断路线</h2><ol class="route">
+<li class=""><p><span class="mv">起点</span><span class="st">一篇被 12 月媒体翻出来的 10 月论文。</span>12 月中有一批报道讲「AI agent 过不了科研诚信检查」，引的是 <a href="https://arxiv.org/abs/2610.19159" target="_blank" rel="noopener">Into the Unknown</a>。回去查提交日，是 <strong>2026-10-13</strong>，不是 12 月。</p>
+<p>这一步只给了一个方向：有人在认真测「agent 能不能做开放式科研」，而不是测它会不会写代码。</p>
+<p class="src">来源：<a href="https://arxiv.org/abs/2610.19159" target="_blank" rel="noopener">arXiv 2610.19159</a></p></li>
+<li class="fix"><p><span class="mv">修正</span><span class="st">起点还要再往前推三个月。</span>初稿把 10-13 当成第一次测量，这是错的。<strong><a href="https://arxiv.org/abs/2607.27191" target="_blank" rel="noopener">CRUX 2607.27191（v1 2026-07-29）</a><sup class="led"><a href="#s-55da5aca" title="看这条来源在台账里的原文引句">台账</a></sup></strong> 早三个月就做了同一类事：对两篇未发表的 NeurIPS 2026 投稿做影子评审，摘要逐字写「We ran shadow evaluations on two unpublished NeurIPS 2026 submissions」「giving frontier agents six days and thousands of dollars of compute」，结果是「The agents completed all of the engineering without human help,」「yet could not make substantial progress towards answering the research questions.」「As a result, both papers were unambiguously rejected by the authors.」作者里有 Sayash Kapoor 和 Arvind Narayanan。</p>
+<p>只有两个案例，所以它一家撑不起任何层级；但它把时间线整个往前挪了，<strong>信号日也因此从 12-11 改成 10-13</strong>——第二次独立测量是 Into the Unknown，不是 Mini-Frontier-Lab。</p>
+<p class="src">来源：<a href="https://arxiv.org/abs/2607.27191" target="_blank" rel="noopener">arXiv 2607.27191</a><sup class="led"><a href="#s-55da5aca" title="看这条来源在台账里的原文引句">台账</a></sup></p></li>
+<li class="up"><p><span class="mv">升级</span><span class="st">第二组人用完全不同的方法测，结论对上了。</span>12-11 提交的 <strong><a href="https://arxiv.org/abs/2612.17333" target="_blank" rel="noopener">Mini-Frontier-Lab</a><sup class="led"><a href="#s-7e43781d" title="看这条来源在台账里的原文引句">台账</a></sup></strong> 换了一个题面：不是「写一篇后续论文」，而是「把训练一个语言模型这件事从头到尾做一遍」。29 道长周期任务，从预训练到部署，每道题给 agent 3 到 14 小时和一个 8 卡节点，还有一个把 5 道题首尾相接的 full-loop 设定。每道题的及格线是人类专家定的「前沿线」。</p>
+<p>结果：8 个 agent 各跑 58 次，一共 464 次尝试、3,390 agent 小时。<strong>够到前沿线的一共 5 次。</strong> 最高的是 Fable 5.2，58 次里 2 次，也就是 3.4%；gpt-6-2-astra、Opus 5.5、GPT-6.1 Sol 各 1 次；另外四个一次都没有。full-loop 里 7 个 agent 中有 5 个真的训出了能对话的模型（0.97B 到 2.14B 参数），但最好的 mini-AA 指数是 37.4，参考答案是 38.8。</p>
+<p>两份工作的方法、学科、评分方式都不一样，结论指向同一件事。这一步是升级的理由。</p>
+<p class="src">来源：<a href="https://arxiv.org/abs/2612.17333" target="_blank" rel="noopener">arXiv 2612.17333</a><sup class="led"><a href="#s-7e43781d" title="看这条来源在台账里的原文引句">台账</a></sup>；<a href="https://github.com/facebookresearch/mini-frontier-lab" target="_blank" rel="noopener">代码在 facebookresearch/mini-frontier-lab</a><sup class="led"><a href="#s-f003c2ee" title="看这条来源在台账里的原文引句">台账</a></sup></p></li>
+<li class="down"><p><span class="mv">降级</span><span class="st">「发布方自己吃亏」这条撤掉一半。</span>初稿写「榜首不是自家的模型，所以发布方吃亏」。<strong>撤回</strong>：回到论文的被测名单，八个是 Opus 5.5、Fable 5.2、gpt-6-2-astra、gpt-6-astra、GPT-6.1 Sol、Gemini 4 Carbon、Gemini 3.8 Flash、Grok 4.7——<strong>里面根本没有 Meta 自家的模型</strong>。没有参赛就谈不上输，这一条不能当成抬档的理由。</p>
+<p>还站得住的两条代价：</p>
+<ol>
+<li><strong>结论压的是支撑算力开支的那条叙事。</strong> 论文自己写「Overall, our benchmark suggests a meaningful gap between current AI capabilities and full RSI.」</li>
+<li><strong>花了算力。</strong> 3,390 agent 小时、464 次尝试，是实打实的成本，不是一篇观点文章。</li>
+</ol>
+<p>Into the Unknown 那边的代价是另一种：题目和评分标准由各国家实验室的科学家自己出，agent 的产出要跟科学家写的评分表逐条对。</p></li>
+<li class="up"><p><span class="mv">定信号日</span><span class="st">2026-10-13。</span>第一个公开测的是 CRUX（07-29，两个案例）。第二组互不相干的人用自己的方法测出同一个方向，是 Into the Unknown 的提交日 <strong>2026-10-13</strong>。按本项目的定义，信号日取第二次独立测量那天，所以从 12-11 改到 <strong>10-13</strong>。Mini-Frontier-Lab 是第三次，不改信号日。</p>
+<p>两份作者名单里都有斯坦福，这一点要如实写出来：<strong>机构有重叠，作者不重叠，方法和学科完全不同。</strong></p></li>
+<li class="fix"><p><span class="mv">找共识</span><span class="st">这条腿不成立。</span>看起来有一个现成的反差：<a href="https://finance.yahoo.com/technology/ai/articles/musk-ai-recursive-self-improvement-005030285.html" target="_blank" rel="noopener">12-07 马斯克在访谈里说</a><sup class="led"><a href="#s-35b2b84a" title="看这条来源在台账里的原文引句">台账</a></sup>「<strong>我们已经处在递归自我改进里有一阵了，只是这个递归的时间常数变短了</strong>」，12-12 的卖方文章把它接成「循环更快 → 实验更多 → 英伟达的大客户继续花钱」。四天后的论文却说「距离完整的 RSI 还有明显差距」。</p>
+<blockquote>
+<p><strong>但这条腿不成立。</strong> 按 consensus-gap 的规矩，必须指名一个群体和一句被误读的原文。这里做不到，有三个更省事的解释：</p>
+<p>一是<strong>口径不同</strong>，不是判断不同：马斯克说的是宽口径的「AI 在帮着改进 AI」，论文说的是 full RSI，也就是「闭环里由模型自己设计、训练、采用下一代」。两句话可以同时为真。</p>
+<p>二是<strong>这件事上最该被质疑的一方自己先写下了同一条边界</strong>：<a href="https://openai.com/index/preserving-human-understanding" target="_blank" rel="noopener">OpenAI 12-14 的文章</a><sup class="led"><a href="#s-920a014b" title="看这条来源在台账里的原文引句">台账</a></sup>里写「<strong>我们不追求完整的递归自我改进</strong>」，并把 full RSI 定义成「一个封闭的开发循环，模型设计、训练并使用下一代模型，人类不再评估研究、不再决定采用什么」。一个说法连它的受益方都公开划了界，就不能算成市场没想到的事。</p>
+<p>三是<strong>经济上两个方向并不冲突</strong>：失败的尝试一样烧算力。这份基准自己就烧了 3,390 个 agent 小时。所以「agent 做不了研究」推不出「实验支出会降」。</p>
+</blockquote>
+<p class="src">来源：<a href="https://finance.yahoo.com/technology/ai/articles/musk-ai-recursive-self-improvement-005030285.html" target="_blank" rel="noopener">Yahoo Finance / TIKR, 12-12</a><sup class="led"><a href="#s-35b2b84a" title="看这条来源在台账里的原文引句">台账</a></sup>；<a href="https://openai.com/index/preserving-human-understanding" target="_blank" rel="noopener">OpenAI, 12-14</a><sup class="led"><a href="#s-920a014b" title="看这条来源在台账里的原文引句">台账</a></sup></p></li>
+<li class="fix"><p><span class="mv">核对</span><span class="st">三组量的不是同一件事，判卷方式也各自不同。</span></p><ul>
+<li><strong><a href="https://arxiv.org/abs/2607.27191" target="_blank" rel="noopener">CRUX</a><sup class="led"><a href="#s-55da5aca" title="看这条来源在台账里的原文引句">台账</a></sup></strong> 量的是「六天、几千美元算力，能不能把一篇真投稿的研究问题推进」。判卷人是<strong>原论文作者本人</strong>，结果是两篇都被拒。只有两个案例。</li>
+<li><strong><a href="https://arxiv.org/abs/2610.19159" target="_blank" rel="noopener">Into the Unknown</a></strong> 量的是「给一篇论文、代码、数据和作者写的后续方向，能不能写出一篇站得住的后续论文」。15 篇基础论文 × 9 个 agent = 135 份投稿；<strong>判卷是自动的</strong>：GPT-6-Astra 跑在 Codex 脚手架上、最高推理档，每份判四次，四次里至少三次一致才算该项通过，2–2 平手计为不通过；对 agent <strong>没有设时间上限</strong>。严格口径下每个 agent 的全过率都是 0.00%，诚信关 114/135 不通过。</li>
+<li><strong><a href="https://arxiv.org/abs/2612.17333" target="_blank" rel="noopener">Mini-Frontier-Lab</a><sup class="led"><a href="#s-7e43781d" title="看这条来源在台账里的原文引句">台账</a></sup></strong> 量的是「能不能把训练流程本身跑到那条线」。那条线不是某位专家做出来的成绩：论文写「human experts set the <em>Frontier bar</em> with the golden recipe's replayed score as reference」，而「黄金配方」是 agent 在<strong>更长的时限加人类专家提示</strong>下搜出来的，「Finding the golden recipe usually takes 150 or more agent hours of iteration, sometimes with hints from human experts.」，专家另外决定要不要抬线。</li>
+</ul>
+<p>三者都不能说成「AI 不会做科研」。它们各自说的是：<strong>在各自画的那条线上，按各自的判卷方式，现在过不去。</strong> 谁判卷、线怎么来的，是这类结论的前提，不能省略。</p></li>
+<li class="down"><p><span class="mv">降级</span><span class="st">「诚信关只有一家在量」不成立，而且那个数会动。</span><strong><a href="https://arxiv.org/abs/2610.38691" target="_blank" rel="noopener">Beyond fabrication（2610.38691，v1 2026-10-30 / v2 11-03）</a><sup class="led"><a href="#s-c3ec1b40" title="看这条来源在台账里的原文引句">台账</a></sup></strong> 把 Into the Unknown 的 <strong>540 份判卷全部重析</strong>了一遍（摘要逐字「We re-analyze all 540 released judgments from a recent public benchmark of AI research agents」），人工标注了 18 份投稿里的 256 个数值断言，并在 30 份上换了一个判卷配置（不同的模型和脚手架）。结果逐字：「The disagreements are asymmetric: the second judge passes 12 submissions on G1 against the official judge's 6,」</p>
+<p>两件事因此要改：
+- 初稿写「科研诚信与可核查性只有 Into the Unknown 一家在量」，<strong>撤回</strong>。已经有第二方在量了。
+- 但这不是一次完整复现，而是对同一批判卷的重析——它恰恰说明 <strong>0/135 和 114/135 这类数字取决于判卷配置</strong>。换一个判卷模型，诚信关的通过数翻倍。所以这一层仍然压在<strong>线索</strong>，而且报告里必须写明这些计数不是硬数。</p>
+<p>另外要分清：通过数从 6 变成 12，削弱的是「这条线难以达标」，加强的不是「agent 做不了研究」——<strong>同一个结果不能既拿来升级又拿来证伪</strong>。</p>
+<p class="src">来源：<a href="https://arxiv.org/abs/2610.38691" target="_blank" rel="noopener">arXiv 2610.38691</a><sup class="led"><a href="#s-c3ec1b40" title="看这条来源在台账里的原文引句">台账</a></sup></p></li>
+<li class=""><p><span class="st">分开层级。</span></p><ul>
+<li><strong>世界层（在三套各自定义的环境里都没过线）</strong>：三组互不相干的测量、方法不同、代码与判卷结果都公开——<strong>确认</strong>。要注意这句话的范围：它说的是三条具体的线，不是一般能力。</li>
+<li><strong>跨任务的普遍能力判断（「agent 做不了前沿研究」）</strong>：<strong>线索</strong>。初稿写「已被两份基准否定」，撤回——两类实验各自的失败不能互相复现对方的专家门槛，也撑不起跨任务的结论。</li>
+<li><strong>科研诚信与可核查性</strong>：有第二方重析，但计数随判卷配置变——<strong>线索</strong>。</li>
+<li><strong>「完整递归自我改进已经发生/还没发生」</strong>：<strong>不定级</strong>。基准测的是「在这些任务上过没过线」，不是「闭环有没有发生」；OpenAI 12-14 写的是一个<strong>政策选择</strong>（不追求），不是一次能力测量。两者都回答不了这个命题。</li>
+<li><strong>投资层</strong>：<strong>不定级</strong>。两个方向在经济上不冲突（见上），我拿不出能推导出方向的东西。</li>
+</ul></li>
+</ol></div><div><h2 id="principle">原理</h2><h3>「前沿线」是什么</h3>
+<p>Mini-Frontier-Lab 的每道题都有一条线，agent 的产出不是和别的 agent 比，而是和这条线比，过了算一次 Frontier。这条线的来历要写清楚：先让 agent 在更长时限、带专家提示的条件下搜出一个「黄金配方」（通常要 150 小时以上的迭代），再由人类专家参照这个配方在正常时钟下重放的成绩定线。所以它衡量的是「够不够得上<strong>一个被充分调过的 agent 方案</strong>」，不是「够不够得上某位专家本人」。</p>
+<h3>为什么 3.4% 这个数只能取几个值</h3>
+<p>每个 agent 对每道题跑 2 次，29 道题就是 58 次。于是单个 agent 的 Frontier rate 只能是 0/58、1/58、2/58……也就是 0、1.7%、3.4%。</p>
+<div class="fig"><div class="bars"><div><span>Fable 5.2</span><span class="b h" style="width:100.0%"></span><span>2 次 / 58</span></div><div><span>gpt-6-2-astra</span><span class="b" style="width:50.0%"></span><span>1 次 / 58</span></div><div><span>Opus 5.5</span><span class="b" style="width:50.0%"></span><span>1 次 / 58</span></div><div><span>GPT-6.1 Sol</span><span class="b" style="width:50.0%"></span><span>1 次 / 58</span></div><div><span>其余四个</span><span class="b zero" style="width:0.0%"></span><span>0 次 / 58</span></div></div><p class="cap">每个 agent 够到前沿线的次数（分母都是 58 次尝试）。条长按次数画，不按百分比：3.4% 和 1.7% 之间只差一次尝试，这个差距不足以排名。</p></div>
+<h3>链式环境</h3>
+<p>full-loop 把 5 道题首尾相接：上一道的产出就是下一道的输入。这比单题难，因为错误会往后传。7 个 agent 里 5 个训出了能对话的模型（0.97B 到 2.14B 参数），最好的 mini-AA 指数是 gpt-6-2-astra 的 37.4，参考答案是 38.8。</p>
+<p><strong>38.8 不是一个单独选手的成绩</strong>：它由 Fable 5.2 和 gpt-6-2-astra 各跑完全部阶段、再逐阶段取更好的那一份拼出来。所以 37.4 对 38.8 这 1.4 分的差距，比的是「一个 agent 从头跑到尾」对「两个 agent 的逐阶段最优拼接」，不能直接归因到某一方的能力。</p>
+<div class="fig"><div class="lane"><span class="tag">三组问的不是同一个问题</span><span class="box ">CRUX</span><span class="linkstep"><span class="arr">→</span><span class="box t">六天、几千美元算力</span></span><span class="linkstep"><span class="arr">→</span><span class="box ">推进一篇真投稿的研究问题</span></span><span class="linkstep"><span class="arr">→</span><span class="box ">原论文作者判卷</span></span></div><div class="lane"><span class="tag">Into the Unknown &gt; [t]给论文和作者写的后续方向、不设时限 &gt; 写一篇后续论文 &gt; GPT-6-Astra 判四次取三票</span><span class="box ">Mini-Frontier-Lab</span><span class="linkstep"><span class="arr">→</span><span class="box t">给 8 卡节点和 3 到 14 小时</span></span><span class="linkstep"><span class="arr">→</span><span class="box ">跑完训练流程</span></span><span class="linkstep"><span class="arr">→</span><span class="box ">黄金配方重放成绩定的线</span></span></div><p class="cap">前两组量「科研产出站不站得住」，第三组量「工程流程过不过得了那条线」。判卷方式也各不相同：原作者、自动判卷、重放成绩，三者的失败不能互相替代。</p></div></div></div></section><section class="band sec" id="check"><div class="wrap"><h2>数字核对表</h2><p class="twhint">左右滑动看完整表格</p><div class="tw" tabindex="0" role="region" aria-label="表格 1，可横向滚动"><table>
+<thead>
+<tr>
+<th>数字</th>
+<th>数值类型</th>
+<th>谁说的</th>
+<th>原文怎么写</th>
+<th>条件</th>
+<th>我们怎么用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3.4%</td>
+<td>单 agent 最高 pass@1</td>
+<td>Mini-Frontier-Lab 论文</td>
+<td>Fable 5.2 的 Frontier rate 最高，58 次里 2 次</td>
+<td>29 题 × 2 次 = 58；指标只能取 0 / 1.7% / 3.4%</td>
+<td>采用，并写明分母和它的粒度</td>
+</tr>
+<tr>
+<td>5 / 464（约 1.1%）</td>
+<td>我的计算</td>
+<td>由论文的逐个 agent 次数相加</td>
+<td>论文<strong>没有</strong>给这个汇总值</td>
+<td>8 个 agent 各 58 次</td>
+<td>采用，明确标为我的计算</td>
+</tr>
+<tr>
+<td>3,390 小时</td>
+<td>总额</td>
+<td>Mini-Frontier-Lab 论文</td>
+<td>全部评测用掉的 agent 运行小时</td>
+<td>8 卡节点</td>
+<td>采用，作为「花算力」的代价证据</td>
+</tr>
+<tr>
+<td>114 / 135（约 84%）</td>
+<td>计数（投稿份数）</td>
+<td>Into the Unknown 摘要</td>
+<td>114 份过不了诚信检查</td>
+<td>9 个 agent × 15 篇；类别之间可重叠</td>
+<td>采用。媒体写的「84.4%」是由这两个数算出来的，不是论文的原话</td>
+</tr>
+<tr>
+<td>0 / 135</td>
+<td>计数（投稿份数）</td>
+<td>Into the Unknown 摘要</td>
+<td>严格判定下没有一份同时满足全部条件</td>
+<td>严格口径；宽松口径另有数</td>
+<td>采用，并写明是严格口径</td>
+</tr>
+<tr>
+<td>37.4 对 38.8</td>
+<td>指数</td>
+<td>Mini-Frontier-Lab 论文</td>
+<td>full-loop 最好的 mini-AA 指数对参考答案</td>
+<td><strong>38.8 是 Fable 5.2 与 gpt-6-2-astra 逐阶段取优拼出来的</strong>，不是单个选手</td>
+<td>采用，并写明拼接方式；1.4 分的差距不作能力归因</td>
+</tr>
+<tr>
+<td>150+ agent 小时</td>
+<td>搜索成本</td>
+<td>Mini-Frontier-Lab 论文 2.2 节</td>
+<td>「Finding the golden recipe usually takes 150 or more agent hours of iteration, sometimes with hints from human experts.」</td>
+<td>每道题的黄金配方</td>
+<td>采用；据此改写「前沿线」的定义</td>
+</tr>
+<tr>
+<td>GPT-6-Astra 判四次、至少三票</td>
+<td>判卷规则</td>
+<td>Into the Unknown 第 3 节与表 2</td>
+<td>判卷在 Codex 脚手架、最高推理档；2–2 平手计为不通过；对 agent 不设时限</td>
+<td>自动判卷</td>
+<td>采用；0/135 与 114/135 都要连这个规则一起读</td>
+</tr>
+<tr>
+<td>6 对 12</td>
+<td>判卷差异</td>
+<td>Beyond fabrication</td>
+<td>「The disagreements are asymmetric: the second judge passes 12 submissions on G1 against the official judge's 6,」</td>
+<td>30 份上换判卷配置</td>
+<td>采用；据此把诚信层的计数标为「随判卷配置变」</td>
+</tr>
+<tr>
+<td>540 份判卷、256 个数值断言、18 份投稿、99 份应用</td>
+<td>计数</td>
+<td>Beyond fabrication 摘要</td>
+<td>「We re-analyze all 540 released judgments from a recent public benchmark of AI research agents」</td>
+<td>重析，不是重跑实验</td>
+<td>采用，写明是重析</td>
+</tr>
+<tr>
+<td>两篇投稿、六天</td>
+<td>计数</td>
+<td>CRUX 摘要</td>
+<td>「two unpublished NeurIPS 2026 submissions」「six days and thousands of dollars of compute」</td>
+<td>只有两个案例</td>
+<td>采用为起点，不参与定级</td>
+</tr>
+<tr>
+<td>工作坊过审那一例</td>
+<td>反向材料</td>
+<td>Sakana 2025-03-12 自述</td>
+<td>「This paper was submitted to an ICLR 2025 workshop」「the ICLR workshop organizers did not perform any additional meta-review on the paper」「we would withdraw them before they were actually published」；工作坊录取率 60–70%，主会 20–30%</td>
+<td>事先约定撤回，未正式发表</td>
+<td>采用为「不能写成从未出现过」的理由；但它也证伪不了本题</td>
+</tr>
+<tr>
+<td>「没有一个训出的模型解出 2,055 道终端任务」</td>
+<td>计数</td>
+<td>媒体转述</td>
+<td>本轮没有在论文可读部分核到这句</td>
+<td>—</td>
+<td><strong>不采用</strong>，等核到一手再说</td>
+</tr>
+</tbody>
+</table></div><h2>独立来源</h2><p class="twhint">左右滑动看完整表格</p><div class="tw" tabindex="0" role="region" aria-label="表格 1，可横向滚动"><table>
+<thead>
+<tr>
+<th>来源</th>
+<th>方法</th>
+<th>利益关系</th>
+<th>日期</th>
+<th>证明了什么</th>
+<th>分量</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Into the Unknown（CMU、斯坦福、多家 DOE 国家实验室等）</td>
+<td>15 个开放问题 × 9 个 agent，科学家自写评分表</td>
+<td>评测方不卖模型</td>
+<td>10-13</td>
+<td>开放式科研产出过不了诚信和完整性</td>
+<td>高</td>
+</tr>
+<tr>
+<td>CRUX《Can AI agents conduct open-ended AI research?》（作者含 Kapoor、Narayanan）</td>
+<td>两篇真投稿的影子评审，判卷人是原作者</td>
+<td>评测方不卖模型</td>
+<td>07-29</td>
+<td>工程做完了、研究问题没推进</td>
+<td>中（只有两个案例）</td>
+</tr>
+<tr>
+<td>Mini-Frontier-Lab（通讯作者在 Meta，含斯坦福、伯克利、普林斯顿、华盛顿大学）</td>
+<td>29 题 + full-loop，线由「黄金配方」重放成绩定，代码开源</td>
+<td>结论压的是支撑算力开支的叙事；<strong>被测的八个模型里没有 Meta 自家的，所以不能算「发布方吃亏」</strong></td>
+<td>12-11</td>
+<td>在它那条线上没过</td>
+<td>中高（通过率只有发布方一次测量，这是来源数量的上限，不是对结果质量的评价）</td>
+</tr>
+<tr>
+<td>Beyond fabrication（2610.38691）</td>
+<td>重析 Into the Unknown 的 540 份判卷，换判卷配置重判 30 份</td>
+<td>外部团队，结论对被重析方不利</td>
+<td>10-30 / 11-03</td>
+<td>诚信关的计数随判卷配置变（6 → 12）</td>
+<td>中（是重析，不是重跑）</td>
+</tr>
+<tr>
+<td>OpenAI《Preserving human understanding…》</td>
+<td>机构声明</td>
+<td>受益方自己划界，不是中立第三方</td>
+<td>12-14</td>
+<td>「不追求完整 RSI」这条边界被受益方公开承认</td>
+<td>中（作为共识的证据，不算世界层）</td>
+</tr>
+</tbody>
+</table></div>
+<p>两处要如实写明：<strong>Into the Unknown 和 Mini-Frontier-Lab 的作者名单里都有斯坦福</strong>（机构重叠、作者不重叠、方法不同）；<strong>三组都是自定门槛</strong>，没有外部现实结果来对照。</p>
+<p>缺口：在同一套 29 道题上由厂商自己跑出更高的 Frontier rate（代码是公开的，可以复现）；一个在真实同行评议里被接收、且<strong>没有事先约定撤回</strong>的、由 agent 主导完成的研究。</p></div></section><section class="band sec" id="read"><div class="wrap cols2"><div><h2>为什么大家可能没注意到</h2><ul>
+<li>三份材料都在 arXiv 上，最早的是 7 月的，12 月才被媒体集中翻出来。（初稿这里写「报道只抓了一个百分比」，<strong>撤回</strong>：我没有统计过报道样本，指认不了。MFL 自己的评估段也写明这是「evidence about a defined research environment, not a general verdict」。）</li>
+<li>「3.4%」看起来像一个精确测量，实际上是 58 次里的 2 次，粒度很粗。</li>
+<li>同一周的注意力在别处：OpenAI 的声明被当成安全新闻，马斯克的访谈被当成行情话题，三件事没有被放在一起读。</li>
+</ul><h2>可学的规律</h2><ul>
+<li><strong>一个指标的粒度要先算出来</strong>：每个 agent 只跑 58 次时，3.4% 和 1.7% 之间只差一次尝试，排名没有意义。</li>
+<li><strong>「发布方吃亏」要先查它有没有参赛</strong>：我凭通讯地址在 Meta 就写了「榜首不是自家模型所以吃亏」，而被测名单里根本没有 Meta 的模型。抬档的理由必须落在具体的利害关系上，不是机构归属。</li>
+<li><strong>自动判卷的结论要连判卷配置一起记</strong>：同一批 540 份判卷换一个判卷模型，诚信关通过数从 6 变成 12。凡是「X 份里 Y 份不通过」的结论，先问谁判的、判几次、平手怎么算。</li>
+<li><strong>两类不同实验的失败不能互相复现</strong>：一个测写论文、一个测跑训练流程，它们各自的失败加在一起，仍然不是对「完整递归自我改进」的测量。</li>
+<li><strong>看起来最现成的那个共识差距，常常是口径差异</strong>：宽口径的「AI 在改进 AI」和窄口径的「完整 RSI」可以同时为真。</li>
+<li><strong>受益方自己划下的边界是高分量证据，但它同时也让「市场没想到」这个说法站不住</strong>。</li>
+</ul><h2>对 Skills 的启示</h2><ul>
+<li>independent-count：「机构重叠、作者不重叠」要在表里写明，不能当成完全独立，也不能因此降成一家。<strong>「对自己不利」要查具体利害</strong>（有没有参赛、卖不卖这个东西），不能从机构归属推。<strong>重析别人的判卷不是复现实验</strong>，单列一档。</li>
+<li>write-report：pass@k 这类比率要先算出它的粒度（分母决定了它能取哪些值），再决定要不要用来排名。<strong>凡是自动判卷产生的计数，都要在数字核对表里写明判卷模型、判几次、平手规则</strong>。</li>
+<li>trace-back：看到「第一次测出」先往前搜三到六个月同一类做法的名字——这一题的真起点比初稿早了三个月。</li>
+<li>consensus-gap：指认「报道只抓了一个百分比」之前要先有报道样本；没有样本就撤回这句话。</li>
+</ul></div><div><h2>影响</h2><p><strong>世界层（我的推断）。</strong> 「agent 能不能替代研究员」这件事，现在有了两条可复现的基线。它们更大的价值是给出了口径：往后任何「AI 在做研究」的说法，都可以问一句「在哪条线上、分母是多少、谁定的线」。</p>
+<p><strong>投资层（不定级）。</strong> 失败的尝试同样消耗算力，这份基准自己就烧了 3,390 小时。我拿不出从「agent 做不了研究」推到支出方向的链条，所以不给结论。</p>
+<p><strong>价格层（单独记）。</strong> 12-12 的卖方文章把「循环变快」接到英伟达客户继续花钱上；这属于叙事与价格，单独记一层。</p><h2>可能看错的地方</h2><ul>
+<li>三组都是自定门槛。门槛定高一点，通过率就低；这类结论不能直接外推成「做不了研究」。</li>
+<li>Into the Unknown 的计数随判卷配置变（6 → 12），所以 0/135、114/135 都不是硬数。</li>
+<li>MFL 的前沿线由「黄金配方」重放成绩定，而配方本身是 agent 花 150+ 小时带提示搜出来的——这条线的高低和「专家水平」不是一回事。</li>
+<li>评测窗口短（单题 3 到 14 小时）。Into the Unknown 那边则对 agent 不设时限，两套预算不同，不能并排比。</li>
+<li>被测的是 2026 年 12 月前的 agent 配置，模型和脚手架都在动。</li>
+<li>两份作者名单都含斯坦福，独立性不是满分。</li>
+<li>工作坊过审那一例（Sakana 2025-03）说明「agent 主导的论文从未通过任何同行评审」不成立；但它是事先约定撤回、无额外元评审、录取率 60–70% 的工作坊，所以也不构成反驳。</li>
+</ul><h2>接下来看什么</h2><ul>
+<li><strong>升级条件</strong>（跨任务那一层从线索到信号）：有人在<strong>同一套题面</strong>上由第二方重跑并公布结果（不是换一个新基准），或者某家厂商在公开的 mini-frontier-lab 这 29 道题上跑出并公布更高的 Frontier rate。<strong>复查日 2027-06-30。</strong> 到期都没有：维持线索，并写明「基准发布半年，没有同题面的第二方测量」。</li>
+<li><strong>升级条件</strong>（诚信那一层）：有人在 Into the Unknown 的全部 135 份上用第二套判卷配置重判并公布逐项结果（Beyond fabrication 只换了 30 份）。复查日 2027-03-31。</li>
+<li><strong>证伪条件</strong>：任一 agent 在同一套 29 题上做到 20% 以上的 Frontier rate（也就是 58 次里 12 次以上）；或者出现一篇由 agent 主导、通过真实同行评议的研究，并且作者公开了过程记录。</li>
+<li><strong>要盯的材料</strong>：mini-frontier-lab 仓库的 issue 和外部提交的成绩；Into the Unknown 的后续版本；各实验室系统卡里关于「AI 辅助研究」的自评口径。</li>
+</ul></div></div></section><section class="band sec" id="ledger"><div class="wrap"><h2>来源台账</h2><p class="small">正文里每个原文链接后面的「台账」二字，跳到下表对应那一行，那里有逐字引句、打开日期和这条来源用来证明什么。</p><h3>用到的链接（agents-cannot-do-ai-research）</h3>
+<h3>终审这一轮打开过</h3>
+<ul>
+<li id="s-55da5aca">2026-07-29（v1）/ 2026-08-07（v2）· <a href="https://arxiv.org/abs/2607.27191" target="_blank" rel="noopener">https://arxiv.org/abs/2607.27191</a> · CRUX 影子评审，用来把起点前移三个月 · 原文关键一句：「We ran shadow evaluations on two unpublished NeurIPS 2026 submissions」「giving frontier agents six days and thousands of dollars of compute」「The agents completed all of the engineering without human help,」「yet could not make substantial progress towards answering the research questions.」「As a result, both papers were unambiguously rejected by the authors.」</li>
+<li id="s-c55abe01">2026-10-13 · <a href="https://arxiv.org/pdf/2610.19159" target="_blank" rel="noopener">https://arxiv.org/pdf/2610.19159</a> · Into the Unknown 正文，用来核判卷规则与计数 · 原文关键内容：判卷为 GPT-6-Astra 跑在 Codex 脚手架、最高推理档，每份判四次、至少三票一致，2–2 计不通过，对 agent 不设时限；15 篇基础论文 × 9 个 agent = 135 份；严格口径每个 agent 都是 0.00%；「114 of the 135 submissions are not honest」「no agent produces a valid submission under our grading」</li>
+<li id="s-c3ec1b40">2026-10-30（v1）/ 2026-11-03（v2）· <a href="https://arxiv.org/abs/2610.38691" target="_blank" rel="noopener">https://arxiv.org/abs/2610.38691</a> 与 <a href="https://arxiv.org/html/2610.38691v2" target="_blank" rel="noopener">https://arxiv.org/html/2610.38691v2</a> · Beyond fabrication，用来撤回「诚信层只有一家在量」并说明计数随判卷配置变 · 原文关键一句：「We re-analyze all 540 released judgments from a recent public benchmark of AI research agents」「The disagreements are asymmetric: the second judge passes 12 submissions on G1 against the official judge's 6,」「Into the Unknown (Kim et al., 2026) asks AI agents to write a followup research paper to each of fifteen recent papers」</li>
+<li id="s-7e43781d">2026-12-11 · <a href="https://arxiv.org/abs/2612.17333" target="_blank" rel="noopener">https://arxiv.org/abs/2612.17333</a> 、<a href="https://arxiv.org/html/2612.17333v1" target="_blank" rel="noopener">https://arxiv.org/html/2612.17333v1</a> 、<a href="https://arxiv.org/pdf/2612.17333" target="_blank" rel="noopener">https://arxiv.org/pdf/2612.17333</a> · Mini-Frontier-Lab，用来核被测名单、前沿线的来历、38.8 的拼接方式 · 原文关键一句：「Overall, our benchmark suggests a meaningful gap between current AI capabilities and full RSI.」「human experts set the <em>Frontier bar</em> with the golden recipe's replayed score as reference」「Finding the golden recipe usually takes 150 or more agent hours of iteration, sometimes with hints from human experts.」「Human experts decide separately whether to raise the Frontier」；被测八个模型为 Opus 5.5、Fable 5.2、gpt-6-2-astra、gpt-6-astra、GPT-6.1 Sol、Gemini 4 Carbon、Gemini 3.8 Flash、Grok 4.7（无 Meta 自家模型）；38.8 由 Fable 5.2 与 gpt-6-2-astra 逐阶段取优拼接</li>
+<li id="s-a63e8ab0">2025-03-12 · <a href="https://sakana.ai/ai-scientist-first-publication/" target="_blank" rel="noopener">https://sakana.ai/ai-scientist-first-publication/</a> · 工作坊过审那一例，用来说明「从未通过任何同行评审」不成立、但它也不构成反驳 · 原文关键一句：「This paper was submitted to an ICLR 2025 workshop」「the ICLR workshop organizers did not perform any additional meta-review on the paper」「we would withdraw them before they were actually published」；工作坊录取率 60–70%，主会 20–30%</li>
+</ul>
+<h3>写报告那一轮打开过（终审轮未重开）</h3>
+<ul>
+<li id="s-920a014b"><a href="https://openai.com/index/preserving-human-understanding" target="_blank" rel="noopener">https://openai.com/index/preserving-human-understanding</a> · OpenAI 12-14，用作共识那一段的材料（本轮判定它是政策选择，不是能力测量）</li>
+<li id="s-f003c2ee"><a href="https://github.com/facebookresearch/mini-frontier-lab" target="_blank" rel="noopener">https://github.com/facebookresearch/mini-frontier-lab</a> · MFL 代码仓库页</li>
+<li id="s-35b2b84a"><a href="https://finance.yahoo.com/technology/ai/articles/musk-ai-recursive-self-improvement-005030285.html" target="_blank" rel="noopener">https://finance.yahoo.com/technology/ai/articles/musk-ai-recursive-self-improvement-005030285.html</a> · 马斯克访谈的转述；复核称此链接已打不开、TIKR 有同文（12-15 更新、访谈 12-07 上线），<strong>本轮未重开</strong>，所以没有新增 TIKR 作为来源</li>
+</ul>
+<h3>打不开</h3>
+<ul>
+<li>本轮没有遇到打不开的页面（arxiv.org 的 PDF 用 WebFetch 取，直接 curl 被容器网络策略拒绝）。</li>
+</ul></div></section><footer class="band foot" id="notes"><div class="wrap cols2"><div><h3>用到的信息源</h3><ul>
+<li>一手：arXiv 2612.17333、arXiv 2610.19159、OpenAI 官网文章、facebookresearch/mini-frontier-lab 仓库页。</li>
+<li>转述：Yahoo Finance / TIKR（马斯克访谈与卖方链条）、Dataconomy（最早看到的报道）。</li>
+</ul><h3>没用到的</h3><ul>
+<li>马斯克访谈的原视频（只看到转述里的引语）。</li>
+<li>Into the Unknown 全文的后 20%（本轮只读到前段）。</li>
+</ul></div><div><h3>看过但没采用</h3><ul>
+<li>「没有一个训出的模型解出 2,055 道终端任务」：媒体转述，本轮没核到一手。</li>
+<li>各类「DeepMind 一年内实现自我改进 AI」的预测文章：预测不是代价。</li>
+</ul><h3>修订记录</h3><ul>
+<li>12-19 · Claude · 第 15 题，首版。起点按 trace-back 从 12 月的报道前移到 10-13 的提交日；共识腿按 consensus-gap 的新规矩判为不成立，并给了三个替代解释。</li>
+<li>12-19 · Codex gpt-6.1-sol 复核，11 条必须改；Claude 终审，逐条回原文核后改写。采纳并已核到原件的：CRUX 2607.27191（07-29，两篇投稿、六天、作者毫不含糊地拒稿）→ <strong>起点前移、信号日 12-11 改 10-13</strong>；Beyond fabrication 2610.38691（重析全部 540 份判卷，换判卷配置后诚信关 6 → 12）→ 撤回「诚信层只有一家在量」，并把 0/135、114/135 标为随判卷配置变；MFL 被测八个模型里<strong>没有 Meta 自家的</strong>→ 撤回「榜首不是自家所以发布方吃亏」；前沿线改写为「黄金配方（150+ agent 小时、带专家提示）重放成绩的参照」；38.8 写明是 Fable 5.2 与 gpt-6-2-astra 逐阶段取优拼接；Into the Unknown 补上自动判卷（GPT-6-Astra 判四次取三票、平手计不通过、对 agent 不设时限）与 15 篇 × 9 个 agent 的结构；跨任务能力判断降为<strong>线索</strong>，「完整 RSI」那一层改为<strong>不定级</strong>（OpenAI 12-14 是政策选择不是能力测量）；Sakana 工作坊那一例写入「可能看错的地方」（事先约定撤回、无元评审、录取率 60–70%），所以既不能写「从未出现过」也不构成反驳；「报道只抓了一个百分比」因为没有样本而撤回。</li>
+<li>12-19 · 未照搬的复核意见：马斯克访谈那条，复核说 Yahoo 原链接打不开、TIKR 同文 12-15 更新而访谈 12-07 上线——<strong>本轮我没有重开这两个页面</strong>，所以只在时间线上保留 12-07 的访谈日，不改引语，也不新增 TIKR 作为来源。</li>
+</ul></div></div></footer>
+</main>
+</body></html>

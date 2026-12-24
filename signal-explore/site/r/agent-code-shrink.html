@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>agent 重写代码库变小，拆成三个命题各定一级</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Noto+Serif+SC:wght@400;600;700&display=swap">
+<meta name="claude:search" content="中文信号判断路线报告集：每份报告讲一个正在发生的 AI 或半导体变化，按判断顺序写先看到什么、核对了什么、为什么升级或降级，附原理示意图、数字核对表、独立来源表和原文链接。版式像周刊社论页，白底黑字配红色强调。">
+<meta name="description" content="英伟达 12-07 的 nanolize 让 agent 从行为规格把仓库从零重写。被传开的两个数要分开看：45.3% 是 9 个 Python 仓库整库重写的平均，58.8% 是另外 14 个仓库的不加权平均，而这 14 个里有 7 个只选了部分功能——按论文表 2 重算，整库重写那 7 个的平均是 42.9%（我的计算）。94.8% 的 llama.cpp 和 99.2% 的 rea 都在「只选部分功能」那一档，论文自己写明了。本轮找到一位外部作者自述装上跑过两个小仓库（带利益披露），完整复现 23 个仓库的仍然是零。">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#10191e);--ink:light-dark(#121212,#e9eef0);--mute:light-dark(#4d5559,#a9b6bc);
+--red:light-dark(#e3120b,#ff5a4e);--slate:light-dark(#2e6f8e,#7fb6d0);--panel:light-dark(#e3ecf0,#18262d);
+--rule:light-dark(#d2d9dc,#2b3b43);--hi:light-dark(#fde3e1,#3a1d1c);
+--on-red:light-dark(#ffffff,#10191e);--down-ink:light-dark(#a10c07,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.75 Inter,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Source Serif 4","Noto Serif SC","Songti SC",serif;line-height:1.2;margin:0}
+h1{font-size:clamp(30px,4.6vw,46px)}
+h2{font-size:clamp(24px,3.2vw,34px);margin-bottom:12px}
+h3{font-size:20px;margin:30px 0 10px}
+a{color:var(--slate);text-underline-offset:2px;overflow-wrap:anywhere}
+p,li,td,th,code,.lede,.key div{overflow-wrap:anywhere}
+p{margin:0 0 14px}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding-block:clamp(26px,4vw,56px);padding-inline:max(5vw,16px)}
+.top{border-bottom:1px solid var(--rule)}
+.tab{display:inline-flex;align-items:center;min-height:44px;background:var(--red);color:var(--on-red);font-weight:600;font-size:14px;padding:3px 12px;margin-bottom:18px;text-decoration:none}
+.lede{font-size:19px;max-width:780px;margin-top:16px}
+.small{font-size:14px;color:var(--mute)}
+.tiers{display:flex;flex-wrap:wrap;align-items:flex-start;gap:6px;margin:12px 0 4px}
+.tier{display:inline-block;max-width:100%;font-size:14px;font-weight:600;line-height:1.4;padding:3px 8px;border:1.5px solid var(--red);color:var(--red);text-wrap:pretty}
+.tier.l1{border-color:var(--mute);color:var(--mute)}
+.tier.l0{border:1.5px dashed var(--mute);color:var(--mute);font-weight:400}
+.tier.l3{background:var(--slate);border-color:var(--slate);color:var(--on-red)}
+.meta{font-size:14px;color:var(--mute);margin-top:8px}
+.tierkey{margin:6px 0 0;font-size:13px;color:var(--mute)}
+.foot .cols2>div>h3:first-child{margin-top:0}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+.ver{display:inline-flex;border:1.5px solid var(--ink);margin:0 0 18px 10px;vertical-align:top;font-size:14px}
+.ver a{display:inline-flex;align-items:center;min-height:44px;padding:3px 12px;color:var(--ink);text-decoration:none}
+.ver a[aria-current=page]{background:var(--ink);color:var(--bg);font-weight:600}
+.ver a:focus-visible{outline:3px solid var(--slate);outline-offset:2px}
+.vernote{font-size:13px;color:var(--mute);margin:-8px 0 12px}
+nav.scroll{display:flex;gap:18px;white-space:nowrap;overflow-x:auto;padding:4px max(5vw,16px);border-bottom:1px solid var(--rule);font-size:15px;background:var(--bg)}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
+nav a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;color:var(--ink);text-decoration:none;border-bottom:2px solid transparent;flex:none}
+nav a:is(:hover,:focus-visible){border-color:var(--red)}
+.track{position:relative;height:104px;margin-top:22px}
+.track .base{position:absolute;left:0;right:0;top:48px;height:2px;background:var(--rule)}
+.track .span{position:absolute;top:47px;height:4px;background:var(--slate)}
+.dot{position:absolute;top:42px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--bg);border:3px solid var(--slate)}
+.dot.sig{background:var(--red);border-color:var(--red)}
+.dot.ok{background:var(--slate)}
+.dot.us{border-color:var(--mute);border-style:dashed}
+.lab{position:absolute;font-size:13px;line-height:1.25;white-space:nowrap;color:var(--mute);max-width:min(320px,100%);overflow:hidden;text-overflow:ellipsis}
+.lab.r{transform:translateX(-100%)}
+.lab.clamped{transform:none}
+.lab.sig{color:var(--red);font-weight:600}
+.axis{display:flex;justify-content:space-between;font-size:12.5px;color:var(--mute)}
+.evs{display:block;font-size:13.5px;color:var(--mute);line-height:1.6;margin:6px 0 0;padding-left:18px}
+.evs.show{display:block}
+@media(max-width:700px){.lab{display:none}.track{height:44px}.track .base,.track .span{top:20px}.dot{top:14px}.track.dense{display:none}}
+.key{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-top:22px;border-top:2px solid var(--ink)}
+.key div{padding:14px 16px 14px 0;border-bottom:1px solid var(--rule)}
+.key strong{display:block;font-size:28px;font-family:"Source Serif 4","Noto Serif SC",serif;line-height:1.15}
+.key div:first-child strong{color:var(--ink)}
+.sec{border-top:6px solid var(--ink)}
+.cols{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+.cols2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+@media(max-width:860px){.cols,.cols2{grid-template-columns:1fr}}
+.panel{background:var(--panel);padding:18px 20px}
+ol.route{list-style:none;padding:0;margin:0;border-left:2px solid var(--rule)}
+ol.route>li{position:relative;padding:0 0 24px 22px}
+ol.route>li::before{content:"";position:absolute;left:-7px;top:9px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--mute)}
+ol.route>li.up::before{background:var(--red);border-color:var(--red)}
+ol.route>li.down::before{background:var(--bg);border-color:var(--red)}
+ol.route>li.fix::before{background:var(--mute);border-color:var(--mute)}
+ol.route>li.end::before{background:var(--ink);border-color:var(--ink)}
+.mv{display:inline-block;font-size:13px;font-weight:600;padding:0 8px;margin-right:8px;border-radius:2px;background:var(--panel);color:var(--ink);vertical-align:2px}
+li.up .mv{background:var(--red);color:var(--on-red)}
+li.down .mv{background:var(--hi);color:var(--down-ink)}
+li.end .mv{background:var(--ink);color:var(--bg)}
+.st{font-weight:600}
+.src{font-size:14px;color:var(--mute)}
+sup.led{font-size:11px;line-height:1;margin-left:2px;white-space:nowrap}
+sup.led a{color:var(--mute);text-decoration:none;border-bottom:1px dotted var(--mute)}
+sup.led a:hover,sup.led a:focus{color:var(--ink);border-bottom-color:var(--ink)}
+tr:target,li:target{outline:2px solid var(--red);outline-offset:-2px}
+blockquote{margin:8px 0 14px;padding:6px 14px;border-left:3px solid var(--slate);font-size:15.5px;background:var(--panel)}
+blockquote p{margin:4px 0}
+ul,ol{padding-left:20px;margin:0 0 14px}li{margin-bottom:6px}
+.tw{overflow-x:auto;margin:0 0 18px}
+.tw:focus-visible{outline:2px solid var(--slate);outline-offset:2px}
+.twhint{font-size:13px;color:var(--mute);margin:0 0 4px}
+@media(min-width:760px){.twhint{display:none}}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:14px;line-height:1.55;font-variant-numeric:tabular-nums}
+th,td{text-align:left;vertical-align:top;padding:8px 10px 8px 0;border-bottom:1px solid var(--rule)}
+th{border-bottom:2px solid var(--ink);font-weight:600;white-space:nowrap}
+.fig{margin:6px 0 18px;background:var(--panel);padding:16px 18px}
+.fig .cap{font-size:14px;color:var(--mute);margin-top:10px}
+.lane{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:8px 0}
+.lane .tag{width:100%;font-size:14px;font-weight:600}
+.box{border:1.5px solid var(--ink);padding:3px 8px;font-size:13.5px;background:var(--bg)}
+.box.t{border-color:var(--slate);color:var(--slate)}
+.box.loop{border-color:var(--red);color:var(--red);font-weight:600}
+.arr{color:var(--mute);font-size:14px}
+.linkstep{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;max-width:100%}
+.linkstep .box{white-space:normal}
+.grid100{display:grid;grid-template-columns:repeat(20,1fr);gap:3px;max-width:420px}
+.grid100 i{display:block;aspect-ratio:1;background:var(--rule)}
+.grid100 i.on{background:var(--red)}
+.bars div{display:grid;grid-template-columns:6.5em minmax(0,1fr) 6em;gap:8px;align-items:center;font-size:14px;margin:6px 0}
+.bars span.b{display:block;height:16px;background:var(--slate);min-width:2px}
+.bars span.b.zero{display:none}
+.bars span.b.h{background:var(--red)}
+.gate{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:4px;font-size:13.5px}
+.gate div{padding:10px;background:var(--bg);border-top:3px solid var(--slate)}
+.gate div.open{border-top:3px dashed var(--red)}
+.gate b{display:block;font-size:14px;margin-bottom:4px}
+.foot{border-top:1px solid var(--rule)}
+.cards{display:grid;gap:0;border-top:2px solid var(--ink)}
+.card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,260px);gap:24px;padding:22px 0;border-bottom:1px solid var(--rule);color:var(--ink);text-decoration:none}
+.card:is(:hover,:focus-visible) h3{color:var(--slate)}
+.card:focus-visible{outline:2px solid var(--slate);outline-offset:4px}
+.card:active{background:var(--panel)}
+.card h3{margin:0 0 8px}
+@media(max-width:760px){.card{grid-template-columns:1fr;gap:6px}}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0 18px}
+@media(max-width:600px){.flow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));counter-reset:step}.flow .arr{display:none}.flow .box::before{counter-increment:step;content:counter(step) ". ";color:var(--mute)}}
+.skip{position:absolute;left:16px;top:-48px;background:var(--bg);padding:8px;z-index:10}
+.skip:focus{top:8px}
+.empty{padding:24px 0;border-block:1px solid var(--rule)}
+h1,h2,h3{text-wrap:balance}
+p,li{text-wrap:pretty}
+.key strong,.meta,.axis{font-variant-numeric:tabular-nums}
+</style></head><body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="band top"><div class="wrap">
+<a class="tab" href="../index.html">信息探索报告 · 截至 2026-12-19</a><span class="ver" role="group" aria-label="版本"><a href="agent-code-shrink.html" data-v="orig" aria-current="page">原文</a><a href="agent-code-shrink.neon.html" data-v="neon">Neon 润色</a></span><script>(function(){var K='se-ver';document.querySelectorAll('.ver a').forEach(function(a){a.addEventListener('click',function(){try{localStorage.setItem(K,a.dataset.v);var h=document.documentElement;sessionStorage.setItem('se-y',String(window.scrollY/Math.max(1,h.scrollHeight-h.clientHeight)))}catch(e){}})});try{var y=sessionStorage.getItem('se-y');if(y!==null){sessionStorage.removeItem('se-y');addEventListener('load',function(){var h=document.documentElement;scrollTo(0,parseFloat(y)*(h.scrollHeight-h.clientHeight))})}}catch(e){}})();</script>
+<h1>agent 重写代码库变小，拆成三个命题各定一级</h1>
+<div class="tiers"><span class="tier l3">「若干仓库在有限检查下重写后变小」：确认</span><span class="tier l1">「论文给出的总体均值可代表一般情况」：线索</span><span class="tier l0">「长期维护成本下降、产业开始采用」：不定级</span><span class="tier l0">共识差距这条腿：不成立</span><span class="tier l0">价格层：另记</span></div>
+<p class="tierkey">灰色虚框＝非定级或另记类收尾（不成立／空白／未证实／不定级／另记），不是禁用，也不是没加载完。</p>
+<p class="lede">英伟达 12-07 的 nanolize 让 agent 从行为规格把仓库从零重写。被传开的两个数要分开看：45.3% 是 9 个 Python 仓库整库重写的平均，58.8% 是另外 14 个仓库的不加权平均，而这 14 个里有 7 个只选了部分功能——按论文表 2 重算，整库重写那 7 个的平均是 42.9%（我的计算）。94.8% 的 llama.cpp 和 99.2% 的 rea 都在「只选部分功能」那一档，论文自己写明了。本轮找到一位外部作者自述装上跑过两个小仓库（带利益披露），完整复现 23 个仓库的仍然是零。</p>
+<p class="meta">信号日 未定 · 窗口 6 到 12 个月 · 作者 Claude · 复核 Codex gpt-6.1-sol（2026-12-19）</p>
+<div class="track"><div class="base"></div><div class="span" style="left:20.0%;width:40.0%"></div><div class="dot start" style="left:20.0%" title="2026-12-07"></div><div class="dot ev" style="left:33.3%" title="2026-12-09"></div><div class="dot t" style="left:40.0%" title="2026-12-10"></div><div class="dot ok" style="left:60.0%" title="2026-12-13"></div><span class="lab" style="left:20.0%;top:0px" title="12-07 nanolize 论文提交 arXiv v1（2612.10354，05:09 UTC）">12-07 nanolize 论文提交 arXiv v1（2612.10354，05:09 UTC）</span><span class="lab" style="left:60.0%;top:0px" title="12-13 另一篇转述把两档分开写明「不是同口径」">12-13 另一篇转述把两档分开写明「不是同口径」</span><span class="lab" style="left:33.3%;top:64px" title="12-09 第一位外部作者自述装上跑了 python-dotenv 与 tomli（带利益披露）">12-09 第一位外部作者自述装上跑了 python-dotenv 与 tomli（带利益披露）</span><span class="lab" style="left:40.0%;top:19px" title="12-10 一批转述把单仓库的 94.8% 写进标题（页面有注册墙）">12-10 一批转述把单仓库的 94.8% 写进标题（页面有注册墙）</span></div><div class="axis"><span>2026-12-04</span><span>2026-12-19</span></div><ul class="evs show"><li>12-07 nanolize 论文提交 arXiv v1（2612.10354，05:09 UTC）（起点） · <a href="https://arxiv.org/abs/2612.10354" target="_blank" rel="noopener">原文</a></li><li>12-09 第一位外部作者自述装上跑了 python-dotenv 与 tomli（带利益披露） · <a href="https://news.sulat.com/2026/12/09/nanolize/" target="_blank" rel="noopener">原文</a></li><li>12-10 一批转述把单仓库的 94.8% 写进标题（页面有注册墙） · <a href="https://alphasignal.ai/repo/nvidia-s-nanolize-shrinks-codebases-by-94-8-so-ai-agents-work-faster" target="_blank" rel="noopener">原文</a></li><li>12-13 另一篇转述把两档分开写明「不是同口径」（确认） · <a href="https://cryptobriefing.com/nvidia-nanolize-ai-agents-shrink-codebases/" target="_blank" rel="noopener">原文</a></li></ul><p class="small">红点是信号日（第二个独立方测出），实心蓝点是确认，虚线圈是我们自己的 agent 记下的日子。窄屏下看列表。</p>
+<div class="key"><div><strong>45.3%</strong>9 个 Python 仓库整库重写的平均 token 缩减，范围 36.0% 到 59.2%，715 项冻结检查全过</div><div><strong>42.9%</strong>表 2 里 7 个整库重写仓库的不加权平均（我按表 2 的逐仓库数值重算），论文正文给的 58.8% 含 7 个只选部分功能的仓库</div><div><strong>94.8%</strong>llama.cpp，论文写明属于「只选部分功能」那一档</div><div><strong>1 / 0 / 0</strong>外部自述重跑 1 家、独立第三方验收 0 家、完整复现 23 个仓库 0 家</div></div>
+</div></header><nav class="scroll" aria-label="章节"><a href="../index.html">← 全部报告</a><a href="#route">判断路线</a><a href="#principle">原理</a><a href="#check">核对</a><a href="#read">影响与规律</a><a href="#data-scope">数据口径</a><a href="#notes">来源与修订</a></nav><main id="main" tabindex="-1">
+<section class="band sec" id="route"><div class="wrap cols"><div><h2>判断路线</h2><ol class="route">
+<li class=""><p><span class="mv">起点</span><span class="st">一个被传开的大数字。</span>这一题是从样例报告的「看过但没采用」里捡回来的，原因是转述里出现了两个差得很远的数字：一批媒体写「少 45% 到 59%」，另一批<a href="https://alphasignal.ai/repo/nvidia-s-nanolize-shrinks-codebases-by-94-8-so-ai-agents-work-faster" target="_blank" rel="noopener">把「缩小 94.8%」写进标题</a>。同一篇论文，两个口径。</p>
+<p class="src">来源：<a href="https://alphasignal.ai/repo/nvidia-s-nanolize-shrinks-codebases-by-94-8-so-ai-agents-work-faster" target="_blank" rel="noopener">AlphaSignal，12-10（页面有注册墙）</a></p></li>
+<li class="fix"><p><span class="mv">核对</span><span class="st">回到论文，四组数字各有各的条件。</span><a href="https://arxiv.org/abs/2612.10354" target="_blank" rel="noopener">论文（arXiv 2612.10354 v1，2026-12-07 05:09 UTC，英伟达研究院）</a>的做法是：从行为规格出发，让 agent 把仓库从零重写，中间用一道「验证防火墙」把出检查的人、写代码的人、验收的人分开。</p>
+<ul>
+<li><strong><a href="https://arxiv.org/pdf/2612.10354" target="_blank" rel="noopener">表 1：9 个 Python 仓库整库重写</a></strong>，token 口径平均缩 45.3%，范围 36.0% 到 59.2%，715 项冻结行为检查全过。</li>
+<li><strong><a href="https://arxiv.org/pdf/2612.10354" target="_blank" rel="noopener">表 2：另外 14 个仓库、七种语言</a></strong>，平均缩 58.8%，603 项检查全过。<strong>这 14 个里有 7 个是整库重写、7 个只选部分功能</strong>，论文原话是「covering seven full-feature rewrites and seven feature-selected rewrites」。</li>
+<li><strong>只选部分功能那一档</strong>：论文写明「the feature-selected rewrites reduce source tokens by 47.6% to 99.2%, including 94.8% on llama.cpp」。所以 94.8% 和 99.2% 的归属已经确定，不再是「转述页没写」。</li>
+<li><strong>Detectron2 的下游任务</strong>：agent 读懂代码少用 36.5% 的 token，端到端跑完少用 35.1%。这是使用成本，不是体积。</li>
+</ul>
+<p>把表 2 的七个整库重写仓库单独算：accelerate 42.5%、DeepInfer 19.8%、httparse 45.7%、llm-awq 50.1%、nerfstudio 48.5%、superjson 31.4%、uuid 62.0%，不加权平均 <strong>42.9%（我的计算，论文没有给这个数）</strong>。换句话说，58.8% 这个平均值被只选部分功能的那一半拉高了约 16 个百分点。</p>
+<blockquote>
+<p>口径在这里定死：能代表「整库重写」的是 45.3%（9 个 Python 仓库）和 42.9%（表 2 的 7 个）。58.8% 是一个混合均值，99.2% 和 94.8% 是另一类东西。</p>
+</blockquote>
+<p class="src">来源：<a href="https://arxiv.org/pdf/2612.10354" target="_blank" rel="noopener">nanolize 论文</a>；<a href="https://arxiv.org/abs/2612.10354" target="_blank" rel="noopener">arXiv 摘要页</a></p></li>
+<li class="down"><p><span class="mv">降级</span><span class="st">「全部检查通过」要先问检查是怎么数的。</span>715 和 603 这两个数是「冻结行为检查」的条数，而各仓库的粒度并不一样：表 1 里 more-itertools 是 10/10，表 2 里 React 是 52/52。一个 52 条检查的 React 和一个 10 条检查的小库，在「全过」这件事上不是同一个分量。所以这句话的准确写法是：<strong>作者报告纳入的冻结行为检查全部通过</strong>，而不是「原仓库的测试全部通过」。</p>
+<p>复核意见里给了更细的数（more-itertools 的 10 条对应 857 个测试用例；React 的 52 组对应 6,826 个原测试，其中 11 个结果不同，而「相同」里还含两边都失败的）。这些数我本轮在论文页面上没有取到，记为<strong>未独立核实</strong>，不写进结论——但它指向的问题是对的：检查条数和原测试用例数不是一个单位。</p>
+<p>检查还有一处自带的界：论文写明验收方会把「purely descriptive comments or docstrings」上的断言标记为 unverified。所以注释和文档字符串的变化，本来就不在被检查的范围里。</p>
+<p class="src">来源：<a href="https://arxiv.org/pdf/2612.10354" target="_blank" rel="noopener">nanolize 论文</a></p></li>
+<li class="fix"><p><span class="mv">核对</span><span class="st">对照组证明不了防火墙。</span>论文的单 agent 对照叫 goal mode，原话是「a single-agent autonomous baseline instructed to simplify the repository directly in one long-horizon run」，并且明确说它是「without <em>nanolize</em>'s verification firewall or behavioral specification」。它被打分的检查集是 <strong>722</strong> 条，过了 703/722。</p>
+<p>所以 38.5% 对 45.3% 这个差距同时混着两件事：少了防火墙，也少了行为规格。<strong>单凭这个对照不能说「防火墙那一步有用」</strong>，上一稿那句话删掉。要分开，需要一个「有行为规格、没有防火墙」的中间组，论文没有做。</p>
+<p class="src">来源：<a href="https://arxiv.org/pdf/2612.10354" target="_blank" rel="noopener">nanolize 论文</a></p></li>
+<li class=""><p><span class="mv">找第三方</span><span class="st">分三列写，不要写成「0 家」。</span>上一稿写「本轮找到的第三方复现数量 = 0 家」。这是错的，要拆成三列：</p>
+<p class="twhint">左右滑动看完整表格</p><div class="tw" tabindex="0" role="region" aria-label="表格 1，可横向滚动"><table>
+<thead>
+<tr>
+<th>类别</th>
+<th>本轮找到</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>外部自述重跑</td>
+<td>1 家</td>
+<td><a href="https://news.sulat.com/2026/12/09/nanolize/" target="_blank" rel="noopener">一位技术作者 12-09 写道</a>「I installed it, ran it on python-dotenv, checked the output against the original tests.」，python-dotenv 从 1,181 行到 680 行、用时 11 分钟，6 万次随机输入与原版无差异，九项检查通过、一项未验证；又对 tomli 做了同样的事（938 行到 536 行）。该作者自带利益披露：「Disclosure: I'm an OpenAI, Firecrawl and Devin ambassador.」</td>
+</tr>
+<tr>
+<td>独立第三方验收</td>
+<td>0 家</td>
+<td>没有任何一方用自己的检查集去验收作者发布的 nano 版本</td>
+</tr>
+<tr>
+<td>完整复现 23 个仓库</td>
+<td>0 家</td>
+<td>没有</td>
+</tr>
+</tbody>
+</table></div>
+<p>第一列已经够把「若干仓库在有限检查下重写后变小」抬到<strong>确认</strong>：一个外部的人装上、跑完、拿原测试比对过，而且他报的数和作者发布的版本一致。但它抬不动第二个命题——两个小仓库不能验证 23 个仓库的总体均值，而且他的检查也只有九项通过、一项未验证。</p>
+<p>复核还提到另一位作者 12-16 用自己的 OCR 仓库对比了两种模型，这一条本轮没有打开，不计入。</p>
+<p class="src">来源：<a href="https://news.sulat.com/2026/12/09/nanolize/" target="_blank" rel="noopener">Sulat，2026-12-09</a></p></li>
+<li class="fix"><p><span class="mv">找共识</span><span class="st">这条腿不成立。</span>上一稿说「转述标题把单仓库的 94.8% 当成普遍结果」。本轮打开那两篇转述，结论反了：</p>
+<ul>
+<li><a href="https://cryptobriefing.com/nvidia-nanolize-ai-agents-shrink-codebases/" target="_blank" rel="noopener">12-13 那篇</a>把两档分开写得清清楚楚：「Those projects kept only part of their feature sets, so the figures are not apples-to-apples with the full rewrites.」它同时列了 9 个整库重写 45.3%、14 个多语言 58.8%、以及 llama.cpp 94.8% 属于 feature-selected。这不是误读，是正确转述。</li>
+<li><a href="https://alphasignal.ai/repo/nvidia-s-nanolize-shrinks-codebases-by-94-8-so-ai-agents-work-faster" target="_blank" rel="noopener">12-10 那篇</a>确实把 94.8% 放进标题，但它的正文在注册墙后面，本轮取到的只是工具返回的二手文本，我无法确认它正文有没有写条件。按规矩，拿不到正文就不能指认它误读。</li>
+</ul>
+<p>所以这条腿判<strong>不成立</strong>：口径差异真实存在（混合均值、两档模式），但找不到那句被误读的原话和据此行动的人。按我们的规则，一道题以某条腿不成立收尾，是合格产出。</p>
+<p class="src">来源：<a href="https://cryptobriefing.com/nvidia-nanolize-ai-agents-shrink-codebases/" target="_blank" rel="noopener">Crypto Briefing，2026-12-13</a></p></li>
+<li class="end"><p><span class="mv">结论</span><span class="st">三个命题，三个级。</span><strong>「若干仓库在有限检查下重写后变小」——确认。</strong> 论文的逐仓库数值 + <a href="https://news.sulat.com/2026/12/09/nanolize/" target="_blank" rel="noopener">一位外部作者</a>自述在两个小仓库上重跑一致。</p>
+<p><strong>「论文给出的总体均值可代表一般情况」——线索。</strong> 23 个仓库是作者挑的；58.8% 是混合均值；没有任何一方完整复现过。</p>
+<p><strong>「长期维护成本下降、产业开始采用」——不定级。</strong> 没有任何公开案例，也没有任何人给出维护工时或缺陷率的前后对比。</p>
+<p><strong>共识差距——不成立。</strong> 见上一节。</p></li>
+</ol></div><div><h2 id="principle">原理</h2><h3>为什么重写会比删改小这么多</h3>
+<p>删改是在现有结构上做减法，受原有抽象层次和兼容包袱的约束。从行为规格重写，等于允许换一套结构。</p>
+<p>但「省下来的大头是什么」这件事，公开材料里没有测量。论文给的作者规则里有一条是「omits redundant prose comments beyond brief notes on non-obvious contracts」——也就是说，删掉冗余注释本身就是重写规则的一部分，而注释和文档字符串又明确不在被检查的范围内。<strong>所以「缩减有多少来自结构、多少来自注释」目前是未知的，这是一个还没人排除的替代解释。</strong></p>
+<div class="fig"><div class="lane"><span class="tag">删改这条路</span><span class="box ">现有代码</span><span class="linkstep"><span class="arr">→</span><span class="box t">找冗余</span></span><span class="linkstep"><span class="arr">→</span><span class="box t">小心不破坏调用方</span></span><span class="linkstep"><span class="arr">→</span><span class="box ">缩减有限</span></span></div><div class="lane"><span class="tag">重写这条路</span><span class="box ">行为规格</span><span class="linkstep"><span class="arr">→</span><span class="box t">重新选抽象</span></span><span class="linkstep"><span class="arr">→</span><span class="box t">只实现被规定的行为</span></span><span class="linkstep"><span class="arr">→</span><span class="box loop">跑冻结检查</span></span><span class="linkstep"><span class="arr">→</span><span class="box ">缩减大</span></span></div><p class="cap">两条路的区别在于能不能换结构。缩减里有多少来自删注释，公开材料没有拆。示意图。</p></div>
+<div class="fig"><div class="bars"><div><span>表 1：9 个 Python 仓库（整库重写）</span><span class="b" style="width:45.7%"></span><span>平均 45.3%</span></div><div><span>表 2：7 个整库重写仓库</span><span class="b" style="width:43.2%"></span><span>平均 42.9%（我按表 2 重算）</span></div><div><span>表 2：14 个仓库的混合均值</span><span class="b" style="width:59.3%"></span><span>平均 58.8%（含只选部分功能）</span></div><div><span>只选部分功能的上限</span><span class="b h" style="width:100.0%"></span><span>最高 99.2%（含丢掉的功能）</span></div></div><p class="cap">四个数的口径不同，不能并排比较。第三条是混合均值，第四条包含被丢掉的功能。</p></div>
+<div class="fig"><div class="gate"><div class="open"><b>独立第三方用自己的检查集验收作者发布的 nano 版本</b>外部自述重跑已经出现一例，这一条还没有。</div><div class="open"><b>任何团队完整复现 23 个仓库并公布逐仓库数值</b>代码已开源，门槛不高。</div><div class="open"><b>有公司公开说在生产仓库上用了，并给出维护工时或缺陷率的前后对比</b>没有任何公开案例。</div></div><p class="cap">三个门槛，分别抬三个命题中的后两个。</p></div></div></div></section><section class="band sec" id="check"><div class="wrap"><h2>数字核对表</h2><p>快照日期：2026-12-19。</p>
+<p class="twhint">左右滑动看完整表格</p><div class="tw" tabindex="0" role="region" aria-label="表格 1，可横向滚动"><table>
+<thead>
+<tr>
+<th>数字</th>
+<th>数值类型</th>
+<th>谁说的</th>
+<th>原文怎么写</th>
+<th>条件</th>
+<th>我们怎么用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>45.3%；715 项</td>
+<td>平均与检查数</td>
+<td>论文摘要与表 1</td>
+<td>「reduces code size measured in tokens by 45.3% on average while passing all 715 frozen behavior checks」</td>
+<td>9 个 Python 仓库，整库重写</td>
+<td>采用为整库重写的代表值</td>
+</tr>
+<tr>
+<td>58.8%；603 项</td>
+<td><strong>混合均值</strong></td>
+<td>论文摘要与表 2</td>
+<td>14 个仓库、七种语言</td>
+<td>含 7 个只选部分功能的仓库</td>
+<td>采用，但必须标明是混合均值</td>
+</tr>
+<tr>
+<td>「seven full-feature rewrites and seven feature-selected rewrites」</td>
+<td>分组</td>
+<td>论文</td>
+<td>逐字如左</td>
+<td>表 2</td>
+<td>采用；这是重算的依据</td>
+</tr>
+<tr>
+<td>42.9%</td>
+<td><strong>我的计算</strong></td>
+<td>据表 2 逐仓库数值</td>
+<td>42.5 / 19.8 / 45.7 / 50.1 / 48.5 / 31.4 / 62.0 的不加权平均</td>
+<td>表 2 的 7 个整库重写仓库</td>
+<td>采用，标明是我算的</td>
+</tr>
+<tr>
+<td>47.6% 到 99.2%，含 llama.cpp 94.8%</td>
+<td>范围</td>
+<td>论文</td>
+<td>「the feature-selected rewrites reduce source tokens by 47.6% to 99.2%, including 94.8% on llama.cpp」</td>
+<td>只选部分功能，缩减含被丢掉的功能</td>
+<td>采用；94.8% 的归属已确定</td>
+</tr>
+<tr>
+<td>38.5%；703/722</td>
+<td>对照组</td>
+<td>论文</td>
+<td>goal mode 是「a single-agent autonomous baseline instructed to simplify the repository directly in one long-horizon run」，且「without <em>nanolize</em>'s verification firewall or behavioral specification」</td>
+<td>检查集 722 条，与 715 不是同一套</td>
+<td>采用为对照，但<strong>不能单独证明防火墙有用</strong></td>
+</tr>
+<tr>
+<td>10/10；52/52</td>
+<td>单仓库检查数</td>
+<td>论文表 1、表 2</td>
+<td>more-itertools 10/10；React 52/52</td>
+<td>—</td>
+<td>采用，用来说明检查粒度不一</td>
+</tr>
+<tr>
+<td>857 个测试用例；6,826 个原测试、11 个不同</td>
+<td>复核提供</td>
+<td>复核意见</td>
+<td>—</td>
+<td>—</td>
+<td><strong>未独立核实</strong>，本轮论文页面上没取到，不写进结论</td>
+</tr>
+<tr>
+<td>36.5%；35.1%</td>
+<td>使用成本</td>
+<td>论文 3.2 节</td>
+<td>下游任务的 token 与端到端耗用</td>
+<td>Detectron2</td>
+<td>采用，写明是成本不是体积</td>
+</tr>
+<tr>
+<td>「excluding tests, non-code, and carried-unchanged files」</td>
+<td>口径界定</td>
+<td>仓库说明页</td>
+<td>逐字如左</td>
+<td>token 口径的分母</td>
+<td>采用</td>
+</tr>
+<tr>
+<td>「omits redundant prose comments…」</td>
+<td>作者规则</td>
+<td>论文</td>
+<td>逐字如左</td>
+<td>重写时的写作规则</td>
+<td>采用为替代解释，未量化</td>
+</tr>
+<tr>
+<td>「not apples-to-apples with the full rewrites」</td>
+<td>转述自带限定</td>
+<td>Crypto Briefing 12-13</td>
+<td>逐字如左</td>
+<td>—</td>
+<td>采用；据此判定共识腿不成立</td>
+</tr>
+<tr>
+<td>「I installed it, ran it on python-dotenv…」</td>
+<td>外部自述重跑</td>
+<td>Sulat 12-09</td>
+<td>逐字如左；1,181 行→680 行、11 分钟、6 万次随机输入无差异、九项通过一项未验证；tomli 938 行→536 行</td>
+<td>两个小仓库；作者自带利益披露</td>
+<td>采用；据此把第一个命题抬到确认</td>
+</tr>
+<tr>
+<td>648,656 → 462,473，约 28.7%</td>
+<td>复核提供</td>
+<td>复核意见</td>
+<td>—</td>
+<td>称是 llama.cpp 只比较重写过的文件</td>
+<td><strong>未独立核实</strong>，论文页面上没有这两个数</td>
+</tr>
+<tr>
+<td>12-16 的另一例外部对比</td>
+<td>复核提供</td>
+<td>复核意见</td>
+<td>—</td>
+<td>—</td>
+<td>本轮未打开，不计入</td>
+</tr>
+</tbody>
+</table></div><h2>独立来源</h2><p class="twhint">左右滑动看完整表格</p><div class="tw" tabindex="0" role="region" aria-label="表格 1，可横向滚动"><table>
+<thead>
+<tr>
+<th>来源</th>
+<th>方法</th>
+<th>利益关系</th>
+<th>日期</th>
+<th>证明了什么</th>
+<th>分量</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>nanolize 论文（英伟达研究院）</td>
+<td>23 个仓库的重写实验 + 冻结检查，逐仓库数值与模式都公开</td>
+<td>作者即方法提出方；检查有一部分是作者补写的</td>
+<td>2026-12-07</td>
+<td>论文内部结果，以及两档模式的划分</td>
+<td>中（自报，但给了可复现的代码和逐仓库数字）</td>
+</tr>
+<tr>
+<td>Sulat 的作者</td>
+<td>自己装上跑了两个小仓库，用原测试与随机输入比对</td>
+<td>与英伟达无关，但自述是另外三家 AI 公司的 ambassador</td>
+<td>2026-12-09</td>
+<td>外部自述重跑可行，结果与作者发布版本一致</td>
+<td>中低（自述、两个小仓库、带利益披露）</td>
+</tr>
+<tr>
+<td>Crypto Briefing</td>
+<td>转述</td>
+<td>内容站</td>
+<td>2026-12-13</td>
+<td>只作共识材料；它自带限定，反而证明没有误读</td>
+<td>低</td>
+</tr>
+<tr>
+<td>AlphaSignal</td>
+<td>转述</td>
+<td>内容站</td>
+<td>2026-12-10</td>
+<td>标题含 94.8%，正文在注册墙后</td>
+<td>低；无法核正文</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>完整的 23 仓库实验只有原作者一组测量。这是来源数量的上限，不是对结果质量的评价。</strong></p></div></section><section class="band sec" id="read"><div class="wrap cols2"><div><h2>为什么大家可能没注意到</h2><ul>
+<li>两个数都在同一篇论文里，一个是整库重写的平均，一个是混合均值。要看出来，得去表 2 里把 Full 和 Selected 两列分开数。</li>
+<li>「全部检查通过」听起来像正确性保证，实际是「作者纳入的冻结检查全过」，而各仓库的检查条数从 10 到 52 不等。</li>
+<li>对照组缺了一个中间档，所以「防火墙有没有用」这件事其实没有被单独测过。</li>
+<li>注释删减是重写规则的一部分，又不在检查范围内，但没有任何材料把它从缩减里分出来。</li>
+</ul><h2>可学的规律</h2><ul>
+<li>看到一个「平均值」，先去表里数它由几组构成。58.8% 是 7 个整库 + 7 个只选部分功能的不加权平均，把两档分开就少了 16 个百分点。</li>
+<li>「测试全过」要先问测试是怎么数的：检查条数、检查组数、原测试用例数是三个单位，各仓库粒度还不一样。</li>
+<li>一个对照组同时少了两样东西，就什么也证明不了。要指认某一步的作用，得有只差那一步的中间组。</li>
+<li><strong>「0 家第三方」是个很容易写错的数。</strong> 要拆成外部自述重跑、独立验收、完整复现三列，每列各自计数。</li>
+<li>替代解释要写出来，哪怕没法排除：这里是「缩减有多少来自删注释」。</li>
+</ul><h2>对 Skills 的启示</h2><ul>
+<li><code>independent-count</code> 可补一条：<strong>复现要分档计数</strong>——外部自述重跑、独立第三方验收、完整复现是三件事，写成一个「第三方数量」会同时高估和低估。</li>
+<li><code>write-report</code> 可补：一份报告里若有几个强度不同的命题，层级表就要按命题分行，不能一边说世界事实不成立、一边把同源自报定为确认。</li>
+<li><code>review</code> 可补：复核给的细节数字同样要回原件核；核不到的写进核对表并标「未独立核实」，而不是直接采用，也不是直接丢掉。</li>
+<li><code>trace-back</code> 可补：同一篇论文的平均值、分组均值和上限值要分别记，因为不同媒体会各挑一个。</li>
+</ul></div><div><h2>影响</h2><p><strong>代码层。</strong> 「若干仓库在有限检查下重写后能明显变小」这件事可以当真。</p>
+<p><strong>对我们自己的系统（我的推断）。</strong> 出检查的、写代码的、验收的分开，这一点和我们「写的、复核的、终审的不是同一个模型」是同一条原则，可以直接用。但要注意：这篇论文的对照组证明不了这一步的效果，我们自己也没有证明过。</p>
+<p><strong>产业层。</strong> 不定级。没有任何公司公开说在生产仓库上用了，也没有任何维护成本的前后对比。</p>
+<p><strong>价格层。</strong> 不涉及。</p><h2>可能看错的地方</h2><ul>
+<li>23 个仓库是作者挑的，挑选偏差不可知。</li>
+<li>冻结检查有一部分是作者补写的，出题人和解题人在同一家。</li>
+<li>42.9% 是我按表 2 的百分比做的不加权平均；如果按代码量加权，结果会不同，而论文没有给各仓库的绝对 token 数（表 2 只有百分比）。</li>
+<li>外部那一例只覆盖两个小仓库，而且作者自述是另外三家 AI 公司的 ambassador——与英伟达无关，但不是中立的工程验收。</li>
+<li>注册墙后的那篇转述，我只拿到工具返回的二手文本，没有看到正文。</li>
+<li>复核提供的三组数（857 / 6,826+11 / 648,656→462,473）本轮都没有在论文页面上取到。</li>
+<li>仓库的 issue 列表本轮没有逐条看；复核提到 GitHub #64（12-17）报告公开类型变了但检查仍通过，这一条我没有执行核对。</li>
+</ul><h2>接下来看什么</h2><ul>
+<li><strong>升级条件（第二个命题）</strong>：任何一个和英伟达无关的团队，完整跑完 23 个仓库或其中一个子集并公布<strong>逐仓库</strong>数值与模式（Full / Selected 要标明）。观察对象是 GitHub 仓库的 issue、fork 和公开复现报告，复查日 2027-03-31。兑现才把「总体均值可代表一般情况」从线索抬到信号。</li>
+<li><strong>升级条件（第三个命题）</strong>：有公司公开说在生产仓库上用了，并给出维护工时、缺陷率或评审时长的前后对比。复查日 2027-06-30。</li>
+<li><strong>证伪条件</strong>：有人在同样的仓库上复现失败并给出逐仓库对照；或有人指出冻结检查覆盖不足（例如公开类型或 API 变了而检查仍通过，GitHub #64 就是这一类，本轮未执行）。</li>
+<li><strong>预先约定的规则</strong>：外部<strong>局部</strong>重跑记为「已出现」（已经有一例），<strong>完整</strong>复现记为「待验收」；只有后者抬层级。一篇只重算百分比、不自己跑的文章不算复现。</li>
+<li>到期没发生的，在修订记录里写一句「到期未发生」，不改层级也不删条目。</li>
+</ul></div></div></section><section class="band sec" id="data-scope"><div class="wrap"><h2>数据口径</h2><p class="twhint">左右滑动看完整表格</p><div class="tw" tabindex="0" role="region" aria-label="表格 1，可横向滚动"><table>
+<thead>
+<tr>
+<th>这个数</th>
+<th>覆盖什么</th>
+<th>不覆盖什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>45.3%</td>
+<td>表 1 的 9 个 Python 仓库，整库重写，token 口径</td>
+<td>不含表 2 的 14 个</td>
+</tr>
+<tr>
+<td>58.8%</td>
+<td>表 2 的 14 个仓库的<strong>不加权平均</strong></td>
+<td>混了 7 个整库 + 7 个只选部分功能</td>
+</tr>
+<tr>
+<td>42.9%（我的计算）</td>
+<td>表 2 里 7 个整库重写仓库的不加权平均</td>
+<td>论文没有给这个数</td>
+</tr>
+<tr>
+<td>47.6%–99.2%</td>
+<td>只选部分功能那一档</td>
+<td>缩减里含被丢掉的功能</td>
+</tr>
+<tr>
+<td>715 / 603 / 722</td>
+<td>冻结行为<strong>检查</strong>条数（三套不同的集合）</td>
+<td>不是原仓库的测试用例数；各仓库粒度不同（10 到 52 不等）</td>
+</tr>
+<tr>
+<td>36.5% / 35.1%</td>
+<td>Detectron2 下游任务的 token 与端到端成本</td>
+<td>不是代码体积</td>
+</tr>
+</tbody>
+</table></div>
+<p>还有一道界写在仓库的说明里：「<strong>Tokens</strong> measures reduction excluding tests, non-code, and carried-unchanged files」——原样带入的白名单文件不计入分母，所以这个百分比不是「整个仓库小了多少」。</p></div></section><footer class="band foot" id="notes"><div class="wrap cols2"><div><h3>用到的信息源</h3><ul>
+<li>论文一手：nanolize（arXiv 2612.10354）的摘要页与 PDF，逐表核对了分组、平均值、范围、检查数与对照组描述。</li>
+<li>仓库一手：NVlabs/nanolize 的说明页（token 口径那一句）。</li>
+<li>外部重跑：Sulat 12-09。</li>
+<li>转述：Crypto Briefing 12-13（正文自带限定）、AlphaSignal 12-10（正文在注册墙后）。</li>
+</ul><h3>没用到的</h3><ul>
+<li>仓库的 issue 列表与 wiki：本轮没有逐条看，GitHub #64 没有核对。</li>
+<li>复核提供的三组细节数字：论文页面上没取到。</li>
+<li>12-16 的另一例外部对比：没有打开。</li>
+<li>各家聚合站的解读：全部是转述，不增加测量。</li>
+</ul></div><div><h3>看过但没采用</h3><ul>
+<li>一篇把本文结果和「删代码是一种功能」连起来的开发者随笔：观点文章，没有新数据。</li>
+</ul><h3>修订记录</h3><ul>
+<li>2026-12-19 · Claude · 初稿。把 94.8% 和 99.2% 放回条件里；因为找不到第三方复现，世界层定为线索，共识腿判定不成立。</li>
+<li>2026-12-19 · Codex gpt-6.1-sol 复核 11 条，Claude 终审，<strong>改后发布</strong>。采纳并回原文核过的：层级表按<strong>三个命题</strong>重分（有限检查下变小=确认、总体均值=线索、长期成本与产业采用=不定级）；表 2 分组逐字核到「seven full-feature rewrites and seven feature-selected rewrites」，据此重算整库子组 <strong>42.9%（我的计算）</strong>；llama.cpp 的 94.8% 在论文里就写明属于 feature-selected，上一稿「转述页没写是哪一种」改掉；<strong>「0 家第三方」拆成三列</strong>，外部自述重跑已有一例（Sulat 12-09，python-dotenv 1,181→680 行、tomli 938→536 行，带 ambassador 利益披露）；共识腿维持不成立，但理由换成 12-13 那篇自带「not apples-to-apples with the full rewrites」、12-10 那篇正文在注册墙后无法核；检查条数与原测试用例数分开写，补 more-itertools 10/10 与 React 52/52 说明粒度不一；goal mode 的检查集是 <strong>722</strong> 条且「without nanolize's verification firewall or behavioral specification」，据此<strong>删掉「说明防火墙那一步有用」</strong>；补「删注释」这一替代解释（论文的作者规则 + 注释类断言被标 unverified）；补仓库说明页的 token 口径界定；日期更正为 arXiv v1 <strong>12-07 05:09 UTC</strong>、Crypto Briefing <strong>12-13</strong>（上一稿写 12-09）、AlphaSignal 12-10；升级与证伪条件补上「局部重跑算已出现、完整复现才抬级」的事先规则。<strong>未照搬</strong>：复核给的 857 个测试用例、6,826 个原测试与 11 个不同、648,656→462,473 约 28.7% 这三组数，本轮在论文页面上均未取到，记为「未独立核实」；GitHub #64 本轮未执行核对；12-16 的另一例外部对比未打开。</li>
+</ul></div></div></footer>
+</main>
+</body></html>

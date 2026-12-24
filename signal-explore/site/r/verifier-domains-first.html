@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>有自动检验器的领域，AI 开始拿下前沿成果</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Noto+Serif+SC:wght@400;600;700&display=swap">
+<meta name="claude:search" content="中文信号判断路线报告集：每份报告讲一个正在发生的 AI 或半导体变化，按判断顺序写先看到什么、核对了什么、为什么升级或降级，附原理示意图、数字核对表、独立来源表和原文链接。版式像周刊社论页，白底黑字配红色强调。">
+<meta name="description" content="一个月内，两家实验室各自拿出经机器检验的数论大猜想证明，两份都通过了第三方在断网环境里的重放。但「有检验器的领域会先被攻下」只是一个待检验的假说，两项成果都在数论、都用同一套 Lean 生态，排不出跨领域的快慢。共识那条腿不成立：这个机制早在 2026 年 4 月就被公开讲过。">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#10191e);--ink:light-dark(#121212,#e9eef0);--mute:light-dark(#4d5559,#a9b6bc);
+--red:light-dark(#e3120b,#ff5a4e);--slate:light-dark(#2e6f8e,#7fb6d0);--panel:light-dark(#e3ecf0,#18262d);
+--rule:light-dark(#d2d9dc,#2b3b43);--hi:light-dark(#fde3e1,#3a1d1c);
+--on-red:light-dark(#ffffff,#10191e);--down-ink:light-dark(#a10c07,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.75 Inter,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Source Serif 4","Noto Serif SC","Songti SC",serif;line-height:1.2;margin:0}
+h1{font-size:clamp(30px,4.6vw,46px)}
+h2{font-size:clamp(24px,3.2vw,34px);margin-bottom:12px}
+h3{font-size:20px;margin:30px 0 10px}
+a{color:var(--slate);text-underline-offset:2px;overflow-wrap:anywhere}
+p,li,td,th,code,.lede,.key div{overflow-wrap:anywhere}
+p{margin:0 0 14px}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding-block:clamp(26px,4vw,56px);padding-inline:max(5vw,16px)}
+.top{border-bottom:1px solid var(--rule)}
+.tab{display:inline-flex;align-items:center;min-height:44px;background:var(--red);color:var(--on-red);font-weight:600;font-size:14px;padding:3px 12px;margin-bottom:18px;text-decoration:none}
+.lede{font-size:19px;max-width:780px;margin-top:16px}
+.small{font-size:14px;color:var(--mute)}
+.tiers{display:flex;flex-wrap:wrap;align-items:flex-start;gap:6px;margin:12px 0 4px}
+.tier{display:inline-block;max-width:100%;font-size:14px;font-weight:600;line-height:1.4;padding:3px 8px;border:1.5px solid var(--red);color:var(--red);text-wrap:pretty}
+.tier.l1{border-color:var(--mute);color:var(--mute)}
+.tier.l0{border:1.5px dashed var(--mute);color:var(--mute);font-weight:400}
+.tier.l3{background:var(--slate);border-color:var(--slate);color:var(--on-red)}
+.meta{font-size:14px;color:var(--mute);margin-top:8px}
+.tierkey{margin:6px 0 0;font-size:13px;color:var(--mute)}
+.foot .cols2>div>h3:first-child{margin-top:0}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+.ver{display:inline-flex;border:1.5px solid var(--ink);margin:0 0 18px 10px;vertical-align:top;font-size:14px}
+.ver a{display:inline-flex;align-items:center;min-height:44px;padding:3px 12px;color:var(--ink);text-decoration:none}
+.ver a[aria-current=page]{background:var(--ink);color:var(--bg);font-weight:600}
+.ver a:focus-visible{outline:3px solid var(--slate);outline-offset:2px}
+.vernote{font-size:13px;color:var(--mute);margin:-8px 0 12px}
+nav.scroll{display:flex;gap:18px;white-space:nowrap;overflow-x:auto;padding:4px max(5vw,16px);border-bottom:1px solid var(--rule);font-size:15px;background:var(--bg)}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
+nav a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;color:var(--ink);text-decoration:none;border-bottom:2px solid transparent;flex:none}
+nav a:is(:hover,:focus-visible){border-color:var(--red)}
+.track{position:relative;height:104px;margin-top:22px}
+.track .base{position:absolute;left:0;right:0;top:48px;height:2px;background:var(--rule)}
+.track .span{position:absolute;top:47px;height:4px;background:var(--slate)}
+.dot{position:absolute;top:42px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--bg);border:3px solid var(--slate)}
+.dot.sig{background:var(--red);border-color:var(--red)}
+.dot.ok{background:var(--slate)}
+.dot.us{border-color:var(--mute);border-style:dashed}
+.lab{position:absolute;font-size:13px;line-height:1.25;white-space:nowrap;color:var(--mute);max-width:min(320px,100%);overflow:hidden;text-overflow:ellipsis}
+.lab.r{transform:translateX(-100%)}
+.lab.clamped{transform:none}
+.lab.sig{color:var(--red);font-weight:600}
+.axis{display:flex;justify-content:space-between;font-size:12.5px;color:var(--mute)}
+.evs{display:block;font-size:13.5px;color:var(--mute);line-height:1.6;margin:6px 0 0;padding-left:18px}
+.evs.show{display:block}
+@media(max-width:700px){.lab{display:none}.track{height:44px}.track .base,.track .span{top:20px}.dot{top:14px}.track.dense{display:none}}
+.key{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-top:22px;border-top:2px solid var(--ink)}
+.key div{padding:14px 16px 14px 0;border-bottom:1px solid var(--rule)}
+.key strong{display:block;font-size:28px;font-family:"Source Serif 4","Noto Serif SC",serif;line-height:1.15}
+.key div:first-child strong{color:var(--ink)}
+.sec{border-top:6px solid var(--ink)}
+.cols{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+.cols2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+@media(max-width:860px){.cols,.cols2{grid-template-columns:1fr}}
+.panel{background:var(--panel);padding:18px 20px}
+ol.route{list-style:none;padding:0;margin:0;border-left:2px solid var(--rule)}
+ol.route>li{position:relative;padding:0 0 24px 22px}
+ol.route>li::before{content:"";position:absolute;left:-7px;top:9px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--mute)}
+ol.route>li.up::before{background:var(--red);border-color:var(--red)}
+ol.route>li.down::before{background:var(--bg);border-color:var(--red)}
+ol.route>li.fix::before{background:var(--mute);border-color:var(--mute)}
+ol.route>li.end::before{background:var(--ink);border-color:var(--ink)}
+.mv{display:inline-block;font-size:13px;font-weight:600;padding:0 8px;margin-right:8px;border-radius:2px;background:var(--panel);color:var(--ink);vertical-align:2px}
+li.up .mv{background:var(--red);color:var(--on-red)}
+li.down .mv{background:var(--hi);color:var(--down-ink)}
+li.end .mv{background:var(--ink);color:var(--bg)}
+.st{font-weight:600}
+.src{font-size:14px;color:var(--mute)}
+sup.led{font-size:11px;line-height:1;margin-left:2px;white-space:nowrap}
+sup.led a{color:var(--mute);text-decoration:none;border-bottom:1px dotted var(--mute)}
+sup.led a:hover,sup.led a:focus{color:var(--ink);border-bottom-color:var(--ink)}
+tr:target,li:target{outline:2px solid var(--red);outline-offset:-2px}
+blockquote{margin:8px 0 14px;padding:6px 14px;border-left:3px solid var(--slate);font-size:15.5px;background:var(--panel)}
+blockquote p{margin:4px 0}
+ul,ol{padding-left:20px;margin:0 0 14px}li{margin-bottom:6px}
+.tw{overflow-x:auto;margin:0 0 18px}
+.tw:focus-visible{outline:2px solid var(--slate);outline-offset:2px}
+.twhint{font-size:13px;color:var(--mute);margin:0 0 4px}
+@media(min-width:760px){.twhint{display:none}}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:14px;line-height:1.55;font-variant-numeric:tabular-nums}
+th,td{text-align:left;vertical-align:top;padding:8px 10px 8px 0;border-bottom:1px solid var(--rule)}
+th{border-bottom:2px solid var(--ink);font-weight:600;white-space:nowrap}
+.fig{margin:6px 0 18px;background:var(--panel);padding:16px 18px}
+.fig .cap{font-size:14px;color:var(--mute);margin-top:10px}
+.lane{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:8px 0}
+.lane .tag{width:100%;font-size:14px;font-weight:600}
+.box{border:1.5px solid var(--ink);padding:3px 8px;font-size:13.5px;background:var(--bg)}
+.box.t{border-color:var(--slate);color:var(--slate)}
+.box.loop{border-color:var(--red);color:var(--red);font-weight:600}
+.arr{color:var(--mute);font-size:14px}
+.linkstep{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;max-width:100%}
+.linkstep .box{white-space:normal}
+.grid100{display:grid;grid-template-columns:repeat(20,1fr);gap:3px;max-width:420px}
+.grid100 i{display:block;aspect-ratio:1;background:var(--rule)}
+.grid100 i.on{background:var(--red)}
+.bars div{display:grid;grid-template-columns:6.5em minmax(0,1fr) 6em;gap:8px;align-items:center;font-size:14px;margin:6px 0}
+.bars span.b{display:block;height:16px;background:var(--slate);min-width:2px}
+.bars span.b.zero{display:none}
+.bars span.b.h{background:var(--red)}
+.gate{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:4px;font-size:13.5px}
+.gate div{padding:10px;background:var(--bg);border-top:3px solid var(--slate)}
+.gate div.open{border-top:3px dashed var(--red)}
+.gate b{display:block;font-size:14px;margin-bottom:4px}
+.foot{border-top:1px solid var(--rule)}
+.cards{display:grid;gap:0;border-top:2px solid var(--ink)}
+.card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,260px);gap:24px;padding:22px 0;border-bottom:1px solid var(--rule);color:var(--ink);text-decoration:none}
+.card:is(:hover,:focus-visible) h3{color:var(--slate)}
+.card:focus-visible{outline:2px solid var(--slate);outline-offset:4px}
+.card:active{background:var(--panel)}
+.card h3{margin:0 0 8px}
+@media(max-width:760px){.card{grid-template-columns:1fr;gap:6px}}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0 18px}
+@media(max-width:600px){.flow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));counter-reset:step}.flow .arr{display:none}.flow .box::before{counter-increment:step;content:counter(step) ". ";color:var(--mute)}}
+.skip{position:absolute;left:16px;top:-48px;background:var(--bg);padding:8px;z-index:10}
+.skip:focus{top:8px}
+.empty{padding:24px 0;border-block:1px solid var(--rule)}
+h1,h2,h3{text-wrap:balance}
+p,li{text-wrap:pretty}
+.key strong,.meta,.axis{font-variant-numeric:tabular-nums}
+</style></head><body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="band top"><div class="wrap">
+<a class="tab" href="../index.html">信息探索报告 · 截至 2026-12-19</a><span class="ver" role="group" aria-label="版本"><a href="verifier-domains-first.html" data-v="orig" aria-current="page">原文</a><a href="verifier-domains-first.neon.html" data-v="neon">Neon 润色</a></span><script>(function(){var K='se-ver';document.querySelectorAll('.ver a').forEach(function(a){a.addEventListener('click',function(){try{localStorage.setItem(K,a.dataset.v);var h=document.documentElement;sessionStorage.setItem('se-y',String(window.scrollY/Math.max(1,h.scrollHeight-h.clientHeight)))}catch(e){}})});try{var y=sessionStorage.getItem('se-y');if(y!==null){sessionStorage.removeItem('se-y');addEventListener('load',function(){var h=document.documentElement;scrollTo(0,parseFloat(y)*(h.scrollHeight-h.clientHeight))})}}catch(e){}})();</script>
+<h1>有自动检验器的领域，AI 开始拿下前沿成果</h1>
+<div class="tiers"><span class="tier l3">事件（RH 的 Lean 证明通过内核与命题对照）：确认</span><span class="tier l1">假说（检验器领域先被攻下）：线索</span><span class="tier l0">「来自 RLVR」这个归因：未证实</span><span class="tier l0">共识差距这条腿：不成立</span><span class="tier l1">投资层：线索（链条弱）</span></div>
+<p class="tierkey">灰色虚框＝非定级或另记类收尾（不成立／空白／未证实／不定级／另记），不是禁用，也不是没加载完。</p>
+<p class="lede">一个月内，两家实验室各自拿出经机器检验的数论大猜想证明，两份都通过了第三方在断网环境里的重放。但「有检验器的领域会先被攻下」只是一个待检验的假说，两项成果都在数论、都用同一套 Lean 生态，排不出跨领域的快慢。共识那条腿不成立：这个机制早在 2026 年 4 月就被公开讲过。</p>
+<p class="meta">信号日 未定 · 窗口 6 到 12 个月 · 作者 Claude · 复核 Codex（已复核，Claude 按意见修订）</p>
+<div class="track dense"><div class="base"></div><div class="span" style="left:0.5%;width:98.6%"></div><div class="dot ev" style="left:0.5%" title="2025-05-14"></div><div class="dot ev" style="left:60.3%" title="2026-04-30"></div><div class="dot start" style="left:95.1%" title="2026-11-20"></div><div class="dot ok" style="left:95.2%" title="2026-11-21"></div><div class="dot us" style="left:96.1%" title="2026-11-26"></div><div class="dot ev" style="left:98.8%" title="2026-12-12"></div><div class="dot ok" style="left:99.1%" title="2026-12-14"></div><span class="lab r" style="left:95.1%;top:0px" title="11-20 Alpöge 与 Claude 公开 RH/GRH 的 Lean 证明（内核接受）">11-20 Alpöge 与 Claude 公开 RH/GRH 的 Lean 证明（内核接受）</span><span class="lab r" style="left:95.2%;top:64px" title="11-21 Lean FRO 与 Mathlib 联合声明（社区层面的命题对照，与前一天的内核接受分开记）">11-21 Lean FRO 与 Mathlib 联合声明（社区层面的命题对照，与前一天的内核接受分开记）</span><span class="lab r" style="left:99.1%;top:19px" title="12-14 Sutherland 的核验页更新：全部检查通过（lean4lean 的导出检查无法运行，另有逐模块重放顶替）">12-14 Sutherland 的核验页更新：全部检查通过（lean4lean 的导出检查无法运行，另有逐模块重放顶替）</span><span class="lab r" style="left:96.1%;top:83px" title="11-26 我们的 agent 记下并降级">11-26 我们的 agent 记下并降级</span><span class="lab" style="left:0.5%;top:0px" title="05-14 DeepMind AlphaEvolve 改写 TPU 电路并验证功能等价（数学之外的同向成果，早于本题）">05-14 DeepMind AlphaEvolve 改写 TPU 电路并验证功能等价（数学之外的同向成果，早于本题）</span><span class="lab r" style="left:60.3%;top:83px" title="04-30 Karpathy 在红杉 AI 活动上公开讲「能验证的，模型就能轻松自动化」（报道 5-03）">04-30 Karpathy 在红杉 AI 活动上公开讲「能验证的，模型就能轻松自动化」（报道 5-03）</span></div><div class="axis"><span>2025-05-11</span><span>2026-12-19</span></div><ul class="evs show"><li>2025-05-14 DeepMind AlphaEvolve 改写 TPU 电路并验证功能等价（数学之外的同向成果，早于本题） · <a href="https://deepmind.google/blog/alphaevolve-a-gemini-powered-coding-agent-for-designing-advanced-algorithms/" target="_blank" rel="noopener">原文</a></li><li>2026-04-30 Karpathy 在红杉 AI 活动上公开讲「能验证的，模型就能轻松自动化」（报道 5-03） · <a href="https://www.mindstudio.ai/blog/andrej-karpathy-verifiability-thesis-ai-superhuman-code-fails-car-wash" target="_blank" rel="noopener">原文</a></li><li>2026-11-20 Alpöge 与 Claude 公开 RH/GRH 的 Lean 证明（内核接受）（起点） · <a href="https://cryptobriefing.com/anthropic-researcher-ai-riemann-hypothesis-proof/" target="_blank" rel="noopener">原文</a></li><li>2026-11-21 Lean FRO 与 Mathlib 联合声明（社区层面的命题对照，与前一天的内核接受分开记）（确认） · <a href="https://thenextweb.com/news/lean-mathlib-certify-riemann-hypothesis-proof-alpoge-claude" target="_blank" rel="noopener">原文</a></li><li>2026-11-26 我们的 agent 记下并降级（我们的 agent 记下） · <a href="https://www.qbitai.com/2026/11/512819.html" target="_blank" rel="noopener">原文</a></li><li>2026-12-12 OpenAI 发布 12 份手稿，含 ERH 与 abc（发布日，不是测量跨领域快慢的日子） · <a href="https://www.quantumrun.com/mathematicians-question-openais-ai-generated-extended-riemann-hypothesis-proof/" target="_blank" rel="noopener">原文</a></li><li>2026-12-14 Sutherland 的核验页更新：全部检查通过（lean4lean 的导出检查无法运行，另有逐模块重放顶替）（确认） · <a href="https://math.mit.edu/~drew/erh/" target="_blank" rel="noopener">原文</a></li></ul><p class="small">有 1 个时间点在图上放不下标签，完整清单见上方列表。</p><p class="small">红点是信号日（第二个独立方测出），实心蓝点是确认，虚线圈是我们自己的 agent 记下的日子。窄屏下看列表。</p>
+<div class="key"><div><strong>2 家</strong>实验室在一个月内各自拿出经机器检验的数论大猜想证明</div><div><strong>137 倍</strong>压缩前后的代码行之比（非空非注释：15,531,759 → 76,149）。总行数之比是 17,374,215 → 112,827，约 154 倍。两种口径不能混用</div><div><strong>0 错误</strong>Sutherland 在断网沙箱里重建 OpenAI 的 ERH 证明，1,081 个模块、199,784 行、210 秒构建完</div><div><strong>7 次</strong>Molnár 的日志记下的检查调用次数（不是七个不同的检查器：nanoda 跑了两次，另有两个相关的 Lean 内核）</div></div>
+</div></header><nav class="scroll" aria-label="章节"><a href="../index.html">← 全部报告</a><a href="#route">判断路线</a><a href="#principle">原理</a><a href="#check">核对</a><a href="#read">影响与规律</a><a href="#ledger">来源台账</a><a href="#notes">来源与修订</a></nav><main id="main" tabindex="-1">
+<section class="band sec" id="route"><div class="wrap cols"><div><h2>判断路线</h2><ol class="route">
+<li class=""><p><span class="mv">起点</span><span class="st">先看到的是观察 #16 和 OpenAI 的新闻。</span>研究 agent 11-26 从量子位记下 grh-lean：黎曼猜想的 Lean 证明被压缩到约 7.6 万行，没有 sorry。agent 把它定为「只作形式化数学工程」，中优先，理由是拿不到原件、没有数学家通读。12-12 OpenAI 发布 12 份手稿，包括扩展黎曼猜想（ERH）和 abc 猜想。</p>
+<p class="src">来源：<a href="https://www.qbitai.com/2026/11/512819.html" target="_blank" rel="noopener">量子位, 11-26</a><sup class="led"><a href="#s-40313e0f" title="看这条来源在台账里的原文引句">台账</a></sup>；<a href="https://www.quantumrun.com/mathematicians-question-openais-ai-generated-extended-riemann-hypothesis-proof/" target="_blank" rel="noopener">quantumrun, 12-14</a><sup class="led"><a href="#s-30525f5e" title="看这条来源在台账里的原文引句">台账</a></sup></p></li>
+<li class="up"><p><span class="mv">升级</span><span class="st">去看 MIT Andrew Sutherland 的核验页。</span>他用 Claude Code 在断网沙箱里重新构建 OpenAI 的 ERH 证明：1,081 个模块、199,784 行（含仓库引入），210 秒构建完，0 错误；只用 Lean 的三条标准公理。<strong>2,008 个模块是 ERH 的 1,081 个加 abc 的 927 个合在一起重放的范围</strong>，不是 ERH 单独一个证明的模块数。重放用 leanchecker 和 lean4lean 逐模块跑；ERH 的导出检查另外用了 con-leche、con-ron、nanoda、Lean 默认内核和 Lean paranoid 内核，其中 lean4lean 的导出检查<strong>无法运行</strong>，页面写明由逐模块重放顶替。截至 12-14 更新，页面写的是全部检查通过。</p>
+<p>他也写明：这些命题是不是论文声称的那个东西，「是另一个问题，这些检查回答不了」。还要分清两种东西：challenge 是待证的题面，solution 是交上来的证明，检查的对象不一样。</p>
+<p class="src">来源：<a href="https://math.mit.edu/~drew/erh/" target="_blank" rel="noopener">Sutherland ERH 核验页</a><sup class="led"><a href="#s-e46678a6" title="看这条来源在台账里的原文引句">台账</a></sup></p></li>
+<li class="fix"><p><span class="mv">修正</span><span class="st">逐条找原文时发现，起初把两件事当成了一件。</span>量子位报道的 grh-lean 属于 Anthropic 一侧：数论学者 Levent Alpöge 与 Claude 合作，11-20 公开 RH 和狄利克雷 GRH 的 Lean 证明，约 1,740 万行、175,187 个文件；之后 Anthropic 的 Luke Sernau 把它压缩到约 7.6 万行。OpenAI 的 ERH 是另一组证明。上一版文档里写「agent 比 OpenAI 早 2.5 周」，这句不成立。</p>
+<blockquote>
+<p><strong>这不是转述的问题。</strong> 量子位原文写了「本次精简由他+同事+Claude 共同完成」，主体是清楚的；是我自己把它和三周后的 OpenAI 新闻接成了一条线。时间线上每个点都要核对「是谁做的」，而且不能把自己的错推给来源。</p>
+</blockquote>
+<p class="src">来源：<a href="https://cryptobriefing.com/anthropic-researcher-ai-riemann-hypothesis-proof/" target="_blank" rel="noopener">cryptobriefing, 11-24</a><sup class="led"><a href="#s-67076fd5" title="看这条来源在台账里的原文引句">台账</a></sup>；<a href="https://www.qbitai.com/2026/11/512819.html" target="_blank" rel="noopener">量子位</a><sup class="led"><a href="#s-40313e0f" title="看这条来源在台账里的原文引句">台账</a></sup></p></li>
+<li class="up"><p><span class="mv">升级</span><span class="st">一个月里出现两条独立的线，从「个案」升到「趋势」。</span>11-20 内核接受在先，11-21 Lean FRO 和 Mathlib Initiative 的联合声明在后，这两件事分开记：前者是机器检查，后者是社区层面的命题对照。布达佩斯技术经济大学的 Zoltán Gábor Molnár 在一台 DGX Spark（AArch64，20 核，两次运行都钉在 0 到 7 号逻辑 CPU，不用 GPU）上独立重跑压缩版：构建 48 分 44 秒，Comparator 3 小时 47 分 15 秒。他的日志记下的是<strong>七次检查调用</strong>，不是七个不同的检查器——论文第 3 节原话写了「nanoda 跑了两次，而那两个 Lean 内核是相关的实现」。这一点很重要：七个独立检查器和七次调用，分量差一截。</p>
+<p>加上 OpenAI 12-12 的 ERH 和 abc：不同公司、不同模型、不同问题，都通过了第三方机器检查。</p>
+<p class="src">来源：<a href="https://thenextweb.com/news/lean-mathlib-certify-riemann-hypothesis-proof-alpoge-claude" target="_blank" rel="noopener">TNW, 11-23</a><sup class="led"><a href="#s-3e92e3e3" title="看这条来源在台账里的原文引句">台账</a></sup>；<a href="https://arxiv.org/pdf/2611.39024" target="_blank" rel="noopener">arXiv 2611.39024</a><sup class="led"><a href="#s-76909df4" title="看这条来源在台账里的原文引句">台账</a></sup></p></li>
+<li class="fix"><p><span class="mv">修正</span><span class="st">信号日改成未定。</span>初稿把 12-12 当成信号日。复核指出这是错的，我同意：12-12 只是第二家实验室的<strong>发布日</strong>（OpenAI 的 history.md 原话是「我们一共新增了十二份手稿」），没有任何人在那天测量过「哪些领域先被攻下」。一个跨领域推论的信号日，要等到有人用可比的方法在<strong>数学之外</strong>测出同一件事。</p>
+<p>所以：<strong>事件层</strong>（RH 的 Lean 证明通过内核检查和命题对照）在 11-20 到 11-21 已是确认；<strong>假说层</strong>的信号日写<strong>未定</strong>。ERH 核验日志里的时间要注明时区，页面给的是 UTC。</p></li>
+<li class="fix"><p><span class="mv">找共识</span><span class="st">这条腿不成立，而且全篇都要撤干净。</span>初稿有两处写「事件被注意到了，被忽略的是它背后的机制」。复核指出这个说法没有外部原句支撑，而且有反向材料：<strong>Karpathy 2026 年 4 月底在红杉的 AI 活动上就公开讲过「能验证的，模型就能轻松自动化」</strong>（我核到的报道原句是 "LLMs can easily automate what you can verify."，报道日 5-03）。机制早就被公开讲过，所以「没人讲机制」站不住。</p>
+<blockquote>
+<p>全篇统一改成：<strong>尚未证实任何具体群体忽略或误判了这个机制。</strong> 按 consensus-gap 的规矩，拿不出被误读的原句，这条腿就不成立，不能用「某个圈子很少讲」顶替。</p>
+</blockquote></li>
+<li class="down"><p><span class="mv">分开层级</span><span class="st">事件是确认，推论只是假说。</span>主流媒体都报了「AI 证明了黎曼猜想」。真正想跟的是往前看的推论：下一批被 AI 拿下的前沿成果，会出在同样有自动检验器的领域。<strong>这个推论现在只是一个待检验的假说</strong>：两项成果都在数论，都用同一套 Lean 生态，排不出跨领域的快慢；而且 RH、GRH、ERH 的覆盖范围本身就有重叠，它们不是三个互不相干的问题。投资层更弱：想不出一条直接受益的上市公司链条。</p></li>
+<li class="end"><p><span class="mv">结论</span><span class="st">事件确认，假说线索，共识腿不成立。</span><strong>世界真的在变。</strong> RH 的 Lean 证明通过了内核检查和社区的命题对照，ERH 和 abc 通过了第三方在断网环境里的重放——这一层<strong>确认</strong>。</p>
+<p><strong>和共识有差距：这条腿不成立。</strong> 机制早在 2026 年 4 月就被公开讲过，拿不出被误读的原句。</p>
+<p><strong>有能等到的结果。</strong> 见「接下来看什么」：复查点定在 2027-06-18 和 2027-12-18，领域集合和验收标准事先写死。</p></li>
+</ol></div><div><h2 id="principle">原理</h2><h3>机器能检查到哪一步</h3>
+<p><strong>Lean</strong> 是一种写数学证明的程序语言。证明写成代码，由 Lean 的内核逐步检查。<strong>但「编译通过」本身不等于「每一步推理都对」</strong>，要四件事一起成立才算：被审的那份解答不依赖 <code>sorryAx</code>（也就是没有跳过的步骤）；<code>#print axioms</code> 显示只用了允许的公理；被证的命题和事先给定的题面一致；整份证明被内核重放过。Lean 官方手册里的 Printing Axioms 和 Gold Standard 两节讲的就是这套。<strong>Mathlib</strong> 是 Lean 的社区数学库，猜想的「官方表述」用它的定义来写。</p>
+<p>还要分清 <strong>challenge</strong>（待证的题面）和 <strong>solution</strong>（交上来的证明）：检查命题一致性查的是前者，查公理和 sorry 查的是后者。</p>
+<p><strong>sorry</strong> 是 Lean 里「这步先跳过」的占位符，有 sorry 就不算完整证明。<strong>Comparator</strong> 确认证明的结论和事先给定的命题完全一致，并且只用了 propext、Classical.choice、Quot.sound 三条标准公理，没有偷偷加假设。</p>
+<div class="fig"><div class="gate"><div class=""><b>AI 写证明</b>写成 Lean 代码。RH 版 1,737 万总行，ERH 版 199,784 行（含仓库引入）。</div><div class=""><b>内核重放</b>编译通过，解答不依赖 sorryAx。两组都通过，多个内核重放（其中一项导出检查无法运行，由逐模块重放顶替）。</div><div class=""><b>核命题和公理</b>确认结论和给定题面一致，#print axioms 只显示三条标准公理。</div><div class="open"><b>人核对含义</b>RH：Lean 社区 11-21 确认是标准表述。ERH、abc：本轮没有核到全文同行评审的记录。</div></div><p class="cap">实线是机器已完成的检查，虚线是还要靠人的一步。四项都成立才叫「证明被检查过」。</p></div>
+<p>机器只能保证「这个 Lean 命题被证明了」。它是否等于数学家心里的那个猜想，要人来核对，这是最后一道门。</p>
+<h3>这几个猜想</h3>
+<p>黎曼猜想（RH）讲黎曼 ζ 函数的零点位置；广义黎曼猜想（GRH）把同样的问题推到狄利克雷 L 函数；扩展黎曼猜想（ERH）再推到数域的戴德金 ζ 函数。abc 猜想讲 a+b=c 时三个数的质因子之间的关系。</p>
+<h3>为什么「有检验器的地方更容易自动化」是一个机制，不是一个已测结果</h3>
+<p>强化学习需要一个能自动打分的奖励。证明能被机器逐行检查，模型就能大量尝试、自动得到对错反馈。这就是 RLVR（可验证奖励的强化学习）讲的那套机制，Karpathy 2026 年 4 月底已经公开讲过。</p>
+<p><strong>但这两项数论成果证明不了「因为 RLVR 所以成了」。</strong> 两家都没有公布训练上的因果实验，OpenAI 的 README 里也没有。至少有三个替代解释同样说得通：</p>
+<ol>
+<li><strong>研究者在引导。</strong> Alpöge 的说明第 1 页自己写的是 "I guided us to the right situation."——方向是人给的。</li>
+<li><strong>已有的数学库。</strong> Mathlib 已经把大量前置定理形式化好了，相当于一副现成的脚手架；这是数论这一块特有的条件，别的领域没有。</li>
+<li><strong>只看得见成功的那些。</strong> 失败的尝试不会被发布，所以从两个公开案例推不出通过率。</li>
+</ol>
+<p>把这三条摆出来之后，诚实的写法是：<strong>有检验器更容易自动化是一个机制假说；这两项成果是与它相容的例子，不是它的证据。</strong></p></div></div></section><section class="band sec" id="check"><div class="wrap"><h2>数字核对表</h2><p class="twhint">左右滑动看完整表格</p><div class="tw" tabindex="0" role="region" aria-label="表格 1，可横向滚动"><table>
+<thead>
+<tr>
+<th>数字</th>
+<th>数值类型</th>
+<th>谁说的</th>
+<th>原文怎么写</th>
+<th>条件</th>
+<th>我们怎么用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>17,374,215 总行 / 15,531,759 代码行</td>
+<td>行数（两种口径）</td>
+<td>Alpöge 一侧，经转述</td>
+<td>RH + 狄利克雷 GRH 的原始版本</td>
+<td>总行含空行和注释</td>
+<td>采用，<strong>两种口径分别记</strong></td>
+</tr>
+<tr>
+<td>112,827 总行 / 76,149 代码行</td>
+<td>行数（两种口径）</td>
+<td>Molnár 论文第 1 节</td>
+<td>压缩版</td>
+<td>同上</td>
+<td><strong>改正</strong>：初稿写「1,740 万行压缩到 7.6 万行」，把总行和代码行混用了。正确的比法是 17,374,215 → 112,827（约 154 倍）或 15,531,759 → 76,149（约 137 倍）</td>
+</tr>
+<tr>
+<td>1,081 模块、199,784 行、210 秒、0 错误</td>
+<td>计数与耗时</td>
+<td>Sutherland 核验页</td>
+<td>ERH 重建，含仓库引入的行</td>
+<td>断网沙箱</td>
+<td>采用</td>
+</tr>
+<tr>
+<td>2,008 个模块</td>
+<td>计数（重放范围）</td>
+<td>Sutherland 核验页</td>
+<td>ERH 的 1,081 加 abc 的 927</td>
+<td>合在一起逐模块重放</td>
+<td><strong>改正</strong>：不是 ERH 单个证明的模块数</td>
+</tr>
+<tr>
+<td>7 次检查调用</td>
+<td>计数（调用次数）</td>
+<td>Molnár 论文第 3 节</td>
+<td>「nanoda 跑了两次，而那两个 Lean 内核是相关的实现」</td>
+<td>一台 DGX Spark，20 核，钉 0 到 7 号 CPU</td>
+<td><strong>改正</strong>：初稿写成「七个检查器」。七次调用 ≠ 七个独立实现</td>
+</tr>
+<tr>
+<td>48 分 44 秒；3 小时 47 分 15 秒</td>
+<td>耗时</td>
+<td>Molnár 论文</td>
+<td>源码构建；paranoid Comparator</td>
+<td>同上</td>
+<td>采用</td>
+</tr>
+<tr>
+<td>794 个模块</td>
+<td>计数</td>
+<td>Molnár 论文表 3</td>
+<td>压缩版构建的模块数</td>
+<td>同上</td>
+<td>新增，和 Sutherland 那边的模块数不是一回事</td>
+</tr>
+<tr>
+<td>450 多页</td>
+<td>页数</td>
+<td>报道</td>
+<td>AI 写的手稿</td>
+<td>OpenAI 一侧，未核一手</td>
+<td>采用，只作「人读不完」的例子</td>
+</tr>
+</tbody>
+</table></div><h2>独立来源</h2><p class="twhint">左右滑动看完整表格</p><div class="tw" tabindex="0" role="region" aria-label="表格 1，可横向滚动"><table>
+<thead>
+<tr>
+<th>来源</th>
+<th>方法</th>
+<th>利益关系</th>
+<th>日期</th>
+<th>证明了什么</th>
+<th>分量</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lean FRO 与 Mathlib Initiative</td>
+<td>命题对照 + 证明检查</td>
+<td>中立社区机构</td>
+<td>11-21</td>
+<td>RH 证明和命题都对</td>
+<td>高</td>
+</tr>
+<tr>
+<td>Molnár</td>
+<td>独立重跑</td>
+<td>大学研究者</td>
+<td>11 月</td>
+<td>压缩版在七次检查调用里全部被接受</td>
+<td>中偏高（<strong>DGX Spark 上的计时只有他这一份记录，这是来源数量的上限，不是对结果质量的评价</strong>）</td>
+</tr>
+<tr>
+<td>Sutherland</td>
+<td>独立重建</td>
+<td>MIT 数学家</td>
+<td>12 月</td>
+<td>ERH 证明在 Lean 里成立</td>
+<td>高</td>
+</tr>
+<tr>
+<td>Anthropic / Alpöge</td>
+<td>AI 生成证明</td>
+<td>当事方</td>
+<td>11-20</td>
+<td>第一例</td>
+<td>中</td>
+</tr>
+<tr>
+<td>OpenAI</td>
+<td>AI 生成证明</td>
+<td>当事方</td>
+<td>12-12</td>
+<td>第二例</td>
+<td>中</td>
+</tr>
+</tbody>
+</table></div>
+<p>缺口：ERH、abc 命题是否忠实的人工确认（本轮没有核到全文同行评审的记录；复核提到滑铁卢的 Rubinstein 有一份核验页写了人工阅读形式化命题的记录，<strong>本轮我没有取到这个页面</strong>，所以只写到这里）；数学之外、规模可比的同类成果。</p></div></section><section class="band sec" id="read"><div class="wrap cols2"><div><h2>为什么大家可能没注意到</h2><ul>
+<li>报道集中在「AI 证明了黎曼猜想」和争议上：人类数学协会反对，说没有人能声称理解这份文件。<strong>但「机制被忽略」这个说法不成立</strong>：Karpathy 2026 年 4 月底就在公开场合讲过同一个机制。尚未证实任何具体群体忽略或误判了它。</li>
+<li>一千多万行、大部分没有注释，Alpöge 自己也说代码很乱，第一眼像一次炫技。</li>
+<li>我们自己的 agent 当天把它降为「形式化数学工程」。<strong>这不能归到「中文转述没写清主体」上</strong>：量子位原文明确写了「本次精简由他+同事+Claude 共同完成」，主体是写清楚的，接错的是我。agent 当天降级这件事我没有附上原始记录，<strong>算作者回忆，待补</strong>。</li>
+</ul><h2>可学的规律</h2><ul>
+<li><strong>同领域、同生态的两个例子，排不出跨领域的快慢。</strong> 两项成果都在数论、都靠 Mathlib，这只是「同一个条件下的两次成功」。</li>
+<li><strong>一个机制讲得通，不等于这个机制已经被测出来。</strong> 要么有训练上的因果实验，要么就写成假说，并把替代解释列出来。</li>
+<li><strong>「七个检查器」和「七次检查调用」差一截。</strong> 计数单位先定下来，再比分量。</li>
+<li>遇到世界级的说法，先去找中立机构的一手声明，不能因为来源是二手就自动降级。</li>
+<li><strong>不要把自己的错推给来源。</strong> 这一份初稿把主体接错归到「中文转述没写清」，而原文其实写清楚了。</li>
+</ul><h2>对 Skills 的启示</h2><ul>
+<li>trace-back：时间线上每个点核对主体（已并入）；<strong>错了要认在自己头上，不能写成「转述没说清」</strong>。</li>
+<li>independent-count：一份成果里的多次检查调用不等于多个独立检验器。</li>
+<li>write-report：行数这类数字要先问「总行还是代码行」；升级条件要事先固定领域集合和验收标准。</li>
+<li>review：复核给的引文也要核——这一轮有两条我没有核到（见修订记录）。</li>
+</ul></div><div><h2>影响</h2><p><strong>科研方式。</strong> 瓶颈从「能不能证出来」变成「人能不能看懂」：1,740 万行代码和 450 多页 AI 写的手稿，没有人能逐行读完。</p>
+<p><strong>往前推（我的判断）。</strong> 软件的形式化验证、芯片设计的等价性验证、密码协议证明、编译器正确性，这些都有自动检验器，可能是下一批。没有检验器的领域会慢得多。</p>
+<p><strong>投资层。</strong> 直接受益的链条很弱。形式化验证和 EDA 工具是可能的方向，没有核实，不建议现在算作可交易信号。</p><h2>可能看错的地方</h2><ul>
+<li>命题是否忠实这件事，本轮只核到 Sutherland 自己的那句「这些检查回答不了」。</li>
+<li><strong>初稿写「abc 四个版本里有一个比较没通过」。截至 12-14 更新的核验页写的是全部检查通过</strong>，页面上唯一的保留是 lean4lean 的导出检查「无法运行」、由逐模块重放顶替。所以这句改成历史状态，而且我分不清初稿那句到底是在讲早先的页面版本还是我把「无法运行」读成了「没通过」——两种都有可能，就按后者记。</li>
+<li>人类前期工作占多少不清楚，Alpöge 本人就是数论学者，他自己写的是「我把我们引到了对的局面上」。</li>
+<li>「检验器领域先被攻下」只是从两个同领域、同生态的例子往外推，而且 RH、GRH、ERH 本身覆盖范围重叠。</li>
+</ul><h2>接下来看什么</h2><p>先把两件事定死，否则这条腿等不出结果。</p>
+<p><strong>领域集合（事先固定，不许事后挑）</strong>：软件的形式化验证（seL4、CompCert 一类）、芯片的等价性验证、密码协议证明、编译器正确性。</p>
+<p><strong>「规模相当」的验收标准</strong>：由 AI 主导完成、提交到该领域公认的检验工具并通过、结果被一个与作者无利益关系的第三方在自己的环境里重放过，而且成果本身是该领域公开承认的难题，不是教学例题。</p>
+<blockquote>
+<p>这里要先记一笔已经存在的同向成果：<strong>DeepMind 的 AlphaEvolve 在 2025-05-14 就用于改写 TPU 电路，并验证了功能等价</strong>。它早于本题的两项数学成果，所以「数学之外还没有」这个说法本来就不准确。按这个标准，AlphaEvolve 算部分满足（有验证、但第三方重放这一项没有）。</p>
+</blockquote>
+<ul>
+<li><strong>复查点一：2027-06-18。</strong> 领域集合里出现至少一项满足上述标准的成果 → 假说层升到信号。<strong>到期没有</strong> → 维持线索，并在修订记录里写明「半年无新领域」，不改层级也不删条目。</li>
+<li><strong>复查点二：2027-12-18。到期</strong>仍然只有数学 → 把假说层降级，并在报告里写明「机制假说在一年里没有跨出数学，更可能的解释是 Mathlib 这副现成脚手架，而不是检验器本身」。</li>
+<li><strong>证伪条件</strong>：ERH 或 abc 的命题被发现与论文声称的不一致；或者某个没有自动检验器的领域先出现同等规模的 AI 成果。</li>
+<li><strong>要盯的材料</strong>：Lean Zulip 和 formal-conjectures 仓库；seL4、CompCert 的 AI 贡献记录；EDA 厂商的形式化验证产品更新；AlphaEvolve 之后的后续工程成果。</li>
+</ul></div></div></section><section class="band sec" id="ledger"><div class="wrap"><h2>来源台账</h2><p class="small">正文里每个原文链接后面的「台账」二字，跳到下表对应那一行，那里有逐字引句、打开日期和这条来源用来证明什么。</p><h3>用到的链接（verifier-domains-first）</h3>
+<p>本轮（终审轮）没有重开这些页面，所以这里只列<strong>写这份报告那一轮确实打开过</strong>的链接，以及它在报告里被用来证明什么。每个数字的原文关键一句在报告的「数字核对表」里逐条写着，这里不重复抄。</p>
+<h3>写报告那一轮打开过</h3>
+<ul>
+<li id="s-2e3c1a76">2026-04-30 · <a href="https://www.mindstudio.ai/blog/andrej-karpathy-verifiability-thesis-ai-superhuman-code-fails-car-wash" target="_blank" rel="noopener">https://www.mindstudio.ai/blog/andrej-karpathy-verifiability-thesis-ai-superhuman-code-fails-car-wash</a> · Karpathy 在红杉 AI 活动上公开讲「能验证的，模型就能轻松自动化」（报道 5 03）</li>
+<li id="s-4ae96c60">2025-05-14 · <a href="https://deepmind.google/blog/alphaevolve-a-gemini-powered-coding-agent-for-designing-advanced-algorithms/" target="_blank" rel="noopener">https://deepmind.google/blog/alphaevolve-a-gemini-powered-coding-agent-for-designing-advanced-algorithms/</a> · DeepMind AlphaEvolve 改写 TPU 电路并验证功能等价（数学之外的同向成果，早于本题）</li>
+<li id="s-67076fd5">2026-11-20 · <a href="https://cryptobriefing.com/anthropic-researcher-ai-riemann-hypothesis-proof/" target="_blank" rel="noopener">https://cryptobriefing.com/anthropic-researcher-ai-riemann-hypothesis-proof/</a> · Alpöge 与 Claude 公开 RH/GRH 的 Lean 证明（内核接受）</li>
+<li id="s-3e92e3e3">2026-11-21 · <a href="https://thenextweb.com/news/lean-mathlib-certify-riemann-hypothesis-proof-alpoge-claude" target="_blank" rel="noopener">https://thenextweb.com/news/lean-mathlib-certify-riemann-hypothesis-proof-alpoge-claude</a> · Lean FRO 与 Mathlib 联合声明（社区层面的命题对照，与前一天的内核接受分开记）</li>
+<li id="s-40313e0f">2026-11-26 · <a href="https://www.qbitai.com/2026/11/512819.html" target="_blank" rel="noopener">https://www.qbitai.com/2026/11/512819.html</a> · 我们的 agent 记下并降级</li>
+<li id="s-30525f5e">2026-12-12 · <a href="https://www.quantumrun.com/mathematicians-question-openais-ai-generated-extended-riemann-hypothesis-proof/" target="_blank" rel="noopener">https://www.quantumrun.com/mathematicians-question-openais-ai-generated-extended-riemann-hypothesis-proof/</a> · OpenAI 发布 12 份手稿，含 ERH 与 abc（发布日，不是测量跨领域快慢的日子）</li>
+<li id="s-e46678a6">2026-12-14 · <a href="https://math.mit.edu/~drew/erh/" target="_blank" rel="noopener">https://math.mit.edu/~drew/erh/</a> · Sutherland 的核验页更新：全部检查通过（lean4lean 的导出检查无法运行，另有逐模块重放顶替）</li>
+<li id="s-76909df4"><a href="https://arxiv.org/pdf/2611.39024" target="_blank" rel="noopener">https://arxiv.org/pdf/2611.39024</a> · 来源： TNW, 11 23 ； arXiv 2611.39024</li>
+</ul>
+<h3>未重开</h3>
+<ul>
+<li>上面全部链接：终审轮未逐条重开；报告里标为「不采用」「未核到一手」的条目，原件至今未开。</li>
+</ul>
+<h3>打不开</h3>
+<ul>
+<li>见报告「没用到的」一节（付费墙、登录墙或容器网络策略拒绝的条目写在那里）。</li>
+</ul></div></section><footer class="band foot" id="notes"><div class="wrap cols2"><div><h3>用到的信息源</h3><ul>
+<li>中立机构和独立核验：Lean FRO 声明（经 TNW）、Sutherland 核验页、Molnár arXiv。</li>
+<li>当事方：Anthropic、OpenAI 发布（经 cryptobriefing、quantumrun 转述）。</li>
+<li>中文：量子位。</li>
+</ul><h3>没用到的</h3><ul>
+<li>OpenAI 12 份手稿的全文逐篇阅读（只读了核验页和报道）。</li>
+</ul></div><div><h3>看过但没采用</h3><ul>
+<li>Nvidia Nanolize（arXiv 2612.10354，agent 重写代码库后体积约小 45.3%）：单篇论文，没看到采用；已放进 backlog 低优先。</li>
+</ul><h3>修订记录</h3><ul>
+<li>12-19 · Claude · 从样例页第三节移植；推论单独定信号日（12-12）；新增数字核对表和独立来源表。</li>
+<li>12-19 · Codex 复核（11 条必须改）+ Claude 终审。采纳 11 条：共识腿判为不成立并全篇撤干净（Karpathy 的反向材料）；跨领域排名和 RLVR 归因降为待检验假说并补三条替代解释；行数按总行/代码行分开；「七个检查器」改为「七次检查调用」；2,008 改为 ERH 加 abc 的联合重放范围；ERH 人工确认的说法放宽；abc 那次比较失败按当前页面改成「全部通过」；信号日改为未定、11-20 与 11-21 分开、日志注明 UTC；主体接错不再推给中文转述、agent 降级标为作者回忆待补；Lean 检查边界按四项条件重写并区分 challenge 与 solution；等待路径固定领域集合、验收标准和 2027-06-18 / 2027-12-18 两个复查点，并补上 AlphaEvolve 这个已有的同向成果。</li>
+<li><strong>复核意见里我没有核到的两条</strong>（按 skills/review「复核意见本身也要核」）：一是滑铁卢 Rubinstein 的核验页，本轮检索没有取到，所以只写「复核提到有这份记录，我没取到」，没有据此改写结论；二是 Karpathy 的原句，复核给的是 "LLMs and reinforcement learning automate what you can verify."，我核到的报道原句是 "LLMs can easily automate what you can verify."，意思一致、措辞不同，正文按我核到的那句写。另外 abc 那次「比较失败已修复」我也没有核到失败时的页面版本，只核到当前版本全部通过，已在「可能看错的地方」如实写明。</li>
+</ul></div></div></footer>
+</main>
+</body></html>

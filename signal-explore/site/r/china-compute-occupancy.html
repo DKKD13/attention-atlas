@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>智算中心的「空置」有三个分母，现有材料不足以互相换算</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Noto+Serif+SC:wght@400;600;700&display=swap">
+<meta name="claude:search" content="中文信号判断路线报告集：每份报告讲一个正在发生的 AI 或半导体变化，按判断顺序写先看到什么、核对了什么、为什么升级或降级，附原理示意图、数字核对表、独立来源表和原文链接。版式像周刊社论页，白底黑字配红色强调。">
+<meta name="description" content="讲国内智算中心闲置的材料里混着三个指标：主管部门口径的整体上架率 71.4%、GPU 平均利用率不足 30%（会上引用的未具名研究）、用算占比 36.8%。三个的分母不同，现有公开材料不足以互相换算。真正硬的证据是另一类：交易所问询函的回复里，有两家公司各自写明了自己某个已建成项目的极低上架率（3.33% 与 4.39%），而同一张表里别的项目是 72.04% 和 95.65%。">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#10191e);--ink:light-dark(#121212,#e9eef0);--mute:light-dark(#4d5559,#a9b6bc);
+--red:light-dark(#e3120b,#ff5a4e);--slate:light-dark(#2e6f8e,#7fb6d0);--panel:light-dark(#e3ecf0,#18262d);
+--rule:light-dark(#d2d9dc,#2b3b43);--hi:light-dark(#fde3e1,#3a1d1c);
+--on-red:light-dark(#ffffff,#10191e);--down-ink:light-dark(#a10c07,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.75 Inter,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Source Serif 4","Noto Serif SC","Songti SC",serif;line-height:1.2;margin:0}
+h1{font-size:clamp(30px,4.6vw,46px)}
+h2{font-size:clamp(24px,3.2vw,34px);margin-bottom:12px}
+h3{font-size:20px;margin:30px 0 10px}
+a{color:var(--slate);text-underline-offset:2px;overflow-wrap:anywhere}
+p,li,td,th,code,.lede,.key div{overflow-wrap:anywhere}
+p{margin:0 0 14px}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding-block:clamp(26px,4vw,56px);padding-inline:max(5vw,16px)}
+.top{border-bottom:1px solid var(--rule)}
+.tab{display:inline-flex;align-items:center;min-height:44px;background:var(--red);color:var(--on-red);font-weight:600;font-size:14px;padding:3px 12px;margin-bottom:18px;text-decoration:none}
+.lede{font-size:19px;max-width:780px;margin-top:16px}
+.small{font-size:14px;color:var(--mute)}
+.tiers{display:flex;flex-wrap:wrap;align-items:flex-start;gap:6px;margin:12px 0 4px}
+.tier{display:inline-block;max-width:100%;font-size:14px;font-weight:600;line-height:1.4;padding:3px 8px;border:1.5px solid var(--red);color:var(--red);text-wrap:pretty}
+.tier.l1{border-color:var(--mute);color:var(--mute)}
+.tier.l0{border:1.5px dashed var(--mute);color:var(--mute);font-weight:400}
+.tier.l3{background:var(--slate);border-color:var(--slate);color:var(--on-red)}
+.meta{font-size:14px;color:var(--mute);margin-top:8px}
+.tierkey{margin:6px 0 0;font-size:13px;color:var(--mute)}
+.foot .cols2>div>h3:first-child{margin-top:0}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+.ver{display:inline-flex;border:1.5px solid var(--ink);margin:0 0 18px 10px;vertical-align:top;font-size:14px}
+.ver a{display:inline-flex;align-items:center;min-height:44px;padding:3px 12px;color:var(--ink);text-decoration:none}
+.ver a[aria-current=page]{background:var(--ink);color:var(--bg);font-weight:600}
+.ver a:focus-visible{outline:3px solid var(--slate);outline-offset:2px}
+.vernote{font-size:13px;color:var(--mute);margin:-8px 0 12px}
+nav.scroll{display:flex;gap:18px;white-space:nowrap;overflow-x:auto;padding:4px max(5vw,16px);border-bottom:1px solid var(--rule);font-size:15px;background:var(--bg)}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
+nav a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;color:var(--ink);text-decoration:none;border-bottom:2px solid transparent;flex:none}
+nav a:is(:hover,:focus-visible){border-color:var(--red)}
+.track{position:relative;height:104px;margin-top:22px}
+.track .base{position:absolute;left:0;right:0;top:48px;height:2px;background:var(--rule)}
+.track .span{position:absolute;top:47px;height:4px;background:var(--slate)}
+.dot{position:absolute;top:42px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--bg);border:3px solid var(--slate)}
+.dot.sig{background:var(--red);border-color:var(--red)}
+.dot.ok{background:var(--slate)}
+.dot.us{border-color:var(--mute);border-style:dashed}
+.lab{position:absolute;font-size:13px;line-height:1.25;white-space:nowrap;color:var(--mute);max-width:min(320px,100%);overflow:hidden;text-overflow:ellipsis}
+.lab.r{transform:translateX(-100%)}
+.lab.clamped{transform:none}
+.lab.sig{color:var(--red);font-weight:600}
+.axis{display:flex;justify-content:space-between;font-size:12.5px;color:var(--mute)}
+.evs{display:block;font-size:13.5px;color:var(--mute);line-height:1.6;margin:6px 0 0;padding-left:18px}
+.evs.show{display:block}
+@media(max-width:700px){.lab{display:none}.track{height:44px}.track .base,.track .span{top:20px}.dot{top:14px}.track.dense{display:none}}
+.key{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-top:22px;border-top:2px solid var(--ink)}
+.key div{padding:14px 16px 14px 0;border-bottom:1px solid var(--rule)}
+.key strong{display:block;font-size:28px;font-family:"Source Serif 4","Noto Serif SC",serif;line-height:1.15}
+.key div:first-child strong{color:var(--ink)}
+.sec{border-top:6px solid var(--ink)}
+.cols{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+.cols2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+@media(max-width:860px){.cols,.cols2{grid-template-columns:1fr}}
+.panel{background:var(--panel);padding:18px 20px}
+ol.route{list-style:none;padding:0;margin:0;border-left:2px solid var(--rule)}
+ol.route>li{position:relative;padding:0 0 24px 22px}
+ol.route>li::before{content:"";position:absolute;left:-7px;top:9px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--mute)}
+ol.route>li.up::before{background:var(--red);border-color:var(--red)}
+ol.route>li.down::before{background:var(--bg);border-color:var(--red)}
+ol.route>li.fix::before{background:var(--mute);border-color:var(--mute)}
+ol.route>li.end::before{background:var(--ink);border-color:var(--ink)}
+.mv{display:inline-block;font-size:13px;font-weight:600;padding:0 8px;margin-right:8px;border-radius:2px;background:var(--panel);color:var(--ink);vertical-align:2px}
+li.up .mv{background:var(--red);color:var(--on-red)}
+li.down .mv{background:var(--hi);color:var(--down-ink)}
+li.end .mv{background:var(--ink);color:var(--bg)}
+.st{font-weight:600}
+.src{font-size:14px;color:var(--mute)}
+sup.led{font-size:11px;line-height:1;margin-left:2px;white-space:nowrap}
+sup.led a{color:var(--mute);text-decoration:none;border-bottom:1px dotted var(--mute)}
+sup.led a:hover,sup.led a:focus{color:var(--ink);border-bottom-color:var(--ink)}
+tr:target,li:target{outline:2px solid var(--red);outline-offset:-2px}
+blockquote{margin:8px 0 14px;padding:6px 14px;border-left:3px solid var(--slate);font-size:15.5px;background:var(--panel)}
+blockquote p{margin:4px 0}
+ul,ol{padding-left:20px;margin:0 0 14px}li{margin-bottom:6px}
+.tw{overflow-x:auto;margin:0 0 18px}
+.tw:focus-visible{outline:2px solid var(--slate);outline-offset:2px}
+.twhint{font-size:13px;color:var(--mute);margin:0 0 4px}
+@media(min-width:760px){.twhint{display:none}}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:14px;line-height:1.55;font-variant-numeric:tabular-nums}
+th,td{text-align:left;vertical-align:top;padding:8px 10px 8px 0;border-bottom:1px solid var(--rule)}
+th{border-bottom:2px solid var(--ink);font-weight:600;white-space:nowrap}
+.fig{margin:6px 0 18px;background:var(--panel);padding:16px 18px}
+.fig .cap{font-size:14px;color:var(--mute);margin-top:10px}
+.lane{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:8px 0}
+.lane .tag{width:100%;font-size:14px;font-weight:600}
+.box{border:1.5px solid var(--ink);padding:3px 8px;font-size:13.5px;background:var(--bg)}
+.box.t{border-color:var(--slate);color:var(--slate)}
+.box.loop{border-color:var(--red);color:var(--red);font-weight:600}
+.arr{color:var(--mute);font-size:14px}
+.linkstep{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;max-width:100%}
+.linkstep .box{white-space:normal}
+.grid100{display:grid;grid-template-columns:repeat(20,1fr);gap:3px;max-width:420px}
+.grid100 i{display:block;aspect-ratio:1;background:var(--rule)}
+.grid100 i.on{background:var(--red)}
+.bars div{display:grid;grid-template-columns:6.5em minmax(0,1fr) 6em;gap:8px;align-items:center;font-size:14px;margin:6px 0}
+.bars span.b{display:block;height:16px;background:var(--slate);min-width:2px}
+.bars span.b.zero{display:none}
+.bars span.b.h{background:var(--red)}
+.gate{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:4px;font-size:13.5px}
+.gate div{padding:10px;background:var(--bg);border-top:3px solid var(--slate)}
+.gate div.open{border-top:3px dashed var(--red)}
+.gate b{display:block;font-size:14px;margin-bottom:4px}
+.foot{border-top:1px solid var(--rule)}
+.cards{display:grid;gap:0;border-top:2px solid var(--ink)}
+.card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,260px);gap:24px;padding:22px 0;border-bottom:1px solid var(--rule);color:var(--ink);text-decoration:none}
+.card:is(:hover,:focus-visible) h3{color:var(--slate)}
+.card:focus-visible{outline:2px solid var(--slate);outline-offset:4px}
+.card:active{background:var(--panel)}
+.card h3{margin:0 0 8px}
+@media(max-width:760px){.card{grid-template-columns:1fr;gap:6px}}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0 18px}
+@media(max-width:600px){.flow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));counter-reset:step}.flow .arr{display:none}.flow .box::before{counter-increment:step;content:counter(step) ". ";color:var(--mute)}}
+.skip{position:absolute;left:16px;top:-48px;background:var(--bg);padding:8px;z-index:10}
+.skip:focus{top:8px}
+.empty{padding:24px 0;border-block:1px solid var(--rule)}
+h1,h2,h3{text-wrap:balance}
+p,li{text-wrap:pretty}
+.key strong,.meta,.axis{font-variant-numeric:tabular-nums}
+</style></head><body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="band top"><div class="wrap">
+<a class="tab" href="../index.html">信息探索报告 · 截至 2026-12-19</a><span class="ver" role="group" aria-label="版本"><a href="china-compute-occupancy.html" data-v="orig" aria-current="page">原文</a><a href="china-compute-occupancy.neon.html" data-v="neon">Neon 润色</a></span><script>(function(){var K='se-ver';document.querySelectorAll('.ver a').forEach(function(a){a.addEventListener('click',function(){try{localStorage.setItem(K,a.dataset.v);var h=document.documentElement;sessionStorage.setItem('se-y',String(window.scrollY/Math.max(1,h.scrollHeight-h.clientHeight)))}catch(e){}})});try{var y=sessionStorage.getItem('se-y');if(y!==null){sessionStorage.removeItem('se-y');addEventListener('load',function(){var h=document.documentElement;scrollTo(0,parseFloat(y)*(h.scrollHeight-h.clientHeight))})}}catch(e){}})();</script>
+<h1>智算中心的「空置」有三个分母，现有材料不足以互相换算</h1>
+<div class="tiers"><span class="tier l3">全国整体上架率（主管部门口径）：确认（但原文未给分子分母）</span><span class="tier l3">单体项目的极低上架率：确认（两家公司的问询函回复原件）</span><span class="tier l1">「GPU 利用率不足 30%」：线索（会上引用的未具名研究）</span><span class="tier l0">三个指标能否换算：待检验（现有材料不足，不等于本质不可换算）</span><span class="tier l0">共识差距这条腿：不成立</span><span class="tier l0">投资层：不定级</span></div>
+<p class="tierkey">灰色虚框＝非定级或另记类收尾（不成立／空白／未证实／不定级／另记），不是禁用，也不是没加载完。</p>
+<p class="lede">讲国内智算中心闲置的材料里混着三个指标：主管部门口径的整体上架率 71.4%、GPU 平均利用率不足 30%（会上引用的未具名研究）、用算占比 36.8%。三个的分母不同，现有公开材料不足以互相换算。真正硬的证据是另一类：交易所问询函的回复里，有两家公司各自写明了自己某个已建成项目的极低上架率（3.33% 与 4.39%），而同一张表里别的项目是 72.04% 和 95.65%。</p>
+<p class="meta">信号日 未定 · 窗口 6 到 12 个月 · 作者 Claude · 复核 Codex</p>
+<div class="track dense"><div class="base"></div><div class="span" style="left:1.1%;width:92.1%"></div><div class="dot start" style="left:1.1%" title="2026-03-31"></div><div class="dot ev" style="left:35.3%" title="2026-06-30"></div><div class="dot ev" style="left:39.8%" title="2026-07-12"></div><div class="dot ok" style="left:77.8%" title="2026-10-21"></div><div class="dot ev" style="left:91.4%" title="2026-11-26"></div><div class="dot ok" style="left:93.2%" title="2026-12-01"></div><span class="lab" style="left:1.1%;top:0px" title="03-31 行业长文引的口径：全国在用标准机架 1,445 万架（截至 3 月底）">03-31 行业长文引的口径：全国在用标准机架 1,445 万架（截至 3 月底）</span><span class="lab r" style="left:77.8%;top:64px" title="10-21 首都在线问询函回复：海南中心机柜使用率 2025 年 4.39%、2026 上半年 1.28%，同表达拉斯 95.65%">10-21 首都在线问询函回复：海南中心机柜使用率 2025 年 4.39%、2026 上半年 1.28%，同表达拉斯 95.65%</span><span class="lab r" style="left:93.2%;top:19px" title="12-01 华升股份问询函回复第三次修订稿：拟收购标的的海口智算中心 480 台机柜、上架率 3.33%、PUE 1.16">12-01 华升股份问询函回复第三次修订稿：拟收购标的的海口智算中心 480 台机柜、上架率 3.33%、PUE 1.16</span><span class="lab" style="left:35.3%;top:83px" title="06-30 主管部门发布页第三节：全国算力设施整体上架率达 71.4%（页面未给分子分母）">06-30 主管部门发布页第三节：全国算力设施整体上架率达 71.4%（页面未给分子分母）</span></div><div class="axis"><span>2026-03-28</span><span>2026-12-19</span></div><ul class="evs show"><li>03-31 行业长文引的口径：全国在用标准机架 1,445 万架（截至 3 月底）（起点）</li><li>06-30 主管部门发布页第三节：全国算力设施整体上架率达 71.4%（页面未给分子分母） · <a href="https://www.miit.gov.cn/xwfb/gxdt/sjdt/art/2026/art_cc4b160e38094e8cbf2131dc322a9d43.html" target="_blank" rel="noopener">原文</a></li><li>07-12 一篇综述把不足 30% 与 36.8% 称为「惊人地一致」，下一段又把卡时比例换成了金额比例 · <a href="https://aiinking.com/article/60281" target="_blank" rel="noopener">原文</a></li><li>10-21 首都在线问询函回复：海南中心机柜使用率 2025 年 4.39%、2026 上半年 1.28%，同表达拉斯 95.65%（确认） · <a href="https://file.finance.sina.com.cn/211.154.219.97:9494/MRGG/CNSESZ_STOCK/2026/2026-10/2026-10-21/12651181.PDF" target="_blank" rel="noopener">原文</a></li><li>11-26 一篇转载已把签约、建成、投运放在同一段：乌兰察布签约超 700 万架、已建成 80 万架、投运 50 万架 · <a href="https://www.cet.com.cn/cms/show-10678032.html" target="_blank" rel="noopener">原文</a></li><li>12-01 华升股份问询函回复第三次修订稿：拟收购标的的海口智算中心 480 台机柜、上架率 3.33%、PUE 1.16（确认） · <a href="https://static.cninfo.com.cn/finalpage/2026-12-01/1225695488.PDF" target="_blank" rel="noopener">原文</a></li></ul><p class="small">有 2 个时间点在图上放不下标签，完整清单见上方列表。</p><p class="small">红点是信号日（第二个独立方测出），实心蓝点是确认，虚线圈是我们自己的 agent 记下的日子。窄屏下看列表。</p>
+<div class="key"><div><strong>71.4%</strong>主管部门发布页写的「全国算力设施整体上架率」。页面没有给分子和分母，也没有把截止时点单独系在这一句上</div><div><strong>3.33%</strong>海口智算中心的上架率，480 台机柜。属于华升股份的拟收购标的，不是上市公司自有项目</div><div><strong>72.04% 与 95.65%</strong>同一张表里的另两个项目（深圳百旺信 3,780 台；达拉斯 DAL00 机房）。低值不是全局状态，是项目之间的分化</div></div>
+</div></header><nav class="scroll" aria-label="章节"><a href="../index.html">← 全部报告</a><a href="#route">判断路线</a><a href="#principle">原理</a><a href="#check">核对</a><a href="#read">影响与规律</a><a href="#ledger">来源台账</a><a href="#notes">来源与修订</a></nav><main id="main" tabindex="-1">
+<section class="band sec" id="route"><div class="wrap cols"><div><h2>判断路线</h2><ol class="route">
+<li class=""><p><span class="mv">起点</span><span class="st">两个数被当成互相印证。</span>7-12 的一篇综述把「GPU 平均利用率不足 30%」和「用算占比 36.8%」称为「惊人地一致」，下一段又写「每一百块钱的算力建设投入，七十块钱未能转化为实际的生产力」——把卡时比例直接换成了金额比例，页面没有给任何金额数据。按规矩，先去查每个数字的分母。</p>
+<blockquote>
+<p>这里只能指认<strong>这一篇</strong>的论证跳步。本轮没有取到任何样本范围，所以不能写成「到处都是」或「市场共识」。</p>
+</blockquote></li>
+<li class="fix"><p><span class="mv">核对</span><span class="st">查下来是三个指标，分母不同。</span></p><p class="twhint">左右滑动看完整表格</p><div class="tw" tabindex="0" role="region" aria-label="表格 1，可横向滚动"><table>
+<thead>
+<tr>
+<th>指标</th>
+<th>分母是什么</th>
+<th>本轮查到的值</th>
+<th>统计方</th>
+<th>原文有没有给分子分母</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>整体上架率</strong></td>
+<td>在用机架里装了设备的比例</td>
+<td>全国 71.4%</td>
+<td>主管部门发布页第三节</td>
+<td><strong>没有</strong></td>
+</tr>
+<tr>
+<td><strong>机柜使用率</strong></td>
+<td>（自用数量＋出租数量）/ 建设数量，单位「个*月」</td>
+<td>单体项目 1.28%–100%</td>
+<td>公司自己在问询函回复里列表</td>
+<td>有，表里直接给了两列</td>
+</tr>
+<tr>
+<td><strong>GPU 平均利用率</strong></td>
+<td>卡在不在算</td>
+<td>不足 30%</td>
+<td>会上引用的<strong>未具名</strong>研究</td>
+<td>没有</td>
+</tr>
+<tr>
+<td><strong>用算占比</strong></td>
+<td>共算量（卡时）里实际用掉的比例</td>
+<td>38 亿里 14 亿，36.8%</td>
+<td>转述自研究机构</td>
+<td><strong>原件本轮未取到</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>三个指标<strong>现有材料不足以互相换算</strong>——注意这和「本质上不可换算」不是一回事：如果是同一批卡、同一个时间窗口，卡时比就等于时间维度的利用率。我上一版写成「互相推不出来」，说得太绝对，这里改回来。</p></li>
+<li class="fix"><p><span class="mv">核对</span><span class="st">71.4% 的分母我上一版配错了。</span>主管部门发布页只有一句「全国算力设施整体上架率达 71.4%」，没有分子分母；页面那一段里唯一明确的日期「截至 6 月底」紧挨在 5G 基站的数字前面，不能确定同样系在上架率上。而我上一版拿来当分母的「在用标准机架 1,445 万架」，是行业长文里<strong>截至 2026 年 3 月底</strong>的口径。<strong>跨了统计时点，这个配对撤回。</strong></p></li>
+<li class="fix"><p><span class="mv">核对</span><span class="st">「不足 30%」的统计方是谁，原文说不清。</span>这个数出自腾讯云运营商解决方案总经理张晋在 MWC26 上海的演讲，页面写的是「相关研究数据表明，国内智算中心GPU平均利用率不足30%」——<strong>没有注明是哪家研究</strong>。同一节里另有腾讯云提出的公式「算力生产力=标称算力×效能系数×满载系数」，效能系数「目前平均只有0.6」、满载系数「平均数据为0.5」，相乘正好是 30%。所以这不是一次全国测量，是演讲里引的数加上一个演讲里提出的公式。</p>
+<p class="src">来源：<a href="https://www.c114.net.cn/industry/95623.html" target="_blank" rel="noopener">腾讯云张晋在 MWC26 上海的演讲</a></p></li>
+<li class="up"><p><span class="mv">升级</span><span class="st">原件打开了：两家公司各自披露了极低值。</span>这一层上一版因为只读到转述给的线索。本轮打开了原件，<strong>升为确认</strong>，同时要把主体改对：</p>
+<p><strong>华升股份问询函回复第三次修订稿（2026-12-01）</strong>，表里的海口一行是「海口智算中心 已建成 1.16 主要部署 4-24kW 480 3.33%」，PUE 的注写明「经中国赛宝实验室计量检测中心检测，结果为 1.16」。关键的一点是：这批机柜属于<strong>拟收购标的（易信科技）自建的智算中心</strong>，表头写的是「标的司发自建智算中心的基本情况」，<strong>不是上市公司自有的在营项目</strong>。同一张表里深圳百旺信是 <strong>3,780 台、72.04%</strong>（注写明合并了 1 号楼和 4 号楼）。</p>
+<p><strong>首都在线问询函回复（2026-10-21）</strong>，机柜表的表头是「机柜使用率」「机柜数量（个*月）」，表下注写明「机柜使用率=（自用数量+出租数量）/建设数量」。海南国际数据和算力服务中心 2025 年 <strong>4.39%</strong>，2026 年 1-6 月 <strong>1.28%</strong>；同一张表里达拉斯 DAL00 机房 2025 年 <strong>95.65%</strong>，公司另处写「2026 年 1-6 月，美国自建机房产能利用率达 100%」。</p>
+<blockquote>
+<p><strong>这两家不构成互相复测。</strong> 单位不同（一家是台数与上架率，一家是「个*月」口径的使用率）、时间范围不同、项目性质不同。它们各自是一个法定披露个案，叠在一起只能说明「低值不止一例」，不能拼成同口径的排名。</p>
+<p>这也是我第六次踩到同一个坑：我上一版写的升级条件是「再找到第二家上市公司在法定文件里披露单体项目上架率且同样很低」——<strong>按 scout 的规矩，这种条件要先当成已经发生搜一遍</strong>，一搜就在 10-21 找到了，比我写这条条件还早。</p>
+</blockquote></li>
+<li class="fix"><p><span class="mv">核对</span><span class="st">低值是分化，不是全局状态。</span>同一张表里 3.33% 和 72.04% 并列，达拉斯 95.65% 和海南 4.39% 并列。华升股份 12-18 的后续答复里，公司自己的解释是：「机房上架率属于数据中心项目运营过程中的阶段性指标，会受到项目建设及投产周期、客户交付、验收和上架节奏等多重因素影响」。所以这些数字说明的是<strong>项目之间按投产阶段分化</strong>，不是「全国在空转」。</p>
+<p class="src">来源：<a href="https://static.cninfo.com.cn/finalpage/2026-12-18/1225732477.PDF" target="_blank" rel="noopener">12-18 的后续答复</a></p></li>
+<li class=""><p><span class="mv">撤回</span><span class="st">「签约量和在运量很少放在一起看」不成立。</span>我上一版写了「招商签约的数字由地方发布，和在运统计由另一个口径发布，两边很少放在一起看」。<strong>11-26 的一篇转载已经把三个口径写在同一段里</strong>：「目前，乌兰察布已签约算力中心项目109个，总投资超7000亿元，累计完成投资550亿元；签约机架规模超700万架，已建成机架80万架、投运50万架；签约IT负荷超25GW，已投运IT负荷1.3GW。」签约 700 万架、建成 80 万架、投运 50 万架，三道关自己就写在一起了。这条起点因此前移到 11-26，那句断言撤回。</p>
+<p class="src">来源：<a href="https://www.cet.com.cn/cms/show-10678032.html" target="_blank" rel="noopener">11-26 转载，来源证券日报</a></p></li>
+<li class=""><p><span class="mv">撤回</span><span class="st">对那篇行业长文的整体背书。</span>我上一版写它「数据口径单列一节……这种写法值得照抄」。这个整体背书要撤：它在「上架率不是利用率」一节里，先写「这批已上架的设备，GPU平均利用率约30%」，再写「两个数相乘，有效机架当量约310万架」——<strong>自己点破了两个指标不同，又把它们乘在了一起</strong>；文末参考资料列的是具体标题，但链接全部只指向机构首页（www.miit.gov.cn、www.ercot.com、www.cls.cn），逐条回溯不了。可取的只有「把口径单列一节」这个做法本身。</p></li>
+<li class=""><p><span class="st">分开层级。</span></p><ul>
+<li><strong>全国整体上架率</strong>：主管部门发布页有这句话——<strong>确认</strong>；但原文没有分子分母，也不能和 3 月底的机架存量配对。</li>
+<li><strong>单体项目的极低上架率</strong>：两家公司的问询函回复原件——<strong>确认</strong>。但两家不构成互相复测。</li>
+<li><strong>「GPU 利用率不足 30%」</strong>：会上引用的未具名研究——<strong>线索</strong>。</li>
+<li><strong>三个指标能否换算</strong>：<strong>待检验</strong>。现有材料给不出可比总体和换算链；要判定需要同一批卡、同一窗口的分子分母。</li>
+<li><strong>共识差距</strong>：<strong>不成立</strong>。能指认的只有一篇文章的论证跳步，没有样本范围。</li>
+<li><strong>投资层</strong>：<strong>不定级</strong>。</li>
+</ul></li>
+</ol></div><div><h2 id="principle">原理</h2><h3>三个指标各自在量什么</h3>
+<div class="fig"><div class="lane"><span class="tag">同一个「空置」，三个分母</span><span class="box ">机柜维度</span><span class="linkstep"><span class="arr">→</span><span class="box t">在用机架里装了设备的比例</span></span><span class="linkstep"><span class="arr">→</span><span class="box ">整体上架率 71.4%（未给分子分母）</span></span></div><div class="lane"><span class="tag">项目维度 &gt; [t]（自用+出租）/建设，个*月 &gt; 单体 1.28% 到 100%</span><span class="box ">芯片维度</span><span class="linkstep"><span class="arr">→</span><span class="box t">卡在不在算</span></span><span class="linkstep"><span class="arr">→</span><span class="box ">GPU 利用率 不足 30%（未具名研究）</span></span></div><div class="lane"><span class="tag">时间维度 &gt; [loop]共算量卡时里实际用掉多少 &gt; 用算占比 36.8%（原件未取到）</span><span class="box "></span></div><p class="cap">四条线分母不同。同一批卡、同一窗口时卡时比可以等于时间维度的利用率，但本轮没有任何材料同时给出这两侧的分子分母。</p></div>
+<h3>六道关，签约和在运差着五道</h3>
+<div class="fig"><div class="gate"><div class=""><b>乌兰察布一地的三个口径</b></div><div class=""><b>签约机架 &gt; 超 700 万架</b></div><div class=""><b>已建成机架 &gt; 80 万架</b></div><div class=""><b>已投运机架 &gt; 50 万架</b></div></div><p class="cap">同一段里的三个数，来自 11-26 的转载（来源证券日报）。签约到投运之间掉了一个数量级以上。</p></div></div></div></section><section class="band sec" id="check"><div class="wrap"><h2>数字核对表</h2><p class="twhint">左右滑动看完整表格</p><div class="tw" tabindex="0" role="region" aria-label="表格 1，可横向滚动"><table>
+<thead>
+<tr>
+<th>数字</th>
+<th>数值类型</th>
+<th>谁说的</th>
+<th>原文怎么写</th>
+<th>条件</th>
+<th>我们怎么用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>71.4%</td>
+<td>比例（上架率）</td>
+<td>主管部门发布页第三节</td>
+<td>「全国算力设施整体上架率达71.4%」</td>
+<td><strong>页面未给分子分母</strong>；同段的「截至6月底」不能确定系在这一句上</td>
+<td>采用，但不配任何分母</td>
+</tr>
+<tr>
+<td>1,445 万架</td>
+<td>存量</td>
+<td>行业长文引的口径</td>
+<td>全国在用标准机架，截至 2026 年 3 月底</td>
+<td>与 71.4% <strong>不同时点</strong></td>
+<td><strong>不采用为 71.4% 的分母</strong></td>
+</tr>
+<tr>
+<td>不足 30%</td>
+<td>比例（GPU 利用率）</td>
+<td>张晋演讲引的未具名研究</td>
+<td>「相关研究数据表明，国内智算中心GPU平均利用率不足30%」</td>
+<td>会上引用，未注明研究方</td>
+<td>采用，标明统计方不详</td>
+</tr>
+<tr>
+<td>0.6 × 0.5</td>
+<td>系数</td>
+<td>腾讯云提出的公式</td>
+<td>效能系数「目前平均只有0.6」、满载系数「平均数据为0.5」</td>
+<td>公式由腾讯云提出</td>
+<td>采用，用来说明 30% 的来路</td>
+</tr>
+<tr>
+<td>38 亿 / 14 亿卡时（36.8%）</td>
+<td>流量（卡时）</td>
+<td>转述自研究机构</td>
+<td>共算量与实际用算量</td>
+<td><strong>原件与方法本轮仍未取到</strong></td>
+<td>只作转述记录，不参与换算</td>
+</tr>
+<tr>
+<td>63.2%</td>
+<td>我的计算</td>
+<td>由 1−14/38 推得</td>
+<td>—</td>
+<td>条件算式</td>
+<td>采用为算式，<strong>不用来证明原文自相矛盾</strong></td>
+</tr>
+<tr>
+<td>480 台、3.33%、PUE 1.16</td>
+<td>计数与比例</td>
+<td>华升股份问询函回复第三次修订稿，物理第 90 页</td>
+<td>「海口智算中心 已建成 1.16 主要部署 4-24kW 480 3.33%」</td>
+<td>主体是<strong>拟收购标的易信科技</strong>自建；原件写「截至报告期末」，具体日期本轮未确认（同文另见同行对比表「截至 2025 年 12 月 31 日」、12-18 答复里的估值基准日 2025 年 6 月 30 日）</td>
+<td>采用，写明主体与时点未定</td>
+</tr>
+<tr>
+<td>3,780 台、72.04%</td>
+<td>计数与比例</td>
+<td>同一张表</td>
+<td>深圳百旺信，注写明合并 1 号楼与 4 号楼</td>
+<td>同上</td>
+<td>采用，作为同表对照</td>
+</tr>
+<tr>
+<td>4.39% / 1.28%</td>
+<td>比例（机柜使用率）</td>
+<td>首都在线问询函回复，物理第 68 页</td>
+<td>海南国际数据和算力服务中心</td>
+<td>单位「个*月」；注写明「机柜使用率=（自用数量+出租数量）/建设数量」</td>
+<td>采用，<strong>不与 3.33% 并排排名</strong></td>
+</tr>
+<tr>
+<td>95.65% / 100%</td>
+<td>比例</td>
+<td>同上</td>
+<td>达拉斯 DAL00 机房；另处「美国自建机房产能利用率达 100%」</td>
+<td>同上</td>
+<td>采用，作为同表对照</td>
+</tr>
+<tr>
+<td>签约 700 万架 / 建成 80 万架 / 投运 50 万架</td>
+<td>意向 / 存量 / 存量</td>
+<td>11-26 转载，来源证券日报</td>
+<td>同一段里三个口径并列</td>
+<td>地方招商口径</td>
+<td>采用，作为漏斗例子</td>
+</tr>
+<tr>
+<td>310 万架有效机架当量</td>
+<td>他人的计算</td>
+<td>行业长文</td>
+<td>「两个数相乘，有效机架当量约310万架」</td>
+<td>把上架率与利用率相乘</td>
+<td><strong>不采用</strong>，并写明这是它自己点破后又做的换算</td>
+</tr>
+</tbody>
+</table></div><h2>独立来源</h2><p class="twhint">左右滑动看完整表格</p><div class="tw" tabindex="0" role="region" aria-label="表格 1，可横向滚动"><table>
+<thead>
+<tr>
+<th>来源</th>
+<th>方法</th>
+<th>利益关系</th>
+<th>日期</th>
+<th>证明了什么</th>
+<th>分量</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>主管部门发布页</td>
+<td>官方统计</td>
+<td>口径定义方</td>
+<td>6 月底口径</td>
+<td>有「整体上架率」这个官方数</td>
+<td>中高（但不给分子分母）</td>
+</tr>
+<tr>
+<td>华升股份问询函回复</td>
+<td>法定披露，<strong>原件已开</strong></td>
+<td>对拟收购标的不利</td>
+<td>12-01（12-18 有后续答复）</td>
+<td>一个已建成项目 480 台、3.33%</td>
+<td>高</td>
+</tr>
+<tr>
+<td>首都在线问询函回复</td>
+<td>法定披露，<strong>原件已开</strong></td>
+<td>对自己不利</td>
+<td>10-21</td>
+<td>海南中心 4.39% / 1.28%</td>
+<td>高</td>
+</tr>
+<tr>
+<td>张晋演讲（C114 报道）</td>
+<td>会上引用的未具名研究</td>
+<td>云厂商</td>
+<td>MWC26 上海</td>
+<td>「不足 30%」这个数在业内流传</td>
+<td>低</td>
+</tr>
+<tr>
+<td>行业长文</td>
+<td>综述 + 自建算式</td>
+<td>自媒体</td>
+<td>12 月</td>
+<td>口径单列一节这个做法</td>
+<td>低（自己把两个指标相乘，参考资料只给首页）</td>
+</tr>
+<tr>
+<td>7-12 综述</td>
+<td>综述</td>
+<td>自媒体</td>
+<td>7-12</td>
+<td>一处论证跳步</td>
+<td>低</td>
+</tr>
+</tbody>
+</table></div>
+<p>缺口：38/14 亿卡时的原件与方法；「在用机架」「上架率」的定义文本（Codex 提到 T/TAF 291—2025 区分交付算量与使用算量，<strong>本轮未核</strong>）；海口项目的后续运营数据；分地区的上架率。</p></div></section><section class="band sec" id="read"><div class="wrap cols2"><div><h2>为什么大家可能没注意到</h2><ul>
+<li>三个指标的名字都像「用了多少」，不逐个查分母就会当成一件事。</li>
+<li>最硬的数字藏在问询函回复的附表里，物理页码和印刷页码还不一样（90 对 6-1-89；68 对 1-67）。</li>
+<li>同一张表里的高值和低值一起看才看得出分化，只摘低值就会读成全局。</li>
+</ul><h2>可学的规律</h2><ul>
+<li><strong>名字相近的指标，先把分母各写一遍；但「不可换算」要写成「现有材料不足以换算」。</strong> 前者是结论，后者才是本轮能支持的话。</li>
+<li><strong>一个比率没有分子分母，就不能配一个别处来的分母。</strong> 跨统计时点的配对比数值错更难发现。</li>
+<li><strong>同一张表里的高值和低值要一起摘。</strong> 只摘低值会把分化读成全局。</li>
+<li><strong>自己写下的升级条件，先当成已经发生搜一遍。</strong> 第六次了，这次那个「第二家」比我写条件还早两个月。</li>
+</ul><h2>对 Skills 的启示</h2><ul>
+<li>write-report：一个没有分子分母的官方比率，数字核对表里要专门留一列写「原文有没有给分子分母」，并且禁止给它配别处的分母。</li>
+<li>independent-count：两家公司各自披露低值，单位和时间范围不同就不是互相复测——这是「同方向的两个个案」，不是「两次测量」。</li>
+<li>trace-back：法定披露要同时记物理页码和印刷页码；主体是上市公司自有还是拟收购标的，必须从表头原文确认。</li>
+<li>scout：<strong>第六次</strong>——升级条件先当已发生搜一遍。</li>
+</ul></div><div><h2>影响</h2><p><strong>事实层。</strong> 全国口径上，公开材料里只有「整体上架率」一个官方数，而且原文不给分子分母；芯片维度的数字都是转述或测算。项目口径上，已经有两家公司在法定文件里写了极低值，同时也写了同项目组合里的高值。</p>
+<p><strong>往前推（我的判断）。</strong> 先出现的证据是更多上市公司在定期报告和问询函回复里披露单体项目的上架率或使用率。但要注意这类披露<strong>集中在有收购、重组、问询的公司</strong>，不是随机样本。</p>
+<p><strong>投资层：不定级。</strong></p><h2>可能看错的地方</h2><ul>
+<li>海口项目的数据截止时点我没有从原件确认，只能并列三个候选日期。</li>
+<li>「不足 30%」的研究方不详，无法判断它的样本。</li>
+<li>71.4% 没有分子分母，我也没有找到定义文本。</li>
+<li>两家公司的披露都来自交易所问询，这是一个有选择性的样本。</li>
+</ul><h2>接下来看什么</h2><ul>
+<li><strong>海口后续</strong>：华升股份这笔收购的后续答复或定期报告里，海口项目的上架率有没有变。<strong>复查日 2027-03-31。</strong> 到期没有新数：维持确认，但写明只有一个时点。</li>
+<li><strong>可比数据</strong>：找到两家以上公司用<strong>同一口径</strong>（同一单位、同一时间范围）披露的单体上架率，才能谈排名。<strong>复查日 2027-06-30。</strong> 没有：在报告里写明「单体数据无法横比」。</li>
+<li><strong>外部验收</strong>：出现第三方（审计、检测机构、地方主管部门）对单体上架率的核验记录，而不是公司自报。<strong>复查日 2027-06-30。</strong> 没有：维持「全部低值均为公司自报」，并在独立来源表里保持这两行不合并。</li>
+<li><strong>全国统计方法</strong>：主管部门或行业协会公布上架率的分子分母定义，或开始公布带定义的算力利用率。<strong>复查日 2027-06-30。</strong> 没有：写明「芯片维度仍无统一口径」。</li>
+<li><strong>证伪条件</strong>：后续披露显示海口项目上架率快速回升，或主管部门公布的分子分母显示 71.4% 与单体低值并不冲突（例如低值项目不计入在用机架）。</li>
+</ul></div></div></section><section class="band sec" id="ledger"><div class="wrap"><h2>来源台账</h2><p class="small">正文里每个原文链接后面的「台账」二字，跳到下表对应那一行，那里有逐字引句、打开日期和这条来源用来证明什么。</p><h3>用到的链接（china-compute-occupancy）</h3>
+<p>本轮（终审轮）没有重开这些页面，所以这里只列<strong>写这份报告那一轮确实打开过</strong>的链接，以及它在报告里被用来证明什么。每个数字的原文关键一句在报告的「数字核对表」里逐条写着，这里不重复抄。</p>
+<h3>写报告那一轮打开过</h3>
+<ul>
+<li id="s-dabaaf82">2026-07-12 · <a href="https://aiinking.com/article/60281" target="_blank" rel="noopener">https://aiinking.com/article/60281</a> · 一篇综述把 GPU 利用率不足 30% 与上架率不足 50% 并列，但两个指标是分开写的</li>
+<li id="s-ab279011">2026-12-13 · <a href="https://www.huxiu.com/article/4913138.html" target="_blank" rel="noopener">https://www.huxiu.com/article/4913138.html</a> · 一篇行业长文把招商签约量与在运量并排：某地 109 个签约项目、超 700 万架、IT 负荷超 25GW，而全国在运 IT 负载 2025 年为 20.6GW</li>
+</ul>
+<h3>未重开</h3>
+<ul>
+<li>上面全部链接：终审轮未逐条重开；报告里标为「不采用」「未核到一手」的条目，原件至今未开。</li>
+</ul>
+<h3>打不开</h3>
+<ul>
+<li>见报告「没用到的」一节（付费墙、登录墙或容器网络策略拒绝的条目写在那里）。</li>
+</ul></div></section><footer class="band foot" id="notes"><div class="wrap cols2"><div><h3>用到的信息源</h3><ul>
+<li>主管部门发布页（原件）。</li>
+<li>两份交易所问询函回复原件（华升股份 12-01 与 12-18、首都在线 10-21）。</li>
+<li>C114 对张晋演讲的报道。</li>
+<li>两篇中文行业材料（7-12 综述、12 月长文）、一篇 11-26 转载。</li>
+</ul><h3>没用到的</h3><ul>
+<li>38 亿 / 14 亿卡时的原始报告与方法。</li>
+<li>「在用机架」「上架率」的定义文本与 T/TAF 291—2025。</li>
+</ul></div><div><h3>看过但没采用</h3><ul>
+<li>行业长文把上架率与 GPU 利用率相乘得出的 310 万架有效机架当量。</li>
+<li>任何「全国七成算力空转」式的整体断言。</li>
+</ul><h3>修订记录</h3><ul>
+<li>12-19 · Claude · 第 20 题，首版。三个指标按分母拆开；最硬的那个法定披露因为只读到转述，降为线索。</li>
+<li>12-19 · Codex 复核 12 条，Claude 终审。采纳：原件已开，单体层升为确认，主体改为拟收购标的易信科技；撤回 71.4% 与 1,445 万架的配对（跨时点）；「不可换算」改为「现有材料不足以换算」；补入首都在线 10-21 的 4.39%/1.28% 并写明两家不构成复测；撤回「签约量与在运量很少放在一起看」（11-26 转载已并列）；撤回对行业长文的整体背书（它自己把两个指标相乘，参考资料只给首页）；共识腿收窄到一篇文章的论证跳步。</li>
+<li>12-19 · 未照搬的两条：Codex 说 12-18 答复第 3 页「也解释了海口 2025 年才建成」——打开后该页没有「海口」也没有建成年份，只取了「阶段性指标」那一句；Codex 说海口数据「截至 6 月末」——原件写的是「截至报告期末」，本轮只确认到同行对比表的 2025-12-31 与估值基准日 2025-06-30，故并列三个候选。另：T/TAF 291—2025 本轮未核，只记在缺口里。</li>
+</ul></div></div></footer>
+</main>
+</body></html>

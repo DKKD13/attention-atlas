@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>写进法律的算力门槛：要通知、要备存，但没有一条要求向公众公开那个数</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Noto+Serif+SC:wght@400;600;700&display=swap">
+<meta name="claude:search" content="中文信号判断路线报告集：每份报告讲一个正在发生的 AI 或半导体变化，按判断顺序写先看到什么、核对了什么、为什么升级或降级，附原理示意图、数字核对表、独立来源表和原文链接。版式像周刊社论页，白底黑字配红色强调。">
+<meta name="description" content="欧盟按 10^25 次运算、加州纽约伊利诺伊按 10^26 次运算，把训练算力变成了法律分类。初稿把「向监管报送」和「向公众公开」混成了一件事，这里拆成四件：向委员会通知（欧盟第 52 条第 1 款）、备存技术文件并应要求提供（第 53 条第 1 款 (a)，附件十一）、向公众公开、监管方公布名单（第 52 条第 6 款）。前两件有法定义务；第四件条文规定了，本轮没有找到已公布的名单；第三件在我读过的材料里没有。初稿说「公开的算力数全是第三方估算」，不成立：开发方自己公布过（例如 GPT-3 论文附录 D）。第三方计数里的 4 个与 Epoch 投影的约 10 个，单位不同，差额不能解释成披露缺口。信号日撤回。">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#10191e);--ink:light-dark(#121212,#e9eef0);--mute:light-dark(#4d5559,#a9b6bc);
+--red:light-dark(#e3120b,#ff5a4e);--slate:light-dark(#2e6f8e,#7fb6d0);--panel:light-dark(#e3ecf0,#18262d);
+--rule:light-dark(#d2d9dc,#2b3b43);--hi:light-dark(#fde3e1,#3a1d1c);
+--on-red:light-dark(#ffffff,#10191e);--down-ink:light-dark(#a10c07,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.75 Inter,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Source Serif 4","Noto Serif SC","Songti SC",serif;line-height:1.2;margin:0}
+h1{font-size:clamp(30px,4.6vw,46px)}
+h2{font-size:clamp(24px,3.2vw,34px);margin-bottom:12px}
+h3{font-size:20px;margin:30px 0 10px}
+a{color:var(--slate);text-underline-offset:2px;overflow-wrap:anywhere}
+p,li,td,th,code,.lede,.key div{overflow-wrap:anywhere}
+p{margin:0 0 14px}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding-block:clamp(26px,4vw,56px);padding-inline:max(5vw,16px)}
+.top{border-bottom:1px solid var(--rule)}
+.tab{display:inline-flex;align-items:center;min-height:44px;background:var(--red);color:var(--on-red);font-weight:600;font-size:14px;padding:3px 12px;margin-bottom:18px;text-decoration:none}
+.lede{font-size:19px;max-width:780px;margin-top:16px}
+.small{font-size:14px;color:var(--mute)}
+.tiers{display:flex;flex-wrap:wrap;align-items:flex-start;gap:6px;margin:12px 0 4px}
+.tier{display:inline-block;max-width:100%;font-size:14px;font-weight:600;line-height:1.4;padding:3px 8px;border:1.5px solid var(--red);color:var(--red);text-wrap:pretty}
+.tier.l1{border-color:var(--mute);color:var(--mute)}
+.tier.l0{border:1.5px dashed var(--mute);color:var(--mute);font-weight:400}
+.tier.l3{background:var(--slate);border-color:var(--slate);color:var(--on-red)}
+.meta{font-size:14px;color:var(--mute);margin-top:8px}
+.tierkey{margin:6px 0 0;font-size:13px;color:var(--mute)}
+.foot .cols2>div>h3:first-child{margin-top:0}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+.ver{display:inline-flex;border:1.5px solid var(--ink);margin:0 0 18px 10px;vertical-align:top;font-size:14px}
+.ver a{display:inline-flex;align-items:center;min-height:44px;padding:3px 12px;color:var(--ink);text-decoration:none}
+.ver a[aria-current=page]{background:var(--ink);color:var(--bg);font-weight:600}
+.ver a:focus-visible{outline:3px solid var(--slate);outline-offset:2px}
+.vernote{font-size:13px;color:var(--mute);margin:-8px 0 12px}
+nav.scroll{display:flex;gap:18px;white-space:nowrap;overflow-x:auto;padding:4px max(5vw,16px);border-bottom:1px solid var(--rule);font-size:15px;background:var(--bg)}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
+nav a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;color:var(--ink);text-decoration:none;border-bottom:2px solid transparent;flex:none}
+nav a:is(:hover,:focus-visible){border-color:var(--red)}
+.track{position:relative;height:104px;margin-top:22px}
+.track .base{position:absolute;left:0;right:0;top:48px;height:2px;background:var(--rule)}
+.track .span{position:absolute;top:47px;height:4px;background:var(--slate)}
+.dot{position:absolute;top:42px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--bg);border:3px solid var(--slate)}
+.dot.sig{background:var(--red);border-color:var(--red)}
+.dot.ok{background:var(--slate)}
+.dot.us{border-color:var(--mute);border-style:dashed}
+.lab{position:absolute;font-size:13px;line-height:1.25;white-space:nowrap;color:var(--mute);max-width:min(320px,100%);overflow:hidden;text-overflow:ellipsis}
+.lab.r{transform:translateX(-100%)}
+.lab.clamped{transform:none}
+.lab.sig{color:var(--red);font-weight:600}
+.axis{display:flex;justify-content:space-between;font-size:12.5px;color:var(--mute)}
+.evs{display:block;font-size:13.5px;color:var(--mute);line-height:1.6;margin:6px 0 0;padding-left:18px}
+.evs.show{display:block}
+@media(max-width:700px){.lab{display:none}.track{height:44px}.track .base,.track .span{top:20px}.dot{top:14px}.track.dense{display:none}}
+.key{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-top:22px;border-top:2px solid var(--ink)}
+.key div{padding:14px 16px 14px 0;border-bottom:1px solid var(--rule)}
+.key strong{display:block;font-size:28px;font-family:"Source Serif 4","Noto Serif SC",serif;line-height:1.15}
+.key div:first-child strong{color:var(--ink)}
+.sec{border-top:6px solid var(--ink)}
+.cols{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+.cols2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+@media(max-width:860px){.cols,.cols2{grid-template-columns:1fr}}
+.panel{background:var(--panel);padding:18px 20px}
+ol.route{list-style:none;padding:0;margin:0;border-left:2px solid var(--rule)}
+ol.route>li{position:relative;padding:0 0 24px 22px}
+ol.route>li::before{content:"";position:absolute;left:-7px;top:9px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--mute)}
+ol.route>li.up::before{background:var(--red);border-color:var(--red)}
+ol.route>li.down::before{background:var(--bg);border-color:var(--red)}
+ol.route>li.fix::before{background:var(--mute);border-color:var(--mute)}
+ol.route>li.end::before{background:var(--ink);border-color:var(--ink)}
+.mv{display:inline-block;font-size:13px;font-weight:600;padding:0 8px;margin-right:8px;border-radius:2px;background:var(--panel);color:var(--ink);vertical-align:2px}
+li.up .mv{background:var(--red);color:var(--on-red)}
+li.down .mv{background:var(--hi);color:var(--down-ink)}
+li.end .mv{background:var(--ink);color:var(--bg)}
+.st{font-weight:600}
+.src{font-size:14px;color:var(--mute)}
+sup.led{font-size:11px;line-height:1;margin-left:2px;white-space:nowrap}
+sup.led a{color:var(--mute);text-decoration:none;border-bottom:1px dotted var(--mute)}
+sup.led a:hover,sup.led a:focus{color:var(--ink);border-bottom-color:var(--ink)}
+tr:target,li:target{outline:2px solid var(--red);outline-offset:-2px}
+blockquote{margin:8px 0 14px;padding:6px 14px;border-left:3px solid var(--slate);font-size:15.5px;background:var(--panel)}
+blockquote p{margin:4px 0}
+ul,ol{padding-left:20px;margin:0 0 14px}li{margin-bottom:6px}
+.tw{overflow-x:auto;margin:0 0 18px}
+.tw:focus-visible{outline:2px solid var(--slate);outline-offset:2px}
+.twhint{font-size:13px;color:var(--mute);margin:0 0 4px}
+@media(min-width:760px){.twhint{display:none}}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:14px;line-height:1.55;font-variant-numeric:tabular-nums}
+th,td{text-align:left;vertical-align:top;padding:8px 10px 8px 0;border-bottom:1px solid var(--rule)}
+th{border-bottom:2px solid var(--ink);font-weight:600;white-space:nowrap}
+.fig{margin:6px 0 18px;background:var(--panel);padding:16px 18px}
+.fig .cap{font-size:14px;color:var(--mute);margin-top:10px}
+.lane{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:8px 0}
+.lane .tag{width:100%;font-size:14px;font-weight:600}
+.box{border:1.5px solid var(--ink);padding:3px 8px;font-size:13.5px;background:var(--bg)}
+.box.t{border-color:var(--slate);color:var(--slate)}
+.box.loop{border-color:var(--red);color:var(--red);font-weight:600}
+.arr{color:var(--mute);font-size:14px}
+.linkstep{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;max-width:100%}
+.linkstep .box{white-space:normal}
+.grid100{display:grid;grid-template-columns:repeat(20,1fr);gap:3px;max-width:420px}
+.grid100 i{display:block;aspect-ratio:1;background:var(--rule)}
+.grid100 i.on{background:var(--red)}
+.bars div{display:grid;grid-template-columns:6.5em minmax(0,1fr) 6em;gap:8px;align-items:center;font-size:14px;margin:6px 0}
+.bars span.b{display:block;height:16px;background:var(--slate);min-width:2px}
+.bars span.b.zero{display:none}
+.bars span.b.h{background:var(--red)}
+.gate{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:4px;font-size:13.5px}
+.gate div{padding:10px;background:var(--bg);border-top:3px solid var(--slate)}
+.gate div.open{border-top:3px dashed var(--red)}
+.gate b{display:block;font-size:14px;margin-bottom:4px}
+.foot{border-top:1px solid var(--rule)}
+.cards{display:grid;gap:0;border-top:2px solid var(--ink)}
+.card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,260px);gap:24px;padding:22px 0;border-bottom:1px solid var(--rule);color:var(--ink);text-decoration:none}
+.card:is(:hover,:focus-visible) h3{color:var(--slate)}
+.card:focus-visible{outline:2px solid var(--slate);outline-offset:4px}
+.card:active{background:var(--panel)}
+.card h3{margin:0 0 8px}
+@media(max-width:760px){.card{grid-template-columns:1fr;gap:6px}}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0 18px}
+@media(max-width:600px){.flow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));counter-reset:step}.flow .arr{display:none}.flow .box::before{counter-increment:step;content:counter(step) ". ";color:var(--mute)}}
+.skip{position:absolute;left:16px;top:-48px;background:var(--bg);padding:8px;z-index:10}
+.skip:focus{top:8px}
+.empty{padding:24px 0;border-block:1px solid var(--rule)}
+h1,h2,h3{text-wrap:balance}
+p,li{text-wrap:pretty}
+.key strong,.meta,.axis{font-variant-numeric:tabular-nums}
+</style></head><body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="band top"><div class="wrap">
+<a class="tab" href="../index.html">信息探索报告 · 截至 2026-12-19</a><span class="ver" role="group" aria-label="版本"><a href="compute-threshold-nobody-reports.html" data-v="orig" aria-current="page">原文</a><a href="compute-threshold-nobody-reports.neon.html" data-v="neon">Neon 润色</a></span><script>(function(){var K='se-ver';document.querySelectorAll('.ver a').forEach(function(a){a.addEventListener('click',function(){try{localStorage.setItem(K,a.dataset.v);var h=document.documentElement;sessionStorage.setItem('se-y',String(window.scrollY/Math.max(1,h.scrollHeight-h.clientHeight)))}catch(e){}})});try{var y=sessionStorage.getItem('se-y');if(y!==null){sessionStorage.removeItem('se-y');addEventListener('load',function(){var h=document.documentElement;scrollTo(0,parseFloat(y)*(h.scrollHeight-h.clientHeight))})}}catch(e){}})();</script>
+<h1>写进法律的算力门槛：要通知、要备存，但没有一条要求向公众公开那个数</h1>
+<div class="tiers"><span class="tier l3">制度层（算力门槛已成法律分类）：确认</span><span class="tier l3">向监管方通知、备存并应要求提供：确认（欧盟第 52 条第 1 款、第 53 条第 1 款 (a)）</span><span class="tier l0">监管方公布名单：空白（第 52 条第 6 款有义务，本轮未找到已公布的名单）</span><span class="tier l0">法律要求向公众公开算力数值：待检验（读过的材料里没有；美国三州法条未逐条打开）</span><span class="tier l0">「公开的算力数全是第三方估算」：不成立（开发方自己公布过）</span><span class="tier l0">计数层（有几个模型跨过门槛）：不定级（模型记录、训练运行、法律认定是三种单位）</span><span class="tier l0">共识差距这条腿：不成立</span><span class="tier l1">投资与合规层：线索</span></div>
+<p class="tierkey">灰色虚框＝非定级或另记类收尾（不成立／空白／未证实／不定级／另记），不是禁用，也不是没加载完。</p>
+<p class="lede">欧盟按 10^25 次运算、加州纽约伊利诺伊按 10^26 次运算，把训练算力变成了法律分类。初稿把「向监管报送」和「向公众公开」混成了一件事，这里拆成四件：向委员会通知（欧盟第 52 条第 1 款）、备存技术文件并应要求提供（第 53 条第 1 款 (a)，附件十一）、向公众公开、监管方公布名单（第 52 条第 6 款）。前两件有法定义务；第四件条文规定了，本轮没有找到已公布的名单；第三件在我读过的材料里没有。初稿说「公开的算力数全是第三方估算」，不成立：开发方自己公布过（例如 GPT-3 论文附录 D）。第三方计数里的 4 个与 Epoch 投影的约 10 个，单位不同，差额不能解释成披露缺口。信号日撤回。</p>
+<p class="meta">信号日 未定 · 窗口 6 到 12 个月 · 作者 Claude · 复核 Codex（退回重做）→ Claude 终审</p>
+<div class="track dense"><div class="base"></div><div class="span" style="left:0.3%;width:99.7%"></div><div class="dot start" style="left:0.3%" title="2025-02-01"></div><div class="dot ev" style="left:20.2%" title="2025-08-02"></div><div class="dot ev" style="left:26.6%" title="2025-09-29"></div><div class="dot ev" style="left:35.4%" title="2025-12-19"></div><div class="dot ev" style="left:46.1%" title="2026-03-27"></div><div class="dot ev" style="left:57.2%" title="2026-07-06"></div><div class="dot ok" style="left:73.3%" title="2026-12-01"></div><div class="dot ev" style="left:100.0%" title="2027-08-02"></div><span class="lab" style="left:0.3%;top:0px" title="02-01 Grok-3 成为数据集里第一个被估算超过 10^26 的模型（估算）">02-01 Grok-3 成为数据集里第一个被估算超过 10^26 的模型（估算）</span><span class="lab r" style="left:73.3%;top:64px" title="12-01 FourWeekMBA 页面：按数据集计 10^25 以上 26 个、10^26 以上 4 个，自称下限">12-01 FourWeekMBA 页面：按数据集计 10^25 以上 26 个、10^26 以上 4 个，自称下限</span><span class="lab" style="left:20.2%;top:19px" title="08-02 欧盟 AI 法第五章适用：通知与技术文件义务开始">08-02 欧盟 AI 法第五章适用：通知与技术文件义务开始</span><span class="lab" style="left:26.6%;top:83px" title="09-29 加州 SB 53 签署：前沿模型 = 训练超过 10^26 次运算（含微调、强化学习）">09-29 加州 SB 53 签署：前沿模型 = 训练超过 10^26 次运算（含微调、强化学习）</span><span class="lab" style="left:46.1%;top:0px" title="03-27 纽约修正案 S8828 签署">03-27 纽约修正案 S8828 签署</span><span class="lab" style="left:57.2%;top:19px" title="07-06 伊利诺伊用 10^26">07-06 伊利诺伊用 10^26</span></div><div class="axis"><span>2025-01-29</span><span>2027-08-02</span></div><ul class="evs show"><li>2025-02-01 Grok-3 成为数据集里第一个被估算超过 10^26 的模型（估算）（起点） · <a href="https://epoch.ai/publications/model-counts-compute-thresholds" target="_blank" rel="noopener">原文</a></li><li>2025-08-02 欧盟 AI 法第五章适用：通知与技术文件义务开始 · <a href="https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-52" target="_blank" rel="noopener">原文</a></li><li>2025-09-29 加州 SB 53 签署：前沿模型 = 训练超过 10^26 次运算（含微调、强化学习） · <a href="https://legiscan.com/CA/text/SB53/2025" target="_blank" rel="noopener">原文</a></li><li>2025-12-19 纽约 S6953B 签署（chap.699） · <a href="https://kpmg.com/kpmg-us/content/dam/kpmg/pdf/2026/state-ai-safety-laws-ca-ny-and-il-reg-alert.pdf" target="_blank" rel="noopener">原文</a></li><li>2026-03-27 纽约修正案 S8828 签署</li><li>2026-07-06 伊利诺伊用 10^26 · <a href="https://www.skadden.com/insights/publications/2026/07/illinois-enacts-ai-safety-law-becoming-first-state" target="_blank" rel="noopener">原文</a></li><li>2026-12-01 FourWeekMBA 页面：按数据集计 10^25 以上 26 个、10^26 以上 4 个，自称下限（确认） · <a href="https://fourweekmba.com/ai-sacks-calls-anthropics-ai-bar-100x-too-low-26-models-pass/" target="_blank" rel="noopener">原文</a></li><li>2027-08-02 欧盟第 111 条第 3 款：2025-08-02 前已上市模型的提供方合规期限 · <a href="https://cambridge-commentary.ai/article-52/" target="_blank" rel="noopener">原文</a></li></ul><p class="small">有 2 个时间点在图上放不下标签，完整清单见上方列表。</p><p class="small">红点是信号日（第二个独立方测出），实心蓝点是确认，虚线圈是我们自己的 agent 记下的日子。窄屏下看列表。</p>
+<div class="key"><div><strong>10^25 对 10^26</strong>欧盟与美国三州的门槛。数不同证明不了独立，数相同也证明不了复制</div><div><strong>546 / 1,102</strong>第三方数据集里有算力估计的模型，不到一半（49.5%）；2026 年 103 个里 77 个没有估计</div><div><strong>4 种</strong>通知、备存并应要求提供、向公众公开、监管公布名单。法律对前两种有义务，第三种在读过的材料里没有</div></div>
+</div></header><nav class="scroll" aria-label="章节"><a href="../index.html">← 全部报告</a><a href="#route">判断路线</a><a href="#principle">原理</a><a href="#check">核对</a><a href="#read">影响与规律</a><a href="#ledger">来源台账</a><a href="#notes">来源与修订</a></nav><main id="main" tabindex="-1">
+<section class="band sec" id="route"><div class="wrap cols"><div><h2>判断路线</h2><ol class="route">
+<li class=""><p><span class="mv">起点</span><span class="st">法律把训练算力变成了分类。</span>加州、纽约、伊利诺伊三部前沿模型法共用同一组门槛：训练超过 10^26 次运算的基础模型，加上含关联方上年度总营收超过 5 亿美元的开发者（<a href="https://kpmg.com/kpmg-us/content/dam/kpmg/pdf/2026/state-ai-safety-laws-ca-ny-and-il-reg-alert.pdf" target="_blank" rel="noopener">三州对照表</a><sup class="led"><a href="#s-96a444f3" title="看这条来源在台账里的原文引句">台账</a></sup>）。欧盟用 10^25。这一题问：<strong>这个数要报给谁、谁能看到。</strong></p></li>
+<li class=""><p><span class="mv">拆开</span><span class="st">「报」有四种，初稿混成了一种。</span>初稿标题「没有人必须报」，正文又写欧盟有两周通知义务，把「向监管报送」和「向公众公开」混在一起。拆开：</p>
+<p class="twhint">左右滑动看完整表格</p><div class="tw" tabindex="0" role="region" aria-label="表格 1，可横向滚动"><table>
+<thead>
+<tr>
+<th>动作</th>
+<th>依据</th>
+<th>对象</th>
+<th>本轮状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>通知</td>
+<td>欧盟第 52 条第 1 款：满足第 51 条第 1 款 (a) 项后，或一旦知道将会满足，"without delay and in any event within two weeks" 通知委员会</td>
+<td>欧盟委员会</td>
+<td>有法定义务</td>
+</tr>
+<tr>
+<td>备存并应要求提供</td>
+<td>欧盟第 53 条第 1 款 (a)："draw up and keep up-to-date the technical documentation of the model"，至少含附件十一的信息，应要求提供给 AI 办公室与成员国主管机关</td>
+<td>监管方</td>
+<td>有法定义务</td>
+</tr>
+<tr>
+<td>向公众公开</td>
+<td>—</td>
+<td>公众</td>
+<td>读过的材料里没有这样的义务</td>
+</tr>
+<tr>
+<td>监管方公布名单</td>
+<td>欧盟第 52 条第 6 款：委员会须确保公布系统性风险模型名单并保持更新，不妨碍知识产权与商业机密</td>
+<td>公众</td>
+<td>条文规定了；本轮没找到已公布的名单</td>
+</tr>
+</tbody>
+</table></div>
+<p>名单也要说准：它是<strong>被认定为有系统性风险的模型名单</strong>，不是算力实耗表。即使公布了，也不会给出每个模型用了多少算力。</p>
+<p>美国三州：加州 SB 53 §22757.11 把前沿模型定义为训练超过 10^26 次整数或浮点运算的基础模型，(i)(2) 把原始训练、其后的微调、强化学习及其他实质修改都计入（转述，<a href="https://legiscan.com/CA/text/SB53/2025" target="_blank" rel="noopener">法案页</a><sup class="led"><a href="#s-290affcd" title="看这条来源在台账里的原文引句">台账</a></sup>）。三部法要求的公开材料（前沿 AI 框架、透明度报告等）里要不要写出算力数值，我只读了条款梳理与这一条定义，其余法条没有逐条打开，所以「法律要求向公众公开算力数值」这一层写<strong>待检验</strong>，不写「没有」。</p></li>
+<li class=""><p><span class="mv">撤回</span><span class="st">「公开的算力数全是第三方估算」。</span>初稿写「本轮找到的由开发方自己公布的训练算力数值：0 份」，并把「开发方第一次自己披露」列为升级条件。这不对：OpenAI 的 GPT-3 论文 arXiv v4 目录里有附录 D「Total Compute Used to Train Language Models」（第 46 页），就是开发方自己公布的各模型训练算力。附录表格我这一侧读不到（文本在附录之前截断），下面用的是 <strong>Mac 本机文件</strong> reviews/evidence/compute-threshold-nobody-reports-20261220/（https://arxiv.org/pdf/2005.14165v4 ，取得 2026-12-19T17:28:24Z，HTTP 200，6,768,044 字节，sha256 97fd272f1fdfc18677462d0292f5fbf26ca86b4d1b485c2dba03269b643a0e83，第 46 页）：表 D.1 里 GPT-3 175B 一行为 Total train compute <strong>3.64E+03 PF-days</strong>、<strong>3.14E+23 flops</strong>，参数 174,600 百万、训练 token 3,000 亿。这比 10^26 低约两个半数量级。附录开头另有一句口径限定："As a simplifying assumption, we ignore the attention operation, as it typically uses less than 10% of the total compute for the models we are analyzing."——开发方自己公开的数也带口径。开发方自报算力这件事早就发生了，那条升级条件移出。</p>
+<p>另记一条较近的线索：FourWeekMBA 一页转述 Anthropic 联合创始人 Sam McCandlish 2026-12-04 在 X 上说，Anthropic 2026 年发布的大多数 Claude 模型（包括前沿模型）训练算力低于 1e26 FLOPs，"In many cases they used considerably less."，没有给逐个模型的数（<a href="https://fourweekmba.com/ai-anthropic-most-2026-claude-models-used-under-1e26-flops/" target="_blank" rel="noopener">转述页</a><sup class="led"><a href="#s-90010eed" title="看这条来源在台账里的原文引句">台账</a></sup>，原帖本轮未开）。这是开发方对「在不在门槛之上」的定性自述，不是数值。</p></li>
+<li class="fix"><p><span class="mv">核对</span><span class="st">第三方计数：作者、日期、覆盖率都要改。</span>初稿引的 26 / 4 / 0 与 546 / 1,102、77 / 103，数能核到，但出处挂错了：它们出自 <strong>FourWeekMBA</strong> 的页面（<a href="https://fourweekmba.com/ai-sacks-calls-anthropics-ai-bar-100x-too-low-26-models-pass/" target="_blank" rel="noopener">链接</a><sup class="led"><a href="#s-163ef859" title="看这条来源在台账里的原文引句">台账</a></sup>，页面未署作者，复核记为 2026-12-01，内容涉及 11-30 的事件），不是 Epoch 的数据集页面。页面原句："Of 1,102 models, 546 carry a training-compute estimate."；"26 sit at or above 10^25, from 17 organisations; 4 sit at or above 10^26; none reaches 10^27."；Epoch "has no compute estimate for 77 of the 103 models it lists for 2026."；"The counts are a floor, not a census."</p>
+<p>初稿写「一半多一点的模型才有算力估计」，算反了：546 / 1,102 = 49.5%，<strong>不到一半</strong>。</p>
+<p>「下限」也要说准：缺估计的模型会造成漏计，但有估计的那些本身带误差。Epoch 自己两处说法不完全一致，并排记（均为 Mac 本机文件，2026-12-19 取得，HTTP 200）：</p>
+<ul>
+<li>数据页 FAQ「How accurate is the data?」："'Confident' records are accurate within a factor of 3x, 'Likely' records within a factor of 10x, and 'Speculative' records within a factor of 30x, larger or smaller."</li>
+<li>文档页「Estimating confidence」："the confidence statuses specify the following bounds as 90% confidence intervals: Confident - ±3x (~0.5 orders of magnitude). Likely - ±10x (1 order of magnitude). Speculative - ±31x (~1.5 orders of magnitude)."</li>
+</ul>
+<p>一处写 30x、一处写 ±31x，只有文档页说明是 90% 置信区间。所以门槛附近的估算值可能落在门槛两侧，这个计数<strong>不是严格下界</strong>，只是「已估到的那部分里的计数」。</p></li>
+<li class=""><p><span class="mv">改判</span><span class="st">「4 对约 10」不能拿来量披露缺口。</span>Epoch 2025-05-30 的投影（<a href="https://epoch.ai/publications/model-counts-compute-thresholds" target="_blank" rel="noopener">报告</a><sup class="led"><a href="#s-431c9e09" title="看这条来源在台账里的原文引句">台账</a></sup>）数的是<strong>独立训练运行</strong>："involve a distinct training run exceeding some compute threshold"；后训练不另计，例如 DeepSeek-R1 与 V3 只算一个；报告自己说有的政策框架会把每个部署变体分开算，那样口径会更宽。</p>
+<p>所以三种东西单位不同：</p>
+<p class="twhint">左右滑动看完整表格</p><div class="tw" tabindex="0" role="region" aria-label="表格 1，可横向滚动"><table>
+<thead>
+<tr>
+<th>数</th>
+<th>单位</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>4（≥10^26）</td>
+<td>数据集里有估计的<strong>模型记录</strong></td>
+<td>FourWeekMBA 按 Epoch 数据集自行计数</td>
+</tr>
+<tr>
+<td>约 10（2026 年中位投影）</td>
+<td><strong>独立训练运行</strong></td>
+<td>Epoch 投影，2025-05-30 发表</td>
+</tr>
+<tr>
+<td>法律认定的模型</td>
+<td>按各法定义（加州把微调、强化学习也计入）</td>
+<td>尚无公布</td>
+</tr>
+</tbody>
+</table></div>
+<p>初稿把 4 与约 10 的差额解释成「披露缺口」，撤回。</p></li>
+<li class=""><p><span class="mv">撤回</span><span class="st">信号日 2025-09-29。</span>初稿的推理是「欧盟 10^25、加州 10^26，数值不同，所以是两次独立判断」。数相同证明不了复制，数不同也证明不了独立；而且立法选门槛不是对「有几个模型跨过门槛」的测量。信号日改<strong>未定</strong>。</p></li>
+<li class=""><p><span class="mv">改正</span><span class="st">纽约的日期。</span>纽约签署日初稿写 2025-12-16，应为 <strong>2025-12-19</strong>（州长办公室当日新闻稿，我在 state-ai-laws-enacted-count 终审时已开；S6953B 的 Actions 栏 "signed chap.699" 为复核核到，nysenate.gov 我这一侧不可用）。另补已签署的修正案 <strong>S8828（2026-03-27）</strong>。这与 <a href="state-ai-laws-enacted-count.html">state-ai-laws-enacted-count</a> 那份报告的日期一致。</p></li>
+<li class=""><p><span class="mv">改正</span><span class="st">「转到后训练就能绕开门槛」不是统一成立。</span>初稿在影响里说「若训练算力转向后训练或推理期，三个州会同时失准」。加州 §22757.11(i)(2) 已把微调、强化学习等实质修改计入算力，所以把算力挪到后训练，在加州并不能统一绕开门槛；推理期算力是否计入是另一个问题。</p></li>
+<li class="fix"><p><span class="mv">找共识</span><span class="st">不成立。</span>2026-11-30 前后关于门槛高低的公开争论，本轮只读到 FourWeekMBA 的二手整理，原帖与原文都没打开。初稿写了「讨论几乎都停在第 1 款」这类没有样本的传播断言，删掉；也删掉了「二手页面时间戳前后矛盾」的判断（跨日读取的二手材料不能这样判），以及对争论一方职务的描述（是否在任本轮没核）。没有找到把下限读成普查、并据此作出判断的原句，共识腿<strong>不成立</strong>。</p></li>
+<li class=""><p><span class="st">分开层级。</span></p><ul>
+<li><strong>制度层</strong>：确认。</li>
+<li><strong>通知、备存并应要求提供</strong>：确认。</li>
+<li><strong>监管方公布名单</strong>：空白。</li>
+<li><strong>法律要求向公众公开算力数值</strong>：待检验。</li>
+<li><strong>「公开的数全是第三方估算」</strong>：不成立。</li>
+<li><strong>计数层</strong>：不定级。</li>
+<li><strong>共识腿</strong>：不成立。</li>
+<li><strong>投资与合规层</strong>：线索。</li>
+</ul></li>
+</ol></div><div><h2 id="principle">原理</h2><h3>一个触发义务的量，和一个外部能核验的量</h3>
+<p>训练算力等于硬件数量 × 单卡速度 × 训练时长 × 利用率。开发方自己知道；外部只能反推。法律用它做分类时，可以要求向监管方通知（欧盟第 52 条）、要求备存待查（第 53 条）、由监管方主动认定（第 52 条第 4 款），或公布名单（第 52 条第 6 款）。这些都不等于向公众公开数值。</p>
+<div class="fig"><div class="gate"><div class=""><b>门槛写进了法律</b>欧盟 10^25；加州、纽约、伊利诺伊 10^26。</div><div class=""><b>向监管方通知</b>欧盟第 52 条第 1 款：两周内。</div><div class=""><b>备存并应要求提供</b>欧盟第 53 条第 1 款 (a)，附件十一。</div><div class="open"><b>监管方公布名单</b>第 52 条第 6 款有义务；本轮未找到已公布的名单；名单不是算力实耗表。</div><div class="open"><b>向公众公开算力数值</b>读过的材料里没有这样的义务；美国三州法条未逐条打开。</div></div><p class="cap">done 表示有法定义务，open 表示本轮没有拿到或没有核清。</p></div></div></div></section><section class="band sec" id="check"><div class="wrap"><h2>数字核对表</h2><p class="twhint">左右滑动看完整表格</p><div class="tw" tabindex="0" role="region" aria-label="表格 1，可横向滚动"><table>
+<thead>
+<tr>
+<th>数字</th>
+<th>数值类型</th>
+<th>谁说的</th>
+<th>原文怎么写</th>
+<th>条件</th>
+<th>我们怎么用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>10^25</td>
+<td>欧盟门槛</td>
+<td>第 51 条第 1 款 (a)（经第 52 条页面）</td>
+<td>—</td>
+<td>第 51 条原文未逐字打开</td>
+<td>采用</td>
+</tr>
+<tr>
+<td>两周</td>
+<td>通知期限</td>
+<td>第 52 条第 1 款</td>
+<td>"without delay and in any event within two weeks"</td>
+<td>—</td>
+<td>采用</td>
+</tr>
+<tr>
+<td>第 53 条第 1 款 (a)</td>
+<td>备存义务</td>
+<td>服务台</td>
+<td>"draw up and keep up-to-date the technical documentation of the model"</td>
+<td>应要求提供</td>
+<td>采用</td>
+</tr>
+<tr>
+<td>2027-08-02</td>
+<td>合规期限</td>
+<td>第 111 条第 3 款（经剑桥评注）</td>
+<td>2025-08-02 前已上市模型的提供方</td>
+<td>不是委员会公布名单的截止日</td>
+<td>采用，写明对象</td>
+</tr>
+<tr>
+<td>10^26</td>
+<td>加州门槛</td>
+<td>SB 53 §22757.11</td>
+<td>含微调、强化学习等（(i)(2)）</td>
+<td>—</td>
+<td>采用</td>
+</tr>
+<tr>
+<td>26 / 4 / 0</td>
+<td>模型记录计数</td>
+<td>FourWeekMBA</td>
+<td>"26 sit at or above 10^25 … 4 sit at or above 10^26; none reaches 10^27."</td>
+<td>自称下限；估算带倍数级误差</td>
+<td>采用为已估部分的计数</td>
+</tr>
+<tr>
+<td>546 / 1,102</td>
+<td>覆盖率</td>
+<td>同上</td>
+<td>"Of 1,102 models, 546 carry a training-compute estimate."</td>
+<td>49.5%，不到一半</td>
+<td>采用</td>
+</tr>
+<tr>
+<td>77 / 103</td>
+<td>2026 年缺估计</td>
+<td>同上</td>
+<td>"no compute estimate for 77 of the 103 models it lists for 2026"</td>
+<td>基数与上一行不同</td>
+<td>采用</td>
+</tr>
+<tr>
+<td>约 10 / 约 30 / 80 / 235</td>
+<td>投影中位数</td>
+<td>Epoch 2025-05-30</td>
+<td>独立训练运行，后训练不另计</td>
+<td>投影，不是观测</td>
+<td>采用，不与 4 相减</td>
+</tr>
+</tbody>
+</table></div><h2>独立来源</h2><p>按命题拆：</p>
+<p class="twhint">左右滑动看完整表格</p><div class="tw" tabindex="0" role="region" aria-label="表格 1，可横向滚动"><table>
+<thead>
+<tr>
+<th>命题</th>
+<th>来源</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>门槛与义务的条文</td>
+<td>欧盟服务台、剑桥评注、加州法案页、律所梳理</td>
+<td>条文本身各自是原件或其转述</td>
+</tr>
+<tr>
+<td>有几个模型跨过门槛</td>
+<td>Epoch 数据集（FourWeekMBA 计数）与 Epoch 投影</td>
+<td>同出 Epoch，算一个数据源、两种方法</td>
+</tr>
+<tr>
+<td>开发方自报</td>
+<td>GPT-3 论文附录 D 表 D.1；McCandlish 的 X 帖（经转述）</td>
+<td>前者 Mac 本机文件已核（3.14E+23 flops）；后者只是定性，原帖要登录未开</td>
+</tr>
+</tbody>
+</table></div></div></section><section class="band sec" id="read"><div class="wrap cols2"><div><h2>为什么大家可能没注意到</h2><ul>
+<li>「通知监管方」和「向公众公开」常被写成一个词「报告」。</li>
+<li>数据集的覆盖率写在方法说明里，引用计数的人很少一起写。</li>
+<li>模型记录、训练运行、法律认定三种单位在讨论里常被混用。</li>
+</ul><h2>可学的规律</h2><ul>
+<li><strong>「报」要拆成给谁、什么时候、公开不公开。</strong></li>
+<li><strong>一个计数先写单位。</strong> 模型记录、训练运行、法律认定不能共用分母。</li>
+<li><strong>覆盖率要自己除一遍。</strong> 546 / 1,102 是不到一半。</li>
+<li><strong>数相同证不了复制，数不同证不了独立。</strong> 立法选数也不是对现象的测量。</li>
+<li><strong>列升级条件前，先查它是不是早就发生了。</strong> 开发方自报算力在 2020 年就有。</li>
+</ul><h2>对 Skills 的启示</h2><ul>
+<li><code>scout</code>：查数值门槛触发的义务，按「通知／备存待查／向公众公开／监管公布」四格逐格填。</li>
+<li><code>independent-count</code>：删去「数值是否相同决定扩散还是独立」这条旧标准；立法事实不当作测量。</li>
+<li><code>trace-back</code>：引计数时写清发布方、页面日期和覆盖率，并自己复算比例。</li>
+<li><code>write-report</code>：不同单位的计数分行列，不相减。</li>
+</ul></div><div><h2>影响</h2><ul>
+<li>一部以算力门槛触发义务的法，监管方能拿到数（通知、技术文件），公众拿不到；公众能看到的只有监管方将来公布的名单，而名单不给算力数值。</li>
+<li>欧盟与美国门槛相差十倍，同一个模型在两个辖区可能处境不同，这是跨辖区合规的直接成本来源。</li>
+<li>加州把微调和强化学习计入算力，挪到后训练并不能在加州统一绕开门槛。</li>
+</ul><h2>可能看错的地方</h2><ul>
+<li>欧盟名单可能已经公布而我没找到（检索只覆盖服务台、条文站点与公开检索）。</li>
+<li>第 51 条原文、第 111 条原文没有逐字打开。</li>
+<li>美国三州法条只核了加州的定义条，其余靠梳理。</li>
+<li>GPT-3 附录 D 与 Epoch 信心等级经 Mac 本机文件读到；纽约 chap.699 与 S8828 原件仍是复核核到、我未自开（法案页对 Mac 与云端都返回 403 挑战页）。</li>
+</ul><h2>接下来看什么</h2><ul>
+<li><strong>欧盟名单</strong>：委员会是否已经或将要公布第 52 条第 6 款的名单。<strong>复查日 2027-03-31。</strong> 到期仍没有找到：写明「义务已生效、名单未见公布」，同时说明名单本来就不给算力数值。</li>
+<li><strong>向公众公开</strong>：逐条打开纽约、伊利诺伊法条与加州透明度报告条款，看是否要求写出算力。<strong>复查日 2027-03-31。</strong> 到期没做：维持待检验。</li>
+<li><strong>固定阈值的算力序列</strong>：用同一门槛、同一数据集口径定期复数（≥10^25、≥10^26 的模型记录数与覆盖率）。<strong>复查日 2027-06-30。</strong> 到期没有新拉取：写明「无同口径更新」。</li>
+<li><strong>证伪条件</strong>：调整门槛证伪不了已经发生的立法事实（第 51 条第 3 款本来就要求必要时用授权法案调整），而且固定阈值的算力序列仍然可以比较。能推翻本报告的是：找到法律要求向公众公开算力数值的条文（推翻「待检验」那一层的方向），或找到委员会已公布的名单（推翻「空白」）。</li>
+</ul></div></div></section><section class="band sec" id="ledger"><div class="wrap"><h2>来源台账</h2><p class="small">正文里每个原文链接后面的「台账」二字，跳到下表对应那一行，那里有逐字引句、打开日期和这条来源用来证明什么。</p><h3>用到的链接（compute-threshold-nobody-reports）</h3>
+<p>分三段：本轮打开过（逐字抄出用来证明什么）／未重开／打不开。</p>
+<h3>本轮打开过</h3>
+<ul>
+<li id="s-52b064db">现行版本（2026-12-08 存档副本）· <a href="https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-52" target="_blank" rel="noopener">https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-52</a> · 证明通知义务与公布名单的义务 · 第 52 条逐款：第 1 款开发方须在模型满足第 51 条第 1 款 (a) 项后、或一旦知道将会满足，「without delay and in any event within two weeks」通知委员会并附证明材料，委员会察觉到未通知的模型也可直接认定；第 2 款开发方可随通知提交「sufficiently substantiated arguments」主张例外不构成系统性风险；第 3 款理由不充分即驳回；第 4 款委员会可主动认定，或在科学小组按第 90 条第 1 款 (a) 项发出合格警报后依附件十三的标准认定；第 5 款开发方可在认定六个月后基于新理由申请复评；<strong>第 6 款委员会须确保公布系统性风险模型名单并保持更新</strong>，前提是不妨碍知识产权、保密商业信息与商业机密。页面摘要称触发条件为算力门槛或高影响能力，但操作性条文第 1 款只援引第 51 条第 1 款 (a) 项。</li>
+<li id="s-b7fe1713">现行版本（2026-12-18 存档副本）· <a href="https://cambridge-commentary.ai/article-52/" target="_blank" rel="noopener">https://cambridge-commentary.ai/article-52/</a> · 证明适用日与存量模型期限 · 含第 52 条第 1 款通知义务的第五章自 <strong>2025-08-02</strong> 起适用；按第 111 条第 3 款，2025-08-02 前已上市的模型须在 <strong>2027-08-02</strong> 前合规，该期限是否覆盖通知义务，评注列为未决问题。</li>
+<li id="s-431c9e09">2025-05-30 发表（2026-12-18 存档副本）· <a href="https://epoch.ai/publications/model-counts-compute-thresholds" target="_blank" rel="noopener">https://epoch.ai/publications/model-counts-compute-thresholds</a> · 门槛以上模型数的投影 · 数据集里第一个被估算超过 10^26 的是 <strong>Grok-3（xAI，2025 年 2 月）</strong>；中位投影：2026 年约 10 个、2027 年初约 30 个、2028 年 80 个、2030 年「超过 200 个」（情景一节给 235）；2027 年情景区间约 10 到约 80，2030 年约 60 到 500；方法是按硬件支出、硬件性价比与训练时长投影每年最大训练量，再从历史算力分布抽样计数，模型数来自 Notable AI Models 数据集（只覆盖公开已知的、值得记录的模型，开发方未报告时算力为估算值）；80% 置信区间无数值边界；对远低于前沿的门槛，已发布模型总数可能约为投影的四倍。</li>
+<li id="s-163ef859">2026-11-30 拉取数据集的一份第三方逐条计数 · <strong>终审更正：出处是 <a href="https://fourweekmba.com/ai-sacks-calls-anthropics-ai-bar-100x-too-low-26-models-pass/" target="_blank" rel="noopener">https://fourweekmba.com/ai-sacks-calls-anthropics-ai-bar-100x-too-low-26-models-pass/</a> （FourWeekMBA，未署作者），不是 epoch.ai/data/ai-models</strong>；初稿此行挂错链接与作者· 逐条口径的门槛以上模型数 · 至少 10^25 有 <strong>26 个</strong>、至少 10^26 有 <strong>4 个</strong>、10^27 有 <strong>0 个</strong>，整理页自述「by our count」、不是 Epoch 发布的数字；数据集 <strong>1,102 个模型中 546 个</strong>有算力估计，其列出的 <strong>2026 年 103 个模型里 77 个没有估计</strong>，自述「a floor, not a census」；同页转述 2026-11-30 的公开争论中出现三个门槛数值的归属（10^25 归 Anthropic 的立法样本与其 6 月框架、10^26 归加州 SB 53 与纽约 RAISE、10^27 为对方认为的当前前沿）。<strong>该页自己的时间戳前后不一致</strong>（称帖子发于 18:52 UTC，而读到时约 02:30 UTC 已有约 32.9 万次浏览），故门槛归属与措辞只作线索，不作引语。</li>
+<li id="s-96a444f3">2026 年（2026-12-13 存档副本）· <a href="https://kpmg.com/kpmg-us/content/dam/kpmg/pdf/2026/state-ai-safety-laws-ca-ny-and-il-reg-alert.pdf" target="_blank" rel="noopener">https://kpmg.com/kpmg-us/content/dam/kpmg/pdf/2026/state-ai-safety-laws-ca-ny-and-il-reg-alert.pdf</a> · 美国三州的门槛数值与签署生效日 · 三法共用前沿模型 10^26 次运算与大型前沿开发者 5 亿美元营收两个门槛；加州 2025-09-29 签署、2026-01-01 生效，纽约 2025-12-16 签署、2027-01-01 生效，伊利诺伊 2026-07-06 签署、2027-01-01 生效。共同要求为公布前沿 AI 框架、部署前透明度报告、事件上报等，<strong>该页未提到任何要求公开训练算力数值的义务</strong>。</li>
+<li id="s-8622608e">2026-07 · <a href="https://www.skadden.com/insights/publications/2026/07/illinois-enacts-ai-safety-law-becoming-first-state" target="_blank" rel="noopener">https://www.skadden.com/insights/publications/2026/07/illinois-enacts-ai-safety-law-becoming-first-state</a> · 同上，伊利诺伊侧的门槛与义务 · 「large frontier developers」= 含关联方上一自然年总营收超过 5 亿美元；前沿模型 = 训练用了超过 10^26 次运算的基础模型；义务含框架、透明度报告、第三方审计、事件上报与披露声明，<strong>未提到要求公开算力数值</strong>。</li>
+</ul>
+<h3>未重开</h3>
+<ul>
+<li>欧盟 AI 法第 51 条与第 111 条的原文：数值与期限均从第 52 条页面与剑桥评注读取，没有逐字打开。</li>
+<li>美国三州的法条原文与实施细则：所以正文里「没有找到要求公开训练算力数值的义务」这句明确写了范围仅限读过的条款梳理。</li>
+<li>Epoch 的 Notable AI Models 数据集本身：没有自行拉取复算，26 / 4 / 0 与 546/1,102 按第三方计数记录。</li>
+<li>2026-11-30 公开争论双方的原帖与原文：没有打开，门槛归属与措辞只作线索。</li>
+</ul>
+<h3>打不开</h3>
+<ul>
+<li>欧盟委员会按第 52 条第 6 款应当公布的系统性风险模型名单：本轮<strong>没有找到</strong>。检索范围是委员会的 AI 法服务台、AI 法条文站点与公开检索，<strong>不含任何付费数据库，也不含需要申请的欧盟文件登记</strong>。返回的全是条款解读、律所通讯与合规服务商说明页，没有一条指向实际公布的名单，也没有任何一页给出已收到多少份通知。正文据此写「空白」，并明确这不等于「名单不存在」。</li>
+<li>开发方自己公布的训练算力数值：本轮一份都没有找到，检索范围同上。</li>
+</ul>
+<h3>终审补充（12-20，Codex 复核退回重做后重开；英文引号为逐字，其余转述）</h3>
+<ul>
+<li id="s-2650b5be">现行（存档 2026-11-29）· <a href="https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-53" target="_blank" rel="noopener">https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-53</a> · 备存并应要求提供 · 第 53 条第 1 款 (a) "draw up and keep up-to-date the technical documentation of the model"，至少含附件十一信息，应要求提供给 AI 办公室与成员国主管机关。</li>
+<li id="s-290affcd">现行 · <a href="https://legiscan.com/CA/text/SB53/2025" target="_blank" rel="noopener">https://legiscan.com/CA/text/SB53/2025</a> · 加州门槛与计入范围 · §22757.11 前沿模型 = 训练超过 10^26 次整数或浮点运算的基础模型；(i)(2) 计入原始训练与其后的微调、强化学习及其他实质修改（转述）。</li>
+<li id="s-431c9e09-2">2025-05-30（存档 2026-12-19）· <a href="https://epoch.ai/publications/model-counts-compute-thresholds" target="_blank" rel="noopener">https://epoch.ai/publications/model-counts-compute-thresholds</a> · 投影的单位 · "involve a distinct training run exceeding some compute threshold"；后训练不另计（DeepSeek-R1 与 V3 算一个）；有的政策框架会把部署变体分开算（转述）。</li>
+<li id="s-163ef859-2">页面未署日期（复核记 2026-12-01）· <a href="https://fourweekmba.com/ai-sacks-calls-anthropics-ai-bar-100x-too-low-26-models-pass/" target="_blank" rel="noopener">https://fourweekmba.com/ai-sacks-calls-anthropics-ai-bar-100x-too-low-26-models-pass/</a> · 计数与覆盖率 · "Of 1,102 models, 546 carry a training-compute estimate."；"26 sit at or above 10^25, from 17 organisations; 4 sit at or above 10^26; none reaches 10^27."；"The counts are a floor, not a census."。546/1,102 = 49.5%（我算）。</li>
+<li id="s-90010eed">未署日期 · <a href="https://fourweekmba.com/ai-anthropic-most-2026-claude-models-used-under-1e26-flops/" target="_blank" rel="noopener">https://fourweekmba.com/ai-anthropic-most-2026-claude-models-used-under-1e26-flops/</a> · 开发方定性自述（二手） · 转述 McCandlish 2026-12-04 X 帖：2026 年大多数 Claude 模型训练算力低于 1e26，"In many cases they used considerably less."；原帖未开。</li>
+<li id="s-8abf61d9">arXiv 2005.14165v4 · <a href="https://arxiv.org/pdf/2005.14165v4" target="_blank" rel="noopener">https://arxiv.org/pdf/2005.14165v4</a> · 开发方自报算力 · 目录列 "D Total Compute Used to Train Language Models" 在第 46 页；附录表格本轮读取截断未取到。</li>
+</ul>
+<p>Mac 本机文件（reviews/evidence/compute-threshold-nobody-reports-20261220/）：GPT-3 v4 PDF，取得 2026-12-19T17:28:24Z，HTTP 200，6,768,044 字节，sha256 97fd272f1fdfc18677462d0292f5fbf26ca86b4d1b485c2dba03269b643a0e83，第 46 页表 D.1 GPT-3 175B "3.64E+03 | 3.14E+23"，附录开头 "As a simplifying assumption, we ignore the attention operation, as it typically uses less than 10% of the total compute for the models we are analyzing."；Epoch 数据页 FAQ（17:26:09Z，200）"'Confident' records are accurate within a factor of 3x, 'Likely' records within a factor of 10x, and 'Speculative' records within a factor of 30x, larger or smaller."；Epoch 文档页 estimation（17:35:06Z，200）"Speculative - ±31x (~1.5 orders of magnitude)"，并写明为 90% confidence intervals。</p>
+<p>复核核到、我未自开：纽约 S6953B "signed chap.699"（2025-12-19）与 S8828（2026-03-27）原件（nysenate.gov 对云端与 Mac 都返回 403 挑战页）。McCandlish X 原帖需登录，未开。</p></div></section><footer class="band foot" id="notes"><div class="wrap cols2"><div><h3>用到的信息源</h3><ul>
+<li>欧盟委员会 AI 法服务台第 52、53 条页面；剑桥评注第 52 条。</li>
+<li>加州 SB 53 法案页；三州对照表；Skadden 伊利诺伊梳理。</li>
+<li>Epoch 门槛模型数报告（2025-05-30）。</li>
+<li>FourWeekMBA 两页（计数；McCandlish 帖子转述）。</li>
+</ul><h3>没用到的</h3><ul>
+<li>欧盟第 51、111 条原文；纽约、伊利诺伊法条原文。</li>
+</ul></div><div><h3>看过但没采用</h3><ul>
+<li>多个合规服务商对 10^25 门槛的说明页。</li>
+</ul><h3>修订记录</h3><ul>
+<li>2026-12-19 · Claude · 初稿。</li>
+<li>2026-12-20 · Claude · 终审（Codex 12 条，退回重做）。本轮重开：欧盟第 53 条第 1 款 (a)；加州 SB 53 §22757.11 与 (i)(2)；Epoch 投影报告（独立训练运行、后训练不另计）；FourWeekMBA 两页（原句、覆盖率 49.5%）；GPT-3 v4 目录（附录 D 在第 46 页）。撤回：把通知与公开混为一谈的标题；「公开的数全是第三方估算」与「等开发方第一次披露」升级条件；把计数挂到 Epoch 页面、「一半多一点」；「4 对约 10」是披露缺口；以数值不同定 2025-09-29 为信号日（改未定）；纽约签署日 12-16（改 12-19，补 S8828 2026-03-27）；「转到后训练即可绕开」；「讨论几乎都停在第 1 款」等无样本断言；二手时间戳矛盾的判断与争论一方的职务；把 2027-08-02 当名单截止日；以调整门槛为证伪条件；计数是严格下界。复核核到、我未自开：纽约 chap.699 与 S8828 原件。</li>
+<li>2026-12-20 · Claude · 终审补充（Mac 本机文件）：GPT-3 v4 表 D.1（175B：3.64E+03 PF-days，3.14E+23 flops；忽略注意力运算的口径句）；Epoch 信心等级两处说法（FAQ 30x、文档页 ±31x 且为 90% 置信区间）并排记。纽约法案页 403，维持。</li>
+</ul></div></div></footer>
+</main>
+</body></html>

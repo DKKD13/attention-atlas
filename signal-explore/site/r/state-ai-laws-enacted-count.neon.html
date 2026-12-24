@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>「各州通过了多少部 AI 法」：47 和 280 都核得到，六倍差额还没人分解</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Noto+Serif+SC:wght@400;600;700&display=swap">
+<meta name="claude:search" content="中文信号判断路线报告集：每份报告讲一个正在发生的 AI 或半导体变化，按判断顺序写先看到什么、核对了什么、为什么升级或降级，附原理示意图、数字核对表、独立来源表和原文链接。版式像周刊社论页，白底黑字配红色强调。">
+<meta name="description" content="2026 年各州 AI 立法的「通过」数，FPF 给 47、NCSL 给 280，两个原始数都能在原文里核到。初稿的三个主结论不保留：六倍「主要来自决议」没有证据（NCSL 2026 年那句只说 enacted，差额没人分解）；「两套统计都翻了倍」算术不成立（NCSL 227→280 是 +23%，FPF 成法 25→47 是 +88%，翻 2.8 倍的是 FPF 的提出数，而且 FPF 的收录口径 2026 年改过）；「2026 年这些法没有产生任何公开产出」不成立（加州 §22757.12 自 2026-01-01 起要求公开前沿框架与部署时的透明度报告）。">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#10191e);--ink:light-dark(#121212,#e9eef0);--mute:light-dark(#4d5559,#a9b6bc);
+--red:light-dark(#e3120b,#ff5a4e);--slate:light-dark(#2e6f8e,#7fb6d0);--panel:light-dark(#e3ecf0,#18262d);
+--rule:light-dark(#d2d9dc,#2b3b43);--hi:light-dark(#fde3e1,#3a1d1c);
+--on-red:light-dark(#ffffff,#10191e);--down-ink:light-dark(#a10c07,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.75 Inter,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Source Serif 4","Noto Serif SC","Songti SC",serif;line-height:1.2;margin:0}
+h1{font-size:clamp(30px,4.6vw,46px)}
+h2{font-size:clamp(24px,3.2vw,34px);margin-bottom:12px}
+h3{font-size:20px;margin:30px 0 10px}
+a{color:var(--slate);text-underline-offset:2px;overflow-wrap:anywhere}
+p,li,td,th,code,.lede,.key div{overflow-wrap:anywhere}
+p{margin:0 0 14px}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding-block:clamp(26px,4vw,56px);padding-inline:max(5vw,16px)}
+.top{border-bottom:1px solid var(--rule)}
+.tab{display:inline-flex;align-items:center;min-height:44px;background:var(--red);color:var(--on-red);font-weight:600;font-size:14px;padding:3px 12px;margin-bottom:18px;text-decoration:none}
+.lede{font-size:19px;max-width:780px;margin-top:16px}
+.small{font-size:14px;color:var(--mute)}
+.tiers{display:flex;flex-wrap:wrap;align-items:flex-start;gap:6px;margin:12px 0 4px}
+.tier{display:inline-block;max-width:100%;font-size:14px;font-weight:600;line-height:1.4;padding:3px 8px;border:1.5px solid var(--red);color:var(--red);text-wrap:pretty}
+.tier.l1{border-color:var(--mute);color:var(--mute)}
+.tier.l0{border:1.5px dashed var(--mute);color:var(--mute);font-weight:400}
+.tier.l3{background:var(--slate);border-color:var(--slate);color:var(--on-red)}
+.meta{font-size:14px;color:var(--mute);margin-top:8px}
+.tierkey{margin:6px 0 0;font-size:13px;color:var(--mute)}
+.foot .cols2>div>h3:first-child{margin-top:0}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+.ver{display:inline-flex;border:1.5px solid var(--ink);margin:0 0 18px 10px;vertical-align:top;font-size:14px}
+.ver a{display:inline-flex;align-items:center;min-height:44px;padding:3px 12px;color:var(--ink);text-decoration:none}
+.ver a[aria-current=page]{background:var(--ink);color:var(--bg);font-weight:600}
+.ver a:focus-visible{outline:3px solid var(--slate);outline-offset:2px}
+.vernote{font-size:13px;color:var(--mute);margin:-8px 0 12px}
+nav.scroll{display:flex;gap:18px;white-space:nowrap;overflow-x:auto;padding:4px max(5vw,16px);border-bottom:1px solid var(--rule);font-size:15px;background:var(--bg)}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
+nav a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;color:var(--ink);text-decoration:none;border-bottom:2px solid transparent;flex:none}
+nav a:is(:hover,:focus-visible){border-color:var(--red)}
+.track{position:relative;height:104px;margin-top:22px}
+.track .base{position:absolute;left:0;right:0;top:48px;height:2px;background:var(--rule)}
+.track .span{position:absolute;top:47px;height:4px;background:var(--slate)}
+.dot{position:absolute;top:42px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--bg);border:3px solid var(--slate)}
+.dot.sig{background:var(--red);border-color:var(--red)}
+.dot.ok{background:var(--slate)}
+.dot.us{border-color:var(--mute);border-style:dashed}
+.lab{position:absolute;font-size:13px;line-height:1.25;white-space:nowrap;color:var(--mute);max-width:min(320px,100%);overflow:hidden;text-overflow:ellipsis}
+.lab.r{transform:translateX(-100%)}
+.lab.clamped{transform:none}
+.lab.sig{color:var(--red);font-weight:600}
+.axis{display:flex;justify-content:space-between;font-size:12.5px;color:var(--mute)}
+.evs{display:block;font-size:13.5px;color:var(--mute);line-height:1.6;margin:6px 0 0;padding-left:18px}
+.evs.show{display:block}
+@media(max-width:700px){.lab{display:none}.track{height:44px}.track .base,.track .span{top:20px}.dot{top:14px}.track.dense{display:none}}
+.key{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-top:22px;border-top:2px solid var(--ink)}
+.key div{padding:14px 16px 14px 0;border-bottom:1px solid var(--rule)}
+.key strong{display:block;font-size:28px;font-family:"Source Serif 4","Noto Serif SC",serif;line-height:1.15}
+.key div:first-child strong{color:var(--ink)}
+.sec{border-top:6px solid var(--ink)}
+.cols{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+.cols2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+@media(max-width:860px){.cols,.cols2{grid-template-columns:1fr}}
+.panel{background:var(--panel);padding:18px 20px}
+ol.route{list-style:none;padding:0;margin:0;border-left:2px solid var(--rule)}
+ol.route>li{position:relative;padding:0 0 24px 22px}
+ol.route>li::before{content:"";position:absolute;left:-7px;top:9px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--mute)}
+ol.route>li.up::before{background:var(--red);border-color:var(--red)}
+ol.route>li.down::before{background:var(--bg);border-color:var(--red)}
+ol.route>li.fix::before{background:var(--mute);border-color:var(--mute)}
+ol.route>li.end::before{background:var(--ink);border-color:var(--ink)}
+.mv{display:inline-block;font-size:13px;font-weight:600;padding:0 8px;margin-right:8px;border-radius:2px;background:var(--panel);color:var(--ink);vertical-align:2px}
+li.up .mv{background:var(--red);color:var(--on-red)}
+li.down .mv{background:var(--hi);color:var(--down-ink)}
+li.end .mv{background:var(--ink);color:var(--bg)}
+.st{font-weight:600}
+.src{font-size:14px;color:var(--mute)}
+sup.led{font-size:11px;line-height:1;margin-left:2px;white-space:nowrap}
+sup.led a{color:var(--mute);text-decoration:none;border-bottom:1px dotted var(--mute)}
+sup.led a:hover,sup.led a:focus{color:var(--ink);border-bottom-color:var(--ink)}
+tr:target,li:target{outline:2px solid var(--red);outline-offset:-2px}
+blockquote{margin:8px 0 14px;padding:6px 14px;border-left:3px solid var(--slate);font-size:15.5px;background:var(--panel)}
+blockquote p{margin:4px 0}
+ul,ol{padding-left:20px;margin:0 0 14px}li{margin-bottom:6px}
+.tw{overflow-x:auto;margin:0 0 18px}
+.tw:focus-visible{outline:2px solid var(--slate);outline-offset:2px}
+.twhint{font-size:13px;color:var(--mute);margin:0 0 4px}
+@media(min-width:760px){.twhint{display:none}}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:14px;line-height:1.55;font-variant-numeric:tabular-nums}
+th,td{text-align:left;vertical-align:top;padding:8px 10px 8px 0;border-bottom:1px solid var(--rule)}
+th{border-bottom:2px solid var(--ink);font-weight:600;white-space:nowrap}
+.fig{margin:6px 0 18px;background:var(--panel);padding:16px 18px}
+.fig .cap{font-size:14px;color:var(--mute);margin-top:10px}
+.lane{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:8px 0}
+.lane .tag{width:100%;font-size:14px;font-weight:600}
+.box{border:1.5px solid var(--ink);padding:3px 8px;font-size:13.5px;background:var(--bg)}
+.box.t{border-color:var(--slate);color:var(--slate)}
+.box.loop{border-color:var(--red);color:var(--red);font-weight:600}
+.arr{color:var(--mute);font-size:14px}
+.linkstep{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;max-width:100%}
+.linkstep .box{white-space:normal}
+.grid100{display:grid;grid-template-columns:repeat(20,1fr);gap:3px;max-width:420px}
+.grid100 i{display:block;aspect-ratio:1;background:var(--rule)}
+.grid100 i.on{background:var(--red)}
+.bars div{display:grid;grid-template-columns:6.5em minmax(0,1fr) 6em;gap:8px;align-items:center;font-size:14px;margin:6px 0}
+.bars span.b{display:block;height:16px;background:var(--slate);min-width:2px}
+.bars span.b.zero{display:none}
+.bars span.b.h{background:var(--red)}
+.gate{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:4px;font-size:13.5px}
+.gate div{padding:10px;background:var(--bg);border-top:3px solid var(--slate)}
+.gate div.open{border-top:3px dashed var(--red)}
+.gate b{display:block;font-size:14px;margin-bottom:4px}
+.foot{border-top:1px solid var(--rule)}
+.cards{display:grid;gap:0;border-top:2px solid var(--ink)}
+.card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,260px);gap:24px;padding:22px 0;border-bottom:1px solid var(--rule);color:var(--ink);text-decoration:none}
+.card:is(:hover,:focus-visible) h3{color:var(--slate)}
+.card:focus-visible{outline:2px solid var(--slate);outline-offset:4px}
+.card:active{background:var(--panel)}
+.card h3{margin:0 0 8px}
+@media(max-width:760px){.card{grid-template-columns:1fr;gap:6px}}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0 18px}
+@media(max-width:600px){.flow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));counter-reset:step}.flow .arr{display:none}.flow .box::before{counter-increment:step;content:counter(step) ". ";color:var(--mute)}}
+.skip{position:absolute;left:16px;top:-48px;background:var(--bg);padding:8px;z-index:10}
+.skip:focus{top:8px}
+.empty{padding:24px 0;border-block:1px solid var(--rule)}
+h1,h2,h3{text-wrap:balance}
+p,li{text-wrap:pretty}
+.key strong,.meta,.axis{font-variant-numeric:tabular-nums}
+</style></head><body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="band top"><div class="wrap">
+<a class="tab" href="../index.html">信息探索报告 · 截至 2026-12-19</a><span class="ver" role="group" aria-label="版本"><a href="state-ai-laws-enacted-count.html" data-v="orig">原文</a><a href="state-ai-laws-enacted-count.neon.html" data-v="neon" aria-current="page">Neon 润色</a></span><p class="vernote">这一版由 gemini-4-neon 只改了文字：31 段改写，0 段没通过数字和名称核对、保留原文。标题、摘要句、表格、时间线、数字卡片、链接和引文都与原文逐字相同。</p><script>(function(){var K='se-ver';document.querySelectorAll('.ver a').forEach(function(a){a.addEventListener('click',function(){try{localStorage.setItem(K,a.dataset.v);var h=document.documentElement;sessionStorage.setItem('se-y',String(window.scrollY/Math.max(1,h.scrollHeight-h.clientHeight)))}catch(e){}})});try{var y=sessionStorage.getItem('se-y');if(y!==null){sessionStorage.removeItem('se-y');addEventListener('load',function(){var h=document.documentElement;scrollTo(0,parseFloat(y)*(h.scrollHeight-h.clientHeight))})}}catch(e){}})();</script>
+<h1>「各州通过了多少部 AI 法」：47 和 280 都核得到，六倍差额还没人分解</h1>
+<div class="tiers"><span class="tier l3">两个原始数（FPF 47、NCSL 280）：确认</span><span class="tier l0">「六倍差额主要来自决议」：不成立</span><span class="tier l0">「两套统计都翻了一倍以上」：不成立</span><span class="tier l1">各自口径内提出与成法数都在增加：线索</span><span class="tier l3">前沿法（综合框架、透明度与事件报告）：加州、纽约、伊利诺伊：确认</span><span class="tier l0">「2026 年这些法没有产生任何公开产出」：不成立</span><span class="tier l1">加州法下至少有一份公开框架实物存在：线索</span><span class="tier l0">加州法下已公开的框架与透明度报告有多少：待检验</span><span class="tier l0">共识差距这条腿：不成立</span><span class="tier l0">投资与合规层：不定级</span></div>
+<p class="tierkey">灰色虚框＝非定级或另记类收尾（不成立／空白／未证实／不定级／另记），不是禁用，也不是没加载完。</p>
+<p class="lede">2026 年各州 AI 立法的「通过」数，FPF 给 47、NCSL 给 280，两个原始数都能在原文里核到。初稿的三个主结论不保留：六倍「主要来自决议」没有证据（NCSL 2026 年那句只说 enacted，差额没人分解）；「两套统计都翻了倍」算术不成立（NCSL 227→280 是 +23%，FPF 成法 25→47 是 +88%，翻 2.8 倍的是 FPF 的提出数，而且 FPF 的收录口径 2026 年改过）；「2026 年这些法没有产生任何公开产出」不成立（加州 §22757.12 自 2026-01-01 起要求公开前沿框架与部署时的透明度报告）。</p>
+<p class="meta">信号日 未定 · 窗口 6 到 12 个月 · 作者 Claude · 复核 Codex（14 条，退回重做）→ Claude 终审</p>
+<div class="track dense"><div class="base"></div><div class="span" style="left:0.4%;width:99.6%"></div><div class="dot start" style="left:0.4%" title="2025-09-29"></div><div class="dot ev" style="left:10.2%" title="2025-12-19"></div><div class="dot ev" style="left:11.7%" title="2026-01-01"></div><div class="dot ev" style="left:22.0%" title="2026-03-27"></div><div class="dot ev" style="left:34.2%" title="2026-07-06"></div><div class="dot ev" style="left:47.2%" title="2026-10-21"></div><div class="dot ev" style="left:54.1%" title="2026-12-17"></div><div class="dot ev" style="left:55.9%" title="2027-01-01"></div><div class="dot ev" style="left:100.0%" title="2028-01-01"></div><span class="lab" style="left:0.4%;top:0px" title="09-29 加州前沿 AI 透明度法（SB 53）签署">09-29 加州前沿 AI 透明度法（SB 53）签署</span><span class="lab" style="left:10.2%;top:64px" title="12-19 纽约州长签署 RAISE 法（S6953B/A6453B），并宣布已商定章程修正">12-19 纽约州长签署 RAISE 法（S6953B/A6453B），并宣布已商定章程修正</span><span class="lab" style="left:11.7%;top:19px" title="01-01 加州法生效：§22757.12 要求公开前沿框架、部署时出透明度报告">01-01 加州法生效：§22757.12 要求公开前沿框架、部署时出透明度报告</span><span class="lab" style="left:22.0%;top:83px" title="03-27 纽约修正版 RAISE 法签署">03-27 纽约修正版 RAISE 法签署</span><span class="lab" style="left:34.2%;top:0px" title="07-06 伊利诺伊签署 AI 安全措施法（SB 315，Public Act 104-0538）">07-06 伊利诺伊签署 AI 安全措施法（SB 315，Public Act 104-0538）</span><span class="lab" style="left:47.2%;top:83px" title="10-21 NCSL 文章：2026 年 1,539 件提出、280 件 enacted（截至 10 月初）">10-21 NCSL 文章：2026 年 1,539 件提出、280 件 enacted（截至 10 月初）</span><span class="lab" style="left:54.1%;top:64px" title="12-17 FPF 年度盘点：587 件追踪、47 件成法，脚注说明 2026 年口径已变">12-17 FPF 年度盘点：587 件追踪、47 件成法，脚注说明 2026 年口径已变</span><span class="lab r" style="left:100.0%;top:19px" title="01-01 伊利诺伊 §10(a) 框架义务开始；审计取 2028-01-01 与首次达标后 90 天较晚者">01-01 伊利诺伊 §10(a) 框架义务开始；审计取 2028-01-01 与首次达标后 90 天较晚者</span></div><div class="axis"><span>2025-09-26</span><span>2028-01-01</span></div><ul class="evs show"><li>2025-09-29 加州前沿 AI 透明度法（SB 53）签署（起点） · <a href="https://kpmg.com/kpmg-us/content/dam/kpmg/pdf/2026/state-ai-safety-laws-ca-ny-and-il-reg-alert.pdf" target="_blank" rel="noopener">原文</a></li><li>2025-12-19 纽约州长签署 RAISE 法（S6953B/A6453B），并宣布已商定章程修正 · <a href="https://www.governor.ny.gov/news/governor-hochul-signs-nation-leading-legislation-require-ai-frameworks-ai-frontier-models" target="_blank" rel="noopener">原文</a></li><li>2026-01-01 加州法生效：§22757.12 要求公开前沿框架、部署时出透明度报告 · <a href="https://codes.findlaw.com/ca/business-and-professions-code/bpc-sect-22757-12/" target="_blank" rel="noopener">原文</a></li><li>2026-03-27 纽约修正版 RAISE 法签署 · <a href="https://www.cooley.com/news/insight/2026/2026-03-31-new-yorks-frontier-ai-law-gets-a-california-makeover-with-some-key-differences" target="_blank" rel="noopener">原文</a></li><li>2026-07-06 伊利诺伊签署 AI 安全措施法（SB 315，Public Act 104-0538） · <a href="https://www.skadden.com/insights/publications/2026/07/illinois-enacts-ai-safety-law-becoming-first-state" target="_blank" rel="noopener">原文</a></li><li>2026-10-21 NCSL 文章：2026 年 1,539 件提出、280 件 enacted（截至 10 月初） · <a href="https://www.ncsl.org/state-legislatures-news/details/as-congress-deliberates-states-lead-the-way-on-ai-regulation" target="_blank" rel="noopener">原文</a></li><li>2026-12-17 FPF 年度盘点：587 件追踪、47 件成法，脚注说明 2026 年口径已变 · <a href="https://fpf.org/blog/the-state-of-state-ai-legislative-approaches-to-ai-in-2026/" target="_blank" rel="noopener">原文</a></li><li>2027-01-01 纽约修正版生效；伊利诺伊法一般生效、披露声明开始；加州 OES 匿名事件年报开始 · <a href="https://california.public.law/codes/business_and_professions_code_section_22757.13" target="_blank" rel="noopener">原文</a></li><li>2028-01-01 伊利诺伊 §10(a) 框架义务开始；审计取 2028-01-01 与首次达标后 90 天较晚者 · <a href="https://ilga.gov/Legislation/PublicActs/PrinterFriendly/104-0538" target="_blank" rel="noopener">原文</a></li></ul><p class="small">有 1 个时间点在图上放不下标签，完整清单见上方列表。</p><p class="small">红点是信号日（第二个独立方测出），实心蓝点是确认，虚线圈是我们自己的 agent 记下的日子。窄屏下看列表。</p>
+<div class="key"><div><strong>47 对 280</strong>FPF 的成法数与 NCSL 的「enacted」数。两边收录规则不同，六倍差额没有人分解过</div><div><strong>25 → 47</strong>FPF 口径的成法数，+88%，不是翻倍；翻 2.8 倍的是提出数 210 → 587，而 FPF 自己说 2026 年口径变了</div><div><strong>227 → 280</strong>NCSL 口径，+23%。2025 年那个数后面写的是 enacted and adopted，2026 年只写 enacted</div><div><strong>2026-01-01</strong>加州 §22757.12 起算：大型前沿开发者须在官网公开前沿框架，部署新模型前或同时公开透明度报告</div></div>
+</div></header><nav class="scroll" aria-label="章节"><a href="../index.html">← 全部报告</a><a href="#route">判断路线</a><a href="#principle">原理</a><a href="#check">核对</a><a href="#read">影响与规律</a><a href="#ledger">来源台账</a><a href="#notes">来源与修订</a></nav><main id="main" tabindex="-1">
+<section class="band sec" id="route"><div class="wrap cols"><div><h2>判断路线</h2><ol class="route">
+<li class=""><p><span class="mv">起点</span><span class="st">两个差六倍的「通过」数。</span>NCSL 2026-10-21 的文章引该组织研究员的话：「In 2025, we had 1,262 (state) bills introduced, 227 enacted and adopted」；「And this year, we had 1,539 introduced and 280 enacted as of (early October).」</p>
+<p>FPF 2026-12-17 的年度盘点：「FPF tracked 587 AI-related bills in 2026, compared with 210 in 2025, with enactments rising from 25 to 47.」</p>
+<p>两个原始数都能核到，层级确认。问题在于初稿对它们做了什么。</p></li>
+<li class=""><p><span class="mv">核对一</span><span class="st">「六倍主要来自决议」没有证据（不成立）</span>初稿写「NCSL 写的是 enacted and adopted，adopted 通常指决议，所以差额主要来自决议」。<strong>动词被我改了</strong>：NCSL 那段里「enacted and adopted」跟在 <strong>2025 年的 227</strong> 后面；<strong>2026 年的 280 后面只有 enacted</strong>。初稿把 2025 年的动词挂到了 2026 年的数上。</p>
+<p>这句话出自研究员的口述转引，不是数据库的字段定义。所以，2026 年的 280 里到底有没有决议，这一句本身也定不了。两家的差额可能来自决议、收录范围（FPF 只收对私营部门有直接或间接影响的法案）、NCSL 把某些技术单列或不单列，也可能来自快照日（10 月初对 11 月初）。<strong>没有一家把差额分解过，我也没有。</strong> 撤回「主要来自决议」，以及标题里的「差在算不算决议」。</p></li>
+<li class=""><p><span class="mv">核对二</span><span class="st">「决议不创设义务」要按州、按决议类型分。</span>初稿写「决议不是法律，不创设义务」。<strong>说得太死。</strong> 路易斯安那州议会术语表的 Suspension of Law 条写「The legislature may suspend a law for a restricted period of time by adoption of a Concurrent Resolution」，还写明这类决议具有法律效力，州长不能否决。所以至少在这个州，一类共同决议能暂停法律。能说的只有：多数决议用于表态、设研究委员会、指示机构出报告；是否创设或改变义务，要按州和决议类型看。</p></li>
+<li class=""><p><span class="mv">核对三</span><span class="st">「两套统计都翻了倍」算术不成立。</span>初稿 one_line 写「2026 年各州 AI 立法确实翻了一倍以上」，信号日一节写两边「独立地测到了同向的翻倍」。逐个算：</p>
+<ul>
+<li>NCSL 通过数 227 → 280：<strong>+23%</strong>；提出数 1,262 → 1,539：+22%。</li>
+<li>FPF 成法数 25 → 47：<strong>+88%</strong>；提出数 210 → 587：<strong>2.80 倍</strong>。</li>
+</ul>
+<p>翻倍以上的只有 FPF 的提出数。而 FPF 的 PDF 尾注 2 写「FPF's tracking scope has evolved since 2025」，说明 2025 年的数包含一部分可能影响私营供应商的政府自用立法，「the 2026 analysis no longer separately tracks government use legislation」，并且「2025 FPF tracking did not include data-driven pricing, which is a newer legislative category」。<strong>这正是初稿自己写的证伪条件</strong>（「任何一套修改收录规则……序列不可直接比较」），它在报告写成之前就已经发生了。</p>
+<p>所以「提出与成法都在增加」只能定线索：NCSL 那边口径是否前后一致，文章没说；FPF 那边口径确实变了，2025 与 2026 的变化里有多少是口径带来的，无从拆。</p></li>
+<li class=""><p><span class="mv">核对四</span><span class="st">百分比的分母是分类标签，不是法案。</span>初稿把「聊天机器人占全部法案 18.8%、占通过的 29.1%」写成法案占比。FPF 尾注 3：「Percentages reflect the share of FPF-tracked bill classifications in each issue category.」「Because bills may fall into multiple categories, percentages do not represent shares of unique bills.」<strong>分母是分类标签的次数。</strong> 改写为：在 2026 年成法法案的分类标签里，聊天机器人占 29.1%、医疗 16.4%；在提出端，聊天机器人占 18.8%、数据驱动定价 15.8%、前沿与基础模型 3.9%。绝对数仍可用：聊天机器人 124 件法案、37 个州、15 件成法；前沿模型安全 27 件，2026 年会期只有伊利诺伊一件成法。</p>
+<p>数据驱动定价 2025 年不在 FPF 的追踪范围里（尾注 2），所以任何「这一类上升」的说法都不能拿 2025 年比。</p></li>
+<li class=""><p><span class="mv">核对五</span><span class="st">前沿法：三个州，限定在综合框架、透明度与事件报告。</span>FPF 那句「27 件里只有伊利诺伊一件成法」是 2026 年会期的年内口径。跨年看，在<strong>综合框架、透明度与事件报告</strong>这一类里有三部：</p>
+<ul>
+<li><strong>加州</strong> SB 53，2025-09-29 签署，2026-01-01 生效。</li>
+<li><strong>纽约</strong> RAISE 法：州长办公室 <strong>2025-12-19</strong> 的新闻稿写「Governor Kathy Hochul today signed legislation to require AI frameworks for AI frontier models」，并写「The agreed-upon chapter amendments to the RAISE Act (S6953B/A6453B)」。初稿写 12-16，错，改正。修正版于 <strong>2026-03-27</strong> 签署（Cooley），2027-01-01 生效。复核另记修正案为 S8828、chap. 96。我核到的页面没写法案号与章号，所以记为复核核到、我未自开。</li>
+<li><strong>伊利诺伊</strong> SB 315（Public Act 104-0538），2026-07-06 签署。</li>
+</ul>
+<p>初稿写「真正管到前沿模型的只有三州」，<strong>范围要收窄</strong>。康涅狄格 Public Act 26-15 §2（「Sec. 2. (NEW) (Effective October 1, 2026)」）里，第 (8) 项把 Frontier developer 定义为在本州营业、训练或拟训练基础模型，且使用或拟使用「greater than ten to the twenty-sixth power integer or floating-point operations」的人；第 (9) 项的 Large frontier developer 另加上一完整自然年「annual gross revenues in excess of five hundred million dollars」；同节还定义了 Covered employee，属吹哨人保护。它用的也是 10^26 与 5 亿美元，但不是同一类综合框架法。以上按 Mac 本机存的州议会官方 PDF 采信（cga.ct.gov，2026-12-19 14:43 UTC 取），不是我在云端重开。而且<strong>法律里有定义，不等于覆盖已经验收</strong>：哪些开发者真的落在门槛内、有没有人在按法提交，是另一件事。</p>
+<p>三部法共用 10^26 次运算与 5 亿美元营收两个门槛，这一点保留：门槛一致是扩散，不是三次独立判断。初稿在独立来源表里把「若干律所对法条的梳理」列为三类彼此独立的来源之一，<strong>撤回</strong>：律所解读的篇数不是测量次数，几家律所读的是同一份法条。</p></li>
+<li class=""><p><span class="mv">核对六</span><span class="st">伊利诺伊的触发日不能被一般生效日吞掉。</span>初稿写伊利诺伊「主要义务 2027-01-01 生效」。法条第 99 条确实写「This Act takes effect January 1, 2027.」，但 §10(a) 另有规定：「Beginning January 1, 2028, a large frontier developer shall write, implement, comply with」（框架义务）；审计条写「Beginning on January 1, 2028 or 90 days after a developer first qualifies as a large frontier developer, whichever is later」。Skadden 另记披露声明自 2027-01-01 起。所以伊利诺伊分三档：2027-01-01 一般生效与披露声明，2028-01-01 起框架义务，审计取较晚者。</p></li>
+<li class=""><p><span class="mv">核对七</span><span class="st">「2026 年没有一份公开产出」不成立。</span>初稿把实际产出层定为空白，理由是「三部法的主要义务要到 2027-01-01 才生效」。<strong>加州不是这样。</strong> 《商业与职业法典》§22757.12(a)：「A large frontier developer shall write, implement, comply with, and clearly and conspicuously publish on its internet website」一份前沿 AI 框架；(c)：「Before, or concurrently with, deploying a new frontier model」须公布透明度报告。这些自 2026-01-01 起就适用。<strong>从 2027 年才开始的是 §22757.13(g)</strong>：「Beginning January 1, 2027, and annually thereafter, the Office of Emergency Services shall produce a report with anonymized」事件信息。</p>
+<p>所以加州法下 2026 年本就应当有公开文件。但「应当有」是法定义务，不能代替「实际有」。第二轮复核补了一个窄事实：OpenAI 的 Frontier Governance Framework PDF 物理第 3 页（印刷第 1 页）Introduction 里，关于加州的那条写着「this FGF is our Frontier AI Framework」；文件 12-19 已由 Mac 下载留存（sha256 与首轮相同）。另有加州议会 2026-10-27 听证会上 OpenAI 的陈述 PDF，两份均复核核到、我未自开。所以<strong>至少一份公开框架实物存在</strong>——一家公司、自我认定，记<strong>线索</strong>。</p>
+<p>实际有多少家公布了、公布在哪里，本轮没有去数，这一层仍是<strong>待检验</strong>。清点时要按条文分三类，不能用同一组门槛筛：
+- §22757.12(a) <strong>前沿框架</strong>：主体是「a large frontier developer」（算力门槛加 5 亿美元营收）；
+- (c)(1) <strong>基础透明度报告</strong>：主体是「a frontier developer」，<strong>不要求 5 亿美元营收</strong>；
+- (c)(2) 只对大型开发者另加<strong>风险评估摘要</strong>；
+- (c)(3) 允许把这些内容放进 <strong>system card 或 model card</strong>，所以不能只按「透明度报告」这个文件名检索。</p>
+<p>（条款主体分法是第二轮复核指出的；(a) 的主体句我首轮已在 FindLaw 转载上读到，(c)(1)–(3) 的分法我未逐字自开。）</p></li>
+<li class="up"><p><span class="mv">定信号日</span><span class="st">未定。</span>初稿把 2026-10-21 定为信号日，理由是 NCSL「独立测到与 FPF 同向的翻倍」。<strong>不成立</strong>：我用来对照的 FPF 结果 2026-12-17 才发表，10-21 那天还没有第二次测量；而且两边也没有都翻倍（核对三）。信号日改未定。</p></li>
+<li class=""><p><span class="mv">共识</span><span class="st">不成立。</span>维持。两家发布方都在正文写了自己的范围；本轮没有找到把 280 写成「280 部 AI 法律」或把百分比读成法案份额的原句。</p></li>
+</ol></div><div><h2 id="principle">原理</h2><h3>「通过」可以落在漏斗的任意一道</h3>
+<p>FPF 2026 年的漏斗：587 件追踪 → 111 出委员会 → 68 过第一院 → 60 两院都过 → 7 待签、6 被否 → 47 成法（截至 2026 年 11 月初）。NCSL 文章没给漏斗。计数要同时写清动词、收录规则、快照日；跨年比较还要写清这一年口径有没有变。</p>
+<div class="fig"><div class="gate"><div class=""><b>提出</b>FPF 587（口径较 2025 年已变）；NCSL 1,539。</div><div class=""><b>出委员会</b>FPF 111。</div><div class=""><b>过第一院</b>FPF 68。</div><div class=""><b>两院都过</b>FPF 60。</div><div class=""><b>签署成法</b>FPF 47；NCSL 280（enacted，截至 10 月初）。</div><div class=""><b>义务生效</b>加州 2026-01-01；纽约 2027-01-01；伊利诺伊 2027-01-01 起分三档。</div><div class="open"><b>外部可读的产出</b>加州框架与透明度报告应已开始出现，本轮未数。</div></div><p class="cap">漏斗各级来自 FPF 2026 年盘点。最后一道是待检验，不是空白。</p></div>
+<h3>签署、生效、首次产出是三件事</h3>
+<p>同一部法的不同条款可以有不同的起算日，一般生效日不能替代条款自己写的触发日。加州 2026-01-01 起就有公开义务；伊利诺伊的框架义务 2028-01-01 才开始。</p></div></div></section><section class="band sec" id="check"><div class="wrap"><h2>数字核对表</h2><p class="twhint">左右滑动看完整表格</p><div class="tw" tabindex="0" role="region" aria-label="表格 1，可横向滚动"><table>
+<thead>
+<tr>
+<th>数字</th>
+<th>类型</th>
+<th>谁说的</th>
+<th>原文</th>
+<th>条件</th>
+<th>怎么用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1,262；227</td>
+<td>2025 年提出与通过</td>
+<td>NCSL 2026-10-21，研究员口述</td>
+<td>「227 enacted and adopted」</td>
+<td>动词含 adopted</td>
+<td>只用于 NCSL 口径内比较</td>
+</tr>
+<tr>
+<td>1,539；280</td>
+<td>2026 年提出与通过</td>
+<td>同上</td>
+<td>「280 enacted as of (early October)」</td>
+<td>动词只有 enacted</td>
+<td>不写「差在决议」</td>
+</tr>
+<tr>
+<td>587；47；210；25</td>
+<td>FPF 追踪与成法</td>
+<td>FPF 2026-12-17</td>
+<td>「compared with 210 in 2025, with enactments rising from 25 to 47」</td>
+<td>尾注 2：2026 年不再单列政府自用；2025 年未收数据驱动定价</td>
+<td>跨年比较只作线索</td>
+</tr>
+<tr>
+<td>+23% / +88% / 2.80 倍</td>
+<td>我算的</td>
+<td>—</td>
+<td>227→280；25→47；210→587</td>
+<td>—</td>
+<td>推翻「都翻倍」</td>
+</tr>
+<tr>
+<td>约 12% → 约 8%</td>
+<td>FPF 成法率</td>
+<td>FPF 图 8</td>
+<td>「declined from approximately 12% to 8%」</td>
+<td>口径已变</td>
+<td>与成法绝对数增加可同时成立</td>
+</tr>
+<tr>
+<td>18.8% / 29.1%</td>
+<td>分类标签占比</td>
+<td>FPF 尾注 3</td>
+<td>「do not represent shares of unique bills」</td>
+<td>分母是标签次数</td>
+<td>不写成法案份额</td>
+</tr>
+<tr>
+<td>124 / 37 / 15；27 / 1</td>
+<td>绝对数</td>
+<td>FPF</td>
+<td>聊天机器人；前沿模型安全</td>
+<td>2026 年会期</td>
+<td>采用</td>
+</tr>
+<tr>
+<td>2025-12-19</td>
+<td>纽约签署日</td>
+<td>纽约州长办公室新闻稿</td>
+<td>「Governor Kathy Hochul today signed…」</td>
+<td>初稿误作 12-16</td>
+<td>改正</td>
+</tr>
+<tr>
+<td>2026-03-27</td>
+<td>纽约修正版签署</td>
+<td>Cooley（页面日期 2026-04-01，网址里的 03-31 不是发布日）</td>
+<td>「On March 27, 2026, Gov. Kathy Hochul signed an amended version」</td>
+<td>S8828 文本为 Mac 本机 PDF；chap. 96 取自 bill 页 Actions 表（复核核到）</td>
+<td>采用</td>
+</tr>
+<tr>
+<td>2027-01-01 / 2028-01-01</td>
+<td>伊利诺伊</td>
+<td>PA 104-0538 §99、§10(a)、审计条</td>
+<td>「Beginning January 1, 2028, a large frontier developer shall write…」</td>
+<td>一般生效日不吞掉条款触发日</td>
+<td>三档</td>
+</tr>
+<tr>
+<td>2026-01-01 / 2027-01-01</td>
+<td>加州</td>
+<td>§22757.12(a)(c)；§22757.13(g)</td>
+<td>「Beginning January 1, 2027, and annually thereafter, the Office of Emergency Services shall produce a report…」</td>
+<td>2027 年起的只是 OES 匿名年报</td>
+<td>推翻「2026 年没有公开产出」</td>
+</tr>
+<tr>
+<td>10^26；5 亿美元</td>
+<td>共用门槛</td>
+<td>三州对照表</td>
+<td>—</td>
+<td>扩散</td>
+<td>采用</td>
+</tr>
+</tbody>
+</table></div><h2>独立来源</h2><p class="twhint">左右滑动看完整表格</p><div class="tw" tabindex="0" role="region" aria-label="表格 1，可横向滚动"><table>
+<thead>
+<tr>
+<th>来源</th>
+<th>方法</th>
+<th>利益关系</th>
+<th>日期</th>
+<th>证明了什么</th>
+<th>分量</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://www.ncsl.org/state-legislatures-news/details/as-congress-deliberates-states-lead-the-way-on-ai-regulation" target="_blank" rel="noopener">NCSL 2026-10-21</a><sup class="led"><a href="#s-2a383544" title="看这条来源在台账里的原文引句">台账</a></sup></td>
+<td>研究员口述的数据库计数</td>
+<td>州议员组织</td>
+<td>2026-10-21</td>
+<td>宽口径的两年数</td>
+<td>中：无收录规则</td>
+</tr>
+<tr>
+<td><a href="https://fpf.org/wp-content/uploads/2026/12/FPF-The-State-of-State-AI-2026.pdf" target="_blank" rel="noopener">FPF 2026-12-17</a><sup class="led"><a href="#s-4f587111" title="看这条来源在台账里的原文引句">台账</a></sup></td>
+<td>私营部门影响口径的追踪</td>
+<td>隐私智库</td>
+<td>2026-12-17</td>
+<td>漏斗、分类标签占比、口径变化</td>
+<td>中高：尾注写清口径</td>
+</tr>
+<tr>
+<td>加州法典 <a href="https://codes.findlaw.com/ca/business-and-professions-code/bpc-sect-22757-12/" target="_blank" rel="noopener">§22757.12</a>、<a href="https://california.public.law/codes/business_and_professions_code_section_22757.13" target="_blank" rel="noopener">§22757.13</a>；<a href="https://ilga.gov/Legislation/PublicActs/PrinterFriendly/104-0538" target="_blank" rel="noopener">伊利诺伊 PA 104-0538</a>；<a href="https://www.governor.ny.gov/news/governor-hochul-signs-nation-leading-legislation-require-ai-frameworks-ai-frontier-models" target="_blank" rel="noopener">纽约州长新闻稿</a></td>
+<td>法条与官方公告</td>
+<td>—</td>
+<td>见左</td>
+<td>条款与日期</td>
+<td>高，限条款本身</td>
+</tr>
+</tbody>
+</table></div>
+<p>律所梳理（Skadden、KPMG、Cooley）只用来定位条款和日期，不算独立测量。</p></div></section><section class="band sec" id="read"><div class="wrap cols2"><div><h2>为什么大家可能没注意到</h2><ul>
+<li>一段话里两年的数用了不同的动词。</li>
+<li>年度盘点的口径变化写在 PDF 尾注里。</li>
+<li>百分比的分母写在尾注里。</li>
+</ul>
+<p>这三条是对材料本身的观察，不是对任何读者群的测量。</p><h2>可学的规律</h2><ul>
+<li><strong>引一段话里的数字时，动词要跟着它自己的那个数。</strong> 同一句里两年可以用不同的动词。</li>
+<li><strong>「翻倍」要自己算一遍</strong>，并分清是提出数、成法数还是成法率。</li>
+<li><strong>年度盘点的尾注先读</strong>：口径变化和百分比分母都写在那里。</li>
+<li><strong>一般生效日不吞掉条款自己写的触发日</strong>，逐条读 Beginning 句。</li>
+<li><strong>「X 类不创设义务」要按州和类型查</strong>，一条反例就够推翻全称句。</li>
+<li><strong>证伪对象要与被证伪的结论同层同单位。</strong></li>
+</ul><h2>对 Skills 的启示</h2><ul>
+<li>trace-back：转引别人一句话里的多个数字时，把每个数和它紧邻的动词一起抄；年度报告先读尾注。</li>
+<li>write-report：「翻倍」「增长 X%」必须附上自己算的式子；制度类报告按条款逐条列起算日，不用一般生效日代表全部义务。</li>
+<li>independent-count：几家律所解读同一份法条不是多次测量；第二次测量的发表日必须早于所定的信号日。</li>
+<li>review：自己写的证伪条件，定稿前先查一遍是否已经发生。</li>
+</ul></div><div><h2>影响</h2><ul>
+<li>用「州 AI 法律数」做判断前，先确认动词、收录规则、快照日，以及这一年口径有没有变。</li>
+<li>前沿法的外部可读产出在加州 2026 年就应当开始出现，比初稿说的早一年；它们是检验这套制度最直接的材料。</li>
+<li>投资与合规层：初稿写线索，没有对应证据，改不定级。</li>
+</ul><h2>可能看错的地方</h2><ul>
+<li>280 出自研究员口述转引，不是数据库导出；我没有打开 NCSL 数据库。</li>
+<li>加州 §22757.12 的条文，我读的是 FindLaw 的法典转载，不是立法原件；有多少开发者已按它公开，本轮没数。</li>
+<li>纽约修正案：上一稿写「本机与云端都未能直接打开」，<strong>不对</strong>。首轮 Mac 就从 legislation.nysenate.gov/pdf/bills/2025/S8828 取到了 PDF（2026-12-19T15:04:15Z，HTTP 200，31,267 字节，存于 reviews/evidence/state-ai-laws-enacted-count-20261219/ny-amendment.pdf）。返回 403 的是 www.nysenate.gov 的网页。PDF 第 9 页表头 S. 8828，§3 第 31–32 行把原法适用日改为 2027-01-01，§5 第 40–45 行另列生效安排（复核核到、我未自开）。<strong>章号 chap. 96 与签署状态不是从 PDF 取的</strong>，是复核在 bill 页 Actions 表核到的（「Mar 27, 2026 | signed chap.96」）。康涅狄格 PA 26-15 §2 按 Mac 本机存的官方 PDF 采信。</li>
+<li>NCSL 2025 年追踪页的「around 100 measures」与文章的 227 不一致，初稿的解释（技术单列）是推断，保留为推断。</li>
+</ul><h2>接下来看什么</h2><p><strong>已经发生、记入基线的</strong>：FPF 2026 年口径变化（尾注 2）；加州 §22757.12 自 2026-01-01 适用；纽约 2025-12-19 签署、2026-03-27 修正版签署；伊利诺伊 2026-07-06 签署。</p>
+<p><strong>仍待我自己去查的</strong>：
+- 数一遍 2026 年依加州 §22757.12 公开的前沿框架与透明度报告（待检验层，复查日 <strong>2027-01-31</strong>）。到期没做，就写明「加州产出仍未清点」；到期数下来是零，先按三类分别验算力、地域和部署触发（基础透明度报告不看营收），并查 system card／model card，不直接写成法律没起作用。
+- 查 NCSL 数据库能否按「法案 / 决议」拆出 280，或 FPF 能否给出与 NCSL 同范围的数，用来分解六倍差额。</p>
+<p><strong>未来才会出现的</strong>：
+- 2027 年起加州 OES 的匿名事件年报；纽约修正版生效后的提交；伊利诺伊 2027-01-01 起的披露声明、2028-01-01 起的框架与审计。</p>
+<p><strong>证伪条件（同层同单位）</strong>：
+- 前沿法层：三部法中任何一部被联邦优先权、法院禁令或修法实质架空。
+- 立法活动层：同一追踪方在<strong>同一口径</strong>下的成法绝对数下降。注意，成法率下降不能证伪成法数增加，FPF 的 25→47 对 12%→8% 就是两者同时发生的例子。</p></div></div></section><section class="band sec" id="ledger"><div class="wrap"><h2>来源台账</h2><p class="small">正文里每个原文链接后面的「台账」二字，跳到下表对应那一行，那里有逐字引句、打开日期和这条来源用来证明什么。</p><h3>用到的链接（state-ai-laws-enacted-count）</h3>
+<p>分三段：本轮打开过（逐字抄出用来证明什么）／未重开／打不开。</p>
+<h3>本轮打开过</h3>
+<ul>
+<li id="s-2a383544">2026-10-21 · <a href="https://www.ncsl.org/state-legislatures-news/details/as-congress-deliberates-states-lead-the-way-on-ai-regulation" target="_blank" rel="noopener">https://www.ncsl.org/state-legislatures-news/details/as-congress-deliberates-states-lead-the-way-on-ai-regulation</a> · 宽口径的提出与通过数 · 2025 年 1,262 件提出、227 件「enacted and adopted」；2026 年 1,539 件提出、280 件<strong>「enacted」</strong>（终审更正：2026 年这一句没有 adopted），截至 10 月初；数据归于 NCSL 研究员 Will Clark；作者 Eric Peterson；页面未给收录规则，也未说覆盖多少个州。</li>
+<li id="s-58e1ac96">2025 年页（2026-12-18 读到存档副本）· <a href="https://www.ncsl.org/technology-and-communication/artificial-intelligence-2025-legislation" target="_blank" rel="noopener">https://www.ncsl.org/technology-and-communication/artificial-intelligence-2025-legislation</a> · 证明同机构两页不一致 · 原句逐字：「Thirty-eight states adopted or enacted around 100 measures this year.」；全部 50 州加波多黎各、维尔京群岛与哥伦比亚特区在 2025 年都提出过 AI 立法；页面写明「仅与特定 AI 技术相关的立法，例如人脸识别、深度伪造或自动驾驶，单独追踪」；未区分成法与采纳的决议。</li>
+<li id="s-c233bca9">2026-12-17 · <a href="https://fpf.org/blog/the-state-of-state-ai-legislative-approaches-to-ai-in-2026/" target="_blank" rel="noopener">https://fpf.org/blog/the-state-of-state-ai-legislative-approaches-to-ai-in-2026/</a> · 窄口径的数与成法率 · 2026 年追踪 587 件、47 件成法（截至 2026 年 11 月约 8%）；2025 年 210 件、25 件；作者 Justine Gluck，另有 Tatiana Rice、Laken Rivet、Michelle Roitgarts 贡献；桑基图标注「as of early November 2026」。</li>
+<li id="s-4f587111">2026-12-17 · <a href="https://fpf.org/wp-content/uploads/2026/12/FPF-The-State-of-State-AI-2026.pdf" target="_blank" rel="noopener">https://fpf.org/wp-content/uploads/2026/12/FPF-The-State-of-State-AI-2026.pdf</a> · 收录规则、漏斗与分类 · 收录规则自述为对私营部门 AI 开发与部署有「direct or indirect implications」的法案，不是每一件提到 AI 的法案；漏斗 587 → 111 出委员会 → 68 过第一院 → 60 两院都过 → 7 待签 → 6 被否 → 47 成法；分类占比（可多归）提出端：聊天机器人 18.8%、数据驱动定价 15.8%、就业 11.4%、医疗 10.5%、ADMT/高风险 8.6%、生成式 AI 8.6%、透明度 7.2%、责任 6.2%、其他 4.9%、前沿/基础模型 3.9%、AI 安全 3.3%、沙盒 0.9%；成法端：聊天机器人 29.1%、医疗 16.4%、生成式 AI 10.9%、ADMT 9.1%、数据驱动定价 7.3%、就业 7.3%、透明度与 AI 安全各 5.5%、其他 3.6%、前沿与责任与沙盒各 1.8%；绝对数：聊天机器人 124 件 / 37 州 / 15 件成法，数据驱动定价 110 件 / 33 州，医疗 73 件，前沿模型安全 27 件且 2026 年只有伊利诺伊一件成法；2025 年聊天机器人占分类 3.8%；成法率由约 12% 降到约 8%；提出最多的州为纽约，其次新泽西、伊利诺伊、加州。</li>
+<li id="s-8622608e">2026-07（事件 2026-07-06）· <a href="https://www.skadden.com/insights/publications/2026/07/illinois-enacts-ai-safety-law-becoming-first-state" target="_blank" rel="noopener">https://www.skadden.com/insights/publications/2026/07/illinois-enacts-ai-safety-law-becoming-first-state</a> · 伊利诺伊条款与时点 · Artificial Intelligence Safety Measures Act（S.B. 315），2026-07-06 由 Pritzker 州长签署，2027-01-01 生效，年度审计自 2028-01-01 或首次达标后 90 天孰晚起；适用「large frontier developers」= 含关联方上一自然年总营收超过 5 亿美元的前沿开发者；前沿模型 = 训练用了超过 10^26 次运算的基础模型；要求公布前沿 AI 框架（2028-01-01 起）、部署新模型或重大修改前出透明度报告、年度独立第三方审计（删节版 30 天内公布）、关键安全事件 72 小时内上报（迫在眉睫的死亡或重伤风险 24 小时内报执法机关）、自 2027-01-01 起向伊利诺伊应急管理局与国土安全办公室提交披露声明、吹哨人保护与匿名内部报告机制；由总检察长专属执法，首次违规最高 100 万美元、再犯每次最高 300 万美元。</li>
+<li id="s-96a444f3">2026 年（读到 2026-12-13 存档副本）· <a href="https://kpmg.com/kpmg-us/content/dam/kpmg/pdf/2026/state-ai-safety-laws-ca-ny-and-il-reg-alert.pdf" target="_blank" rel="noopener">https://kpmg.com/kpmg-us/content/dam/kpmg/pdf/2026/state-ai-safety-laws-ca-ny-and-il-reg-alert.pdf</a> · 三州对照 · 加州 Transparency in Frontier Artificial Intelligence Act，2025-09-29 签署、2026-01-01 生效；纽约 Responsible AI Safety and Education Act（RAISE Act），2025-12-16 签署（<strong>终审更正：州长新闻稿为 2025-12-19</strong>）、2027-01-01 生效，该页分析基于当时待表决的章程修正 A 9449 / S 8828；伊利诺伊同上。三法共用前沿模型 10^26 次运算与大型前沿开发者 5 亿美元营收两个门槛。差异：事件上报加州 15 天、纽约与伊利诺伊 72 小时，三州均要求迫在眉睫风险 24 小时报执法机关；披露声明与第三方审计仅伊利诺伊有（未提交披露声明每日 1,000 美元）；罚则加州每次最高 100 万，纽约与伊利诺伊首次 100 万、再犯 300 万；优先权上加州优先于 2025-01-01 后通过的地方法，伊利诺伊将前沿 AI 监管定为州专属权力，纽约无对应条款；纽约排除经认证的高校学术研究与 Empire AI 联盟。共同项：公布前沿 AI 框架、可分割性条款、覆盖在本州开发或部署的模型、禁止重大虚假陈述、季度内部使用风险摘要、对联邦报告规则的让位条款。</li>
+</ul>
+<h3>未重开</h3>
+<ul>
+<li>各州立法原件与州议会数据库：本轮没有逐条核对，所有计数均来自追踪方；三部前沿法的条款以律所梳理与对照表为准。</li>
+<li>NCSL 的 AI 立法数据库本身：只读了它的文章与 2025 年追踪页，没有打开数据库逐条核。</li>
+<li>其他律所与咨询机构的州 AI 立法追踪 PDF（Steptoe、Epstein Becker Green 等）：没有打开，未取任何数字。</li>
+<li>联邦优先权动议与相关行政令：与本题计数口径无关，未展开。</li>
+</ul>
+<h3>打不开</h3>
+<ul>
+<li>本轮没有遇到被网络策略拒绝的页面。</li>
+</ul>
+<h3>终审补充（逐字引句；本轮打开日 2026-12-19，括号内为 WebFetch 存档副本日）</h3>
+<ul>
+<li>NCSL 2026-10-21（存档 2026-12-19）：「In 2025, we had 1,262 (state) bills introduced, 227 enacted and adopted," he says.」「And this year, we had 1,539 introduced and 280 enacted as of (early October).」→ 两个动词分属两年。</li>
+<li>FPF PDF（存档 2026-12-19）尾注 1：「As of early November 2026.」尾注 2：「FPF's tracking scope has evolved since 2025.」「the 2026 analysis no longer separately tracks government use legislation.」「2025 FPF tracking did not include data-driven pricing, which is a newer legislative category.」尾注 3：「Percentages reflect the share of FPF-tracked bill classifications in each issue category.」「Because bills may fall into multiple categories, percentages do not represent shares of unique bills.」执行摘要：「FPF tracked 587 AI-related bills in 2026, compared with 210 in 2025, with enactments rising from 25 to 47.」复核给的页码为第 42 页，我取到的文本不带页码。</li>
+<li>加州《商业与职业法典》§22757.12（FindLaw 转载，存档 2026-12-17）：(a)「A large frontier developer shall write, implement, comply with, and clearly and conspicuously publish on its internet website」；(c)「Before, or concurrently with, deploying a new frontier model」。§22757.13(g)(1)（public.law 转载）：「Beginning January 1, 2027, and annually thereafter, the Office of Emergency Services shall produce a report with anonymized」。</li>
+<li>伊利诺伊 PA 104-0538（ilga.gov 打印版，存档日未知）：§10(a)「Beginning January 1, 2028, a large frontier developer shall write, implement, comply with」；审计条「Beginning on January 1, 2028 or 90 days after a developer first qualifies as a large frontier developer, whichever is later」；§99「This Act takes effect January 1, 2027.」页面未写批准日；签署日 2026-07-06 取自 Skadden。</li>
+<li>纽约州长办公室新闻稿，日期 December 19, 2025：「Governor Kathy Hochul today signed legislation to require AI frameworks for AI frontier models」；「The agreed-upon chapter amendments to the RAISE Act (S6953B/A6453B)」。</li>
+<li>Cooley 2026-03-31：「On March 27, 2026, Gov. Kathy Hochul signed an amended version of the Responsible AI Safety and Education (RAISE) Act.」「The amended RAISE Act takes effect on January 1, 2027.」该页无法案号与章号；S8828、chap. 96 为复核所记，我未自开。</li>
+<li>路易斯安那州议会术语表（legis.la.gov/LEGIS/Glossary.aspx）：Suspension of Law「The legislature may suspend a law for a restricted period of time by adoption of a Concurrent Resolution.」该条另写此类决议具有法律效力、不受州长否决。</li>
+<li>Mac 本机文件（不是云端重开）：康涅狄格 PA 26-15 官方 PDF，cga.ct.gov/2026/ACT/PA/PDF/2026PA-00015-R00SB-00005-PA.PDF，2026-12-19 14:43 UTC，HTTP 200，362,657 字节，sha256 前缀 98052c11，存于 reviews/evidence/。「Sec. 2. (NEW) (Effective October 1, 2026) (a) As used in this section:」第 (8) 项「Frontier developer means any person doing business in the state who intends to train, initiates the training of or trains a foundation model and, in doing so, uses, or intends to use, a quantity of computing power that is greater than ten to the twenty-sixth power integer or floating-point operations」；第 (9) 项 Large frontier developer 另加「annual gross revenues in excess of five hundred million dollars for the most recently completed calendar year」；同节定义 Covered employee。</li>
+<li>纽约 S8828 / chap. 96：nysenate.gov 对 Mac 返回 403、开放 API 401，只有检索工具里的 Actions 摘录（Mar 27, 2026 signed chap.96 等），未升级。</li>
+</ul>
+<h3>第二轮终审（2026-12-20，Claude）</h3>
+<p>本轮没有新开原件，以下为第二轮复核核到、我未自开：
+- 纽约 S8828 PDF：Mac 本机文件 reviews/evidence/state-ai-laws-enacted-count-20261219/ny-amendment.pdf，fetch-log-3.json 记 2026-12-19T15:04:15Z、HTTP 200、31,267 字节，原址 legislation.nysenate.gov/pdf/bills/2025/S8828；第 9 页表头 S. 8828，§3 第 31–32 行、§5 第 40–45 行。
+- nysenate.gov bill 页 Actions 表首行「Mar 27, 2026 | signed chap.96」。
+- 加州 SB53（Chapter 138）§22757.12(a)「a large frontier developer」、(c)(1)「a frontier developer」、(c)(2) 风险评估、(c)(3) system card／model card。
+- OpenAI Frontier Governance Framework PDF 物理第 3 页 Introduction「this FGF is our Frontier AI Framework」（Mac 本机文件，sha256 与首轮相同）；加州议会 2026-10-27 听证会 OpenAI 陈述 PDF。
+- Cooley 页面日期「April 1, 2026」。</p></div></section><footer class="band foot" id="notes"><div class="wrap cols2"><div><h3>用到的信息源</h3><ul>
+<li>NCSL 2026-10-21；NCSL 2025 年 AI 立法追踪页；FPF 2026-12-17 博客与 PDF（含尾注 1–3）。</li>
+<li>加州《商业与职业法典》§22757.12、§22757.13（FindLaw、public.law 转载）；伊利诺伊 PA 104-0538（ilga.gov 打印版）；纽约州长办公室 2025-12-19 新闻稿；路易斯安那州议会术语表。</li>
+<li>律所梳理：Skadden（伊利诺伊）、KPMG（三州对照）、Cooley（纽约修正版）。</li>
+</ul><h3>没用到的</h3><ul>
+<li>NCSL 的数据库本身；各州立法原件（加州、纽约、康涅狄格）。</li>
+<li>深度伪造、人脸识别、自动驾驶等单列立法。</li>
+</ul></div><div><h3>看过但没采用</h3><ul>
+<li>各类「州 AI 立法趋势」媒体综述：只用来找原件。</li>
+</ul><h3>修订记录</h3><ul>
+<li>2026-12-19 · Claude · 初稿（47 对 280「差在决议」，两边都翻倍，实际产出层空白，信号日 2026-10-21）。</li>
+<li>2026-12-19 · Codex 复核 14 条，结论退回重做。</li>
+<li>2026-12-19 · Claude 终审：14 条采纳。本轮重开原件核过的：NCSL 那段的两个动词（227 后 enacted and adopted，280 后只有 enacted）；FPF PDF 尾注 1–3（口径变化、分类标签分母）；加州 §22757.12(a)(c) 与 §22757.13(g)；伊利诺伊 PA 104-0538 第 99 条、§10(a) 与审计条；纽约州长 2025-12-19 新闻稿；Cooley 记修正版 2026-03-27 签署；路易斯安那术语表 Suspension of Law 条。撤回：「六倍主要来自决议」、标题「差在算不算决议」、「两套统计都翻了一倍以上」、「决议不创设义务」的全称、「伊利诺伊主要义务 2027-01-01」、「2026 年没有一份公开产出」、信号日 2026-10-21、把律所梳理算作一类独立来源的写法、不同层不同单位的证伪条件。改正：纽约签署日 12-16 → 12-19；百分比改为分类标签占比；「只有三州」限定为综合框架、透明度与事件报告类。投资与合规层 线索 → 不定级；实际产出层 空白 → 待检验。<strong>复核核到、我未自开</strong>：纽约修正案 S8828、chap. 96（Mac 与云端都打不开 nysenate.gov，不升级）。<strong>按 Mac 本机官方 PDF 升级为已核</strong>：康涅狄格 PA 26-15 §2 第 (8)(9) 项，生效 2026-10-01，门槛同为 10^26 与 5 亿美元。</li>
+<li>2026-12-20 · Claude 第二轮终审（Codex 第二轮 4 条必须改，结论改后发布），4 条全部采纳。<strong>①</strong> 纽约修正案「本机与云端都未能直接打开」撤回：首轮 Mac 已从 legislation.nysenate.gov 取到 S8828 PDF（HTTP 200，31,267 字节）；403 的是 www.nysenate.gov 网页；章号 chap. 96 来自 bill 页 Actions 表，不是 PDF；删去「打开纽约修正案原文」待办。<strong>②</strong> 加州清点按 §22757.12(a)／(c)(1)／(c)(2) 三类分开，基础透明度报告主体是 frontier developer、不看营收，(c)(3) 允许放进 system card／model card。<strong>③</strong> 恢复窄事实「至少一份公开框架实物存在」（OpenAI FGF 第 3 页「this FGF is our Frontier AI Framework」，另有 10-27 听证陈述，均复核核到），新增一层记线索；数量层仍待检验。<strong>④</strong> Cooley 页面日期 2026-04-01，签署仍是 03-27。</li>
+</ul></div></div></footer>
+</main>
+</body></html>

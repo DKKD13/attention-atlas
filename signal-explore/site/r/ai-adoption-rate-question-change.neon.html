@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>企业 AI 采用率跳了一级，是因为问法在 2025 年 11 月 17 日换了</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Noto+Serif+SC:wght@400;600;700&display=swap">
+<meta name="claude:search" content="中文信号判断路线报告集：每份报告讲一个正在发生的 AI 或半导体变化，按判断顺序写先看到什么、核对了什么、为什么升级或降级，附原理示意图、数字核对表、独立来源表和原文链接。版式像周刊社论页，白底黑字配红色强调。">
+<meta name="description" content="美国唯一一套双周更新的企业 AI 采用率，在 2025-11-17 把问题从「用 AI 生产商品或服务」改成「在任一业务职能中使用 AI」，水平随之跳升，新旧两条序列之间观察到的相对水平差按行业在 47% 到 159% 之间。统计局自己为此另立了一条时间序列并保留旧表，联邦储备理事会独立量化了跳幅——所以这不是一个被隐瞒的断点，而是一个被公开记录、只做过近似桥接的断点：跳升里有多少是真实采用、多少是问法变宽和填报意愿上升，统计局论文用补充问卷做过一次粗略桥接，但没有给出拆分。与此同时流传的三个采用率 18%、78%、41% 并不矛盾，它们问的是三群不同的人、用三个不同的分母；原数不能直接互换，要先统一对象、权重、定义和时间窗口。">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#10191e);--ink:light-dark(#121212,#e9eef0);--mute:light-dark(#4d5559,#a9b6bc);
+--red:light-dark(#e3120b,#ff5a4e);--slate:light-dark(#2e6f8e,#7fb6d0);--panel:light-dark(#e3ecf0,#18262d);
+--rule:light-dark(#d2d9dc,#2b3b43);--hi:light-dark(#fde3e1,#3a1d1c);
+--on-red:light-dark(#ffffff,#10191e);--down-ink:light-dark(#a10c07,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.75 Inter,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Source Serif 4","Noto Serif SC","Songti SC",serif;line-height:1.2;margin:0}
+h1{font-size:clamp(30px,4.6vw,46px)}
+h2{font-size:clamp(24px,3.2vw,34px);margin-bottom:12px}
+h3{font-size:20px;margin:30px 0 10px}
+a{color:var(--slate);text-underline-offset:2px;overflow-wrap:anywhere}
+p,li,td,th,code,.lede,.key div{overflow-wrap:anywhere}
+p{margin:0 0 14px}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding-block:clamp(26px,4vw,56px);padding-inline:max(5vw,16px)}
+.top{border-bottom:1px solid var(--rule)}
+.tab{display:inline-flex;align-items:center;min-height:44px;background:var(--red);color:var(--on-red);font-weight:600;font-size:14px;padding:3px 12px;margin-bottom:18px;text-decoration:none}
+.lede{font-size:19px;max-width:780px;margin-top:16px}
+.small{font-size:14px;color:var(--mute)}
+.tiers{display:flex;flex-wrap:wrap;align-items:flex-start;gap:6px;margin:12px 0 4px}
+.tier{display:inline-block;max-width:100%;font-size:14px;font-weight:600;line-height:1.4;padding:3px 8px;border:1.5px solid var(--red);color:var(--red);text-wrap:pretty}
+.tier.l1{border-color:var(--mute);color:var(--mute)}
+.tier.l0{border:1.5px dashed var(--mute);color:var(--mute);font-weight:400}
+.tier.l3{background:var(--slate);border-color:var(--slate);color:var(--on-red)}
+.meta{font-size:14px;color:var(--mute);margin-top:8px}
+.tierkey{margin:6px 0 0;font-size:13px;color:var(--mute)}
+.foot .cols2>div>h3:first-child{margin-top:0}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+.ver{display:inline-flex;border:1.5px solid var(--ink);margin:0 0 18px 10px;vertical-align:top;font-size:14px}
+.ver a{display:inline-flex;align-items:center;min-height:44px;padding:3px 12px;color:var(--ink);text-decoration:none}
+.ver a[aria-current=page]{background:var(--ink);color:var(--bg);font-weight:600}
+.ver a:focus-visible{outline:3px solid var(--slate);outline-offset:2px}
+.vernote{font-size:13px;color:var(--mute);margin:-8px 0 12px}
+nav.scroll{display:flex;gap:18px;white-space:nowrap;overflow-x:auto;padding:4px max(5vw,16px);border-bottom:1px solid var(--rule);font-size:15px;background:var(--bg)}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
+nav a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;color:var(--ink);text-decoration:none;border-bottom:2px solid transparent;flex:none}
+nav a:is(:hover,:focus-visible){border-color:var(--red)}
+.track{position:relative;height:104px;margin-top:22px}
+.track .base{position:absolute;left:0;right:0;top:48px;height:2px;background:var(--rule)}
+.track .span{position:absolute;top:47px;height:4px;background:var(--slate)}
+.dot{position:absolute;top:42px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--bg);border:3px solid var(--slate)}
+.dot.sig{background:var(--red);border-color:var(--red)}
+.dot.ok{background:var(--slate)}
+.dot.us{border-color:var(--mute);border-style:dashed}
+.lab{position:absolute;font-size:13px;line-height:1.25;white-space:nowrap;color:var(--mute);max-width:min(320px,100%);overflow:hidden;text-overflow:ellipsis}
+.lab.r{transform:translateX(-100%)}
+.lab.clamped{transform:none}
+.lab.sig{color:var(--red);font-weight:600}
+.axis{display:flex;justify-content:space-between;font-size:12.5px;color:var(--mute)}
+.evs{display:block;font-size:13.5px;color:var(--mute);line-height:1.6;margin:6px 0 0;padding-left:18px}
+.evs.show{display:block}
+@media(max-width:700px){.lab{display:none}.track{height:44px}.track .base,.track .span{top:20px}.dot{top:14px}.track.dense{display:none}}
+.key{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-top:22px;border-top:2px solid var(--ink)}
+.key div{padding:14px 16px 14px 0;border-bottom:1px solid var(--rule)}
+.key strong{display:block;font-size:28px;font-family:"Source Serif 4","Noto Serif SC",serif;line-height:1.15}
+.key div:first-child strong{color:var(--ink)}
+.sec{border-top:6px solid var(--ink)}
+.cols{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+.cols2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+@media(max-width:860px){.cols,.cols2{grid-template-columns:1fr}}
+.panel{background:var(--panel);padding:18px 20px}
+ol.route{list-style:none;padding:0;margin:0;border-left:2px solid var(--rule)}
+ol.route>li{position:relative;padding:0 0 24px 22px}
+ol.route>li::before{content:"";position:absolute;left:-7px;top:9px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--mute)}
+ol.route>li.up::before{background:var(--red);border-color:var(--red)}
+ol.route>li.down::before{background:var(--bg);border-color:var(--red)}
+ol.route>li.fix::before{background:var(--mute);border-color:var(--mute)}
+ol.route>li.end::before{background:var(--ink);border-color:var(--ink)}
+.mv{display:inline-block;font-size:13px;font-weight:600;padding:0 8px;margin-right:8px;border-radius:2px;background:var(--panel);color:var(--ink);vertical-align:2px}
+li.up .mv{background:var(--red);color:var(--on-red)}
+li.down .mv{background:var(--hi);color:var(--down-ink)}
+li.end .mv{background:var(--ink);color:var(--bg)}
+.st{font-weight:600}
+.src{font-size:14px;color:var(--mute)}
+sup.led{font-size:11px;line-height:1;margin-left:2px;white-space:nowrap}
+sup.led a{color:var(--mute);text-decoration:none;border-bottom:1px dotted var(--mute)}
+sup.led a:hover,sup.led a:focus{color:var(--ink);border-bottom-color:var(--ink)}
+tr:target,li:target{outline:2px solid var(--red);outline-offset:-2px}
+blockquote{margin:8px 0 14px;padding:6px 14px;border-left:3px solid var(--slate);font-size:15.5px;background:var(--panel)}
+blockquote p{margin:4px 0}
+ul,ol{padding-left:20px;margin:0 0 14px}li{margin-bottom:6px}
+.tw{overflow-x:auto;margin:0 0 18px}
+.tw:focus-visible{outline:2px solid var(--slate);outline-offset:2px}
+.twhint{font-size:13px;color:var(--mute);margin:0 0 4px}
+@media(min-width:760px){.twhint{display:none}}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:14px;line-height:1.55;font-variant-numeric:tabular-nums}
+th,td{text-align:left;vertical-align:top;padding:8px 10px 8px 0;border-bottom:1px solid var(--rule)}
+th{border-bottom:2px solid var(--ink);font-weight:600;white-space:nowrap}
+.fig{margin:6px 0 18px;background:var(--panel);padding:16px 18px}
+.fig .cap{font-size:14px;color:var(--mute);margin-top:10px}
+.lane{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:8px 0}
+.lane .tag{width:100%;font-size:14px;font-weight:600}
+.box{border:1.5px solid var(--ink);padding:3px 8px;font-size:13.5px;background:var(--bg)}
+.box.t{border-color:var(--slate);color:var(--slate)}
+.box.loop{border-color:var(--red);color:var(--red);font-weight:600}
+.arr{color:var(--mute);font-size:14px}
+.linkstep{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;max-width:100%}
+.linkstep .box{white-space:normal}
+.grid100{display:grid;grid-template-columns:repeat(20,1fr);gap:3px;max-width:420px}
+.grid100 i{display:block;aspect-ratio:1;background:var(--rule)}
+.grid100 i.on{background:var(--red)}
+.bars div{display:grid;grid-template-columns:6.5em minmax(0,1fr) 6em;gap:8px;align-items:center;font-size:14px;margin:6px 0}
+.bars span.b{display:block;height:16px;background:var(--slate);min-width:2px}
+.bars span.b.zero{display:none}
+.bars span.b.h{background:var(--red)}
+.gate{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:4px;font-size:13.5px}
+.gate div{padding:10px;background:var(--bg);border-top:3px solid var(--slate)}
+.gate div.open{border-top:3px dashed var(--red)}
+.gate b{display:block;font-size:14px;margin-bottom:4px}
+.foot{border-top:1px solid var(--rule)}
+.cards{display:grid;gap:0;border-top:2px solid var(--ink)}
+.card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,260px);gap:24px;padding:22px 0;border-bottom:1px solid var(--rule);color:var(--ink);text-decoration:none}
+.card:is(:hover,:focus-visible) h3{color:var(--slate)}
+.card:focus-visible{outline:2px solid var(--slate);outline-offset:4px}
+.card:active{background:var(--panel)}
+.card h3{margin:0 0 8px}
+@media(max-width:760px){.card{grid-template-columns:1fr;gap:6px}}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0 18px}
+@media(max-width:600px){.flow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));counter-reset:step}.flow .arr{display:none}.flow .box::before{counter-increment:step;content:counter(step) ". ";color:var(--mute)}}
+.skip{position:absolute;left:16px;top:-48px;background:var(--bg);padding:8px;z-index:10}
+.skip:focus{top:8px}
+.empty{padding:24px 0;border-block:1px solid var(--rule)}
+h1,h2,h3{text-wrap:balance}
+p,li{text-wrap:pretty}
+.key strong,.meta,.axis{font-variant-numeric:tabular-nums}
+</style></head><body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="band top"><div class="wrap">
+<a class="tab" href="../index.html">信息探索报告 · 截至 2026-12-19</a><span class="ver" role="group" aria-label="版本"><a href="ai-adoption-rate-question-change.html" data-v="orig">原文</a><a href="ai-adoption-rate-question-change.neon.html" data-v="neon" aria-current="page">Neon 润色</a></span><p class="vernote">这一版由 gemini-4-neon 只改了文字：30 段改写，0 段没通过数字和名称核对、保留原文。标题、摘要句、表格、时间线、数字卡片、链接和引文都与原文逐字相同。</p><script>(function(){var K='se-ver';document.querySelectorAll('.ver a').forEach(function(a){a.addEventListener('click',function(){try{localStorage.setItem(K,a.dataset.v);var h=document.documentElement;sessionStorage.setItem('se-y',String(window.scrollY/Math.max(1,h.scrollHeight-h.clientHeight)))}catch(e){}})});try{var y=sessionStorage.getItem('se-y');if(y!==null){sessionStorage.removeItem('se-y');addEventListener('load',function(){var h=document.documentElement;scrollTo(0,parseFloat(y)*(h.scrollHeight-h.clientHeight))})}}catch(e){}})();</script>
+<h1>企业 AI 采用率跳了一级，是因为问法在 2025 年 11 月 17 日换了</h1>
+<div class="tiers"><span class="tier l3">计量层（口径变更与跳幅已被公开记录并量化）：确认</span><span class="tier l0">「18%、78%、41% 三个数互相矛盾」：不成立</span><span class="tier l1">跳升里真实采用占多少：线索</span><span class="tier l3">4 人及以下那一档在 2025-12 到 2026-05 之间没有显著变化：确认</span><span class="tier l1">就业影响层：线索</span><span class="tier l0">共识差距这条腿：不成立</span><span class="tier l0">投资层：不定级</span></div>
+<p class="tierkey">灰色虚框＝非定级或另记类收尾（不成立／空白／未证实／不定级／另记），不是禁用，也不是没加载完。</p>
+<p class="lede">美国唯一一套双周更新的企业 AI 采用率，在 2025-11-17 把问题从「用 AI 生产商品或服务」改成「在任一业务职能中使用 AI」，水平随之跳升，新旧两条序列之间观察到的相对水平差按行业在 47% 到 159% 之间。统计局自己为此另立了一条时间序列并保留旧表，联邦储备理事会独立量化了跳幅——<strong>所以这不是一个被隐瞒的断点，而是一个被公开记录、只做过近似桥接的断点</strong>：跳升里有多少是真实采用、多少是问法变宽和填报意愿上升，统计局论文用补充问卷做过一次粗略桥接，但没有给出拆分。与此同时流传的三个采用率 18%、78%、41% 并不矛盾，它们问的是三群不同的人、用三个不同的分母；原数不能直接互换，要先统一对象、权重、定义和时间窗口。</p>
+<p class="meta">信号日 未定 · 窗口 6 到 12 个月 · 作者 Claude · 复核 Codex (gpt-6.1-sol)</p>
+<div class="track dense"><div class="base"></div><div class="span" style="left:0.8%;width:87.0%"></div><div class="dot start" style="left:0.8%" title="2025-11-17"></div><div class="dot ev" style="left:5.0%" title="2025-12-04"></div><div class="dot ev" style="left:35.0%" title="2026-04-03"></div><div class="dot ev" style="left:41.8%" title="2026-04"></div><div class="dot ev" style="left:47.2%" title="2026-05-22"></div><div class="dot ev" style="left:49.8%" title="2026-06-01"></div><div class="dot ev" style="left:87.8%" title="2026-10"></div><span class="lab" style="left:0.8%;top:0px" title="11-17 核心问题改写：从「用 AI 生产商品或服务」改为「在任一业务职能中使用 AI」">11-17 核心问题改写：从「用 AI 生产商品或服务」改为「在任一业务职能中使用 AI」</span><span class="lab" style="left:5.0%;top:64px" title="12-04 新序列自这一期数据发布开始；旧序列保留在「AI Core Questions (Original)」表里">12-04 新序列自这一期数据发布开始；旧序列保留在「AI Core Questions (Original)」表里</span><span class="lab" style="left:35.0%;top:19px" title="04-03 联邦储备理事会 FEDS Note 给出新旧序列的相对水平差：按行业 47%（专业服务）到 159%（制造业）">04-03 联邦储备理事会 FEDS Note 给出新旧序列的相对水平差：按行业 47%（专业服务）到 159%（制造业）</span><span class="lab clamped" style="left:41.8%;top:83px" title="2026-04 统计局研究论文 CES 26-25：18% 企业／32% 按就业加权，并自述跳升部分来自问法变更（月份口径）">2026-04 统计局研究论文 CES 26-25：18% 企业／32% 按就业加权，并自述跳升部分来自问法变更（月份口径）</span><span class="lab" style="left:47.2%;top:0px" title="05-22 统计局专题页（页面标注的修订日）：20 人以上企业上升，4 人及以下没有显著变化">05-22 统计局专题页（页面标注的修订日）：20 人以上企业上升，4 人及以下没有显著变化</span></div><div class="axis"><span>2025-11-14</span><span>2026-12-19</span></div><ul class="evs show"><li>2025-11-17 核心问题改写：从「用 AI 生产商品或服务」改为「在任一业务职能中使用 AI」（起点） · <a href="https://www.census.gov/hfp/btos/downloads/AI%20Question%20Wording%20Updates.pdf" target="_blank" rel="noopener">原文</a></li><li>2025-12-04 新序列自这一期数据发布开始；旧序列保留在「AI Core Questions (Original)」表里 · <a href="https://www.census.gov/hfp/btos/downloads/AI%20Question%20Wording%20Updates.pdf" target="_blank" rel="noopener">原文</a></li><li>2026-04-03 联邦储备理事会 FEDS Note 给出新旧序列的相对水平差：按行业 47%（专业服务）到 159%（制造业） · <a href="https://www.federalreserve.gov/econres/notes/feds-notes/monitoring-ai-adoption-in-the-u-s-economy-20260403.html" target="_blank" rel="noopener">原文</a></li><li>2026-04 统计局研究论文 CES 26-25：18% 企业／32% 按就业加权，并自述跳升部分来自问法变更（月份口径） · <a href="https://www2.census.gov/library/working-papers/2026/adrm/ces/CES-WP-26-25.pdf" target="_blank" rel="noopener">原文</a></li><li>2026-05-22 统计局专题页（页面标注的修订日）：20 人以上企业上升，4 人及以下没有显著变化 · <a href="https://census.gov/library/stories/2026/05/ai-use-businesses.html" target="_blank" rel="noopener">原文</a></li><li>2026-06-01 圣路易斯联储：用欧盟调查做外部桥接，把约 10%→17% 主要归于问法（推断，不是分解） · <a href="https://www.stlouisfed.org/on-the-economy/2026/jun/measuring-ai-adoption-firms-how-you-ask-matters" target="_blank" rel="noopener">原文</a></li><li>2026-10 CES 26-25R 修订版：§3.1 用补充问卷里的生产用途做近似桥接（月份口径） · <a href="https://www2.census.gov/library/working-papers/2026/adrm/ces/CES-WP-26-25R.pdf" target="_blank" rel="noopener">原文</a></li></ul><p class="small">有 2 个时间点在图上放不下标签，完整清单见上方列表。</p><p class="small">红点是信号日（第二个独立方测出），实心蓝点是确认，虚线圈是我们自己的 agent 记下的日子。窄屏下看列表。</p>
+<div class="key"><div><strong>47%–159%</strong>新旧两条序列之间观察到的相对水平差，按行业分（专业服务最低、制造业最高）。量化方是联邦储备理事会；这是两条序列的比较，不是随机改问法测出的因果效应</div><div><strong>18% / 78% / 41%</strong>三个采用率：企业加权的企业占比（统计局 BTOS）、所在企业已采用 AI 的劳动力占比（亚特兰大联储 SBU）、自报用生成式 AI 工作的在职回答者占比（RPS 家庭调查）。<strong>三个分母、三群被问的人：原数不能直接互换，要先统一对象、权重、定义和时间窗口</strong></div><div><strong>13% → 31%</strong>250 人以上企业在问法改写前后的企业加权采用率；20 人以下是 10% → 约 18%。这两段跳幅都不是同一把尺子量出来的</div><div><strong>10%–11%</strong>BTOS 里回答「不知道」的比例。联邦储备理事会把它列为各调查差异的成因之一（填报人与实际使用者之间的信息不对称）</div></div>
+</div></header><nav class="scroll" aria-label="章节"><a href="../index.html">← 全部报告</a><a href="#route">判断路线</a><a href="#principle">原理</a><a href="#check">核对</a><a href="#read">影响与规律</a><a href="#ledger">来源台账</a><a href="#notes">来源与修订</a></nav><main id="main" tabindex="-1">
+<section class="band sec" id="route"><div class="wrap cols"><div><h2>判断路线</h2><ol class="route">
+<li class=""><p><span class="mv">起点</span><span class="st">一条被公开记录的断点。</span>美国唯一一套双周更新的企业 AI 采用率，是统计局的企业趋势与展望调查（BTOS）。它在 <strong>2025-11-17</strong> 改了问法：核心问题从「在<strong>生产商品或服务</strong>中使用 AI」改为「在<strong>任一业务职能</strong>中使用 AI」，未来六个月那一问同样改写。统计局自己的<a href="https://www.census.gov/hfp/btos/downloads/AI%20Question%20Wording%20Updates.pdf" target="_blank" rel="noopener">问法变更说明</a><sup class="led"><a href="#s-9e764005" title="看这条来源在台账里的原文引句">台账</a></sup>写明：新序列从 <strong>2025-12-04</strong> 那一期发布开始。因为伴随新问法出现了水平跳升，<strong>BTOS 为此另立了一条时间序列</strong>；旧数据保留在「AI Core Questions (Original)」表里，新旧两段并排展示，用来说明这个跳升。</p>
+<p>跳了多少，统计局没有给数。给数的是<a href="https://www.federalreserve.gov/econres/notes/feds-notes/monitoring-ai-adoption-in-the-u-s-economy-20260403.html" target="_blank" rel="noopener">联邦储备理事会 2026-04-03 的 FEDS Note</a><sup class="led"><a href="#s-51cd1d0d" title="看这条来源在台账里的原文引句">台账</a></sup>（作者 Jeffrey S. Allen）：按行业看，新序列相对旧序列的<strong>相对水平差</strong>从 <strong>47%（专业服务）到 159%（制造业）</strong>。这是两条序列之间的比较，不是把同一批企业随机分配到新旧问法测出的因果效应。所以只能说「新旧序列之间观察到的差」，不能说「问法造成了 47%–159%」。</p>
+<blockquote>
+<p>这一步的结论：断点不是被隐瞒的，它被发布方自己标出来、被另一家机构量化。<strong>真正难的是分解</strong>——跳升里有多少是真实采用、多少是问法变宽、多少是填报意愿上升。下一节说明：近似桥接有人做过，精确拆分没有。</p>
+</blockquote></li>
+<li class="fix"><p><span class="mv">核对</span><span class="st">统计局自己也只说「部分」。</span><a href="https://www2.census.gov/library/working-papers/2026/adrm/ces/CES-WP-26-25.pdf" target="_blank" rel="noopener">统计局研究论文 CES 26-25</a><sup class="led"><a href="#s-4a8fbe77" title="看这条来源在台账里的原文引句">台账</a></sup>（2026 年 4 月，Bonney、Breaux、Dinlersoz、Foster、Haltiwanger、Pande；采集期 2025-11-17 至 2026-02-08）给的数据是：<strong>18% 的企业</strong>在参考期内使用过 AI，<strong>按就业加权 32%</strong>；问到工作任务时是 23% 的企业、按就业加权 41%。按规模看：250 人以上从 <strong>13% 升到 31%</strong>，20 人以下从 <strong>10% 升到约 18%</strong>。<strong>但论文明写这两段跳幅发生在问法改写前后</strong>，并说改写的用意是「casting a wider net」，以避免低报。</p>
+<p>论文自己的限定也写得很清楚：2025 年末那一跳<strong>可能部分来自问法变更与填报意愿上升</strong>，而不只是真实采用；它的参考期和问法跟工人调查、其他企业调查都不同，<strong>估计值不能直接比较</strong>；改写造成断点，改写前后的水平不能直接比。</p>
+<p><strong>近似桥接有人做过。</strong> 10 月的修订版 <a href="https://www2.census.gov/library/working-papers/2026/adrm/ces/CES-WP-26-25R.pdf" target="_blank" rel="noopener">CES 26-25R</a><sup class="led"><a href="#s-4c5bef0a" title="看这条来源在台账里的原文引句">台账</a></sup>（封面「CES 26-25R October 2026」）§3.1 那段以「Although survey revisions preclude a direct comparison of aggregate pre- and post-revision adoption rates」开头，随后用补充问卷里的业务职能题当「生产商品或服务」的代理：两项职能合并后，过去六个月为 6%、未来六个月为 7%，低于旧问法下的 10% 与 14%。作者据此推断旧问法「likely captured AI use beyond that in production and service provision」，也就是说，<strong>旧的核心问题本身就已经抓到了生产以外的用途</strong>。这是一个职能代理，不是拆分，也不是对问法贡献的估计。同一节第一段把跳升的成因列了三种——换题、联邦停摆期间采用仍在继续、补充问卷里的提示——<strong>没有给出三者各占多少</strong>（第二轮复核指出，原件物理第 13 页／印刷第 10 页）。另一路是<a href="https://www.stlouisfed.org/on-the-economy/2026/jun/measuring-ai-adoption-firms-how-you-ask-matters" target="_blank" rel="noopener">圣路易斯联储 2026-06-01</a><sup class="led"><a href="#s-57dfa8b9" title="看这条来源在台账里的原文引句">台账</a></sup>（Bick、Blandin、Deming、Fuchs-Schündeln、Jessen），借欧盟企业调查里生产用途与任意用途的关系做外部对照，把约 10% 到 17% 的上升主要解释为问法变化，而不是采用突增。这同样是推断，不是用同一批企业算出来的分解；第二轮复核指出，同文后面另有限定（我未自开）。</p>
+<p>我初稿写「旧表保留下来可供对照」也不对。旧表保留的是改写<strong>之前</strong>的序列，<strong>不提供同一期内新旧两问的并行回答</strong>，所以拿它做并行期分解，在设计上就做不到。</p>
+<p>所以「跳升里真实采用占多少」这一层仍是<strong>线索</strong>。两路间接分析不能合成一句「两次证实跳升大部分来自问法」：统计局那段只说明旧问法已经覆盖生产以外的用途，没有估计问法占多少；说「主要来自问法」的只有圣路易斯联储那一篇，而且是借欧盟数据的外推。上一稿写「两次近似桥接、方向一致（跳升大部分来自问法）」，等于替统计局加了一个它没做过的估计，已改。</p></li>
+<li class=""><p><span class="mv">不成立</span><span class="st">三个采用率并不矛盾。</span>流传的三个数经常被并排摆出来当矛盾看。它们不是：</p>
+<p class="twhint">左右滑动看完整表格</p><div class="tw" tabindex="0" role="region" aria-label="表格 1，可横向滚动"><table>
+<thead>
+<tr>
+<th>数字</th>
+<th>问的是谁</th>
+<th>分母</th>
+<th>参考期</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>约 18%</td>
+<td>企业填报人</td>
+<td><strong>企业数</strong>（企业加权）</td>
+<td>最近两周</td>
+<td>BTOS，2025 年末</td>
+</tr>
+<tr>
+<td>约 78%</td>
+<td>企业高管</td>
+<td><strong>劳动力</strong>（所在企业已采用）</td>
+<td>2025 年 11 月</td>
+<td>亚特兰大联储 SBU</td>
+</tr>
+<tr>
+<td>约 41%</td>
+<td>个人</td>
+<td><strong>在职回答者</strong>（本人用生成式 AI 工作；综述写作「劳动力」，直接测量页只限在职者）</td>
+<td>2025 年 11 月</td>
+<td>RPS 家庭调查</td>
+</tr>
+</tbody>
+</table></div>
+<p>联邦储备理事会那篇把成因列得很细，指出<strong>最重要的一条是抽样与分析单位</strong>（企业 vs 个人、企业加权 vs 就业加权）。其余原因包括：问法框定与「使用」是否要求实质性、填报人与实际使用者之间的信息不对称（BTOS 里约 <strong>10%–11%</strong> 答「不知道」）、管理层不知道的影子使用，以及高管问卷的社会称许性偏差。</p>
+<p>同一篇还给了 SBU 的另一个数：按劳动力加权，<strong>约 54%</strong> 的人所在企业在用大模型。它和 78% 的差别来自「AI」与「大模型」两个口径，不是两次测量打架。</p>
+<blockquote>
+<p>所以「三个数互相矛盾」这一层判<strong>不成立</strong>。原数不能直接互换：要比较，先把对象（企业／高管所在企业／个人）、权重（企业数／就业／劳动力）、定义（AI／大模型／生成式 AI）和时间窗口统一起来。</p>
+</blockquote></li>
+<li class=""><p><span class="mv">确认</span><span class="st">最小那一档半年没有显著变化。</span><a href="https://census.gov/library/stories/2026/05/ai-use-businesses.html" target="_blank" rel="noopener">统计局专题页</a><sup class="led"><a href="#s-0b0d94a4" title="看这条来源在台账里的原文引句">台账</a></sup>（页面标注 2026-05-22，复核指出那是元数据修订日；覆盖采集期 2025-12-14 至 2026-05-03，全程在新问法之下）给出：全国在 <strong>17% 到 20%</strong> 之间波动。到期末（2026-05-03），<strong>250 人以上 37%</strong>、100–249 人 32%、<strong>4 人及以下低于 20%</strong>；分行业看，信息业 39.7%、金融保险 33.9%、零售约 14%，全国 19.8%。关键的一句是趋势：<strong>20 人以上企业的使用率在上升，而更小的企业没有显著变化。</strong></p>
+<p>这一层判<strong>确认</strong>，但只到这个范围：<strong>4 人及以下在 2025-12 到 2026-05 之间没有显著变化</strong>。这页不覆盖之后的走势，不能说成「截至 12 月仍停滞」。它整段都在同一把尺子之内，与断点无关。</p>
+<p>日期要分三样写。以改写那一期为例，复核打开的 National.xlsx「Collection and Reference Dates」表写着：202524 期<strong>采集</strong> 2025-11-17 至 11-30，<strong>问的是</strong> 11-03 至 11-16，发布是 12-04。采集期、经济参考期、发布日是三个日期，本报告里凡写「某日起」都按这三样区分。</p>
+<div class="fig"><div class="bars"><div><span>250 人以上</span><span class="b" style="width:100.0%"></span><span>37%</span></div><div><span>100 到 249 人</span><span class="b" style="width:86.5%"></span><span>32%</span></div><div><span>全国</span><span class="b" style="width:53.5%"></span><span>19.8%</span></div><div><span>4 人及以下</span><span class="b h" style="width:51.4%"></span><span>低于 20%（原文未给点值）</span></div></div><p class="cap">按企业规模的采用率，2026-05-03 当期，全程新问法。分母都是企业数。最后一行是上限不是点值——统计局原文写的是「低于 20%」，而且这一档半年里没有显著变化。</p></div></li>
+<li class=""><p><span class="mv">线索</span><span class="st">就业影响目前只有一个对称的小数。</span>CES 26-25 里关于就业的部分：<strong>在使用 AI 的企业里</strong>（不是全部企业），按企业加权，<strong>2.3% 报告因 AI 增加雇员、2.0% 报告减少</strong>，95.7% 没变；按就业加权是 3.7% 与 2.4%（修订版表 4）。另以「至少在一个业务职能用 AI」为分母时，是 3.0% 与 2.3%。从回归看，使用的职能广度和运营投入与雇员减少相关，工作任务广度不显著；<strong>论文明说这些不是因果估计</strong>。另外，57% 的职能采用者只在三个或更少的业务职能里用 AI，最常见的是销售与市场（52%）；77.4% 的现用户预期继续用，10.2% 预期停用。</p>
+<p>这一层只到<strong>线索</strong>：分母是使用者、增减两数接近，加上作者自己否认因果。</p></li>
+<li class=""><p><span class="mv">共识</span><span class="st">这条腿不成立。</span>按 consensus-gap 的规矩，我核了本轮能打开的三处转述，<strong>没有一处把断点前后连成一条曲线</strong>：</p>
+<ul>
+<li>统计局自己的专题页写明了问法改写，并把六个月趋势的起点放在改写之后；</li>
+<li>一个图表页在方法说明里写新旧「作为两条序列」，图注说这张图「保留 2025 年 11 月的问法变更作为可见的断点」，并写明断点处的跳升「反映定义变化，不是采用」；</li>
+<li>一个追踪页写明统计局 2025-11-17 改了两个问题的措辞，并把自己的表起点设在那之后，「所以每个数字都基于最新的问法」。</li>
+</ul>
+<p>而且这不是我运气好：联邦储备理事会那篇引了 Crane、Green 与 Soto（2025）对 <strong>16 份调查</strong>的综述——各调查口径为什么对不上，是一门已经被专门写过的公开知识。</p>
+<blockquote>
+<p>所以这条腿判<strong>不成立</strong>：已确认存在口径差异，但本轮打开的页面没有一处误读，而且更可能的解释是<strong>这件事市场上已经知道</strong>。</p>
+</blockquote></li>
+</ol></div><div><h2 id="principle">原理</h2><h3>为什么「任一业务职能」会让数字跳一级</h3>
+<p>旧问法把 AI 限定在「生产商品或服务」里，这把用 AI 写邮件、做市场文案、筛简历的企业排除在外。新问法覆盖任一业务职能，统计局专题页举的例子就是起草邮件。制造业的相对水平差最大（159%），专业服务最小（47%）。一个可能的解释是，制造业的「生产」所指明确，AI 用在它之外的比例较高。但这只是解释，<strong>相对跳幅的排名推不出「生产以外用途」所占比例的排名</strong>（相对差还取决于各行业旧水平的高低），也不是对制造业的因果分解。</p>
+<div class="fig"><div class="lane"><span class="tag">同一个「采用率」，四处记录，四种含义</span><span class="box ">企业填报 · 旧问法</span><span class="linkstep"><span class="arr">→</span><span class="box t">用 AI 生产商品或服务</span></span><span class="linkstep"><span class="arr">→</span><span class="box ">至 2025-11-16，已另表保留</span></span></div><div class="lane"><span class="tag">企业填报 · 新问法 &gt; [ok]在任一业务职能中使用 AI &gt; 2025-12-04 起，18%→19.8%</span><span class="box ">高管问卷</span><span class="linkstep"><span class="arr">→</span><span class="box ">[ok]所在企业已采用（按劳动力加权）</span></span><span class="linkstep"><span class="arr">→</span><span class="box ">约 78%，大模型约 54%</span></span></div><div class="lane"><span class="tag">个人自报 &gt; [ok]本人用生成式 AI 工作 &gt; 约 41% 劳动力</span><span class="box "></span></div><p class="cap">四行里只有前两行是同一套调查，而它们之间正好隔着一个断点。</p></div>
+<h3>一个断点为什么比一个缺口更难处理</h3>
+<p>缺口是「没有数」，断点是「有两段数，而且都对」。断点的危险在于，不需要任何人造假或误读，就能产生错误结论：只要把两段接起来画一条线，斜率就是假的。这一题里，发布方做对了（另立序列、保留旧表、并排展示），下游也做对了（三处转述都标了断点）。<strong>所以本报告的价值不在于抓到谁错了，而在于把这个事实写下来：分解这件事还没有人做。</strong></p></div></div></section><section class="band sec" id="check"><div class="wrap"><h2>数字核对表</h2><p class="twhint">左右滑动看完整表格</p><div class="tw" tabindex="0" role="region" aria-label="表格 1，可横向滚动"><table>
+<thead>
+<tr>
+<th>数字</th>
+<th>数值类型</th>
+<th>谁说的</th>
+<th>原文怎么写</th>
+<th>快照日</th>
+<th>条件</th>
+<th>我们怎么用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>47%–159%</td>
+<td>跳幅区间（新序列 vs 旧序列）</td>
+<td><a href="https://www.federalreserve.gov/econres/notes/feds-notes/monitoring-ai-adoption-in-the-u-s-economy-20260403.html" target="_blank" rel="noopener">联邦储备理事会 FEDS Note（本轮开过原文）</a><sup class="led"><a href="#s-51cd1d0d" title="看这条来源在台账里的原文引句">台账</a></sup></td>
+<td>按行业，专业服务 47%、制造业 159%</td>
+<td>2026-04-03</td>
+<td>相对跳幅，不是百分点</td>
+<td>采用，作为断点的量级</td>
+</tr>
+<tr>
+<td>18% / 32%</td>
+<td>比例（企业加权 / 就业加权）</td>
+<td><a href="https://www2.census.gov/library/working-papers/2026/adrm/ces/CES-WP-26-25.pdf" target="_blank" rel="noopener">CES 26-25（本轮开过原文）</a><sup class="led"><a href="#s-4a8fbe77" title="看这条来源在台账里的原文引句">台账</a></sup></td>
+<td>参考期内使用过 AI 的企业占比</td>
+<td>采集 2025-11-17 至 2026-02-08</td>
+<td>核心问题参考期是最近两周</td>
+<td>采用，并写明两种加权</td>
+</tr>
+<tr>
+<td>23% / 41%</td>
+<td>比例（企业加权 / 就业加权）</td>
+<td>同上</td>
+<td>报告在<strong>工作任务</strong>中使用 AI</td>
+<td>同上</td>
+<td>参考期是最近六个月；由企业填报人回答，不是工人</td>
+<td>采用，并写明可见性偏差</td>
+</tr>
+<tr>
+<td>13% → 31%</td>
+<td>比例（前后两段）</td>
+<td>同上</td>
+<td>250 人以上企业，问法改写前后</td>
+<td>同上</td>
+<td><strong>横跨断点，两段不同尺</strong></td>
+<td>采用，但禁止相减</td>
+</tr>
+<tr>
+<td>19.8% / 39.7% / 33.9% / 约 14%</td>
+<td>比例（企业加权）</td>
+<td><a href="https://census.gov/library/stories/2026/05/ai-use-businesses.html" target="_blank" rel="noopener">统计局专题页（本轮开过原文）</a><sup class="led"><a href="#s-0b0d94a4" title="看这条来源在台账里的原文引句">台账</a></sup></td>
+<td>全国／信息业／金融保险／零售，期末当期</td>
+<td>2026-05-03</td>
+<td>全程新问法</td>
+<td>采用</td>
+</tr>
+<tr>
+<td>约 78% / 约 54%</td>
+<td>比例（按劳动力加权）</td>
+<td>FEDS Note 引亚特兰大联储 SBU</td>
+<td>所在企业已采用 AI／已用大模型</td>
+<td>2025 年 11 月</td>
+<td>高管问卷，社会称许性偏差</td>
+<td>采用，<strong>不与 18% 相比</strong></td>
+</tr>
+<tr>
+<td>约 41%</td>
+<td>比例（劳动力）</td>
+<td>FEDS Note 引 RPS</td>
+<td>本人用生成式 AI 工作</td>
+<td>2025 年 11 月</td>
+<td>家庭调查，个人自报</td>
+<td>采用，<strong>不与 18% 相比</strong></td>
+</tr>
+<tr>
+<td>约 2% 对约 2%</td>
+<td>比例（企业）</td>
+<td>CES 26-25</td>
+<td>因 AI 减少／增加雇员的企业占比</td>
+<td>同上</td>
+<td>作者明说非因果</td>
+<td>采用，只作线索</td>
+</tr>
+<tr>
+<td>24.7%</td>
+<td>比例（企业加权）</td>
+<td><strong>第三方追踪页转述 BTOS 表</strong></td>
+<td>截至 2026-12-13 两周</td>
+<td>2026-12-13</td>
+<td><strong>本轮未开官方表</strong>（数据页需 JavaScript）</td>
+<td>只作最新一期的量级参考，标明未核原件</td>
+</tr>
+</tbody>
+</table></div><h2>独立来源</h2><p class="twhint">左右滑动看完整表格</p><div class="tw" tabindex="0" role="region" aria-label="表格 1，可横向滚动"><table>
+<thead>
+<tr>
+<th>来源</th>
+<th>方法</th>
+<th>利益关系</th>
+<th>日期</th>
+<th>证明了什么</th>
+<th>分量</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://www.census.gov/hfp/btos/downloads/AI%20Question%20Wording%20Updates.pdf" target="_blank" rel="noopener">统计局问法变更说明（本轮开过原文）</a><sup class="led"><a href="#s-9e764005" title="看这条来源在台账里的原文引句">台账</a></sup></td>
+<td>一手，发布方自述</td>
+<td>当事机构</td>
+<td>—</td>
+<td>改写日期、另立序列、旧表保留</td>
+<td>高</td>
+</tr>
+<tr>
+<td><a href="https://www2.census.gov/library/working-papers/2026/adrm/ces/CES-WP-26-25.pdf" target="_blank" rel="noopener">CES 26-25（本轮开过原文）</a><sup class="led"><a href="#s-4a8fbe77" title="看这条来源在台账里的原文引句">台账</a></sup></td>
+<td>一手研究，用自家微观数据</td>
+<td>同上（<strong>与上行同源</strong>）</td>
+<td>2026 年 4 月</td>
+<td>水平、规模差异，以及「跳升部分来自问法」这句自述</td>
+<td>高</td>
+</tr>
+<tr>
+<td><a href="https://census.gov/library/stories/2026/05/ai-use-businesses.html" target="_blank" rel="noopener">统计局专题页（本轮开过原文）</a><sup class="led"><a href="#s-0b0d94a4" title="看这条来源在台账里的原文引句">台账</a></sup></td>
+<td>一手</td>
+<td>同上（<strong>同源</strong>）</td>
+<td>2026-05-22</td>
+<td>新问法下的半年趋势与规模分化</td>
+<td>高</td>
+</tr>
+<tr>
+<td><a href="https://www.federalreserve.gov/econres/notes/feds-notes/monitoring-ai-adoption-in-the-u-s-economy-20260403.html" target="_blank" rel="noopener">联邦储备理事会 FEDS Note（本轮开过原文）</a><sup class="led"><a href="#s-51cd1d0d" title="看这条来源在台账里的原文引句">台账</a></sup></td>
+<td>用同一套 BTOS 数据做自有分析，并引入另两套调查</td>
+<td><strong>独立于统计局</strong></td>
+<td>2026-04-03</td>
+<td>跳幅的量化，以及三套调查差异的成因</td>
+<td>高</td>
+</tr>
+<tr>
+<td>亚特兰大联储 SBU（<strong>经 FEDS Note 转述，本轮未开原件</strong>）</td>
+<td>高管问卷</td>
+<td>独立</td>
+<td>2025 年 11 月</td>
+<td>78% / 54%</td>
+<td>中（未开原件）</td>
+</tr>
+<tr>
+<td>RPS 家庭调查（<strong>经 FEDS Note 转述，本轮未开原件</strong>）</td>
+<td>个人问卷</td>
+<td>独立</td>
+<td>2025 年 11 月</td>
+<td>41%</td>
+<td>中（未开原件）</td>
+</tr>
+<tr>
+<td>第三方图表页与追踪页</td>
+<td>转述 BTOS 表</td>
+<td>内容获客</td>
+<td>2026</td>
+<td><strong>它们都标了断点</strong></td>
+<td>低（只用来检验共识腿）</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>同源提示</strong>：统计局的三份材料按规矩算<strong>一个来源</strong>。联邦储备理事会那篇用的是同一套 BTOS 数据，所以它对<strong>跳幅</strong>的量化是「同源数据＋自有分析」，算独立判断不算独立测量；它引的 SBU 与 RPS 才是方法独立的另两次测量，但本轮我没有打开那两家的原件。</p>
+<p>缺口：BTOS 官方数据表（含旧问法那张表，以及是否存在并行期）；SBU 与 RPS 的原件；Crane、Green 与 Soto（2025）那份 16 份调查的综述；2026 年 12 月那一期的官方百分比（新闻稿里不写数）。</p></div></section><section class="band sec" id="read"><div class="wrap cols2"><div><h2>为什么大家可能没注意到</h2><ul>
+<li>断点被处理得很规矩，所以它不像一个「事件」——没有争议、没有更正、没有人被指错。</li>
+<li>真正要紧的那句自述（跳升可能部分来自问法与填报意愿）在一篇研究论文里，不在任何一份新闻稿里。</li>
+<li>三个采用率各自有各自的受众（企业统计、高管调查、家庭调查），很少有人需要同时用到三个。</li>
+</ul><h2>可学的规律</h2><ul>
+<li><strong>断点比缺口更危险，因为它不需要任何人犯错，就能得出错误结论。</strong> 两段数都对，接起来画一条线，斜率就是假的。</li>
+<li><strong>发布方把断点标出来，不等于解决了断点。</strong> 标出来解决的是「别人会不会接错」，没有解决「跳升里真实采用占多少」。本报告的价值在后一个问题上。</li>
+<li><strong>「几个数互相矛盾」要先查被问的是谁。</strong> 企业填报人、企业高管、个人，这三群人回答同一个概念，本来就会给出三个数。差距主要来自分析单位，不是诚实度。</li>
+<li><strong>一份研究论文里的自述限定，比任何新闻稿都重要。</strong> 「部分跳升来自问法变更与填报意愿上升」这句话只出现在研究论文里。</li>
+<li><strong>跳幅要写成相对比例还是百分点，必须说清。</strong> 47%–159% 是相对差；在 13%→31% 这种数上，相对和绝对差得很远。</li>
+<li><strong>两条序列之间的差，不是问法的因果效应。</strong> 只有给同一批对象随机分配新旧问法，才能说「问法造成了多少」。</li>
+<li><strong>相对跳幅的排名，推不出成分比例的排名。</strong> 相对差同时取决于旧水平。</li>
+</ul><h2>对 Skills 的启示</h2><ul>
+<li>trace-back：<strong>遇到一条长期序列，先去发布方站内找「问法变更」「口径说明」这类文件</strong>，再看数。这类文件通常不在数据页上，而在下载目录里。</li>
+<li>independent-count：<strong>同一套数据＋自有分析 = 独立判断，不是独立测量</strong>；要找独立测量，看它换没换抽样框和被问的人。</li>
+<li>write-report：<strong>跨断点的两个数禁止相减</strong>，表里要专门标出哪些数横跨断点。</li>
+<li>consensus-gap：<strong>当差异已经被一篇综述专门写过（这里是 16 份调查的综述），「大家没注意到」这条腿基本不可能成立</strong>，先去找有没有这样的综述。</li>
+<li>scout：<strong>查一个「采用率」之前，先把问法原文找出来</strong>；问法的宽窄决定了这个数的量级，比任何抽样细节都重要。</li>
+</ul></div><div><h2>影响</h2><p><strong>事实层。</strong> 任何一条跨越 2025 年 11 月的企业 AI 采用率曲线都不能用来谈斜率。能用来谈斜率的只有 2025-12 之后，而专题页覆盖的那半年给出的是：<strong>20 人以上在升，4 人及以下没有显著变化。</strong></p>
+<p><strong>往前推（我的判断）。</strong> 要看的是精确分解。旧表没有同期并行回答，现有的两路间接分析（统计局修订版 §3.1 的职能代理、圣路易斯联储的外部外推）都不是分解，而且只有后者明说「主要来自问法」。在同一批企业里随机分配新旧问法，能测出新问法的单独效应，目前没有看到；但它拆不完 2025 年那一跳，因为当时换题、停摆、补充问卷提示是同时发生的。</p>
+<p><strong>投资层（不定级）。</strong> 推不出方向：三个口径里没有一个对应可交易的量。</p><h2>可能看错的地方</h2><ul>
+<li>BTOS 官方数据表我没有自己打开；National.xlsx 的采集与参考日期按复核记，旧表不含同期并行回答也是复核指出，与修订版 §3.1 的说法一致。</li>
+<li>24.7% 这个最新值来自第三方追踪页，不是官方表。</li>
+<li>SBU 与 RPS 的数字全部经由联邦储备理事会那篇转述，两家原件本轮未开，所以我对它们各自的问法与分母只有二手描述。</li>
+<li>CES 26-25 与修订版 26-25R 我都只读到字符 10 万处，附录 A 的完整新问法原文在未读部分。</li>
+<li>圣路易斯联储那篇我只取到摘要级内容，文中数值推算的细节未逐字核对。</li>
+<li>「制造业相对差最大可能因为生产所指明确」是我的解释，不是任何一份材料给的归因，也推不出各行业生产以外用途的排名。</li>
+</ul><h2>接下来看什么</h2><ul>
+<li><strong>基线（已经发生）</strong>：统计局修订版 §3.1 的近似桥接（2026-10）；圣路易斯联储的外部桥接（2026-06-01）。</li>
+<li><strong>升级条件（两件事分开验收）</strong>：</li>
+<li>(a) <strong>测量工具出现</strong>：有人在同一批企业里随机分配新旧问法，或同一期内两问并问，并公开结果。这只说明以后能把「问法」从水平里剥出来，<strong>不等于 2025 年那一跳已有答案</strong>。<strong>复查日 2027-06-30。</strong> 到期没有：写明「断点已被标出一年半，仍没有同期两问或随机试验」。</li>
+<li>(b) <strong>2025 年历史跳升有完整答案</strong>：要把换题、停摆期间的采用、补充问卷提示、填报意愿各自的贡献分开，且这些因素是同时发生的。统计局 CES-WP-26-61（2026-09）§3.3 脚注 19 自己写明，这些同时发生的因素妨碍精确估计（第二轮复核核到，我未自开）；AAPOR 的最佳实践也要求两个版本之间「all other factors kept as similar as possible」。所以即使 (a) 发生，这一层也最多从线索升到「新问法的单独效应已测」，历史跳升的完整分解仍可能一直是线索。</li>
+<li><strong>升级条件（最小那一档）</strong>：4 人及以下这一档在 2026-05 之后连续三期出现显著变化。<strong>复查日 2027-03-31。</strong></li>
+<li><strong>证伪条件（对准计量层）</strong>：统计局撤回「另立序列」的处理，把新旧两段合并成一条序列发布——那本报告「断点被公开记录」这一句就要改写。</li>
+<li><strong>证伪条件（对准不成立那一层）</strong>：出现一次统一了对象、权重、定义和时间窗口的并行测量，显示两者仍然差好几倍——那三个数就不只是口径问题。</li>
+<li><strong>要盯的材料</strong>：BTOS 双周数据表（需要能跑 JavaScript 的环境）；亚特兰大联储 SBU 与 RPS 的原件；Crane、Green 与 Soto（2025）的综述。</li>
+</ul></div></div></section><section class="band sec" id="ledger"><div class="wrap"><h2>来源台账</h2><p class="small">正文里每个原文链接后面的「台账」二字，跳到下表对应那一行，那里有逐字引句、打开日期和这条来源用来证明什么。</p><h3>来源台账 · ai-adoption-rate-question-change</h3>
+<h3>本轮打开过原文</h3>
+<ul>
+<li id="s-9e764005">
+<p>问法变更说明 · <a href="https://www.census.gov/hfp/btos/downloads/AI%20Question%20Wording%20Updates.pdf" target="_blank" rel="noopener">https://www.census.gov/hfp/btos/downloads/AI%20Question%20Wording%20Updates.pdf</a>
+  美国统计局企业趋势与展望调查（BTOS）的官方说明。
+  用来证明：断点本身。当前使用那一问由「在生产商品或服务中使用 AI（最近两周）」改为「在任一业务职能中使用 AI」，未来使用那一问同样改写（未来六个月）；<strong>措辞变更日 2025-11-17</strong>，新序列自 <strong>2025-12-04</strong> 那一期发布开始；因为伴随新措辞出现水平跳升，BTOS <strong>另立了一条时间序列</strong>，并把新旧数据并排展示以说明该跳升，旧数据保留在「AI Core Questions (Original)」表中。
+  未读：无（整页已读）。</p>
+</li>
+<li id="s-4a8fbe77">
+<p>2026 年 4 月 · <a href="https://www2.census.gov/library/working-papers/2026/adrm/ces/CES-WP-26-25.pdf" target="_blank" rel="noopener">https://www2.census.gov/library/working-papers/2026/adrm/ces/CES-WP-26-25.pdf</a>
+  《The Microstructure of AI Diffusion: Evidence from Firms, Business Functions, and Worker Tasks》，CES 26-25。作者 Kathryn Bonney、Cory Breaux、Emin Dinlersoz、Lucia Foster（统计局），John Haltiwanger（马里兰大学），Aditya Pande（马里兰大学与统计局）。
+  用来证明：水平、规模分化、以及发布方自己的限定。18% 企业／32% 按就业加权；工作任务 23%／41%；250 人以上在问法改写前后由 13% 升到 31%，20 人以下由 10% 升到约 18%；信息业 38%、专业服务 34%、金融 30%，这些行业的大企业达 50%–60%（按就业加权 60%–70%）；57% 的职能采用者只用在三个或更少职能，销售与市场最常见（52%）；约 2% 报告因 AI 减少雇员、约 2% 报告增加；77.4% 预期继续用、10.2% 预期停用。
+  限定（原文自述）：改写意在 "casting a wider net" 以避免低报；2025 年末的跳升<strong>可能部分来自问法变更与填报意愿上升</strong>；工作任务由企业填报人回答而非工人，存在可见性偏差；参考期与问法与其他调查不同，<strong>估计值不可直接比较</strong>；改写造成断点，前后水平不能直接比；预期值通常高于实现值；回归是条件相关不是因果。
+  参考期：核心问题最近两周；补充问卷覆盖 2025 年 11 月至 2026 年 1 月，采集期 2025-11-17 至 2026-02-08；职能与工作任务问题为最近六个月。
+  未读：正文最后约 2 万字符（本轮读到字符 10 万处），<strong>附录 A 的完整新问法原文就在未读部分</strong>。</p>
+</li>
+<li id="s-0b0d94a4-2">
+<p>页面最后修订 2026-05-22 · <a href="https://census.gov/library/stories/2026/05/ai-use-businesses.html" target="_blank" rel="noopener">https://census.gov/library/stories/2026/05/ai-use-businesses.html</a>
+  统计局专题页，作者 Adam Grundy、Cory Breaux、Dhanapati "Dhan" Khatiwoda。
+  用来证明：新问法下的半年趋势与规模分化。采集期 2025-12-14 至 2026-05-03；全国在 17%–20% 之间，预期使用 20%–23%；期末当期 250 人以上 37%、100–249 人 32%、4 人及以下低于 20%；信息业 39.7%、金融保险 33.9%、零售约 14%、全国 19.8%；<strong>20 人以上企业上升，更小的企业没有显著变化</strong>。页面写明 2025 年 11 月修订了核心问题，并举「起草邮件」为新问法覆盖的例子；第二份 AI 补充问卷自 2025-11-17 开始采集。
+  注意：该页<strong>没有说明</strong>自身估计用的是企业加权还是就业加权。</p>
+</li>
+<li id="s-51cd1d0d">
+<p>2026-04-03 · <a href="https://www.federalreserve.gov/econres/notes/feds-notes/monitoring-ai-adoption-in-the-u-s-economy-20260403.html" target="_blank" rel="noopener">https://www.federalreserve.gov/econres/notes/feds-notes/monitoring-ai-adoption-in-the-u-s-economy-20260403.html</a>
+  联邦储备理事会 FEDS Note，作者 Jeffrey S. Allen。
+  用来证明：跳幅的量化，以及三套调查差异的成因。新序列相对旧序列的跳幅<strong>按行业从 47%（专业服务）到 159%（制造业）</strong>；BTOS 2025 年末约 18%（企业加权，用四期移动平均）；亚特兰大联储 SBU 2025 年 11 月约 78% 的劳动力所在企业已采用 AI、约 54% 所在企业使用大模型（按就业加权）；RPS 家庭调查 2025 年 11 月约 41% 的劳动力自报用生成式 AI 工作。差异成因：抽样与分析单位（<strong>最重要的一条</strong>）、问法框定与使用是否实质、填报人之间的信息不对称（BTOS 约 10%–11% 答「不知道」）、管理层不知道的影子使用、高管问卷的社会称许性偏差。另引 Crane、Green 与 Soto（2025）对 <strong>16 份调查</strong>的综述。
+  用的数据源：BTOS、RPS、亚特兰大联储 SBU。<strong>未提及 Ramp 或任何厂商指数。</strong></p>
+</li>
+<li id="s-ad562ea0">
+<p>2026-12-17 · <a href="https://www.census.gov/newsroom/press-releases/2026/btos-dec-17.html" target="_blank" rel="noopener">https://www.census.gov/newsroom/press-releases/2026/btos-dec-17.html</a>
+  本轮打开以确认一件否定性事实：<strong>这份双周数据发布新闻稿里没有任何 AI 使用百分比</strong>，也没有写参考期，只说数据按双周发布。</p>
+</li>
+</ul>
+<h3>经转述采用（原件本轮未开）</h3>
+<ul>
+<li>亚特兰大联储 Survey of Business Uncertainty（SBU）的 78% 与 54%：经上述 FEDS Note 转述。</li>
+<li>Real-Time Population Survey（RPS）的 41%：同上。</li>
+<li>最新一期约 24.7%（截至 2026-12-13 两周）与 29.0% 预期：来自一个第三方追踪页（programs.com/resources/business-ai-adoption/），该页转述 BTOS 表，并写明统计局 2025-11-17 改了两个问题的措辞、自己的表起点设在那之后。<strong>只作量级参考。</strong></li>
+</ul>
+<h3>用来检验共识腿的转述页（都标了断点）</h3>
+<ul>
+<li id="s-da7e1082"><a href="https://www.drorpoleg.com/charts/btos-ai/" target="_blank" rel="noopener">https://www.drorpoleg.com/charts/btos-ai/</a> · 方法说明写新旧「作为两条序列」；图注说该图「保留 2025 年 11 月的问法变更作为可见的断点」，并写明断点处的跳升「反映定义变化，不是采用」；最新一期日期 2026-12-13（页面正文不给点值，图为 iframe）。</li>
+<li id="s-4bcb2597"><a href="https://programs.com/resources/business-ai-adoption/" target="_blank" rel="noopener">https://programs.com/resources/business-ai-adoption/</a> · 写明措辞变更日与自己表的起点，「所以每个数字都基于最新的问法」。</li>
+<li>统计局自己的专题页（见上）同样写明了变更，并把趋势起点放在变更之后。</li>
+</ul>
+<h3>检索范围</h3>
+<ul>
+<li>用网页检索找问法变更文件与各家测量，关键词为调查名＋question wording＋break in series，以及调查名＋AI use rate 2026 decline；命中后全部回统计局与联邦储备理事会原件。汇编类「2026 年 AI 采用统计」页面一概未作为数量断言的依据。</li>
+</ul>
+<h3>打不开 / 取不到</h3>
+<ul>
+<li id="s-1c49332c"><a href="https://www.census.gov/hfp/btos/data" target="_blank" rel="noopener">https://www.census.gov/hfp/btos/data</a> —— 数据页由 JavaScript 渲染，WebFetch 只拿到「需要启用 JavaScript」的提示，所以<strong>官方数据表（含旧问法那张表）本轮没有取到</strong>，「并行期能否用于分解」只是原则上的推断。</li>
+<li>Crane、Green 与 Soto（2025）那份 16 份调查的综述：本轮未找原件。</li>
+</ul>
+<h3>终审补充（2026-12-19，逐字关键句与取得日期）</h3>
+<p class="twhint">左右滑动看完整表格</p><div class="tw" tabindex="0" role="region" aria-label="来源台账，可横向滚动"><table>
+<thead>
+<tr>
+<th>来源</th>
+<th>地址</th>
+<th>取得</th>
+<th>逐字关键句</th>
+</tr>
+</thead>
+<tbody>
+<tr id="s-4c5bef0a">
+<td>CES 26-25R（修订版，封面 CES 26-25R October 2026）</td>
+<td><a href="https://www2.census.gov/library/working-papers/2026/adrm/ces/CES-WP-26-25R.pdf" target="_blank" rel="noopener">https://www2.census.gov/library/working-papers/2026/adrm/ces/CES-WP-26-25R.pdf</a></td>
+<td>2026-12-19 本轮打开（存档副本 2026-12-17）</td>
+<td>§3.1「Although survey revisions preclude a direct comparison of aggregate pre- and post-revision adoption rates」；两项职能合并 6%（过去六个月）/7%（未来六个月）对旧问法 10%/14%；表 4：AI 使用企业中 2.3% 增员、2.0% 减员、95.7% 不变，就业加权 3.7%/2.4%；§5.3 以职能使用者为分母 3.0%/2.3%（"slightly higher than the full sample"）</td>
+</tr>
+<tr id="s-81823db4">
+<td>论文页</td>
+<td><a href="https://www.census.gov/library/working-papers/2026/adrm/CES-WP-26-25.html" target="_blank" rel="noopener">https://www.census.gov/library/working-papers/2026/adrm/CES-WP-26-25.html</a></td>
+<td>2026-12-19 本轮打开</td>
+<td>发布 2026-04-15、页面修改 2026-10-14；摘要「AI-related employment decreases are rare, occurring in only 2% of firms.」</td>
+</tr>
+<tr id="s-57dfa8b9">
+<td>圣路易斯联储 On the Economy</td>
+<td><a href="https://www.stlouisfed.org/on-the-economy/2026/jun/measuring-ai-adoption-firms-how-you-ask-matters" target="_blank" rel="noopener">https://www.stlouisfed.org/on-the-economy/2026/jun/measuring-ai-adoption-firms-how-you-ask-matters</a></td>
+<td>2026-12-19 本轮打开（存档副本 2026-10-25），只取到摘要级内容</td>
+<td>标题「Measuring AI Adoption among Firms: How You Ask Matters」，2026-06-01，Bick/Blandin/Deming/Fuchs-Schündeln/Jessen；把约 10%→17% 主要归于问法，未做同批企业分解</td>
+</tr>
+<tr>
+<td>BTOS National.xlsx「Collection and Reference Dates」</td>
+<td>（官方数据下载，本轮未自开）</td>
+<td>复核核到</td>
+<td>202524 期采集 2025-11-17 至 11-30，参考期 11-03 至 11-16</td>
+</tr>
+<tr id="s-0b0d94a4">
+<td>统计局专题页</td>
+<td><a href="https://census.gov/library/stories/2026/05/ai-use-businesses.html" target="_blank" rel="noopener">https://census.gov/library/stories/2026/05/ai-use-businesses.html</a></td>
+<td>首版已开</td>
+<td>页面标注 2026-05-22 为修订日（复核指出），原始发布日本轮未取到</td>
+</tr>
+</tbody>
+</table></div>
+<h3>第二轮终审（2026-12-20，Claude）</h3>
+<p>本轮没有新开原件。以下均为第二轮复核核到、我未自开：CES-WP-26-25R §3.1 第一段三种成因（物理 13／印刷 10 页）与「likely captured AI use beyond that in production and service provision」；圣路易斯联储 2026-06-01「A Natural Experiment: Changing the Question」小节及同文后面的限定；CES-WP-26-61（September 2026）§3.3 脚注 19（物理 21–22／印刷 19–20 页）；AAPOR 最佳实践「How can I measure change over time?」中「with all other factors kept as similar as possible across the two versions」。</p></div></section><footer class="band foot" id="notes"><div class="wrap cols2"><div><h3>用到的信息源</h3><ul>
+<li>一手（统计局，按规矩算一个来源）：<a href="https://www.census.gov/hfp/btos/downloads/AI%20Question%20Wording%20Updates.pdf" target="_blank" rel="noopener">问法变更说明</a><sup class="led"><a href="#s-9e764005" title="看这条来源在台账里的原文引句">台账</a></sup>；<a href="https://www2.census.gov/library/working-papers/2026/adrm/ces/CES-WP-26-25.pdf" target="_blank" rel="noopener">CES 26-25 研究论文</a><sup class="led"><a href="#s-4a8fbe77" title="看这条来源在台账里的原文引句">台账</a></sup>；<a href="https://census.gov/library/stories/2026/05/ai-use-businesses.html" target="_blank" rel="noopener">2026-05-22 专题页</a><sup class="led"><a href="#s-0b0d94a4" title="看这条来源在台账里的原文引句">台账</a></sup>。</li>
+<li>一手（外部）：<a href="https://www.federalreserve.gov/econres/notes/feds-notes/monitoring-ai-adoption-in-the-u-s-economy-20260403.html" target="_blank" rel="noopener">联邦储备理事会 2026-04-03 FEDS Note</a><sup class="led"><a href="#s-51cd1d0d" title="看这条来源在台账里的原文引句">台账</a></sup>。</li>
+<li>转述（只用来检验共识腿）：一个图表页与一个追踪页，两者都标了断点。</li>
+<li>检索范围：用网页检索找问法变更文件与各家测量（关键词为调查名＋question wording＋break in series，以及调查名＋2026 adoption），统计局与联邦储备理事会的页面全部回原件。</li>
+</ul><h3>没用到的</h3><ul>
+<li>BTOS 官方数据表（数据页需要 JavaScript，本轮取不到）。</li>
+<li>2026 年 12 月两期新闻稿（通篇不含百分比，已开过确认）。</li>
+<li>亚特兰大联储 SBU 与 RPS 的原件。</li>
+<li>Crane、Green 与 Soto（2025）对 16 份调查的综述。</li>
+</ul></div><div><h3>看过但没采用</h3><ul>
+<li>若干「2026 年 AI 采用统计」汇编页：按既有硬规矩，综述汇编不得作为任何数量断言的依据，只用来找原件。</li>
+<li>第三方追踪页给出的 24.7%：只作量级参考，未核官方表。</li>
+</ul><h3>修订记录</h3><ul>
+<li>12-19 · Claude · 第 55 题，首版。<strong>本题是从一个「两个数打架」的直觉出发，结论却是两处都不成立</strong>：三个采用率不矛盾（三个分母），断点也没有被谁接错（发布方与三处转述都标了）。因此报告的落点改成「分解还没有人做」，并把共识腿判为不成立。写作中坚持了两条硬规矩：汇编页只用来找原件；跨断点的两个数禁止相减。</li>
+<li>12-19 · Claude · 终审（Codex 复核 11 条，结论改后发布）。逐条处理：47%–159% 改写为「新旧序列之间观察到的相对水平差」，不再说问法造成；<strong>撤回「尚无人做分解」</strong>——修订版 CES 26-25R（2026-10）§3.1 以「Although survey revisions」开头那段用补充问卷的生产用途做了近似桥接（6%/7% 对 10%/14%），我打开原件核过；另补圣路易斯联储 2026-06-01 的外部桥接；<strong>撤回「旧表可供并行期对照」</strong>，旧表不含同期新旧两问；就业改为<strong>使用者分母</strong>下增 2.3%、减 2.0%（就业加权 3.7%/2.4%），我核过修订版表 4；「小企业停滞」收窄为 4 人及以下在 2025-12 到 2026-05 之间无显著变化；采集期、参考期、发布日分三样写（202524 期按复核所引 National.xlsx，我未自开），05-22 标为页面修订日；「一对也不能比」改为先统一对象、权重、定义和时间窗口；RPS 的 41% 改为在职回答者；制造业解释降为可能解释，并写明相对跳幅排名推不出成分排名；台账补逐字句与取得日期。共识腿维持不成立。</li>
+<li>2026-12-20 · Claude · 第二轮终审（Codex 第二轮 2 条必须改，结论改后发布），2 条全部采纳。<strong>①</strong> 删去「两次近似桥接、方向一致（跳升大部分来自问法）」：CES-WP-26-25R §3.1 第一段列了换题、停摆期间继续采用、补充问卷提示三种成因但不给占比，6%／7% 对 10%／14% 只是职能代理（原句「likely captured AI use beyond that in production and service provision」），说「主要来自问法」的只有圣路易斯联储那篇外推，且同文另有限定（复核核到、我未自开）；判断路线、往前推两处同步改。<strong>②</strong> 升级条件拆成 (a) 同期两问或随机试验出现、(b) 2025 年历史跳升有完整答案两件，分别验收；(b) 引 CES-WP-26-61 §3.3 脚注 19 与 AAPOR 最佳实践（均为复核核到、我未自开）。层级、信号日、共识腿不动。</li>
+</ul></div></div></footer>
+</main>
+</body></html>

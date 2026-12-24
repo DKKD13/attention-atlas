@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>「因 AI 而起」已经写进标准表单，但公开的数只数到备案这一步</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Noto+Serif+SC:wght@400;600;700&display=swap">
+<meta name="claude:search" content="中文信号判断路线报告集：每份报告讲一个正在发生的 AI 或半导体变化，按判断顺序写先看到什么、核对了什么、为什么升级或降级，附原理示意图、数字核对表、独立来源表和原文链接。版式像周刊社论页，白底黑字配红色强调。">
+<meta name="description" content="ISO 的三张生成式 AI 除外条款（CG 40 47 01 26、CG 40 48、CG 35 08）可以附加到商业综合责任保单上，到 2026 年 4 月已有多家大型承保人提交采用备案。唯一的公开计数（2,369 条，截至 07-31，49 州 + DC）的单位是「承保人或项目 × 表单 × 州」，统计方自己写明它不是保单数，也不证明任何一张已签发的保单附加了该表单；受访的从业者说没人掌握采用家数。专门承保 AI 的产品比这一版除外早约八个月，而且走剩余市场，不在这份备案统计里。截至 12-07，公开材料里未检出对这几个字的司法解释——而这两处说法本身也都是有范围的。">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#10191e);--ink:light-dark(#121212,#e9eef0);--mute:light-dark(#4d5559,#a9b6bc);
+--red:light-dark(#e3120b,#ff5a4e);--slate:light-dark(#2e6f8e,#7fb6d0);--panel:light-dark(#e3ecf0,#18262d);
+--rule:light-dark(#d2d9dc,#2b3b43);--hi:light-dark(#fde3e1,#3a1d1c);
+--on-red:light-dark(#ffffff,#10191e);--down-ink:light-dark(#a10c07,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.75 Inter,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Source Serif 4","Noto Serif SC","Songti SC",serif;line-height:1.2;margin:0}
+h1{font-size:clamp(30px,4.6vw,46px)}
+h2{font-size:clamp(24px,3.2vw,34px);margin-bottom:12px}
+h3{font-size:20px;margin:30px 0 10px}
+a{color:var(--slate);text-underline-offset:2px;overflow-wrap:anywhere}
+p,li,td,th,code,.lede,.key div{overflow-wrap:anywhere}
+p{margin:0 0 14px}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding-block:clamp(26px,4vw,56px);padding-inline:max(5vw,16px)}
+.top{border-bottom:1px solid var(--rule)}
+.tab{display:inline-flex;align-items:center;min-height:44px;background:var(--red);color:var(--on-red);font-weight:600;font-size:14px;padding:3px 12px;margin-bottom:18px;text-decoration:none}
+.lede{font-size:19px;max-width:780px;margin-top:16px}
+.small{font-size:14px;color:var(--mute)}
+.tiers{display:flex;flex-wrap:wrap;align-items:flex-start;gap:6px;margin:12px 0 4px}
+.tier{display:inline-block;max-width:100%;font-size:14px;font-weight:600;line-height:1.4;padding:3px 8px;border:1.5px solid var(--red);color:var(--red);text-wrap:pretty}
+.tier.l1{border-color:var(--mute);color:var(--mute)}
+.tier.l0{border:1.5px dashed var(--mute);color:var(--mute);font-weight:400}
+.tier.l3{background:var(--slate);border-color:var(--slate);color:var(--on-red)}
+.meta{font-size:14px;color:var(--mute);margin-top:8px}
+.tierkey{margin:6px 0 0;font-size:13px;color:var(--mute)}
+.foot .cols2>div>h3:first-child{margin-top:0}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+.ver{display:inline-flex;border:1.5px solid var(--ink);margin:0 0 18px 10px;vertical-align:top;font-size:14px}
+.ver a{display:inline-flex;align-items:center;min-height:44px;padding:3px 12px;color:var(--ink);text-decoration:none}
+.ver a[aria-current=page]{background:var(--ink);color:var(--bg);font-weight:600}
+.ver a:focus-visible{outline:3px solid var(--slate);outline-offset:2px}
+.vernote{font-size:13px;color:var(--mute);margin:-8px 0 12px}
+nav.scroll{display:flex;gap:18px;white-space:nowrap;overflow-x:auto;padding:4px max(5vw,16px);border-bottom:1px solid var(--rule);font-size:15px;background:var(--bg)}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
+nav a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;color:var(--ink);text-decoration:none;border-bottom:2px solid transparent;flex:none}
+nav a:is(:hover,:focus-visible){border-color:var(--red)}
+.track{position:relative;height:104px;margin-top:22px}
+.track .base{position:absolute;left:0;right:0;top:48px;height:2px;background:var(--rule)}
+.track .span{position:absolute;top:47px;height:4px;background:var(--slate)}
+.dot{position:absolute;top:42px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--bg);border:3px solid var(--slate)}
+.dot.sig{background:var(--red);border-color:var(--red)}
+.dot.ok{background:var(--slate)}
+.dot.us{border-color:var(--mute);border-style:dashed}
+.lab{position:absolute;font-size:13px;line-height:1.25;white-space:nowrap;color:var(--mute);max-width:min(320px,100%);overflow:hidden;text-overflow:ellipsis}
+.lab.r{transform:translateX(-100%)}
+.lab.clamped{transform:none}
+.lab.sig{color:var(--red);font-weight:600}
+.axis{display:flex;justify-content:space-between;font-size:12.5px;color:var(--mute)}
+.evs{display:block;font-size:13.5px;color:var(--mute);line-height:1.6;margin:6px 0 0;padding-left:18px}
+.evs.show{display:block}
+@media(max-width:700px){.lab{display:none}.track{height:44px}.track .base,.track .span{top:20px}.dot{top:14px}.track.dense{display:none}}
+.key{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-top:22px;border-top:2px solid var(--ink)}
+.key div{padding:14px 16px 14px 0;border-bottom:1px solid var(--rule)}
+.key strong{display:block;font-size:28px;font-family:"Source Serif 4","Noto Serif SC",serif;line-height:1.15}
+.key div:first-child strong{color:var(--ink)}
+.sec{border-top:6px solid var(--ink)}
+.cols{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+.cols2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+@media(max-width:860px){.cols,.cols2{grid-template-columns:1fr}}
+.panel{background:var(--panel);padding:18px 20px}
+ol.route{list-style:none;padding:0;margin:0;border-left:2px solid var(--rule)}
+ol.route>li{position:relative;padding:0 0 24px 22px}
+ol.route>li::before{content:"";position:absolute;left:-7px;top:9px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--mute)}
+ol.route>li.up::before{background:var(--red);border-color:var(--red)}
+ol.route>li.down::before{background:var(--bg);border-color:var(--red)}
+ol.route>li.fix::before{background:var(--mute);border-color:var(--mute)}
+ol.route>li.end::before{background:var(--ink);border-color:var(--ink)}
+.mv{display:inline-block;font-size:13px;font-weight:600;padding:0 8px;margin-right:8px;border-radius:2px;background:var(--panel);color:var(--ink);vertical-align:2px}
+li.up .mv{background:var(--red);color:var(--on-red)}
+li.down .mv{background:var(--hi);color:var(--down-ink)}
+li.end .mv{background:var(--ink);color:var(--bg)}
+.st{font-weight:600}
+.src{font-size:14px;color:var(--mute)}
+sup.led{font-size:11px;line-height:1;margin-left:2px;white-space:nowrap}
+sup.led a{color:var(--mute);text-decoration:none;border-bottom:1px dotted var(--mute)}
+sup.led a:hover,sup.led a:focus{color:var(--ink);border-bottom-color:var(--ink)}
+tr:target,li:target{outline:2px solid var(--red);outline-offset:-2px}
+blockquote{margin:8px 0 14px;padding:6px 14px;border-left:3px solid var(--slate);font-size:15.5px;background:var(--panel)}
+blockquote p{margin:4px 0}
+ul,ol{padding-left:20px;margin:0 0 14px}li{margin-bottom:6px}
+.tw{overflow-x:auto;margin:0 0 18px}
+.tw:focus-visible{outline:2px solid var(--slate);outline-offset:2px}
+.twhint{font-size:13px;color:var(--mute);margin:0 0 4px}
+@media(min-width:760px){.twhint{display:none}}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:14px;line-height:1.55;font-variant-numeric:tabular-nums}
+th,td{text-align:left;vertical-align:top;padding:8px 10px 8px 0;border-bottom:1px solid var(--rule)}
+th{border-bottom:2px solid var(--ink);font-weight:600;white-space:nowrap}
+.fig{margin:6px 0 18px;background:var(--panel);padding:16px 18px}
+.fig .cap{font-size:14px;color:var(--mute);margin-top:10px}
+.lane{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:8px 0}
+.lane .tag{width:100%;font-size:14px;font-weight:600}
+.box{border:1.5px solid var(--ink);padding:3px 8px;font-size:13.5px;background:var(--bg)}
+.box.t{border-color:var(--slate);color:var(--slate)}
+.box.loop{border-color:var(--red);color:var(--red);font-weight:600}
+.arr{color:var(--mute);font-size:14px}
+.linkstep{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;max-width:100%}
+.linkstep .box{white-space:normal}
+.grid100{display:grid;grid-template-columns:repeat(20,1fr);gap:3px;max-width:420px}
+.grid100 i{display:block;aspect-ratio:1;background:var(--rule)}
+.grid100 i.on{background:var(--red)}
+.bars div{display:grid;grid-template-columns:6.5em minmax(0,1fr) 6em;gap:8px;align-items:center;font-size:14px;margin:6px 0}
+.bars span.b{display:block;height:16px;background:var(--slate);min-width:2px}
+.bars span.b.zero{display:none}
+.bars span.b.h{background:var(--red)}
+.gate{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:4px;font-size:13.5px}
+.gate div{padding:10px;background:var(--bg);border-top:3px solid var(--slate)}
+.gate div.open{border-top:3px dashed var(--red)}
+.gate b{display:block;font-size:14px;margin-bottom:4px}
+.foot{border-top:1px solid var(--rule)}
+.cards{display:grid;gap:0;border-top:2px solid var(--ink)}
+.card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,260px);gap:24px;padding:22px 0;border-bottom:1px solid var(--rule);color:var(--ink);text-decoration:none}
+.card:is(:hover,:focus-visible) h3{color:var(--slate)}
+.card:focus-visible{outline:2px solid var(--slate);outline-offset:4px}
+.card:active{background:var(--panel)}
+.card h3{margin:0 0 8px}
+@media(max-width:760px){.card{grid-template-columns:1fr;gap:6px}}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0 18px}
+@media(max-width:600px){.flow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));counter-reset:step}.flow .arr{display:none}.flow .box::before{counter-increment:step;content:counter(step) ". ";color:var(--mute)}}
+.skip{position:absolute;left:16px;top:-48px;background:var(--bg);padding:8px;z-index:10}
+.skip:focus{top:8px}
+.empty{padding:24px 0;border-block:1px solid var(--rule)}
+h1,h2,h3{text-wrap:balance}
+p,li{text-wrap:pretty}
+.key strong,.meta,.axis{font-variant-numeric:tabular-nums}
+</style></head><body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="band top"><div class="wrap">
+<a class="tab" href="../index.html">信息探索报告 · 截至 2026-12-19</a><span class="ver" role="group" aria-label="版本"><a href="ai-exclusions-before-courts.html" data-v="orig">原文</a><a href="ai-exclusions-before-courts.neon.html" data-v="neon" aria-current="page">Neon 润色</a></span><p class="vernote">这一版由 gemini-4-neon 只改了文字：29 段改写，0 段没通过数字和名称核对、保留原文。标题、摘要句、表格、时间线、数字卡片、链接和引文都与原文逐字相同。</p><script>(function(){var K='se-ver';document.querySelectorAll('.ver a').forEach(function(a){a.addEventListener('click',function(){try{localStorage.setItem(K,a.dataset.v);var h=document.documentElement;sessionStorage.setItem('se-y',String(window.scrollY/Math.max(1,h.scrollHeight-h.clientHeight)))}catch(e){}})});try{var y=sessionStorage.getItem('se-y');if(y!==null){sessionStorage.removeItem('se-y');addEventListener('load',function(){var h=document.documentElement;scrollTo(0,parseFloat(y)*(h.scrollHeight-h.clientHeight))})}}catch(e){}})();</script>
+<h1>「因 AI 而起」已经写进标准表单，但公开的数只数到备案这一步</h1>
+<div class="tiers"><span class="tier l3">制度层（标准除外文本存在、已有备案采用）：确认</span><span class="tier l1">覆盖面（有多少张保单真的带着它）：线索</span><span class="tier l0">司法解释（这几个字在 AI 语境下管多宽）：空白（本轮未检出）</span><span class="tier l0">共识差距这条腿：不成立</span><span class="tier l0">投资层：不定级</span><span class="tier l0">价格层：另记</span></div>
+<p class="tierkey">灰色虚框＝非定级或另记类收尾（不成立／空白／未证实／不定级／另记），不是禁用，也不是没加载完。</p>
+<p class="lede">ISO 的三张生成式 AI 除外条款（CG 40 47 01 26、CG 40 48、CG 35 08）可以附加到商业综合责任保单上，到 2026 年 4 月已有多家大型承保人提交采用备案。唯一的公开计数（2,369 条，截至 07-31，49 州 + DC）的单位是「承保人或项目 × 表单 × 州」，统计方自己写明它不是保单数，也不证明任何一张已签发的保单附加了该表单；受访的从业者说没人掌握采用家数。专门承保 AI 的产品比这一版除外早约八个月，而且走剩余市场，不在这份备案统计里。截至 12-07，公开材料里未检出对这几个字的司法解释——而这两处说法本身也都是有范围的。</p>
+<p class="meta">信号日 未定 · 窗口 6 到 18 个月 · 作者 Claude · 复核 Codex gpt-6.1-sol（2026-12-19）</p>
+<div class="track dense"><div class="base"></div><div class="span" style="left:0.8%;width:95.8%"></div><div class="dot start" style="left:0.8%" title="2026-01-01"></div><div class="dot ev" style="left:34.4%" title="2026-04-30"></div><div class="dot ev" style="left:68.7%" title="2026-08-30"></div><div class="dot ev" style="left:73.5%" title="2026-09-16"></div><div class="dot ok" style="left:96.6%" title="2026-12-07"></div><span class="lab" style="left:0.8%;top:0px" title="01-01 ISO 的三张生成式 AI 除外条款可供承保人附加（表单编号里的 01 26 就是生效月份）">01-01 ISO 的三张生成式 AI 除外条款可供承保人附加（表单编号里的 01 26 就是生效月份）</span><span class="lab r" style="left:96.6%;top:0px" title="12-07 执业保险律师撰文：这些除外条款在司法上完全未经检验，没有任何法院解释过">12-07 执业保险律师撰文：这些除外条款在司法上完全未经检验，没有任何法院解释过</span><span class="lab clamped" style="left:34.4%;top:64px" title="04-30 报道称 W.R. Berkley、Chubb、Travelers、伯克希尔、AIG 到 4 月都已备案采用 ISO 表单或自家等价条款（月份为报道口径，具体日期未核）">04-30 报道称 W.R. Berkley、Chubb、Travelers、伯克希尔、AIG 到 4 月都已备案采用 ISO 表单或自家等价条款（月份为报道口径，具体日期未核）</span><span class="lab r" style="left:68.7%;top:19px" title="08-30 云安全联盟把这件事称为「除外潮」，但自己没有给出任何计数">08-30 云安全联盟把这件事称为「除外潮」，但自己没有给出任何计数</span><span class="lab r" style="left:73.5%;top:83px" title="09-16 行业媒体援引一次全州备案检索：49 个州、2,369 条生成式 AI 除外记录">09-16 行业媒体援引一次全州备案检索：49 个州、2,369 条生成式 AI 除外记录</span></div><div class="axis"><span>2025-12-29</span><span>2026-12-19</span></div><ul class="evs show"><li>01-01 ISO 的三张生成式 AI 除外条款可供承保人附加（表单编号里的 01 26 就是生效月份）（起点） · <a href="https://www.insurancejournal.com/magazines/mag-features/2026/12/07/894423.htm" target="_blank" rel="noopener">原文</a></li><li>04-30 报道称 W.R. Berkley、Chubb、Travelers、伯克希尔、AIG 到 4 月都已备案采用 ISO 表单或自家等价条款（月份为报道口径，具体日期未核） · <a href="https://www.insurancebusinessmag.com/us/news/professional-liability/isos-generative-ai-exclusion-is-already-on-thousands-of-cgl-policies-589971.aspx" target="_blank" rel="noopener">原文</a></li><li>08-30 云安全联盟把这件事称为「除外潮」，但自己没有给出任何计数 · <a href="https://labs.cloudsecurityalliance.org/research/csa-research-note-ai-insurance-exclusion-wave-20260830-csa-s/" target="_blank" rel="noopener">原文</a></li><li>09-16 行业媒体援引一次全州备案检索：49 个州、2,369 条生成式 AI 除外记录 · <a href="https://www.insurancebusinessmag.com/us/news/professional-liability/isos-generative-ai-exclusion-is-already-on-thousands-of-cgl-policies-589971.aspx" target="_blank" rel="noopener">原文</a></li><li>12-07 执业保险律师撰文：这些除外条款在司法上完全未经检验，没有任何法院解释过（确认） · <a href="https://www.insurancejournal.com/magazines/mag-features/2026/12/07/894423.htm" target="_blank" rel="noopener">原文</a></li></ul><p class="small">红点是信号日（第二个独立方测出），实心蓝点是确认，虚线圈是我们自己的 agent 记下的日子。窄屏下看列表。</p>
+<div class="key"><div><strong>3 张表单</strong>CG 40 47 01 26（Coverage A 与 Coverage B 都除外）、CG 40 48（整个 Coverage B，即人身与广告损害）、CG 35 08（产品与已完工作业保障部分）</div><div><strong>2,369 条</strong>截至 2026-07-31、49 州加 DC 的备案记录数，单位是「一家承保人或项目 × 一张表单 × 一个州」。统计方自己写明它不是保单数、投保人数或拒赔数，剩余市场也不在内</div><div><strong>未检出</strong>截至 12-07 的公开材料里，未检出对这些 AI 除外条款的司法解释；两处来源本身都带范围限定，本轮也没有做独立判例检索</div></div>
+</div></header><nav class="scroll" aria-label="章节"><a href="../index.html">← 全部报告</a><a href="#route">判断路线</a><a href="#principle">原理</a><a href="#check">核对</a><a href="#read">影响与规律</a><a href="#ledger">来源台账</a><a href="#notes">来源与修订</a></nav><main id="main" tabindex="-1">
+<section class="band sec" id="route"><div class="wrap cols"><div><h2>判断路线</h2><ol class="route">
+<li class=""><p><span class="mv">起点</span><span class="st">一篇由执业保险律师写的行业文章。</span>12-07，Herrick 事务所保险与再保险争议组共同主席 Alan Lyons 在《Insurance Journal》撰文，讲 ISO 的生成式 AI 除外条款和「即将到来的保障之争」。这一步只给了方向：有人在用自己的专业判断说「这件事会打官司」。</p>
+<p class="src">来源：<a href="https://www.insurancejournal.com/magazines/mag-features/2026/12/07/894423.htm" target="_blank" rel="noopener">Insurance Journal, 12-07</a></p></li>
+<li class="fix"><p><span class="mv">往回追</span><span class="st">表单编号给的是版本月份，不是这件事的起点。</span>ISO 的主力除外条款编号是 <strong>CG 40 47 01 26</strong>，后面那个「01 26」是版本月份：2026 年 1 月。另外两张的范围要写准：<strong>CG 40 48 挖掉的是整个 Coverage B（人身与广告损害），不只是广告那一项</strong>；<strong>CG 35 08 动的是产品与已完工作业那个保障部分</strong>。三张都是可选附加，不是强制。</p>
+<p>逐字核到的范围描述：CG 40 47「excludes coverage under Coverage A and Coverage B with respect to bodily injury, property damage」；CG 40 48「excludes coverage under Coverage B with respect to personal and advertising injury」；CG 35 08「excludes coverage under Section I with respect to bodily injury or property damage」（产品／已完工作业保障部分）。</p>
+<p>初稿把 2026 年 1 月当成「这件事的起点」，<strong>这句撤回</strong>。复核指出两处更早的材料：一份 2026-04-13 的律所备忘把 ISO 这三张表单放在 2025 年；还有一份 2024-06-04 起保的实际保单（经法院附件），里面已经带生成式 AI 除外。<strong>这两处本轮我都没有打开</strong>，所以不引它们的内容，只按方向撤回我自己的断言：1 月只是 ISO 这一版表单的版本月份，不是除外条款第一次出现在保单上的时间。</p>
+<p class="src">来源：<a href="https://www.jdsupra.com/legalnews/ai-exclusions-in-insurance-policies-1735637/" target="_blank" rel="noopener">JD Supra 对三张表单范围的逐条说明</a><sup class="led"><a href="#s-6297385e" title="看这条来源在台账里的原文引句">台账</a></sup></p></li>
+<li class="up"><p><span class="mv">升级</span><span class="st">代价在于：改的是自己要遵守的合同。</span>按 scout 的第 8 条，「机构修改自己要遵守的规则、流程或承诺」是分量很高的一类代价，因为它不出现在新闻里，但确实要花钱、要过备案。这里有三处：</p>
+<ol>
+<li><strong>大型承保人提交了采用备案。</strong> 行业媒体 9-16 的报道点名 W.R. Berkley、Chubb、Travelers、伯克希尔·哈撒韦和 AIG：到 4 月，它们都已备案采用 ISO 表单或自家等价条款。备案要过州保险监管机构，不是一句口头表态。</li>
+<li><strong>有人做得更绝。</strong> W.R. Berkley 在董事与高管责任、专业责任、受托责任这几条线上另推「绝对除外」。</li>
+<li><strong>另一头在卖承保。</strong> Armilla 的 AI 责任险 <strong>2025-04-30</strong> 就已发布（Coverholder at Lloyd's，由 Lloyd's 的承保人承保，<strong>通过剩余市场（surplus lines）出单</strong>）；慕尼黑再保险的 aiSure 更早。</li>
+</ol>
+<p>初稿写「两头同时出现，说明它在被定价」，<strong>这句撤回</strong>：承保那一头比 ISO 这版除外早了约八个月，不是同时。它仍然说明这个风险在被定价，但不能当成「两头同步」的证据。另外，Armilla 走的是剩余市场，而下面那份备案统计明确把非准入的剩余市场备案排除在外——两者不在同一个数据集里。（慕再 aiSure 的起始年份本轮未核。）</p>
+<p class="src">来源：<a href="https://www.armilla.ai/resources/armilla-launches-affirmative-ai-liability-insurance-with-lloyds-underwriter-chaucer" target="_blank" rel="noopener">Armilla 官方发布，2025-04-30</a><sup class="led"><a href="#s-1d129b56" title="看这条来源在台账里的原文引句">台账</a></sup></p>
+<p class="src">来源：<a href="https://www.insurancebusinessmag.com/us/news/professional-liability/isos-generative-ai-exclusion-is-already-on-thousands-of-cgl-policies-589971.aspx" target="_blank" rel="noopener">Insurance Business, 9-16</a><sup class="led"><a href="#s-2fd0bb24" title="看这条来源在台账里的原文引句">台账</a></sup>；<a href="https://www.insurancejournal.com/magazines/mag-features/2026/12/07/894423.htm" target="_blank" rel="noopener">Insurance Journal, 12-07</a></p></li>
+<li class="fix"><p><span class="mv">核对</span><span class="st">先把计数单位定下来，数字才有意义。</span>这一题最容易出错的就是「到底有多少」。</p>
+<ul>
+<li><strong>2,369 条</strong>：原始统计方在自己的报告页上写明了方法，初稿说「检索方法没有公开」是错的，<strong>撤回</strong>。它的口径逐字是「A filed form adoption is one carrier or program filing one generative AI exclusion form for use in one state.」——<strong>一家承保人或项目 × 一张表单 × 一个州 = 一条</strong>。截止日是 <strong>2026-07-31</strong>（不是「年中」），范围是 49 个州加哥伦比亚特区（明尼苏达为零）。数据来自公开的 SERFF 备案元数据与备案正文，外加佛州 I-File。核过的是六张表单（CG 40 47、CG 40 48、CG 35 08、CU 34 69、CU 34 70、CX 34 12），险种限于商业责任、商业车险、农场与牧场，<strong>非准入的剩余市场备案不在数据集里</strong>。</li>
+<li>它自己写明的限制更要紧：「The result is not a count of policies, policyholders, insured businesses, claims, or claim denials.」「does not prove that the form was attached to a particular issued policy.」<strong>所以覆盖面压在线索的理由不是「方法不明」，而是「备案不是保单」</strong>——这一点是统计方自己说的。</li>
+<li>标题里的「已经在成千上万张商业综合责任保单上」是媒体的说法，<strong>本轮没有核到支撑它的保单计数</strong>。转述那篇自己也没有给出方法，只写了「A nationwide review of state filings found 2,369 generative AI exclusion records already in force」「across 49 states by mid-2026」。</li>
+<li>行业媒体 8-17 那篇把备案和采用分得很清楚：受访的经纪人说「She believes the increase in filings for the exclusions is likely a prelude to adopting them soon.」，另一位受访者「didn't know how many insurers are adopting them yet」，文章自己写「how widely they're used may not be known for some time, at least until renewals start to come in」。据此，初稿里「已经被广泛附加」这句<strong>删除</strong>。</li>
+<li>云安全联盟 8-30 那份研究笔记把这件事叫「除外潮」，但<strong>它自己一个计数都没给</strong>。它文中的 978%、137% 量的是「AI 相关诉讼」，来自一个法律行业的追踪器，和除外条款不是一回事，<strong>不能相加，也不能互相印证</strong>。</li>
+</ul>
+<div class="fig"><div class="bars"><div><span>备案记录条数</span><span class="b h" style="width:100.0%"></span><span>2,369 条（截至 2026-07-31，49 州 + DC）</span></div><div><span>承保人数</span><span class="b zero" style="width:0.0%"></span><span>本轮未核到</span></div><div><span>带着除外的保单数</span><span class="b zero" style="width:0.0%"></span><span>统计方自己说这个数它不提供</span></div></div><p class="cap">三个量级完全不同的问题，公开材料里只有第一个有数，而它的单位是「承保人或项目 × 表单 × 州」。条长只表示「有没有数」，不表示大小。剩余市场的备案不在这个数据集里。</p></div></li>
+<li class="up"><p><span class="mv">升级</span><span class="st">真正没被测过的是那几个字。</span>12-07 那篇文章里最吃重的一句是：「<strong>目前这些除外条款在司法上未经检验：还没有任何法院解释过这些 AI 除外条款。</strong>」</p>
+<p>三张表单用的都是「arising out of（因……而起）」这个结构。文章指出：这个词组通常被读得很宽，但在条款含义模糊时，法院也可能读窄。而 9-16 那篇报道给出的行业理解是：「<strong>触发点是与 AI 的关联，而不是 AI 参与了多大比例的工作。</strong>」</p>
+<p>两句话合在一起，才是这一题真正的内容：<strong>条款已经生效、已有承保人备案采用，但它管多宽，现在没有人知道，包括写它的人。</strong></p>
+<p>这里的「零判例」要改成有范围的说法：<strong>本轮未检出</strong>。两处来源都有限定：一位执业律师说的是还没有对这些 AI 除外条款的解释，另一家律所则限定在「本所未找到的已报道裁判」。本轮我没有重开这两处去核对限定语原文，也没有做独立的判例检索，所以只能写「截至 12-07 的公开材料里未检出，且这两处本身就是有范围的表述」。</p></li>
+<li class="up"><p><span class="mv">定信号日</span><span class="st">未定，并写清楚什么事会把它定下来。</span>按本项目的定义，信号日是第二个独立方用自己的方法测出同一变化的那天。这里：</p>
+<ul>
+<li>ISO 是行业咨询机构，它出表单是第一次；各承保人提交自家备案（尤其 Berkley 的绝对除外）是第二次独立动作。<strong>但报道只给到「到 4 月」这个月份，没有给到日</strong>，所以我不把它当信号日。</li>
+<li>我更愿意把信号日留给<strong>第一个法院判决</strong>：那是第一次由一个与承保双方都无利害关系的第三方，用自己的方法给这几个字定边界。</li>
+</ul>
+<p>所以信号日写<strong>未定</strong>，并在「接下来看什么」里写明什么事会把它定下来。</p></li>
+<li class="fix"><p><span class="mv">找共识</span><span class="st">这条腿不成立。</span>看起来有一个很顺手的说法：「真正监管 AI 的是保险公司，不是立法者，而市场没注意到。」</p>
+<blockquote>
+<p><strong>这条腿不成立。</strong> 按 consensus-gap 的规矩，要指名一个群体和一句被误读的原文。这里做不到，而且反向材料很多：律师事务所的客户提示、行业媒体、云安全联盟的研究笔记、好几家做追踪的站点，整个 2026 年都在写这件事。连「保险公司才是真正的监管者」这句话本身，都已经是一篇篇文章的标题。</p>
+<p>替代解释有两个：一是<strong>这件事的受众本来就窄</strong>——它直接影响的是风险经理和经纪人，这个圈子里它根本不是新闻；二是<strong>没被讲清的不是「有没有除外」，而是「除外管多宽」</strong>，那个问题现在谁也答不了，因为没有判例。拿「没有判例」当共识差距不成立：这不是市场看错，是事实还没发生。</p>
+</blockquote></li>
+<li class=""><p><span class="st">分开层级。</span></p><ul>
+<li><strong>制度层（标准除外文本存在、已有承保人备案采用）</strong>：<strong>确认</strong>——包括表单编号与范围、备案统计的口径与截止日、点名的承保人。这一层只到这里：<strong>不能扩成「已经附加在大量实际保单上」</strong>。</li>
+<li><strong>覆盖面（多少张保单真的带着它）</strong>：<strong>线索</strong>。备案不是保单，统计方自己说它不提供这个数。</li>
+<li><strong>司法解释</strong>：<strong>空白</strong>，但措辞要准：是「本轮未检出对这几个字的解释」，不是「法院从未解释过 arising out of 这个词组」（那个词组在责任险判例里有大量解释）。</li>
+<li><strong>投资层</strong>：<strong>不定级</strong>。除外条款既可能压低承保人的赔付，也可能把客户推给卖 AI 承保的那一边，我拿不出净方向。</li>
+</ul></li>
+</ol></div><div><h2 id="principle">原理</h2><h3>一张除外条款是怎么生效的</h3>
+<p>ISO（属于 Verisk）是美国财险业的表单咨询机构，它写出标准条款并提交备案；各家承保人可以选择采用、改写或不用。采用也要向各州保险监管机构备案。<strong>所以「ISO 出了一张表单」和「我的保单上有这一条」之间隔着三步</strong>：承保人采用、州里备案通过、经纪人在这张保单上附加。</p>
+<div class="fig"><div class="lane"><span class="tag">一张除外条款要走的四步</span><span class="box ">ISO 写出并备案</span><span class="linkstep"><span class="arr">→</span><span class="box t">承保人决定采用</span></span><span class="linkstep"><span class="arr">→</span><span class="box ">州监管备案（这一步有公开统计）</span></span><span class="linkstep"><span class="arr">→</span><span class="box ">附加到具体保单（没有公开统计）</span></span></div><div class="lane"><span class="tag">另一头：专门的 AI 承保（更早，且走剩余市场）</span><span class="box ">Armilla 2025-04-30 / 慕再 aiSure</span><span class="linkstep"><span class="arr">→</span><span class="box t">把同一个风险重新定价</span></span><span class="linkstep"><span class="arr">→</span><span class="box ">以剩余市场出单</span></span></div><p class="cap">公开的备案统计只量到第三步，第四步没有任何公开计数。下面那条比上面那条早约八个月，而且因为走剩余市场，根本不在备案统计的范围里。</p></div>
+<h3>「因……而起」为什么是关键</h3>
+<p>责任险条款里，「arising out of」是一个范围词。各州对它的解释本来就有一条光谱，不是只有「任何关联」和「近因」两档：有的州要求「但为」关系，有的要求实质因果，有的按保单整体语境定。初稿把它压成两档，<strong>改掉</strong>。</p>
+<p>还有一个常被省掉的分层：<strong>抗辩义务和赔偿义务不是一回事</strong>。抗辩义务通常按诉状指控的范围判断，门槛更低，所以一张带 AI 除外的保单完全可能「要出钱打官司、但最终不赔」。任何关于「这条除外有多厉害」的判断，都要先说是在讲哪一个义务。</p>
+<p>现在没有判例，等于这个范围是未定的——但未定的是「这几个字在 AI 语境下怎么落」，不是「arising out of 从来没被解释过」。</p></div></div></section><section class="band sec" id="check"><div class="wrap"><h2>数字核对表</h2><p class="twhint">左右滑动看完整表格</p><div class="tw" tabindex="0" role="region" aria-label="表格 1，可横向滚动"><table>
+<thead>
+<tr>
+<th>数字</th>
+<th>数值类型</th>
+<th>谁说的</th>
+<th>原文怎么写</th>
+<th>条件</th>
+<th>我们怎么用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CG 40 47 01 26 等三张表单</td>
+<td>编号</td>
+<td>Insurance Journal 12-07；JD Supra 的逐条说明</td>
+<td>CG 40 47「Coverage A and Coverage B … bodily injury, property damage」；CG 40 48「Coverage B … personal and advertising injury」；CG 35 08「Section I … bodily injury or property damage」（产品／已完工作业）</td>
+<td>编号里的「01 26」即版本月份；都是可选附加</td>
+<td>采用；<strong>CG 40 48 是整个 Coverage B，不是只有广告那一项</strong></td>
+</tr>
+<tr>
+<td>2,369 条</td>
+<td>计数（备案记录条数）</td>
+<td>原始统计方自己的报告页（2026 年 8 月发布，8-18 更新）</td>
+<td>「A filed form adoption is one carrier or program filing one generative AI exclusion form for use in one state.」「By July 31, 2,369 records had reached their filed effective dates.」</td>
+<td>截至 <strong>2026-07-31</strong>；49 州 + DC；来自 SERFF 与佛州 I-File；核过六张表单；<strong>剩余市场不在内</strong></td>
+<td>采用；口径按它自己的定义写，撤回初稿「方法没公开」</td>
+</tr>
+<tr>
+<td>它自己的限制</td>
+<td>口径声明</td>
+<td>同上</td>
+<td>「The result is not a count of policies, policyholders, insured businesses, claims, or claim denials.」「does not prove that the form was attached to a particular issued policy.」</td>
+<td>—</td>
+<td>采用；这是覆盖面压在线索的真正理由</td>
+</tr>
+<tr>
+<td>「备案不等于采用」</td>
+<td>口径</td>
+<td>Insurance Journal 8-17</td>
+<td>「the increase in filings for the exclusions is likely a prelude to adopting them soon」；另一位受访者「didn't know how many insurers are adopting them yet」；「how widely they're used may not be known for some time」</td>
+<td>两位受访者</td>
+<td>采用；据此删除「已被广泛附加」</td>
+</tr>
+<tr>
+<td>2025-04-30</td>
+<td>发布日</td>
+<td>Armilla 官方发布</td>
+<td>「Armilla Insurance Services (Armilla), Coverholder at Lloyd's, today announced the launch of its AI Liability Insurance」；条款「offered through surplus lines insurers」</td>
+<td>剩余市场出单</td>
+<td>采用；据此撤回「两头同时出现」</td>
+</tr>
+<tr>
+<td>「成千上万张保单」</td>
+<td>估计</td>
+<td>Insurance Business 标题</td>
+<td>媒体表述</td>
+<td>本轮没有核到支撑的保单计数</td>
+<td><strong>不采用</strong>，只记为媒体说法</td>
+</tr>
+<tr>
+<td>978% / 137%</td>
+<td>增幅（AI 相关诉讼）</td>
+<td>云安全联盟 8-30 笔记，援引法律行业追踪器</td>
+<td>量的是诉讼，不是除外条款</td>
+<td>与本题的计数对象不同</td>
+<td><strong>不采用</strong>，不能与除外条款的数相加</td>
+</tr>
+<tr>
+<td>「未检出判例」</td>
+<td>范围受限的否定</td>
+<td>Insurance Journal 12-07；另一家律所的月度简报</td>
+<td>两处都是有范围的说法：一处讲的是还没有对这些 AI 除外条款的解释，另一处限定在该所未找到的已报道裁判</td>
+<td>截至 12-07；<strong>本轮未重开这两处核对限定语，也没有做独立判例检索</strong></td>
+<td>采用为「空白」这一层，但措辞改成「未检出」，不写「零判例」</td>
+</tr>
+<tr>
+<td>到 4 月已备案的五家</td>
+<td>名单</td>
+<td>Insurance Business 9-16</td>
+<td>W.R. Berkley、Chubb、Travelers、伯克希尔、AIG</td>
+<td>月份口径，未核到具体备案日</td>
+<td>采用，并写明只到月份</td>
+</tr>
+</tbody>
+</table></div><h2>独立来源</h2><p class="twhint">左右滑动看完整表格</p><div class="tw" tabindex="0" role="region" aria-label="表格 1，可横向滚动"><table>
+<thead>
+<tr>
+<th>来源</th>
+<th>方法</th>
+<th>利益关系</th>
+<th>日期</th>
+<th>证明了什么</th>
+<th>分量</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Insurance Journal（执业保险律师撰文）</td>
+<td>条款分析</td>
+<td>作者代理保险争议当事人，立场不中立</td>
+<td>12-07</td>
+<td>表单结构、「因……而起」的争点、零判例</td>
+<td>高（对条款本身），中（对争议走向）</td>
+</tr>
+<tr>
+<td>原始统计方的备案报告页</td>
+<td>公开 SERFF 元数据与备案正文 + 佛州 I-File，逐张表单核对</td>
+<td>做承包商保险内容的机构</td>
+<td>2026 年 8 月（截至 07-31）</td>
+<td>备案口径、州数、六张表单、剩余市场不在内，以及它自己写明的四项限制</td>
+<td>中高（方法与限制都公开，但不是监管机构自己的统计，逐行底表要邮件索取，本轮未取）</td>
+</tr>
+<tr>
+<td>Insurance Business（行业媒体）</td>
+<td>转述上面那份检索</td>
+<td>媒体</td>
+<td>9-16</td>
+<td>备案在多个州铺开，点名五家承保人</td>
+<td>中低（它自己没有给方法；和上面那份算同一个来源）</td>
+</tr>
+<tr>
+<td>Insurance Journal 8-17</td>
+<td>访谈</td>
+<td>媒体 + 两位从业者</td>
+<td>8-17</td>
+<td>备案 ≠ 采用；采用家数无人掌握</td>
+<td>中高（是「不知道有多少」这个结论的直接依据）</td>
+</tr>
+<tr>
+<td>云安全联盟 AI 安全倡议</td>
+<td>定性综述</td>
+<td>行业组织</td>
+<td>8-30</td>
+<td>趋势存在</td>
+<td>低（自己写明没有计数、部分说法只有单一行业来源）</td>
+</tr>
+<tr>
+<td>Armilla（Lloyd's Coverholder）、慕再 aiSure</td>
+<td>产品</td>
+<td>卖方</td>
+<td>2025-04-30 起</td>
+<td>同一个风险有人愿意承保，而且比这一版除外更早</td>
+<td>中（作为「在被定价」的证据，不作规模依据；走剩余市场，不在备案统计内）</td>
+</tr>
+</tbody>
+</table></div>
+<p>三点要如实写明：<strong>2,369 这个精确计数只核到一家原始统计方</strong>，按 independent-count 的规矩，这是来源数量的上限，不是对结果质量的评价；它的底表要邮件索取，本轮没取。<strong>但「只有一家在量」不成立</strong>——复核指出另有一家评级机构做过备案构成分析，<strong>本轮未开原件</strong>，所以只按方向撤回我自己的断言，不引它的数字。<strong>覆盖面压在线索的理由改成「备案不是保单」</strong>，这是统计方自己写明的，不是方法不透明。</p>
+<p>缺口：带 AI 除外的保单占比（没有任何公开统计）；任何一个法院对「因 AI 而起」在 AI 语境下的解释；监管机构自己发布的统计。</p></div></section><section class="band sec" id="read"><div class="wrap cols2"><div><h2>为什么大家可能没注意到</h2><ul>
+<li>这件事的直接受众是风险经理和保险经纪人，在那个圈子里它不是新闻。</li>
+<li>它不在任何一次立法表决里：一条没有投票、没有听证的条款改动，改变了很多企业实际承担的风险。</li>
+<li>表单编号本身就很劝退（CG 40 47 01 26），不容易被当成新闻标题。</li>
+</ul><h2>可学的规律</h2><ul>
+<li><strong>一个风险被挖出保单的同时，有人专门承保它——这是「风险在被定价」最硬的证据</strong>，比任何一份调研都直接。</li>
+<li><strong>「记录条数」这类数字，先问一条记录是什么</strong>。备案记录、保单、承保人是三个量级完全不同的东西。</li>
+<li><strong>零判例不是「证据不足」，是一个确定的事实状态</strong>，应该单独列成一层，叫「空白」。</li>
+<li><strong>一条没有经过立法表决的合同条款，可以比法律更早改变企业的行为</strong>。这类改动藏在表单编号里，不在新闻里。</li>
+</ul><h2>对 Skills 的启示</h2><ul>
+<li>write-report：建议新增一档叫「空白」，用于「这件事确定还没有发生」的层（零判例、零复现、零采用），和「证据不足」区分开。</li>
+<li>scout：「机构修改自己要遵守的条款」这一条，要补上一句「看有没有人反过来把同一个风险当产品卖」。</li>
+</ul></div><div><h2>影响</h2><p><strong>制度层。</strong> 一个风险是否「可保」，往往比它是否被立法规范更早决定企业怎么做。AI 除外条款生效后，企业部署 AI 的实际成本里多了一项：要么自留风险，要么另买专门的 AI 承保。</p>
+<p><strong>往前推（我的判断）。</strong> 真正要盯的不是还有多少家承保人加这一条，而是第一个判决把「因……而起」读宽还是读窄。读宽，企业会被推向专门的 AI 承保产品；读窄，这批条款的实际约束力会大打折扣。</p>
+<p><strong>价格层（单独记）。</strong> 专门的 AI 承保产品的费率，是这件事最直接的价格信号，本轮没有取到。</p><h2>可能看错的地方</h2><ul>
+<li>三张表单都是<strong>可选</strong>附加，不是强制；「备案了」不等于「普遍附加了」——这是统计方自己写明的。</li>
+<li>2,369 的方法是公开的（初稿写「没公开」是错的），但它的单位是「承保人或项目 × 表单 × 州」，而且剩余市场不在内。逐行底表要邮件索取，本轮没取。</li>
+<li>「未检出判例」是截至 12-07 的状态，而且两处来源本身都带范围限定。我没有做独立的判例检索，这一条随时可能变。</li>
+<li>以下材料<strong>本轮都没有打开</strong>：复核指出的两处更早材料（2026-04-13 的律所备忘把表单放在 2025 年；一份 2024-06-04 起保的保单经法院附件已带生成式 AI 除外），以及另一家评级机构的备案构成分析。它们足以让我撤回「1 月是起点」和「只有一家在量」，但我不引它们的内容。</li>
+<li>慕再 aiSure 的起始年份未核。</li>
+<li>这一题的来源都在保险行业内部（代理争议的律师、行业媒体、做内容的统计方），立场都不中立。</li>
+</ul><h2>接下来看什么</h2><p>三件事要分开等，不能混成一条：</p>
+<ul>
+<li><strong>升级条件一（备案这一层的核对）</strong>：自己去 SERFF 取一次原始备案，核对那 2,369 条里的一个子集（比如某三个州的全部记录）。这不抬层级，只验证现有计数。<strong>复查日 2027-03-31。</strong></li>
+<li><strong>升级条件二（覆盖面从线索到信号）</strong>：出现一个<strong>固定样本上的附加率</strong>——某家大型经纪商公布续保组合里带 AI 除外的保单占比，或某州监管机构发布统计。注意「备案数增加」不算，必须是分母固定的比率。<strong>复查日 2027-06-30。</strong> 到期没有：维持线索，并写明「一年里没有任何公开的保单层面计数」。</li>
+<li><strong>升级条件三（司法解释从空白到有）</strong>：出现<strong>某一州法</strong>下<strong>对指定表单编号</strong>的解释，并且要分清它判的是抗辩义务还是赔偿义务。第一份裁判只能回答「那一张表单在那一个州」，不是全题的信号日；同样，一个州的监管机构驳回某张表单，也不自动证伪全国。<strong>复查日 2027-06-30。</strong></li>
+<li><strong>证伪条件</strong>：主要承保人撤回这些表单；或多个州的裁判一致把它读得极窄，让它基本不起作用。（单个州的驳回或单份裁判不构成证伪，理由见上。）</li>
+<li><strong>要盯的材料</strong>：各州保险监管机构的表单备案库；ISO 后续版本的编号（如果出现 07 27 一类的新版本，说明条款在被改写）；专门 AI 承保产品的费率和承保条件；AI 相关责任纠纷的立案。</li>
+</ul></div></div></section><section class="band sec" id="ledger"><div class="wrap"><h2>来源台账</h2><p class="small">正文里每个原文链接后面的「台账」二字，跳到下表对应那一行，那里有逐字引句、打开日期和这条来源用来证明什么。</p><h3>用到的链接（ai-exclusions-before-courts）</h3>
+<blockquote>
+<p>Mac 上的同名文件末尾另有 Codex 在复核轮补的一节；两份内容不同，看的时候两份都要看。</p>
+</blockquote>
+<h3>终审这一轮打开过</h3>
+<ul>
+<li id="s-a146b3be">2026 年 8 月发布（8-18 更新），数据截至 2026-07-31 · <a href="https://tradescoverage.com/reports/genai-exclusion-adoption/" target="_blank" rel="noopener">https://tradescoverage.com/reports/genai-exclusion-adoption/</a> · 2,369 这个数的原始统计方，用来核口径与限制 · 原文关键一句：「A filed form adoption is one carrier or program filing one generative AI exclusion form for use in one state.」「By July 31, 2,369 records had reached their filed effective dates.」「The result is not a count of policies, policyholders, insured businesses, claims, or claim denials.」「does not prove that the form was attached to a particular issued policy.」（来源：公开 SERFF 备案元数据与备案正文 + 佛州 I-File；核过 CG 40 47、CG 40 48、CG 35 08、CU 34 69、CU 34 70、CX 34 12；49 州 + DC，明尼苏达为零；非准入的剩余市场不在数据集里）</li>
+<li id="s-2fd0bb24">2026-09-16 · <a href="https://www.insurancebusinessmag.com/us/news/professional-liability/isos-generative-ai-exclusion-is-already-on-thousands-of-cgl-policies-589971.aspx" target="_blank" rel="noopener">https://www.insurancebusinessmag.com/us/news/professional-liability/isos-generative-ai-exclusion-is-already-on-thousands-of-cgl-policies-589971.aspx</a> · 转述上面那份检索，用来说明二手口径比原件粗 · 原文关键一句：「A nationwide review of state filings found 2,369 generative AI exclusion records already in force」「across 49 states by mid-2026」（没有给方法，也没有给保单计数）</li>
+<li id="s-6f741311">2026-08-17 · <a href="https://www.insurancejournal.com/magazines/mag-features/2026/08/17/881424.htm" target="_blank" rel="noopener">https://www.insurancejournal.com/magazines/mag-features/2026/08/17/881424.htm</a> · 用来删除「已被广泛附加」 · 原文关键一句：「She believes the increase in filings for the exclusions is likely a prelude to adopting them soon.」「He didn't know how many insurers are adopting them yet.」「how widely they're used may not be known for some time, at least until renewals start to come in」</li>
+<li id="s-1d129b56">2025-04-30 · <a href="https://www.armilla.ai/resources/armilla-launches-affirmative-ai-liability-insurance-with-lloyds-underwriter-chaucer" target="_blank" rel="noopener">https://www.armilla.ai/resources/armilla-launches-affirmative-ai-liability-insurance-with-lloyds-underwriter-chaucer</a> · 用来撤回「两头同时出现」 · 原文关键一句：「Armilla Insurance Services (Armilla), Coverholder at Lloyd's, today announced the launch of its AI Liability Insurance」；条款页写明「The insurance products described on this website are offered through surplus lines insurers.」</li>
+<li id="s-6297385e">快照为本轮取页当时 · <a href="https://www.jdsupra.com/legalnews/ai-exclusions-in-insurance-policies-1735637/" target="_blank" rel="noopener">https://www.jdsupra.com/legalnews/ai-exclusions-in-insurance-policies-1735637/</a> · 三张表单的范围 · 原文关键一句：CG 40 47「excludes coverage under Coverage A and Coverage B with respect to bodily injury, property damage」；CG 40 48「excludes coverage under Coverage B with respect to personal and advertising injury」；CG 35 08「excludes coverage under Section I with respect to bodily injury or property damage」</li>
+<li id="s-1d1ad26d">快照为本轮取页当时 · <a href="https://www.mcginnislaw.com/insights/The-Silent-Line-Insurance-Artificial-Intelligence-Coverage-A-Transatlantic-Monthly-Briefing-Issue-No-2" target="_blank" rel="noopener">https://www.mcginnislaw.com/insights/The-Silent-Line-Insurance-Artificial-Intelligence-Coverage-A-Transatlantic-Monthly-Briefing-Issue-No-2</a> · 想核「未检出判例」的限定语与更早的保单，<strong>页面上没有这两样</strong>；只有「到 2026 年 4 月已有大型承保人备案、监管批准逾八成」这类表述 · 原文关键一句：无（需要的句子不在页面上）</li>
+<li id="s-8f864304">快照为本轮取页当时 · <a href="https://www.zellelaw.com/AI_Update_The_Growing_Trend_of_AI-Related_Insurance_Policy_Exclusions" target="_blank" rel="noopener">https://www.zellelaw.com/AI_Update_The_Growing_Trend_of_AI-Related_Insurance_Policy_Exclusions</a> · 想核三张 CGL 表单的范围，<strong>这页不讲 CGL</strong>，只讲董责／专业责任线上的绝对除外与 Hamilton 的条款 · 原文关键一句：无</li>
+</ul>
+<h3>未重开</h3>
+<ul>
+<li>Insurance Journal 2026-12-07 的那篇（起点材料）：终审轮未重开，所以「未检出判例」那句的限定语没有核到逐字。</li>
+<li>云安全联盟 2026-08-30 的研究笔记。</li>
+<li>复核点名但本轮未开的三处：2026-04-13 的律所备忘（把 ISO 三张表单放在 2025 年）、一份 2024-06-04 起保的实际保单（经法院附件，pp.2/3/27）、另一家评级机构的备案构成分析。按 review 的规矩，只据此撤回我自己的断言，不引它们的内容。</li>
+<li>慕尼黑再保险 aiSure 的产品页：未开，起始年份未核。</li>
+<li>原始统计方的逐行底表：需要邮件索取，未取。</li>
+</ul>
+<h3>打不开</h3>
+<ul>
+<li>本轮没有遇到被拒的域名。</li>
+</ul></div></section><footer class="band foot" id="notes"><div class="wrap cols2"><div><h3>用到的信息源</h3><ul>
+<li>行业媒体与律所撰文：Insurance Journal（12-07）、Insurance Business（9-16）。</li>
+<li>行业组织：云安全联盟 AI 安全倡议（8-30）。</li>
+</ul><h3>没用到的</h3><ul>
+<li>各州保险监管机构的原始表单备案文件（本轮没有去取）。</li>
+<li>ISO 表单的正式文本（公开渠道多为付费或会员页）。</li>
+</ul></div><div><h3>看过但没采用</h3><ul>
+<li>多个「AI 除外条款追踪器」类站点：无法确认其检索方法，数字口径不明。</li>
+<li>一起「法院准许就保险公司用 AI 拒赔进行证据开示」的案子：讲的是保险公司自己用 AI，和 AI 除外条款是两件事，不要混。</li>
+</ul><h3>修订记录</h3><ul>
+<li>12-19 · Claude · 第 16 题，首版。起点按表单编号前移到 1 月；覆盖面因为计数单位不清只给线索；司法解释单列为「空白」；共识腿按 consensus-gap 判为不成立并给了两个替代解释。</li>
+<li>2026-12-19 · Codex gpt-6.1-sol 复核，9 条必须改；Claude 终审，逐条回原文核后改写。核到并采纳的：原始统计方的方法其实是公开的（单位「一家承保人或项目 × 一张表单 × 一个州」、截止 2026-07-31、49 州 + DC、SERFF + 佛州 I-File、六张表单、剩余市场不在内），<strong>撤回「检索方法没有公开」</strong>，覆盖面压在线索的理由改成统计方自己写的「备案不是保单」；CG 40 48 改为整个 Coverage B、CG 35 08 改为产品／已完工作业保障部分；Insurance Journal 8-17 把备案与采用分开、受访者「didn't know how many insurers are adopting them yet」→ <strong>删除「已被广泛附加」</strong>；Armilla 2025-04-30 发布且走剩余市场 → <strong>撤回「两头同时出现」</strong>；「零判例」改成有范围的「未检出」；「接下来看什么」拆成备案核对 / 固定样本的附加率 / 指定表单与州法的司法解释三条，并写明单个州的驳回或单份裁判既不是全题信号日也不是证伪；原理一节补上抗辩义务与赔偿义务的分层，并把「arising out of」从两档改成一条光谱。</li>
+<li>2026-12-19 · 未照搬的复核意见：2026-04-13 的律所备忘（把表单放在 2025 年）、一份 2024-06-04 起保的保单（经法院附件已带生成式 AI 除外）、另一家评级机构的备案构成分析，以及两处「未检出判例」的限定语原文——<strong>本轮都没有打开</strong>。按 review 的规矩，只按方向撤回我自己的三处断言（1 月是起点、两头同时出现、只有一家在量），不引复核给的内容。</li>
+</ul></div></div></footer>
+</main>
+</body></html>

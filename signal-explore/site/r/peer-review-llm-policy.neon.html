@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>21% 与 1% 夹不住同一个比例；会议自己做的随机实验给出的是 22.5%</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Noto+Serif+SC:wght@400;600;700&display=swap">
+<meta name="claude:search" content="中文信号判断路线报告集：每份报告讲一个正在发生的 AI 或半导体变化，按判断顺序写先看到什么、核对了什么、为什么升级或降级，附原理示意图、数字核对表、独立来源表和原文链接。版式像周刊社论页，白底黑字配红色强调。">
+<meta name="description" content="「两成同行评审是 AI 写的」出自一家检测厂商对 ICLR 2026 评审的分类输出；「约 1%」是 ICML 2026 用 PDF 水印抓到的、适用禁用政策的违规评审占全部评审的比例。两个数来自不同会议、不同政策、不同对象，不构成同一个真实比例的上下限。真正测到中间那一段的，是 ICML 自己做的一次随机实验加匿名事后问卷（1,486 人）：在禁用政策下有 22.5% 的评审人自报用过大模型，同样 22.5% 自报有过政策不允许的用法；在允许的政策下是 91.5% 与 36.5%。水印原文只说「评审人在撰写评审的某个环节用过大模型」，并明说不对质量和意图作判断。">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#10191e);--ink:light-dark(#121212,#e9eef0);--mute:light-dark(#4d5559,#a9b6bc);
+--red:light-dark(#e3120b,#ff5a4e);--slate:light-dark(#2e6f8e,#7fb6d0);--panel:light-dark(#e3ecf0,#18262d);
+--rule:light-dark(#d2d9dc,#2b3b43);--hi:light-dark(#fde3e1,#3a1d1c);
+--on-red:light-dark(#ffffff,#10191e);--down-ink:light-dark(#a10c07,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.75 Inter,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Source Serif 4","Noto Serif SC","Songti SC",serif;line-height:1.2;margin:0}
+h1{font-size:clamp(30px,4.6vw,46px)}
+h2{font-size:clamp(24px,3.2vw,34px);margin-bottom:12px}
+h3{font-size:20px;margin:30px 0 10px}
+a{color:var(--slate);text-underline-offset:2px;overflow-wrap:anywhere}
+p,li,td,th,code,.lede,.key div{overflow-wrap:anywhere}
+p{margin:0 0 14px}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding-block:clamp(26px,4vw,56px);padding-inline:max(5vw,16px)}
+.top{border-bottom:1px solid var(--rule)}
+.tab{display:inline-flex;align-items:center;min-height:44px;background:var(--red);color:var(--on-red);font-weight:600;font-size:14px;padding:3px 12px;margin-bottom:18px;text-decoration:none}
+.lede{font-size:19px;max-width:780px;margin-top:16px}
+.small{font-size:14px;color:var(--mute)}
+.tiers{display:flex;flex-wrap:wrap;align-items:flex-start;gap:6px;margin:12px 0 4px}
+.tier{display:inline-block;max-width:100%;font-size:14px;font-weight:600;line-height:1.4;padding:3px 8px;border:1.5px solid var(--red);color:var(--red);text-wrap:pretty}
+.tier.l1{border-color:var(--mute);color:var(--mute)}
+.tier.l0{border:1.5px dashed var(--mute);color:var(--mute);font-weight:400}
+.tier.l3{background:var(--slate);border-color:var(--slate);color:var(--on-red)}
+.meta{font-size:14px;color:var(--mute);margin-top:8px}
+.tierkey{margin:6px 0 0;font-size:13px;color:var(--mute)}
+.foot .cols2>div>h3:first-child{margin-top:0}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+.ver{display:inline-flex;border:1.5px solid var(--ink);margin:0 0 18px 10px;vertical-align:top;font-size:14px}
+.ver a{display:inline-flex;align-items:center;min-height:44px;padding:3px 12px;color:var(--ink);text-decoration:none}
+.ver a[aria-current=page]{background:var(--ink);color:var(--bg);font-weight:600}
+.ver a:focus-visible{outline:3px solid var(--slate);outline-offset:2px}
+.vernote{font-size:13px;color:var(--mute);margin:-8px 0 12px}
+nav.scroll{display:flex;gap:18px;white-space:nowrap;overflow-x:auto;padding:4px max(5vw,16px);border-bottom:1px solid var(--rule);font-size:15px;background:var(--bg)}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
+nav a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;color:var(--ink);text-decoration:none;border-bottom:2px solid transparent;flex:none}
+nav a:is(:hover,:focus-visible){border-color:var(--red)}
+.track{position:relative;height:104px;margin-top:22px}
+.track .base{position:absolute;left:0;right:0;top:48px;height:2px;background:var(--rule)}
+.track .span{position:absolute;top:47px;height:4px;background:var(--slate)}
+.dot{position:absolute;top:42px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--bg);border:3px solid var(--slate)}
+.dot.sig{background:var(--red);border-color:var(--red)}
+.dot.ok{background:var(--slate)}
+.dot.us{border-color:var(--mute);border-style:dashed}
+.lab{position:absolute;font-size:13px;line-height:1.25;white-space:nowrap;color:var(--mute);max-width:min(320px,100%);overflow:hidden;text-overflow:ellipsis}
+.lab.r{transform:translateX(-100%)}
+.lab.clamped{transform:none}
+.lab.sig{color:var(--red);font-weight:600}
+.axis{display:flex;justify-content:space-between;font-size:12.5px;color:var(--mute)}
+.evs{display:block;font-size:13.5px;color:var(--mute);line-height:1.6;margin:6px 0 0;padding-left:18px}
+.evs.show{display:block}
+@media(max-width:700px){.lab{display:none}.track{height:44px}.track .base,.track .span{top:20px}.dot{top:14px}.track.dense{display:none}}
+.key{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-top:22px;border-top:2px solid var(--ink)}
+.key div{padding:14px 16px 14px 0;border-bottom:1px solid var(--rule)}
+.key strong{display:block;font-size:28px;font-family:"Source Serif 4","Noto Serif SC",serif;line-height:1.15}
+.key div:first-child strong{color:var(--ink)}
+.sec{border-top:6px solid var(--ink)}
+.cols{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+.cols2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+@media(max-width:860px){.cols,.cols2{grid-template-columns:1fr}}
+.panel{background:var(--panel);padding:18px 20px}
+ol.route{list-style:none;padding:0;margin:0;border-left:2px solid var(--rule)}
+ol.route>li{position:relative;padding:0 0 24px 22px}
+ol.route>li::before{content:"";position:absolute;left:-7px;top:9px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--mute)}
+ol.route>li.up::before{background:var(--red);border-color:var(--red)}
+ol.route>li.down::before{background:var(--bg);border-color:var(--red)}
+ol.route>li.fix::before{background:var(--mute);border-color:var(--mute)}
+ol.route>li.end::before{background:var(--ink);border-color:var(--ink)}
+.mv{display:inline-block;font-size:13px;font-weight:600;padding:0 8px;margin-right:8px;border-radius:2px;background:var(--panel);color:var(--ink);vertical-align:2px}
+li.up .mv{background:var(--red);color:var(--on-red)}
+li.down .mv{background:var(--hi);color:var(--down-ink)}
+li.end .mv{background:var(--ink);color:var(--bg)}
+.st{font-weight:600}
+.src{font-size:14px;color:var(--mute)}
+sup.led{font-size:11px;line-height:1;margin-left:2px;white-space:nowrap}
+sup.led a{color:var(--mute);text-decoration:none;border-bottom:1px dotted var(--mute)}
+sup.led a:hover,sup.led a:focus{color:var(--ink);border-bottom-color:var(--ink)}
+tr:target,li:target{outline:2px solid var(--red);outline-offset:-2px}
+blockquote{margin:8px 0 14px;padding:6px 14px;border-left:3px solid var(--slate);font-size:15.5px;background:var(--panel)}
+blockquote p{margin:4px 0}
+ul,ol{padding-left:20px;margin:0 0 14px}li{margin-bottom:6px}
+.tw{overflow-x:auto;margin:0 0 18px}
+.tw:focus-visible{outline:2px solid var(--slate);outline-offset:2px}
+.twhint{font-size:13px;color:var(--mute);margin:0 0 4px}
+@media(min-width:760px){.twhint{display:none}}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:14px;line-height:1.55;font-variant-numeric:tabular-nums}
+th,td{text-align:left;vertical-align:top;padding:8px 10px 8px 0;border-bottom:1px solid var(--rule)}
+th{border-bottom:2px solid var(--ink);font-weight:600;white-space:nowrap}
+.fig{margin:6px 0 18px;background:var(--panel);padding:16px 18px}
+.fig .cap{font-size:14px;color:var(--mute);margin-top:10px}
+.lane{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:8px 0}
+.lane .tag{width:100%;font-size:14px;font-weight:600}
+.box{border:1.5px solid var(--ink);padding:3px 8px;font-size:13.5px;background:var(--bg)}
+.box.t{border-color:var(--slate);color:var(--slate)}
+.box.loop{border-color:var(--red);color:var(--red);font-weight:600}
+.arr{color:var(--mute);font-size:14px}
+.linkstep{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;max-width:100%}
+.linkstep .box{white-space:normal}
+.grid100{display:grid;grid-template-columns:repeat(20,1fr);gap:3px;max-width:420px}
+.grid100 i{display:block;aspect-ratio:1;background:var(--rule)}
+.grid100 i.on{background:var(--red)}
+.bars div{display:grid;grid-template-columns:6.5em minmax(0,1fr) 6em;gap:8px;align-items:center;font-size:14px;margin:6px 0}
+.bars span.b{display:block;height:16px;background:var(--slate);min-width:2px}
+.bars span.b.zero{display:none}
+.bars span.b.h{background:var(--red)}
+.gate{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:4px;font-size:13.5px}
+.gate div{padding:10px;background:var(--bg);border-top:3px solid var(--slate)}
+.gate div.open{border-top:3px dashed var(--red)}
+.gate b{display:block;font-size:14px;margin-bottom:4px}
+.foot{border-top:1px solid var(--rule)}
+.cards{display:grid;gap:0;border-top:2px solid var(--ink)}
+.card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,260px);gap:24px;padding:22px 0;border-bottom:1px solid var(--rule);color:var(--ink);text-decoration:none}
+.card:is(:hover,:focus-visible) h3{color:var(--slate)}
+.card:focus-visible{outline:2px solid var(--slate);outline-offset:4px}
+.card:active{background:var(--panel)}
+.card h3{margin:0 0 8px}
+@media(max-width:760px){.card{grid-template-columns:1fr;gap:6px}}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0 18px}
+@media(max-width:600px){.flow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));counter-reset:step}.flow .arr{display:none}.flow .box::before{counter-increment:step;content:counter(step) ". ";color:var(--mute)}}
+.skip{position:absolute;left:16px;top:-48px;background:var(--bg);padding:8px;z-index:10}
+.skip:focus{top:8px}
+.empty{padding:24px 0;border-block:1px solid var(--rule)}
+h1,h2,h3{text-wrap:balance}
+p,li{text-wrap:pretty}
+.key strong,.meta,.axis{font-variant-numeric:tabular-nums}
+</style></head><body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="band top"><div class="wrap">
+<a class="tab" href="../index.html">信息探索报告 · 截至 2026-12-19</a><span class="ver" role="group" aria-label="版本"><a href="peer-review-llm-policy.html" data-v="orig">原文</a><a href="peer-review-llm-policy.neon.html" data-v="neon" aria-current="page">Neon 润色</a></span><p class="vernote">这一版由 gemini-4-neon 只改了文字：42 段改写，0 段没通过数字和名称核对、保留原文。标题、摘要句、表格、时间线、数字卡片、链接和引文都与原文逐字相同。</p><script>(function(){var K='se-ver';document.querySelectorAll('.ver a').forEach(function(a){a.addEventListener('click',function(){try{localStorage.setItem(K,a.dataset.v);var h=document.documentElement;sessionStorage.setItem('se-y',String(window.scrollY/Math.max(1,h.scrollHeight-h.clientHeight)))}catch(e){}})});try{var y=sessionStorage.getItem('se-y');if(y!==null){sessionStorage.removeItem('se-y');addEventListener('load',function(){var h=document.documentElement;scrollTo(0,parseFloat(y)*(h.scrollHeight-h.clientHeight))})}}catch(e){}})();</script>
+<h1>21% 与 1% 夹不住同一个比例；会议自己做的随机实验给出的是 22.5%</h1>
+<div class="tiers"><span class="tier l3">制度层（会议写了政策、抓到违规并承担桌拒后果）：确认</span><span class="tier l3">检测器分不开「润色」和「生成」：确认</span><span class="tier l3">评审人自报的使用率与违规率：确认</span><span class="tier l0">「有多少评审把判断交给了模型」：空白（归因缺失）</span><span class="tier l0">「21% 与 1% 夹住真实值」这个说法：不成立</span><span class="tier l1">留痕式政策会不会成为主流：线索</span><span class="tier l0">共识差距这条腿：不成立</span><span class="tier l0">投资层：不定级</span></div>
+<p class="tierkey">灰色虚框＝非定级或另记类收尾（不成立／空白／未证实／不定级／另记），不是禁用，也不是没加载完。</p>
+<p class="lede">「两成同行评审是 AI 写的」出自一家检测厂商对 ICLR 2026 评审的分类输出；「约 1%」是 ICML 2026 用 PDF 水印抓到的、适用禁用政策的违规评审占全部评审的比例。两个数来自不同会议、不同政策、不同对象，不构成同一个真实比例的上下限。真正测到中间那一段的，是 ICML 自己做的一次随机实验加匿名事后问卷（1,486 人）：在禁用政策下有 22.5% 的评审人自报用过大模型，同样 22.5% 自报有过政策不允许的用法；在允许的政策下是 91.5% 与 36.5%。水印原文只说「评审人在撰写评审的某个环节用过大模型」，并明说不对质量和意图作判断。</p>
+<p class="meta">信号日 2026-12-04 · 窗口 3 到 9 个月 · 作者 Claude · 复核 已终审（Codex 11 条，退回重做后重写）</p>
+<div class="track dense"><div class="base"></div><div class="span" style="left:0.8%;width:95.5%"></div><div class="dot start" style="left:0.8%" title="2025-11-18"></div><div class="dot ev" style="left:1.0%" title="2025-11-19"></div><div class="dot ev" style="left:30.8%" title="2026-03-18"></div><div class="dot ev" style="left:31.3%" title="2026-03-20"></div><div class="dot ev" style="left:34.1%" title="2026-03-31"></div><div class="dot ev" style="left:76.4%" title="2026-09-16"></div><div class="dot sig" style="left:96.2%" title="2026-12-04"></div><span class="lab r sig" style="left:96.2%;top:0px" title="12-04 NeurIPS 数据集赛道用同一套水印办法，抓到 25 位评审人（0.7%）与 8 位领域主席（2.1%），桌拒 8 篇">12-04 NeurIPS 数据集赛道用同一套水印办法，抓到 25 位评审人（0.7%）与 8 位领域主席（2.1%），桌拒 8 篇</span><span class="lab" style="left:0.8%;top:0px" title="11-18 检测厂商：ICLR 评审里 21% 被分类为「完全由 AI 生成」">11-18 检测厂商：ICLR 评审里 21% 被分类为「完全由 AI 生成」</span><span class="lab" style="left:1.0%;top:64px" title="11-19 ICLR 就 LLM 生成的论文与评审发回应">11-19 ICLR 就 LLM 生成的论文与评审发回应</span><span class="lab" style="left:30.8%;top:64px" title="03-18 ICML 公告：水印短语命中 795 条、506 人，桌拒 497 篇；原文只说「撰写评审的某个环节用过」">03-18 ICML 公告：水印短语命中 795 条、506 人，桌拒 497 篇；原文只说「撰写评审的某个环节用过」</span><span class="lab" style="left:31.3%;top:19px" title="03-20 论文：允许「润色」的政策目前无法执行（五个检测器、约五万条）">03-20 论文：允许「润色」的政策目前无法执行（五个检测器、约五万条）</span><span class="lab" style="left:34.1%;top:83px" title="03-31 ICLR 回顾：对全部评审跑了两个检测器，不公布数字也不点名工具">03-31 ICLR 回顾：对全部评审跑了两个检测器，不公布数字也不点名工具</span></div><div class="axis"><span>2025-11-15</span><span>2026-12-19</span></div><ul class="evs show"><li>2025-11-18 检测厂商：ICLR 评审里 21% 被分类为「完全由 AI 生成」（起点） · <a href="https://www.pangram.com/blog/pangram-predicts-21-of-iclr-reviews-are-ai-generated" target="_blank" rel="noopener">原文</a></li><li>2025-11-19 ICLR 就 LLM 生成的论文与评审发回应 · <a href="https://blog.iclr.cc/2025/11/19/iclr-2026-response-to-llm-generated-papers-and-reviews/" target="_blank" rel="noopener">原文</a></li><li>2026-03-18 ICML 公告：水印短语命中 795 条、506 人，桌拒 497 篇；原文只说「撰写评审的某个环节用过」 · <a href="https://blog.icml.cc/2026/03/18/" target="_blank" rel="noopener">原文</a></li><li>2026-03-20 论文：允许「润色」的政策目前无法执行（五个检测器、约五万条） · <a href="https://arxiv.org/html/2603.20450v2" target="_blank" rel="noopener">原文</a></li><li>2026-03-31 ICLR 回顾：对全部评审跑了两个检测器，不公布数字也不点名工具 · <a href="https://blog.iclr.cc/2026/03/31/a-retrospective-on-the" target="_blank" rel="noopener">原文</a></li><li>2026-09-16 ICML 自己的随机实验 + 1,486 人匿名问卷：禁用政策下 22.5% 自报用过、22.5% 自报有不允许的用法 · <a href="https://arxiv.org/html/2609.19420v1" target="_blank" rel="noopener">原文</a></li><li><b>2026-12-04 NeurIPS 数据集赛道用同一套水印办法，抓到 25 位评审人（0.7%）与 8 位领域主席（2.1%），桌拒 8 篇（信号日）</b> · <a href="https://blog.neurips.cc/2026/12/04/reflections-on-the-neurips-2026-evaluations-datasets-track/" target="_blank" rel="noopener">原文</a></li></ul><p class="small">有 1 个时间点在图上放不下标签，完整清单见上方列表。</p><p class="small">红点是信号日（第二个独立方测出），实心蓝点是确认，虚线圈是我们自己的 agent 记下的日子。窄屏下看列表。</p>
+<div class="key"><div><strong>21%</strong>检测厂商 2025-11-18 对 ICLR 2026 评审的分类输出，15,899 条落在「完全由 AI 生成」那一档。它不是任何真实比例的上限，是一个分类器在一个会议上的输出</div><div><strong>795 条 / 约 1%</strong>ICML 2026 水印命中、逐条人工复核后的违规评审数，占全部评审约 1%；只覆盖适用「禁止使用」政策的评审人，且只抓把原件喂给模型这一种做法</div><div><strong>22.5% / 22.5%</strong>同一个会议自己的匿名事后问卷：禁用政策组里自报用过大模型的比例，以及自报有过政策不允许用法的比例</div><div><strong>91.5% / 36.5%</strong>允许使用那一组的同两个数——政策一换，自报使用率从两成跳到九成</div><div><strong>497 篇 + 8 篇</strong>两个会议因此桌拒的投稿数。这是本题唯一真金白银的代价</div></div>
+</div></header><nav class="scroll" aria-label="章节"><a href="../index.html">← 全部报告</a><a href="#route">判断路线</a><a href="#principle">原理</a><a href="#check">核对</a><a href="#read">影响与规律</a><a href="#ledger">来源台账</a><a href="#notes">来源与修订</a></nav><main id="main" tabindex="-1">
+<section class="band sec" id="route"><div class="wrap cols"><div><h2>判断路线</h2><ol class="route">
+<li class=""><p><span class="mv">起点</span><span class="st">两个数被摆在一起，但它们不在同一条尺子上。</span>「同行评审里有多少是大模型写的」，流传的是两个数：<strong>21%</strong> 和<strong>约 1%</strong>。</p>
+<p>初稿（也是很多转述）把它们当成同一个真实比例的上限与下限，<strong>这一步现在撤回</strong>。两个数的差别不是宽窄，是对象：</p>
+<ul>
+<li>21% 是一家检测厂商对 <strong>ICLR 2026</strong> 评审跑分类模型的输出，判据是「文本看起来像不像模型写的」。</li>
+<li>约 1% 是 <strong>ICML 2026</strong> 抓到的违规评审在全部评审里的占比，靠的是在 PDF 里埋水印短语；判据是「这份 PDF 有没有被贴进模型」，而且<strong>只对适用「禁止使用」那条政策的评审人成立</strong>。</li>
+</ul>
+<p>不同会议、不同年度、不同政策、不同判据。两个数都可能是对的，但它们<strong>夹不住同一个比例</strong>——就像用「看上去像加班的人占两成」和「门禁记录显示刷卡进楼的占百分之一」去夹「真正加班的比例」。</p></li>
+<li class=""><p><span class="mv">核对一</span><span class="st">21% 是一个分类器的输出，不是一个上限。</span>一手出处是检测厂商自己的页面（2025-11-18，比 ICLR 那份回顾早四个多月）。原文：</p>
+<blockquote>
+<p>「Pangram analyzed every paper and peer review submitted to ICLR and found 21% of reviews show signs of being AI-generated.」</p>
+</blockquote>
+<p>它把每条评审分成五档：完全人写 / 轻度 AI 编辑 / 中度 / 重度 / 完全由 AI 生成。<strong>21%（15,899 条）只数最后一档</strong>，另外「超过一半的评审有某种程度的 AI 参与」。厂商自报的误报率是「test set documents 上万分之一」，并自带限定：</p>
+<blockquote>
+<p>「While Pangram's false positive rate is extremely low, it is non-zero.」</p>
+</blockquote>
+<p>还写明：在用来桌拒或处罚评审人之前，应当先验证可靠性。</p>
+<p>有一处算术对不上：页面说分析了「19,000 papers and 70,000 reviews」，但 15,899 ÷ 21% ≈ 75,710，更接近会议公布的 76,139 条。<strong>所以 21% 的分母不是文中写的 7 万</strong>（这是我的计算，页面没有给出分母）。</p>
+<p class="src">来源：<a href="https://www.pangram.com/blog/pangram-predicts-21-of-iclr-reviews-are-ai-generated" target="_blank" rel="noopener">检测厂商页面，2025-11-18</a><sup class="led"><a href="#s-646a9095" title="看这条来源在台账里的原文引句">台账</a></sup> · <a href="https://r02b.github.io/llm_generated_reviews_iclr" target="_blank" rel="noopener">独立研究者的梳理，2025-11-23</a><sup class="led"><a href="#s-9820b5b4" title="看这条来源在台账里的原文引句">台账</a></sup></p></li>
+<li class=""><p><span class="mv">核对二</span><span class="st">水印证明的是「接触过」，不是「交给了模型」。</span>ICML 的办法完全不同，也更硬（2026-03-18，程序主席 Agarwal、Dudík、Li、Jaggi 与科学诚信主席 Shah 联署）：</p>
+<ul>
+<li>每份投稿 PDF 里都埋了只有模型读得到的隐藏指令，要求它在输出里写进两条短语（从 <strong>17 万条短语词典</strong>里随机选出）；</li>
+<li>命中 <strong>795 条评审（约占全部评审 1%）</strong>，来自 <strong>506 位</strong>适用「禁止使用 LLM」政策的评审人；</li>
+<li><strong>每一条命中都由人工复核</strong>；其中 <strong>51 人</strong>在一半以上的评审里这么做；</li>
+<li>处置：<strong>桌拒 497 篇投稿</strong>（约占投稿 2%，对应 398 位违规的互评评审人），删除被标记的评审，命中过半的评审人移出评审池；</li>
+<li><strong>族系误报概率 0.0001</strong>。</li>
+</ul>
+<p><strong>这里是初稿最该改的一句话。</strong> 公告自己的措辞是「the reviewer used an LLM <strong>at some point when composing the review</strong>」，而且同一段明说「we are not making a judgment call about the quality of flagged reviews or the reviewers' intentions」。所以这 795 条证明的是「撰写过程中接触过模型」，<strong>不是「整份评审或判断交给了模型」</strong>。初稿把它读成后者，等于把一个行为痕迹读成了一个产物属性。</p>
+<p>它自己写明的限制同样关键：水印可以被去掉或绕开，可能只抓得住粗心的用法；模型也可能忽略隐藏指令（截止前测试中多数模型的成功率在 80% 以上）。</p>
+<p class="src">来源：<a href="https://blog.icml.cc/2026/03/18/" target="_blank" rel="noopener">ICML 公告，2026-03-18</a><sup class="led"><a href="#s-75d1945e" title="看这条来源在台账里的原文引句">台账</a></sup></p></li>
+<li class=""><p><span class="mv">核对三</span><span class="st">中间那一段有人测过，而且是会议自己测的。</span>初稿写「中间那一段谁都没测」，<strong>这句话不成立</strong>。2026-09-16，arXiv 2609.19420 公布了一次在 ICML 2026 上做的<strong>随机实验加匿名事后问卷</strong>（作者包括 Microsoft Research、宾夕法尼亚大学、CMU、EPFL 等机构的人）：</p>
+<ul>
+<li>把评审人随机分到<strong>保守政策</strong>（禁止使用）与<strong>宽松政策</strong>两组；</li>
+<li>事后匿名问卷回收 <strong>1,486 份</strong>（评审人、领域主席、高级领域主席）；</li>
+<li>同时对抽样评审跑了检测器（800 条论文随机化评审，另加两组各 500 条）。</li>
+</ul>
+<p>问卷结果：</p>
+<ul>
+<li><strong>保守组</strong>：自报用过大模型 <strong>22.5%</strong>，自报未用 77.5%；自报有过<strong>政策不允许</strong>的用法 <strong>22.5%</strong>。</li>
+<li><strong>宽松组</strong>：自报用过 <strong>91.5%</strong>，自报未用 8.5%；自报有过不允许的用法 <strong>36.5%</strong>。</li>
+</ul>
+<p>检测器那一侧：被判为「完全人写」的比例，保守组 <strong>52.2%</strong>、宽松组 <strong>37.0%</strong>（随机化子样本 48.2% 与 35.4%）。</p>
+<p><strong>于是真正该做的对照出现了，而且在同一个会议、同一条禁用政策之内</strong>：水印抓到的是约 1% 的评审，而同一批人里有 <strong>22.5%</strong> 在匿名问卷上承认有过不允许的用法。差了二十多倍——但要立刻写清楚单位不同：<strong>前者的分母是评审条数，后者的分母是人</strong>。所以这个倍数不是「漏抓了二十倍」，而是「两种口径之间隔着一段没人换算过的距离」。</p>
+<p class="src">来源：<a href="https://arxiv.org/html/2609.19420v1" target="_blank" rel="noopener">arXiv 2609.19420v1，2026-09-16</a><sup class="led"><a href="#s-66007c49" title="看这条来源在台账里的原文引句">台账</a></sup></p></li>
+<li class=""><p><span class="mv">独立性</span><span class="st">这次「会议自己测自己」要在表里写清楚。</span>这篇论文的作者名单里有 <strong>Agarwal、Dudík、Li、Jaggi、Shah</strong>——正是 2026-03-18 那份公告的署名人。所以它<strong>不是第三方对 ICML 的检验，是同一批人换一种方法再测一次</strong>。</p>
+<p>这件事不降低它的价值（当事方公布对自己不利的数，分量反而高），但它改变计数：到 2026-09 为止，<strong>整条线上只有一个独立的测量主体</strong>。</p></li>
+<li class=""><p><span class="mv">核对四</span><span class="st">为什么检测器这条路本身就堵着。</span>2026-03-20 的那篇论文正面量了这件事（Saha、Juneja、Chaudhuri、Sajeevan、Shah、Pruthi，v2 为 06-23）。实验测了五个检测器，包括三个开源零样本（LogLikelihood / Fast-DetectGPT / Binoculars）和两个商用（Pangram / GPTZero），共约五万条评审，其中人写的那部分取自 ChatGPT 之前的 PeerRead（3,499 条）。</p>
+<div class="fig"><div class="bars"><div><span>Pangram 命中 AI-BP</span><span class="b h" style="width:100.0%"></span><span>97.0</span></div><div><span>GPTZero 命中 AI-BP</span><span class="b" style="width:99.0%"></span><span>96.0</span></div><div><span>Fast-DetectGPT 命中 AI-BP</span><span class="b" style="width:74.3%"></span><span>72.1</span></div><div><span>Binoculars 命中 AI-BP</span><span class="b" style="width:22.3%"></span><span>21.6</span></div><div><span>Pangram 误判「人写后 AI 润色」</span><span class="b" style="width:3.2%"></span><span>3.1</span></div><div><span>GPTZero 误判「人写后 AI 润色」</span><span class="b" style="width:3.5%"></span><span>3.4</span></div></div><p class="cap">全部取自表 2 的<strong>难子集</strong>。前四根是 <strong>AI-BP</strong> 这一列的真阳性率——AI-BP 指「只把论文和会议官方评审指引喂给模型、评审人不贡献任何内容」这种生成方式；换成别的生成方式（AI-EP、AI-HI）数值不同。后两根是同一张表 H-AI 列的假阳性率，H-AI 指人写之后用模型润色，而「润色」在多数会议的政策里是允许的，所以那一列是误伤。Fast-DetectGPT 与 Binoculars 带论文上下文时分别是 75.3 与 20.5。</p></div>
+<p>论文的结论句写在表 2 的说明里：「Hence, Polishing-only policies are currently not enforceable.」理由是按 NeurIPS 规模（超过 7.5 万条评审）算，3% 的误伤相当于约 <strong>2,250 次错误指控</strong>（这是论文的推算，不是实际发生）。反过来，在「完全禁用」的政策下，错误走向另一边：人写后润色的评审被判为「Human」而漏掉，Pangram 漏 <strong>74.7%</strong>、GPTZero 漏 <strong>10.5%</strong>。</p>
+<p>另有一组对抗实验（§4.2，用 Undetectable AI 做改写）：<strong>只在「易」子集上报</strong>，Pangram 对完全生成的检出从 100% 掉到 <strong>44.6%</strong>，GPTZero 对润色稿的误伤从 3.0% 升到 <strong>65.6%</strong>。</p>
+<blockquote>
+<p>这一步的结论：<strong>检测器量的是「文本像不像模型写的」，政策管的是「人有没有把判断交给模型」。这两件事在现有工具下分不开。</strong> 这一层定确认，依据是公开协议和可复算的表。</p>
+</blockquote>
+<p class="src">来源：<a href="https://arxiv.org/html/2603.20450v2" target="_blank" rel="noopener">arXiv 2603.20450v2</a><sup class="led"><a href="#s-ab4c05d1" title="看这条来源在台账里的原文引句">台账</a></sup></p></li>
+<li class="up"><p><span class="mv">升级</span><span class="st">第二个会议用同一套办法抓到了，所以信号日是 12-04。</span>初稿把信号日定在 2026-03-18，<strong>撤回</strong>：那是 ICML 发公告的日子，不是同一变化第二次被独立测出的日子。</p>
+<p>2026-12-04，NeurIPS 2026 的「数据集与评测」赛道在会后反思里写明：他们同样在投稿 PDF 里埋隐藏指令来产生可检测水印，<strong>只把水印完整出现（即输出几乎没被改动）的评审或元评审标记出来</strong>，再由赛道主席<strong>逐条人工复核</strong>。最终确认 <strong>25 位评审人（约 0.7%）</strong>与 <strong>8 位领域主席（约 2.1%）</strong>违规，涉及 33 条评审与 12 条元评审。其中 10 人同时是该赛道作者，因此<strong>桌拒 8 篇</strong>，其中两篇本来会被接收。该赛道的政策是评审过程中不允许使用大模型。</p>
+<p>所以<strong>信号日 2026-12-04</strong>：另一个会议、另一批主席、自己的评审群体、自己的人工复核。但要写明一层限定：<strong>用的是同一套仪器</strong>（水印这套办法是从 ICML 那边扩散过来的），所以这是「同一种方法在第二个场景上成立」，不是「两种独立方法互相印证」。</p>
+<p class="src">来源：<a href="https://blog.neurips.cc/2026/12/04/reflections-on-the-neurips-2026-evaluations-datasets-track/" target="_blank" rel="noopener">NeurIPS 数据集赛道反思，2026-12-04</a><sup class="led"><a href="#s-1827e5e6" title="看这条来源在台账里的原文引句">台账</a></sup></p></li>
+<li class="fix"><p><span class="mv">修正</span><span class="st">制度的方向不是「禁用扩散」，是「留痕」。</span>初稿把等待路径写成单向的「别的会议会不会也改成完全禁用」。实际走向是第三种：<strong>要求留痕</strong>。</p>
+<p>ICLR 2027 的评审人 AI 政策页写明，允许「有限而负责任地」用大模型辅助撰写评审，但披露是强制的，而且：</p>
+<blockquote>
+<p>「you will be required to report your original, self-written paper assessment, and any LM interactions」</p>
+</blockquote>
+<p>也就是说，评审人要把<strong>自己原本写的那版评估</strong>和<strong>与模型的交互记录</strong>一并提交到表单里。违规可导致纪律处分，包括桌拒该评审人自己的投稿。</p>
+<p>这条路径和「完全禁用」是两个方向：禁用靠事后抓，留痕靠事前留证据。两条都在走，所以这一层只能是<strong>线索</strong>，不能写成「行业正在收紧到禁用」。</p>
+<p class="src">来源：<a href="https://iclr.cc/Conferences/2027/AIPolicyForReviewers" target="_blank" rel="noopener">ICLR 2027 评审人 AI 政策</a><sup class="led"><a href="#s-959dca87" title="看这条来源在台账里的原文引句">台账</a></sup> · <a href="https://blog.iclr.cc/2026/03/31/a-retrospective-on-the" target="_blank" rel="noopener">ICLR 2026-03-31 回顾</a><sup class="led"><a href="#s-16d85921" title="看这条来源在台账里的原文引句">台账</a></sup></p></li>
+<li class="fix"><p><span class="mv">找共识</span><span class="st">撤回一处我自己的「纠错」，这条腿不成立。</span>初稿指认一份二手综述（2026-05-24）有两处错误。重核之后：</p>
+<ol>
+<li><strong>顺序反了这一处成立</strong>：它说检测厂商是在 ICLR 回顾「Days later」之后发布的，实际是 2025-11-18，比 2026-03-31 的回顾早四个多月。</li>
+<li><strong>「方向反了」这一处撤回。</strong> 我原来拿 NBER w34223 里的 0.2222（漏报率），说它把漏报写成了误报。但重读那一页的 §3.4 表会发现，那一行的主体是 <strong>GPTZero</strong>，写的是「GPTZero (Stanford evaluation)｜Average 22% FP」，来源栏只写了「Stanford evaluation」。<strong>我比的是另一个工具的数。</strong> 诚实的说法只能是：这一行<strong>没有给年份、作者或链接，按它自己的写法无法核</strong>；而 Pangram 那一行它标了「vendor claim」，GPTZero 自测那一行也标了「Vendor claim, no independent verification」——这个页面在标注上比我初稿说的仔细。</li>
+</ol>
+<p>同时删掉初稿里几处<strong>没有样本的断言</strong>：「流传最广」「第二个数几乎没人提」「媒体只能引厂商」——这些我都没有统计过。</p>
+<p>所以这条腿<strong>不成立</strong>：我只剩一处可核的顺序错误，而且这份页面自己带着大量限定。更可能的解释是：两个数回答的本来就是两个问题，而宽的那个更容易被摘成标题。</p>
+<p class="src">来源：<a href="https://blog.pebblous.ai/report/iclr-2026-ai-peer-review-crisis/en/" target="_blank" rel="noopener">那份二手综述，2026-05-24</a><sup class="led"><a href="#s-30ae689c" title="看这条来源在台账里的原文引句">台账</a></sup></p></li>
+</ol></div><div><h2 id="principle">原理</h2><h3>三种办法各自在测什么</h3>
+<div class="fig"><div class="gate"><div class=""><b>文本分类</b>产物像不像模型写的。分不开「人写后润色」和「模型生成」。</div><div class=""><b>PDF 水印</b>撰写过程中有没有把原件贴进模型。只抓这一种做法，且输出几乎没被改动才会命中。</div><div class=""><b>匿名自报</b>评审人自己承认用过、或承认用了不允许的用法。有社会期许偏差，但没有工具偏差。</div><div class=""><b>「把判断交给了模型」</b>没有任何一种办法直接测它——这是政策真正管的那件事。</div></div><p class="cap">前三格都有公开材料和数值，第四格是空白层所在：三种办法各自测的都是它的近邻，不是它本身。</p></div>
+<h3>为什么「允许润色」这条政策最难执行</h3>
+<p>会议的政策分三类：完全禁用（ICML 的 Policy A、NeurIPS 数据集赛道）；允许润色但须披露并留痕（ICLR 2027）；允许改写与校对但不得用于内容（EMNLP 2025 的原话是可用于 "paraphrasing, grammatical checks and proof-reading, but not for" 评审内容）。</p>
+<p><strong>「允许润色」这一类恰好要求工具做一件它做不到的事</strong>：把「人写、模型改」和「模型写」分开。完全禁用反而好执行一点，因为任何模型痕迹都是违规——ICML 和 NeurIPS 能给出带人工复核的数，正是因为它们的政策不需要做这个区分。ICLR 2027 的解法是绕过工具：让人把原稿和交互记录交上来。</p></div></div></section><section class="band sec" id="check"><div class="wrap"><h2>数字核对表</h2><p class="twhint">左右滑动看完整表格</p><div class="tw" tabindex="0" role="region" aria-label="表格 1，可横向滚动"><table>
+<thead>
+<tr>
+<th>数字</th>
+<th>数值类型</th>
+<th>谁说的</th>
+<th>原文怎么写</th>
+<th>快照日</th>
+<th>条件</th>
+<th>我们怎么用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>21% / 15,899</td>
+<td>分类器输出（评审条数）</td>
+<td>检测厂商自己的页面</td>
+<td>「21% of reviews show signs of being AI-generated」</td>
+<td>2025-11-18</td>
+<td>ICLR 2026；五档里只数「完全生成」；页面写「70,000 reviews」但 15,899÷21%≈75,710</td>
+<td>采用为<strong>这个分类器在这个会议上的输出</strong>；<strong>不再称其为上限</strong></td>
+</tr>
+<tr>
+<td>万分之一</td>
+<td>误报率（厂商自报）</td>
+<td>同上</td>
+<td>「overall false positive rate is 1 in 10,000 on test set documents」</td>
+<td>同上</td>
+<td>测试集，不是评审语料</td>
+<td>采用，标明是自报</td>
+</tr>
+<tr>
+<td>795 条 / 约 1%</td>
+<td>计数（评审条数）</td>
+<td>ICML 公告</td>
+<td>水印短语命中，逐条人工复核</td>
+<td>2026-03-18（3-26 更新）</td>
+<td>只适用 Policy A 的评审人；原文为「used an LLM at some point when composing the review」</td>
+<td>采用；<strong>只证明撰写过程中接触过模型</strong></td>
+</tr>
+<tr>
+<td>506 人 / 51 人 / 497 篇</td>
+<td>计数</td>
+<td>同上</td>
+<td>506 位评审人，51 人过半；桌拒 497 篇（约投稿 2%），对应 398 位互评评审人</td>
+<td>同上</td>
+<td>—</td>
+<td>采用；桌拒数是本题的硬代价之一</td>
+</tr>
+<tr>
+<td>0.0001</td>
+<td>族系误报概率</td>
+<td>同上</td>
+<td>family-wise false-positive probability</td>
+<td>同上</td>
+<td>与「检测器误报率」不是一个口径</td>
+<td>采用；<strong>不可与上面的万分之一比较</strong></td>
+</tr>
+<tr>
+<td>「不对质量和意图作判断」</td>
+<td>自设限定</td>
+<td>同上</td>
+<td>「we are not making a judgment call about the quality of flagged reviews or the reviewers' intentions」</td>
+<td>同上</td>
+<td>—</td>
+<td>采用；据此撤回初稿「整份评审交给模型」的读法</td>
+</tr>
+<tr>
+<td>22.5% / 77.5% / 22.5%</td>
+<td>匿名自报比例（人）</td>
+<td>ICML 自己的随机实验，arXiv 2609.19420</td>
+<td>保守（禁用）组：用过 / 未用 / 有过不允许的用法</td>
+<td>2026-09-16</td>
+<td>问卷 1,486 份；<strong>分母是人，不是评审条数</strong></td>
+<td>采用；这是中间那一段唯一的测量</td>
+</tr>
+<tr>
+<td>91.5% / 8.5% / 36.5%</td>
+<td>同上</td>
+<td>同上</td>
+<td>宽松组的同三个数</td>
+<td>同上</td>
+<td>同上</td>
+<td>采用；政策一换，自报使用率从两成跳到九成</td>
+</tr>
+<tr>
+<td>52.2% / 37.0%（48.2% / 35.4%）</td>
+<td>检测器判「完全人写」的比例</td>
+<td>同上</td>
+<td>抽样 800 + 500 + 500 条</td>
+<td>同上</td>
+<td>标签为 human-written / AI-generated / mixed</td>
+<td>采用；其补数（约 48% 与 63%）是<strong>我的推算</strong>，论文没有直接给</td>
+</tr>
+<tr>
+<td>25 人（0.7%）/ 8 人（2.1%）/ 33 条 + 12 条 / 桌拒 8 篇</td>
+<td>计数</td>
+<td>NeurIPS 数据集赛道反思</td>
+<td>同一套水印办法，只标水印完整出现者，逐条人工复核</td>
+<td>2026-12-04</td>
+<td>该赛道不允许使用；10 人同时是作者，其中两篇本会被接收</td>
+<td>采用；这是信号日的依据</td>
+</tr>
+<tr>
+<td>97.0 / 96.0 / 72.1 / 21.6</td>
+<td>真阳性率</td>
+<td>arXiv 2603.20450v2 表 2</td>
+<td><strong>难子集的 AI-BP 列</strong>（只给论文和官方指引生成）</td>
+<td>v1 2026-03-20（v2 06-23）</td>
+<td>换生成方式（AI-EP / AI-HI）数值不同；带论文上下文时后两个为 75.3 / 20.5</td>
+<td>采用；<strong>引用必须带列头与子集</strong></td>
+</tr>
+<tr>
+<td>3.1% / 3.4%</td>
+<td>假阳性率（对「人写后 AI 润色」）</td>
+<td>同上，H-AI 列</td>
+<td>难子集；易子集两者都是 3.0%</td>
+<td>同上</td>
+<td>按润色所用模型不同在 1.3%–9.2% 之间</td>
+<td>采用</td>
+</tr>
+<tr>
+<td>74.7% / 10.5%</td>
+<td>漏报率</td>
+<td>同上</td>
+<td>完全禁用政策下，润色稿被判为「Human」</td>
+<td>同上</td>
+<td>—</td>
+<td>采用，说明两个方向都不行</td>
+</tr>
+<tr>
+<td>44.6% / 65.6%</td>
+<td>检出率 / 误报率</td>
+<td>同上 §4.2</td>
+<td>对抗改写后</td>
+<td>同上</td>
+<td><strong>只在「易」子集上报</strong></td>
+<td>采用，写明子集限制</td>
+</tr>
+<tr>
+<td>约 2,250 次</td>
+<td>推算</td>
+<td>同上</td>
+<td>7.5 万条 × 3%</td>
+<td>同上</td>
+<td>是论文的推算</td>
+<td>采用，标明是推算</td>
+</tr>
+<tr>
+<td>「Average 22% FP」</td>
+<td>二手表格里的一行</td>
+<td>那份二手综述 §3.4</td>
+<td>主体是 <strong>GPTZero</strong>，来源栏只写「Stanford evaluation」</td>
+<td>2026-05-24</td>
+<td><strong>无年份、无作者、无链接</strong></td>
+<td><strong>改记为「按它自己的写法无法核」</strong>；初稿拿 Pangram 的 0.2222 去纠正它是比错了对象</td>
+</tr>
+<tr>
+<td>0.2222</td>
+<td>漏报率</td>
+<td>NBER w34223</td>
+<td>表 B.2，50 词以下、某模型某语料</td>
+<td>2025 年 9 月</td>
+<td>是 <strong>Pangram</strong> 的数，与上一行的 GPTZero 无关</td>
+<td>保留为「检测器在短文本上漏报高」的佐证，<strong>不再用于纠正那一行</strong></td>
+</tr>
+<tr>
+<td>ICLR 的命中数</td>
+<td>—</td>
+<td>ICLR 程序主席</td>
+<td>跑了两个检测器，<strong>未公布数字、未点名工具</strong></td>
+<td>2026-03-31</td>
+<td>—</td>
+<td>不采用（没有这个数）</td>
+</tr>
+</tbody>
+</table></div><h2>独立来源</h2><p class="twhint">左右滑动看完整表格</p><div class="tw" tabindex="0" role="region" aria-label="表格 1，可横向滚动"><table>
+<thead>
+<tr>
+<th>来源</th>
+<th>方法</th>
+<th>利益关系</th>
+<th>日期</th>
+<th>证明了什么</th>
+<th>分量</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://blog.icml.cc/2026/03/18/" target="_blank" rel="noopener">ICML 程序主席公告</a><sup class="led"><a href="#s-75d1945e" title="看这条来源在台账里的原文引句">台账</a></sup></td>
+<td>PDF 水印 + 全量人工复核</td>
+<td>当事会议，公布对自己不利的违规量并承担桌拒后果</td>
+<td>2026-03-18</td>
+<td>违规量、代价、处置，以及它只证明「接触过」</td>
+<td>高</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/html/2609.19420v1" target="_blank" rel="noopener">ICML 自己的随机实验与问卷</a><sup class="led"><a href="#s-66007c49" title="看这条来源在台账里的原文引句">台账</a></sup></td>
+<td>随机分配政策 + 1,486 份匿名问卷 + 检测器抽样</td>
+<td><strong>与上一行是同一批人</strong>（五位署名人重合）</td>
+<td>2026-09-16</td>
+<td>中间那一段的唯一测量</td>
+<td>高（对自报口径），但<strong>与上一行同源，不计两次</strong></td>
+</tr>
+<tr>
+<td><a href="https://blog.neurips.cc/2026/12/04/reflections-on-the-neurips-2026-evaluations-datasets-track/" target="_blank" rel="noopener">NeurIPS 数据集赛道反思</a><sup class="led"><a href="#s-1827e5e6" title="看这条来源在台账里的原文引句">台账</a></sup></td>
+<td>同一套水印 + 逐条人工复核</td>
+<td>另一个会议、另一批主席</td>
+<td>2026-12-04</td>
+<td>同一种办法在第二个场景上成立</td>
+<td>高（<strong>但仪器是扩散来的，不是独立方法</strong>）</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/html/2603.20450v2" target="_blank" rel="noopener">arXiv 2603.20450v2</a><sup class="led"><a href="#s-ab4c05d1" title="看这条来源在台账里的原文引句">台账</a></sup></td>
+<td>五个检测器、约五万条、公开协议</td>
+<td>作者之一是 ICML 的科学诚信主席</td>
+<td>2026-03-20 / v2 06-23</td>
+<td>检测器分不开润色与生成</td>
+<td>高（对方法），与 ICML 同源须降档</td>
+</tr>
+<tr>
+<td><a href="https://iclr.cc/Conferences/2027/AIPolicyForReviewers" target="_blank" rel="noopener">ICLR 2027 政策页</a><sup class="led"><a href="#s-959dca87" title="看这条来源在台账里的原文引句">台账</a></sup></td>
+<td>制度文本</td>
+<td>第三个会议</td>
+<td>无日期</td>
+<td>留痕式政策已经落地成表单要求</td>
+<td>高（对「制度方向」这件事）</td>
+</tr>
+<tr>
+<td><a href="https://blog.iclr.cc/2026/03/31/a-retrospective-on-the" target="_blank" rel="noopener">ICLR 2026-03-31 回顾</a><sup class="led"><a href="#s-16d85921" title="看这条来源在台账里的原文引句">台账</a></sup></td>
+<td>两个检测器，结果只给领域主席</td>
+<td>当事会议</td>
+<td>2026-03-31</td>
+<td>会议自己没有公布这个数</td>
+<td>高（对「没有公布」这件事）</td>
+</tr>
+<tr>
+<td><a href="https://www.pangram.com/blog/pangram-predicts-21-of-iclr-reviews-are-ai-generated" target="_blank" rel="noopener">检测厂商页面</a><sup class="led"><a href="#s-646a9095" title="看这条来源在台账里的原文引句">台账</a></sup></td>
+<td>自家分类模型</td>
+<td>卖检测服务，比例越高越有利</td>
+<td>2025-11-18</td>
+<td>一个分类器在一个会议上的输出</td>
+<td>低到中（方向性利益明确，但自带限定句）</td>
+</tr>
+<tr>
+<td><a href="https://www.nber.org/system/files/working_papers/w34223/w34223.pdf" target="_blank" rel="noopener">NBER w34223</a><sup class="led"><a href="#s-69040c5d" title="看这条来源在台账里的原文引句">台账</a></sup></td>
+<td>1,992 条人写样本 × 四个模型，六类语料</td>
+<td>学术</td>
+<td>2025 年 9 月</td>
+<td>检测器在中长文本上误报低、在 50 词以下漏报高</td>
+<td>高</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>要注意的重合</strong>：前两行是同一批人，第三行用的是第一行的仪器，第四行与第一行共用一位作者。所以这条线上真正独立的主体只有两个——ICML 这一边（含其论文）和 NeurIPS 那一边——而且后者的方法不是自己想的。这一点直接决定了「制度层」是确认、而「有多少评审把判断交给模型」仍然是空白。</p></div></section><section class="band sec" id="read"><div class="wrap cols2"><div><h2>为什么大家可能没注意到</h2><ul>
+<li>21% 是一个干净的大数字，1% 要连水印、词典、人工复核一起讲才站得住，22.5% 还要先解释随机实验和问卷。</li>
+<li>两个会议的公告都发在自己的博客上，没有新闻稿。</li>
+<li>「只证明撰写过程中接触过」这句限定写在公告正文里，不在数字旁边。</li>
+<li>自报数据来自一篇 arXiv 论文，而它的作者正是会议主席——读者很难想到要去那里找这个数。</li>
+</ul><h2>可学的规律</h2><ul>
+<li><strong>两个差一个数量级的数，先问它们是不是在同一条尺子上。</strong> 初稿直接把它们当上下限，错在跳过了「对象是否相同」这一步：不同会议、不同政策、不同判据的两个数，不构成任何一个比例的区间。</li>
+<li><strong>行为痕迹不等于产物属性。</strong> 水印只能证明「撰写过程中接触过模型」，证明不了「判断交给了模型」；原文自己把这句限定写出来了。</li>
+<li><strong>「中间那一段没人测」这种话，要先按当事机构的名字搜一遍。</strong> 本题里，测中间那一段的正是会议自己，而且成果发在 arXiv 上，不在会议博客上。</li>
+<li><strong>当事方自己做的随机实验，分量高但不增加独立来源数。</strong> 署名人重合就是同源，哪怕一边是会议公告、一边是学术论文。</li>
+<li><strong>仪器扩散不是方法独立。</strong> 第二个会议用同一套水印抓到人，证明的是这套办法可移植，不是两种方法互相印证。</li>
+<li><strong>纠正别人的数之前，先确认主语是谁。</strong> 我拿 Pangram 的漏报率去纠正一行主体是 GPTZero 的数据，这个纠正本身是错的。</li>
+<li><strong>没有样本就不要写「流传最广」「几乎没人提」。</strong></li>
+</ul><h2>对 Skills 的启示</h2><ul>
+<li><code>write-report</code> 可补：<strong>两个数要构成区间，必须先满足同对象、同分母、同判据三件事</strong>；任何一件不满足，就只能并排写成两行，并各自标明它在量什么。</li>
+<li><code>independent-count</code> 可补：<strong>当事方自己做的随机实验或问卷，署名人与公告重合就算同源</strong>；<strong>仪器扩散（别人抄你的办法）不构成方法独立</strong>，要在表里单独写一行限定。</li>
+<li><code>consensus-gap</code> 可补：<strong>纠正二手材料里的一个数之前，先核它那一行的主语和来源栏</strong>；来源栏只写一个机构名而无年份、作者、链接的，正确的处置是「按它自己的写法无法核」，不是替它找一个数来纠正。</li>
+<li><code>scout</code> 可补：<strong>要写「这一段没人测」之前，用当事机构的名字加 arXiv 搜一遍</strong>——机构往往把对自己的测量发在论文里而不是公告里。</li>
+<li><code>review</code> 可补：<strong>自报类数据要和强制留痕类数据分两类记</strong>，并写明分母是人还是条数。</li>
+</ul></div><div><h2>影响</h2><p><strong>事实层。</strong> 「有多少同行评审把判断交给了模型」这个问题仍然没有可信的点估计。现在有的是三个相邻的量：分类器输出（21%，ICLR）、水印命中（约 1% 的评审，ICML；0.7% 的评审人，NeurIPS）、匿名自报（22.5% 的人承认有不允许的用法，ICML 禁用组）。三者的分母分别是评审条数、评审条数、人。<strong>任何把其中一个当成「实际比例」的推论都缺底座。</strong></p>
+<p><strong>制度层。</strong> 两个会议已经用同一套办法抓到人并承担了桌拒后果，第三个会议改成了留痕式要求。要看的下一步不是「谁也改成禁用」，而是<strong>留痕式要求的执行结果</strong>：ICLR 2027 要求交原稿和交互记录，这会产生一批可核的材料，也会产生新的规避方式。</p>
+<p><strong>投资层（不定级）。</strong> 推不出方向。检测厂商的业务会不会因此变好变坏，本轮没有取任何收入或客户数据——注意会议这一侧正在往「不依赖检测器」的方向走。</p><h2>可能看错的地方</h2><ul>
+<li>随机实验那篇我读到的是网页版前十万字符，§5.2.1 的细节图和 §5.3 的局限一节落在未读到的那一段里。所以我只采用了它正文给出的几个比例，没有采用任何图里的细分数据。</li>
+<li>「约 48% 与 63% 不是完全人写」是我由「完全人写 52.2% / 37.0%」取的补数，论文没有直接这么写。</li>
+<li>795 是「适用 Policy A 的评审人」里的命中，我没有核到 Policy A 覆盖了全部评审的多大比例，所以「约 1%」这个比例只能照抄它写的「about 1% of all reviews」。</li>
+<li>自报数据有社会期许偏差，方向通常是低报；但禁用组自报 22.5% 已经远高于水印抓到的 1%，所以这一条不影响本报告的结论方向。</li>
+<li>初稿有两处判断被本轮推翻（「21% 是上限、两个数夹住真实值」与「中间那一段没有测量」），<strong>这两处都是我自己的推论，不是材料的问题</strong>。</li>
+<li>那份二手综述的「Average 22% FP」我按「无法核」处理；如果有人找到那份 Stanford evaluation 原件，这一条要重写。</li>
+<li>对抗改写那组数只在「易」子集上报，难子集可能完全不同。</li>
+</ul><h2>接下来看什么</h2><ul>
+<li><strong>升级条件（空白层到线索）</strong>：出现一次测量：对<strong>同一批评审</strong>同时用检测器、水印和自报三种办法，并公布三者的重合率。那才是第一次有人把这三个相邻的量换算起来。<strong>复查日 2027-06-30。</strong> 到期如果没有，维持空白，并写明「三种办法各测各的，没有人做过对账」。</li>
+<li><strong>（已满足，写进基线）</strong> 初稿写的「出现第二个会议用不依赖文本分类的办法给出违规量并说明人工复核覆盖面」这条升级条件，<strong>在定稿前就已经发生</strong>（NeurIPS 2026-12-04）。这是第十四次，在落笔前去搜该搜的升级条件，结果它已经成真。</li>
+<li><strong>升级条件（制度层到可检验）</strong>：ICLR 2027 的留痕要求给出第一份执行结果——有多少评审人真的提交了原稿与交互记录，有多少被处分。<strong>复查日 2027-06-30。</strong></li>
+<li><strong>证伪条件（锁定对象与口径）</strong>：要推翻「这三个量不可互相换算」，需要做一次测量：针对<strong>同一批评审、同时用两种以上办法</strong>，给出重合率而不只是各自的总数；而且要说明，重合率是按评审条数算还是按人算。<strong>两个总数接近不算证据</strong>——同一批 100 条评审，两种办法各命中 10 条，即便两组完全不重合，总数也一样。</li>
+<li><strong>要盯的材料</strong>：ICML / ICLR / NeurIPS 的政策页与会后回顾；2603.20450 的后续版本；OpenReview 上的评审披露字段。</li>
+</ul></div></div></section><section class="band sec" id="ledger"><div class="wrap"><h2>来源台账</h2><p class="small">正文里每个原文链接后面的「台账」二字，跳到下表对应那一行，那里有逐字引句、打开日期和这条来源用来证明什么。</p><h3>用到的链接（peer-review-llm-policy）</h3>
+<h3>本轮打开过</h3>
+<ul>
+<li id="s-646a9095">2025-11-18 · <a href="https://www.pangram.com/blog/pangram-predicts-21-of-iclr-reviews-are-ai-generated" target="_blank" rel="noopener">https://www.pangram.com/blog/pangram-predicts-21-of-iclr-reviews-are-ai-generated</a> · 21% 的一手出处 · 原文关键一句：「Pangram analyzed every paper and peer review submitted to ICLR and found 21% of reviews show signs of being AI-generated.」「While Pangram's false positive rate is extremely low, it is non-zero.」「overall false positive rate is 1 in 10,000 on test set documents」；五档分类，15,899 条落在「完全由 AI 生成」；页面写「19,000 papers and 70,000 reviews」，而 15,899 ÷ 21% ≈ 75,710（我的计算）。</li>
+<li id="s-75d1945e">2026-03-18（含 03-26 更新） · <a href="https://blog.icml.cc/2026/03/18/" target="_blank" rel="noopener">https://blog.icml.cc/2026/03/18/</a> · ICML 的水印执法 · 逐字：「the reviewer used an LLM at some point when composing the review」「we are not making a judgment call about the quality of flagged reviews or the reviewers' intentions」；795 条命中、506 位评审人、约占全部评审 1%、51 人过半、桌拒 497 篇（约投稿 2%，对应 398 位互评评审人）、17 万条短语词典、族系误报概率 0.0001；署名为程序主席 Alekh Agarwal、Miroslav Dudik、Sharon Li、Martin Jaggi，科学诚信主席 Nihar B. Shah，传播主席 Katherine Gorman、Gautam Kamath。</li>
+<li id="s-66007c49">2026-09-16 · <a href="https://arxiv.org/html/2609.19420v1" target="_blank" rel="noopener">https://arxiv.org/html/2609.19420v1</a> · 《Use and Effects of LLMs in Peer Review: A Randomized Experiment and Survey at ICML 2026》 · 中间那一段的唯一测量 · 作者 Sunnie S. Y. Kim、Wesley Hanwen Deng、Jennifer Wortman Vaughan、Buxin Su、Weijie Su、Alekh Agarwal、Sharon Li、Martin Jaggi、Daniel G. Goldstein、Nihar B. Shah、Miroslav Dudík（Microsoft Research NY、宾夕法尼亚大学、Google Research、威斯康星大学麦迪逊分校、EPFL、CMU）——<strong>其中五位与上一条公告署名重合</strong>；匿名事后问卷 1,486 份；保守（禁用）组自报用过 22.5%、未用 77.5%、有过不允许的用法 22.5%，宽松组 91.5% / 8.5% / 36.5%；Pangram 抽样（800 + 500 + 500 条，标签 human-written / AI-generated / mixed）判「完全人写」保守组 52.2%、宽松组 37.0%（随机化子样本 48.2% / 35.4%）。<strong>本轮只读到网页版前十万字符</strong>，§5.2.1 的细分图与 §5.3 的局限一节未读到。</li>
+<li id="s-1827e5e6">2026-12-04 · <a href="https://blog.neurips.cc/2026/12/04/reflections-on-the-neurips-2026-evaluations-datasets-track/" target="_blank" rel="noopener">https://blog.neurips.cc/2026/12/04/reflections-on-the-neurips-2026-evaluations-datasets-track/</a> · 信号日的依据 · 关键内容：投稿 PDF 内埋隐藏提示注入，只标记评审或元评审中<strong>完整出现</strong>水印（即输出几乎未经改动）者，由赛道主席逐条人工复核以排除只是提到水印存在的情形；确认 8 位领域主席（约 2.1%）与 25 位评审人（约 0.7%）违规，涉及 33 条评审、12 条元评审；其中 10 人同时是该赛道作者，导致 8 篇桌拒，其中两篇本会被接收；该赛道评审过程不允许使用大模型。赛道主席为 Konstantina Palla、Joaquin Vanschoren、Jessica Schrouff、Alexandre Drouin、Lijun Wu。</li>
+<li id="s-ab4c05d1">v1 2026-03-20 / v2 2026-06-23 · <a href="https://arxiv.org/html/2603.20450v2" target="_blank" rel="noopener">https://arxiv.org/html/2603.20450v2</a> · 检测器可执行性 · 关键内容：表 2 分易、难两个子集，每个子集给 AI-BP / AI-EP / AI-HI 的真阳性率与 H-AI 的假阳性率，末列为纯人写评审的假阳性率；<strong>97.0（Pangram 3.0）/ 96.0（GPTZero）/ 72.1（Fast-DetectGPT 无论文上下文，带上下文 75.3）/ 21.6（Binoculars 无上下文，带上下文 20.5）全部是难子集 AI-BP 列</strong>，AI-BP 指只把论文与会议官方评审指引喂给模型、评审人不贡献任何内容；难子集 H-AI 假阳性率 Pangram 3.1%、GPTZero 3.4%（易子集均 3.0%；按润色所用模型不同，Pangram 在 1.3%–5.5% 之间，GPTZero 对 Qwen-3-30B 为 9.2%）；表 2 说明里逐字「Hence, Polishing-only policies are currently not enforceable.」；完全禁用政策下润色稿被判为 Human 的漏报率 Pangram 74.7%、GPTZero 10.5%；§4.2 的对抗改写（Undetectable AI）<strong>只在易子集上报</strong>，Pangram 检出 100% → 44.6%，GPTZero 误伤 3.0% → 65.6%；约 2,250 次错误指控是按 7.5 万条 × 3% 的推算。<strong>本轮读到网页版前十万字符。</strong></li>
+<li id="s-959dca87">无日期 · <a href="https://iclr.cc/Conferences/2027/AIPolicyForReviewers" target="_blank" rel="noopener">https://iclr.cc/Conferences/2027/AIPolicyForReviewers</a> · 留痕式政策已落地 · 逐字：「you will be required to report your original, self-written paper assessment, and any LM interactions」；允许「有限而负责任地」辅助撰写，披露强制，评审表单内设文本框，违规可导致纪律处分（含桌拒该评审人自己的投稿）。</li>
+<li id="s-16d85921">2026-03-31 · <a href="https://blog.iclr.cc/2026/03/31/a-retrospective-on-the" target="_blank" rel="noopener">https://blog.iclr.cc/2026/03/31/a-retrospective-on-the</a> · 会议自己没有公布这个数 · 原文关键一句：「While systems exist for detecting LLM-generated content, their accuracy is far from perfect」「we did not want to penalize cases where an LLM was used to assist with writing」；对全部评审跑了两个检测器但未给命中数、未点名工具，只把「两个检测器都判为完全由 LLM 生成」的名单交给领域主席。</li>
+<li id="s-30ae689c">2026-05-24 · <a href="https://blog.pebblous.ai/report/iclr-2026-ai-peer-review-crisis/en/" target="_blank" rel="noopener">https://blog.pebblous.ai/report/iclr-2026-ai-peer-review-crisis/en/</a> · 共识腿材料 · §3.4 表六行，其中「GPTZero (Stanford evaluation)｜Average 22% FP｜Multi-genre text, external evaluation｜Stanford evaluation」——<strong>主体是 GPTZero，来源栏无年份、无作者、无链接</strong>；同表另有「Pangram EditLens｜FP 1 / 100,000｜…(vendor claim)｜Pangram Labs (2026)」与「GPTZero (self-benchmark)｜99.39% accuracy, 0.00% FP｜Vendor claim, no independent verification」；页面确实把两处标为 vendor claim。它另写检测厂商发布在 ICLR 回顾「Days later」之后——<strong>这一处是错的</strong>，厂商页面是 2025-11-18。</li>
+<li id="s-69040c5d">2025 年 9 月 · <a href="https://www.nber.org/system/files/working_papers/w34223/w34223.pdf" target="_blank" rel="noopener">https://www.nber.org/system/files/working_papers/w34223/w34223.pdf</a> · 检测器误报与漏报的学术测量 · 关键内容：表 B.2 里的 0.2222 是 <strong>Pangram</strong> 在 50 词以下短文本、某一模型某一类语料上的<strong>漏报</strong>率；中长文本上 Pangram 的误报率为 0.0000 到 0.0075；作者 Jabarian 与 Imas（芝加哥大学布斯商学院），<strong>不是斯坦福</strong>。</li>
+<li id="s-9820b5b4">2025-11-23 · <a href="https://r02b.github.io/llm_generated_reviews_iclr" target="_blank" rel="noopener">https://r02b.github.io/llm_generated_reviews_iclr</a> · 独立研究者对厂商数据的梳理 · 要点：21% 只数五档里的「完全生成」那一档；主张检测结果只应作分流信号。</li>
+<li id="s-f706b39d">2025-11-19 · <a href="https://blog.iclr.cc/2025/11/19/iclr-2026-response-to-llm-generated-papers-and-reviews/" target="_blank" rel="noopener">https://blog.iclr.cc/2025/11/19/iclr-2026-response-to-llm-generated-papers-and-reviews/</a> · 时间线上的一点。</li>
+</ul>
+<h3>未重开</h3>
+<ul>
+<li>arXiv 2609.19420v1 的后两万字符（§5.2.1 细分图、§5.3 局限）。</li>
+<li>arXiv 2603.20450v2 的后两万字符。</li>
+<li>被引作「Stanford evaluation」的那份原件：本轮没有找到。</li>
+<li>ICLR 2026 Fact Sheet、LessWrong 上质疑该检测厂商的帖子：未开。</li>
+</ul>
+<h3>打不开</h3>
+<ul>
+<li>本轮没有遇到被容器策略拒绝的域名（arxiv.org、blog.icml.cc、blog.neurips.cc、iclr.cc、nber.org 均可取）。</li>
+</ul>
+<h3>检索范围</h3>
+<ul>
+<li>本轮按「ICML LLM reviewer policy watermark」「ICLR AI policy for reviewers 2027」「NeurIPS unauthorized LLM use reviewers」「randomized experiment LLM peer review ICML survey」等词检索。凡是只在检索结果标题里见过的，都记在「未重开」或正文的「没用到的」里。</li>
+</ul></div></section><footer class="band foot" id="notes"><div class="wrap cols2"><div><h3>用到的信息源</h3><ul>
+<li>会议一手：ICML 2026-03-18 公告、ICLR 2026-03-31 回顾、ICLR 2027 评审人 AI 政策页、NeurIPS 数据集赛道 2026-12-04 反思。</li>
+<li>学术：arXiv 2609.19420v1（ICML 自己的随机实验与问卷）、arXiv 2603.20450v2（检测器可执行性）、NBER w34223。</li>
+<li>厂商：检测厂商自己的页面。</li>
+<li>转述：独立研究者博客（2025-11-23）、一份二手综述（2026-05-24，用于共识腿）。</li>
+</ul><h3>没用到的</h3><ul>
+<li>ICLR 2026 的 Fact Sheet（本轮未开）。</li>
+<li>2611.26286（评审意见同质化）与 2605.03202（反对在没有严格评测前自动化评审）：与本题的口径问题相邻但不同，留作后续选题。</li>
+<li>LessWrong 上那篇质疑该检测厂商的帖子（本轮未开）。</li>
+<li>那份被引作「Stanford evaluation」的原件：本轮没有找到，因此该行按无法核处理。</li>
+</ul></div><div><h3>看过但没采用</h3><ul>
+<li>各类「AI 评审危机」内容页的标题数字：底座都是同一家厂商的 21%。</li>
+</ul><h3>修订记录</h3><ul>
+<li>2026-12-19 · Claude · 终审前重做（Codex 11 条必须改，结论「退回重做」；逐条回原件核过，11 条全部采纳）。主结构撤回：<strong>21% 不是上限、两个数夹不住同一个比例</strong>（不同会议、不同政策、不同判据），标题与 one_line 随之重写。水印的含义按原文收窄为「撰写评审的某个环节用过大模型」，并补入它自设的「不对质量和意图作判断」。<strong>补入 arXiv 2609.19420v1</strong>（ICML 自己的随机实验 + 1,486 份匿名问卷：禁用组 22.5% 自报用过、22.5% 自报有不允许的用法；宽松组 91.5% / 36.5%；检测器抽样「完全人写」52.2% / 37.0%），据此把「中间那一段没有测量」改为不成立，并把「自报层」立为确认、「把判断交给模型」保留为空白（归因缺失）。<strong>独立性重算</strong>：该论文的署名人与 ICML 公告重合五位，同源不计两次。<strong>信号日 2026-03-18 → 2026-12-04</strong>（NeurIPS 数据集赛道用同一套水印抓到 25 位评审人 0.7% 与 8 位领域主席 2.1%，逐条人工复核，桌拒 8 篇），并写明仪器是扩散来的。<strong>等待路径改写</strong>：制度方向不是禁用扩散而是留痕（ICLR 2027 要求提交原稿与 LM 交互记录）。<strong>撤回我自己的一处「纠错」</strong>：那份二手综述 §3.4 里「Average 22% FP」一行的主体是 GPTZero、来源栏只写 Stanford evaluation 且无年份作者链接，我拿 Pangram 的 0.2222 去纠正它是比错了对象，改记为「按它自己的写法无法核」。删去「流传最广」「几乎没人提」「媒体只能引厂商」三处无样本断言。表 2 的 97.0/96.0/72.1/21.6 补上列头（难子集 AI-BP）与生成方式说明。证伪条件重写为要求同一批评审的重合率，并写明两个总数接近不构成换算依据。</li>
+<li>12-19 · Claude · 第 30 题，首版。先查两个数各自在量什么，所以「哪个对」这个问题被取消；中间那一段用「空白」层；共识腿只到线索（能指名两处错误，但没有样本说明影响范围）；记下 ICML 公告与那篇论文共用一位作者，按同源降档。</li>
+</ul></div></div></footer>
+</main>
+</body></html>

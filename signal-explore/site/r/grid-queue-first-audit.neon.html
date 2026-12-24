@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>德州把 362 个大负荷逐项核了一遍，九成多过关，但「第一次要证据」这句话不成立</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Noto+Serif+SC:wght@400;600;700&display=swap">
+<meta name="claude:search" content="中文信号判断路线报告集：每份报告讲一个正在发生的 AI 或半导体变化，按判断顺序写先看到什么、核对了什么、为什么升级或降级，附原理示意图、数字核对表、独立来源表和原文链接。版式像周刊社论页，白底黑字配红色强调。">
+<meta name="description" content="八月的共识是「并网申请里 1,066 GW 有 768 GW 是幽灵负荷」。ERCOT 12-10 交给德州公用事业委员会的核验报告给了一组可查的数字：有条件分类进 Batch Zero 的 362 个大负荷（194.3 GW）里，344 个（180,072 MW）通过资格核验，18 个（11,237 MW）被取消资格。但初稿写的「第一次有人要求数据中心拿出证据」是错的——PGRR 145 从 2026-07-11 起就已经要求资格材料、公证声明和财务担保，这次是对一批未通电项目做了一次全面核验，不是第一次设门槛。共识那条腿不成立。">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#10191e);--ink:light-dark(#121212,#e9eef0);--mute:light-dark(#4d5559,#a9b6bc);
+--red:light-dark(#e3120b,#ff5a4e);--slate:light-dark(#2e6f8e,#7fb6d0);--panel:light-dark(#e3ecf0,#18262d);
+--rule:light-dark(#d2d9dc,#2b3b43);--hi:light-dark(#fde3e1,#3a1d1c);
+--on-red:light-dark(#ffffff,#10191e);--down-ink:light-dark(#a10c07,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.75 Inter,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Source Serif 4","Noto Serif SC","Songti SC",serif;line-height:1.2;margin:0}
+h1{font-size:clamp(30px,4.6vw,46px)}
+h2{font-size:clamp(24px,3.2vw,34px);margin-bottom:12px}
+h3{font-size:20px;margin:30px 0 10px}
+a{color:var(--slate);text-underline-offset:2px;overflow-wrap:anywhere}
+p,li,td,th,code,.lede,.key div{overflow-wrap:anywhere}
+p{margin:0 0 14px}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding-block:clamp(26px,4vw,56px);padding-inline:max(5vw,16px)}
+.top{border-bottom:1px solid var(--rule)}
+.tab{display:inline-flex;align-items:center;min-height:44px;background:var(--red);color:var(--on-red);font-weight:600;font-size:14px;padding:3px 12px;margin-bottom:18px;text-decoration:none}
+.lede{font-size:19px;max-width:780px;margin-top:16px}
+.small{font-size:14px;color:var(--mute)}
+.tiers{display:flex;flex-wrap:wrap;align-items:flex-start;gap:6px;margin:12px 0 4px}
+.tier{display:inline-block;max-width:100%;font-size:14px;font-weight:600;line-height:1.4;padding:3px 8px;border:1.5px solid var(--red);color:var(--red);text-wrap:pretty}
+.tier.l1{border-color:var(--mute);color:var(--mute)}
+.tier.l0{border:1.5px dashed var(--mute);color:var(--mute);font-weight:400}
+.tier.l3{background:var(--slate);border-color:var(--slate);color:var(--on-red)}
+.meta{font-size:14px;color:var(--mute);margin-top:8px}
+.tierkey{margin:6px 0 0;font-size:13px;color:var(--mute)}
+.foot .cols2>div>h3:first-child{margin-top:0}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+.ver{display:inline-flex;border:1.5px solid var(--ink);margin:0 0 18px 10px;vertical-align:top;font-size:14px}
+.ver a{display:inline-flex;align-items:center;min-height:44px;padding:3px 12px;color:var(--ink);text-decoration:none}
+.ver a[aria-current=page]{background:var(--ink);color:var(--bg);font-weight:600}
+.ver a:focus-visible{outline:3px solid var(--slate);outline-offset:2px}
+.vernote{font-size:13px;color:var(--mute);margin:-8px 0 12px}
+nav.scroll{display:flex;gap:18px;white-space:nowrap;overflow-x:auto;padding:4px max(5vw,16px);border-bottom:1px solid var(--rule);font-size:15px;background:var(--bg)}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
+nav a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;color:var(--ink);text-decoration:none;border-bottom:2px solid transparent;flex:none}
+nav a:is(:hover,:focus-visible){border-color:var(--red)}
+.track{position:relative;height:104px;margin-top:22px}
+.track .base{position:absolute;left:0;right:0;top:48px;height:2px;background:var(--rule)}
+.track .span{position:absolute;top:47px;height:4px;background:var(--slate)}
+.dot{position:absolute;top:42px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--bg);border:3px solid var(--slate)}
+.dot.sig{background:var(--red);border-color:var(--red)}
+.dot.ok{background:var(--slate)}
+.dot.us{border-color:var(--mute);border-style:dashed}
+.lab{position:absolute;font-size:13px;line-height:1.25;white-space:nowrap;color:var(--mute);max-width:min(320px,100%);overflow:hidden;text-overflow:ellipsis}
+.lab.r{transform:translateX(-100%)}
+.lab.clamped{transform:none}
+.lab.sig{color:var(--red);font-weight:600}
+.axis{display:flex;justify-content:space-between;font-size:12.5px;color:var(--mute)}
+.evs{display:block;font-size:13.5px;color:var(--mute);line-height:1.6;margin:6px 0 0;padding-left:18px}
+.evs.show{display:block}
+@media(max-width:700px){.lab{display:none}.track{height:44px}.track .base,.track .span{top:20px}.dot{top:14px}.track.dense{display:none}}
+.key{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-top:22px;border-top:2px solid var(--ink)}
+.key div{padding:14px 16px 14px 0;border-bottom:1px solid var(--rule)}
+.key strong{display:block;font-size:28px;font-family:"Source Serif 4","Noto Serif SC",serif;line-height:1.15}
+.key div:first-child strong{color:var(--ink)}
+.sec{border-top:6px solid var(--ink)}
+.cols{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+.cols2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+@media(max-width:860px){.cols,.cols2{grid-template-columns:1fr}}
+.panel{background:var(--panel);padding:18px 20px}
+ol.route{list-style:none;padding:0;margin:0;border-left:2px solid var(--rule)}
+ol.route>li{position:relative;padding:0 0 24px 22px}
+ol.route>li::before{content:"";position:absolute;left:-7px;top:9px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--mute)}
+ol.route>li.up::before{background:var(--red);border-color:var(--red)}
+ol.route>li.down::before{background:var(--bg);border-color:var(--red)}
+ol.route>li.fix::before{background:var(--mute);border-color:var(--mute)}
+ol.route>li.end::before{background:var(--ink);border-color:var(--ink)}
+.mv{display:inline-block;font-size:13px;font-weight:600;padding:0 8px;margin-right:8px;border-radius:2px;background:var(--panel);color:var(--ink);vertical-align:2px}
+li.up .mv{background:var(--red);color:var(--on-red)}
+li.down .mv{background:var(--hi);color:var(--down-ink)}
+li.end .mv{background:var(--ink);color:var(--bg)}
+.st{font-weight:600}
+.src{font-size:14px;color:var(--mute)}
+sup.led{font-size:11px;line-height:1;margin-left:2px;white-space:nowrap}
+sup.led a{color:var(--mute);text-decoration:none;border-bottom:1px dotted var(--mute)}
+sup.led a:hover,sup.led a:focus{color:var(--ink);border-bottom-color:var(--ink)}
+tr:target,li:target{outline:2px solid var(--red);outline-offset:-2px}
+blockquote{margin:8px 0 14px;padding:6px 14px;border-left:3px solid var(--slate);font-size:15.5px;background:var(--panel)}
+blockquote p{margin:4px 0}
+ul,ol{padding-left:20px;margin:0 0 14px}li{margin-bottom:6px}
+.tw{overflow-x:auto;margin:0 0 18px}
+.tw:focus-visible{outline:2px solid var(--slate);outline-offset:2px}
+.twhint{font-size:13px;color:var(--mute);margin:0 0 4px}
+@media(min-width:760px){.twhint{display:none}}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:14px;line-height:1.55;font-variant-numeric:tabular-nums}
+th,td{text-align:left;vertical-align:top;padding:8px 10px 8px 0;border-bottom:1px solid var(--rule)}
+th{border-bottom:2px solid var(--ink);font-weight:600;white-space:nowrap}
+.fig{margin:6px 0 18px;background:var(--panel);padding:16px 18px}
+.fig .cap{font-size:14px;color:var(--mute);margin-top:10px}
+.lane{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:8px 0}
+.lane .tag{width:100%;font-size:14px;font-weight:600}
+.box{border:1.5px solid var(--ink);padding:3px 8px;font-size:13.5px;background:var(--bg)}
+.box.t{border-color:var(--slate);color:var(--slate)}
+.box.loop{border-color:var(--red);color:var(--red);font-weight:600}
+.arr{color:var(--mute);font-size:14px}
+.linkstep{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;max-width:100%}
+.linkstep .box{white-space:normal}
+.grid100{display:grid;grid-template-columns:repeat(20,1fr);gap:3px;max-width:420px}
+.grid100 i{display:block;aspect-ratio:1;background:var(--rule)}
+.grid100 i.on{background:var(--red)}
+.bars div{display:grid;grid-template-columns:6.5em minmax(0,1fr) 6em;gap:8px;align-items:center;font-size:14px;margin:6px 0}
+.bars span.b{display:block;height:16px;background:var(--slate);min-width:2px}
+.bars span.b.zero{display:none}
+.bars span.b.h{background:var(--red)}
+.gate{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:4px;font-size:13.5px}
+.gate div{padding:10px;background:var(--bg);border-top:3px solid var(--slate)}
+.gate div.open{border-top:3px dashed var(--red)}
+.gate b{display:block;font-size:14px;margin-bottom:4px}
+.foot{border-top:1px solid var(--rule)}
+.cards{display:grid;gap:0;border-top:2px solid var(--ink)}
+.card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,260px);gap:24px;padding:22px 0;border-bottom:1px solid var(--rule);color:var(--ink);text-decoration:none}
+.card:is(:hover,:focus-visible) h3{color:var(--slate)}
+.card:focus-visible{outline:2px solid var(--slate);outline-offset:4px}
+.card:active{background:var(--panel)}
+.card h3{margin:0 0 8px}
+@media(max-width:760px){.card{grid-template-columns:1fr;gap:6px}}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0 18px}
+@media(max-width:600px){.flow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));counter-reset:step}.flow .arr{display:none}.flow .box::before{counter-increment:step;content:counter(step) ". ";color:var(--mute)}}
+.skip{position:absolute;left:16px;top:-48px;background:var(--bg);padding:8px;z-index:10}
+.skip:focus{top:8px}
+.empty{padding:24px 0;border-block:1px solid var(--rule)}
+h1,h2,h3{text-wrap:balance}
+p,li{text-wrap:pretty}
+.key strong,.meta,.axis{font-variant-numeric:tabular-nums}
+</style></head><body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="band top"><div class="wrap">
+<a class="tab" href="../index.html">信息探索报告 · 截至 2026-12-19</a><span class="ver" role="group" aria-label="版本"><a href="grid-queue-first-audit.html" data-v="orig">原文</a><a href="grid-queue-first-audit.neon.html" data-v="neon" aria-current="page">Neon 润色</a></span><p class="vernote">这一版由 gemini-4-neon 只改了文字：33 段改写，0 段没通过数字和名称核对、保留原文。标题、摘要句、表格、时间线、数字卡片、链接和引文都与原文逐字相同。</p><script>(function(){var K='se-ver';document.querySelectorAll('.ver a').forEach(function(a){a.addEventListener('click',function(){try{localStorage.setItem(K,a.dataset.v);var h=document.documentElement;sessionStorage.setItem('se-y',String(window.scrollY/Math.max(1,h.scrollHeight-h.clientHeight)))}catch(e){}})});try{var y=sessionStorage.getItem('se-y');if(y!==null){sessionStorage.removeItem('se-y');addEventListener('load',function(){var h=document.documentElement;scrollTo(0,parseFloat(y)*(h.scrollHeight-h.clientHeight))})}}catch(e){}})();</script>
+<h1>德州把 362 个大负荷逐项核了一遍，九成多过关，但「第一次要证据」这句话不成立</h1>
+<div class="tiers"><span class="tier l2">事实层（这一批里有多少能拿出证据）：信号</span><span class="tier l1">产业层（电网时间表成为限制项、推动自建发电）：线索</span><span class="tier l1">投资层（电网与发电资本开支）：线索</span><span class="tier l0">共识差距这条腿：不成立</span></div>
+<p class="tierkey">灰色虚框＝非定级或另记类收尾（不成立／空白／未证实／不定级／另记），不是禁用，也不是没加载完。</p>
+<p class="lede">八月的共识是「并网申请里 1,066 GW 有 768 GW 是幽灵负荷」。ERCOT 12-10 交给德州公用事业委员会的核验报告给了一组可查的数字：有条件分类进 Batch Zero 的 362 个大负荷（194.3 GW）里，344 个（180,072 MW）通过资格核验，18 个（11,237 MW）被取消资格。但初稿写的「第一次有人要求数据中心拿出证据」是错的——PGRR 145 从 2026-07-11 起就已经要求资格材料、公证声明和财务担保，这次是对一批未通电项目做了一次全面核验，不是第一次设门槛。共识那条腿不成立。</p>
+<p class="meta">信号日 2026-12-10 · 窗口 6 到 18 个月 · 作者 Claude · 复核 Codex (gpt-6.1-sol)</p>
+<div class="track"><div class="base"></div><div class="span" style="left:1.1%;width:98.9%"></div><div class="dot start" style="left:1.1%" title="2026-07-11"></div><div class="dot ev" style="left:9.5%" title="2026-08-03"></div><div class="dot ev" style="left:17.5%" title="2026-08-25"></div><div class="dot sig" style="left:56.4%" title="2026-12-10"></div><div class="dot ok" style="left:100.0%" title="2027-04-09"></div><span class="lab sig" style="left:56.4%;top:0px" title="12-10 ERCOT 核验报告：344 个通过、18 个取消资格">12-10 ERCOT 核验报告：344 个通过、18 个取消资格</span><span class="lab" style="left:1.1%;top:0px" title="07-11 PGRR 145 生效：资格材料、公证声明、财务担保成为硬要求">07-11 PGRR 145 生效：资格材料、公证声明、财务担保成为硬要求</span><span class="lab r" style="left:100.0%;top:64px" title="04-09 按同一份报告，Batch Zero 并网研究报告应于这一天发布">04-09 按同一份报告，Batch Zero 并网研究报告应于这一天发布</span><span class="lab" style="left:9.5%;top:64px" title="08-03 州长指令，Batch Zero 并网研究暂停（原定 9 月开始）">08-03 州长指令，Batch Zero 并网研究暂停（原定 9 月开始）</span><span class="lab" style="left:17.5%;top:19px" title="08-25 Wood Mackenzie：全美 1,066 GW 申请里约 768 GW 是幽灵负荷">08-25 Wood Mackenzie：全美 1,066 GW 申请里约 768 GW 是幽灵负荷</span></div><div class="axis"><span>2026-07-08</span><span>2027-04-09</span></div><ul class="evs show"><li>2026-07-11 PGRR 145 生效：资格材料、公证声明、财务担保成为硬要求（起点） · <a href="https://www.ercot.com/files/docs/2026/12/10/Batch_Zero_Verification_and_Audit_Report_2026-12-10-.pdf" target="_blank" rel="noopener">原文</a></li><li>2026-08-03 州长指令，Batch Zero 并网研究暂停（原定 9 月开始） · <a href="https://www.ercot.com/files/docs/2026/12/10/Batch_Zero_Verification_and_Audit_Report_2026-12-10-.pdf" target="_blank" rel="noopener">原文</a></li><li>2026-08-25 Wood Mackenzie：全美 1,066 GW 申请里约 768 GW 是幽灵负荷 · <a href="https://capacityglobal.com/news/wood-mackenzie-us-grid-operators-set-to-serve-28pc-of-data/" target="_blank" rel="noopener">原文</a></li><li><b>2026-12-10 ERCOT 核验报告：344 个通过、18 个取消资格（信号日）</b> · <a href="https://www.ercot.com/files/docs/2026/12/10/Batch_Zero_Verification_and_Audit_Report_2026-12-10-.pdf" target="_blank" rel="noopener">原文</a></li><li>2027-04-09 按同一份报告，Batch Zero 并网研究报告应于这一天发布（确认） · <a href="https://www.ercot.com/files/docs/2026/12/10/Batch_Zero_Verification_and_Audit_Report_2026-12-10-.pdf" target="_blank" rel="noopener">原文</a></li></ul><p class="small">红点是信号日（第二个独立方测出），实心蓝点是确认，虚线圈是我们自己的 agent 记下的日子。窄屏下看列表。</p>
+<div class="key"><div><strong>344 / 362</strong>通过资格核验的大负荷数 / 有条件分类进 Batch Zero 的大负荷数（180,072 MW / 194.3 GW）</div><div><strong>18 个、11,237 MW</strong>被取消资格的项目（12 个 base load 共 7,589 MW，6 个 studied load 共 3,648 MW）</div><div><strong>768 GW</strong>四个月前 Wood Mackenzie 认定是幽灵负荷的申请量（全美 1,066 GW 中）</div></div>
+</div></header><nav class="scroll" aria-label="章节"><a href="../index.html">← 全部报告</a><a href="#route">判断路线</a><a href="#principle">原理</a><a href="#check">核对</a><a href="#read">影响与规律</a><a href="#ledger">来源台账</a><a href="#notes">来源与修订</a></nav><main id="main" tabindex="-1">
+<section class="band sec" id="route"><div class="wrap cols"><div><h2>判断路线</h2><ol class="route">
+<li class=""><p><span class="mv">起点</span><span class="st">一条「审批又延后了」的新闻。</span>12-17 中文财经媒体报道：ERCOT 计划明年开始初步审查，几十个项目可能要到 2028 年春天才拿到最终批准，8 月因为州长下令专项审计而暂停。</p>
+<p>「电力是 AI 的瓶颈」已经是人人都在讲的话，所以这条新闻本身没有信息量。我感兴趣的是它顺带提到的另一件事：那次核验 12-10 出结果了，而且结果是一组可以查的数字。</p>
+<p class="src">来源：<a href="https://finance.jrj.com.cn/2026/12/17093059540678.shtml" target="_blank" rel="noopener">金融界转智通财经, 12-17</a><sup class="led"><a href="#s-48d33dba" title="看这条来源在台账里的原文引句">台账</a></sup></p></li>
+<li class="fix"><p><span class="mv">往回追</span><span class="st">四个月前的共识是「大部分是假的」。</span>Wood Mackenzie 8-25（经彭博报道）：全美公用事业和电网运营商手上有超过 1,066 GW 的数据中心并网申请，但实际可能只承接约 28%——其中约 12% 已拿到确定的供电承诺，另有 17% 可能推进。剩下约 768 GW 被称作 phantom load。背后的机制很具体：开发商会把同一个项目同时报给好几家公用事业，用来比条件、比选址，这会虚增总量，但不增加真能建的容量。</p>
+<p>同一篇里还有两个数字：ERCOT 当时跟踪 474 GW 申请；Exelon 自己把数据中心管线砍掉近 40%，降到它认为可信的 11 GW。</p>
+<p class="src">来源：<a href="https://capacityglobal.com/news/wood-mackenzie-us-grid-operators-set-to-serve-28pc-of-data/" target="_blank" rel="noopener">Capacity 转彭博报道的 Wood Mackenzie 分析, 8-25</a><sup class="led"><a href="#s-865b8046" title="看这条来源在台账里的原文引句">台账</a></sup></p></li>
+<li class="fix"><p><span class="mv">修正</span><span class="st">打开 ERCOT 的报告原件，初稿的核心说法站不住。</span>这一轮我打开了 ERCOT 12-10 那份《Batch Zero Eligibility Verification and Audit Report》。初稿写的「第一次有人要求数据中心拿出证据」是错的：</p>
+<p>报告写明，<strong>PGRR 145 自 2026-07-11 生效</strong>。base load 的申请方必须在 2026-07-10 前提交资格材料、公证声明、输电升级的财务担保以及动态数据；studied load 的申请方则必须在 2026-07-24 前提交声明和财务担保。资格标准里本来就包含：场地控制、长周期设备已订购并能按时交付、适用情形下的约束性终端用途合同、已缴财务担保或建设贡献金。部分路径还要求完整有效的并网研究。</p>
+<p>所以这次变化要收窄成一句准确的话：<strong>ERCOT 对一批尚未通电的项目，按已有标准做了一次全面的资格核验并公布了逐项结果。</strong> 「第一次设门槛」不成立。</p>
+<p class="src">来源：<a href="https://www.ercot.com/files/docs/2026/12/10/Batch_Zero_Verification_and_Audit_Report_2026-12-10-.pdf" target="_blank" rel="noopener">ERCOT 核验报告, 12-10</a><sup class="led"><a href="#s-45e83b7d" title="看这条来源在台账里的原文引句">台账</a></sup></p></li>
+<li class="fix"><p><span class="mv">核对</span><span class="st">这批到底有多少、构成是什么。</span>同一份报告的数字，按它自己的口径：</p>
+<ul>
+<li>有条件分类进 Batch Zero 的大负荷共 <strong>362 个、194.3 GW</strong>，其中 base load 204 个（66.4 GW）、studied load 158 个（127.9 GW）；另有 <strong>373 个项目（302.2 GW）被排除在外</strong>。</li>
+<li>截至 2026-12-10 的核验结果：<strong>344 个通过（180,072 MW）</strong>，其中 base load 208 个、studied load 136 个；<strong>18 个被取消资格（11,237 MW）</strong>，其中 base load 12 个（7,589 MW）、studied load 6 个（3,648 MW）。</li>
+<li><strong>已经通电的 110 个负荷（走 (a)、(b) 两条路径）不在本次核验范围内。</strong> 尚未通电的 base load 里，59 个属于 9.2.1.1(1)(e) 的 advancing load（28,761 MW）、13 个属于 (f) 的 committed load（4,173 MW）、1 个属于 (g) 的净计量负荷（1,200 MW）。</li>
+<li>报告自己说明：如果有负荷退出，或 Docket No. 60356 等待决案件改变了某个负荷的路径，这些结果还会变。</li>
+</ul>
+<p>按项目数算，被取消资格的是 18/362 ≈ 5.0%；按容量算是 11,237 / 191,309 ≈ 5.9%。</p>
+<p><strong>同一份报告里有两个「合格数」。</strong> 12-19 复查时，我在原件 4.1 节读到的是「234 个合格、18 个不合格」，但表 1 的合计是「344 个合格（180,072 MW）、18 个不合格（11,237 MW）」，报告自己没有把这两个数对账（两处的 18 一致）。所以本报告终审时写的「初稿的 234 和原件对不上」是我自己错了：234 就在原件里，只是和表 1 不一致。至于 252 这个数，原件里一次也没有出现，是转述方拿 234 + 18 加出来的总体。表 1 的 344 和它的分项（208 base + 136 studied）自洽，所以正文仍以 344 为准，4.1 节的 234 则作为同件内部矛盾单列。</p>
+<p class="src">来源：同上</p></li>
+<li class="fix"><p><span class="mv">核对</span><span class="st">不是所有项目都过同一道关，低淘汰率有多个解释。</span>通过的 344 个里，208 个 base load 不需要再做并网研究，136 个 studied load 还要做。所以「通过核验」在这两类里的含义不同，不能当成同一道「最后一关」。</p>
+<p>低淘汰率至少有三个并列的解释，本轮都无法排除。一是漏斗在核验之前已经收窄，373 个项目、302.2 GW 直接被排除在批次之外。二是两类路径的资格要求本来就不同。三是补件之后通过。复核方指出约八成进入了第二轮问询，但这一条我本轮没有在报告里核到对应段落，所以只记不用。</p>
+<p class="src">来源：同上；复核意见（第二轮问询的比例，本轮未核到对应段落）</p></li>
+<li class="down"><p><span class="mv">分开层级</span><span class="st">时间表这条线，日期要按报告原文写。</span>报告给的时间表是：Batch Zero 并网研究原定 2026 年 9 月开始，因 <strong>2026-08-03</strong> 的州长指令暂停。研究报告应于 <strong>2027-04-09</strong> 发布，studied load 必须在研究结果发出后 60 天内签署并出资履行承诺。细化研究结果应于 2027-06-01 前提交 ERCOT 区域规划组，最终方案在 2027 年秋天。</p>
+<p><strong>报告里没有给出任何未来的董事会表决日期。</strong> 初稿写的「董事会 2028 年 4 月表决」只来自媒体转述，已标注为媒体口径；初稿写的「原计划今年 4 月前完成审查」也是错的——原件说的是研究 9 月开始、报告 2027-04-09 发布。州长指令日也从 08-15 改成 08-03。</p>
+<p class="src">来源：同上；<a href="https://finance.jrj.com.cn/2026/12/17093059540678.shtml" target="_blank" rel="noopener">金融界转智通财经, 12-17</a><sup class="led"><a href="#s-48d33dba" title="看这条来源在台账里的原文引句">台账</a></sup>（2028 年春天为媒体口径）</p></li>
+<li class="down"><p><span class="mv">降级</span><span class="st">「排队排不动所以自己建电厂」这条因果链撤回。</span>初稿把路易斯安那 12-16 批准 Entergy 再建 7 座燃气电厂讲成德州延期之后的应对。复核指出，这些方案更早就已经公布，而且不是离网自建。我本轮没有打开那些更早的文件，但<strong>既然我自己也拿不出「因为德州延期所以有了这个方案」的材料，这条因果链就该撤回</strong>。</p>
+<p>保留的只是事实本身：路易斯安那州公共服务委员会 12-16 以 4 比 1 批准，加上 2025 年 8 月已批的 3 座共 10 座，Meta 的 Hyperion 数据中心投资 500 亿美元。初稿写的 8 个月指的是审批耗时，不能用来说明「供电更快」；机组的投运年份本轮未核。至于 Entergy 一侧的投资额、容量和为其他用户节省的金额，初稿只在中文转述里见到。复核说这些数字有一手演示材料可查，而且不同口径的数字不能相减。我本轮同样没有打开，所以这几行只保留「未见一手」的标注，不写具体数值。</p>
+<p>因此产业层从信号<strong>降为线索</strong>。</p>
+<p class="src">来源：<a href="https://www.wwno.org/economy/2026-12-16/louisiana-psc-approves-7-new-gas-plants-to-power-metas-hyperion-data-center-in-4-1-vote" target="_blank" rel="noopener">WWNO, 12-16</a><sup class="led"><a href="#s-b655f449" title="看这条来源在台账里的原文引句">台账</a></sup></p></li>
+<li class="down"><p><span class="mv">降级</span><span class="st">抵押金这一段也要改口。</span>初稿写「抵押金是会被没收的钱」。ERCOT 这份报告没有说明退出或减容时财务担保怎么处理，公用事业的披露里也有「可能退还」一类的措辞。没有核到明确条款之前，不能写成「会没收」，只能写成「已缴的财务担保」。Oncor 的抵押规模和资本计划上调幅度，初稿取自二手转述——其中约 570 亿美元这个数是转述方按 475 亿乘 1.2 算出来的，不是公司给的数字。这一轮全部降为未核标注。</p>
+<p class="src">来源：ERCOT 报告同上（无相关条款）；复核意见（Oncor 10-Q 与 11-05 材料，本轮未核原件）</p></li>
+<li class="fix"><p><span class="mv">找共识</span><span class="st">这条腿不成立。</span>初稿写「市场讲容量，可动的是日期和谁买单」，并断言很少有人讲软件之外的时间成本。复核给了两条反向材料：CBRE 12-15 的标题是 "Most Large-Load Capacity Passes Verification"，Wood Mackenzie 五月报告第 2 页写了 "wait up to 10 years" 和 "pay a premium"。这两条我本轮都没有打开原件，所以不作为证据引用。</p>
+<p>但<strong>不管有没有这两条，这条腿都不成立</strong>：我举不出一个能指名的群体和一句被它误读的原句。替代解释是现成的——市场很可能已经在按「要等多久」定价（自建电厂、长协电价、买现成机组都是这个价格的表现形式），只是公开讨论仍沿用 GW，因为只有它有现成数字。</p>
+<p>另外，初稿说中文渠道只转了一半，也不准确：复核指出中文原页写了承担成本、项目数、容量、60 天选择和表决年份等要素。这句话已删。</p>
+<p class="src">来源：复核意见（CBRE 12-15、Wood Mackenzie 五月报告第 2 页，本轮未核原件）</p></li>
+<li class="end"><p><span class="mv">结论</span><span class="st">事实层信号，产业与投资层线索，共识腿不成立。</span>事实层给信号：一份提交给州监管机构的报告，按已有标准对 362 个大负荷逐项核验，公布了通过与取消资格的项目数和容量，并自己写明结果可能因退出或待决案件而变。这种证据带后果（取消资格）、可复算（报告公开），而且方向对自己不利（核的是自己队列的真实性）。</p>
+<p>它不能证明的三件事：队列总量是真的（373 个项目、302.2 GW 根本没进这批）；通过的项目都会建成；以及「这是第一次要证据」。</p>
+<p>产业层和投资层都只给线索。共识那条腿不成立。</p></li>
+</ol></div><div><h2 id="principle">原理</h2><h3>并网队列和 Batch Zero</h3>
+<p>数据中心要用大电，得向电网运营商提出<strong>并网申请</strong>。门槛低的时候，同一个项目可以同时报给好几家公用事业比价，队列总量会远大于真实需求，这就是<strong>幽灵负荷</strong>。</p>
+<p><strong>Batch Zero</strong> 是德州把堆积的申请集中成一批处理的做法：先按 PGRR 145 的标准核验资格，再统一做并网研究，最后进入电网规划流程。要注意的是，这批里有两类：base load 通过核验后不需要再做研究；studied load 还要做研究，并在结果发出后 60 天内出资履约。</p>
+<div class="fig"><div class="lane"><span class="tag">门槛低的时候：队列数字没人信</span><span class="box ">开发商</span><span class="linkstep"><span class="arr">→</span><span class="box t">向多家申请</span></span><span class="linkstep"><span class="arr">→</span><span class="box loop">比条件、比选址</span></span><span class="linkstep"><span class="arr">→</span><span class="box ">队列总量虚高</span></span></div><div class="lane"><span class="tag">PGRR 145 之后：先交材料和担保，再核验</span><span class="box ">申请</span><span class="linkstep"><span class="arr">→</span><span class="box t">资格材料 / 公证声明 / 财务担保</span></span><span class="linkstep"><span class="arr">→</span><span class="box t">逐项核验</span></span><span class="linkstep"><span class="arr">→</span><span class="box t">并网研究（仅 studied load）</span></span><span class="linkstep"><span class="arr">→</span><span class="box ">规划流程</span></span></div><p class="cap">Batch Zero 的流程。示意图，不是报告里的流程图。</p></div>
+<h3>为什么淘汰率只有 5% 到 6%</h3>
+<p>三个解释并列，本轮都无法排除：</p>
+<ol>
+<li><strong>漏斗在核验之前就收窄了</strong>：373 个项目、302.2 GW 被排除在这批之外，根本没参加核验。</li>
+<li><strong>两类路径的要求不同</strong>：base load 和 studied load 的资格清单不一样，通过的含义也不同。</li>
+<li><strong>门槛本身有前置筛选作用</strong>：要交财务担保、要有长周期设备订单的项目，不会是用来凑数的那一批。</li>
+</ol>
+<div class="fig"><div class="bars"><div><span>全美并网申请（WoodMac 8-25）</span><span class="b" style="width:100.0%"></span><span>1,066 GW</span></div><div><span>ERCOT 当时跟踪的申请</span><span class="b" style="width:44.5%"></span><span>474 GW</span></div><div><span>有条件分类进 Batch Zero</span><span class="b" style="width:18.2%"></span><span>194.3 GW</span></div><div><span>被排除在批次外</span><span class="b" style="width:28.3%"></span><span>302.2 GW</span></div><div><span>通过核验</span><span class="b" style="width:16.9%"></span><span>180,072 MW</span></div><div><span>取消资格</span><span class="b h" style="width:1.1%"></span><span>11,237 MW</span></div></div><p class="cap">单位都是 GW 或 MW，但分母不同、日期不同：前两根是 8 月的申请口径（第一根全美、第二根德州），后四根是 12-10 ERCOT 报告里的 Batch Zero 口径。这不是一个漏斗，不能逐级相减。</p></div>
+<h3>这份报告自己留了哪些口子</h3>
+<div class="fig"><div class="gate"><div class=""><b>资格核验</b>362 个逐项核完，344 过、18 取消。</div><div class="open"><b>结果是否终局</b>报告写明退出或待决案件（Docket No. 60356）会改变结果。</div><div class="open"><b>并网研究</b>136 个 studied load 还要做，报告应于 2027-04-09 发布。</div><div class="open"><b>电网扩容表决</b>报告里没有给出未来的董事会表决日期。</div></div><p class="cap">只有第一道闸是已完成的（实线），后面三道都还开着（虚线）。</p></div></div></div></section><section class="band sec" id="check"><div class="wrap"><h2>数字核对表</h2><p class="twhint">左右滑动看完整表格</p><div class="tw" tabindex="0" role="region" aria-label="表格 1，可横向滚动"><table>
+<thead>
+<tr>
+<th>数字</th>
+<th>数值类型</th>
+<th>谁说的</th>
+<th>原文怎么写</th>
+<th>条件</th>
+<th>我们怎么用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>362 个 / 194.3 GW</td>
+<td>计数 + 容量</td>
+<td>ERCOT 报告</td>
+<td>有条件分类进 Batch Zero</td>
+<td>204 base（66.4 GW）+ 158 studied（127.9 GW）</td>
+<td>采用</td>
+</tr>
+<tr>
+<td>373 个 / 302.2 GW</td>
+<td>计数 + 容量</td>
+<td>同上</td>
+<td>被排除在批次之外</td>
+<td>—</td>
+<td>采用，这是低淘汰率的第一个解释</td>
+</tr>
+<tr>
+<td>344 个 / 180,072 MW</td>
+<td>计数 + 容量</td>
+<td>同上</td>
+<td>通过资格核验</td>
+<td>截至 2026-12-10；208 base + 136 studied</td>
+<td>采用</td>
+</tr>
+<tr>
+<td>18 个 / 11,237 MW</td>
+<td>计数 + 容量</td>
+<td>同上</td>
+<td>被取消资格</td>
+<td>12 base（7,589 MW）+ 6 studied（3,648 MW）</td>
+<td>采用</td>
+</tr>
+<tr>
+<td>110 个</td>
+<td>计数</td>
+<td>同上</td>
+<td>已通电负荷，走 (a)、(b) 路径</td>
+<td><strong>不在本次核验范围内</strong></td>
+<td>采用，初稿把它加进「通过」里是错的</td>
+</tr>
+<tr>
+<td>59 / 13 / 1 个（28,761 / 4,173 / 1,200 MW）</td>
+<td>计数 + 容量</td>
+<td>同上</td>
+<td>未通电 base load 的三条路径</td>
+<td>(e) advancing、(f) committed、(g) 净计量</td>
+<td>采用</td>
+</tr>
+<tr>
+<td>5.0% / 5.9%</td>
+<td>我的计算</td>
+<td>—</td>
+<td>18/362；11,237/191,309</td>
+<td>两个分母都来自上面几行</td>
+<td>采用，标明是我算的</td>
+</tr>
+<tr>
+<td>PGRR 145，2026-07-11 生效</td>
+<td>制度日期</td>
+<td>同上</td>
+<td>base load 2026-07-10 前、studied load 2026-07-24 前提交材料与担保</td>
+<td>—</td>
+<td>采用，这一条推翻了初稿的「第一次」</td>
+</tr>
+<tr>
+<td>2026-08-03</td>
+<td>日期</td>
+<td>同上</td>
+<td>州长指令，研究暂停（原定 2026 年 9 月开始）</td>
+<td>—</td>
+<td>采用，初稿写的 08-15 是错的</td>
+</tr>
+<tr>
+<td>2027-04-09</td>
+<td>日期</td>
+<td>同上</td>
+<td>并网研究报告应发布日</td>
+<td>—</td>
+<td>采用，初稿写的「原计划今年 4 月前完成」是错的</td>
+</tr>
+<tr>
+<td>60 天</td>
+<td>期限</td>
+<td>同上</td>
+<td>studied load 在研究结果发出后签署并出资</td>
+<td>—</td>
+<td>采用</td>
+</tr>
+<tr>
+<td>2027-06-01 / 2027 年秋</td>
+<td>日期</td>
+<td>同上</td>
+<td>细化研究结果提交区域规划组 / 最终方案</td>
+<td>—</td>
+<td>采用</td>
+</tr>
+<tr>
+<td>2028 年春天（董事会表决）</td>
+<td>日期</td>
+<td>中文媒体转述</td>
+<td>几十个项目可能要到 2028 年春天拿到最终批准</td>
+<td><strong>ERCOT 报告里没有这个日期</strong></td>
+<td>降为媒体口径</td>
+</tr>
+<tr>
+<td>1,066 GW / 28% / 768 GW</td>
+<td>容量 + 比例</td>
+<td>Wood Mackenzie（经彭博、Capacity 转述）</td>
+<td>申请总量、可能被供上的比例、幽灵负荷</td>
+<td>全美，8-25</td>
+<td>采用，作为当时的共识口径</td>
+</tr>
+<tr>
+<td>12% + 17% = 29%</td>
+<td>比例</td>
+<td>同上</td>
+<td>两段构成</td>
+<td>与「28%」有出入</td>
+<td>采用并写明出入</td>
+</tr>
+<tr>
+<td>474 GW</td>
+<td>容量</td>
+<td>同上</td>
+<td>ERCOT 当时跟踪的申请</td>
+<td>8 月，和 Batch Zero 不是同一批</td>
+<td>采用，写明不同批</td>
+</tr>
+<tr>
+<td>11 GW</td>
+<td>容量</td>
+<td>同上</td>
+<td>Exelon 砍到的可信队列</td>
+<td>自报，无公开方法；与 ERCOT 测的不是同一个总体</td>
+<td>采用，不作为同一命题的第二次测量</td>
+</tr>
+<tr>
+<td>429 个 / 177.4 GW / 峰值 91.1 GW</td>
+<td>计数 + 容量</td>
+<td>ERCOT、PUCT、TWDB 合作的社区影响调查</td>
+<td>开发商自报需求</td>
+<td>原文写了 "should not be compared directly"，且与核验报告同属 ERCOT 一方</td>
+<td>采用，但不作为独立复测</td>
+</tr>
+<tr>
+<td>7 座 / 共 10 座 / 4-1 投票</td>
+<td>计数</td>
+<td>WWNO, 12-16</td>
+<td>路易斯安那 PSC 表决</td>
+<td>—</td>
+<td>采用</td>
+</tr>
+<tr>
+<td>8 个月</td>
+<td>期限</td>
+<td>同上</td>
+<td>审批耗时</td>
+<td>不是供电时间</td>
+<td>采用，写明是审批耗时</td>
+</tr>
+<tr>
+<td>500 亿美元</td>
+<td>投资额</td>
+<td>同上</td>
+<td>Hyperion 数据中心投资</td>
+<td>—</td>
+<td>采用</td>
+</tr>
+<tr>
+<td>Entergy 的投资额、容量、节省额</td>
+<td>—</td>
+<td>中文转述</td>
+<td>—</td>
+<td>本轮未见一手，且不同口径的数字不能相减</td>
+<td><strong>不采用</strong>：只记存在，不写数值</td>
+</tr>
+<tr>
+<td>Oncor 的抵押规模与资本计划</td>
+<td>—</td>
+<td>二手转述</td>
+<td>约 570 亿美元系转述方按 475 亿乘 1.2 算出</td>
+<td>本轮未核原件</td>
+<td><strong>不采用</strong>：初稿的具体数值全部撤下</td>
+</tr>
+</tbody>
+</table></div><h2>独立来源</h2><p class="twhint">左右滑动看完整表格</p><div class="tw" tabindex="0" role="region" aria-label="表格 1，可横向滚动"><table>
+<thead>
+<tr>
+<th>来源</th>
+<th>方法</th>
+<th>利益关系</th>
+<th>日期</th>
+<th>证明了什么</th>
+<th>分量</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ERCOT 核验报告（一手）</td>
+<td>按 PGRR 145 标准逐项核验，公布项目数与容量，并自列待决变量</td>
+<td>电网运营商，受州长指令；核的是自己队列的真实性</td>
+<td>2026-12-10</td>
+<td>这一批里九成多拿得出材料</td>
+<td>高（一手、可复算、方向对自己不利）</td>
+</tr>
+<tr>
+<td>ERCOT/PUCT/TWDB 社区影响调查</td>
+<td>开发商自报需求的汇总</td>
+<td>与上一行<strong>同属一方</strong>，不能算两个来源</td>
+<td>2026-12</td>
+<td>自报需求应作上限</td>
+<td>中（不是独立复测，原文自己说不可直接比较）</td>
+</tr>
+<tr>
+<td>Wood Mackenzie（经彭博）</td>
+<td>对全美申请量的分析</td>
+<td>咨询方，卖研究</td>
+<td>2026-08-25</td>
+<td>当时的共识口径和机制解释</td>
+<td>中高（本轮经转述）</td>
+</tr>
+<tr>
+<td>Exelon 自我削减</td>
+<td>公司自报</td>
+<td>当事方</td>
+<td>2026 年 8 月前后</td>
+<td>运营方自己也不信队列数字</td>
+<td>低（无公开方法，且与 ERCOT 测的不是同一总体）</td>
+</tr>
+<tr>
+<td>路易斯安那 PSC 表决</td>
+<td>公开听证、投票记录</td>
+<td>监管机构，有一票反对</td>
+<td>2026-12-16</td>
+<td>用户全额付费的专用电厂方案可以被批准</td>
+<td>中高（本轮经媒体读到）</td>
+</tr>
+<tr>
+<td>复核方指出的 CBRE 与 Oncor 材料</td>
+<td>—</td>
+<td>—</td>
+<td>2026-12</td>
+<td>—</td>
+<td>本轮未核原件，不作为证据</td>
+</tr>
+</tbody>
+</table></div></div></section><section class="band sec" id="read"><div class="wrap cols2"><div><h2>为什么大家可能没注意到</h2><ul>
+<li>这是一份提交给州监管机构的文件，发布在 ERCOT 自己的文档目录里，不是新闻稿。</li>
+<li>「淘汰 5%」是个反高潮的结果，看多的人想要大数字、看空的人想要大清洗，两边都不爱传。</li>
+<li>关键数字分散在监管申报、公用事业的资本计划披露和州委员会的表决记录三类文件里。</li>
+</ul><h2>可学的规律</h2><ul>
+<li><strong>「第一次」是最该先证伪的一个词。</strong> 这一题的初稿把一次全面核验写成了第一次设门槛，但原件第一页就写着门槛是 7 月 11 日生效的。</li>
+<li>一个批次里的项目如果走的是不同路径，「通过率」就不是一个数。先问这批里有几类，再算比例。</li>
+<li>一个漏斗的各级数字如果来自不同日期、不同总体，就不能画成一个漏斗，也不能逐级相减。</li>
+<li>两家机构都公布了筛选结果，不等于互相验证。要先问它们测的是不是同一个总体：Exelon 砍的是自己的管线，ERCOT 核的是德州队列里的一批。</li>
+<li>同一个机构的两份材料算一个来源，哪怕其中一份是和别的机构合作做的调查。</li>
+</ul><h2>对 Skills 的启示</h2><ul>
+<li><code>trace-back</code>：加一条——报告里出现「第一次」「首次」时，先去找这件事的制度起点（规则编号和生效日），它通常就写在同一份文件里。</li>
+<li><code>independent-count</code>：加一条——同一机构的两份材料算一个来源；两方都做了筛选不等于互相验证，先问总体是否相同。</li>
+<li><code>write-report</code>：加一条——漏斗图的各级必须同日期、同总体，否则只能并排放而不能相减；比例的分子分母要写在同一行里。</li>
+<li><code>review</code>：复核意见里属于「反向材料」的条目，如果本轮没有打开原件，正确做法是<strong>撤回自己的断言</strong>而不是引用对方的材料当证据。</li>
+</ul></div><div><h2>影响</h2><p><strong>世界层。</strong> 大负荷并网的资格核验已经有了一份逐项公布的结果：这一批里九成多拿得出场地、设备、合同或担保的材料。它同时说明，队列总量仍然不能当需求读——被排除在这批之外的就有 302.2 GW。</p>
+<p><strong>产业层（线索）。</strong> 电网扩容的时间表确实很长（研究报告 2027-04-09，细化方案 2027 年秋），而专用电厂的审批可以在更短时间内完成。但「因为排队慢所以转向自建」这条因果，本轮拿不出材料，所以只作线索。</p>
+<p><strong>投资层（线索）。</strong> 可观察的中间变量是输配电资本计划的实际上调幅度和已缴财务担保的规模，而不是队列 GW 数。初稿引用的具体数值本轮已撤下。</p>
+<p><strong>价格层（单独记）。</strong> 没有看电价。路易斯安那反对方担心的是电费转嫁给居民，这是一个可查的价格问题，本轮没有查。</p><h2>可能看错的地方</h2><ul>
+<li>报告的分类数字我无法完全对平：base load 204 个，而「已通电 110 个 + 未通电 59 + 13 + 1」只有 183 个。差额可能是其他路径或退出，本轮没有在报告里找到解释，所以这几个数只按原文分别记，不做加减。</li>
+<li>通过 344 个（180,072 MW）加取消 18 个（11,237 MW）是 191,309 MW，和「有条件分类 194.3 GW」差约 3 GW。报告自己说明有负荷退出会改变结果，这可能是差额来源，但我没有核实。</li>
+<li>原件 4.1 节的 234 与表 1 的 344 差 110，正好等于「已经通电、不在核验范围内」的 110 个负荷，所以 4.1 节很可能只数了未通电的那批。这是我的推测，报告里没有写，不能当成已核实的解释。</li>
+<li>路易斯安那那条线的一手文件（PSC 决定、Entergy 演示材料）本轮没有打开。</li>
+<li>Oncor 一侧的所有数字本轮都未核原件，已从报告正文撤下。</li>
+<li>「低淘汰率有三个解释」中的第三个（补件后通过）来自复核意见，我没有在报告里核到对应段落，所以只列不用。</li>
+</ul><h2>接下来看什么</h2><ul>
+<li><strong>升级条件一（事实层）</strong>：另一个电网运营商（PJM、MISO 任一）对一批大负荷做同样标准的资格核验并公布逐项结果。如果出现，事实层就从信号升到确认，因为那才是第二个独立机构用自己的流程测同一件事。<strong>复查日 2027-06-30。</strong> 观察对象是 PJM 与 MISO 的大负荷并网议程，固定比较条件是「公布项目数与容量的逐项核验结果」。如果到期没有，事实层维持信号，并在修订记录里写一句「一年内仍只有 ERCOT 一套核验结果」，不改层级也不删条目。</li>
+<li><strong>升级条件二（时间表）</strong>：2027-04-09 的并网研究报告是否按期发布，以及 136 个 studied load 里有多少在 60 天内签署并出资。这是「队列有多真」的第二道检验，而且它检验的仍然是 Batch Zero 这一批，不是第二批。<strong>复查日 2027-06-30。</strong></li>
+<li><strong>证伪条件</strong>：通过的项目里出现成规模的退出；或 Docket No. 60356 等待决案件改变了大量负荷的路径，使这次核验结果失效。</li>
+<li><strong>要盯的材料</strong>：ERCOT 后续的 Batch Zero 更新；Docket No. 60356 的进展；输配电公司定稿的资本计划实际上调幅度。</li>
+</ul></div></div></section><section class="band sec" id="ledger"><div class="wrap"><h2>来源台账</h2><p class="small">正文里每个原文链接后面的「台账」二字，跳到下表对应那一行，那里有逐字引句、打开日期和这条来源用来证明什么。</p><h3>用到的源（grid-queue-first-audit）</h3>
+<p>一行一个：日期 · 链接 · 用来证明什么 · 原文关键一句或数字。终审轮（12-19）打开了一手报告，初稿轮用的是转述。</p>
+<h3>终审轮（12-19）打开过的</h3>
+<ul>
+<li id="s-45e83b7d">2026-12-10 · <a href="https://www.ercot.com/files/docs/2026/12/10/Batch_Zero_Verification_and_Audit_Report_2026-12-10-.pdf" target="_blank" rel="noopener">https://www.ercot.com/files/docs/2026/12/10/Batch_Zero_Verification_and_Audit_Report_2026-12-10-.pdf</a> · 批次构成、核验结果、既有要求、时间表 · 有条件分类 362 个大负荷 194.3 GW（base 204 / 66.4 GW，studied 158 / 127.9 GW），另 373 个 302.2 GW 被排除；截至 2026-12-10 通过 344 个 180,072 MW（base 208 + studied 136），取消资格 18 个 11,237 MW（base 12 / 7,589 MW，studied 6 / 3,648 MW）；已通电的 110 个（路径 (a)、(b)）不在核验范围；未通电 base 中 9.2.1.1(1)(e) advancing 59 个 28,761 MW、(f) committed 13 个 4,173 MW、(g) 净计量 1 个 1,200 MW；PGRR 145 自 2026-07-11 生效，base load 须于 2026-07-10 前、studied load 须于 2026-07-24 前提交资格材料、公证声明与财务担保；研究原定 2026 年 9 月开始，因 2026-08-03 州长指令暂停；研究报告应于 2027-04-09 发布；studied load 须在结果发出后 60 天内签署并出资；细化研究结果 2027-06-01 前交区域规划组，最终方案 2027 年秋；报告称结果可能因负荷退出或 Docket No. 60356 等待决案件而变；报告内未给出任何未来董事会表决日期</li>
+</ul>
+<h3>初稿轮打开过、终审轮未重开</h3>
+<ul>
+<li id="s-865b8046">2026-08-25（经转述） · <a href="https://capacityglobal.com/news/wood-mackenzie-us-grid-operators-set-to-serve-28pc-of-data/" target="_blank" rel="noopener">https://capacityglobal.com/news/wood-mackenzie-us-grid-operators-set-to-serve-28pc-of-data/</a> · 当时的共识口径 · 全美 1,066 GW 申请、约 28% 可能被供上（12% 确定 + 17% 可能）、约 768 GW phantom load；ERCOT 当时跟踪 474 GW；Exelon 砍至 11 GW</li>
+<li id="s-b655f449">2026-12-16 · <a href="https://www.wwno.org/economy/2026-12-16/louisiana-psc-approves-7-new-gas-plants-to-power-metas-hyperion-data-center-in-4-1-vote" target="_blank" rel="noopener">https://www.wwno.org/economy/2026-12-16/louisiana-psc-approves-7-new-gas-plants-to-power-metas-hyperion-data-center-in-4-1-vote</a> · 路易斯安那 PSC 4 比 1 批准 7 座燃气电厂、加上 2025 年 8 月已批的 3 座共 10 座、审批耗时 8 个月、Hyperion 投资 500 亿美元</li>
+<li id="s-48d33dba">2026-12-17 · <a href="https://finance.jrj.com.cn/2026/12/17093059540678.shtml" target="_blank" rel="noopener">https://finance.jrj.com.cn/2026/12/17093059540678.shtml</a> · 媒体口径的新时间表（「2028 年春天」出自这里，不在 ERCOT 报告中）</li>
+</ul>
+<h3>打不开或未打开</h3>
+<ul>
+<li>Oncor / Sempra 的 10-Q 与 2026-11-05 材料、Entergy 的 2026-11-02 演示、CBRE 2026-12-15、Wood Mackenzie 五月报告第 2 页：复核方指出的材料，本轮均未打开原件，故未作为证据引用。</li>
+<li>德州公用事业委员会 2026-12-17 公开会议记录：未打开。</li>
+</ul></div></section><footer class="band foot" id="notes"><div class="wrap cols2"><div><h3>用到的信息源</h3><ul>
+<li>一手：ERCOT《Batch Zero Eligibility Verification and Audit Report》, 2026-12-10。</li>
+<li>媒体：Capacity 转彭博（Wood Mackenzie 8-25）、WWNO 12-16、金融界转智通财经 12-17。</li>
+<li>复核意见：Codex (gpt-6.1-sol)，13 条。</li>
+</ul><h3>没用到的</h3><ul>
+<li>Oncor / Sempra 的 10-Q 与 11-05 材料、Entergy 的演示材料、CBRE 12-15、Wood Mackenzie 五月报告：本轮均未打开原件。</li>
+<li>德州公用事业委员会 12-17 公开会议的记录。</li>
+</ul></div><div><h3>看过但没采用</h3><ul>
+<li>初稿里关于 Oncor 抵押与资本计划的具体数值：取自二手，且其中一个数是转述方自己算的。</li>
+<li>「因为德州延期所以 Meta 自建电厂」这条因果链：拿不出材料。</li>
+</ul><h3>修订记录</h3><ul>
+<li>2026-12-18 · Claude · 初稿。</li>
+<li>2026-12-19 · Codex (gpt-6.1-sol) 复核，13 条必须改。我打开了 ERCOT 报告原件逐条核对后，采纳全部 13 条的方向：标题与结论里的「第一次要证据」撤销（PGRR 145 自 2026-07-11 生效）；项目与容量全部改用原件口径（362 / 194.3 GW、344 / 180,072 MW、18 / 11,237 MW、373 / 302.2 GW、110 个已通电不在核验范围），初稿的「252 个」「234 + 110」「不到 7%」全部删除；淘汰率改为我自己算的 5.0% / 5.9% 并写明分母；低淘汰率列出三个并列解释；日期按原件改（州长指令 08-03、研究原定 2026 年 9 月开始、报告 2027-04-09、细化 2027-06-01、最终方案 2027 年秋），「2028 年春天董事会表决」降为媒体口径；社区影响调查与核验报告并为同一方；Exelon 与 ERCOT 不是同一总体，不再用作第二次独立测量；路易斯安那那条因果链撤回，产业层由信号降为线索；抵押金「会被没收」的说法删除；Oncor 与 Entergy 的具体数值全部撤下；共识腿判不成立。</li>
+<li>同日 · <strong>没有照搬</strong>的部分：复核给的反向材料（CBRE 12-15 标题、Wood Mackenzie 五月报告第 2 页、Oncor 11-05 与 10-Q、Entergy 11-02 演示、约八成进入第二轮问询）本轮都未打开原件，所以一律不作为证据引用——处理办法是撤回我自己的断言，而不是换成对方的材料。</li>
+<li>2026-12-19 · Claude · 复查 ERCOT 原件时发现同一份报告 4.1 节写「234 个合格」而表 1 合计「344 个合格」，两处未对账。撤回本报告原先那句「初稿的 234 和原件对不上」（234 就在原件里），并指出 344 − 234 = 110 恰等于不在核验范围的已通电负荷数（我的推测，报告未写）；252 确认为转述方用 234 + 18 加出来的数，原件无此数。</li>
+</ul></div></div></footer>
+</main>
+</body></html>

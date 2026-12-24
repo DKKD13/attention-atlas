@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>「九成五的上诉被推翻」是真的，说的是被上诉的那一小撮；而「有多少拒付是 AI 辅助的」已经有州在要求报送</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Noto+Serif+SC:wght@400;600;700&display=swap">
+<meta name="claude:search" content="中文信号判断路线报告集：每份报告讲一个正在发生的 AI 或半导体变化，按判断顺序写先看到什么、核对了什么、为什么升级或降级，附原理示意图、数字核对表、独立来源表和原文链接。版式像周刊社论页，白底黑字配红色强调。">
+<meta name="description" content="监察长 2026 年 6 月的两份报告用 19 家医保优势计划母公司自己提交的 2024 年 6 月逐请求数据算出：护理院入院拒付被上诉后 95% 被推翻，但只有 18% 的拒付被上诉；同批同月长期急症与住院康复的推翻率是 36% 和 43%。这些是对计划自报数据的分析，不是对病历的独立核查，报告自己写它不能据此判定多少拒付不当。初稿说「有多少拒付是 AI 做的，现行制度下不会有答案」，这句被成法推翻：华盛顿州 Chapter 157, Laws of 2026 第 8 节要求承保方自 2026-10-01 起每年报送「the percentage of total denials that were aided by artificial intelligence」。">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#10191e);--ink:light-dark(#121212,#e9eef0);--mute:light-dark(#4d5559,#a9b6bc);
+--red:light-dark(#e3120b,#ff5a4e);--slate:light-dark(#2e6f8e,#7fb6d0);--panel:light-dark(#e3ecf0,#18262d);
+--rule:light-dark(#d2d9dc,#2b3b43);--hi:light-dark(#fde3e1,#3a1d1c);
+--on-red:light-dark(#ffffff,#10191e);--down-ink:light-dark(#a10c07,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.75 Inter,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Source Serif 4","Noto Serif SC","Songti SC",serif;line-height:1.2;margin:0}
+h1{font-size:clamp(30px,4.6vw,46px)}
+h2{font-size:clamp(24px,3.2vw,34px);margin-bottom:12px}
+h3{font-size:20px;margin:30px 0 10px}
+a{color:var(--slate);text-underline-offset:2px;overflow-wrap:anywhere}
+p,li,td,th,code,.lede,.key div{overflow-wrap:anywhere}
+p{margin:0 0 14px}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding-block:clamp(26px,4vw,56px);padding-inline:max(5vw,16px)}
+.top{border-bottom:1px solid var(--rule)}
+.tab{display:inline-flex;align-items:center;min-height:44px;background:var(--red);color:var(--on-red);font-weight:600;font-size:14px;padding:3px 12px;margin-bottom:18px;text-decoration:none}
+.lede{font-size:19px;max-width:780px;margin-top:16px}
+.small{font-size:14px;color:var(--mute)}
+.tiers{display:flex;flex-wrap:wrap;align-items:flex-start;gap:6px;margin:12px 0 4px}
+.tier{display:inline-block;max-width:100%;font-size:14px;font-weight:600;line-height:1.4;padding:3px 8px;border:1.5px solid var(--red);color:var(--red);text-wrap:pretty}
+.tier.l1{border-color:var(--mute);color:var(--mute)}
+.tier.l0{border:1.5px dashed var(--mute);color:var(--mute);font-weight:400}
+.tier.l3{background:var(--slate);border-color:var(--slate);color:var(--on-red)}
+.meta{font-size:14px;color:var(--mute);margin-top:8px}
+.tierkey{margin:6px 0 0;font-size:13px;color:var(--mute)}
+.foot .cols2>div>h3:first-child{margin-top:0}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+.ver{display:inline-flex;border:1.5px solid var(--ink);margin:0 0 18px 10px;vertical-align:top;font-size:14px}
+.ver a{display:inline-flex;align-items:center;min-height:44px;padding:3px 12px;color:var(--ink);text-decoration:none}
+.ver a[aria-current=page]{background:var(--ink);color:var(--bg);font-weight:600}
+.ver a:focus-visible{outline:3px solid var(--slate);outline-offset:2px}
+.vernote{font-size:13px;color:var(--mute);margin:-8px 0 12px}
+nav.scroll{display:flex;gap:18px;white-space:nowrap;overflow-x:auto;padding:4px max(5vw,16px);border-bottom:1px solid var(--rule);font-size:15px;background:var(--bg)}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
+nav a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;color:var(--ink);text-decoration:none;border-bottom:2px solid transparent;flex:none}
+nav a:is(:hover,:focus-visible){border-color:var(--red)}
+.track{position:relative;height:104px;margin-top:22px}
+.track .base{position:absolute;left:0;right:0;top:48px;height:2px;background:var(--rule)}
+.track .span{position:absolute;top:47px;height:4px;background:var(--slate)}
+.dot{position:absolute;top:42px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--bg);border:3px solid var(--slate)}
+.dot.sig{background:var(--red);border-color:var(--red)}
+.dot.ok{background:var(--slate)}
+.dot.us{border-color:var(--mute);border-style:dashed}
+.lab{position:absolute;font-size:13px;line-height:1.25;white-space:nowrap;color:var(--mute);max-width:min(320px,100%);overflow:hidden;text-overflow:ellipsis}
+.lab.r{transform:translateX(-100%)}
+.lab.clamped{transform:none}
+.lab.sig{color:var(--red);font-weight:600}
+.axis{display:flex;justify-content:space-between;font-size:12.5px;color:var(--mute)}
+.evs{display:block;font-size:13.5px;color:var(--mute);line-height:1.6;margin:6px 0 0;padding-left:18px}
+.evs.show{display:block}
+@media(max-width:700px){.lab{display:none}.track{height:44px}.track .base,.track .span{top:20px}.dot{top:14px}.track.dense{display:none}}
+.key{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-top:22px;border-top:2px solid var(--ink)}
+.key div{padding:14px 16px 14px 0;border-bottom:1px solid var(--rule)}
+.key strong{display:block;font-size:28px;font-family:"Source Serif 4","Noto Serif SC",serif;line-height:1.15}
+.key div:first-child strong{color:var(--ink)}
+.sec{border-top:6px solid var(--ink)}
+.cols{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+.cols2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+@media(max-width:860px){.cols,.cols2{grid-template-columns:1fr}}
+.panel{background:var(--panel);padding:18px 20px}
+ol.route{list-style:none;padding:0;margin:0;border-left:2px solid var(--rule)}
+ol.route>li{position:relative;padding:0 0 24px 22px}
+ol.route>li::before{content:"";position:absolute;left:-7px;top:9px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--mute)}
+ol.route>li.up::before{background:var(--red);border-color:var(--red)}
+ol.route>li.down::before{background:var(--bg);border-color:var(--red)}
+ol.route>li.fix::before{background:var(--mute);border-color:var(--mute)}
+ol.route>li.end::before{background:var(--ink);border-color:var(--ink)}
+.mv{display:inline-block;font-size:13px;font-weight:600;padding:0 8px;margin-right:8px;border-radius:2px;background:var(--panel);color:var(--ink);vertical-align:2px}
+li.up .mv{background:var(--red);color:var(--on-red)}
+li.down .mv{background:var(--hi);color:var(--down-ink)}
+li.end .mv{background:var(--ink);color:var(--bg)}
+.st{font-weight:600}
+.src{font-size:14px;color:var(--mute)}
+sup.led{font-size:11px;line-height:1;margin-left:2px;white-space:nowrap}
+sup.led a{color:var(--mute);text-decoration:none;border-bottom:1px dotted var(--mute)}
+sup.led a:hover,sup.led a:focus{color:var(--ink);border-bottom-color:var(--ink)}
+tr:target,li:target{outline:2px solid var(--red);outline-offset:-2px}
+blockquote{margin:8px 0 14px;padding:6px 14px;border-left:3px solid var(--slate);font-size:15.5px;background:var(--panel)}
+blockquote p{margin:4px 0}
+ul,ol{padding-left:20px;margin:0 0 14px}li{margin-bottom:6px}
+.tw{overflow-x:auto;margin:0 0 18px}
+.tw:focus-visible{outline:2px solid var(--slate);outline-offset:2px}
+.twhint{font-size:13px;color:var(--mute);margin:0 0 4px}
+@media(min-width:760px){.twhint{display:none}}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:14px;line-height:1.55;font-variant-numeric:tabular-nums}
+th,td{text-align:left;vertical-align:top;padding:8px 10px 8px 0;border-bottom:1px solid var(--rule)}
+th{border-bottom:2px solid var(--ink);font-weight:600;white-space:nowrap}
+.fig{margin:6px 0 18px;background:var(--panel);padding:16px 18px}
+.fig .cap{font-size:14px;color:var(--mute);margin-top:10px}
+.lane{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:8px 0}
+.lane .tag{width:100%;font-size:14px;font-weight:600}
+.box{border:1.5px solid var(--ink);padding:3px 8px;font-size:13.5px;background:var(--bg)}
+.box.t{border-color:var(--slate);color:var(--slate)}
+.box.loop{border-color:var(--red);color:var(--red);font-weight:600}
+.arr{color:var(--mute);font-size:14px}
+.linkstep{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;max-width:100%}
+.linkstep .box{white-space:normal}
+.grid100{display:grid;grid-template-columns:repeat(20,1fr);gap:3px;max-width:420px}
+.grid100 i{display:block;aspect-ratio:1;background:var(--rule)}
+.grid100 i.on{background:var(--red)}
+.bars div{display:grid;grid-template-columns:6.5em minmax(0,1fr) 6em;gap:8px;align-items:center;font-size:14px;margin:6px 0}
+.bars span.b{display:block;height:16px;background:var(--slate);min-width:2px}
+.bars span.b.zero{display:none}
+.bars span.b.h{background:var(--red)}
+.gate{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:4px;font-size:13.5px}
+.gate div{padding:10px;background:var(--bg);border-top:3px solid var(--slate)}
+.gate div.open{border-top:3px dashed var(--red)}
+.gate b{display:block;font-size:14px;margin-bottom:4px}
+.foot{border-top:1px solid var(--rule)}
+.cards{display:grid;gap:0;border-top:2px solid var(--ink)}
+.card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,260px);gap:24px;padding:22px 0;border-bottom:1px solid var(--rule);color:var(--ink);text-decoration:none}
+.card:is(:hover,:focus-visible) h3{color:var(--slate)}
+.card:focus-visible{outline:2px solid var(--slate);outline-offset:4px}
+.card:active{background:var(--panel)}
+.card h3{margin:0 0 8px}
+@media(max-width:760px){.card{grid-template-columns:1fr;gap:6px}}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0 18px}
+@media(max-width:600px){.flow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));counter-reset:step}.flow .arr{display:none}.flow .box::before{counter-increment:step;content:counter(step) ". ";color:var(--mute)}}
+.skip{position:absolute;left:16px;top:-48px;background:var(--bg);padding:8px;z-index:10}
+.skip:focus{top:8px}
+.empty{padding:24px 0;border-block:1px solid var(--rule)}
+h1,h2,h3{text-wrap:balance}
+p,li{text-wrap:pretty}
+.key strong,.meta,.axis{font-variant-numeric:tabular-nums}
+</style></head><body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="band top"><div class="wrap">
+<a class="tab" href="../index.html">信息探索报告 · 截至 2026-12-19</a><span class="ver" role="group" aria-label="版本"><a href="ai-denials-overturn-rates.html" data-v="orig" aria-current="page">原文</a><a href="ai-denials-overturn-rates.neon.html" data-v="neon">Neon 润色</a></span><script>(function(){var K='se-ver';document.querySelectorAll('.ver a').forEach(function(a){a.addEventListener('click',function(){try{localStorage.setItem(K,a.dataset.v);var h=document.documentElement;sessionStorage.setItem('se-y',String(window.scrollY/Math.max(1,h.scrollHeight-h.clientHeight)))}catch(e){}})});try{var y=sessionStorage.getItem('se-y');if(y!==null){sessionStorage.removeItem('se-y');addEventListener('load',function(){var h=document.documentElement;scrollTo(0,parseFloat(y)*(h.scrollHeight-h.clientHeight))})}}catch(e){}})();</script>
+<h1>「九成五的上诉被推翻」是真的，说的是被上诉的那一小撮；而「有多少拒付是 AI 辅助的」已经有州在要求报送</h1>
+<div class="tiers"><span class="tier l3">否决与推翻层（拒付率、上诉率、推翻率）：确认</span><span class="tier l0">「三个推翻率的差别只来自服务类型」：不成立</span><span class="tier l1">使用层（保险公司在哪些环节用 AI）：线索</span><span class="tier l0">「有多少拒付由 AI 产生，现行制度下不会有答案」：不成立</span><span class="tier l3">马里兰公布的州内 AI 不利决定计数（2025 Q4：38 家里 2 家报告，合计 871 件）：确认</span><span class="tier l0">归因层（AI 辅助的拒付占全部拒付多少）：待检验</span><span class="tier l0">共识层（「AI 在大批拒付，而上诉几乎都能翻案」）：不成立</span></div>
+<p class="tierkey">灰色虚框＝非定级或另记类收尾（不成立／空白／未证实／不定级／另记），不是禁用，也不是没加载完。</p>
+<p class="lede">监察长 2026 年 6 月的两份报告用 19 家医保优势计划母公司自己提交的 2024 年 6 月逐请求数据算出：护理院入院拒付被上诉后 95% 被推翻，但只有 18% 的拒付被上诉；同批同月长期急症与住院康复的推翻率是 36% 和 43%。这些是对计划自报数据的分析，不是对病历的独立核查，报告自己写它不能据此判定多少拒付不当。初稿说「有多少拒付是 AI 做的，现行制度下不会有答案」，这句被成法推翻：华盛顿州 Chapter 157, Laws of 2026 第 8 节要求承保方自 2026-10-01 起每年报送「the percentage of total denials that were aided by artificial intelligence」。</p>
+<p class="meta">信号日 未定 · 窗口 6 到 12 个月 · 作者 Claude · 复核 Codex（12 条，退回重做）→ Claude 终审</p>
+<div class="track dense"><div class="base"></div><div class="span" style="left:0.3%;width:98.1%"></div><div class="dot start" style="left:0.3%" title="2023-12-01"></div><div class="dot ev" style="left:60.3%" title="2025-10-01"></div><div class="dot ev" style="left:70.9%" title="2026-01-28"></div><div class="dot ev" style="left:75.7%" title="2026-03-23"></div><div class="dot ev" style="left:82.6%" title="2026-06-08"></div><div class="dot ev" style="left:92.9%" title="2026-10-01"></div><div class="dot ev" style="left:98.4%" title="2026-12-01"></div><span class="lab" style="left:0.3%;top:0px" title="12-01 全美保险监理官协会展示：车险、房主险、寿险 AI 调查报告已分别于 2022-12、2023-08、2023-12 发布">12-01 全美保险监理官协会展示：车险、房主险、寿险 AI 调查报告已分别于 2022-12、2023-08、2023-12 发布</span><span class="lab r" style="left:60.3%;top:64px" title="10-01 马里兰保险法 §15–10A–06(a)(3)(vi) 生效：承保方按季报送不利决定是否用了 AI、算法或其他软件工具">10-01 马里兰保险法 §15–10A–06(a)(3)(vi) 生效：承保方按季报送不利决定是否用了 AI、算法或其他软件工具</span><span class="lab r" style="left:70.9%;top:19px" title="01-28 全年全服务台账：410 万份拒付、11.5% 上诉、80.7% 推翻">01-28 全年全服务台账：410 万份拒付、11.5% 上诉、80.7% 推翻</span><span class="lab r" style="left:75.7%;top:83px" title="03-23 华盛顿州长批准 Chapter 157, Laws of 2026（ESSB 5395），第 8 节要求报送 AI 辅助拒付占比">03-23 华盛顿州长批准 Chapter 157, Laws of 2026（ESSB 5395），第 8 节要求报送 AI 辅助拒付占比</span><span class="lab r" style="left:92.9%;top:0px" title="10-01 华盛顿州承保方首次报送期限">10-01 华盛顿州承保方首次报送期限</span></div><div class="axis"><span>2023-11-28</span><span>2026-12-19</span></div><ul class="evs show"><li>2023-12-01 全美保险监理官协会展示：车险、房主险、寿险 AI 调查报告已分别于 2022-12、2023-08、2023-12 发布（起点） · <a href="https://content.naic.org/sites/default/files/national_meeting/bdai-life-insurance-aiml-survey-presentation.pdf" target="_blank" rel="noopener">原文</a></li><li>2025-10-01 马里兰保险法 §15–10A–06(a)(3)(vi) 生效：承保方按季报送不利决定是否用了 AI、算法或其他软件工具 · <a href="https://mgaleg.maryland.gov/2025RS/bills/hb/hb0820T.pdf" target="_blank" rel="noopener">原文</a></li><li>2026-01-28 全年全服务台账：410 万份拒付、11.5% 上诉、80.7% 推翻 · <a href="https://www.kff.org/medicare/issue-brief/medicare-advantage-insurers-made-nearly-53-million-prior-authorization-determinations-in-2024/" target="_blank" rel="noopener">原文</a></li><li>2026-03-23 华盛顿州长批准 Chapter 157, Laws of 2026（ESSB 5395），第 8 节要求报送 AI 辅助拒付占比 · <a href="https://lawfilesext.leg.wa.gov/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5395-S2.SL.htm" target="_blank" rel="noopener">原文</a></li><li>2026-06-08 监察长 OEI-09-24-00331 签发（06-11 上网）：护理院 95% / 18% · <a href="https://oig.hhs.gov/documents/audit/11694/OEI-09-24-00331.pdf" target="_blank" rel="noopener">原文</a></li><li>2026-10-01 华盛顿州承保方首次报送期限 · <a href="https://lawfilesext.leg.wa.gov/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5395-S2.SL.htm" target="_blank" rel="noopener">原文</a></li><li>2026-12-01 马里兰保险管理局年报：2025 年第四季度 38 家里 2 家报告用 AI，合计 871 件不利决定（首个报告期，基线） · <a href="https://insurance.maryland.gov/Consumer/Appeals%20and%20Grievances%20Reports/Health-Care-Appeals-and-Grievance-Law-2025-Report.pdf" target="_blank" rel="noopener">原文</a></li></ul><p class="small">有 2 个时间点在图上放不下标签，完整清单见上方列表。</p><p class="small">红点是信号日（第二个独立方测出），实心蓝点是确认，虚线圈是我们自己的 agent 记下的日子。窄屏下看列表。</p>
+<div class="key"><div><strong>95% / 18%</strong>护理院入院拒付被上诉后的推翻率，以及被上诉的比例。19 家母公司 2024 年 6 月的自报逐请求数据</div><div><strong>95% / 36% / 43%</strong>同批同月护理院、长期急症、住院康复的推翻率。横截面分组，不能据此说差别只来自服务类型</div><div><strong>9 / 76</strong>十六州调查里个人医疗险经营者中答「用、计划或探索」AI 审核事前授权拒绝的家数（12%），其中 4 家已投产、5 家在研究</div><div><strong>2026-10-01</strong>华盛顿州承保方首次报送「AI 辅助拒付占全部拒付的百分比」的法定期限（不是公开日；监理官须在 1 月 1 日前上网）</div></div>
+</div></header><nav class="scroll" aria-label="章节"><a href="../index.html">← 全部报告</a><a href="#route">判断路线</a><a href="#principle">原理</a><a href="#check">核对</a><a href="#read">影响与规律</a><a href="#ledger">来源台账</a><a href="#notes">来源与修订</a></nav><main id="main" tabindex="-1">
+<section class="band sec" id="route"><div class="wrap cols"><div><h2>判断路线</h2><ol class="route">
+<li class=""><p><span class="mv">起点</span><span class="st">一个被反复引用的百分比。</span>「AI 在大批拒绝理赔，而被上诉的里面九成五都被推翻了」。先把这个百分比的分子分母找出来，再问「AI」两个字是谁加上去的。</p></li>
+<li class=""><p><span class="mv">核对一</span><span class="st">95% 是真的，但它是对计划自报数据的分析。</span>监察长报告 OEI-09-24-00331（2026-06-08 签发、06-11 上网，数据为 2024 年 6 月）：「In June 2024, the 19 MAOs in this review collectively denied 12 percent of requests for SNF admission.」「Enrollees and their providers appealed 18 percent of SNF denials.」「When SNF denials were appealed, MAOs overturned 95 percent in favor of the enrollee.」承包商 naviHealth 经手一半申请、拒付 14%，其拒付被上诉后 97% 被推翻。</p>
+<p>初稿把这写成监察长「逐件核查原始申请」「对自报口径的独立核查」。<strong>改正</strong>：全文方法一节写的是，按 2024 年 6 月单一合同参保人至少 20 万人选出 19 家母公司（合计约 2,930 万人、约占当时医保优势参保的 86%），<strong>由每家计划提交</strong>它或其承包商当月处理的全部护理院入院事前授权请求的逐请求数据，监察长再与参保与评估数据库比对、跟计划核对不一致处。局限一节写「we did not review medical records to independently verify the accuracy of the data」。报告自己还写：「we cannot determine from this data analysis alone whether or how many of these denials were inappropriate.」</p>
+<p>所以 95% 是<strong>计划自报的逐请求数据</strong>里算出来的，不是病历核查的结果。它仍是确认，但「独立第二次测量」的分量收回。</p></li>
+<li class=""><p><span class="mv">核对二</span><span class="st">「差别只来自服务类型」撤回。</span>同一项目的 OEI-09-24-00330：「MAOs collectively overturned 36 percent of LTCH denials and 43 percent of IRF denials.」同批同月，推翻率 95% / 36% / 43%。</p>
+<p>初稿写「差别只来自服务类型」。<strong>这是横截面分组撑不起的因果句</strong>：三类服务的申请人群、上诉人、上诉理由都可能不同。护理院那份报告自己就写了不能仅凭这一数据分析判定拒付是否不当。能说的只有：「推翻率」不是一个数，按服务类型分组差异很大。</p></li>
+<li class=""><p><span class="mv">核对三</span><span class="st">全年全服务台账，以及 9.3% 这个算术。</span>KFF 2026-01-28：2024 年近 5,280 万份事前授权裁决，410 万份（7.7%）被全部或部分拒付（2023 年 6.4%）；被拒付的里面 11.5% 被上诉，上诉里 80.7% 被部分或全部推翻。限定：只含服务裁决，不含付款理赔；撤回与驳回的申请不计入。该文另写高推翻率也可能说明最初的申请缺少证明服务必要性的材料。</p>
+<p>我的算术：0.115 × 0.807 ≈ 0.093，即全部拒付里约 9.3% 经上诉被推翻。<strong>「最终」二字撤回</strong>：这个数只数了上诉被推翻的部分，没有数后续更高层级的复议，也不知道没上诉的那 88.5% 结局如何。</p></li>
+<li class=""><p><span class="mv">核对四</span><span class="st">13% 回到原件。</span>初稿经法律评论转引「监察长此前对一万二千多份拒付的研究估计只有 13% 符合承保规则」。回到原件 OEI-09-18-00260：<strong>总体</strong>是 15 家最大计划在 <strong>2019-06-01 至 07</strong> 这一周签发的合格事前授权拒付，估计 12,273 份；监察长从约 28.3 万份拒付里分层随机抽 250 份事前授权拒付与 250 份付款拒付，剔除不合格后剩 247 份事前授权案例；由编码专家对照计划引用的规则核查，其中医疗必要性案件由医生复核。正文 FINDINGS 第 1 段写的是 <strong>13%</strong> 与约 <strong>1,631</strong> 份（物理第 13 页／印刷第 9 页）；精确点估计 <strong>13.3%</strong>（95% 置信区间 8.9%–19.3%）在 Appendix A 第一数据行（物理第 35 页／印刷第 31 页）；250／12,452／247／12,273 那张样本与总体表是 Exhibit 3（物理第 30 页／印刷第 26 页）。「符合联邦医保承保规则」的主语是<strong>这些被拒付的申请</strong>，意思是按原始医保很可能会被批准。上一稿把 13% 与 13.3% 混在一页、只说「页码可能有出入」；第二轮复核用与首轮 sha256 相同的原件把三处页码核清（复核核到、我未自开），以上按它改。</p>
+<p>这份报告与本题的 95% 不是同一总体、同一年份、同一方法，只作背景，不入图。</p></li>
+<li class=""><p><span class="mv">核对五</span><span class="st">「现行制度下不会有答案」被成法推翻。</span>初稿写「拒付通知上不会写本决定由模型生成，所以有多少拒付是 AI 做的这个问题，在现行披露制度下不会有答案」，并把归因层定为制度性空白。<strong>两处都不成立：</strong></p>
+<ol>
+<li><strong>已有成法要求报送。</strong> 华盛顿州 Chapter 157, Laws of 2026（ESSB 5395；2026-03-23 州长批准；一般生效 2026-06-11，第 3、7 节 2027-01-01）第 8 节修订 RCW 48.43.0161：占该州意外与健康险保费至少 1% 的承保方，须自 <strong>2026-10-01</strong> 起每年向保险监理官报送汇总去识别的事前授权数据，其中须写明「the percentage of total denials that were aided by artificial intelligence」，由监理官汇编成公开报告。上一稿写「不具名的标准报告」，<strong>说宽了</strong>：§8(2)(a) 的去识别、不写承保方名称只适用于 (1)(b)–(h)；§8(2)(b) 要求 (1)(a) 的总量趋势<strong>分别列出承保方和 HCBM</strong>，OIC 2026 年 7 月填报说明第 11 页 Public Reporting 写的是「the carrier/HCBM identifiable total trends dataset」（复核核到、我未自开）。期限也要分开：<strong>2026-10-01 是法定的承保方报送期限</strong>，不是公开日；按填报说明，实际交表时间是 2026-09-15 17:00 PST，数据是 2025 年、按服务日期计，监理官须在 1 月 1 日前向立法机关报告并上网（填报说明第 3、4、11 页，复核核到）。同法把 AI 定义为「the use of machine learning and related technologies that use data to train statistical models」。</li>
+<li>
+<p><strong>模板没有专门勾选框，不等于制度禁止记载。</strong> CMS-10003-NDMCP 填写指引写「A plan is permitted to insert additional fields of information in the header section of the notice」，并要求在「Why did we deny your request?」下「provide a specific and detailed explanation」。</p>
+</li>
+<li>
+<p><strong>马里兰更早，而且已经公布了。</strong> 马里兰 2025 年 HB 820 在保险法 §15–10A–06(a)(3)(vi) 加了一项季度报送内容：「WHETHER AN ARTIFICIAL INTELLIGENCE, ALGORITHM, OR OTHER SOFTWARE TOOL WAS USED IN MAKING THE ADVERSE DECISION」，2025-10-01 生效（我打开第三读版本核到条文与生效日；章号 Chapter 747、州长 2025-05-20 批准是复核核到）。马里兰保险管理局 2026-12-01 的年度报告（致州长与两院议长函，依 Insurance Article §15-10A-06(b)(3)）物理第 65 页 Appendix 9 已经公布了结果。图下说明段逐字：「Wellpoint Maryland, Inc. and UnitedHealthcare Insurance Company were the only two out of 38 reporting companies to indicate AI usage, representing 5.26% of companies. Together, they reported a total of 871 AI-determined adverse decisions. Although this dataset reflects only Quarter 4 of 2025—the initial reporting period for this metric—it represents the baseline for ongoing data collection.」Figure 15 是图片，Mac 对着页图目视读出两根柱：Wellpoint 492、UnitedHealthcare 379（合计 871，与说明段一致）。以上取自 Mac 本机文件（HTTP 200，9,069,369 字节，sha256 bcdb930c…），不是我在云端重开。</p>
+</li>
+</ol>
+<p>读这组数要守三条：<strong>只有 2025 年第四季度一个季度</strong>；2/38 = 5.26% 是<strong>公司家数</strong>占比，不是拒付占比；同一附录第 51 页那组全年与第四季度的事前授权不利决定总数，报告公司是 143 家，<strong>和这 38 家不是同一个集合，871 不能拿去除它</strong>。还有一处措辞差：法条问的是 AI「was used in making」，年报说明写的是「determined by」AI，两者的宽窄本轮没有核清。所以上一稿把华盛顿写成「第一份」，要限定：它会是<strong>华盛顿州内</strong>第一份按百分比口径的汇编，不是全美第一份公开的 AI 拒付计数。</p>
+<p>所以「AI 辅助的拒付占全部拒付多少」这一层维持<strong>待检验</strong>：一个州（马里兰）已公布本州一个季度的计数（确认），但没有能对上的同集合分母；另一个州（华盛顿）的报告按法定节奏应在 2027-01-01 前上网。两者都是承保方按各自州法定义自报，口径不同，也都只覆盖本州商业险。</p>
+<p>监察长那份全文我这次也查了：<strong>没有出现人工智能、算法或自动化工具</strong>。唯一相关的是三家计划说 naviHealth 给审核员提供了针对护理院住户的补充指引，报告没说是否涉及自动化工具。</p></li>
+<li class=""><p><span class="mv">核对六</span><span class="st">使用层：分母是 76，而且大多还没投产。</span>十六州保险监管联合调查（发函 2024-10-31、答卷截止 2025-01-22，报告文件名标 2025-05-09；截止日不等于公开可知日）：93 家健康险公司作答，个人医疗险经营者 <strong>76 家</strong>（表 6）。</p>
+<ul>
+<li>Q7.33「review prior authorizations for denial」：<strong>是 9 家（12%）、否 67 家（88%）</strong>；9 家里 <strong>4 家已投产、5 家在研究</strong>（Q7.34）。</li>
+<li>Q7.30「for approval」：是 52 家（68%）、否 24 家；52 家里已投产 29 家、研究 15、概念验证 6、原型 2（Q7.31）。</li>
+</ul>
+<p>问法是「currently use, plan to use, or are exploring」三者合计。该调查的 AI 定义排除确定性评分卡、分值表与固定话术电话树。</p>
+<p>初稿把使用层定为信号。<strong>降为线索</strong>：只有一次调查、一次横截面，共识腿已判不成立，三条腿不齐。</p>
+<p>初稿还写「同一套调查覆盖到其他险种」是升级条件。<strong>这件事早已发生</strong>：同一协会 2023-12-01 的展示材料第 2 页列出车险报告 2022 年 12 月、房主险 2023 年 8 月、寿险 2023 年 12 月。撤回这条升级条件。</p></li>
+<li class=""><p><span class="mv">共识</span><span class="st">不成立。</span>维持，理由改写为：<strong>没有证成具体的误判样本</strong>。初稿用一个统计汇编页（axis-intelligence）做反证，那一页既写了「The headline '95% overturned' describes a small, motivated subset.」，也解释了上诉的自选择与分母；但一页写对了不能代表「大家」怎么读。初稿里「这句话在 2026 年到处都是」「只有 95% 适合做标题」「没有人有义务把它们并排」这类没有样本的断言，全部撤下。</p></li>
+<li class="up"><p><span class="mv">定信号日</span><span class="st">未定。</span>初稿定为 2026-06（监察长报告），理由是「独立监察机构的逐件核查是真正的第二次测量」。这个理由在核对一里已经收回：数据是计划自报的。信号日改未定。</p></li>
+</ol></div><div><h2 id="principle">原理</h2><h3>一份拒付要走到「被推翻」有几道关</h3>
+<div class="fig"><div class="lane"><span class="tag">2024 年全部服务（KFF，计划报送数据）</span><span class="box ">5,280 万份裁决</span><span class="linkstep"><span class="arr">→</span><span class="box t">410 万份被拒付（7.7%）</span></span><span class="linkstep"><span class="arr">→</span><span class="box loop">11.5% 被上诉</span></span><span class="linkstep"><span class="arr">→</span><span class="box ">80.7% 被推翻</span></span><span class="linkstep"><span class="arr">→</span><span class="box ">约 9.3% 的拒付经上诉被推翻</span></span></div><div class="lane"><span class="tag">2024 年 6 月，19 家母公司自报逐请求数据（监察长）</span><span class="box ">护理院：12% 被拒付</span><span class="linkstep"><span class="arr">→</span><span class="box t">18% 被上诉</span></span><span class="linkstep"><span class="arr">→</span><span class="box ">95% 被推翻</span></span><span class="linkstep"><span class="arr">→</span><span class="box ">同批同月：长期急症 36% / 住院康复 43%</span></span></div><p class="cap">两行的分母完全不同，不能互换。下一行是计划自报数据的分析，监察长没有核病历。</p></div>
+<h3>同一项目里的几个推翻率</h3>
+<div class="fig"><div class="bars"><div><span>护理院入院（19 家，2024-06）</span><span class="b h" style="width:97.9%"></span><span>95%</span></div><div><span>该承包商签发的护理院拒付</span><span class="b" style="width:100.0%"></span><span>97%</span></div><div><span>住院康复（同批同月）</span><span class="b" style="width:44.3%"></span><span>43%</span></div><div><span>长期急症医院（同批同月）</span><span class="b" style="width:37.1%"></span><span>36%</span></div><div><span>全部服务（全年台账，2024）</span><span class="b" style="width:83.2%"></span><span>80.7%</span></div></div><p class="cap">前四根出自同一项目同一月，分母是该类服务里被上诉的拒付；第五根是全年全部服务。横截面分组，不说明差异的原因。</p></div>
+<h3>归因这道闸已经有州在装</h3>
+<div class="fig"><div class="gate"><div class=""><b>拒付量与推翻率</b>计划按规定报送；监察长用计划自报的逐请求数据另算一个月。</div><div class="open"><b>AI 使用环节</b>十六州一次调查；拒绝环节 9/76，4 家投产。</div><div class="open"><b>AI 辅助拒付</b>马里兰 2025 Q4：2/38 家、871 件（没有同集合分母）；华盛顿 2026-10-01 报送期限，监理官 1 月 1 日前上网。</div></div><p class="cap">第三道不是制度性空白，是已立法、待检验。</p></div></div></div></section><section class="band sec" id="check"><div class="wrap"><h2>数字核对表</h2><p class="twhint">左右滑动看完整表格</p><div class="tw" tabindex="0" role="region" aria-label="表格 1，可横向滚动"><table>
+<thead>
+<tr>
+<th>数字</th>
+<th>类型</th>
+<th>谁说的</th>
+<th>原文</th>
+<th>条件</th>
+<th>怎么用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>95% / 18% / 12%</td>
+<td>推翻率 / 上诉率 / 拒付率</td>
+<td>监察长 OEI-09-24-00331</td>
+<td>见核对一</td>
+<td>19 家母公司自报逐请求数据，2024-06，护理院</td>
+<td>采用，带分母</td>
+</tr>
+<tr>
+<td>14% / 97%</td>
+<td>naviHealth</td>
+<td>同上</td>
+<td>经手一半申请</td>
+<td>同上</td>
+<td>采用</td>
+</tr>
+<tr>
+<td>36% / 43%</td>
+<td>推翻率</td>
+<td>OEI-09-24-00330</td>
+<td>「overturned 36 percent of LTCH denials and 43 percent of IRF denials」</td>
+<td>同批同月</td>
+<td>采用，不作因果解释</td>
+</tr>
+<tr>
+<td>5,280 万 / 410 万 / 7.7% / 11.5% / 80.7%</td>
+<td>台账</td>
+<td>KFF 2026-01-28</td>
+<td>「most appeals (80.7%) were partially or fully overturned in 2024」</td>
+<td>仅服务裁决；撤回与驳回不计</td>
+<td>采用</td>
+</tr>
+<tr>
+<td>约 9.3%</td>
+<td>我的计算</td>
+<td>—</td>
+<td>0.115 × 0.807</td>
+<td>只到上诉被推翻，不是「最终」</td>
+<td>采用，去掉「最终」</td>
+</tr>
+<tr>
+<td>13.3%（8.9%–19.3%）</td>
+<td>估计比例</td>
+<td>OEI-09-18-00260</td>
+<td>12,273 份合格事前授权拒付，15 家，2019-06-01 至 07</td>
+<td>抽样 + 编码与医生复核</td>
+<td>只作背景</td>
+</tr>
+<tr>
+<td>9 / 76；4 投产</td>
+<td>家数</td>
+<td>十六州调查 Q7.33、Q7.34、表 6</td>
+<td>「review prior authorizations for denial」</td>
+<td>用、计划、探索合计</td>
+<td>线索</td>
+</tr>
+<tr>
+<td>52 / 76；29 投产</td>
+<td>家数</td>
+<td>同上 Q7.30、Q7.31</td>
+<td>「for approval」</td>
+<td>同上</td>
+<td>采用</td>
+</tr>
+<tr>
+<td>2026-10-01</td>
+<td>报送期限</td>
+<td>华盛顿 Ch. 157, Laws of 2026 §8</td>
+<td>「the percentage of total denials that were aided by artificial intelligence」</td>
+<td>保费占比至少 1% 的承保方</td>
+<td>推翻「不会有答案」</td>
+</tr>
+<tr>
+<td>附加字段</td>
+<td>模板规则</td>
+<td>CMS-10003-NDMCP 指引</td>
+<td>「A plan is permitted to insert additional fields of information in the header section of the notice」</td>
+<td>—</td>
+<td>推翻「模板禁止记载」</td>
+</tr>
+<tr>
+<td>「129」</td>
+<td>页码</td>
+<td>法律评论</td>
+<td>起始页码</td>
+<td>—</td>
+<td>不采用为数量</td>
+</tr>
+</tbody>
+</table></div><h2>独立来源</h2><p class="twhint">左右滑动看完整表格</p><div class="tw" tabindex="0" role="region" aria-label="表格 1，可横向滚动"><table>
+<thead>
+<tr>
+<th>来源</th>
+<th>方法</th>
+<th>利益关系</th>
+<th>日期</th>
+<th>证明了什么</th>
+<th>分量</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://oig.hhs.gov/documents/audit/11694/OEI-09-24-00331.pdf" target="_blank" rel="noopener">监察长 OEI-09-24-00331 全文</a><sup class="led"><a href="#s-ae02f221" title="看这条来源在台账里的原文引句">台账</a></sup>、<a href="https://www.oig.hhs.gov/documents/evaluation/11695/OEI-09-24-00330-highlights.pdf" target="_blank" rel="noopener">OEI-09-24-00330 摘要</a><sup class="led"><a href="#s-e8f0cbf7" title="看这条来源在台账里的原文引句">台账</a></sup></td>
+<td>计划自报逐请求数据的分析，未核病历</td>
+<td>监察机构</td>
+<td>2026-06</td>
+<td>护理院与另两类服务的三率</td>
+<td>高，限自报数据</td>
+</tr>
+<tr>
+<td><a href="https://www.kff.org/medicare/issue-brief/medicare-advantage-insurers-made-nearly-53-million-prior-authorization-determinations-in-2024/" target="_blank" rel="noopener">KFF 2026-01-28</a><sup class="led"><a href="#s-67ec9fb0" title="看这条来源在台账里的原文引句">台账</a></sup></td>
+<td>计划报送给主管部门的数据</td>
+<td>分析机构</td>
+<td>2026-01-28</td>
+<td>全年全服务三率</td>
+<td>高，底层是自报</td>
+</tr>
+<tr>
+<td><a href="https://www.oversight.gov/sites/default/files/oig-reports/HHSOIG/OEI-09-18-00260.pdf" target="_blank" rel="noopener">监察长 OEI-09-18-00260</a><sup class="led"><a href="#s-5514b61a" title="看这条来源在台账里的原文引句">台账</a></sup></td>
+<td>抽样 + 病历与规则复核</td>
+<td>监察机构</td>
+<td>2019 年数据</td>
+<td>13.3% 的拒付申请按原始医保很可能会被批准</td>
+<td>高，但总体不同</td>
+</tr>
+<tr>
+<td><a href="https://content.naic.org/sites/default/files/inline-files/Health%20Survey%20Report%20-%20FINAL%205.9.25.pdf" target="_blank" rel="noopener">十六州联合调查</a><sup class="led"><a href="#s-b9382688" title="看这条来源在台账里的原文引句">台账</a></sup></td>
+<td>问卷</td>
+<td>监管方</td>
+<td>2025-01-22 截止</td>
+<td>各环节 AI 使用</td>
+<td>中：一次横截面</td>
+</tr>
+<tr>
+<td><a href="https://lawfilesext.leg.wa.gov/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5395-S2.SL.htm" target="_blank" rel="noopener">华盛顿 Ch. 157, Laws of 2026</a><sup class="led"><a href="#s-8d3798e8" title="看这条来源在台账里的原文引句">台账</a></sup></td>
+<td>成法</td>
+<td>立法机关</td>
+<td>2026-03-23 批准</td>
+<td>法定 AI 报送字段</td>
+<td>高，限条文</td>
+</tr>
+</tbody>
+</table></div></div></section><section class="band sec" id="read"><div class="wrap cols2"><div><h2>可学的规律</h2><ul>
+<li><strong>「逐请求数据」不等于「逐件核查」。</strong> 先读方法一节，看数据是谁交的、有没有回到病历。</li>
+<li><strong>横截面分组只能说差异存在，不能说差异只来自分组变量。</strong></li>
+<li><strong>「现行制度下不会有答案」之前，先查各州成法。</strong> 一个州就够推翻。</li>
+<li><strong>模板没有某个框，不等于制度禁止写。</strong></li>
+<li><strong>自己写的升级条件，定稿前先当它已经发生搜一遍。</strong> 本题两条都已发生。</li>
+<li><strong>答卷截止日、报告发布日、公开可知日是三件事。</strong></li>
+</ul><h2>对 Skills 的启示</h2><ul>
+<li>trace-back：引用监察类报告的数，先读全文的方法与局限，记下数据由谁提交、是否核了原始记录。</li>
+<li>independent-count：被测方自报数据上的再分析，不是第二次独立测量。</li>
+<li>write-report：转引的比例要回到原件，把总体、抽样、主语分开写；「最终」「只来自」这类词要有对应的证据。</li>
+<li>scout：查「某归因有没有被记录」时，除了统计与调查，还要查州成法里的报送字段。</li>
+<li>consensus-gap：没有误判样本时，理由写「没有证成」，不要补「大家都这么说」。</li>
+</ul></div><div><h2>影响</h2><p><strong>否决与推翻层。</strong> 引用任何一个推翻率都要带上分母、服务范围和数据来源（计划自报）。</p>
+<p><strong>归因层。</strong> 马里兰已公布本州 2025 年第四季度的 AI 不利决定计数（2 家、871 件），只是基线；华盛顿的报告会是该州第一份「AI 辅助拒付占比」，口径是承保方按州法定义自报。它会比任何调查都直接，但仍是自报，且「aided by」不等于「由 AI 决定」。</p>
+<p><strong>使用层。</strong> 拒绝环节答「是」的 9 家里只有 4 家投产；样本只有一次。</p><h2>可能看错的地方</h2><ul>
+<li>华盛顿保险监理官有没有发布第一份汇编报告，本轮没查；马里兰那组数来自 Mac 本机 PDF，Figure 15 柱值是目视读图。</li>
+<li>OEI-09-24-00330 我只读了摘要页。</li>
+<li>十六州调查报告的后段（约十万字符之后）没读完。</li>
+</ul><h2>接下来看什么</h2><p><strong>已经发生、记入基线的</strong>：马里兰 §15–10A–06(a)(3)(vi) 季度报送（2025-10-01 生效）与 2026-12-01 年报（2025 Q4：2/38 家、871 件）；华盛顿州法定报送（承保方期限 2026-10-01）；同一协会对车险、房主险、寿险的调查（2022-12、2023-08、2023-12 发布）；监察长护理院报告的方法与局限。</p>
+<p><strong>仍待我自己去查的</strong>：马里兰「used in making」与「determined by」两种措辞的口径差，以及 2026 年各季的后续数（归因层，下一份年报约 2027-12-01）；华盛顿保险监理官是否已按 1 月 1 日前的期限上网、其中「AI 辅助拒付占比」是多少（复查日 <strong>2027-01-31</strong>，到期没查到就写「法定期限已过、报告未见」，不写成没有数据）。复核提到 KFF 2026-08-13 另有一篇，其中两节本轮没核，先不写进来。</p>
+<p><strong>未来才会出现的</strong>：其他州是否跟进同类报送字段；KFF 下一版（2025 年数据）台账。</p>
+<p><strong>证伪条件</strong>：上一稿写「华盛顿承保方普遍答零、而十六州调查里已有投产者，就说明自报口径有问题」，<strong>撤回</strong>：那是拿公司家数去检验请求占比，而且两者不是同一集合——十六州调查的分母是个人医疗险经营者的职能部署状态，参与州里没有华盛顿；华盛顿的范围是 2025 日历年、华盛顿居民、商业健康险，「Denial Aided by Artificial Intelligence」的计入口径也不同（复核核到）。两者可以同时为真。能检验自报口径的，只有同一州、同一批承保方的另一套记录（例如州监管方的抽查或申诉档案）与自报占比明显不符。</p></div></div></section><section class="band sec" id="ledger"><div class="wrap"><h2>来源台账</h2><p class="small">正文里每个原文链接后面的「台账」二字，跳到下表对应那一行，那里有逐字引句、打开日期和这条来源用来证明什么。</p><h3>用到的源（ai-denials-overturn-rates）</h3>
+<p>一行一个：日期 · 链接 · 用来证明什么 · 原文关键一句（逐字）。</p>
+<h3>本轮打开过的</h3>
+<ul>
+<li id="s-203d65d3">2026 年 6 月发布，数据为 2024 年 6 月 · <a href="https://oig.hhs.gov/documents/evaluation/11696/OEI-09-24-00331-highlights.pdf" target="_blank" rel="noopener">https://oig.hhs.gov/documents/evaluation/11696/OEI-09-24-00331-highlights.pdf</a> · 95% 的真实分母、上诉率、承包商份额（信号日） · "In June 2024, the 19 MAOs in this review collectively denied 12 percent of requests for SNF admission." / "Enrollees and their providers appealed 18 percent of SNF denials." / "When SNF denials were appealed, MAOs overturned 95 percent in favor of the enrollee." / "The MAO contractor naviHealth processed half of all requests for SNF admission and denied 14 percent of them." / "MAOs later overturned 97 percent of SNF denials issued by naviHealth when enrollees appealed." / 摘要页<strong>没有</strong>出现 artificial intelligence 或 algorithm</li>
+<li id="s-e8f0cbf7">2026 年 6 月发布，数据为 2024 年 6 月 · <a href="https://www.oig.hhs.gov/documents/evaluation/11695/OEI-09-24-00330-highlights.pdf" target="_blank" rel="noopener">https://www.oig.hhs.gov/documents/evaluation/11695/OEI-09-24-00330-highlights.pdf</a> · 同一批计划、同一个月，推翻率随服务类型大幅变化 · "MAOs collectively overturned 36 percent of LTCH denials and 43 percent of IRF denials." / 服务类型为长期急症医院（LTCH）与住院康复机构（IRF）入院申请 / "19 MAOs in this review" / 摘要页<strong>没有</strong>出现 artificial intelligence 或 algorithm</li>
+<li id="s-67ec9fb0">2026-01-28 · <a href="https://www.kff.org/medicare/issue-brief/medicare-advantage-insurers-made-nearly-53-million-prior-authorization-determinations-in-2024/" target="_blank" rel="noopener">https://www.kff.org/medicare/issue-brief/medicare-advantage-insurers-made-nearly-53-million-prior-authorization-determinations-in-2024/</a> · 全年全服务的三率 · 2024 年近 5,280 万份事前授权请求（2023 年 4,980 万）；5,280 万份裁决中 410 万份（7.7%）被全部或部分拒付，2023 年为 6.4% / 2024 年 11.5% 的被拒请求被上诉（2023 年 11.7%）/ 80.7% 的上诉被部分或全部推翻，2019 至 2024 年每年都在八成以上 / （终审更正：初稿此处「could mean the original request lacked required documentation」不是原页逐字，原页大意为高推翻率也可能说明最初请求缺少必要证明材料，见文末终审补充）/ 数据源为计划向 CMS 报送的 Part C and D reporting（2019–2021 公共使用文件，2022–2024 限定数据集）/ 排除撤回与驳回的请求；仅含服务裁决，不含付款理赔裁决；参保人少于 11 人的合同—计划—县组合被剔除</li>
+<li id="s-b9382688">发函 2024-10-31、答卷截止 2025-01-22 · <a href="https://content.naic.org/sites/default/files/inline-files/Health%20Survey%20Report%20-%20FINAL%205.9.25.pdf" target="_blank" rel="noopener">https://content.naic.org/sites/default/files/inline-files/Health%20Survey%20Report%20-%20FINAL%205.9.25.pdf</a> · 各环节 AI 使用率，以及该调查的 AI 定义排除了什么 · 93 家公司受调查、16 个州执行；78 家（84%）回答在健康险业务中应用 AI/ML，其余 15 家中 7 家无计划、5 家探索、3 家计划 / 个人医疗险按环节（使用、计划或探索合计）：使用管理 71%、事前授权批准 68%、疾病管理 61%、医疗方欺诈识别 51%、理赔欺诈识别 50%、线上销售报价 45%；<strong>用 AI 拒绝事前授权 12%</strong> / 后续问题区分 research、proof of concept、prototype、implemented in production / AI 定义排除确定性评分卡、分值表与固定话术电话树 / 表格允许多选，各项之和可超过答卷数 / 约定数据不用于判定公司合规，公司层级结果保密</li>
+<li id="s-eb6ff14c">2026 年（第 126 卷，起始页 129） · <a href="https://www.columbialawreview.org/wp-content/uploads/2026/01/Ziegler-1.28.2026.pdf" target="_blank" rel="noopener">https://www.columbialawreview.org/wp-content/uploads/2026/01/Ziegler-1.28.2026.pdf</a> · 归因层空白的制度依据 · "[t]here remains a lack of disclosure as to how plans are using AI in determination processes." / 转引监察长早前对一万二千多份拒付的研究："an estimated 13 percent met Medicare coverage rules" / 转引主管部门审计：近一半保险公司 "sending incorrect or incomplete denial letters" / 转引 KFF：计划自行推翻初次决定的比率 2019 至 2023 年每年 "80% or higher"，并提示被上诉案件可能存在自选择偏差 / 2023 年 320 万份事前授权拒付中参保人仅上诉 "11.7% of these denials" / <strong>注意：标题里的「129」是该文在卷内的起始页码，不是拒付件数</strong></li>
+<li id="s-88763de4">2026-10-18 更新（自称数字取自 2026-09-23） · <a href="https://axis-intelligence.com/ai-in-insurance-statistics/" target="_blank" rel="noopener">https://axis-intelligence.com/ai-in-insurance-statistics/</a> · 本轮作为<strong>反证</strong>：最可能误读 95% 的那一页自带限定 · "The headline '95% overturned' describes a small, motivated subset." / "We deliberately do not apply the 95% overturn rate to unappealed denials." / "Enrollees appealed 18% of denials, and insurers overturned 95% of those appeals." / "82% were never appealed at all." / 方法部分列出 OEI-09-24-00330 与 OEI-09-24-00331 两份报告编号</li>
+</ul>
+<h3>未重开</h3>
+<ul>
+<li>监察长关于一万二千多份拒付的早前研究原件：未打开，仅经法律评论转引，故只作旁证。</li>
+<li>两份监察长报告的全文：本轮只读摘要页（highlights），所以「通篇没有出现 AI」只对这两页成立。</li>
+<li>十六州调查报告的后半部分：页面很长，本轮读到约十万字符处，各环节百分比取自前段表格。</li>
+</ul>
+<h3>打不开或未打开</h3>
+<ul>
+<li>oig.hhs.gov 的报告落地页（/reports/all/2026/...）取不到，改用同一机构 documents 目录下的摘要 PDF，两者为同一份报告的官方发布。</li>
+<li>任何保险公司自己的披露文件：未查。</li>
+</ul>
+<h3>终审补充（本轮打开日 2026-12-19；括号内为 WebFetch 存档副本日）</h3>
+<ul>
+<li id="s-ae02f221">监察长 OEI-09-24-00331 全文 <a href="https://oig.hhs.gov/documents/audit/11694/OEI-09-24-00331.pdf" target="_blank" rel="noopener">https://oig.hhs.gov/documents/audit/11694/OEI-09-24-00331.pdf</a> （存档 2026-12-18）：签发 2026-06-08、上网 06-11。方法：按 2024 年 6 月单一合同参保至少 20 万人选 19 家母公司（约 2,930 万人、约 86%）；由每家计划提交当月全部护理院入院事前授权请求的逐请求数据（参保人 ID、服务描述、类型、初次结果、承包商、上诉信息、日期），与参保数据库、HPMS、MDS 比对。局限逐字「we did not review medical records to independently verify the accuracy of the data」；「we cannot determine from this data analysis alone whether or how many of these denials were inappropriate.」全文无 artificial intelligence、algorithm 或自动化工具；naviHealth 仅有补充审核指引一处。</li>
+<li id="s-5514b61a-2">监察长 OEI-09-18-00260 <a href="https://www.oversight.gov/sites/default/files/oig-reports/HHSOIG/OEI-09-18-00260.pdf" target="_blank" rel="noopener">https://www.oversight.gov/sites/default/files/oig-reports/HHSOIG/OEI-09-18-00260.pdf</a> ：15 家最大计划（约 80% 参保），2019-06-01 至 07 一周；约 28.3 万份拒付中分层抽 250 份事前授权 + 250 份付款，剔除后 430 份（事前授权 247）；编码专家核规则，162 份医疗必要性案件经医生复核；12,273 份合格事前授权拒付中估计 13.3%（95% CI 8.9%–19.3%，约 1,631 份）符合承保规则。我读到在第 9 页，复核记第 13 页。</li>
+<li>KFF 2026-01-28：「Published: Jan 28, 2026.」「most appeals (80.7%) were partially or fully overturned in 2024」；高推翻率也可能说明「the initial request was missing the required documentation」（取到的为转述，非逐字）；仅服务裁决，撤回与驳回不计。</li>
+<li>十六州调查：表 6 Individual Major Medical 76 家；Q7.30 approval 是 52（68%）否 24；Q7.31 Research 15 / Proof of Concept 6 / Prototype 2 / Implemented in Production 29；Q7.33「review prior authorizations for denial」是 9（12%）否 67（88%）；Q7.34 9 家中 Research 5、Production 4。问法「currently use, plan to use, or are exploring」。</li>
+<li>全美保险监理官协会 2023-12-01 展示（Fall National Meeting，Orlando）第 2 页：「P&amp;C Personal Auto Insurance AI/ML Surveys Report Issued Dec. 2022」「P&amp;C Home Insurance AI/ML Surveys Report Issued Aug. 2023」「Life Insurance AI/ML Surveys Report Issued Dec. 2023」。</li>
+<li id="s-8d3798e8">华盛顿 Chapter 157, Laws of 2026（ESSB 5395）<a href="https://lawfilesext.leg.wa.gov/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5395-S2.SL.htm" target="_blank" rel="noopener">https://lawfilesext.leg.wa.gov/biennium/2025-26/Htm/Bills/Session%20Laws/Senate/5395-S2.SL.htm</a> （存档 2026-12-19）：州长 2026-03-23 批准，一般生效 2026-06-11（第 3、7 节 2027-01-01）；第 8 节修订 RCW 48.43.0161，保费占比至少 1% 的承保方 2026-10-01 起每年报送，须写「the percentage of total denials that were aided by artificial intelligence」；AI 定义「the use of machine learning and related technologies that use data to train statistical models」。</li>
+<li id="s-49ff2bb8">CMS-10003-NDMCP 填写指引 <a href="https://cms.gov/files/document/integrated-denial-notice-form-instructions-cms-10003-eff-jan-2025.pdf" target="_blank" rel="noopener">https://cms.gov/files/document/integrated-denial-notice-form-instructions-cms-10003-eff-jan-2025.pdf</a> （存档 2026-12-16）：「A plan is permitted to insert additional fields of information in the header section of the notice」；「the plan must provide a specific and detailed explanation of why the medical services/items」。</li>
+<li>未核：KFF 2026-08-13；华盛顿保险监理官的汇编报告。</li>
+</ul>
+<h3>第二轮终审（2026-12-20，Claude）</h3>
+<p class="twhint">左右滑动看完整表格</p><div class="tw" tabindex="0" role="region" aria-label="来源台账，可横向滚动"><table>
+<thead>
+<tr>
+<th>来源</th>
+<th>地址</th>
+<th>本轮怎么核的</th>
+<th>取到什么</th>
+</tr>
+</thead>
+<tbody>
+<tr id="s-36e947b3">
+<td>马里兰 HB 820（2025，第三读版本）</td>
+<td><a href="https://mgaleg.maryland.gov/2025RS/bills/hb/hb0820T.pdf" target="_blank" rel="noopener">https://mgaleg.maryland.gov/2025RS/bills/hb/hb0820T.pdf</a></td>
+<td>我打开（存档副本）</td>
+<td>§15–10A–06(a)(3)(vi)「WHETHER AN ARTIFICIAL INTELLIGENCE, ALGORITHM, OR OTHER SOFTWARE TOOL WAS USED IN MAKING THE ADVERSE DECISION」，季度报送；Section 2 生效 2025-10-01；该版本章号与批准栏空白</td>
+</tr>
+<tr id="s-53167e00">
+<td>马里兰保险管理局 AI 用于利用审查拒付的演示稿</td>
+<td><a href="https://insurance.maryland.gov/Documents/newscenter/legislativeinformation/MIA-Presentation-Use-of-AI-for-Utilization-Review-Denials.pdf" target="_blank" rel="noopener">https://insurance.maryland.gov/Documents/newscenter/legislativeinformation/MIA-Presentation-Use-of-AI-for-Utilization-Review-Denials.pdf</a></td>
+<td>我打开</td>
+<td>无计数；提到申诉仪表板；最新日期「As of April 1, 2026」</td>
+</tr>
+<tr>
+<td>马里兰 Chapter 747、2025-05-20 批准；MIA 2026-12-01 年报物理第 65 页 Appendix 9 Figure 15</td>
+<td>—</td>
+<td>复核核到，我未自开</td>
+<td>已公布结果，数值本轮未取</td>
+</tr>
+<tr>
+<td>华盛顿 Ch. 157 §8(2)(a)(b)；OIC 2026-07 填报说明第 3、4、6、11 页</td>
+<td>—</td>
+<td>复核核到，我未自开</td>
+<td>(1)(a) 总量趋势按承保方与 HCBM 具名；交表 2026-09-15 17:00 PST；2025 年按服务日期；1 月 1 日前向立法机关报告并上网</td>
+</tr>
+<tr id="s-5514b61a">
+<td>OEI-09-18-00260 页码</td>
+<td><a href="https://www.oversight.gov/sites/default/files/oig-reports/HHSOIG/OEI-09-18-00260.pdf" target="_blank" rel="noopener">https://www.oversight.gov/sites/default/files/oig-reports/HHSOIG/OEI-09-18-00260.pdf</a></td>
+<td>复核核到（与首轮 sha256 相同）</td>
+<td>13%／1,631 物理 13／印刷 9；13.3%（8.9–19.3）物理 35／印刷 31；Exhibit 3 物理 30／印刷 26</td>
+</tr>
+<tr>
+<td>马里兰保险管理局 Health Care Appeals and Grievance Law 2025 Report（函头 2026-12-01）</td>
+<td>insurance.maryland.gov/Consumer/Appeals%20and%20Grievances%20Reports/Health-Care-Appeals-and-Grievance-Law-2025-Report.pdf</td>
+<td>Mac 本机文件 reviews/evidence/ai-denials-overturn-rates-r2-20261220/mac-mia-20261220/mia.pdf，取得 2026-12-19T21:03:11Z，HTTP 200，9,069,369 字节，sha256 bcdb930ce58b7206a03d86c483cee45e64c0068c67e84001599574aebf46d956</td>
+<td>物理第 65 页说明段（pdftotext 逐字）：38 家中 2 家报告 AI，5.26%，合计 871 件，2025 Q4 为首个报告期、作为基线；Figure 15 为图片，柱值 Wellpoint 492、UnitedHealthcare 379 为 Mac 目视读图</td>
+</tr>
+</tbody>
+</table></div></div></section><footer class="band foot" id="notes"><div class="wrap cols2"><div><h3>用到的信息源</h3><ul>
+<li>监察长 OEI-09-24-00331 全文与摘要、OEI-09-24-00330 摘要、OEI-09-18-00260 全文。</li>
+<li>KFF 2026-01-28；十六州联合调查报告；全美保险监理官协会 2023-12-01 展示材料。</li>
+<li>华盛顿 Chapter 157, Laws of 2026；CMS-10003-NDMCP 填写指引。</li>
+<li>法律评论（Columbia Law Review 第 126 卷，起始页 129）；axis-intelligence 统计汇编页（只作反证，不作样本）。</li>
+</ul><h3>没用到的</h3><ul>
+<li>华盛顿保险监理官的汇编报告：本轮未查。</li>
+<li>KFF 2026-08-13：复核提及，本轮未核。</li>
+</ul></div><div><h3>看过但没采用</h3><ul>
+<li>「129 份 AI 生成的拒付」：129 是法律评论的起始页码。</li>
+</ul><h3>修订记录</h3><ul>
+<li>2026-12-19 · Claude · 初稿。</li>
+<li>2026-12-19 · Codex 复核 12 条，结论退回重做。</li>
+<li>2026-12-19 · Claude 终审：12 条采纳。本轮重开原件核过的：OEI-09-24-00331 全文方法与局限（19 家母公司自报逐请求数据、未核病历、「cannot determine from this data analysis alone」、通篇无 AI）；华盛顿 Ch. 157, Laws of 2026 §8；CMS-10003-NDMCP 指引；十六州调查表 6、Q7.30/31、Q7.33/34（12% = 9/76，4 家投产）；协会 2023-12-01 展示第 2 页；OEI-09-18-00260 的总体、抽样与 13.3%；KFF 原页（台账里那句「could mean…」不是逐字，已改）。撤回：「逐件核查／独立核查」「差别只来自服务类型」「现行制度下不会有答案」「最终」「其他险种还没调查」「这句话到处都是」等无样本断言。使用层 信号 → 线索；归因层 空白 → 待检验；信号日 2026-06 → 未定；共识腿维持不成立，理由改为没有证成误判样本。<strong>未自开</strong>：KFF 2026-08-13；13.3% 的页码与复核所记不同。</li>
+<li>2026-12-20 · Claude 第二轮终审（Codex 第二轮 5 条必须改，结论改后发布），5 条全部采纳。<strong>①</strong> 补马里兰 §15–10A–06(a)(3)(vi)（我打开 HB 820 第三读版本核到条文、季度报送、2025-10-01 生效；Chapter 747、05-20 批准与 MIA 2026-12-01 年报第 65 页已公布为复核核到，数值未取），华盛顿「第一份」限定为州内。<strong>②</strong> 华盛顿报告不是整份不具名：(1)(a) 总量趋势按承保方与 HCBM 具名。<strong>③</strong> 撤回拿公司家数检验请求占比的证伪条件，写明 NAIC 与华盛顿不是同一集合。<strong>④</strong> 2026-10-01 是承保方报送期限；实际交表 09-15、数据 2025 年、监理官 1 月 1 日前上网。<strong>⑤</strong> 13% 与 1,631 在物理 13／印刷 9 页，13.3%（8.9%–19.3%）在 Appendix A 物理 35／印刷 31 页，Exhibit 3 在物理 30／印刷 26 页。层级数不变。</li>
+<li>2026-12-20 · Claude · 补记：马里兰年报原件由 Mac 取到（insurance.maryland.gov …/Health-Care-Appeals-and-Grievance-Law-2025-Report.pdf，HTTP 200，sha256 bcdb930c…，65 页）。第 65 页说明段逐字：2025 Q4 38 家里 2 家（Wellpoint、UnitedHealthcare）报告 AI，合计 871 件 AI-determined adverse decisions，自称基线；柱值 492／379 为 Mac 目视读图。新增一层「马里兰州内计数」确认；占比层仍待检验（第 51 页的 143 家总数是另一集合，不能相除）。</li>
+</ul></div></div></footer>
+</main>
+</body></html>

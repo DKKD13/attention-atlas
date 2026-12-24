@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>「AI 裁员 142,393」是宣布削减的岗位数：公告口径站得住，「法定口径为零」那条主叙事要撤</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Noto+Serif+SC:wght@400;600;700&display=swap">
+<meta name="claude:search" content="中文信号判断路线报告集：每份报告讲一个正在发生的 AI 或半导体变化，按判断顺序写先看到什么、核对了什么、为什么升级或降级，附原理示意图、数字核对表、独立来源表和原文链接。版式像周刊社论页，白底黑字配红色强调。">
+<meta name="description" content="Challenger 的 142,393 是 2026 年前 11 个月被归入「人工智能」理由的宣布削减岗位数，不是公告份数，也不是离职人数。初稿拿它对照纽约 WARN 勾选项的「0」，并推出「零是制度必然、加州 SB 951 是第一个强制口径、空白有到期日」。这条主叙事撤回：纽约的零只是第一年的历史快照，复核在当前公开记录里指出了反例；四步推理每一步都接不上；康涅狄格 Public Act 26-15 的披露要求 2026-10-01 已生效，比加州早。年初至今排名也说错了：7 月底 AI 是第一。">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#10191e);--ink:light-dark(#121212,#e9eef0);--mute:light-dark(#4d5559,#a9b6bc);
+--red:light-dark(#e3120b,#ff5a4e);--slate:light-dark(#2e6f8e,#7fb6d0);--panel:light-dark(#e3ecf0,#18262d);
+--rule:light-dark(#d2d9dc,#2b3b43);--hi:light-dark(#fde3e1,#3a1d1c);
+--on-red:light-dark(#ffffff,#10191e);--down-ink:light-dark(#a10c07,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.75 Inter,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Source Serif 4","Noto Serif SC","Songti SC",serif;line-height:1.2;margin:0}
+h1{font-size:clamp(30px,4.6vw,46px)}
+h2{font-size:clamp(24px,3.2vw,34px);margin-bottom:12px}
+h3{font-size:20px;margin:30px 0 10px}
+a{color:var(--slate);text-underline-offset:2px;overflow-wrap:anywhere}
+p,li,td,th,code,.lede,.key div{overflow-wrap:anywhere}
+p{margin:0 0 14px}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding-block:clamp(26px,4vw,56px);padding-inline:max(5vw,16px)}
+.top{border-bottom:1px solid var(--rule)}
+.tab{display:inline-flex;align-items:center;min-height:44px;background:var(--red);color:var(--on-red);font-weight:600;font-size:14px;padding:3px 12px;margin-bottom:18px;text-decoration:none}
+.lede{font-size:19px;max-width:780px;margin-top:16px}
+.small{font-size:14px;color:var(--mute)}
+.tiers{display:flex;flex-wrap:wrap;align-items:flex-start;gap:6px;margin:12px 0 4px}
+.tier{display:inline-block;max-width:100%;font-size:14px;font-weight:600;line-height:1.4;padding:3px 8px;border:1.5px solid var(--red);color:var(--red);text-wrap:pretty}
+.tier.l1{border-color:var(--mute);color:var(--mute)}
+.tier.l0{border:1.5px dashed var(--mute);color:var(--mute);font-weight:400}
+.tier.l3{background:var(--slate);border-color:var(--slate);color:var(--on-red)}
+.meta{font-size:14px;color:var(--mute);margin-top:8px}
+.tierkey{margin:6px 0 0;font-size:13px;color:var(--mute)}
+.foot .cols2>div>h3:first-child{margin-top:0}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+.ver{display:inline-flex;border:1.5px solid var(--ink);margin:0 0 18px 10px;vertical-align:top;font-size:14px}
+.ver a{display:inline-flex;align-items:center;min-height:44px;padding:3px 12px;color:var(--ink);text-decoration:none}
+.ver a[aria-current=page]{background:var(--ink);color:var(--bg);font-weight:600}
+.ver a:focus-visible{outline:3px solid var(--slate);outline-offset:2px}
+.vernote{font-size:13px;color:var(--mute);margin:-8px 0 12px}
+nav.scroll{display:flex;gap:18px;white-space:nowrap;overflow-x:auto;padding:4px max(5vw,16px);border-bottom:1px solid var(--rule);font-size:15px;background:var(--bg)}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
+nav a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;color:var(--ink);text-decoration:none;border-bottom:2px solid transparent;flex:none}
+nav a:is(:hover,:focus-visible){border-color:var(--red)}
+.track{position:relative;height:104px;margin-top:22px}
+.track .base{position:absolute;left:0;right:0;top:48px;height:2px;background:var(--rule)}
+.track .span{position:absolute;top:47px;height:4px;background:var(--slate)}
+.dot{position:absolute;top:42px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--bg);border:3px solid var(--slate)}
+.dot.sig{background:var(--red);border-color:var(--red)}
+.dot.ok{background:var(--slate)}
+.dot.us{border-color:var(--mute);border-style:dashed}
+.lab{position:absolute;font-size:13px;line-height:1.25;white-space:nowrap;color:var(--mute);max-width:min(320px,100%);overflow:hidden;text-overflow:ellipsis}
+.lab.r{transform:translateX(-100%)}
+.lab.clamped{transform:none}
+.lab.sig{color:var(--red);font-weight:600}
+.axis{display:flex;justify-content:space-between;font-size:12.5px;color:var(--mute)}
+.evs{display:block;font-size:13.5px;color:var(--mute);line-height:1.6;margin:6px 0 0;padding-left:18px}
+.evs.show{display:block}
+@media(max-width:700px){.lab{display:none}.track{height:44px}.track .base,.track .span{top:20px}.dot{top:14px}.track.dense{display:none}}
+.key{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-top:22px;border-top:2px solid var(--ink)}
+.key div{padding:14px 16px 14px 0;border-bottom:1px solid var(--rule)}
+.key strong{display:block;font-size:28px;font-family:"Source Serif 4","Noto Serif SC",serif;line-height:1.15}
+.key div:first-child strong{color:var(--ink)}
+.sec{border-top:6px solid var(--ink)}
+.cols{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+.cols2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+@media(max-width:860px){.cols,.cols2{grid-template-columns:1fr}}
+.panel{background:var(--panel);padding:18px 20px}
+ol.route{list-style:none;padding:0;margin:0;border-left:2px solid var(--rule)}
+ol.route>li{position:relative;padding:0 0 24px 22px}
+ol.route>li::before{content:"";position:absolute;left:-7px;top:9px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--mute)}
+ol.route>li.up::before{background:var(--red);border-color:var(--red)}
+ol.route>li.down::before{background:var(--bg);border-color:var(--red)}
+ol.route>li.fix::before{background:var(--mute);border-color:var(--mute)}
+ol.route>li.end::before{background:var(--ink);border-color:var(--ink)}
+.mv{display:inline-block;font-size:13px;font-weight:600;padding:0 8px;margin-right:8px;border-radius:2px;background:var(--panel);color:var(--ink);vertical-align:2px}
+li.up .mv{background:var(--red);color:var(--on-red)}
+li.down .mv{background:var(--hi);color:var(--down-ink)}
+li.end .mv{background:var(--ink);color:var(--bg)}
+.st{font-weight:600}
+.src{font-size:14px;color:var(--mute)}
+sup.led{font-size:11px;line-height:1;margin-left:2px;white-space:nowrap}
+sup.led a{color:var(--mute);text-decoration:none;border-bottom:1px dotted var(--mute)}
+sup.led a:hover,sup.led a:focus{color:var(--ink);border-bottom-color:var(--ink)}
+tr:target,li:target{outline:2px solid var(--red);outline-offset:-2px}
+blockquote{margin:8px 0 14px;padding:6px 14px;border-left:3px solid var(--slate);font-size:15.5px;background:var(--panel)}
+blockquote p{margin:4px 0}
+ul,ol{padding-left:20px;margin:0 0 14px}li{margin-bottom:6px}
+.tw{overflow-x:auto;margin:0 0 18px}
+.tw:focus-visible{outline:2px solid var(--slate);outline-offset:2px}
+.twhint{font-size:13px;color:var(--mute);margin:0 0 4px}
+@media(min-width:760px){.twhint{display:none}}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:14px;line-height:1.55;font-variant-numeric:tabular-nums}
+th,td{text-align:left;vertical-align:top;padding:8px 10px 8px 0;border-bottom:1px solid var(--rule)}
+th{border-bottom:2px solid var(--ink);font-weight:600;white-space:nowrap}
+.fig{margin:6px 0 18px;background:var(--panel);padding:16px 18px}
+.fig .cap{font-size:14px;color:var(--mute);margin-top:10px}
+.lane{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:8px 0}
+.lane .tag{width:100%;font-size:14px;font-weight:600}
+.box{border:1.5px solid var(--ink);padding:3px 8px;font-size:13.5px;background:var(--bg)}
+.box.t{border-color:var(--slate);color:var(--slate)}
+.box.loop{border-color:var(--red);color:var(--red);font-weight:600}
+.arr{color:var(--mute);font-size:14px}
+.linkstep{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;max-width:100%}
+.linkstep .box{white-space:normal}
+.grid100{display:grid;grid-template-columns:repeat(20,1fr);gap:3px;max-width:420px}
+.grid100 i{display:block;aspect-ratio:1;background:var(--rule)}
+.grid100 i.on{background:var(--red)}
+.bars div{display:grid;grid-template-columns:6.5em minmax(0,1fr) 6em;gap:8px;align-items:center;font-size:14px;margin:6px 0}
+.bars span.b{display:block;height:16px;background:var(--slate);min-width:2px}
+.bars span.b.zero{display:none}
+.bars span.b.h{background:var(--red)}
+.gate{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:4px;font-size:13.5px}
+.gate div{padding:10px;background:var(--bg);border-top:3px solid var(--slate)}
+.gate div.open{border-top:3px dashed var(--red)}
+.gate b{display:block;font-size:14px;margin-bottom:4px}
+.foot{border-top:1px solid var(--rule)}
+.cards{display:grid;gap:0;border-top:2px solid var(--ink)}
+.card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,260px);gap:24px;padding:22px 0;border-bottom:1px solid var(--rule);color:var(--ink);text-decoration:none}
+.card:is(:hover,:focus-visible) h3{color:var(--slate)}
+.card:focus-visible{outline:2px solid var(--slate);outline-offset:4px}
+.card:active{background:var(--panel)}
+.card h3{margin:0 0 8px}
+@media(max-width:760px){.card{grid-template-columns:1fr;gap:6px}}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0 18px}
+@media(max-width:600px){.flow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));counter-reset:step}.flow .arr{display:none}.flow .box::before{counter-increment:step;content:counter(step) ". ";color:var(--mute)}}
+.skip{position:absolute;left:16px;top:-48px;background:var(--bg);padding:8px;z-index:10}
+.skip:focus{top:8px}
+.empty{padding:24px 0;border-block:1px solid var(--rule)}
+h1,h2,h3{text-wrap:balance}
+p,li{text-wrap:pretty}
+.key strong,.meta,.axis{font-variant-numeric:tabular-nums}
+</style></head><body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="band top"><div class="wrap">
+<a class="tab" href="../index.html">信息探索报告 · 截至 2026-12-19</a><span class="ver" role="group" aria-label="版本"><a href="ai-cited-job-cuts.html" data-v="orig" aria-current="page">原文</a><a href="ai-cited-job-cuts.neon.html" data-v="neon">Neon 润色</a></span><script>(function(){var K='se-ver';document.querySelectorAll('.ver a').forEach(function(a){a.addEventListener('click',function(){try{localStorage.setItem(K,a.dataset.v);var h=document.documentElement;sessionStorage.setItem('se-y',String(window.scrollY/Math.max(1,h.scrollHeight-h.clientHeight)))}catch(e){}})});try{var y=sessionStorage.getItem('se-y');if(y!==null){sessionStorage.removeItem('se-y');addEventListener('load',function(){var h=document.documentElement;scrollTo(0,parseFloat(y)*(h.scrollHeight-h.clientHeight))})}}catch(e){}})();</script>
+<h1>「AI 裁员 142,393」是宣布削减的岗位数：公告口径站得住，「法定口径为零」那条主叙事要撤</h1>
+<div class="tiers"><span class="tier l3">公告口径层（被归入 AI 理由的宣布削减岗位数在增加）：确认</span><span class="tier l3">年初至今排名：7 月底第一、11 月底第二：确认</span><span class="tier l3">纽约勾选项第一年为零（历史快照）：确认</span><span class="tier l0">纽约当前记录仍为零：不成立</span><span class="tier l0">「法条没改，所以零是制度必然」：不成立</span><span class="tier l0">「加州 SB 951 是首个强制披露」：不成立</span><span class="tier l0">公司签字的 AI 归因（康涅狄格自 2026-10-01、加州自 2027-01-01）：待检验</span><span class="tier l2">就业数据层（年轻高暴露群体的就业缺口）：信号</span><span class="tier l0">共识差距这条腿：不成立</span><span class="tier l0">投资层：不定级</span></div>
+<p class="tierkey">灰色虚框＝非定级或另记类收尾（不成立／空白／未证实／不定级／另记），不是禁用，也不是没加载完。</p>
+<p class="lede">Challenger 的 142,393 是 2026 年前 11 个月被归入「人工智能」理由的宣布削减岗位数，不是公告份数，也不是离职人数。初稿拿它对照纽约 WARN 勾选项的「0」，并推出「零是制度必然、加州 SB 951 是第一个强制口径、空白有到期日」。这条主叙事撤回：纽约的零只是第一年的历史快照，复核在当前公开记录里指出了反例；四步推理每一步都接不上；康涅狄格 Public Act 26-15 的披露要求 2026-10-01 已生效，比加州早。年初至今排名也说错了：7 月底 AI 是第一。</p>
+<p class="meta">信号日 未定 · 窗口 6 到 12 个月 · 作者 Claude · 复核 Codex（12 条，退回重做）→ Claude 终审</p>
+<div class="track dense"><div class="base"></div><div class="span" style="left:0.4%;width:99.6%"></div><div class="dot start" style="left:0.4%" title="2025-03-01"></div><div class="dot ev" style="left:55.9%" title="2026-03-10"></div><div class="dot ev" style="left:66.2%" title="2026-05-18"></div><div class="dot ev" style="left:86.4%" title="2026-10-01"></div><div class="dot ev" style="left:93.6%" title="2026-11-19"></div><div class="dot ev" style="left:95.7%" title="2026-12-03"></div><div class="dot ok" style="left:100.0%" title="2027-01-01"></div><span class="lab" style="left:0.4%;top:0px" title="03-01 纽约在 WARN 申报中加入技术创新或自动化的问题（2025 年 3 月，具体日未核）">03-01 纽约在 WARN 申报中加入技术创新或自动化的问题（2025 年 3 月，具体日未核）</span><span class="lab r" style="left:100.0%;top:0px" title="01-01 加州 SB 951 生效">01-01 加州 SB 951 生效</span><span class="lab" style="left:55.9%;top:64px" title="03-10 Bloomberg Law 引州劳工厅发言人：一年内 160 多家公司的通知无一勾选">03-10 Bloomberg Law 引州劳工厅发言人：一年内 160 多家公司的通知无一勾选</span><span class="lab r" style="left:66.2%;top:19px" title="05-18 Hunton 第一年复盘：法条未改，雇主可能不确定是否强制">05-18 Hunton 第一年复盘：法条未改，雇主可能不确定是否强制</span><span class="lab r" style="left:86.4%;top:83px" title="10-01 康涅狄格 Public Act 26-15 的 WARN 披露条款生效">10-01 康涅狄格 Public Act 26-15 的 WARN 披露条款生效</span></div><div class="axis"><span>2025-02-26</span><span>2027-01-01</span></div><ul class="evs show"><li>2025-03-01 纽约在 WARN 申报中加入技术创新或自动化的问题（2025 年 3 月，具体日未核）（起点） · <a href="https://www.hunton.com/hunton-employment-labor-perspectives/new-york-warn-act-no-ai-related-layoffs-reported-in-first-year-of-adding-ai-related-disclosure-to-the-system" target="_blank" rel="noopener">原文</a></li><li>2026-03-10 Bloomberg Law 引州劳工厅发言人：一年内 160 多家公司的通知无一勾选 · <a href="https://news.bloomberglaw.com/daily-labor-report/ai-related-layoffs-test-new-yorks-ability-to-track-job-losses" target="_blank" rel="noopener">原文</a></li><li>2026-05-18 Hunton 第一年复盘：法条未改，雇主可能不确定是否强制 · <a href="https://www.hunton.com/hunton-employment-labor-perspectives/new-york-warn-act-no-ai-related-layoffs-reported-in-first-year-of-adding-ai-related-disclosure-to-the-system" target="_blank" rel="noopener">原文</a></li><li>2026-10-01 康涅狄格 Public Act 26-15 的 WARN 披露条款生效 · <a href="https://www.ogletree.com/insights-resources/blog-posts/new-connecticut-law-restricts-employer-ai-use-mandates-notice-for-ai-caused-rifs/" target="_blank" rel="noopener">原文</a></li><li>2026-11-19 宝洁投资者日：到 2030 年产品供应用工（含承包商）减 20%–30% · <a href="https://stockanalysis.com/news/pg-cut-product-supply-jobs-automation/" target="_blank" rel="noopener">原文</a></li><li>2026-12-03 Challenger 11 月报告：AI 当月 20,992，年初至今 142,393，第二 · <a href="https://www.challengergray.com/wp-content/uploads/2026/12/Challenger-Report-November-2026.pdf" target="_blank" rel="noopener">原文</a></li><li>2027-01-01 加州 SB 951 生效（确认） · <a href="https://natlawreview.com/article/california-amends-calwarn-act-require-ai-and-automation-disclosures-layoff-notices" target="_blank" rel="noopener">原文</a></li></ul><p class="small">有 2 个时间点在图上放不下标签，完整清单见上方列表。</p><p class="small">红点是信号日（第二个独立方测出），实心蓝点是确认，虚线圈是我们自己的 agent 记下的日子。窄屏下看列表。</p>
+<div class="key"><div><strong>142,393</strong>2026 年前 11 个月被归入 AI 理由的宣布削减岗位数，约占全部 21%。单位是岗位，不是公告份数，也不是已离职人数</div><div><strong>112,713 对 90,075</strong>7 月底年初至今：AI 对市场与经济状况，AI 第一。到 11 月底变成 142,393 对 155,638，AI 第二</div><div><strong>2026-10-01</strong>康涅狄格 WARN 通知须说明裁员是否与 AI 或其他技术变化有关，比加州 SB 951 早三个月生效</div><div><strong>约 19%</strong>斯坦福 ADP：22–25 岁、暴露度最高两个五分位合并，就业比「跟上最低三个五分位」的反事实水平低约 19%（分母是反事实；反过来算是要涨约 24%），作者自述描述性非因果</div></div>
+</div></header><nav class="scroll" aria-label="章节"><a href="../index.html">← 全部报告</a><a href="#route">判断路线</a><a href="#principle">原理</a><a href="#check">核对</a><a href="#read">影响与规律</a><a href="#ledger">来源台账</a><a href="#notes">来源与修订</a></nav><main id="main" tabindex="-1">
+<section class="band sec" id="route"><div class="wrap cols"><div><h2>判断路线</h2><ol class="route">
+<li class=""><p><span class="mv">起点</span><span class="st">「AI 已经是裁员的头号理由」。</span>这句话 2026 年传了大半年。要核的是：这个数是谁数的、单位是什么、排名在哪个口径哪个时点成立，以及有没有带法律后果的第二套口径。</p></li>
+<li class=""><p><span class="mv">核对一</span><span class="st">单位：宣布削减的岗位数。</span>Challenger 11 月报告逐字：「AI has been cited for 142,393 job cuts so far in 2026, approximately 21% of all cuts」；11 月当月「Artificial Intelligence (AI) was cited for 20,992 cuts in November, or 28% of the total, up from 1,265 in October.」</p>
+<p><strong>单位是被宣布削减的岗位数（job cuts）</strong>，按公司公告给出的理由归类。它不是公告份数（初稿 frontmatter 写过「142,393 个裁员公告」，错），也不是已经离职的人数。</p>
+<p>分类依据是公告里的理由陈述，不是按某个词自动落位。7 月报告说明「Technological Update (possibly AI)」一类用于公司称新技术是裁员主因、但没有直接把 AI 和裁员连起来的情形。初稿据「可能是 AI 只有 12」推出「落位几乎完全取决于公告里有没有那个词」，<strong>撤回</strong>：两行相差悬殊只说明 Challenger 怎么判，不说明它按关键词判。</p></li>
+<li class=""><p><span class="mv">核对二</span><span class="st">排名：7 月底第一，11 月底第二。</span>初稿说「年初至今一直是第二，第一只在月度口径成立」。<strong>错，而且是被我自己引的表推翻的</strong>：7 月报告第 9 页表 4，年初至今 Artificial Intelligence <strong>112,713</strong>，Market/Economic Conditions <strong>90,075</strong>，AI 第一（7 月当月 10,970 对 7,960）。到 11 月报告，年初至今变成市场与经济状况 155,638、人工智能 142,393，AI 第二。</p>
+<p>所以「AI 是第一理由」在 7 月底的年初至今口径上成立过，之后被反超。任何「第一」都要带口径和时点。</p></li>
+<li class=""><p><span class="mv">核对三</span><span class="st">宝洁那一笔：只能写到「报告点名的一笔」。</span>11 月报告逐字「Procter &amp; Gamble's and Allstate's announcements are both reportedly tied to automation and AI.」报告<strong>没有给宝洁对应的岗位数，也没有说它是最大一笔</strong>。我读到的报道（stockanalysis.com 2026-11-20）记宝洁首席产品供应官 Luc Reynaert 在 11-19 投资者日说「a 20%-30% reduction in our product supply workforce, including contractors, by 2030.」</p>
+<p>初稿的三句话都没证成，撤回：
+- 「最大一笔」：报告没这么说，我也没有逐笔数据。
+- 「一个到 2030 年的区间变成了 11 月的一个整数」：报告没给宝洁对应的数，转成哪个整数无从知道。初稿引的方法句「Some reductions are announced as a range or over multiple years; Challenger records the announced figure.」本轮重开 11 月 PDF 没有找到，只在台账里记在 7 月报告名下，本轮未重核。
+- 「公司原话没有 AI」：我读的报道里高管引语没有 AI；演示稿第 22 页（幻灯片 64，2030 年 20%–30% 那一块，含 $1.8BN Productivity Savings、90%+ FCF 等）也没有独立的 AI 字样。但 Mac 留存的是 76 页完整 PDF，第二轮复核在物理第 18、19 页（幻灯片 54、55）找到「AI FACTORY」（我未自开）——所以<strong>整场投资者日谈过 AI</strong>，只是那个减员目标所在的一页没有把它挂上 AI。</p></li>
+<li class=""><p><span class="mv">核对四</span><span class="st">纽约那个零：历史快照，不是当前记录。</span>纽约州劳工厅 2025 年 3 月在 WARN 申报中加了一个问题：技术创新或自动化是否是裁员原因之一，勾了要写明是哪种技术。两份来源记下第一年的结果：
+- Bloomberg Law 2026-03-10：一年内「More than 160 companies filed mass termination notices」，据州劳工厅发言人，没有一份归因于「technological innovation or automation」。
+- Hunton 2026-05-18 复盘：同样是 160 多家、零勾选。</p>
+<p>这是<strong>一个时点的快照</strong>，层级确认。但初稿把它写成「这一栏不会出现 AI」，复核指出州的公开导出里有反例。我这边 data.ny.gov 与 dol.ny.gov 被容器网络拒绝；Mac 本机在 2026-12-19 14:41 UTC 从 public.tableau.com 的 WARN 视图导出了一份 CSV（HTTP 200，39,783 字节，存于 reviews/evidence/ai-cited-job-cuts-20261219/ny-warn.csv），第 172 行逐字：</p>
+<blockquote>
+<p><code>Nespresso,2026-04-13,2026-01-13,2026-04-03,"111 West 33rd Street New York, NY, 10120",New York,Layoff,Permanent,"Relocation of Business, Artificial Intelligence",1,46,46</code></p>
+</blockquote>
+<p>列依次为 Layoff Starts、WARN Notice、Posted……Reason。<strong>这份导出共 246 个物理行（245 条数据行加表头），含「Artificial Intelligence」的只有这一行</strong>（第二轮复核重下一遍，与首轮逐字节相同，sha256 9c053f87…；这一行两个人数栏都是 46，是同一批人的两种计法，<strong>不能相加</strong>），而且它和另一个理由（Relocation of Business）并列在同一个 Reason 字段里。这条记录的 Posted 日是 2026-04-03，晚于 03-10 那个「无一勾选」的快照，两者不矛盾。本地媒体 whatnow 2026-04-07 写「The company did not provide any reason for the layoffs」。上一稿说「那是公司对媒体的说法」，没有原文依据：这句是报道作者自己写的，文中没有发言人或采访渠道。所以只能写：<strong>该报道称公司未提供理由；州 CSV 的理由栏有值，两者差异的原因未查明。</strong>以上 CSV 内容是 Mac 本机文件，不是我在云端重开网页核到的。</p>
+<p>结论：<strong>「纽约当前记录仍为零」不成立</strong>（州公开导出里有 1 行，Posted 2026-04-03）；第一年快照为零确认；两者分开写。「这一栏不会出现 AI」撤回：它出现过。但「只出现过一次」只对这一份留存导出成立——导出的 Posted 日只覆盖一段时期，州系统更早或别处的记录本轮没有看到，所以不能说历史上只出现过一次，也不能只凭 Posted 日证明各来源之间从未冲突。</p></li>
+<li class=""><p><span class="mv">核对五</span><span class="st">四步推理撤回。</span>初稿写：法条没改 → 所以这一栏是自愿的 → 所以填不填没有法律后果 → 所以零是制度必然。<strong>每一步都接不上</strong>：
+1. Hunton 第三段只说法条没改、雇主<strong>可能不确定</strong>是自愿还是强制，没说它是自愿的。
+2. 即便自愿，也推不出填错没有任何后果（州机构的表格有它自己的执行方式，本轮没查）。
+3. 「勾上等于给诉讼留把柄」是我的推测，没有样本。
+4. 「零是制度必然」被核对四的反例直接推翻。</p>
+<p>连带撤回：「这是一个有到期日的空白」「在现行制度下这个数据不会出现」。</p></li>
+<li class=""><p><span class="mv">核对六</span><span class="st">康涅狄格比加州早，不是全美排序。</span>初稿说加州 SB 951「第一次会出现由公司自己签字、带法律后果的 AI 归因口径」。<strong>被更早生效的成文法推翻</strong>：康涅狄格 <strong>Public Act 26-15</strong>（SB 5）要求雇主向州劳工厅提交 WARN 通知时说明裁员是否「related to the employer's use of artificial intelligence or another technological change」，Ogletree 逐字「This provision takes effect on October 1, 2026.」签署日两家律所写法不同（Ogletree 2026-05-29，Cooley 2026-05-27）；法案原件（Mac 本机 PDF，74 页）第 44 页 §26 写「Effective October 1, 2026」，第 74 页末写「Approved May 27, 2026」（第二轮复核核到，我未自开），所以 05-27 对。Cooley 写明这一条<strong>只要求披露</strong>。</p>
+<p>加州 SB 951 于 2026-09-30 签署、<strong>2027-01-01</strong> 生效，要求更细（人数、被自动化的职能、技术类别、通知顶部写「This notice is for a technology displacement」）。所以确定的只是<strong>康涅狄格比加州早</strong>。上一稿写成「加州是第二个、康涅狄格是第一个」，扩成了全美排序：我没有按生效日排过所有州；而且纽约另有州长推动的行政填报要求，「强制」若把那一类也算进去，排序要另说。加州那边我核的是两家律所对已签署法案（Chapter 860）的梳理，未开立法原件。</p>
+<p><strong>公司签字的 AI 归因这一层改为待检验</strong>：康涅狄格的条款已经生效两个半月，这一层有可能已经有数据，本轮没去查康涅狄格劳工厅的 WARN 记录。它不是空白。</p></li>
+<li class=""><p><span class="mv">核对七</span><span class="st">五件事要分开。</span>初稿把几样东西混成「法定口径对公告口径」。至少是五件事：</p>
+<div class="fig"><div class="grid100"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><p class="cap">一项法律生效，不等于有公司按它披露；有公司披露，不等于统计口径收录；收录了，不等于人真的离职；离职了，也不等于原因经过验收。</p></div></li>
+<li class=""><p><span class="mv">就业数据层</span><span class="st">信号，且非 ADP 的测量已经存在。</span>斯坦福数字经济实验室 2026 年 8 月版（Canaries in the Coal Mine）用 ADP 匿名薪资记录：<strong>22–25 岁、暴露度最高两个五分位合并</strong>，对比<strong>最低三个五分位</strong>，2022-11 到 2026-06 前者下降约 11%、后者增长约 10%，摘要第 2 项的原话是「stands 19% below」：就业<strong>比跟上低暴露同侪的反事实水平低约 19%</strong>。上一稿写成「如果跟上，就业会高约 19%」，把分母倒过来了——按 §2.2 的约数复算（第二轮复核给的算式），实际 89、反事实 110，缺口 (110−89)/110 ≈ 19.1%；而从实际追到反事实要增加 (110−89)/89 ≈ 23.6%。缺口主要通过少招而不是多裁实现。作者自述描述性非因果、ADP 幅度大于 ACS 基准。</p>
+<p>初稿把 2026-08-12 定为信号日，理由是「另一套完全不同的方法」，并把「等非 ADP 数据」列为升级条件。<strong>两处都撤回</strong>：同一篇论文在引言、2.3、2.4 与第 5 节多处指向 <strong>Tucker (2026)</strong>，一份用美国统计局季度劳动力指标（QWI）的经济研究中心工作论文，论文自己写年龄与行业暴露的描述性模式在代表性的政府行政数据里一致。所以非 ADP 的测量<strong>已经发生</strong>，08-12 也不是另一套方法第一次出现。复核给的页码是第 4、16、39 页；我取到的文本页码不可靠，其余位置找到了；Mac 本机抽出的物理第 39 页确有参考文献 Tucker, L. C. (2026)「You're (not) Hired: Artificial Intelligence and Early Career Hiring…」。Tucker 那篇本身本轮没开。</p>
+<p>而且这一层测的是就业结构，与公告口径测的不是同一件事，<strong>两者不能互证数量</strong>。信号日改<strong>未定</strong>。</p></li>
+<li class=""><p><span class="mv">共识</span><span class="st">不成立。</span>初稿已判不成立，但又在结论里补了一句「滑移发生在标题与二次转述里」，这是没测过的传播故事，<strong>删去</strong>。invezz 2026-11-12 正文写 Challenger 数的是「layoff plans that US-based employers announce and the reason they give, not people who actually lose work」，图注「Announced plans by US-based employers, not confirmed job losses」——它把计划和实际分清了。没有找到误读样本。</p></li>
+</ol></div><div><h2 id="principle">原理</h2><h3>一张「理由」表测的是公司怎么说</h3>
+<p>Challenger 的理由列是公司给出的理由、由 Challenger 归类。它的增量里同时有真实变化与公司表述方式的变化，表本身分不开这两样。这不是表的缺陷，是它的定义。</p>
+<h3>少招不进任何一张裁员表</h3>
+<p>斯坦福那篇里缺口主要来自少招。公告、WARN、JOLTS 的裁员与解雇都只看分离，看不到没发生的招聘。</p></div></div></section><section class="band sec" id="check"><div class="wrap"><h2>数字核对表</h2><p class="twhint">左右滑动看完整表格</p><div class="tw" tabindex="0" role="region" aria-label="表格 1，可横向滚动"><table>
+<thead>
+<tr>
+<th>数字</th>
+<th>类型</th>
+<th>谁说的</th>
+<th>原文</th>
+<th>条件</th>
+<th>怎么用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>142,393；约 21%</td>
+<td>年初至今宣布削减岗位数</td>
+<td>Challenger 11 月报告</td>
+<td>「AI has been cited for 142,393 job cuts so far in 2026, approximately 21% of all cuts」</td>
+<td>截至 2026-11</td>
+<td>单位是岗位，不是公告份数或离职人数</td>
+</tr>
+<tr>
+<td>20,992；28%</td>
+<td>当月</td>
+<td>同上</td>
+<td>「…20,992 cuts in November, or 28% of the total, up from 1,265 in October.」</td>
+<td>2026-11</td>
+<td>采用</td>
+</tr>
+<tr>
+<td>155,638</td>
+<td>同表第一</td>
+<td>同上</td>
+<td>Market/Economic Conditions</td>
+<td>截至 2026-11</td>
+<td>AI 年初至今第二</td>
+</tr>
+<tr>
+<td>112,713；90,075</td>
+<td>年初至今</td>
+<td>Challenger 7 月报告表 4</td>
+<td>Artificial Intelligence / Market/Economic Conditions，YTD 2026</td>
+<td>截至 2026-07</td>
+<td>AI 年初至今第一</td>
+</tr>
+<tr>
+<td>12</td>
+<td>年初至今</td>
+<td>同上</td>
+<td>Technological Update (possibly AI)</td>
+<td>用于公司称新技术为主因、AI 只被影射的情形</td>
+<td>不再用来推「按关键词落位」</td>
+</tr>
+<tr>
+<td>20%–30%；2030</td>
+<td>公司目标</td>
+<td>宝洁高管，经 stockanalysis.com 2026-11-20</td>
+<td>「a 20%-30% reduction in our product supply workforce, including contractors, by 2030.」</td>
+<td>Challenger 未给对应岗位数</td>
+<td>不作为任何月份的数</td>
+</tr>
+<tr>
+<td>160 多家；0</td>
+<td>第一年快照</td>
+<td>州劳工厅发言人经 Bloomberg Law 2026-03-10；Hunton 2026-05-18</td>
+<td>「More than 160 companies filed mass termination notices」</td>
+<td>第一年</td>
+<td>快照，不代表当前记录</td>
+</tr>
+<tr>
+<td>第 172 行；246 行中 1 行</td>
+<td>反例</td>
+<td>纽约 WARN 公开导出（Mac 本机 2026-12-19 14:41 UTC 取）</td>
+<td>Reason「Relocation of Business, Artificial Intelligence」，Posted 2026-04-03</td>
+<td>云端主机被拒，按 Mac 本机文件采信</td>
+<td>推翻「当前记录仍为零」</td>
+</tr>
+<tr>
+<td>2026-10-01</td>
+<td>生效日</td>
+<td>Ogletree、Cooley</td>
+<td>「This provision takes effect on October 1, 2026.」</td>
+<td>康涅狄格 PA 26-15，只要求披露</td>
+<td>推翻「加州是第一个」；只证明比加州早</td>
+</tr>
+<tr>
+<td>2027-01-01</td>
+<td>生效日</td>
+<td>加州 SB 951 梳理</td>
+<td>「This notice is for a technology displacement」</td>
+<td>2026-09-30 签署（Chapter 860）</td>
+<td>晚于康涅狄格；全美排序未做</td>
+</tr>
+<tr>
+<td>约 19%</td>
+<td>反事实缺口</td>
+<td>斯坦福 2026 年 8 月版</td>
+<td>22–25 岁；最高两个五分位合并 vs 最低三个</td>
+<td>描述性非因果</td>
+<td>信号，带完整组别</td>
+</tr>
+<tr>
+<td>1,567–1,768 千</td>
+<td>单月实际离职</td>
+<td>BLS JOLTS 表 5</td>
+<td>裁员与解雇，季节调整，2026 年 7–10 月</td>
+<td>10 月为初值</td>
+<td>量级对照，不可相除</td>
+</tr>
+</tbody>
+</table></div><h2>独立来源</h2><p class="twhint">左右滑动看完整表格</p><div class="tw" tabindex="0" role="region" aria-label="表格 1，可横向滚动"><table>
+<thead>
+<tr>
+<th>来源</th>
+<th>方法</th>
+<th>利益关系</th>
+<th>日期</th>
+<th>证明了什么</th>
+<th>分量</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://www.challengergray.com/wp-content/uploads/2026/12/Challenger-Report-November-2026.pdf" target="_blank" rel="noopener">Challenger 11 月报告</a><sup class="led"><a href="#s-8c824a9b" title="看这条来源在台账里的原文引句">台账</a></sup>、<a href="https://www.challengergray.com/wp-content/uploads/2026/08/Challenger-Report-July-2026.pdf" target="_blank" rel="noopener">7 月报告</a><sup class="led"><a href="#s-145c03c3" title="看这条来源在台账里的原文引句">台账</a></sup></td>
+<td>按公告理由归类宣布削减岗位数</td>
+<td>再就业服务公司</td>
+<td>2026-12-03；2026 年 8 月</td>
+<td>公告口径、排名随时点变化</td>
+<td>高，限公告口径</td>
+</tr>
+<tr>
+<td><a href="https://news.bloomberglaw.com/daily-labor-report/ai-related-layoffs-test-new-yorks-ability-to-track-job-losses" target="_blank" rel="noopener">Bloomberg Law 2026-03-10</a>、<a href="https://www.hunton.com/hunton-employment-labor-perspectives/new-york-warn-act-no-ai-related-layoffs-reported-in-first-year-of-adding-ai-related-disclosure-to-the-system" target="_blank" rel="noopener">Hunton 2026-05-18</a><sup class="led"><a href="#s-61adb4c9" title="看这条来源在台账里的原文引句">台账</a></sup></td>
+<td>州机构发言人；律所复盘</td>
+<td>律所偏雇主</td>
+<td>见左</td>
+<td>纽约第一年快照</td>
+<td>中，限第一年</td>
+</tr>
+<tr>
+<td><a href="https://www.ogletree.com/insights-resources/blog-posts/new-connecticut-law-restricts-employer-ai-use-mandates-notice-for-ai-caused-rifs/" target="_blank" rel="noopener">Ogletree</a>、<a href="https://cooley.com/news/insight/2026/2026-11-03-connecticuts-ai-rules-take-shape-what-employers-and-developers-need-to-know" target="_blank" rel="noopener">Cooley</a></td>
+<td>律所对已签署法案的梳理</td>
+<td>律所</td>
+<td>2026-05-29；2026-11-03</td>
+<td>康涅狄格生效日</td>
+<td>中，立法原件未开</td>
+</tr>
+<tr>
+<td><a href="https://natlawreview.com/article/california-amends-calwarn-act-require-ai-and-automation-disclosures-layoff-notices" target="_blank" rel="noopener">加州 SB 951 梳理</a><sup class="led"><a href="#s-f430711f" title="看这条来源在台账里的原文引句">台账</a></sup></td>
+<td>同上</td>
+<td>同上</td>
+<td>2026-09-30 签署</td>
+<td>加州条款</td>
+<td>中</td>
+</tr>
+<tr>
+<td><a href="https://digitaleconomy.stanford.edu/app/uploads/2026/08/Canaries_August2026.pdf" target="_blank" rel="noopener">斯坦福 2026 年 8 月版</a><sup class="led"><a href="#s-0ec1a82e" title="看这条来源在台账里的原文引句">台账</a></sup></td>
+<td>ADP 薪资微观数据</td>
+<td>研究机构，数据专有</td>
+<td>2026 年 8 月</td>
+<td>年轻高暴露群体缺口；引 Tucker (2026) 的 QWI 证据</td>
+<td>中高，描述性</td>
+</tr>
+<tr>
+<td><a href="https://www.bls.gov/news.release/jolts.t05.htm" target="_blank" rel="noopener">BLS JOLTS 表 5</a><sup class="led"><a href="#s-bed75e98" title="看这条来源在台账里的原文引句">台账</a></sup></td>
+<td>抽样调查</td>
+<td>统计机构</td>
+<td>2026 年 7–10 月</td>
+<td>实际离职量级</td>
+<td>高，限其口径</td>
+</tr>
+</tbody>
+</table></div></div></section><section class="band sec" id="read"><div class="wrap cols2"><div><h2>为什么大家可能没注意到</h2><ul>
+<li>「第一」随时点变：7 月底年初至今第一，11 月底第二，出自同一机构的两份月报。</li>
+<li>「岗位数」「公告数」「离职人数」在转述里常互换，而 Challenger 正文写的是 job cuts。</li>
+</ul>
+<p>这两条是对材料本身的观察，不是对任何读者群的测量。</p><h2>可学的规律</h2><ul>
+<li><strong>先问单位。</strong> 同一个数可以被读成公告份数、宣布削减岗位数、离职人数，三者差别巨大。</li>
+<li><strong>「第一」要带口径和时点</strong>，并且回头看自己引过的每一张表。</li>
+<li><strong>快照不是现状。</strong> 「第一年零勾选」与「当前记录里没有」是两句话。</li>
+<li><strong>一条推理链里每一步都要有来源</strong>，「可能不确定是否强制」推不出「自愿」，「自愿」推不出「没有后果」。</li>
+<li><strong>「第一个」要按生效日查全美</strong>，不能只看最显眼的那一个州；只比过两个州，就只说两者谁先。</li>
+</ul><h2>对 Skills 的启示</h2><ul>
+<li>write-report：计数类数字第一次出现时写明单位原文（如 job cuts），并把「法律生效／公告公开／统计覆盖／实际离职／因果验收」分行记。</li>
+<li>trace-back：引用某个「零」时写明它的时点与来源（机构发言人、律所复盘、导出数据），并去当前公开数据里找一次反例。</li>
+<li>independent-count：判「第二次独立测量」前，先读被引论文自己的文献部分，看它是否已经指向非同源数据。</li>
+<li>consensus-gap：判了不成立的腿，正文其他地方不能再补一个没测过的传播故事。</li>
+<li>scout：查「第一个强制披露」时，按生效日排所有州的已签署法案，并区分提案文本与最终通过文本。</li>
+</ul></div><div><h2>影响</h2><ul>
+<li>用「AI 裁员数」做输入前，先确认单位是宣布削减的岗位数，并带上时点。</li>
+<li>康涅狄格（已生效）与加州（2027-01-01）会产生公司在法定通知里自报的 AI 关联口径。它与公告口径的差会比任何一个数本身更有信息，但它仍只是「公司自称有关」，不是因果验收。</li>
+<li>投资层不定级：本题所有材料都推不出任何资产的方向。初稿写线索，没有对应的证据，改不定级。</li>
+</ul><h2>可能看错的地方</h2><ul>
+<li>纽约当前记录的反例（Nespresso）按 Mac 本机导出的 CSV 采信，我在云端没能打开原站；Reason 字段的含义（是否等同于那道技术创新或自动化问题的勾选）本轮没有找到字段说明。</li>
+<li>康涅狄格的条款内容与生效日只来自两家律所梳理，签署日两家相差两天。</li>
+<li>Challenger 的逐笔归类不公开，宝洁对应多少岗位无从知道。</li>
+<li>Tucker (2026) 本身本轮没开。</li>
+<li>JOLTS 10 月是初值。</li>
+</ul><h2>接下来看什么</h2><p><strong>已经发生、记入基线的</strong>：纽约第一年零勾选的快照（2026-03-10、05-18）；康涅狄格条款 2026-10-01 生效；Tucker (2026) 的非 ADP 证据；Challenger 7 月底 AI 年初至今第一、11 月底第二。</p>
+<p><strong>仍待我自己去查的</strong>：
+- 找到纽约 WARN 导出里 Reason 字段的说明，确认它与申报表上那道技术创新或自动化问题是什么关系；之后每季度重数一次含 AI 的行数。
+- 康涅狄格劳工厅 2026-10-01 以来的 WARN 记录里，有多少通知答了与 AI 或技术变化有关（公司签字层从待检验升级的条件）。
+- 加州 SB 951 的立法原件、Tucker (2026) 原文。（宝洁演示稿：终审只采用了第 22 页的摘录，Mac 留存的是全份，第 18、19 页的「AI FACTORY」已写进上文；康涅狄格 PA 26-15 原件 Mac 已留存，§26 与批准日已写进核对六。）</p>
+<p><strong>未来才会出现的</strong>：
+- 加州 2027-01-01 起带「technology displacement」抬头的通知。复查日 <strong>2027-03-31</strong>；到期拿不到，写「加州口径未产出」并先查门槛与豁免，不默认为零。</p>
+<p><strong>证伪条件</strong>：Challenger 修改理由分类或重述历史数据（公告口径层降级）；年轻高暴露群体缺口在后续版本收窄或被构成变化解释（就业数据层降级）。</p></div></div></section><section class="band sec" id="ledger"><div class="wrap"><h2>来源台账</h2><p class="small">正文里每个原文链接后面的「台账」二字，跳到下表对应那一行，那里有逐字引句、打开日期和这条来源用来证明什么。</p><h3>用到的链接（ai-cited-job-cuts）</h3>
+<blockquote>
+<p>终审注：下方「本轮打开过」一节里，初稿的很多「引句」其实是中文概述，开头日期多是发布日而不是打开日。逐字引句与本轮打开日以文末「终审补充」为准；「纽约第一年零勾选及其制度原因」「宝洁原话没有 AI」「方法句在 7 月报告」三处初稿判断已在报告中撤回或降级。</p>
+</blockquote>
+<p>分三段：本轮打开过（逐字抄出用来证明什么）／未重开／打不开。</p>
+<h3>本轮打开过</h3>
+<ul>
+<li id="s-8c824a9b">2026-12-03 · <a href="https://www.challengergray.com/wp-content/uploads/2026/12/Challenger-Report-November-2026.pdf" target="_blank" rel="noopener">https://www.challengergray.com/wp-content/uploads/2026/12/Challenger-Report-November-2026.pdf</a> · 证明年初至今的口径与排序 · 11 月 75,321，年初至今 692,510；理由表：Market/Economic Conditions 155,638、Artificial Intelligence 142,393、Closing 119,416、Restructuring 93,483、Cost-Cutting 39,049、Technological Update (automation) 1,353、Technological Update (possibly AI) 12、DOGE Downstream Impact 2,000；AI 自 2023 年起作为单独理由跟踪；宝洁与 Allstate 两笔 "reportedly" 与自动化和 AI 有关；方法句「Listings are identified by the location of the layoff or corporate headquarters as stated in announcement.」</li>
+<li id="s-33b9c52b">2026-12-03 · <a href="https://www.challengergray.com/blog/challenger-report-november-2026-job-cut-plans-rise-71/" target="_blank" rel="noopener">https://www.challengergray.com/blog/challenger-report-november-2026-job-cut-plans-rise-71/</a> · 证明 11 月的月度构成 · 11 月 75,321（环比 +71%）；AI 20,992，约 28%，原话「AI was back in a big way in November after three quiet months.」；当月第一仍是 Market/Economic Conditions 25,107（33%），连续第三个月第一；宝洁 11 月称到 2030 年减 20% 到 30% 的产品供应用工。</li>
+<li id="s-59d6b3e8">2026-11 · <a href="https://www.challengergray.com/wp-content/uploads/2026/11/Challenger-Report-October-2026.pdf" target="_blank" rel="noopener">https://www.challengergray.com/wp-content/uploads/2026/11/Challenger-Report-October-2026.pdf</a> · 证明「第一理由」是月度口径 · 10 月总 43,994；AI 当月 1,265，为全年最低，非当月第一（Market/Economic Conditions 16,407）；AI 年初至今 121,401，约占 2026 年全部裁员的 20%；自 2023 年设类以来累计 193,226；原话「The reasons employers give have shifted from technology to the economy.」</li>
+<li id="s-145c03c3">2026-08 · <a href="https://www.challengergray.com/wp-content/uploads/2026/08/Challenger-Report-July-2026.pdf" target="_blank" rel="noopener">https://www.challengergray.com/wp-content/uploads/2026/08/Challenger-Report-July-2026.pdf</a> · 证明三个技术类理由并列与范围记法 · 表 4 同时有 Artificial Intelligence（7 月 10,970、年初至今 112,713）、Technological Update (automation) 1,353、Technological Update (possibly AI) 12；方法句「Some reductions are announced as a range or over multiple years; Challenger records the announced figure.」；「possibly AI」的用法是公司称新技术为主因而只影射到 AI。</li>
+<li id="s-61adb4c9">2026-05-18 · <a href="https://www.hunton.com/hunton-employment-labor-perspectives/new-york-warn-act-no-ai-related-layoffs-reported-in-first-year-of-adding-ai-related-disclosure-to-the-system" target="_blank" rel="noopener">https://www.hunton.com/hunton-employment-labor-perspectives/new-york-warn-act-no-ai-related-layoffs-reported-in-first-year-of-adding-ai-related-disclosure-to-the-system</a> · 证明法定口径第一年为零及其制度原因 · 纽约州劳工厅 2025 年 3 月加栏（州长 2025 年 1 月指示），问雇主「technological innovation or automation」是否是裁员原因之一，勾选则须写明是哪种技术；第一年 160 多家公司提交 WARN，无一归因于 AI 或自动化；页面指出法条本身未被修改，因此这一栏是自愿还是强制存疑。</li>
+<li id="s-c6152326">2026-05-18 · <a href="https://natlawreview.com/article/new-york-warn-act-no-ai-related-layoffs-reported-first-year-adding-ai-related" target="_blank" rel="noopener">https://natlawreview.com/article/new-york-warn-act-no-ai-related-layoffs-reported-first-year-adding-ai-related</a> · 同一篇的另一处发布，用于交叉核对上述事实。</li>
+<li id="s-f430711f">2026-09-30 签署 · <a href="https://natlawreview.com/article/california-amends-calwarn-act-require-ai-and-automation-disclosures-layoff-notices" target="_blank" rel="noopener">https://natlawreview.com/article/california-amends-calwarn-act-require-ai-and-automation-disclosures-layoff-notices</a> · 证明空白层的到期日 · 加州 SB 951，2026-09-30 签署、2027-01-01 生效；适用于「caused in whole or in substantial part by」AI 或其他自动化技术的大规模裁员、迁址或终止；须披露可归因人数（含职位类别与地点）、将被自动化的职能、AI 系统或自动化技术的类别，并在通知顶部写「This notice is for a technology displacement」；现行 Cal/WARN 下未按要求通知可承担补发工资与福利，并面临每日最高 500 美元民事罚款（页面未写 SB 951 新增罚则）。</li>
+<li id="s-0ec1a82e">2026-08-12 · <a href="https://digitaleconomy.stanford.edu/app/uploads/2026/08/Canaries_August2026.pdf" target="_blank" rel="noopener">https://digitaleconomy.stanford.edu/app/uploads/2026/08/Canaries_August2026.pdf</a> · 证明第二套方法的独立测量 · ADP 匿名薪资记录，平衡公司面板，按月 2021-01 至 2026-06（部分分析自 2018-01），每月 350 万到 500 万名雇员，限全职、70 岁以下、有正收入；暴露度用 Eloundou 等（2024）GPT-4 β 与 Anthropic Economic Index 使用数据；六条结论含：总就业 2022-11 至 2026-06 涨约 6%、最高暴露五分位涨约 4%；22 到 25 岁高暴露群体比反事实低约 19%（2025-07 版次为 15%）；差距主要通过减少招聘实现，最高暴露年轻人群离职率至少同步下降；下降集中在替代性用法；作者自述描述性非因果、存在预趋势、控制大学学历占比后系数由约 −0.18 衰减到约 −0.09、ADP 幅度大于 ACS 基准（−0.022）、底层数据专有不公开。</li>
+<li id="s-8aa03fbc">2026-10-21 最后更新 · <a href="https://digitaleconomy.stanford.edu/project/canaries-dashboard/" target="_blank" rel="noopener">https://digitaleconomy.stanford.edu/project/canaries-dashboard/</a> · 证明该研究按月更新 · 25,000 家公司、2022 年 11 月约 460 万名雇员；按暴露度、年龄、性别与自动化／增强比例分组；页面最后更新日 2026-10-21，元数据修改日 2026-12-17。</li>
+<li id="s-bed75e98">2026-12-01 最后修改 · <a href="https://www.bls.gov/news.release/jolts.t05.htm" target="_blank" rel="noopener">https://www.bls.gov/news.release/jolts.t05.htm</a> · 提供实际离职的量级对照 · 表 5「Layoffs and discharges levels and rates by industry and region, seasonally adjusted」；总计（千人）：2025-10 为 1,891；2026 年 7 月 1,702、8 月 1,768、9 月 1,657、10 月初值 1,567。</li>
+<li id="s-0ec075a4">2026-11-24 报道（事件 2026-11-19）· <a href="https://www.supplychaindive.com/news/procter-gamble-plans-supply-chain-workforce-cuts-as-automation-expands/875533/" target="_blank" rel="noopener">https://www.supplychaindive.com/news/procter-gamble-plans-supply-chain-workforce-cuts-as-automation-expands/875533/</a> · 证明被计入 AI 列的最大一笔的原话 · 宝洁首席产品供应官 Luc Reynaert 在 2026-11-19 投资者日表示，到 2030 年削减产品供应用工（含承包商）20% 到 30%；公司自己的用词是「robotics, automation and digitization」，页面未显示公司使用「AI」一词。</li>
+<li id="s-16b4fe0e">2026-11-12 · <a href="https://invezz.com/news/2026/11/12/ai-layoffs-2026-so-far-job-cuts-firms-jobs-regions/" target="_blank" rel="noopener">https://invezz.com/news/2026/11/12/ai-layoffs-2026-so-far-job-cuts-firms-jobs-regions/</a> · 用于判定共识腿 · 正文写雇主「have blamed artificial intelligence for 121,401 announced job cuts」，并写明 Challenger 数的是「layoff plans that US-based employers announce and the reason they give, not people who actually lose work」，图注「Announced plans by US-based employers, not confirmed job losses」，另有「Some plans are phased over years; some never happen」。</li>
+<li id="s-6e290a68">2026-10-19（2026-11-05 更新）· <a href="https://www.hcamag.com/us/news/general/ai-blamed-for-121401-job-cuts-but-the-labor-data-isnt-buying-it/594129" target="_blank" rel="noopener">https://www.hcamag.com/us/news/general/ai-blamed-for-121401-job-cuts-but-the-labor-data-isnt-buying-it/594129</a> · 同上 · 写明这些计数反映的是雇主在公告里给出的理由，不是对成因的独立测量；2025 年全年 AI 归因为 54,836；引 Lightcast 经济学家 Elena Magrini 的书面表态称劳动力数据未显示大规模替代，但未给出对应序列与数字。</li>
+</ul>
+<h3>未重开</h3>
+<ul>
+<li>宝洁与 Allstate 的公司原始投资者日材料：本轮没有打开，宝洁那一笔只按行业媒体对投资者日的报道记录，Allstate 那一笔只按 Challenger 的 "reportedly" 标记记录。</li>
+<li>纽约州劳工厅的 WARN 数据库：没有逐条下载核对勾选项，零这个结果来自律所复盘。</li>
+<li>加州 SB 951 的法案原文：条款内容按律所梳理记录，未打开立法原件；因此罚则一栏只写现行 Cal/WARN 的既有罚则。</li>
+<li>各类「AI 裁员追踪器」聚合站点：按硬规矩不作为任何数量断言的依据，本轮没有从中取数。</li>
+</ul>
+<h3>打不开</h3>
+<ul>
+<li>本轮没有遇到被网络策略拒绝的页面。</li>
+</ul>
+<h3>终审补充（逐字引句；本轮打开日均为 2026-12-19，括号内为 WebFetch 存档副本日）</h3>
+<ul>
+<li>Challenger 11 月报告 PDF（存档 2026-12-19）：「AI has been cited for 142,393 job cuts so far in 2026, approximately 21% of all cuts」；「Artificial Intelligence (AI) was cited for 20,992 cuts in November, or 28% of the total, up from 1,265 in October.」；「Procter &amp; Gamble's and Allstate's announcements are both reportedly tied to automation and AI.」理由表 Nov-26 / YTD：Market/Economic Conditions 25,107 / 155,638；Artificial Intelligence 20,992 / 142,393；Closing 10,074 / 119,416；Restructuring 8,092 / 93,483；Contract Loss 1,104 / 47,632。<strong>该 PDF 没有宝洁对应的岗位数、没有说它最大，也没有「range or over multiple years」那句方法句。</strong></li>
+<li>Challenger 7 月报告 PDF 表 4，表头「Reason Jul-26 YTD 2026」：「Artificial Intelligence 10,970 112,713」「Market/Economic Conditions 7,960 90,075」「Technological Update (possibly AI) 12 12」；automation 一行只显示 1,353。→ 7 月底年初至今 AI 第一。</li>
+<li>Bloomberg Law 2026-03-10（存档 2026-12-18）：「More than 160 companies filed mass termination notices」；「But none of the notices—including from Amazon.com Inc. and Goldman Sachs Group Inc.」据州劳工厅发言人，无一归因于「technological innovation or automation」。</li>
+<li>Hunton 2026-05-18（存档 2026-12-19）：第三段大意为法条未修改、雇主可能不确定该披露是可选还是必需；「more than 160 different companies」。该页另记州议会提出 A9581A、A9533A 两项法案（罚则属提案，不是现行法）。</li>
+<li>Ogletree 2026-05-29：康涅狄格 Public Act No. 26-15（Substitute SB 5），WARN 通知须披露裁员是否「are related to the employer's use of artificial intelligence or another technological change」；「This provision takes effect on October 1, 2026.」Cooley 2026-11-03 记签署日 2026-05-27、只要求披露。立法原件未开。</li>
+<li>斯坦福 Canaries 2026 年 8 月版（存档 2026-12-19）：22–25 岁，Eloundou 等 GPT-4 暴露度最高两个五分位合并，对比最低三个；2022-11 至 2026-06 前者约 −11%、后者约 +10%，摘要表述为「kept-pace」缺口约 19%。引言、2.3、2.4、第 5 节引 Tucker (2026)（美国统计局经济研究中心工作论文，用 Quarterly Workforce Indicators）。页码我取不准，第 39 页未见 Tucker。</li>
+<li>stockanalysis.com 2026-11-20（存档 2026-11-20）：Luc Reynaert「a 20%-30% reduction in our product supply workforce, including contractors, by 2030.」，场合为 11-19 投资者日；页面没有宝洁或高管提 AI 的句子（这不等于公司没提，演示稿未开）。</li>
+<li>whatnow 2026-04-07（存档 2026-12-17）：Nespresso 纽约 46 人，WARN 通知日 2026-01-13，生效 04-13，「The company did not provide any reason for the layoffs」。这是公司对媒体的说法，与州表 Reason 字段不矛盾。</li>
+<li>打不开：data.ny.gov、dol.ny.gov（connect_rejected，HTTP 403，容器网络策略）。</li>
+<li>Mac 本机文件（不是云端重开网页）：reviews/evidence/ai-cited-job-cuts-20261219/ny-warn.csv，取自 public.tableau.com/views/WorkerAdjustmentRetrainingNotificationWARN/WARN.csv，2026-12-19 14:41 UTC，HTTP 200，39,783 字节，sha256 前缀 9c053f87。第 172 行逐字 <code>Nespresso,2026-04-13,2026-01-13,2026-04-03,"111 West 33rd Street New York, NY, 10120",New York,Layoff,Permanent,"Relocation of Business, Artificial Intelligence",1,46,46</code>；列依次 Layoff Starts / WARN Notice / Posted / … / Reason；全文件 246 行，仅此一行含 Artificial Intelligence。同批本机文件：斯坦福论文物理第 39 页有 Tucker, L. C. (2026)「You're (not) Hired: Artificial Intelligence and Early Career Hiring…」；宝洁投资者日演示稿第 22 页抽出文本（$1.8BN Productivity Savings、90%+ FCF 等）无 AI 字样。</li>
+</ul>
+<h3>第二轮终审（2026-12-20，Claude）</h3>
+<p>本轮没有新开原件，以下均为第二轮复核核到、我未自开：
+- Canaries（August 2026 版，140 页）第 1 页 Abstract 第 2 项「stands 19% below」；§2.2 第 10–11 页约 −11%／+10%。
+- 纽约 WARN CSV 重下与首轮逐字节相同（sha256 9c053f87…），246 物理行＝245 数据行；第 172 行两列人数均为 46。
+- whatnow「Nespresso to Lay Off Employees Next Week」小标题后第 1 段为作者叙述，无发言人或采访渠道。
+- CT PA 26-15（Mac 本机 PDF，74 页）第 44 页 §26「Effective October 1, 2026」，第 74 页末「Approved May 27, 2026」。
+- 宝洁投资者日演示稿 Mac 本机全份 76 页（reviews/evidence/ai-cited-job-cuts-20261219/pg-investor-day-2026.pdf）：物理第 18、19 页（幻灯片 54、55）有「AI FACTORY」；第 22 页（幻灯片 64）2030 年 20–30% 目标无独立 AI 字样。</p></div></section><footer class="band foot" id="notes"><div class="wrap cols2"><div><h3>用到的信息源</h3><ul>
+<li>Challenger 2026 年 7、11 月报告 PDF。</li>
+<li>Bloomberg Law 2026-03-10；Hunton 2026-05-18。</li>
+<li>Ogletree 2026-05-29、Cooley 2026-11-03（康涅狄格 PA 26-15）；National Law Review 的加州 SB 951 梳理。</li>
+<li>斯坦福 Canaries in the Coal Mine 2026 年 8 月版；BLS JOLTS 表 5。</li>
+<li>stockanalysis.com 2026-11-20（宝洁投资者日报道）；invezz 2026-11-12（共识腿）；whatnow 2026-04-07（Nespresso 通知）。</li>
+</ul><h3>没用到的</h3><ul>
+<li>data.ny.gov 与 dol.ny.gov：被容器网络拒绝（403）；纽约导出改用 Mac 本机取自 public.tableau.com 的文件。</li>
+<li>宝洁投资者日演示稿；康涅狄格与加州立法原件；Tucker (2026) 原文。</li>
+</ul></div><div><h3>看过但没采用</h3><ul>
+<li>各类「AI 裁员追踪器」聚合站：综述汇编不作为数量依据。</li>
+<li>layofftracker.us 的 Nespresso 条目：只有通知日与人数，没有理由字段，无法判断勾选。</li>
+</ul><h3>修订记录</h3><ul>
+<li>2026-12-19 · Claude · 初稿（公告 142,393 / 纽约 0 / 斯坦福 19% 三口径对照，信号日 2026-08-12）。</li>
+<li>2026-12-19 · Codex 复核 12 条，结论退回重做。</li>
+<li>2026-12-19 · Claude 终审：12 条采纳。本轮重开原件核过的：Challenger 11 月报告的单位句与宝洁句（报告没给宝洁岗位数、没说最大）；7 月报告表 4（112,713 对 90,075）；Hunton 05-18（法条未改、雇主可能不确定是否强制）与 Bloomberg Law 03-10（160 多家、零勾选，来源为州劳工厅发言人）；康涅狄格 PA 26-15（Ogletree、Cooley，2026-10-01 生效）；斯坦福 8 月版的 Tucker (2026) 引用与 19% 的完整组别；stockanalysis 的宝洁高管原话；invezz 的计划与实际之分。撤回：「142,393 个公告」「两套口径的硬差距 142,393 对 0」「有到期日的空白」「四步推理」「加州是首个强制披露」「年初至今一直第二」「按关键词落位」「最大一笔／转成整数／公司没提 AI」「08-12 是另一套方法第一次出现」「等非 ADP 数据」、共识腿里补的传播故事。信号日 2026-08-12 → 未定；投资层 线索 → 不定级；公司签字层 空白 → 待检验。<strong>云端未能自开、改按 Mac 本机文件采信</strong>：纽约 WARN 导出 CSV（第 172 行 Nespresso，246 行中唯一含 AI，Posted 2026-04-03，与 03-10 快照和 whatnow 04-07「did not provide any reason」都不矛盾，初稿一度两说并记，已改）；宝洁演示稿第 22 页（抽出文本无 AI 字样）；斯坦福论文第 39 页（确有 Tucker 2026）。台账补了逐字引句与本轮打开日。</li>
+<li>2026-12-20 · Claude 第二轮终审（Codex 第二轮 5 条必须改，结论改后发布），5 条全部采纳。<strong>①</strong> 19% 改为「比反事实水平低约 19%」（摘要「stands 19% below」；89 对 110，缺口 19.1%，反推需 +23.6%）。<strong>②</strong> 「只有这一行」限定在这份留存导出（246 物理行＝245 数据行，sha256 9c053f87… 重下一致；第 172 行两列 46 不能相加），撤回「只出现过一次」。<strong>③</strong> whatnow 那句改为报道作者自述，差异原因未查明。<strong>④</strong> 只说康涅狄格比加州早（PA 26-15 §26、Approved May 27, 2026，Mac 本机 PDF，复核核到；签署日分歧以原件 05-27 为准），删去全美排序，注明纽约行政填报要求。<strong>⑤</strong> 宝洁演示稿：Mac 留存全份 76 页，第 18、19 页有「AI FACTORY」，减员目标那页无 AI 字样——「公司原话没有 AI」收窄。首轮遗留的待查项里，宝洁全文与康涅狄格原件两项随之收掉。层级不动。</li>
+</ul></div></div></footer>
+</main>
+</body></html>

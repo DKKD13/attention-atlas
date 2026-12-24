@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>价格不是没人公布，是大多数人没公布</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Noto+Serif+SC:wght@400;600;700&display=swap">
+<meta name="claude:search" content="中文信号判断路线报告集：每份报告讲一个正在发生的 AI 或半导体变化，按判断顺序写先看到什么、核对了什么、为什么升级或降级，附原理示意图、数字核对表、独立来源表和原文链接。版式像周刊社论页，白底黑字配红色强调。">
+<meta name="description" content="初稿写「没有一笔价格由当事方自己公布」，这句话是错的。Informa 2024-05-08 的市场公告里白纸黑字写着「an initial data access fee ($10m+)」，是卖方自己公布的；另一家上市出版商从 2026-09-03 起把「AI 授权收入」单列进季报金额。所以价格披露这一层不是空白，是少。真正空白的是全市场总额：没有任何一方公布，唯一在逐笔收录的那家追踪方自己不做求和，而且它自己两个页面给出的条目数就对不上。">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#10191e);--ink:light-dark(#121212,#e9eef0);--mute:light-dark(#4d5559,#a9b6bc);
+--red:light-dark(#e3120b,#ff5a4e);--slate:light-dark(#2e6f8e,#7fb6d0);--panel:light-dark(#e3ecf0,#18262d);
+--rule:light-dark(#d2d9dc,#2b3b43);--hi:light-dark(#fde3e1,#3a1d1c);
+--on-red:light-dark(#ffffff,#10191e);--down-ink:light-dark(#a10c07,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.75 Inter,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Source Serif 4","Noto Serif SC","Songti SC",serif;line-height:1.2;margin:0}
+h1{font-size:clamp(30px,4.6vw,46px)}
+h2{font-size:clamp(24px,3.2vw,34px);margin-bottom:12px}
+h3{font-size:20px;margin:30px 0 10px}
+a{color:var(--slate);text-underline-offset:2px;overflow-wrap:anywhere}
+p,li,td,th,code,.lede,.key div{overflow-wrap:anywhere}
+p{margin:0 0 14px}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding-block:clamp(26px,4vw,56px);padding-inline:max(5vw,16px)}
+.top{border-bottom:1px solid var(--rule)}
+.tab{display:inline-flex;align-items:center;min-height:44px;background:var(--red);color:var(--on-red);font-weight:600;font-size:14px;padding:3px 12px;margin-bottom:18px;text-decoration:none}
+.lede{font-size:19px;max-width:780px;margin-top:16px}
+.small{font-size:14px;color:var(--mute)}
+.tiers{display:flex;flex-wrap:wrap;align-items:flex-start;gap:6px;margin:12px 0 4px}
+.tier{display:inline-block;max-width:100%;font-size:14px;font-weight:600;line-height:1.4;padding:3px 8px;border:1.5px solid var(--red);color:var(--red);text-wrap:pretty}
+.tier.l1{border-color:var(--mute);color:var(--mute)}
+.tier.l0{border:1.5px dashed var(--mute);color:var(--mute);font-weight:400}
+.tier.l3{background:var(--slate);border-color:var(--slate);color:var(--on-red)}
+.meta{font-size:14px;color:var(--mute);margin-top:8px}
+.tierkey{margin:6px 0 0;font-size:13px;color:var(--mute)}
+.foot .cols2>div>h3:first-child{margin-top:0}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+.ver{display:inline-flex;border:1.5px solid var(--ink);margin:0 0 18px 10px;vertical-align:top;font-size:14px}
+.ver a{display:inline-flex;align-items:center;min-height:44px;padding:3px 12px;color:var(--ink);text-decoration:none}
+.ver a[aria-current=page]{background:var(--ink);color:var(--bg);font-weight:600}
+.ver a:focus-visible{outline:3px solid var(--slate);outline-offset:2px}
+.vernote{font-size:13px;color:var(--mute);margin:-8px 0 12px}
+nav.scroll{display:flex;gap:18px;white-space:nowrap;overflow-x:auto;padding:4px max(5vw,16px);border-bottom:1px solid var(--rule);font-size:15px;background:var(--bg)}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
+nav a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;color:var(--ink);text-decoration:none;border-bottom:2px solid transparent;flex:none}
+nav a:is(:hover,:focus-visible){border-color:var(--red)}
+.track{position:relative;height:104px;margin-top:22px}
+.track .base{position:absolute;left:0;right:0;top:48px;height:2px;background:var(--rule)}
+.track .span{position:absolute;top:47px;height:4px;background:var(--slate)}
+.dot{position:absolute;top:42px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--bg);border:3px solid var(--slate)}
+.dot.sig{background:var(--red);border-color:var(--red)}
+.dot.ok{background:var(--slate)}
+.dot.us{border-color:var(--mute);border-style:dashed}
+.lab{position:absolute;font-size:13px;line-height:1.25;white-space:nowrap;color:var(--mute);max-width:min(320px,100%);overflow:hidden;text-overflow:ellipsis}
+.lab.r{transform:translateX(-100%)}
+.lab.clamped{transform:none}
+.lab.sig{color:var(--red);font-weight:600}
+.axis{display:flex;justify-content:space-between;font-size:12.5px;color:var(--mute)}
+.evs{display:block;font-size:13.5px;color:var(--mute);line-height:1.6;margin:6px 0 0;padding-left:18px}
+.evs.show{display:block}
+@media(max-width:700px){.lab{display:none}.track{height:44px}.track .base,.track .span{top:20px}.dot{top:14px}.track.dense{display:none}}
+.key{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-top:22px;border-top:2px solid var(--ink)}
+.key div{padding:14px 16px 14px 0;border-bottom:1px solid var(--rule)}
+.key strong{display:block;font-size:28px;font-family:"Source Serif 4","Noto Serif SC",serif;line-height:1.15}
+.key div:first-child strong{color:var(--ink)}
+.sec{border-top:6px solid var(--ink)}
+.cols{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+.cols2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+@media(max-width:860px){.cols,.cols2{grid-template-columns:1fr}}
+.panel{background:var(--panel);padding:18px 20px}
+ol.route{list-style:none;padding:0;margin:0;border-left:2px solid var(--rule)}
+ol.route>li{position:relative;padding:0 0 24px 22px}
+ol.route>li::before{content:"";position:absolute;left:-7px;top:9px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--mute)}
+ol.route>li.up::before{background:var(--red);border-color:var(--red)}
+ol.route>li.down::before{background:var(--bg);border-color:var(--red)}
+ol.route>li.fix::before{background:var(--mute);border-color:var(--mute)}
+ol.route>li.end::before{background:var(--ink);border-color:var(--ink)}
+.mv{display:inline-block;font-size:13px;font-weight:600;padding:0 8px;margin-right:8px;border-radius:2px;background:var(--panel);color:var(--ink);vertical-align:2px}
+li.up .mv{background:var(--red);color:var(--on-red)}
+li.down .mv{background:var(--hi);color:var(--down-ink)}
+li.end .mv{background:var(--ink);color:var(--bg)}
+.st{font-weight:600}
+.src{font-size:14px;color:var(--mute)}
+sup.led{font-size:11px;line-height:1;margin-left:2px;white-space:nowrap}
+sup.led a{color:var(--mute);text-decoration:none;border-bottom:1px dotted var(--mute)}
+sup.led a:hover,sup.led a:focus{color:var(--ink);border-bottom-color:var(--ink)}
+tr:target,li:target{outline:2px solid var(--red);outline-offset:-2px}
+blockquote{margin:8px 0 14px;padding:6px 14px;border-left:3px solid var(--slate);font-size:15.5px;background:var(--panel)}
+blockquote p{margin:4px 0}
+ul,ol{padding-left:20px;margin:0 0 14px}li{margin-bottom:6px}
+.tw{overflow-x:auto;margin:0 0 18px}
+.tw:focus-visible{outline:2px solid var(--slate);outline-offset:2px}
+.twhint{font-size:13px;color:var(--mute);margin:0 0 4px}
+@media(min-width:760px){.twhint{display:none}}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:14px;line-height:1.55;font-variant-numeric:tabular-nums}
+th,td{text-align:left;vertical-align:top;padding:8px 10px 8px 0;border-bottom:1px solid var(--rule)}
+th{border-bottom:2px solid var(--ink);font-weight:600;white-space:nowrap}
+.fig{margin:6px 0 18px;background:var(--panel);padding:16px 18px}
+.fig .cap{font-size:14px;color:var(--mute);margin-top:10px}
+.lane{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:8px 0}
+.lane .tag{width:100%;font-size:14px;font-weight:600}
+.box{border:1.5px solid var(--ink);padding:3px 8px;font-size:13.5px;background:var(--bg)}
+.box.t{border-color:var(--slate);color:var(--slate)}
+.box.loop{border-color:var(--red);color:var(--red);font-weight:600}
+.arr{color:var(--mute);font-size:14px}
+.linkstep{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;max-width:100%}
+.linkstep .box{white-space:normal}
+.grid100{display:grid;grid-template-columns:repeat(20,1fr);gap:3px;max-width:420px}
+.grid100 i{display:block;aspect-ratio:1;background:var(--rule)}
+.grid100 i.on{background:var(--red)}
+.bars div{display:grid;grid-template-columns:6.5em minmax(0,1fr) 6em;gap:8px;align-items:center;font-size:14px;margin:6px 0}
+.bars span.b{display:block;height:16px;background:var(--slate);min-width:2px}
+.bars span.b.zero{display:none}
+.bars span.b.h{background:var(--red)}
+.gate{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:4px;font-size:13.5px}
+.gate div{padding:10px;background:var(--bg);border-top:3px solid var(--slate)}
+.gate div.open{border-top:3px dashed var(--red)}
+.gate b{display:block;font-size:14px;margin-bottom:4px}
+.foot{border-top:1px solid var(--rule)}
+.cards{display:grid;gap:0;border-top:2px solid var(--ink)}
+.card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,260px);gap:24px;padding:22px 0;border-bottom:1px solid var(--rule);color:var(--ink);text-decoration:none}
+.card:is(:hover,:focus-visible) h3{color:var(--slate)}
+.card:focus-visible{outline:2px solid var(--slate);outline-offset:4px}
+.card:active{background:var(--panel)}
+.card h3{margin:0 0 8px}
+@media(max-width:760px){.card{grid-template-columns:1fr;gap:6px}}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0 18px}
+@media(max-width:600px){.flow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));counter-reset:step}.flow .arr{display:none}.flow .box::before{counter-increment:step;content:counter(step) ". ";color:var(--mute)}}
+.skip{position:absolute;left:16px;top:-48px;background:var(--bg);padding:8px;z-index:10}
+.skip:focus{top:8px}
+.empty{padding:24px 0;border-block:1px solid var(--rule)}
+h1,h2,h3{text-wrap:balance}
+p,li{text-wrap:pretty}
+.key strong,.meta,.axis{font-variant-numeric:tabular-nums}
+</style></head><body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="band top"><div class="wrap">
+<a class="tab" href="../index.html">信息探索报告 · 截至 2026-12-19</a><span class="ver" role="group" aria-label="版本"><a href="ai-content-licensing-prices.html" data-v="orig" aria-current="page">原文</a><a href="ai-content-licensing-prices.neon.html" data-v="neon">Neon 润色</a></span><script>(function(){var K='se-ver';document.querySelectorAll('.ver a').forEach(function(a){a.addEventListener('click',function(){try{localStorage.setItem(K,a.dataset.v);var h=document.documentElement;sessionStorage.setItem('se-y',String(window.scrollY/Math.max(1,h.scrollHeight-h.clientHeight)))}catch(e){}})});try{var y=sessionStorage.getItem('se-y');if(y!==null){sessionStorage.removeItem('se-y');addEventListener('load',function(){var h=document.documentElement;scrollTo(0,parseFloat(y)*(h.scrollHeight-h.clientHeight))})}}catch(e){}})();</script>
+<h1>价格不是没人公布，是大多数人没公布</h1>
+<div class="tiers"><span class="tier l3">事实层（付费授权已成常态）：确认</span><span class="tier l3">价格披露层（当事方自己公布过金额）：确认（至少两种形式各一例）</span><span class="tier l1">逐笔价格的普遍可核性：线索（绝大多数协议仍只有第三方转述或完全无数）</span><span class="tier l0">全市场总额：空白（无人公布，收录方自己不求和）</span><span class="tier l0">投资层：不定级</span><span class="tier l0">共识差距这条腿：不成立</span></div>
+<p class="tierkey">灰色虚框＝非定级或另记类收尾（不成立／空白／未证实／不定级／另记），不是禁用，也不是没加载完。</p>
+<p class="lede">初稿写「没有一笔价格由当事方自己公布」，这句话是错的。Informa 2024-05-08 的市场公告里白纸黑字写着「an initial data access fee ($10m+)」，是卖方自己公布的；另一家上市出版商从 2026-09-03 起把「AI 授权收入」单列进季报金额。所以价格披露这一层不是空白，是少。真正空白的是全市场总额：没有任何一方公布，唯一在逐笔收录的那家追踪方自己不做求和，而且它自己两个页面给出的条目数就对不上。</p>
+<p class="meta">信号日 未定 · 窗口 6 到 12 个月 · 作者 Claude · 复核 Codex（退回重做）→ Claude 终审</p>
+<div class="track dense"><div class="base"></div><div class="span" style="left:0.3%;width:99.4%"></div><div class="dot start" style="left:0.3%" title="2023-12-27"></div><div class="dot ok" style="left:12.5%" title="2024-05-08"></div><div class="dot ev" style="left:13.8%" title="2024-05-23"></div><div class="dot ok" style="left:90.2%" title="2026-09-03"></div><div class="dot ev" style="left:99.6%" title="2026-12-15"></div><span class="lab" style="left:0.3%;top:0px" title="12-27 纽约时报起诉 OpenAI 和微软（诉状提交日）">12-27 纽约时报起诉 OpenAI 和微软（诉状提交日）</span><span class="lab" style="left:12.5%;top:64px" title="05-08 Informa 市场公告自己写出「initial data access fee ($10m+)」">05-08 Informa 市场公告自己写出「initial data access fee ($10m+)」</span><span class="lab r" style="left:90.2%;top:0px" title="09-03 Wiley 季报把「AI 授权收入」单列成金额：1,400 万美元，上年同期 2,900 万">09-03 Wiley 季报把「AI 授权收入」单列成金额：1,400 万美元，上年同期 2,900 万</span><span class="lab" style="left:13.8%;top:19px" title="05-23 新闻集团与 OpenAI：五年超过 2.5 亿美元是《华尔街日报》的估值，含技术额度不是全部现金">05-23 新闻集团与 OpenAI：五年超过 2.5 亿美元是《华尔街日报》的估值，含技术额度不是全部现金</span><span class="lab r" style="left:99.6%;top:64px" title="12-15 纽约时报把 AI 内容授权加进与谷歌既有的合作，财务条款未披露">12-15 纽约时报把 AI 内容授权加进与谷歌既有的合作，财务条款未披露</span></div><div class="axis"><span>2023-12-24</span><span>2026-12-19</span></div><ul class="evs show"><li>2023-12-27 纽约时报起诉 OpenAI 和微软（诉状提交日）（起点） · <a href="https://www.cnbc.com/2023/12/27/new-york-times-sues-microsoft-chatgpt-maker-openai-over-copyright-infringement.html" target="_blank" rel="noopener">原文</a></li><li>2024-05-08 Informa 市场公告自己写出「initial data access fee ($10m+)」（确认） · <a href="https://www.informa.com/globalassets/documents/investor-relations/2024/informa-plc---market-update.pdf" target="_blank" rel="noopener">原文</a></li><li>2024-05-23 新闻集团与 OpenAI：五年超过 2.5 亿美元是《华尔街日报》的估值，含技术额度不是全部现金 · <a href="https://pressgazette.co.uk/news/news-corp-openai-chatgpt-deal-robert-thomson/" target="_blank" rel="noopener">原文</a></li><li>2026-09-03 Wiley 季报把「AI 授权收入」单列成金额：1,400 万美元，上年同期 2,900 万（确认） · <a href="https://newsroom.wiley.com/press-releases/press-release-details/2026/Wiley-Reports-First-Quarter-2027-Results-Q1-in-Line-With-Expectations-and-Full-Year-Outlook-Reaffirmed/default.aspx" target="_blank" rel="noopener">原文</a></li><li>2026-12-15 纽约时报把 AI 内容授权加进与谷歌既有的合作，财务条款未披露 · <a href="https://pressgazette.co.uk/platforms/news-publisher-ai-deals-lawsuits-openai-google/" target="_blank" rel="noopener">原文</a></li></ul><p class="small">红点是信号日（第二个独立方测出），实心蓝点是确认，虚线圈是我们自己的 agent 记下的日子。窄屏下看列表。</p>
+<div class="key"><div><strong>$10m+</strong>Informa 自己在 2024-05-08 市场公告第 3 页写出的初始数据接入费。这是下限写法，不是精确金额，但它是卖方自己公布的</div><div><strong>1,400 万 → 对 2,900 万</strong>Wiley 截至 2026-07-31 的季度 AI 授权收入与上年同期。公司自己单列，口径是公司总额不是单笔价格</div><div><strong>141 对 143</strong>同一家追踪方在它自己两个页面上给出的已披露授权笔数，日期相近而数不同。它自己不做求和</div><div><strong>未披露</strong>纽约时报与谷歌这笔最新协议的财务条款。多数协议都是这个状态</div></div>
+</div></header><nav class="scroll" aria-label="章节"><a href="../index.html">← 全部报告</a><a href="#route">判断路线</a><a href="#principle">原理</a><a href="#check">核对</a><a href="#read">影响与规律</a><a href="#ledger">来源台账</a><a href="#notes">来源与修订</a></nav><main id="main" tabindex="-1">
+<section class="band sec" id="route"><div class="wrap cols"><div><h2>判断路线</h2><ol class="route">
+<li class=""><p><span class="mv">起点</span><span class="st">一笔重要的协议，条款是空的。</span>12-15，纽约时报把 AI 内容授权加进它与谷歌既有的合作。按<a href="https://pressgazette.co.uk/platforms/news-publisher-ai-deals-lawsuits-openai-google/" target="_blank" rel="noopener">行业媒体转述的时报自己的声明</a><sup class="led"><a href="#s-059627d5" title="看这条来源在台账里的原文引句">台账</a></sup>，谷歌的 AI 产品与服务里会出现获得授权的时报内容；<strong>财务条款没有给。</strong></p>
+<p>一家正在起诉 OpenAI 和微软的报社，同时把授权卖给谷歌，而价格不说。往下查的不是这笔交易，是「价格到底有没有人说」。</p>
+<blockquote>
+<p><strong>这里先把口径摆正。</strong> 「多年期」和「用时报的文字训练基础模型」这两句出自一家科技媒体的报道（TheWrap），不在时报自己的声明里，也不在行业媒体转述的那段声明里。本报告的事实只用后者：授权内容进入谷歌的 AI 产品与服务。</p>
+</blockquote>
+<p class="src">来源：<a href="https://pressgazette.co.uk/platforms/news-publisher-ai-deals-lawsuits-openai-google/" target="_blank" rel="noopener">Press Gazette 的签约与诉讼清单（页面标 2026-12-17）</a><sup class="led"><a href="#s-059627d5" title="看这条来源在台账里的原文引句">台账</a></sup></p></li>
+<li class="fix"><p><span class="mv">核对</span><span class="st">初稿那句「没有一笔由当事方公布」是错的。</span>我原来写：能查到价格的协议全部来自第三方报道，<strong>没有一笔是当事方自己公布的</strong>。复核指出这句被当事方自己的原件反驳，我回原件核了，复核是对的。</p>
+<p><a href="https://www.informa.com/globalassets/documents/investor-relations/2024/informa-plc---market-update.pdf" target="_blank" rel="noopener">Informa PLC，2024-05-08 市场公告</a><sup class="led"><a href="#s-7dc90478" title="看这条来源在台账里的原文引句">台账</a></sup>，第 3 页「AI Development and Deployment」一节，逐字：</p>
+<blockquote>
+<p>The agreement includes payment to Informa of both <strong>an initial data access fee ($10m+)</strong> and a recurring payment across three years (2025, 2026, 2027).</p>
+</blockquote>
+<p>同一页写明这是与微软的非独家 Partnership and Data Access Agreement，内容是把 Taylor &amp; Francis 的 Advanced Learning 内容与数据提供给对方以改进 AI 系统，并且「protects intellectual property rights, including limits on verbatim text extracts」。</p>
+<p>这是卖方自己在法定沟通材料里公布的授权价格。它是个下限写法（「$10m+」），三年经常性付款的金额没给，但<strong>它不是第三方转述</strong>。</p>
+<p class="src">来源：<a href="https://www.informa.com/globalassets/documents/investor-relations/2024/informa-plc---market-update.pdf" target="_blank" rel="noopener">Informa PLC 市场公告, 2024-05-08</a><sup class="led"><a href="#s-7dc90478" title="看这条来源在台账里的原文引句">台账</a></sup></p></li>
+<li class="fix"><p><span class="mv">核对</span><span class="st">第二种公布形式：把这类收入单列进季报。</span>另一条我也写错了：初稿说「出版商财报还没把这类收入单列」，并且把它写成一个升级条件。它早就发生了。<a href="https://newsroom.wiley.com/press-releases/press-release-details/2026/Wiley-Reports-First-Quarter-2027-Results-Q1-in-Line-With-Expectations-and-Full-Year-Outlook-Reaffirmed/default.aspx" target="_blank" rel="noopener">Wiley 从 2026-09-03 的季报起</a><sup class="led"><a href="#s-b0fc95d1" title="看这条来源在台账里的原文引句">台账</a></sup>把金额写在摘要里：「AI licensing revenue totaled $14 million for the quarter.」，并给出上年同期 2,900 万美元与分部拆分。</p>
+<p>这和 Informa 那笔不是一回事，要分开记：</p>
+<p class="twhint">左右滑动看完整表格</p><div class="tw" tabindex="0" role="region" aria-label="表格 1，可横向滚动"><table>
+<thead>
+<tr>
+<th>公布形式</th>
+<th>口径</th>
+<th>例子</th>
+<th>能回答什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>单笔协议的价格</td>
+<td>一笔合同的对价</td>
+<td>Informa「$10m+」初始接入费</td>
+<td>这一笔值多少</td>
+</tr>
+<tr>
+<td>公司层面的收入科目</td>
+<td>一个季度所有 AI 授权收入之和</td>
+<td>Wiley 1,400 万美元</td>
+<td>这家公司一共收了多少，但拆不出是几笔、单价多少</td>
+</tr>
+</tbody>
+</table></div>
+<p>两种都是当事方自己公布，两种都不能相加成市场总额。</p>
+<p class="src">来源：<a href="https://newsroom.wiley.com/press-releases/press-release-details/2026/Wiley-Reports-First-Quarter-2027-Results-Q1-in-Line-With-Expectations-and-Full-Year-Outlook-Reaffirmed/default.aspx" target="_blank" rel="noopener">Wiley FY27 Q1 业绩, 2026-09-03</a><sup class="led"><a href="#s-b0fc95d1" title="看这条来源在台账里的原文引句">台账</a></sup></p></li>
+<li class=""><p><span class="mv">撤回</span><span class="st">「权威清单落后六周」也是我读错了。</span>初稿说那份<a href="https://pressgazette.co.uk/platforms/news-publisher-ai-deals-lawsuits-openai-google/" target="_blank" rel="noopener">行业清单</a><sup class="led"><a href="#s-059627d5" title="看这条来源在台账里的原文引句">台账</a></sup>的最新条目停在 11-02、落后约六周，还据此写了一整节「往回追」和一条「可学的规律」。本轮重开该页：<strong>页面标的是 2026-12-17</strong>，而且 12-15 纽约时报与谷歌那条就在上面。所以落后六周这件事不存在，整节撤销。</p>
+<p>顺带把条目计数也撤了。该页<strong>不给任何总计数字</strong>，它是按时间倒序排的条目式长文；本轮两次读它，诉讼侧都约 38 条，签约侧一次读到约 50 条、另一次约 61 条。读不稳的数不能当数据用，所以初稿那组「47 笔已签 / 32 起诉讼」不采用，正文里也不再出现任何「一共几笔」。</p></li>
+<li class="fix"><p><span class="mv">核对</span><span class="st">唯一在逐笔收录的那家，自己两个页面对不上。</span>那个专做授权交易追踪的商业站点：<a href="https://aidata.broker/figures/deals-disclosed" target="_blank" rel="noopener"><code>figures/deals-disclosed</code> 页</a><sup class="led"><a href="#s-b75a32c7" title="看这条来源在台账里的原文引句">台账</a></sup>写 <strong>141 条</strong>、「Updated 15 Dec 2026」，定义逐字是「Every licence of data to an AI company that a party or the press disclosed, July 2023 onwards.」；它同一站的 <a href="https://aidata.broker/records/deal" target="_blank" rel="noopener"><code>records/deal</code> 页</a><sup class="led"><a href="#s-ab9db163" title="看这条来源在台账里的原文引句">台账</a></sup>写 <strong>143 条</strong>，最新条目同样是 12-15。</p>
+<blockquote>
+<p>这不是抓到它造假，而是说明<strong>它是一家商业数据服务的在售产品</strong>（两页都写着余下的记录要买它的数据授权才能看），条目口径在页面之间不一致，且它<strong>自己不做金额求和</strong>，还明说那些金额混了总营收、项目预算和年费三种东西。</p>
+<p>复核给的是「该页显示 135 条、Updated 18 Nov 2026」。本轮打开看到的是 141 / 15 Dec，核不上，所以<strong>没有照搬</strong>；但它要说的那件事——单一整理方、数字会动——本轮用这家自己两个页面的差额证成了。</p>
+</blockquote>
+<p class="src">来源：<a href="https://aidata.broker/figures/deals-disclosed" target="_blank" rel="noopener">deals-disclosed</a><sup class="led"><a href="#s-b75a32c7" title="看这条来源在台账里的原文引句">台账</a></sup> · <a href="https://aidata.broker/records/deal" target="_blank" rel="noopener">records/deal</a><sup class="led"><a href="#s-ab9db163" title="看这条来源在台账里的原文引句">台账</a></sup></p></li>
+<li class="fix"><p><span class="mv">找共识</span><span class="st">这条腿仍然不成立。</span>按规矩，我要指名一个群体和一句被误读的原句。追踪方自己标明了定义、也不求和；行业清单不给总数；本轮没有找到可指认的误读原句。<strong>这条腿不成立</strong>，维持初稿的判断。</p>
+<p>替代解释：这个市场的参与者本来就知道逐笔价格不公开，他们用别的办法估（从出版商财报的收入科目里倒推，正是 Wiley 那条路）。外面看不到，不等于里面没人算。</p></li>
+<li class=""><p><span class="st">分开层级。</span></p><ul>
+<li><strong>事实层（付费授权已成常态）</strong>：确认。范围从展示摘要扩展到更广的 AI 产品使用。</li>
+<li><strong>价格披露层（当事方自己公布过金额）</strong>：<strong>确认</strong>。两种形式各至少一例：单笔对价（<a href="https://www.informa.com/globalassets/documents/investor-relations/2024/informa-plc---market-update.pdf" target="_blank" rel="noopener">Informa「$10m+」</a><sup class="led"><a href="#s-7dc90478" title="看这条来源在台账里的原文引句">台账</a></sup>）与公司收入科目（<a href="https://newsroom.wiley.com/press-releases/press-release-details/2026/Wiley-Reports-First-Quarter-2027-Results-Q1-in-Line-With-Expectations-and-Full-Year-Outlook-Reaffirmed/default.aspx" target="_blank" rel="noopener">Wiley 1,400 万</a><sup class="led"><a href="#s-b0fc95d1" title="看这条来源在台账里的原文引句">台账</a></sup>）。</li>
+<li><strong>逐笔价格的普遍可核性</strong>：<strong>线索</strong>。绝大多数协议仍然只有第三方转述，或者完全没有数字；但本轮无法给出「未披露占比」这个分母，所以只能是线索，不是空白。</li>
+<li><strong>全市场总额</strong>：<strong>空白</strong>。没有任何一方公布，逐笔收录方自己不求和，而且它的条目口径不稳。</li>
+<li><strong>投资层</strong>：<strong>不定级</strong>。</li>
+<li><strong>共识差距</strong>：不成立。</li>
+</ul></li>
+</ol></div><div><h2 id="principle">原理</h2><h3>「不披露」是习惯，不是禁令</h3>
+<p>授权价格对双方都是谈判筹码：卖方不想让第一个价格成为后来者的上限，买方不想让自己给某一家的价格成为所有人的下限。两边都有动机让「别人家多少钱」保持模糊。</p>
+<p>但本轮的教训正是：<strong>这只是动机，不是制度约束。</strong> Informa 在上市公司的法定沟通里公布了一笔接入费的下限，Wiley 把这类收入单列进季报，都没有谁拦着。所以这一层写成「结构性空白」是过度了——它正确的名字是「少数公布、多数不公布」，而且<strong>公布的那一侧是会增加的</strong>，因为上市公司有单列压力。</p>
+<div class="fig"><div class="lane"><span class="tag">同一批公司，同时在做三件事</span><span class="box ">出版商</span><span class="linkstep"><span class="arr">→</span><span class="box t">起诉未经许可使用</span></span><span class="linkstep"><span class="arr">→</span><span class="box ">诉讼侧条目最多的那一侧</span></span></div><div class="lane"><span class="tag">出版商 &gt; [t]把授权卖给另一家 &gt; 签约侧条目在持续新增</span><span class="box ">双方</span><span class="linkstep"><span class="arr">→</span><span class="box loop">多数不说价格</span></span><span class="linkstep"><span class="arr">→</span><span class="box ">但已有当事方自己公布：单笔下限与季度收入各一例</span></span></div><p class="cap">起诉和签约不是互相矛盾的两条路，是同一个谈判的两种筹码。价格保持模糊对两边都有利，但没有任何规则禁止公布——已经有人公布了。</p></div></div></div></section><section class="band sec" id="check"><div class="wrap"><h2>数字核对表</h2><p class="twhint">左右滑动看完整表格</p><div class="tw" tabindex="0" role="region" aria-label="表格 1，可横向滚动"><table>
+<thead>
+<tr>
+<th>数字</th>
+<th>数值类型</th>
+<th>谁说的</th>
+<th>原文怎么写</th>
+<th>条件</th>
+<th>我们怎么用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$10m+</td>
+<td>单笔对价（下限写法）</td>
+<td>Informa 自己，2024-05-08 市场公告第 3 页</td>
+<td>"an initial data access fee ($10m+)"</td>
+<td>三年经常性付款金额未给；对方是微软，内容是 Advanced Learning 数据</td>
+<td>采用，作为「当事方公布过价格」的直接证据</td>
+</tr>
+<tr>
+<td>1,400 万 / 2,900 万</td>
+<td>公司季度收入科目</td>
+<td>Wiley 自己，2026-09-03</td>
+<td>"AI licensing revenue totaled $14 million for the quarter."</td>
+<td>是公司总额不是单笔价格，拆不出笔数</td>
+<td>采用，与单笔对价分开记</td>
+</tr>
+<tr>
+<td>五年超过 2.5 亿美元</td>
+<td>第三方估值</td>
+<td>《华尔街日报》，经行业媒体转述 2024-05-23</td>
+<td>"more than $250m over five years"，"including compensation in the form of cash and credits for use of OpenAI technology"</td>
+<td><strong>不是全部现金</strong>，含技术使用额度；当事方未确认</td>
+<td>采用，标为第三方估值并写明含额度</td>
+</tr>
+<tr>
+<td>141 / 143 条</td>
+<td>条目计数</td>
+<td>同一家追踪方的两个页面</td>
+<td>「Every licence … that a party or the press disclosed」</td>
+<td>日期相近而数不同；该站不做求和</td>
+<td>只用来说明条目口径不稳，不作为笔数依据</td>
+</tr>
+<tr>
+<td>「47 笔已签 / 32 起诉讼」</td>
+<td>条目计数</td>
+<td>初稿自己数的</td>
+<td>该页不给总数</td>
+<td><strong>本轮两次读到的数不一致</strong></td>
+<td><strong>不采用，撤回</strong></td>
+</tr>
+<tr>
+<td>「清单落后六周」</td>
+<td>—</td>
+<td>初稿自己的判断</td>
+<td>页面标 2026-12-17，且已收录 12-15 那条</td>
+<td>—</td>
+<td><strong>不采用，撤回</strong></td>
+</tr>
+</tbody>
+</table></div><h2>独立来源</h2><p class="twhint">左右滑动看完整表格</p><div class="tw" tabindex="0" role="region" aria-label="表格 1，可横向滚动"><table>
+<thead>
+<tr>
+<th>来源</th>
+<th>方法</th>
+<th>利益关系</th>
+<th>日期</th>
+<th>证明了什么</th>
+<th>分量</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Informa PLC 市场公告</td>
+<td>上市公司自己的沟通材料</td>
+<td>卖方本人</td>
+<td>2024-05-08</td>
+<td>当事方自己公布过单笔对价的下限</td>
+<td>高（对自己不利的一侧：给了买方后来者一个锚）</td>
+</tr>
+<tr>
+<td>Wiley 季报新闻稿</td>
+<td>上市公司自己的业绩披露</td>
+<td>卖方本人</td>
+<td>2026-09-03</td>
+<td>这类收入已进财报并单列金额</td>
+<td>高</td>
+</tr>
+<tr>
+<td>行业媒体的签约与诉讼清单</td>
+<td>人工维护的条目式长文</td>
+<td>媒体行业自己的刊物，立场偏出版商</td>
+<td>页面标 2026-12-17</td>
+<td>签约与诉讼都在持续新增；时报声明的转述</td>
+<td>中（不给总数，条目数读不稳）</td>
+</tr>
+<tr>
+<td>授权交易追踪器</td>
+<td>收录公开披露的许可，付费产品</td>
+<td>商业数据服务</td>
+<td>141 页标 12-15，143 页最新条目同日</td>
+<td>逐笔收录方自己不求和，条目口径不稳</td>
+<td>低到中</td>
+</tr>
+</tbody>
+</table></div>
+<p>缺口：一个说明「未披露占比」的统计（分母）；任何一方公布的市场总额；诉讼证据开示里的合同金额。</p></div></section><section class="band sec" id="read"><div class="wrap cols2"><div><h2>为什么大家可能没注意到</h2><ul>
+<li>每一笔交易单独看都是一条小新闻，「条款未披露」是一句套话，不会有人专门去数有多少笔是这样。</li>
+<li>已经公布的那两例分别埋在一份两年半前的市场公告第 3 页和一份季报摘要里，都不在「AI 授权」这个话题的检索路径上。</li>
+</ul><h2>可学的规律</h2><ul>
+<li><strong>「没有一个 X」这种断言，先去当事方自己的法定沟通材料里搜一遍。</strong> 本轮这句话被一份两年半前的市场公告第 3 页直接推翻。第三方转述里找不到，不等于当事方没说过——当事方说过的地方往往不是新闻稿，是投资者材料。</li>
+<li><strong>「某某清单落后了」要用页面自己的时间戳核，不能用「我没在里面看到那条」反推。</strong> 本轮初稿正是这样反推的，而那条就在页面上。</li>
+<li><strong>一个读两次结果不一样的计数，不是数据。</strong> 条目式长文没有总数，自己数出来的数要么给出可复现的数法，要么不用。</li>
+<li><strong>「结构性空白」是个很重的判断，门槛是「现行制度下不会出现」。</strong> 只要有一个当事方自己公布过，这层就只能叫「少数公布」。动机不等于制度。</li>
+</ul><h2>对 Skills 的启示</h2><ul>
+<li>scout：写「没有任何一方公布过 X」之前，必须把当事方的<strong>投资者沟通材料</strong>（市场公告、季报新闻稿、年报）当成一类独立入口搜一遍，而不是只搜新闻与行业清单。</li>
+<li>write-report：「当事方公布的单笔对价」和「公司层面的收入科目」是两种口径，不能混为「已披露价格」一栏，也不能相加。</li>
+<li>review：复核给的具体数字核不上时，分开处理——数字不照搬，但它指向的那个结构性问题要自己找证据证成或否掉。本轮 135/18-Nov 核不上，换成该站自己两个页面的 141/143 差额。</li>
+<li>consensus-gap：「空白」要分三种——结构性（现行制度下不会出现）、分母缺失（有个例但没有占比）、时滞（清单还没更新）。初稿把第二种写成了第一种，又把一个不存在的第三种写进了正文。</li>
+</ul></div><div><h2>影响</h2><p><strong>事实层。</strong> 付费授权已经是常态，而且已经有当事方自己公布金额——一笔单价的下限，一家公司的季度收入。</p>
+<p><strong>往前推（我的判断）。</strong> 可核的价格会继续增加，最可能的来源仍是上市公司的法定披露，而不是交易双方的联合公告。但<strong>逐笔价格的分母（有多少笔没披露）短期内不会出现</strong>，因为没有任何一方有动机去统计它。所以关于这个市场总规模的数字，在出现一个带分母的统计之前都只能当推算。</p>
+<p><strong>投资层：不定级。</strong></p><h2>可能看错的地方</h2><ul>
+<li>Informa 那笔的对价我只核到初始接入费的下限，三年经常性付款没有金额，所以这笔合同的总价仍然是不知道的。</li>
+<li>我没有系统地翻所有上市出版商的财报，可能还有别的公司也单列了这个科目，那样「少数公布」这个判断还要再往上调。</li>
+<li>Wiley 的口径（它全年那个数用的词是 "AI revenue" 而非 "AI licensing revenue"）未从财报原件确认，见另一份报告的同一条缺口。</li>
+<li>行业清单的条目数我读了两次都不一样，正文因此不给任何笔数；如果有人需要笔数，应当去数该页的日期标题，而不是引用本报告。</li>
+</ul><h2>接下来看什么</h2><ul>
+<li><strong>已经发生、写进基线的两条（初稿把它们写成了升级条件）</strong>：当事方自己公布单笔金额（Informa 2024-05-08）；上市出版商把 AI 授权收入单列进财报（Wiley 2026-09-03）。两条都已兑现，不再作为条件。</li>
+<li><strong>升级条件（逐笔可核性从线索到确认）</strong>：出现第三家上市出版商在财报里单列这一科目，或者出现<strong>第二笔</strong>由交易一方自己公布金额的单笔协议（非财报科目）。<strong>复查日 2027-06-30。到期没有发生</strong>，就在修订记录里写「半年内公布侧没有新增，维持线索」，不要因为已有两例就上调。</li>
+<li><strong>让「全市场总额」从空白变线索的条件</strong>：出现一个带分母的统计，即说明「已披露价格的协议占全部已知协议的几成」。<strong>复查日 2027-06-30。到期没有</strong>，写「仍无分母，维持空白」。</li>
+<li><strong>证伪条件</strong>：如果出现一份由多家当事方共同参与、公布价格区间的行业统计，那么证伪的是「全市场总额空白」这一层，不是「多数不公布」这一层——两层要分开判。</li>
+<li><strong>要盯的材料</strong>：上市出版商财报里的收入分项；纽约时报诉 OpenAI 一案的证据开示；Informa 2025–2027 三年经常性付款是否在年报里出现金额。</li>
+</ul></div></div></section><section class="band sec" id="ledger"><div class="wrap"><h2>来源台账</h2><p class="small">正文里每个原文链接后面的「台账」二字，跳到下表对应那一行，那里有逐字引句、打开日期和这条来源用来证明什么。</p><h3>来源台账</h3>
+<p>分三段：本轮打开过、未重开、打不开。</p>
+<h3>本轮打开过（二次终审 12-19）</h3>
+<p class="twhint">左右滑动看完整表格</p><div class="tw" tabindex="0" role="region" aria-label="来源台账，可横向滚动"><table>
+<thead>
+<tr>
+<th>日期</th>
+<th>链接</th>
+<th>用来证明什么</th>
+<th>原文关键一句（逐字）</th>
+</tr>
+</thead>
+<tbody>
+<tr id="s-7dc90478">
+<td>2024-05-08</td>
+<td><a href="https://www.informa.com/globalassets/documents/investor-relations/2024/informa-plc---market-update.pdf" target="_blank" rel="noopener">https://www.informa.com/globalassets/documents/investor-relations/2024/informa-plc---market-update.pdf</a></td>
+<td>当事方自己公布过单笔对价 → 价格披露层由空白改确认</td>
+<td>第 3 页「AI Development and Deployment」："The agreement includes payment to Informa of both an initial data access fee ($10m+)" 与 "a recurring payment across three years (2025, 2026, 2027)"；"protects intellectual property rights, including limits on verbatim text extracts"；"Provide non-exclusive access to Advanced Learning content and data"</td>
+</tr>
+<tr id="s-c306997f">
+<td>2024-05-23</td>
+<td><a href="https://pressgazette.co.uk/news/news-corp-openai-chatgpt-deal-robert-thomson/" target="_blank" rel="noopener">https://pressgazette.co.uk/news/news-corp-openai-chatgpt-deal-robert-thomson/</a></td>
+<td>2.5 亿是第三方估值且含技术额度</td>
+<td>《华尔街日报》"value on the deal" 为 "more than $250m over five years"，"including compensation in the form of cash and credits for use of OpenAI technology"（该文中<strong>没有</strong> "could be worth"）</td>
+</tr>
+<tr id="s-b0fc95d1">
+<td>2026-09-03</td>
+<td><a href="https://newsroom.wiley.com/press-releases/press-release-details/2026/Wiley-Reports-First-Quarter-2027-Results-Q1-in-Line-With-Expectations-and-Full-Year-Outlook-Reaffirmed/default.aspx" target="_blank" rel="noopener">https://newsroom.wiley.com/press-releases/press-release-details/2026/Wiley-Reports-First-Quarter-2027-Results-Q1-in-Line-With-Expectations-and-Full-Year-Outlook-Reaffirmed/default.aspx</a></td>
+<td>第二种公布形式：公司收入科目已单列</td>
+<td>"AI licensing revenue totaled $14 million for the quarter."；"offset by prior year AI licensing revenue of $29 million"</td>
+</tr>
+<tr id="s-059627d5">
+<td>页面标 2026-12-17</td>
+<td><a href="https://pressgazette.co.uk/platforms/news-publisher-ai-deals-lawsuits-openai-google/" target="_blank" rel="noopener">https://pressgazette.co.uk/platforms/news-publisher-ai-deals-lawsuits-openai-google/</a></td>
+<td>撤回「落后六周」与所有笔数；12-15 那笔的口径</td>
+<td>页面 modified 2026-12-17；"This page will be updated when new deals are struck or legal actions are launched"；「The New York Times – Google」条目（15 December 2026）只说授权内容会出现在谷歌的 AI 产品与服务中，引时报自己的声明 "This new AI content agreement aligns with our approach"，并引谷歌发言人 "We're pleased to have reached this agreement with The New York Times."，<strong>不提多年期、不提训练基础模型、无财务条款</strong>；该页不给任何总计数字</td>
+</tr>
+<tr id="s-b75a32c7">
+<td>标 Updated 15 Dec 2026</td>
+<td><a href="https://aidata.broker/figures/deals-disclosed" target="_blank" rel="noopener">https://aidata.broker/figures/deals-disclosed</a></td>
+<td>收录方自己的定义与不求和</td>
+<td>"Every licence of data to an AI company that a party or the press disclosed, July 2023 onwards."；141 条；不给总金额，并说明金额混了总营收、项目预算与年费；余下 105 条需购买其数据授权</td>
+</tr>
+<tr id="s-ab9db163">
+<td>最新条目 2026-12-15</td>
+<td><a href="https://aidata.broker/records/deal" target="_blank" rel="noopener">https://aidata.broker/records/deal</a></td>
+<td>同一站两个页面条目数对不上（141 对 143）</td>
+<td>标题 "Licensing deals: 143"；"107 more licensing deals" 在付费表里；"Every disclosed licence of data to an AI company, July 2023 onwards."</td>
+</tr>
+<tr id="s-aabb9cb5">
+<td>2023-12-27</td>
+<td><a href="https://www.cnbc.com/2023/12/27/new-york-times-sues-microsoft-chatgpt-maker-openai-over-copyright-infringement.html" target="_blank" rel="noopener">https://www.cnbc.com/2023/12/27/new-york-times-sues-microsoft-chatgpt-maker-openai-over-copyright-infringement.html</a></td>
+<td>诉状提交日，替换初稿的月份口径</td>
+<td>报道日即 2023-12-27</td>
+</tr>
+</tbody>
+</table></div>
+<h3>未重开</h3>
+<ul>
+<li>纽约时报自己的新闻室公告原页（本轮只读到行业媒体对其声明的转述与直接引句）。</li>
+<li>纽约时报 2023 年 10-K 的 Item 3（复核称其中写明 2023-12-27 起诉；本轮改用当日报道核实该日期，未开 10-K 原件）。</li>
+<li>纽约时报与亚马逊一笔的金额（第三方转述，本轮未重开，正文已不再引用该数字）。</li>
+<li>Informa 2025–2027 三年经常性付款在年报里是否出现金额。</li>
+<li>其他上市出版商的财报原文。</li>
+</ul>
+<h3>打不开</h3>
+<ul>
+<li>本轮无（pressgazette.co.uk 与 aidata.broker 用 WebFetch 可读，容器 curl 对前者返回 403）。</li>
+</ul></div></section><footer class="band foot" id="notes"><div class="wrap cols2"><div><h3>用到的信息源</h3><ul>
+<li>Informa PLC 2024-05-08 市场公告（原件 PDF）。</li>
+<li>Wiley 2026-09-03 季报新闻稿。</li>
+<li>行业媒体的签约与诉讼清单（页面标 2026-12-17）。</li>
+<li>授权交易追踪器的两个页面。</li>
+<li>新闻集团与 OpenAI 一笔的行业媒体转述（2024-05-23）。</li>
+</ul><h3>没用到的</h3><ul>
+<li>诉讼卷宗。</li>
+<li>其他上市出版商的财报原文。</li>
+</ul></div><div><h3>看过但没采用</h3><ul>
+<li>若干聚合站点转载的 12-15 同一条消息：没有新增信息，且「多年期」「训练基础模型」只在其中一家的版本里。</li>
+</ul><h3>修订记录</h3><ul>
+<li>12-19 · Claude · 第 18 题，首版。共识腿判为不成立；价格一层记为「空白」。</li>
+<li>12-19 · Codex 复核，结论「退回重做」，9 条必须改。</li>
+<li>12-19 · Claude · 二次终审，逐条回原件核过后重写。<strong>采纳并改正的四处实质错误</strong>：(1) 「没有一笔由当事方自己公布」——Informa 2024-05-08 市场公告第 3 页逐字写着 "an initial data access fee ($10m+)"，核过，这句撤回，价格披露层由空白改<strong>确认</strong>；(2) 「出版商财报还没单列」——Wiley 自 2026-09-03 起单列，金额 1,400 万对上年 2,900 万，这既是我自己另一份报告的主题，也就是说我把一个<strong>已经发生的事实写成了自己的升级条件</strong>（本项目第十次踩这个坑）；(3) 「行业清单最新条目停在 11-02、落后六周」——重开该页标的是 2026-12-17 且已收录 12-15 那条，整节「往回追」与对应的「可学的规律」撤销；(4) 「约 6 笔有价格 / 47 笔已签 / 32 起诉讼」——该页不给总数，本轮两次读到的条目数不一致（诉讼侧都约 38，签约侧约 50 与约 61），全部不采用，正文不再出现任何笔数。<strong>改轻但保留的两处</strong>：新闻集团五年 2.5 亿标明是《华尔街日报》的估值且 "including compensation in the form of cash and credits for use of OpenAI technology"，不是全部现金；12-15 那笔的「多年期」「用于训练基础模型」只在 TheWrap 的版本里，时报自己的声明（经行业媒体转述）只说授权内容进入谷歌的 AI 产品与服务，正文改用后者。<strong>未照搬两条</strong>：复核称追踪器页面显示「135 条、Updated 18 Nov 2026」，本轮打开是 141 条、Updated 15 Dec 2026，核不上，故不照搬，改用该站自己两个页面 141 与 143 的差额来证成同一个结论；复核称新闻集团那笔的原文措辞是 "could be worth"，本轮打开的转述里是 "value on the deal" / "more than $250m"，没有 "could be worth"，按读到的原文记。<strong>按复核要求保留的</strong>：「多家已经签署付费授权」、「完整市场总额尚不能据现有材料核验」、共识腿不成立、投资层不定级；这次修正<strong>不改写成一个新信号</strong>，信号日仍为未定。诉讼起点由月份口径 2023-12 改为诉状提交日 2023-12-27。</li>
+</ul></div></div></footer>
+</main>
+</body></html>

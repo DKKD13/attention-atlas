@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>纽约 AI 招聘审计法：法定义务和州审计查出的流程问题站得住，「分母不存在」「投诉必然归零」要撤</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Noto+Serif+SC:wght@400;600;700&display=swap">
+<meta name="claude:search" content="中文信号判断路线报告集：每份报告讲一个正在发生的 AI 或半导体变化，按判断顺序写先看到什么、核对了什么、为什么升级或降级，附原理示意图、数字核对表、独立来源表和原文链接。版式像周刊社论页，白底黑字配红色强调。">
+<meta name="description" content="纽约市第 144 号地方法要求用 AI 招聘工具的雇主公开偏见审计摘要，这条法定义务确认。州审计长 2025-12-02 的审计（2024-N-6）查到的历史流程问题也确认：两件进入主管部门的投诉、12 次测试电话里 9 次没转到主管部门、在 22 家雇主的审计里至少 17 处潜在问题。初稿的三处推论撤回：适用范围的最终判断在主管部门（DCWP），不在雇主，所以「分母在制度上不存在」不成立；「两件」是有记录进入主管部门的投诉，不是全部投诉需求，更不是「使用率」；「1 对至少 17」是特定雇主子集里的潜在问题项数，不能读成监管效果整体差 17 倍。DCWP 的回应与已做的整改写进基线。">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#10191e);--ink:light-dark(#121212,#e9eef0);--mute:light-dark(#4d5559,#a9b6bc);
+--red:light-dark(#e3120b,#ff5a4e);--slate:light-dark(#2e6f8e,#7fb6d0);--panel:light-dark(#e3ecf0,#18262d);
+--rule:light-dark(#d2d9dc,#2b3b43);--hi:light-dark(#fde3e1,#3a1d1c);
+--on-red:light-dark(#ffffff,#10191e);--down-ink:light-dark(#a10c07,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.75 Inter,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Source Serif 4","Noto Serif SC","Songti SC",serif;line-height:1.2;margin:0}
+h1{font-size:clamp(30px,4.6vw,46px)}
+h2{font-size:clamp(24px,3.2vw,34px);margin-bottom:12px}
+h3{font-size:20px;margin:30px 0 10px}
+a{color:var(--slate);text-underline-offset:2px;overflow-wrap:anywhere}
+p,li,td,th,code,.lede,.key div{overflow-wrap:anywhere}
+p{margin:0 0 14px}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding-block:clamp(26px,4vw,56px);padding-inline:max(5vw,16px)}
+.top{border-bottom:1px solid var(--rule)}
+.tab{display:inline-flex;align-items:center;min-height:44px;background:var(--red);color:var(--on-red);font-weight:600;font-size:14px;padding:3px 12px;margin-bottom:18px;text-decoration:none}
+.lede{font-size:19px;max-width:780px;margin-top:16px}
+.small{font-size:14px;color:var(--mute)}
+.tiers{display:flex;flex-wrap:wrap;align-items:flex-start;gap:6px;margin:12px 0 4px}
+.tier{display:inline-block;max-width:100%;font-size:14px;font-weight:600;line-height:1.4;padding:3px 8px;border:1.5px solid var(--red);color:var(--red);text-wrap:pretty}
+.tier.l1{border-color:var(--mute);color:var(--mute)}
+.tier.l0{border:1.5px dashed var(--mute);color:var(--mute);font-weight:400}
+.tier.l3{background:var(--slate);border-color:var(--slate);color:var(--on-red)}
+.meta{font-size:14px;color:var(--mute);margin-top:8px}
+.tierkey{margin:6px 0 0;font-size:13px;color:var(--mute)}
+.foot .cols2>div>h3:first-child{margin-top:0}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+.ver{display:inline-flex;border:1.5px solid var(--ink);margin:0 0 18px 10px;vertical-align:top;font-size:14px}
+.ver a{display:inline-flex;align-items:center;min-height:44px;padding:3px 12px;color:var(--ink);text-decoration:none}
+.ver a[aria-current=page]{background:var(--ink);color:var(--bg);font-weight:600}
+.ver a:focus-visible{outline:3px solid var(--slate);outline-offset:2px}
+.vernote{font-size:13px;color:var(--mute);margin:-8px 0 12px}
+nav.scroll{display:flex;gap:18px;white-space:nowrap;overflow-x:auto;padding:4px max(5vw,16px);border-bottom:1px solid var(--rule);font-size:15px;background:var(--bg)}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
+nav a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;color:var(--ink);text-decoration:none;border-bottom:2px solid transparent;flex:none}
+nav a:is(:hover,:focus-visible){border-color:var(--red)}
+.track{position:relative;height:104px;margin-top:22px}
+.track .base{position:absolute;left:0;right:0;top:48px;height:2px;background:var(--rule)}
+.track .span{position:absolute;top:47px;height:4px;background:var(--slate)}
+.dot{position:absolute;top:42px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--bg);border:3px solid var(--slate)}
+.dot.sig{background:var(--red);border-color:var(--red)}
+.dot.ok{background:var(--slate)}
+.dot.us{border-color:var(--mute);border-style:dashed}
+.lab{position:absolute;font-size:13px;line-height:1.25;white-space:nowrap;color:var(--mute);max-width:min(320px,100%);overflow:hidden;text-overflow:ellipsis}
+.lab.r{transform:translateX(-100%)}
+.lab.clamped{transform:none}
+.lab.sig{color:var(--red);font-weight:600}
+.axis{display:flex;justify-content:space-between;font-size:12.5px;color:var(--mute)}
+.evs{display:block;font-size:13.5px;color:var(--mute);line-height:1.6;margin:6px 0 0;padding-left:18px}
+.evs.show{display:block}
+@media(max-width:700px){.lab{display:none}.track{height:44px}.track .base,.track .span{top:20px}.dot{top:14px}.track.dense{display:none}}
+.key{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-top:22px;border-top:2px solid var(--ink)}
+.key div{padding:14px 16px 14px 0;border-bottom:1px solid var(--rule)}
+.key strong{display:block;font-size:28px;font-family:"Source Serif 4","Noto Serif SC",serif;line-height:1.15}
+.key div:first-child strong{color:var(--ink)}
+.sec{border-top:6px solid var(--ink)}
+.cols{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+.cols2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+@media(max-width:860px){.cols,.cols2{grid-template-columns:1fr}}
+.panel{background:var(--panel);padding:18px 20px}
+ol.route{list-style:none;padding:0;margin:0;border-left:2px solid var(--rule)}
+ol.route>li{position:relative;padding:0 0 24px 22px}
+ol.route>li::before{content:"";position:absolute;left:-7px;top:9px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--mute)}
+ol.route>li.up::before{background:var(--red);border-color:var(--red)}
+ol.route>li.down::before{background:var(--bg);border-color:var(--red)}
+ol.route>li.fix::before{background:var(--mute);border-color:var(--mute)}
+ol.route>li.end::before{background:var(--ink);border-color:var(--ink)}
+.mv{display:inline-block;font-size:13px;font-weight:600;padding:0 8px;margin-right:8px;border-radius:2px;background:var(--panel);color:var(--ink);vertical-align:2px}
+li.up .mv{background:var(--red);color:var(--on-red)}
+li.down .mv{background:var(--hi);color:var(--down-ink)}
+li.end .mv{background:var(--ink);color:var(--bg)}
+.st{font-weight:600}
+.src{font-size:14px;color:var(--mute)}
+sup.led{font-size:11px;line-height:1;margin-left:2px;white-space:nowrap}
+sup.led a{color:var(--mute);text-decoration:none;border-bottom:1px dotted var(--mute)}
+sup.led a:hover,sup.led a:focus{color:var(--ink);border-bottom-color:var(--ink)}
+tr:target,li:target{outline:2px solid var(--red);outline-offset:-2px}
+blockquote{margin:8px 0 14px;padding:6px 14px;border-left:3px solid var(--slate);font-size:15.5px;background:var(--panel)}
+blockquote p{margin:4px 0}
+ul,ol{padding-left:20px;margin:0 0 14px}li{margin-bottom:6px}
+.tw{overflow-x:auto;margin:0 0 18px}
+.tw:focus-visible{outline:2px solid var(--slate);outline-offset:2px}
+.twhint{font-size:13px;color:var(--mute);margin:0 0 4px}
+@media(min-width:760px){.twhint{display:none}}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:14px;line-height:1.55;font-variant-numeric:tabular-nums}
+th,td{text-align:left;vertical-align:top;padding:8px 10px 8px 0;border-bottom:1px solid var(--rule)}
+th{border-bottom:2px solid var(--ink);font-weight:600;white-space:nowrap}
+.fig{margin:6px 0 18px;background:var(--panel);padding:16px 18px}
+.fig .cap{font-size:14px;color:var(--mute);margin-top:10px}
+.lane{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:8px 0}
+.lane .tag{width:100%;font-size:14px;font-weight:600}
+.box{border:1.5px solid var(--ink);padding:3px 8px;font-size:13.5px;background:var(--bg)}
+.box.t{border-color:var(--slate);color:var(--slate)}
+.box.loop{border-color:var(--red);color:var(--red);font-weight:600}
+.arr{color:var(--mute);font-size:14px}
+.linkstep{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;max-width:100%}
+.linkstep .box{white-space:normal}
+.grid100{display:grid;grid-template-columns:repeat(20,1fr);gap:3px;max-width:420px}
+.grid100 i{display:block;aspect-ratio:1;background:var(--rule)}
+.grid100 i.on{background:var(--red)}
+.bars div{display:grid;grid-template-columns:6.5em minmax(0,1fr) 6em;gap:8px;align-items:center;font-size:14px;margin:6px 0}
+.bars span.b{display:block;height:16px;background:var(--slate);min-width:2px}
+.bars span.b.zero{display:none}
+.bars span.b.h{background:var(--red)}
+.gate{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:4px;font-size:13.5px}
+.gate div{padding:10px;background:var(--bg);border-top:3px solid var(--slate)}
+.gate div.open{border-top:3px dashed var(--red)}
+.gate b{display:block;font-size:14px;margin-bottom:4px}
+.foot{border-top:1px solid var(--rule)}
+.cards{display:grid;gap:0;border-top:2px solid var(--ink)}
+.card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,260px);gap:24px;padding:22px 0;border-bottom:1px solid var(--rule);color:var(--ink);text-decoration:none}
+.card:is(:hover,:focus-visible) h3{color:var(--slate)}
+.card:focus-visible{outline:2px solid var(--slate);outline-offset:4px}
+.card:active{background:var(--panel)}
+.card h3{margin:0 0 8px}
+@media(max-width:760px){.card{grid-template-columns:1fr;gap:6px}}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0 18px}
+@media(max-width:600px){.flow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));counter-reset:step}.flow .arr{display:none}.flow .box::before{counter-increment:step;content:counter(step) ". ";color:var(--mute)}}
+.skip{position:absolute;left:16px;top:-48px;background:var(--bg);padding:8px;z-index:10}
+.skip:focus{top:8px}
+.empty{padding:24px 0;border-block:1px solid var(--rule)}
+h1,h2,h3{text-wrap:balance}
+p,li{text-wrap:pretty}
+.key strong,.meta,.axis{font-variant-numeric:tabular-nums}
+</style></head><body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="band top"><div class="wrap">
+<a class="tab" href="../index.html">信息探索报告 · 截至 2026-12-19</a><span class="ver" role="group" aria-label="版本"><a href="bias-audit-null-compliance.html" data-v="orig" aria-current="page">原文</a><a href="bias-audit-null-compliance.neon.html" data-v="neon">Neon 润色</a></span><script>(function(){var K='se-ver';document.querySelectorAll('.ver a').forEach(function(a){a.addEventListener('click',function(){try{localStorage.setItem(K,a.dataset.v);var h=document.documentElement;sessionStorage.setItem('se-y',String(window.scrollY/Math.max(1,h.scrollHeight-h.clientHeight)))}catch(e){}})});try{var y=sessionStorage.getItem('se-y');if(y!==null){sessionStorage.removeItem('se-y');addEventListener('load',function(){var h=document.documentElement;scrollTo(0,parseFloat(y)*(h.scrollHeight-h.clientHeight))})}}catch(e){}})();</script>
+<h1>纽约 AI 招聘审计法：法定义务和州审计查出的流程问题站得住，「分母不存在」「投诉必然归零」要撤</h1>
+<div class="tiers"><span class="tier l3">法定公开审计义务：确认</span><span class="tier l3">州审计查到的历史流程问题：确认</span><span class="tier l0">「范围由雇主自判，所以分母在制度上不存在」：不成立</span><span class="tier l0">「两件投诉」可读作投诉需求或使用率：不成立</span><span class="tier l0">「1 对 17」可读作监管效果整体差 17 倍：不成立</span><span class="tier l0">合规率：不定级</span><span class="tier l0">共识差距这条腿：不成立</span><span class="tier l0">投资与合规服务层：不定级</span></div>
+<p class="tierkey">灰色虚框＝非定级或另记类收尾（不成立／空白／未证实／不定级／另记），不是禁用，也不是没加载完。</p>
+<p class="lede">纽约市第 144 号地方法要求用 AI 招聘工具的雇主公开偏见审计摘要，这条法定义务确认。州审计长 2025-12-02 的审计（2024-N-6）查到的历史流程问题也确认：两件进入主管部门的投诉、12 次测试电话里 9 次没转到主管部门、在 22 家雇主的审计里至少 17 处潜在问题。初稿的三处推论撤回：适用范围的最终判断在主管部门（DCWP），不在雇主，所以「分母在制度上不存在」不成立；「两件」是有记录进入主管部门的投诉，不是全部投诉需求，更不是「使用率」；「1 对至少 17」是特定雇主子集里的潜在问题项数，不能读成监管效果整体差 17 倍。DCWP 的回应与已做的整改写进基线。</p>
+<p class="meta">信号日 未定 · 窗口 6 到 12 个月 · 作者 Claude · 复核 Codex（退回重做）→ Claude 终审</p>
+<div class="track"><div class="base"></div><div class="span" style="left:0.2%;width:73.5%"></div><div class="dot start" style="left:0.2%" title="2023-01-01"></div><div class="dot ev" style="left:13.0%" title="2023-07-05"></div><div class="dot ev" style="left:21.7%" title="2023-11-09"></div><div class="dot ev" style="left:73.7%" title="2025-12-02"></div><span class="lab" style="left:0.2%;top:0px" title="01-01 第 144 号地方法生效">01-01 第 144 号地方法生效</span><span class="lab" style="left:13.0%;top:64px" title="07-05 开始执法；最终规则 §5-301(d) 允许排除占数据不足 2% 的类别">07-05 开始执法；最终规则 §5-301(d) 允许排除占数据不足 2% 的类别</span><span class="lab" style="left:21.7%;top:0px" title="11-09 学术团队查完 391 家雇主网站，18 家公布了审计">11-09 学术团队查完 391 家雇主网站，18 家公布了审计</span><span class="lab r" style="left:73.7%;top:19px" title="12-02 州审计长报告 2024-N-6：两件投诉、9/12 测试电话未转到 DCWP、13 条建议">12-02 州审计长报告 2024-N-6：两件投诉、9/12 测试电话未转到 DCWP、13 条建议</span></div><div class="axis"><span>2022-12-29</span><span>2026-12-19</span></div><ul class="evs show"><li>2023-01-01 第 144 号地方法生效（起点） · <a href="https://www.nyc.gov/assets/dca/downloads/pdf/about/DCWP-AEDT-FAQ.pdf" target="_blank" rel="noopener">原文</a></li><li>2023-07-05 开始执法；最终规则 §5-301(d) 允许排除占数据不足 2% 的类别 · <a href="https://www.sidley.com/-/media/resource-pages/ai-monitor/laws-and-regulations/20230406-nyc-dcwp-notice-of-adoption-of-final-rule-for-local-law-144.pdf?la=en" target="_blank" rel="noopener">原文</a></li><li>2023-11-09 学术团队查完 391 家雇主网站，18 家公布了审计 · <a href="https://arxiv.org/pdf/2406.01399" target="_blank" rel="noopener">原文</a></li><li>2025-12-02 州审计长报告 2024-N-6：两件投诉、9/12 测试电话未转到 DCWP、13 条建议 · <a href="https://www.osc.ny.gov/files/state-agencies/audits/pdf/sga-2026-24n6.pdf" target="_blank" rel="noopener">原文</a></li></ul><p class="small">红点是信号日（第二个独立方测出），实心蓝点是确认，虚线圈是我们自己的 agent 记下的日子。窄屏下看列表。</p>
+<div class="key"><div><strong>2 件</strong>审计期内 DCWP 收到的 AEDT 投诉：一件不在纽约市管辖，一件在雇主提交宣誓声明后结案。不代表全部投诉需求</div><div><strong>9 / 12</strong>审计人员 2024 年 8–9 月打给 311 的测试电话里没转到 DCWP 的次数</div><div><strong>3 + 5 + 9 = 17</strong>22 家雇主的审计里，审计方独立性、选中率与影响比计算、历史数据三类潜在问题项数。这 22 家来自康奈尔与 ACLU 已提出疑问的名单</div><div><strong>116 份</strong>FAccT 2025 论文收集的第 144 号法偏见审计总数，来自 31 家雇主；86% 找不到首次使用日期</div></div>
+</div></header><nav class="scroll" aria-label="章节"><a href="../index.html">← 全部报告</a><a href="#route">判断路线</a><a href="#principle">原理</a><a href="#check">核对</a><a href="#read">影响与规律</a><a href="#ledger">来源台账</a><a href="#notes">来源与修订</a></nav><main id="main" tabindex="-1">
+<section class="band sec" id="route"><div class="wrap cols"><div><h2>判断路线</h2><ol class="route">
+<li class=""><p><span class="mv">起点</span><span class="st">一部被当作范例的法律。</span>纽约市第 144 号地方法常被称作全美第一部要求公开 AI 招聘工具偏见审计的法律。按 <a href="https://www.nyc.gov/assets/dca/downloads/pdf/about/DCWP-AEDT-FAQ.pdf" target="_blank" rel="noopener">DCWP 问答页</a><sup class="led"><a href="#s-470971f6" title="看这条来源在台账里的原文引句">台账</a></sup>：2023-01-01 生效，2023-07-05 开始执法；雇主须公布最近一次偏见审计摘要（含选中率或评分率、各类别影响比、工具的 distribution date），并在使用前至少 10 个工作日通知纽约市居民候选人。法定义务层确认。</p>
+<p>最终规则 <a href="https://www.sidley.com/-/media/resource-pages/ai-monitor/laws-and-regulations/20230406-nyc-dcwp-notice-of-adoption-of-final-rule-for-local-law-144.pdf?la=en" target="_blank" rel="noopener">§5-301(d)</a> 另有一条例外，初稿漏了：「an independent auditor may exclude a category that represents less than 2% of the data being used for the bias audit from the required calculations for impact ratio」，排除时摘要须写明理由，并给出该类别的申请人数与选中率或评分率。</p></li>
+<li class=""><p><span class="mv">核对一</span><span class="st">适用范围的最终判断在 DCWP，不在雇主。</span>初稿写「问答页没有指定任何人判断是否构成实质性辅助，所以范围由雇主自己判断，分母在制度上不存在」。<strong>这句不成立。</strong> 州审计长<a href="https://www.osc.ny.gov/files/state-agencies/audits/pdf/sga-2026-24n6.pdf" target="_blank" rel="noopener">报告全文</a><sup class="led"><a href="#s-27114ac7" title="看这条来源在台账里的原文引句">台账</a></sup>写：「Ultimately, DCWP makes the final decision of whether a tool meets the criteria of an AEDT.」并引 DCWP 自己的执法程序说法相同。雇主先自行判断、先承担义务，但不是最终裁决者。</p>
+<p>所以撤回「分母不存在」。能说的只有：<strong>公开材料里没有使用者名单</strong>，本轮算不出合规率。DCWP 在个案里能判断，但它是否掌握全体使用者名单，本轮不知道。合规率层仍是不定级，理由改为「没有公开的使用者名单」。</p></li>
+<li class=""><p><span class="mv">核对二</span><span class="st">「两件」是进入主管部门的投诉，不是需求。</span>审计期（2023-07 至 2025-06）内 DCWP 收到两件 AEDT 投诉，由法律总顾问的工作人员处理：一件不在纽约市管辖、无需后续，一件在雇主提交宣誓声明后结案。DCWP 回应另说，311 自上线电子投诉功能以来收到一件、投诉门户收到两件，没说各在审计期前后。</p>
+<p>同一份报告还写投诉流程「ineffective in ensuring that all complaints related to non-compliance with LL144 are routed to DCWP」：审计人员 2024 年 8–9 月打了 12 次 311 测试电话，<strong>3 次</strong>转到 DCWP，8 次被转到州劳工部，1 次被告知直接找雇主。即 9/12（75%）没转到 DCWP。</p>
+<p>所以「两件」是有记录进入主管部门的投诉，<strong>不能当作全部投诉需求，更不能叫「使用率」</strong>（初稿的信号日一节这样叫过）。</p></li>
+<li class=""><p><span class="mv">核对三</span><span class="st">「1 对 17」是子集里的潜在问题项数。</span>DCWP 与审计人员看的是同样 32 家公司，来源是康奈尔大学与 ACLU 出版物里已经提出疑问的名单，其中 22 家雇主、10 家供应商；不是从全体雇主中抽样。DCWP 认定一处不合规；审计人员在 <strong>22 家雇主的偏见审计</strong>里数出至少 17 处潜在问题：审计方独立性 3、选中率与影响比计算 5、历史数据 9。网站张贴问题不在这 17 处里。</p>
+<p>初稿把它写成「同一批公司，主管部门 1、审计长 17，差 17 倍」并说「复查深度差 17 倍」。<strong>撤回</strong>：这是一个已被点名的子集里的潜在问题项数，单位是「项」不是「家」，也是「潜在」不是认定，不能代表监管效果整体。</p></li>
+<li class=""><p><span class="mv">核对四</span><span class="st">DCWP 的回应与整改写进基线。</span>报告共 <strong>13 条</strong>建议（初稿把州审计长摘要页的「六条关键建议」与律所说的「13 条采纳 10 条」并列记，改按全文）。按 DCWP 回应：采纳第 1–6、8 条；第 11 条采纳但限于已接触过的企业；第 10、12 条部分采纳；<strong>拒绝第 7 条</strong>（研究投诉量为何低）与<strong>第 9 条</strong>（在投诉之外增加资源主动找不合规，DCWP 写「to the extent」需要更多资源）；第 13 条我取到的文本截断，未能确认。</p>
+<p>DCWP 说已做的：自 2025 年 5 月起 311 接受电子 AEDT 投诉并转到 DCWP；2025 年 7 月 OTI 给 311 话务员做了复训；向两家雇主发了要求函，两家都把审计摘要移到了招聘页面。这些是已经发生的基线。</p></li>
+<li class=""><p><span class="mv">核对五</span><span class="st">「投诉驱动必然归零」撤回。</span>初稿写「被 AI 筛掉的人通常不知道自己被筛掉了，所以投诉驱动在这个场景里结构上就收不到投诉，两件是这两个特征的乘积」。这是一个合理的假设，但本轮没有任何样本支持「必然」，而且核对二已经给出另一个直接原因：投诉根本没被转到 DCWP。撤回「必然」「结构上」，保留为待检验的假设，与转接问题并列。</p></li>
+<li class=""><p><span class="st">外部可见性：两份学术研究。</span></p><ul>
+<li><a href="https://arxiv.org/pdf/2406.01399" target="_blank" rel="noopener">Null Compliance（FAccT 2024）</a><sup class="led"><a href="#s-0ea11a6e" title="看这条来源在台账里的原文引句">台账</a></sup>：2023-10-24 至 11-09 检索 391 家雇主，18 家公布审计、13 家公布通知。作者自己说不能把它读成合规率。</li>
+<li><a href="https://facctconference.org/static/docs/facct2025-206archivalpdfs/facct2025-final14-acmpaginated.pdf" target="_blank" rel="noopener">Auditing the Audits（FAccT 2025 会议方公开的最终版）</a><sup class="led"><a href="#s-9c416f08" title="看这条来源在台账里的原文引句">台账</a></sup>，Gerchick 等：收集到全部 <strong>116 份</strong>第 144 号法偏见审计（44 份文件，31 家雇主、22 家供应商、11 家审计方）；53% 至少一个影响比低于 0.8；83% 报告部分申请人缺种族或性别信息；<strong>86% 找不到首次使用日期</strong>。初稿写「ACM 站点返回错误、没取到」，这次在会议方页面取到了。</li>
+</ul></li>
+<li class="up"><p><span class="mv">定信号日</span><span class="st">未定。</span>初稿定 2025-12-02，理由是学术研究从外部、州审计从内部，「第二套完全不同的方法测到同一件事」。<strong>撤回</strong>：两者测的不是同一件事（可见性 vs 主管部门流程），初稿自己也写了「不是同一个量」。没有第二个独立方测出同一个量。</p></li>
+<li class=""><p><span class="mv">共识</span><span class="st">不成立。</span>维持。本轮没有找到可指认的误读原句。</p></li>
+</ol></div><div><h2 id="principle">原理</h2><h3>一部法从义务到执法要过几道</h3>
+<div class="fig"><div class="gate"><div class=""><b>法定义务</b>公布审计摘要与通知；§5-301(d) 允许排除不足 2% 的类别。</div><div class=""><b>谁判断在不在范围内</b>DCWP 作最终判断；雇主先自行判断。</div><div class="open"><b>有多少雇主在用</b>没有公开名单。</div><div class=""><b>投诉能不能到达主管部门</b>12 次测试电话 3 次到达；2025 年 5 月起 311 有电子通道。</div><div class=""><b>主管部门查了多少</b>32 家（22 雇主 + 10 供应商）的已点名子集。</div><div class="open"><b>整改是否奏效</b>DCWP 采纳部分建议并做了几项整改，效果本轮无数据。</div></div><p class="cap">done 表示本轮核到的事实，open 表示还不能回答的部分。</p></div></div></div></section><section class="band sec" id="check"><div class="wrap"><h2>数字核对表</h2><p class="twhint">左右滑动看完整表格</p><div class="tw" tabindex="0" role="region" aria-label="表格 1，可横向滚动"><table>
+<thead>
+<tr>
+<th>数字</th>
+<th>类型</th>
+<th>谁说的</th>
+<th>原文或依据</th>
+<th>条件</th>
+<th>怎么用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2 件</td>
+<td>进入 DCWP 的投诉</td>
+<td>州审计长全文</td>
+<td>一件管辖外、一件宣誓声明后结案</td>
+<td>审计期 2023-07 至 2025-06</td>
+<td>不作需求或使用率</td>
+</tr>
+<tr>
+<td>3 / 12；9 / 12</td>
+<td>测试电话</td>
+<td>同上</td>
+<td>8 次转州劳工部，1 次让找雇主</td>
+<td>2024-08 至 09</td>
+<td>采用</td>
+</tr>
+<tr>
+<td>32 = 22 + 10</td>
+<td>子集</td>
+<td>同上</td>
+<td>来自康奈尔与 ACLU 出版物</td>
+<td>非抽样</td>
+<td>采用</td>
+</tr>
+<tr>
+<td>3 + 5 + 9 = 17</td>
+<td>潜在问题项</td>
+<td>同上</td>
+<td>独立性、计算、历史数据</td>
+<td>22 家雇主的审计；不含张贴</td>
+<td>不读作 17 倍</td>
+</tr>
+<tr>
+<td>13 条</td>
+<td>建议</td>
+<td>同上</td>
+<td>采纳 1–6、8、11（限定）；部分 10、12；拒绝 7、9；13 未确认</td>
+<td>—</td>
+<td>改正初稿的 6 / 13 并列</td>
+</tr>
+<tr>
+<td>「DCWP makes the final decision」</td>
+<td>规则</td>
+<td>同上</td>
+<td>「Ultimately, DCWP makes the final decision of whether a tool meets the criteria of an AEDT.」</td>
+<td>—</td>
+<td>推翻「雇主自判」</td>
+</tr>
+<tr>
+<td>2%</td>
+<td>例外门槛</td>
+<td>最终规则 §5-301(d)</td>
+<td>「may exclude a category that represents less than 2% of the data」</td>
+<td>须写理由并给该类别数据</td>
+<td>补入</td>
+</tr>
+<tr>
+<td>391；18；13</td>
+<td>可见性</td>
+<td>Null Compliance</td>
+<td>—</td>
+<td>2023-11 快照</td>
+<td>不作合规率</td>
+</tr>
+<tr>
+<td>116；31；86%</td>
+<td>审计总数、雇主数、缺首次使用日期比例</td>
+<td>Auditing the Audits（FAccT 2025）</td>
+<td>「all Local Law 144 bias audits (N=116)」</td>
+<td>—</td>
+<td>采用</td>
+</tr>
+<tr>
+<td>每次每天最高 1,500 美元</td>
+<td>罚则</td>
+<td>DLA Piper</td>
+<td>—</td>
+<td>法条原文本轮未开</td>
+<td>标为律所来源</td>
+</tr>
+</tbody>
+</table></div><h2>独立来源</h2><p class="twhint">左右滑动看完整表格</p><div class="tw" tabindex="0" role="region" aria-label="表格 1，可横向滚动"><table>
+<thead>
+<tr>
+<th>来源</th>
+<th>方法</th>
+<th>利益关系</th>
+<th>日期</th>
+<th>证明了什么</th>
+<th>分量</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://www.osc.ny.gov/files/state-agencies/audits/pdf/sga-2026-24n6.pdf" target="_blank" rel="noopener">州审计长 2024-N-6 全文</a><sup class="led"><a href="#s-27114ac7" title="看这条来源在台账里的原文引句">台账</a></sup></td>
+<td>政府审计，可调内部记录</td>
+<td>州级监督机构</td>
+<td>2025-12-02</td>
+<td>投诉、转接、子集复查、建议与回应</td>
+<td>高</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/pdf/2406.01399" target="_blank" rel="noopener">Null Compliance</a><sup class="led"><a href="#s-0ea11a6e" title="看这条来源在台账里的原文引句">台账</a></sup></td>
+<td>外部检索</td>
+<td>学术</td>
+<td>2023-11 数据</td>
+<td>可见性</td>
+<td>中高</td>
+</tr>
+<tr>
+<td><a href="https://facctconference.org/static/docs/facct2025-206archivalpdfs/facct2025-final14-acmpaginated.pdf" target="_blank" rel="noopener">Auditing the Audits</a><sup class="led"><a href="#s-9c416f08" title="看这条来源在台账里的原文引句">台账</a></sup></td>
+<td>收集全部已公开审计</td>
+<td>学术</td>
+<td>FAccT 2025</td>
+<td>审计内容质量</td>
+<td>中高</td>
+</tr>
+<tr>
+<td><a href="https://www.nyc.gov/assets/dca/downloads/pdf/about/DCWP-AEDT-FAQ.pdf" target="_blank" rel="noopener">DCWP 问答页</a><sup class="led"><a href="#s-470971f6" title="看这条来源在台账里的原文引句">台账</a></sup>、<a href="https://www.sidley.com/-/media/resource-pages/ai-monitor/laws-and-regulations/20230406-nyc-dcwp-notice-of-adoption-of-final-rule-for-local-law-144.pdf?la=en" target="_blank" rel="noopener">最终规则</a></td>
+<td>官方解释与规则</td>
+<td>执法方</td>
+<td>—</td>
+<td>义务、例外</td>
+<td>高，限条款</td>
+</tr>
+</tbody>
+</table></div></div></section><section class="band sec" id="read"><div class="wrap cols2"><div><h2>为什么大家可能没注意到</h2><ul>
+<li>「两件投诉」和「12 次测试电话 9 次没转到」在同一份报告里，只引前者会得出相反的解读。</li>
+<li>17 处潜在问题的来源子集写在方法一节。</li>
+</ul>
+<p>这两条是对材料本身的观察，不是对任何读者群的测量。</p><h2>可学的规律</h2><ul>
+<li><strong>「谁判断」要读到执法程序，不能从问答页的沉默推出来。</strong></li>
+<li><strong>投诉件数要和投诉通道一起读。</strong> 通道不通时，件数测的是通道。</li>
+<li><strong>子集里的项数不能当整体倍数。</strong> 先问子集从哪来、单位是家还是项。</li>
+<li><strong>被审计方的回应和已做整改是基线的一部分。</strong></li>
+<li><strong>「必然」「结构上」这类词需要样本。</strong></li>
+</ul><h2>对 Skills 的启示</h2><ul>
+<li>trace-back：政府审计先读全文的方法与被审计方回应，摘要页的「六条关键建议」与全文的条数要对一下。</li>
+<li>write-report：引一个对比数时写清子集来源、单位（家／项）和认定程度（潜在／认定）。</li>
+<li>independent-count：测不同量的两份研究只能互补，不能算作第二次测到同一件事。</li>
+<li>review：初稿的「分母不存在」这类制度性结论，要引规则原文或执法程序原文。</li>
+</ul></div><div><h2>影响</h2><ul>
+<li>对雇主：州审计长已公开三类常见问题（审计方独立性、计算、历史数据），DCWP 已开始发要求函。</li>
+<li>后续州法若照抄第 144 号法，值得同时照抄的是「主管部门作最终判断」，值得补上的是投诉转接与使用者名单。</li>
+</ul><h2>可能看错的地方</h2><ul>
+<li>第 13 条建议的 DCWP 回应我取到的文本截断。</li>
+<li>DCWP 回应里 311 与门户投诉的件数与审计期的关系没写清。</li>
+<li>2026 年是否有公开处罚，本轮没有取到官方记录；这句只覆盖州审计长网站、DCWP 官方页面与公开检索。</li>
+<li>罚则金额来自律所。</li>
+</ul><h2>接下来看什么</h2><p><strong>已经发生、记入基线的</strong>：DCWP 采纳的建议与已做整改（2025-05 起 311 电子投诉、2025-07 复训、两封要求函）；DCWP 拒绝第 7、9 条。</p>
+<p><strong>仍待我自己去查的</strong>：DCWP 是否公布 2025 年 7 月以后的投诉与执法数字；第 13 条建议的回应。</p>
+<p><strong>未来才会出现的</strong>：第一份公开的处罚或和解记录（复查日 <strong>2027-06-30</strong>；到期没有，写「审计后一年半仍无公开处罚记录」，不当作合规改善或恶化的证据）；任何形式的使用者登记或备案（只有那时合规率才可能被计算）。</p>
+<p><strong>证伪条件</strong>：DCWP 公布的后续数字显示投诉在转接修好后仍极少，那么「转接问题是主因」要降级，「受害者感知不到」的假设要升级为可检验。</p></div></div></section><section class="band sec" id="ledger"><div class="wrap"><h2>来源台账</h2><p class="small">正文里每个原文链接后面的「台账」二字，跳到下表对应那一行，那里有逐字引句、打开日期和这条来源用来证明什么。</p><h3>用到的链接（bias-audit-null-compliance）</h3>
+<p>分三段：本轮打开过（逐字抄出用来证明什么）／未重开／打不开。</p>
+<h3>本轮打开过</h3>
+<ul>
+<li id="s-e573d3db">2025-12-02 · <a href="https://www.osc.ny.gov/state-agencies/audits/2025/12/02/enforcement-local-law-144-automated-employment-decision-tools" target="_blank" rel="noopener">https://www.osc.ny.gov/state-agencies/audits/2025/12/02/enforcement-local-law-144-automated-employment-decision-tools</a> · 本题最硬的一份，证明执法层的全部事实 · 纽约州审计长办公室报告 <strong>2024-N-6</strong>，审计期 <strong>2023 年 7 月至 2025 年 6 月</strong>；审计目标是 DCWP 有没有设计并实施有效的第 144 号法执法体系；<strong>审计期内 DCWP 共收到两件 AEDT 投诉</strong>；DCWP 复查了 <strong>32 家</strong>已公布偏见审计的公司的网站与审计、认定 <strong>1 处</strong>不合规，审计人员复查同一批公司、认定<strong>至少 17 处</strong>潜在不合规；结论句逐字「DCWP's AEDT complaint process is ineffective.」；页面写 six key recommendations；页面未给调查数、违规数与测试电话数。</li>
+<li id="s-470971f6">现行版本（2026-12-19 读到存档副本）· <a href="https://www.nyc.gov/assets/dca/downloads/pdf/about/DCWP-AEDT-FAQ.pdf" target="_blank" rel="noopener">https://www.nyc.gov/assets/dca/downloads/pdf/about/DCWP-AEDT-FAQ.pdf</a> · 证明义务内容与范围判断权 · 逐字「The Law took effect January 1, 2023. Enforcement begins July 5, 2023.」；雇主须公布最近一次偏见审计结果摘要，含审计日期、数据来源与说明、归入未知类别的人数、申请人或候选人数、选中率或评分率、<strong>所有类别的影响比</strong>，以及该工具的 distribution date（雇主开始使用的日期），可贴在网站招聘版块或以有效链接提供；须在使用前<strong>至少 10 个工作日</strong>通知纽约市居民候选人，说明用了 AEDT 及其评估的资格或特征，并附申请合理便利的方式；AEDT 定义三段式，第三段逐字「substantially assists or replaces discretionary decision-making」；页面<strong>没有指定任何人</strong>判断某工具是否在范围内，只说雇主与中介机构有责任在使用前完成偏见审计、供应商不负该责任；<strong>页面没有写任何罚则金额</strong>。</li>
+<li id="s-0ea11a6e">数据 2023-10-24 至 11-09，发表 2024 · <a href="https://arxiv.org/pdf/2406.01399" target="_blank" rel="noopener">https://arxiv.org/pdf/2406.01399</a> · 证明公开义务的可见性，以及为什么合规率算不出来 · Null Compliance: NYC Local Law 144 and the Challenges of Algorithm Accountability（FAccT 2024）；从 568 家池子随机抽 <strong>391 家</strong>雇主，155 名学生调查员按模范求职者方式检索（公司官网加 LinkedIn 与 Indeed，每家最多 30 分钟，不投简历），第一阶段每家两人各查一遍、结果经核验并邀请雇主纠错；<strong>18 家（5%）公布了偏见审计</strong>（其中 14 家在 267 家有纽约市在招岗位的雇主里、4 家在 124 家无岗位的里）；<strong>13 家（3%）公布了通知</strong>（12 家 / 1 家）；Consumer Reports 两轮共 387 封后续邮件，26 家完成问卷，因此多发现 2 份审计报告；作者自述的限制：<strong>null compliance——没有报告不能读成不合规，因为法律把是否在范围内交给雇主判断</strong>；<strong>使用 AEDT 的雇主的真实分母无从得知，所以合规率无法估算</strong>；样本只覆盖会招康奈尔学生的雇主、以专业岗位为主；投递之后才给的通知看不到；30 分钟检索上限会产生漏报（作者同时说这反映了真实求职者有多难找到报告）；有 1 份审计报告在研究开始前已撤下、被排除。</li>
+<li id="s-d23c70e3">2026-01-30 · <a href="https://www.dlapiper.com/en/insights/publications/2026/01/critical-audit-of-nyc-ai-hiring-law-signals-increased-risk-for-employers" target="_blank" rel="noopener">https://www.dlapiper.com/en/insights/publications/2026/01/critical-audit-of-nyc-ai-hiring-law-signals-increased-risk-for-employers</a> · 转述数与执法预期，已在正文标注为律所来源 · 称该审计把执法评为「ineffective」；DCWP 复查 32 份审计发现 1 处问题、审计长在同一批里发现至少 17 处；<strong>75%</strong> 的 311 测试电话被错误转接、从未到达 DCWP；罚则<strong>每次违规每天最高 1,500 美元</strong>；DCWP 同意采纳 <strong>13 条建议中的 10 条</strong>（与审计长页面写的 six key recommendations 并列记）；DCWP 承诺改投诉转接、跨部门培训、写成文流程、适当时加入访谈与工具演示，页面未给期限；页面<strong>没有报告 2026 年实际执法增加</strong>，只写雇主「may expect」更频繁的调查与更高罚款，该审计「provides a roadmap」。</li>
+</ul>
+<h3>未重开</h3>
+<ul>
+<li>州审计长报告 2024-N-6 的全文 PDF：只读了摘要页，所以建议条数 6 与 13 的差异、75% 这个比例都并列记或标注为转述。</li>
+<li>第 144 号法的法条原文与实施细则：罚则金额因此只标注为律所来源。</li>
+<li id="s-b7a1610b">州审计长的新闻稿（<a href="https://www.osc.ny.gov/press/releases/2025/12/" target="_blank" rel="noopener">https://www.osc.ny.gov/press/releases/2025/12/</a>...）：用于定位报告，数字以报告页为准。</li>
+</ul>
+<h3>打不开</h3>
+<ul>
+<li id="s-95705a85"><a href="https://dl.acm.org/doi/full/10.1145/3715275.3732004" target="_blank" rel="noopener">https://dl.acm.org/doi/full/10.1145/3715275.3732004</a>（Auditing the Audits，ACM 数字图书馆）：站点返回 client_error，没有取到它对审计报告质量的计数。</li>
+<li>2026 年的实际处罚记录：检索范围是州审计长网站、DCWP 官方页面与公开检索，<strong>不含任何付费数据库</strong>，返回的全部是合规服务商与 SEO 页面（含若干自称「首批违规案例」的文章），没有可打开的官方记录。正文据此只写「本轮没有取到」，没有写成「没有处罚」。</li>
+</ul>
+<h3>终审补充（12-19，Codex 复核退回重做后重开）</h3>
+<ul>
+<li id="s-27114ac7">州审计长报告 2024-N-6 全文 PDF：<a href="https://www.osc.ny.gov/files/state-agencies/audits/pdf/sga-2026-24n6.pdf" target="_blank" rel="noopener">https://www.osc.ny.gov/files/state-agencies/audits/pdf/sga-2026-24n6.pdf</a>（本轮重开）。逐字："Ultimately, DCWP makes the final decision of whether a tool meets the criteria of an AEDT." 以下为转述、非逐字：审计期内 DCWP 收到 2 件 AEDT 投诉（一件不在纽约市管辖，一件在雇主提交宣誓声明后结案）；审计人员 2024 年 8–9 月打 12 次 311 测试电话，只有 3 次转到 DCWP；抽查对象 32 家 = 22 家雇主 + 10 家供应商，取自康奈尔与 ACLU 已提出疑问的名单，不是随机样本；22 家雇主审计里的潜在问题项为 3（审计方独立性）+ 5（选中率与影响比计算）+ 9（历史数据）= 17，不含公示类；13 条建议，DCWP 答复：采纳 1–6、8、11（11 为有限采纳），部分采纳 10、12，不采纳 7、9，第 13 条在本轮取到的文本里截断。DCWP 自述已做的整改：2025-05 起 311 电子投诉、2025-07 OTI 培训、两封催告函。</li>
+<li>最终规则 §5-301(d)（Sidley 托管的 DCWP 采纳公告 PDF，链接见正文）：允许在计算影响比时排除占数据不足 2% 的类别。</li>
+<li id="s-9c416f08">Auditing the Audits（FAccT 2025 会议论文终稿）：<a href="https://facctconference.org/static/docs/facct2025-206archivalpdfs/facct2025-final14-acmpaginated.pdf" target="_blank" rel="noopener">https://facctconference.org/static/docs/facct2025-206archivalpdfs/facct2025-final14-acmpaginated.pdf</a>（本轮可读，ACM 页面仍打不开）：收集 116 份第 144 号法偏见审计、来自 31 家雇主，86% 找不到首次使用日期。</li>
+</ul></div></section><footer class="band foot" id="notes"><div class="wrap cols2"><div><h3>用到的信息源</h3><ul>
+<li>州审计长 2024-N-6 摘要页与全文 PDF；DCWP 问答页；DCWP 2023 年最终规则（Sidley 转载）。</li>
+<li>Null Compliance（FAccT 2024）；Auditing the Audits（FAccT 2025 最终版）。</li>
+<li>DLA Piper 2026-01-30（只用于罚则金额，已标注）。</li>
+</ul><h3>没用到的</h3><ul>
+<li>第 144 号法法条原文；任何付费法律数据库。</li>
+</ul></div><div><h3>看过但没采用</h3><ul>
+<li>合规服务商的「首批违规案例」文章：没有可打开的官方记录。</li>
+</ul><h3>修订记录</h3><ul>
+<li>2026-12-19 · Claude · 初稿。</li>
+<li>2026-12-19 · Codex 复核，结论退回重做。</li>
+<li>2026-12-19 · Claude 终审：采纳。本轮重开原件核过的：州审计长全文（两件投诉的去向、12 次测试电话 3 次到达、32 家来自康奈尔与 ACLU 名单且为 22 雇主 + 10 供应商、17 = 3 + 5 + 9 且不含张贴、DCWP 作最终判断、13 条建议与回应、DCWP 已做整改）；最终规则 §5-301(d) 的 2% 例外；Auditing the Audits 会议方最终版（116 份、31 家雇主、86%）。撤回：「范围由雇主自判／分母在制度上不存在」「两件是使用率」「1 对 17 差 17 倍」「投诉驱动必然归零」「第二套方法测到同一件事」及信号日 2025-12-02、建议条数 6 与 13 并列、「ACM 站点没取到」。合规率仍不定级，理由改为没有公开使用者名单；投资与合规服务层 线索 → 不定级。<strong>未能确认</strong>：第 13 条建议的回应（文本截断）。</li>
+</ul></div></div></footer>
+</main>
+</body></html>

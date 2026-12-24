@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第二份 CPU 长单，交付和利润仍未确认</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Noto+Serif+SC:wght@400;600;700&display=swap">
+<meta name="claude:search" content="中文信号判断路线报告集：每份报告讲一个正在发生的 AI 或半导体变化，按判断顺序写先看到什么、核对了什么、为什么升级或降级，附原理示意图、数字核对表、独立来源表和原文链接。版式像周刊社论页，白底黑字配红色强调。">
+<meta name="description" content="Cloudflare 12 月披露的逾 86 亿美元 AI 合同中，约 79 亿美元是单租户 CPU 基础设施，另有逾 7.5 亿美元云服务资金池。Akamai 9 月已经公开 Anthropic 的 116 亿美元 CPU 长单，所以 Cloudflare 不是孤立首单。两份合同确认了签约和资本开支计划，不能确认这些金额对应的实际交付、CPU 利用率或最终利润；卖方已经明确讨论 CPU，因此「市场还只盯 GPU」这条候选共识差不成立。两笔交易的对价也不只有资本开支：Akamai 向客户发出的认股权证覆盖至多 774.1 万股普通股当量，分四档随合同价值增加归属；而两份合同里的控制权变更终止权都握在客户手里。">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#10191e);--ink:light-dark(#121212,#e9eef0);--mute:light-dark(#4d5559,#a9b6bc);
+--red:light-dark(#e3120b,#ff5a4e);--slate:light-dark(#2e6f8e,#7fb6d0);--panel:light-dark(#e3ecf0,#18262d);
+--rule:light-dark(#d2d9dc,#2b3b43);--hi:light-dark(#fde3e1,#3a1d1c);
+--on-red:light-dark(#ffffff,#10191e);--down-ink:light-dark(#a10c07,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.75 Inter,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Source Serif 4","Noto Serif SC","Songti SC",serif;line-height:1.2;margin:0}
+h1{font-size:clamp(30px,4.6vw,46px)}
+h2{font-size:clamp(24px,3.2vw,34px);margin-bottom:12px}
+h3{font-size:20px;margin:30px 0 10px}
+a{color:var(--slate);text-underline-offset:2px;overflow-wrap:anywhere}
+p,li,td,th,code,.lede,.key div{overflow-wrap:anywhere}
+p{margin:0 0 14px}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding-block:clamp(26px,4vw,56px);padding-inline:max(5vw,16px)}
+.top{border-bottom:1px solid var(--rule)}
+.tab{display:inline-flex;align-items:center;min-height:44px;background:var(--red);color:var(--on-red);font-weight:600;font-size:14px;padding:3px 12px;margin-bottom:18px;text-decoration:none}
+.lede{font-size:19px;max-width:780px;margin-top:16px}
+.small{font-size:14px;color:var(--mute)}
+.tiers{display:flex;flex-wrap:wrap;align-items:flex-start;gap:6px;margin:12px 0 4px}
+.tier{display:inline-block;max-width:100%;font-size:14px;font-weight:600;line-height:1.4;padding:3px 8px;border:1.5px solid var(--red);color:var(--red);text-wrap:pretty}
+.tier.l1{border-color:var(--mute);color:var(--mute)}
+.tier.l0{border:1.5px dashed var(--mute);color:var(--mute);font-weight:400}
+.tier.l3{background:var(--slate);border-color:var(--slate);color:var(--on-red)}
+.meta{font-size:14px;color:var(--mute);margin-top:8px}
+.tierkey{margin:6px 0 0;font-size:13px;color:var(--mute)}
+.foot .cols2>div>h3:first-child{margin-top:0}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+.ver{display:inline-flex;border:1.5px solid var(--ink);margin:0 0 18px 10px;vertical-align:top;font-size:14px}
+.ver a{display:inline-flex;align-items:center;min-height:44px;padding:3px 12px;color:var(--ink);text-decoration:none}
+.ver a[aria-current=page]{background:var(--ink);color:var(--bg);font-weight:600}
+.ver a:focus-visible{outline:3px solid var(--slate);outline-offset:2px}
+.vernote{font-size:13px;color:var(--mute);margin:-8px 0 12px}
+nav.scroll{display:flex;gap:18px;white-space:nowrap;overflow-x:auto;padding:4px max(5vw,16px);border-bottom:1px solid var(--rule);font-size:15px;background:var(--bg)}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
+nav a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;color:var(--ink);text-decoration:none;border-bottom:2px solid transparent;flex:none}
+nav a:is(:hover,:focus-visible){border-color:var(--red)}
+.track{position:relative;height:104px;margin-top:22px}
+.track .base{position:absolute;left:0;right:0;top:48px;height:2px;background:var(--rule)}
+.track .span{position:absolute;top:47px;height:4px;background:var(--slate)}
+.dot{position:absolute;top:42px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--bg);border:3px solid var(--slate)}
+.dot.sig{background:var(--red);border-color:var(--red)}
+.dot.ok{background:var(--slate)}
+.dot.us{border-color:var(--mute);border-style:dashed}
+.lab{position:absolute;font-size:13px;line-height:1.25;white-space:nowrap;color:var(--mute);max-width:min(320px,100%);overflow:hidden;text-overflow:ellipsis}
+.lab.r{transform:translateX(-100%)}
+.lab.clamped{transform:none}
+.lab.sig{color:var(--red);font-weight:600}
+.axis{display:flex;justify-content:space-between;font-size:12.5px;color:var(--mute)}
+.evs{display:block;font-size:13.5px;color:var(--mute);line-height:1.6;margin:6px 0 0;padding-left:18px}
+.evs.show{display:block}
+@media(max-width:700px){.lab{display:none}.track{height:44px}.track .base,.track .span{top:20px}.dot{top:14px}.track.dense{display:none}}
+.key{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-top:22px;border-top:2px solid var(--ink)}
+.key div{padding:14px 16px 14px 0;border-bottom:1px solid var(--rule)}
+.key strong{display:block;font-size:28px;font-family:"Source Serif 4","Noto Serif SC",serif;line-height:1.15}
+.key div:first-child strong{color:var(--ink)}
+.sec{border-top:6px solid var(--ink)}
+.cols{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+.cols2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+@media(max-width:860px){.cols,.cols2{grid-template-columns:1fr}}
+.panel{background:var(--panel);padding:18px 20px}
+ol.route{list-style:none;padding:0;margin:0;border-left:2px solid var(--rule)}
+ol.route>li{position:relative;padding:0 0 24px 22px}
+ol.route>li::before{content:"";position:absolute;left:-7px;top:9px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--mute)}
+ol.route>li.up::before{background:var(--red);border-color:var(--red)}
+ol.route>li.down::before{background:var(--bg);border-color:var(--red)}
+ol.route>li.fix::before{background:var(--mute);border-color:var(--mute)}
+ol.route>li.end::before{background:var(--ink);border-color:var(--ink)}
+.mv{display:inline-block;font-size:13px;font-weight:600;padding:0 8px;margin-right:8px;border-radius:2px;background:var(--panel);color:var(--ink);vertical-align:2px}
+li.up .mv{background:var(--red);color:var(--on-red)}
+li.down .mv{background:var(--hi);color:var(--down-ink)}
+li.end .mv{background:var(--ink);color:var(--bg)}
+.st{font-weight:600}
+.src{font-size:14px;color:var(--mute)}
+sup.led{font-size:11px;line-height:1;margin-left:2px;white-space:nowrap}
+sup.led a{color:var(--mute);text-decoration:none;border-bottom:1px dotted var(--mute)}
+sup.led a:hover,sup.led a:focus{color:var(--ink);border-bottom-color:var(--ink)}
+tr:target,li:target{outline:2px solid var(--red);outline-offset:-2px}
+blockquote{margin:8px 0 14px;padding:6px 14px;border-left:3px solid var(--slate);font-size:15.5px;background:var(--panel)}
+blockquote p{margin:4px 0}
+ul,ol{padding-left:20px;margin:0 0 14px}li{margin-bottom:6px}
+.tw{overflow-x:auto;margin:0 0 18px}
+.tw:focus-visible{outline:2px solid var(--slate);outline-offset:2px}
+.twhint{font-size:13px;color:var(--mute);margin:0 0 4px}
+@media(min-width:760px){.twhint{display:none}}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:14px;line-height:1.55;font-variant-numeric:tabular-nums}
+th,td{text-align:left;vertical-align:top;padding:8px 10px 8px 0;border-bottom:1px solid var(--rule)}
+th{border-bottom:2px solid var(--ink);font-weight:600;white-space:nowrap}
+.fig{margin:6px 0 18px;background:var(--panel);padding:16px 18px}
+.fig .cap{font-size:14px;color:var(--mute);margin-top:10px}
+.lane{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:8px 0}
+.lane .tag{width:100%;font-size:14px;font-weight:600}
+.box{border:1.5px solid var(--ink);padding:3px 8px;font-size:13.5px;background:var(--bg)}
+.box.t{border-color:var(--slate);color:var(--slate)}
+.box.loop{border-color:var(--red);color:var(--red);font-weight:600}
+.arr{color:var(--mute);font-size:14px}
+.linkstep{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;max-width:100%}
+.linkstep .box{white-space:normal}
+.grid100{display:grid;grid-template-columns:repeat(20,1fr);gap:3px;max-width:420px}
+.grid100 i{display:block;aspect-ratio:1;background:var(--rule)}
+.grid100 i.on{background:var(--red)}
+.bars div{display:grid;grid-template-columns:6.5em minmax(0,1fr) 6em;gap:8px;align-items:center;font-size:14px;margin:6px 0}
+.bars span.b{display:block;height:16px;background:var(--slate);min-width:2px}
+.bars span.b.zero{display:none}
+.bars span.b.h{background:var(--red)}
+.gate{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:4px;font-size:13.5px}
+.gate div{padding:10px;background:var(--bg);border-top:3px solid var(--slate)}
+.gate div.open{border-top:3px dashed var(--red)}
+.gate b{display:block;font-size:14px;margin-bottom:4px}
+.foot{border-top:1px solid var(--rule)}
+.cards{display:grid;gap:0;border-top:2px solid var(--ink)}
+.card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,260px);gap:24px;padding:22px 0;border-bottom:1px solid var(--rule);color:var(--ink);text-decoration:none}
+.card:is(:hover,:focus-visible) h3{color:var(--slate)}
+.card:focus-visible{outline:2px solid var(--slate);outline-offset:4px}
+.card:active{background:var(--panel)}
+.card h3{margin:0 0 8px}
+@media(max-width:760px){.card{grid-template-columns:1fr;gap:6px}}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0 18px}
+@media(max-width:600px){.flow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));counter-reset:step}.flow .arr{display:none}.flow .box::before{counter-increment:step;content:counter(step) ". ";color:var(--mute)}}
+.skip{position:absolute;left:16px;top:-48px;background:var(--bg);padding:8px;z-index:10}
+.skip:focus{top:8px}
+.empty{padding:24px 0;border-block:1px solid var(--rule)}
+h1,h2,h3{text-wrap:balance}
+p,li{text-wrap:pretty}
+.key strong,.meta,.axis{font-variant-numeric:tabular-nums}
+</style></head><body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="band top"><div class="wrap">
+<a class="tab" href="../index.html">信息探索报告 · 截至 2026-12-19</a><span class="ver" role="group" aria-label="版本"><a href="cloudflare-cpu-single-tenant.html" data-v="orig" aria-current="page">原文</a><a href="cloudflare-cpu-single-tenant.neon.html" data-v="neon">Neon 润色</a></span><script>(function(){var K='se-ver';document.querySelectorAll('.ver a').forEach(function(a){a.addEventListener('click',function(){try{localStorage.setItem(K,a.dataset.v);var h=document.documentElement;sessionStorage.setItem('se-y',String(window.scrollY/Math.max(1,h.scrollHeight-h.clientHeight)))}catch(e){}})});try{var y=sessionStorage.getItem('se-y');if(y!==null){sessionStorage.removeItem('se-y');addEventListener('load',function(){var h=document.documentElement;scrollTo(0,parseFloat(y)*(h.scrollHeight-h.clientHeight))})}}catch(e){}})();</script>
+<h1>第二份 CPU 长单，交付和利润仍未确认</h1>
+<div class="tiers"><span class="tier l3">合同签署与公开条款：确认</span><span class="tier l3">两家边缘云厂商已签专属 CPU 长单：确认</span><span class="tier l1">Agent 带动广泛 CPU 需求：线索</span><span class="tier l1">交付与单位经济：线索</span><span class="tier l0">共识差距这条腿：不成立</span><span class="tier l1">投资层：线索</span><span class="tier l0">价格层：另记</span></div>
+<p class="tierkey">灰色虚框＝非定级或另记类收尾（不成立／空白／未证实／不定级／另记），不是禁用，也不是没加载完。</p>
+<p class="lede">Cloudflare 12 月披露的逾 86 亿美元 AI 合同中，约 79 亿美元是单租户 CPU 基础设施，另有逾 7.5 亿美元云服务资金池。Akamai 9 月已经公开 Anthropic 的 116 亿美元 CPU 长单，所以 Cloudflare 不是孤立首单。两份合同确认了签约和资本开支计划，不能确认这些金额对应的实际交付、CPU 利用率或最终利润；卖方已经明确讨论 CPU，因此「市场还只盯 GPU」这条候选共识差不成立。两笔交易的对价也不只有资本开支：Akamai 向客户发出的认股权证覆盖至多 774.1 万股普通股当量，分四档随合同价值增加归属；而两份合同里的控制权变更终止权都握在<strong>客户</strong>手里。</p>
+<p class="meta">信号日 未定 · 窗口 6 到 18 个月 · 作者 Kimi · 复核 Codex（gpt-6.1-sol）→ Claude 终审</p>
+<div class="track dense"><div class="base"></div><div class="span" style="left:1.3%;width:96.5%"></div><div class="dot start" style="left:1.3%" title="2026-05-07"></div><div class="dot ev" style="left:59.8%" title="2026-09-18"></div><div class="dot ok" style="left:62.4%" title="2026-09-24"></div><div class="dot ev" style="left:81.2%" title="2026-11-06"></div><div class="dot ev" style="left:96.1%" title="2026-12-10"></div><div class="dot ok" style="left:97.8%" title="2026-12-14"></div><span class="lab" style="left:1.3%;top:0px" title="05-07 Akamai 公开 18 亿美元七年 CIS 长单，尚未明写 CPU">05-07 Akamai 公开 18 亿美元七年 CIS 长单，尚未明写 CPU</span><span class="lab r" style="left:62.4%;top:64px" title="09-24 Akamai 公开 116 亿美元 CPU 工作负载合同、约 55 亿美元资本开支与认股权证">09-24 Akamai 公开 116 亿美元 CPU 工作负载合同、约 55 亿美元资本开支与认股权证</span><span class="lab r" style="left:97.8%;top:0px" title="12-14 Cloudflare 公开 CPU 与云服务两部分合同及资本开支计划">12-14 Cloudflare 公开 CPU 与云服务两部分合同及资本开支计划</span><span class="lab" style="left:59.8%;top:19px" title="09-18 Akamai 与 Anthropic 签署 Project Plan 2 和 3，9-24 公开">09-18 Akamai 与 Anthropic 签署 Project Plan 2 和 3，9-24 公开</span><span class="lab r" style="left:81.2%;top:83px" title="11-06 Akamai 10-Q 公开主协议与前置投资风险">11-06 Akamai 10-Q 公开主协议与前置投资风险</span><span class="lab r" style="left:96.1%;top:64px" title="12-10 Cloudflare 签署 CPU 协议，12-14 公开">12-10 Cloudflare 签署 CPU 协议，12-14 公开</span></div><div class="axis"><span>2026-05-04</span><span>2026-12-19</span></div><ul class="evs show"><li>05-07 Akamai 公开 18 亿美元七年 CIS 长单，尚未明写 CPU（起点） · <a href="https://www.sec.gov/Archives/edgar/data/1086222/000108622226000054/exhibit991-q12026.htm" target="_blank" rel="noopener">原文</a></li><li>09-18 Akamai 与 Anthropic 签署 Project Plan 2 和 3，9-24 公开 · <a href="https://www.sec.gov/Archives/edgar/data/1086222/000119312526401048/d288154d8k.htm" target="_blank" rel="noopener">原文</a></li><li>09-24 Akamai 公开 116 亿美元 CPU 工作负载合同、约 55 亿美元资本开支与认股权证（确认） · <a href="https://www.sec.gov/Archives/edgar/data/1086222/000119312526401048/d288154dex991.htm" target="_blank" rel="noopener">原文</a></li><li>11-06 Akamai 10-Q 公开主协议与前置投资风险 · <a href="https://www.sec.gov/Archives/edgar/data/1086222/000108622226000100/akam-20260930.htm" target="_blank" rel="noopener">原文</a></li><li>12-10 Cloudflare 签署 CPU 协议，12-14 公开 · <a href="https://www.sec.gov/Archives/edgar/data/1477333/000147733326000063/cloud-20261210.htm" target="_blank" rel="noopener">原文</a></li><li>12-14 Cloudflare 公开 CPU 与云服务两部分合同及资本开支计划（确认） · <a href="https://www.sec.gov/Archives/edgar/data/1477333/000147733326000063/net8k12142026exhibit991.htm" target="_blank" rel="noopener">原文</a></li></ul><p class="small">红点是信号日（第二个独立方测出），实心蓝点是确认，虚线圈是我们自己的 agent 记下的日子。窄屏下看列表。</p>
+<div class="key"><div><strong>79 亿 + 逾 7.5 亿美元</strong>Cloudflare 的 CPU 合同与云服务资金池，不能合并成同一套交付条款</div><div><strong>约 23 亿美元</strong>Cloudflare 预计增量资本开支，约一半计划在 2026 年四季度投入</div><div><strong>116 亿美元</strong>Akamai 与 Anthropic 的 CPU 长单，相关资本开支预计约 55 亿美元</div><div><strong>774.1 万股当量</strong>Akamai 认股权证覆盖的普通股当量上限（387,051 股 B 类优先股，每股初始可转 20 股），分四档归属，行权须付现金</div><div><strong>45% → 100%</strong>Cloudflare 计划从 2027 年二季度末初始交付到年底全量部署，仍不是已完成事实</div></div>
+</div></header><nav class="scroll" aria-label="章节"><a href="../index.html">← 全部报告</a><a href="#route">判断路线</a><a href="#principle">原理</a><a href="#check">核对</a><a href="#read">影响与规律</a><a href="#ledger">来源台账</a><a href="#notes">来源与修订</a></nav><main id="main" tabindex="-1">
+<section class="band sec" id="route"><div class="wrap cols"><div><h2>判断路线</h2><ol class="route">
+<li class=""><p><span class="mv">起点</span><span class="st">先看到「86 亿美元 AI 算力合同」这个总标题。</span><strong>第一眼是在新闻检索里看到 Cloudflare 签下逾 86 亿美元、七年算力合同的标题。</strong> 最初的问题有两个：这是不是又一笔 GPU 基础设施合同，以及市场有没有把七年合同总额当成确定收入。标题本身不能回答，所以先找 SEC 原件。</p>
+<p class="src">来源：<a href="https://www.sec.gov/Archives/edgar/data/1477333/000147733326000063/cloud-20261210.htm" target="_blank" rel="noopener">Cloudflare 8-K</a><sup class="led"><a href="#s-c2701b92" title="看这条来源在台账里的原文引句">台账</a></sup></p></li>
+<li class="fix"><p><span class="mv">核对</span><span class="st">86 亿不是单一 CPU 合同，79 亿才是。</span><strong>8-K 把主体写得很清楚。</strong> Cloudflare 于 12-10 签署的是 <strong>CPU Compute Infrastructure Agreement</strong>，向一家未具名的美国 AI 公司提供单租户 CPU 计算基础设施。原文为「aggregate payments to the Company over the term of the agreement of approximately $7.9 billion」，并附带调整、迟延交付折扣与抵扣条件。</p>
+<p>公司新闻稿把这笔约 79 亿美元的 CPU 合同和另一项逾 7.5 亿美元的云服务 <strong>pool-of-funds</strong> 安排合在一起，形成「逾 86 亿美元」的总标题。pool-of-funds 在这里是客户预先承诺的一笔云服务资金池。8-K 公布的交付、违约和服务等级细节针对 CPU 协议，不能不加说明地套到云服务资金池上。</p>
+<blockquote>
+<p>因此，分析 CPU 资本开支效率时，分子应该用约 79 亿美元，不能用逾 86 亿美元。两个数字都真实，但合同范围不同。</p>
+</blockquote>
+<p class="src">来源：<a href="https://www.sec.gov/Archives/edgar/data/1477333/000147733326000063/cloud-20261210.htm" target="_blank" rel="noopener">Cloudflare 8-K</a><sup class="led"><a href="#s-c2701b92" title="看这条来源在台账里的原文引句">台账</a></sup>；<a href="https://www.sec.gov/Archives/edgar/data/1477333/000147733326000063/net8k12142026exhibit991.htm" target="_blank" rel="noopener">Cloudflare 新闻稿附件</a></p></li>
+<li class="up"><p><span class="mv">升级</span><span class="st">真正的代价是前置资本开支、交付责任，以及一条握在客户手里的终止权。</span><strong>Cloudflare 预计为该协议增加约 23 亿美元资本开支，约一半在 2026 年四季度投入，约 40% 在 2027 年上半年投入，其余在 2027 年三季度投入。</strong> 公司计划 2027 年二季度末先交付约 45% 的 CPU 基础设施，2027 年底全量部署。每一批服务的 84 个月承诺期从该批交付并验收后起算。</p>
+<p>付款不是无条件发生。未交付部分在交付验收前不欠费，延迟会带来折扣，超过特定期限可终止未交付服务。可用性这一条要分清范围：8-K 的 Item 8.01 写明，若某数据中心站点的可用性或正常运行时间低于约定门槛，「the Customer may terminate the affected services, but not the entire agreement」——只终止受影响的服务，不是整份协议。</p>
+<p><strong>但还有一条范围大得多的终止权，初稿漏了：</strong> Item 1.01 写明「Customer may terminate the CPU Compute Infrastructure Agreement without liability upon a change of control of the Company」，条件是控制权转移给「certain specified companies」。<strong>这一条终止的是整份协议，而且摘要里没有列出那些指定公司</strong>，所以既不能读成「任何收购都会触发」，也不能读成「只有交付和可用性两类风险」。</p>
+<p>公司还专门提示，自己缺少这类大规模、单一客户、长期基础设施合同的经验，而且支出会先于相关客户付款。</p>
+<p>作为量级参照，Cloudflare 2026 年前九个月购买物业与设备的现金支出为 2.37001 亿美元，资本化内部软件为 0.31720 亿美元。公司没有说明约 23 亿美元的预计增量资本开支与这两个历史现金流项目口径完全相同，所以不把两者写成一个同比增长倍数。</p>
+<p class="src">来源：<a href="https://www.sec.gov/Archives/edgar/data/1477333/000147733326000063/cloud-20261210.htm" target="_blank" rel="noopener">Cloudflare 8-K</a><sup class="led"><a href="#s-c2701b92" title="看这条来源在台账里的原文引句">台账</a></sup>；<a href="https://www.sec.gov/Archives/edgar/data/1477333/000147733326000060/q326exhibit991.htm" target="_blank" rel="noopener">Cloudflare 三季度业绩附件，2026-11-05</a>；<a href="https://www.sec.gov/Archives/edgar/data/1477333/000147733326000061/cloud-20260930.htm" target="_blank" rel="noopener">Cloudflare 三季度 10-Q</a></p></li>
+<li class="fix"><p><span class="mv">修正</span><span class="st">2026 年指引上调不能全归给这份合同。</span><strong>Cloudflare 11-05 给出的 2026 全年收入指引为 29.63 亿至 29.64 亿美元，12-14 改为 29.93 亿至 29.94 亿美元。</strong> 上下限都提高 0.30 亿美元，也就是 3,000 万美元，这是我们的减法。</p>
+<p>但 12-14 新闻稿同时写明，这次指引更新相对 11-05 只包含本协议带来的 <strong>de minimis</strong> 增量收益，也就是很小的增量。新闻稿没有给出该合同对 2026 年收入的具体贡献。因此撤回了起初「3,000 万美元上调就是新合同贡献」的读法。</p>
+<p class="src">来源：<a href="https://www.sec.gov/Archives/edgar/data/1477333/000147733326000060/q326exhibit991.htm" target="_blank" rel="noopener">Cloudflare 三季度业绩附件，2026-11-05</a>；<a href="https://www.sec.gov/Archives/edgar/data/1477333/000147733326000063/net8k12142026exhibit991.htm" target="_blank" rel="noopener">Cloudflare 新闻稿附件，2026-12-14</a></p></li>
+<li class="fix"><p><span class="mv">往回追</span><span class="st">卖方材料把 Akamai 带进来，Cloudflare 并不是第一例。</span><strong>顺着卖方笔记的媒体摘编回到 Akamai 的 SEC 文件，发现更早、更大的一例。</strong></p>
+<p>Akamai 与 Anthropic 于 9-18 签署 Project Plan 2 和 Project Plan 3。9-24 公开的 8-K 写明，Anthropic 在两个项目计划下承诺支付约 116 亿美元，每个项目计划的初始七年期从各自服务开始日起算，Akamai 提供专属云计算容量和管理支持。公司新闻稿的第一条项目符号逐字就是「Anthropic to leverage Akamai Cloud's distributed infrastructure and software to support CPU workload growth at scale」，并预计相关资本开支约 55 亿美元，2026 年收入指引不受该承诺影响。</p>
+<p>这不是无条件收入。8-K 写明交付和服务可用性要求、重大故障终止权等条件。额外 90 亿美元只是潜在扩张（新闻稿写「potential expansion … up to an additional $9 billion」，合计潜在约 200 亿美元），不能并入 116 亿美元已承诺金额。</p>
+<p><strong>股权对价这一块初稿只写了一句「授予认股权证」，量级和条件都缺，这里补齐。</strong> 8-K 的 Item 1.01 给的是股数而不是比例：权证覆盖 387,051 股 B 类优先股，每股初始可转换为 20 股普通股，即至多 <strong>774.1 万股普通股当量</strong>；行权价为每股 Warrant Share <strong>2,226.60 美元</strong>（发行日前 30 日成交量加权均价乘以 20），折成每股普通股当量约 111.33 美元——<strong>这个折算是我们做的，文件本身没有写这个数</strong>。归属分四档：首档占权证的 <strong>40%</strong>，在 Anthropic 按 Project Plan 3 首次付款时归属；其余三档<strong>各 20%</strong>，每在主服务协议下新增 <strong>30 亿美元</strong>合同价值触发一档；各档均附条件，包括主服务协议仍然有效。行权须以<strong>现金</strong>支付行权价，已归属部分可在发行日七周年前全部或部分行使。</p>
+<p>新闻稿给的是比例口径：权证对应至多约当时流通普通股的 5%，其中「approximately 2% of Akamai's common stock outstanding is expected to vest」与本次承诺相关，其余约 3% 随额外承诺归属。所以<strong>这不是已经免费送出 5% 股权，也不是已经发生的最终稀释率</strong>。公司自己的演示材料另说明，首档权证的公允价值影响已经反映在该材料的约 116 亿美元口径里，<strong>不要再从 116 亿里重复扣一次</strong>。</p>
+<p><strong>还有一条和 Cloudflare 对照着看才清楚的条款：</strong> Akamai 这边的控制权变更终止权同样握在客户手里——8-K 写明，当 Akamai 的控制权转移给 Anthropic 的直接竞争对手时，<strong>Anthropic</strong> 可以终止主服务协议。Akamai 自己的终止权是另外三类：客户未纠正的违约、客户的破产或类似程序、以及没有任何项目计划仍然有效时。两家的控制权条款不要混成一条，但方向是一致的：<strong>在这两笔交易里，控制权变更的终止权都在客户一侧。</strong></p>
+<p class="src">来源：<a href="https://www.sec.gov/Archives/edgar/data/1086222/000119312526401048/d288154d8k.htm" target="_blank" rel="noopener">Akamai 8-K，2026-09-24</a><sup class="led"><a href="#s-c5523ed2" title="看这条来源在台账里的原文引句">台账</a></sup>；<a href="https://www.sec.gov/Archives/edgar/data/1086222/000119312526401048/d288154dex991.htm" target="_blank" rel="noopener">Akamai 新闻稿附件</a><sup class="led"><a href="#s-6afb5b21" title="看这条来源在台账里的原文引句">台账</a></sup>；<a href="https://www.ir.akamai.com/static-files/59654fd2-bd7c-4090-9ded-737b72ab2bb7" target="_blank" rel="noopener">Akamai 投资者材料</a></p></li>
+<li class=""><p><span class="mv">再往回追</span><span class="st">5 月已有长单，9 月才明写 CPU。</span><strong>Akamai 5-07 的一季度业绩附件已经公开，一家美国前沿模型提供商承诺七年支付 18 亿美元购买 Cloud Infrastructure Services。</strong> 该稿没有点名 Anthropic，也没有明写 CPU。后来公开的 9-24 8-K 把双方主服务协议签署日记为 5-05，11-06 公开的合同附件也核对了这个日期。</p>
+<p>所以本题的时间线要分三类：5-05 是主协议签署日，5-07 是公司公开七年 CIS 长单的日期，9-24 才是本轮找到的、公司明确公开 CPU 工作负载和扩大后 116 亿美元承诺的日期。不能把 9 月的大合同当成毫无先兆的新方向，也不能把 5 月 CIS 公告倒写成当时已经公开了 CPU 细节。</p>
+<p>Akamai 11-06 的 10-Q 进一步给出两类不同口径：与 Anthropic 相关的资本开支估计仍约 55 亿美元；所有大型多年 CIS 安排的资本开支估计约 68 亿美元，不能把 68 亿全归给 Anthropic。约 10 亿美元服务器及相关设备采购承诺除客户取消外不可取消，这比单纯收入预测更接近实际代价。</p>
+<p class="src">来源：<a href="https://www.sec.gov/Archives/edgar/data/1086222/000108622226000054/exhibit991-q12026.htm" target="_blank" rel="noopener">Akamai 一季度业绩附件，2026-05-07</a>；<a href="https://www.sec.gov/Archives/edgar/data/1086222/000108622226000100/akam10q9302026ex101.htm" target="_blank" rel="noopener">Akamai 主服务协议附件，2026-11-06 公开</a>；<a href="https://www.sec.gov/Archives/edgar/data/1086222/000108622226000100/akam-20260930.htm" target="_blank" rel="noopener">Akamai 三季度 10-Q</a></p></li>
+<li class="fix"><p><span class="mv">找共识</span><span class="st">「没人注意 CPU」这个假设被原文否定。</span><strong>本轮找到的反例很直接。</strong> 一处 12-14 的报道正文写明，大部分资金购买 CPU 计算。一处对 Wedbush 笔记的摘编更进一步，标题就是「Cloudflare's $8.6B CPU deal suggests that agentic AI needs more compute」，其 Key points 第 2 条明确比较 CPUs 与 accelerators。</p>
+<p>对 UBS 笔记的摘编也没有只讲 GPU。导语后的第一段比较了 Cloudflare 与 Akamai 的合同和资本开支，算出 Cloudflare 每 1 美元资本开支对应 3.40 美元合同收入、Akamai 对应 2.10 美元，并主动列出前置资本开支与客户集中。我们的复算是 79 ÷ 23 ≈ 3.43，116 ÷ 55 ≈ 2.11。UBS 的 3.40 与用 CPU 合同约 79 亿美元算出的结果相容；但仅凭四舍五入后的比率，不能证明 UBS 的完整计算口径。</p>
+<blockquote>
+<p>卖方已经看到 CPU，也已经看到两笔合同。候选差距「市场还只盯 GPU」<strong>不成立</strong>，这一判定在层级表里也已经同步写成「不成立」。要注意边界：这两处材料只能否定「没人注意 CPU」「没人比较两笔合同」这两个具体假设，<strong>不能外推成「整个市场都已正确定价」</strong>。上述卖方内容均经媒体摘编，本轮没有打开卖方原报告，所以只用它们判断舆论方向，不用来证明世界层事实。</p>
+</blockquote>
+<p class="src">来源：<a href="https://www.tradingview.com/news/seekingalpha:bff974e98094b:0-cloudflare-s-8-6b-cpu-deal-suggests-that-agentic-ai-needs-more-compute-wedbush/" target="_blank" rel="noopener">对 Wedbush 笔记的摘编</a>；<a href="https://www.tradingview.com/news/seekingalpha:66631e0f5094b:0-cloudflare-rises-as-wall-street-praises-8-6b-compute-deal/" target="_blank" rel="noopener">对 UBS 等笔记的摘编</a></p></li>
+<li class="down"><p><span class="mv">降级</span><span class="st">两份合同仍测不出 Agent 的 CPU 强度和利润。</span><strong>Wedbush 的摘编把 CPU 选择解释为 Agentic AI 需要比此前所想更多的计算。</strong> 这是一个值得跟踪的假说，但本轮打开的两家公司公开文件都没有给出 CPU 型号、核心数、实际利用率、每项 Agent 任务的 CPU 时间，也没有给出与加速器等价工作负载的对照。</p>
+<p>合同收入除以资本开支也不是利润率。Cloudflare 的部分硬件成本可按协议上下调整，但其他硬件、既有和新增数据中心成本仍可能上升；延迟折扣、服务抵扣、托管、电力、运维、折旧、融资和税费都不在这个除法里。而且在 Akamai 这一侧，对价还包含那笔认股权证——按股数算至多 774.1 万股普通股当量，这部分完全不在「收入 ÷ 资本开支」里。UBS 可能另有完整模型，本轮没有其原报告，因此不把「经济性更好」改写成「这个比率已经证明更赚钱」。</p>
+<p>独立性也压住了层级。Cloudflare 与 Akamai 是不同公司，但材料都属于边缘云卖方的合同自报，方法和利益方向相近。按项目规则，它们是一类公开合同证据，不是两种独立测量。本轮没有找到两家客户一方公开的 workload 数据，也未找到第二方复测。</p>
+<p class="src">来源：<a href="https://www.sec.gov/Archives/edgar/data/1477333/000147733326000063/cloud-20261210.htm" target="_blank" rel="noopener">Cloudflare 8-K</a><sup class="led"><a href="#s-c2701b92" title="看这条来源在台账里的原文引句">台账</a></sup>；<a href="https://www.sec.gov/Archives/edgar/data/1086222/000119312526401048/d288154d8k.htm" target="_blank" rel="noopener">Akamai 8-K</a><sup class="led"><a href="#s-c5523ed2" title="看这条来源在台账里的原文引句">台账</a></sup>；<a href="https://www.sec.gov/Archives/edgar/data/1086222/000108622226000100/akam-20260930.htm" target="_blank" rel="noopener">Akamai 三季度 10-Q</a></p></li>
+<li class="up"><p><span class="mv">定信号日</span><span class="st">未定。</span><strong>12-14 是第二家边缘云公司公开同类 CPU 长单的日期，不是第二个独立方用不同方法测出同一变化的日期。</strong> 5-07、9-24、12-14 分别保留为公司公开日，不把其中任何一天写成跨方法复现日。合同签署和条款已经成为公开事实，可以单独确认；广泛 CPU 需求、实际交付和单位经济仍缺第二类证据。</p></li>
+<li class="end"><p><span class="mv">结论</span><span class="st">合同已确认，广泛需求和投资层仍是线索。</span><strong>世界真的在变，但只能确认到合同与承诺。</strong> Akamai 和 Cloudflare 的法定文件确认两份专属 CPU 或云计算长单，以及相应资本开支计划。Cloudflare 的合同是约 79 亿美元 CPU 服务加逾 7.5 亿美元云服务，Akamai 是约 116 亿美元 CPU 工作负载承诺加一笔分档归属的认股权证。上述 9 月扩量与 12 月新约金额对应的实际交付、验收、利用率和现金利润尚未确认。</p>
+<p><strong>共识差距这条腿不成立。</strong> 媒体和卖方摘编已经明确讲 CPU、比较两笔合同并提示前置资本开支与客户集中。本轮没有找到具体主体把这两笔合同写成 GPU 合同，也没有找到谁把合同收入除资本开支直接称为利润率。只能确认「总标题容易盖住合同拆分和兑现条件」这一阅读风险，不能据此断言有人误判。</p>
+<p><strong>有一条能等到结果的路径。</strong> Cloudflare 的 2027 年二季度约 45% 初始交付、年底全量部署，以及 2026 年 10-K 将附的完整 CPU 协议，都是可复查节点。广泛 Agent CPU 需求还需要可比的 workload 数据，投资层还需要实际收入、资本开支、服务抵扣和运营成本。窗口为 6 到 18 个月，信号日未定，价格层另记。</p></li>
+</ol></div><div><h2 id="principle">原理</h2><h3>Agent 工作负载不只有 GPU，但订单没有给出配比</h3>
+<p><strong>CPU</strong> 是通用处理器，擅长操作系统、控制流、代码执行、网络请求、数据处理等通用任务。<strong>GPU</strong> 一类加速器擅长大规模并行计算，模型训练和推理中的矩阵运算是典型用途。Agent 的一次任务可以包含模型调用，也可以包含检索、浏览、执行代码、读写状态和调用外部工具。后一部分与 CPU 的通用计算在机制上相容。</p>
+<p>这份订单与「Agent 增加通用计算需求」的假说相容，但没有单独检验这个机制。还有至少三种替代解释：CPU 可能用于支持 GPU 集群的控制、网络和存储；客户可能购买的是 Cloudflare 的网络、安全或部署能力；长期锁量可能反映供给保障，而不是当前利用率。</p>
+<p><strong>单租户</strong> 指为一位客户保留专属容量，区别于许多客户共享同一池资源。它能提高隔离和可预测性，同时把闲置和改作他用的风险更多地留给供给方。Cloudflare 8-K 就提示，合同终止后，相关基础设施未必能以相当条件转给其他客户。</p>
+<h3>现金支出和收入确认不在同一条时间线上</h3>
+<div class="fig"><div class="lane"><span class="tag">Cloudflare 的计划，不是已完成交付</span><span class="box ">2026 年四季度</span><span class="linkstep"><span class="arr">→</span><span class="box t">约一半增量资本开支</span></span><span class="linkstep"><span class="arr">→</span><span class="box ">2027 年上半年约 40%</span></span><span class="linkstep"><span class="arr">→</span><span class="box ">2027 年三季度余下部分</span></span></div><div class="lane"><span class="tag">服务验收与承诺期</span><span class="box ">2027 年二季度末约 45% 初始容量</span><span class="linkstep"><span class="arr">→</span><span class="box t">交付并验收后起算各批 84 个月</span></span><span class="linkstep"><span class="arr">→</span><span class="box ">2027 年底计划全量部署</span></span></div><div class="lane"><span class="tag">付款约束</span><span class="box ">未交付不欠费</span><span class="linkstep"><span class="arr">→</span><span class="box t">延迟有折扣</span></span><span class="linkstep"><span class="arr">→</span><span class="box ">超期可终止未交付部分；可用性不达标只终止受影响服务</span></span></div><p class="cap">数字均来自 Cloudflare 2026-12-14 的 8-K 与新闻稿。上图是公司计划和合同条件，不代表 2027 年已经交付，也不代表全部 79 亿美元已成为收入。另有一条不在图上的终止权：控制权转移给某些指定公司时，客户可无责任终止整份协议。</p></div>
+<h3>收入除资本开支只是一个粗比率</h3>
+<div class="fig"><div class="bars"><div><span>Cloudflare：约 79 亿美元 CPU 合同 ÷ 约 23 亿美元资本开支</span><span class="b h" style="width:100.0%"></span><span>约 3.43</span></div><div><span>Akamai：约 116 亿美元承诺 ÷ 约 55 亿美元资本开支</span><span class="b" style="width:61.5%"></span><span>约 2.11</span></div></div><p class="cap">两个比率都是我们的计算，分别取 CPU 合同或 Anthropic 承诺作为分子，不取 Cloudflare 的云服务资金池，也不取 Akamai 的潜在扩张。服务范围、确认时点、成本和风险不同，不能据此推出利润率或投资回报排名；Akamai 一侧的认股权证对价完全不在这个除法里。</p></div></div></div></section><section class="band sec" id="check"><div class="wrap"><h2>数字核对表</h2><p class="twhint">左右滑动看完整表格</p><div class="tw" tabindex="0" role="region" aria-label="表格 1，可横向滚动"><table>
+<thead>
+<tr>
+<th>数字</th>
+<th>数值类型</th>
+<th>谁说的</th>
+<th>原文怎么写</th>
+<th>条件</th>
+<th>我们怎么用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>逾 86 亿美元</td>
+<td>两部分合同合计的新闻稿口径</td>
+<td>Cloudflare</td>
+<td>"more than $8.6 billion"；由约 79 亿 CPU 与逾 7.5 亿云服务组成</td>
+<td>新闻稿七年总标题</td>
+<td>采用，但不当作单一 CPU 合同金额</td>
+</tr>
+<tr>
+<td>约 79 亿美元</td>
+<td>CPU 协议约定总付款</td>
+<td>Cloudflare 8-K</td>
+<td>"aggregate payments to the Company over the term of the agreement of approximately $7.9 billion"</td>
+<td>受调整、迟延折扣、服务及其他抵扣影响</td>
+<td>采用为 CPU 合同分子，不称确定收入</td>
+</tr>
+<tr>
+<td>逾 7.5 亿美元</td>
+<td>云服务资金池</td>
+<td>Cloudflare 新闻稿</td>
+<td>"pool-of-funds agreement for more than $750 million in cloud services"</td>
+<td>8-K 未给出与 CPU 协议相同的细节</td>
+<td>单列，不套用 CPU 交付条款</td>
+</tr>
+<tr>
+<td>84 个月</td>
+<td>每批服务承诺期</td>
+<td>Cloudflare 8-K</td>
+<td>"84 months from the delivery and acceptance of the tranche"</td>
+<td>从每批交付并验收起算</td>
+<td>采用，避免把签署日当所有服务的起算日</td>
+</tr>
+<tr>
+<td>约 23 亿美元</td>
+<td>预计增量资本开支</td>
+<td>Cloudflare 8-K</td>
+<td>"incremental capital expenditures of approximately $2.3 billion"</td>
+<td>约一半 2026Q4、约 40% 2027H1、其余 2027Q3</td>
+<td>采用为计划，不写成已付现金</td>
+</tr>
+<tr>
+<td>控制权变更终止权</td>
+<td>合同条款</td>
+<td>Cloudflare 8-K Item 1.01</td>
+<td>"Customer may terminate the CPU Compute Infrastructure Agreement without liability upon a change of control of the Company"，条件为转移给 "certain specified companies"</td>
+<td>指定公司未在摘要中列出</td>
+<td>采用，终止的是整份协议；<strong>不得写成「任何收购都能终止」</strong></td>
+</tr>
+<tr>
+<td>可用性不达标</td>
+<td>合同条款</td>
+<td>Cloudflare 8-K Item 8.01</td>
+<td>"the Customer may terminate the affected services, but not the entire agreement"</td>
+<td>以数据中心站点为单位</td>
+<td>采用，范围限于受影响服务</td>
+</tr>
+<tr>
+<td>约 45% 到全量</td>
+<td>计划交付比例</td>
+<td>Cloudflare</td>
+<td>"initial capacity of approximately 45% … full deployment by year-end"</td>
+<td>2027 财年，仍需交付验收</td>
+<td>采用为后续验收节点</td>
+</tr>
+<tr>
+<td>逾 12 亿美元</td>
+<td>平均年度合同价值</td>
+<td>Cloudflare 新闻稿</td>
+<td>"more than $1.2 billion in average annual contract value"</td>
+<td>七年平均，不等于任一年 GAAP 收入</td>
+<td>只作规模参照，不直接进盈利模型</td>
+</tr>
+<tr>
+<td>29.63–29.64 → 29.93–29.94 亿美元</td>
+<td>2026 全年收入指引变化</td>
+<td>Cloudflare 两次新闻稿</td>
+<td>11-05 与 12-14 的 Financial Outlook</td>
+<td>12-14 同时写本协议增量收益 de minimis</td>
+<td>上下限差 0.30 亿是我们的计算；不全归给新合同</td>
+</tr>
+<tr>
+<td>2.37001 亿和 0.31720 亿美元</td>
+<td>前九个月历史现金流</td>
+<td>Cloudflare 三季度业绩与 10-Q</td>
+<td>"Purchases of property and equipment (237,001)"；"Capitalized internal-use software (31,720)"</td>
+<td>单位为千美元，2026 年前九个月</td>
+<td>只作量级参照，不与预计 23 亿算同口径增长率</td>
+</tr>
+<tr>
+<td>18 亿美元、七年</td>
+<td>初期 CIS 承诺</td>
+<td>Akamai 2026-05-07 业绩附件</td>
+<td>"commits $1.8 billion over seven years for Cloud Infrastructure Services"</td>
+<td>当时未点名客户，也未明写 CPU</td>
+<td>采用为长单公开起点，不倒写 CPU 已知</td>
+</tr>
+<tr>
+<td>约 116 亿美元</td>
+<td>Anthropic 扩大后的约定付款</td>
+<td>Akamai 8-K</td>
+<td>"Anthropic has committed to pay … approximately $11.6 billion"</td>
+<td>Project Plan 2 和 3；各批七年期从服务开始日起算</td>
+<td>采用为第二份公开 CPU 长单，不称无条件收入</td>
+</tr>
+<tr>
+<td>「support CPU workload growth at scale」</td>
+<td>公司用语</td>
+<td>Akamai 新闻稿导语前第 1 条项目符号</td>
+<td>"Anthropic to leverage Akamai Cloud's distributed infrastructure and software to support CPU workload growth at scale"</td>
+<td>公司自述，非客户 workload 数据</td>
+<td>采用为「公司已明写 CPU」的依据</td>
+</tr>
+<tr>
+<td>约 55 亿美元</td>
+<td>Anthropic 相关预计资本开支</td>
+<td>Akamai 新闻稿</td>
+<td>与 116 亿美元承诺相关的资本开支「approximately $5.5 billion」</td>
+<td>公司计划；2026 年收入指引不受影响</td>
+<td>采用，和约 68 亿的整体 CIS 口径分开</td>
+</tr>
+<tr>
+<td>387,051 股 / 774.1 万股当量</td>
+<td>认股权证覆盖股数</td>
+<td>Akamai 8-K Item 1.01</td>
+<td>权证覆盖 387,051 股 B 类优先股，每股初始可转 20 股普通股</td>
+<td>774.1 万为两数相乘，<strong>我们的计算</strong></td>
+<td>采用，股数口径优先于比例口径</td>
+</tr>
+<tr>
+<td>2,226.60 美元 / 约 111.33 美元</td>
+<td>行权价</td>
+<td>同上</td>
+<td>每股 Warrant Share 2,226.60 美元（发行日前 30 日 VWAP × 20）</td>
+<td>每股普通股当量约 111.33 美元是<strong>我们除以 20 得到的</strong>，文件未写该数</td>
+<td>采用，标明折算是自己做的</td>
+</tr>
+<tr>
+<td>40% + 20% × 3</td>
+<td>归属分档</td>
+<td>同上</td>
+<td>首档 40% 于 Anthropic 按 Project Plan 3 首次付款时归属；其余三档各 20%，每新增 30 亿美元合同价值触发一档；行权须付现金</td>
+<td>各档附条件，含主服务协议仍有效</td>
+<td>采用</td>
+</tr>
+<tr>
+<td>至多约 5%（其中约 2% / 约 3%）</td>
+<td>比例口径</td>
+<td>Akamai 新闻稿</td>
+<td>"approximately 2% of Akamai's common stock outstanding is expected to vest"，其余随额外承诺归属</td>
+<td>8-K <strong>没有</strong>给出任何百分比</td>
+<td>采用为新闻稿口径；<strong>不写成「已送出 5% 股权」或最终稀释率</strong></td>
+</tr>
+<tr>
+<td>首档公允价值已反映在 116 亿口径内</td>
+<td>会计说明</td>
+<td>Akamai 投资者材料</td>
+<td>该材料的约 116 亿美元口径已反映首档权证公允价值的影响</td>
+<td>—</td>
+<td>采用；<strong>不再从 116 亿里重复扣一次权证价值</strong></td>
+</tr>
+<tr>
+<td>控制权变更终止权（Akamai 侧）</td>
+<td>合同条款</td>
+<td>Akamai 8-K Item 1.01</td>
+<td>当 Akamai 控制权转移给 Anthropic 的直接竞争对手时，<strong>Anthropic</strong> 可终止主服务协议</td>
+<td>Akamai 自己的终止权为客户违约、客户破产、无项目计划有效三类</td>
+<td>采用；与 Cloudflare 那条分别写，不混为一条</td>
+</tr>
+<tr>
+<td>额外 90 亿、潜在约 200 亿美元</td>
+<td>潜在扩张上限</td>
+<td>Akamai 新闻稿与 8-K</td>
+<td>"potential expansion … up to an additional $9 billion"</td>
+<td>取决于未来新增承诺和认股权证归属</td>
+<td><strong>不采用为已承诺金额</strong>，不并入 116 亿</td>
+</tr>
+<tr>
+<td>约 17 亿美元</td>
+<td>授权采购内存组件</td>
+<td>Akamai 8-K 的 Jabil Build Request</td>
+<td>"authorized Jabil to purchase approximately $1.7 billion of memory components"</td>
+<td>Akamai 在 Jabil 收货后支付相应供应商发票</td>
+<td>采用为供应链承诺，不写成已全部付款或消耗</td>
+</tr>
+<tr>
+<td>约 68 亿美元；约 10 亿美元</td>
+<td>整体 CIS 资本开支计划；采购承诺</td>
+<td>Akamai 三季度 10-Q</td>
+<td>"approximately $6.8 billion"；"approximately $1.0 billion … noncancellable, except upon customer cancellation"</td>
+<td>前者是大型多年 CIS 安排整体，后者是服务器及相关设备</td>
+<td>分列，不把 68 亿全归给 Anthropic</td>
+</tr>
+<tr>
+<td>约 3.43 和约 2.11</td>
+<td>我们的合同金额／资本开支计算</td>
+<td>分子分母取自两家公司文件</td>
+<td>79 ÷ 23；116 ÷ 55</td>
+<td>不含运营、融资、折旧、抵扣与股权对价</td>
+<td>只复算 UBS 的口径，<strong>不当作利润率</strong></td>
+</tr>
+<tr>
+<td>「每个 Agent 需要更多 CPU」</td>
+<td>解释性假说</td>
+<td>Wedbush，经摘编</td>
+<td>"a proportionally greater amount of compute is required to support agentic AI"</td>
+<td>未公开 CPU 数量、利用率或对照 workload</td>
+<td>不当测量结果；保留为待检验假说</td>
+</tr>
+</tbody>
+</table></div><h2>独立来源</h2><p class="twhint">左右滑动看完整表格</p><div class="tw" tabindex="0" role="region" aria-label="表格 1，可横向滚动"><table>
+<thead>
+<tr>
+<th>来源</th>
+<th>方法</th>
+<th>利益关系</th>
+<th>日期</th>
+<th>证明了什么</th>
+<th>分量</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cloudflare 8-K、新闻稿、10-Q</td>
+<td>法定披露与公司自报</td>
+<td>服务卖方；合同利好与风险都由自己披露</td>
+<td>2026-11-05、2026-12-14</td>
+<td>CPU 协议签署、金额、交付条件、控制权变更终止权、资本开支和前置风险</td>
+<td>高，限合同与计划；不能证明实际交付、利用率或利润</td>
+</tr>
+<tr>
+<td>Akamai 8-K、10-Q、业绩附件与主协议附件</td>
+<td>法定披露与公司自报</td>
+<td>服务卖方；同时披露客户集中、前置支出和不可取消采购</td>
+<td>2026-05-07、2026-09-24、2026-11-06</td>
+<td>Anthropic 长单、CPU 工作负载说法、认股权证条款、资本开支和供应链承诺</td>
+<td>高，限合同与计划；CPU 细节来自公司新闻稿，不是客户 workload 数据</td>
+</tr>
+<tr>
+<td>Akamai 投资者材料</td>
+<td>公司自己的演示稿</td>
+<td>同上</td>
+<td>2026-09</td>
+<td>首档权证公允价值已反映在其 116 亿口径内</td>
+<td>中高；仍属同一条披露链</td>
+</tr>
+<tr>
+<td>Jabil 与 Lenovo 条款</td>
+<td>Akamai 8-K 披露的供应商协议</td>
+<td>能证明 Akamai 的采购安排，但本轮没有供应商自己的独立公告</td>
+<td>2026-09-24</td>
+<td>内存采购授权、硬件与制造安排</td>
+<td>中；仍归在 Akamai 这一条披露链，不另算独立确认</td>
+</tr>
+<tr>
+<td>媒体报道</td>
+<td>核录与综合</td>
+<td>媒体，无独立 workload 测量</td>
+<td>2026-09-25、2026-12-14 起</td>
+<td>市场报道已经明确讨论 CPU 和兑现风险</td>
+<td>低至中，只作共识材料</td>
+</tr>
+<tr>
+<td>卖方笔记的媒体摘编</td>
+<td>二次摘编，本轮未打开原报告</td>
+<td>卖方研究</td>
+<td>2026-12 访问到的摘编</td>
+<td>卖方把 CPU 与 Agent 计算联系起来，并比较合同／资本开支</td>
+<td>中低，只作共识和假说，不作世界层证据</td>
+</tr>
+<tr>
+<td>客户一方</td>
+<td>未找到可核的公开 workload 或交付材料</td>
+<td>Anthropic 已具名；Cloudflare 客户未具名</td>
+<td>截至 2026-12-19</td>
+<td>没有用来确认用途或利用率的客户数据</td>
+<td>缺口，直接限制层级</td>
+</tr>
+</tbody>
+</table></div>
+<h3>外部检验（限这两笔合同的交付、利用率与经济性）</h3>
+<p class="twhint">左右滑动看完整表格</p><div class="tw" tabindex="0" role="region" aria-label="外部检验（限这两笔合同的交付、利用率与经济性）：表格，可横向滚动"><table>
+<thead>
+<tr>
+<th>检验档次</th>
+<th>本轮找到的材料</th>
+<th>判定</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>外部自述重跑</td>
+<td>无。两家公司的披露是合同自报，不是对交付或利用率的重跑</td>
+<td>未取到</td>
+</tr>
+<tr>
+<td>独立第三方验收</td>
+<td>无。媒体摘编与卖方笔记都没有做交付验收</td>
+<td>未取到</td>
+</tr>
+<tr>
+<td>完整复现</td>
+<td>无。外部的 CPU 或 Agent 工作负载研究不是对这两笔合同的复现</td>
+<td>未取到</td>
+</tr>
+</tbody>
+</table></div>
+<p>三档都未取到，<strong>限定范围是这两笔具体合同</strong>，不写成「全网没有任何人做过 CPU 工作负载研究」。按机构、方法、利益方三项归并，两家公司的公开合同仍是一类边缘云卖方合同证据，所以信号日未定。<strong>这是来源数量的上限，不是对结果质量的评价。</strong></p></div></section><section class="band sec" id="read"><div class="wrap cols2"><div><h2>为什么大家可能没注意到</h2><p>这里不能写成「大家没注意 CPU」，因为本轮已经找到明确反例。真正容易被总标题盖住的，是文件里的四项细节：</p>
+<ul>
+<li>「逾 86 亿美元」在新闻稿标题，约 79 亿与逾 7.5 亿的拆分在导语；更细的交付和终止条件在 8-K 的 Item 1.01 与 Item 8.01。</li>
+<li>「七年」不是从签署日统一计时。Cloudflare 按每批交付验收起算 84 个月，Akamai 按各项目服务开始日起算初始七年期。</li>
+<li><strong>对价不只有资本开支。</strong> Akamai 那笔分四档归属的认股权证按股数写在 8-K 里、按比例写在新闻稿里，两处口径不同，而任何「收入 ÷ 资本开支」的比率都不包含它。</li>
+<li>「CPU 需求」容易成为产业故事，但公开合同没有 CPU 核心数、利用率和 workload 对照。最容易被漏掉的是测量缺口，而不是 CPU 这三个字母。</li>
+</ul><h2>可学的规律</h2><ul>
+<li>合同总额先拆服务范围，再做任何收入或资本开支计算。用 79 亿还是 86 亿，直接决定比率是否回答同一个问题。</li>
+<li>合同签署、公开可见、服务开始、交付验收和收入确认是五个日期，不能共用一个「七年起点」。</li>
+<li><strong>财报的 reportDate 与 filingDate 是两个时点。</strong> 把复查日定在季末或年末，到期多半只会得到「尚未披露」，这不是「未达成」。</li>
+<li>资本开支计划、历史现金购买、不可取消采购承诺和实际付款是四种数值类型；<strong>股权对价是第五种，而且不在任何「收入 ÷ 资本开支」里</strong>。</li>
+<li><strong>股权对价要以股数为准，比例是派生的。</strong> 这一题的 8-K 只给股数与转换比率，百分比出自新闻稿；「至多 5%」是上限且分档归属，不是已发生的稀释。</li>
+<li><strong>看终止权时先问「这条在谁手里」。</strong> 这两笔交易的控制权变更终止权都在客户一侧，而可用性条款只终止受影响的服务。</li>
+<li>「市场只盯 GPU」在被写进报告前就应先搜 CPUs vs. accelerators。找到明确反例后，否定共识差距比硬凑差距更有用；但否定只及于被检验的那两个具体假设。</li>
+<li>同类公司的第二份合同能增加公开事实，但不自动等于第二方法、第二利益方的独立复现。</li>
+</ul><h2>对 Skills 的启示</h2><ul>
+<li><code>trace-back</code>：长期合同要把主协议签署日、扩量项目签署日、首次公开日和细节首次公开日分列；后续附件可以证明早签，但不能证明当时已公开。另加一条：<strong>引用财报节点时要分开 reportDate 与 filingDate</strong>，复查日按报送日设，并另设补查日。</li>
+<li><code>write-report</code>：数字核对表要能容纳「合同范围」与「谁持有该权利」两类反例；同一新闻稿的总金额可能包含不同服务，不应默认共享交付条款。涉及股权对价时，股数一行与比例一行要分开写，并标明哪一个是派生的。</li>
+<li><code>independent-count</code>：同一行业的第二份法定合同仍要看方法与利益方；公开事实的增加不等于跨方法复现。外部检验按「外部自述重跑／独立第三方验收／完整复现」三档分别记，并限定在本题的具体命题上，不写成全网为零。</li>
+<li><code>consensus-gap</code>：卖方笔记的媒体摘编可以用来否定注意力缺口的假设，但不能替代原报告去指控卖方误读；指控和否定所需材料方向不同。否定也只及于被明确检验的那几个假设。</li>
+<li><code>mechanism</code>：Agent 的 CPU 需求必须区分机制相容与实测配比，订单本身不能提供每项任务的 CPU 时间。</li>
+</ul></div><div><h2>影响</h2><p><strong>世界层。</strong> 两家边缘网络与云厂商都在用专属容量、长期承诺和前置资本开支承接 AI 客户的通用计算需求。这改变了它们原本更偏共享网络和软件服务的资本强度，也把客户集中、交付和闲置资产风险写进了法定风险因素。</p>
+<p><strong>投资层（推断）。</strong> CPU 设计厂商、服务器制造和内存供应链可能受益，但 Cloudflare 没有公开 CPU 供应商，Akamai 的文件也只足以确认其自身采购安排，不能直接把全部合同金额映射到某一家芯片厂。对 Cloudflare 与 Akamai 自身，合同金额、资本开支、运营成本、股权对价和实际验收要一起进模型，单看年均合同价值或收入／资本开支比率会漏掉现金回收路径。还要注意：两笔交易的控制权变更终止权都在客户一侧，这是一项写在合同里、对股权故事有直接影响的约束。</p>
+<p><strong>价格层（单独记）。</strong> 本轮没有取得完整、统一的每日行情序列。不同媒体页面给出的是不同时点的盘中涨幅，未用于证明世界变化，也未据此计算合同对估值的贡献。</p><h2>可能看错的地方</h2><ul>
+<li>Cloudflare 客户未具名，无法排除客户自身已有其他用途或重复采购。把这份合同全部解释成 Agent workload，可能过窄。</li>
+<li>Akamai 新闻稿写 CPU workload growth，但没有公开 Anthropic 的具体用途。CPU 也可能主要服务 GPU 集群的控制、网络或存储。</li>
+<li>两份合同的金额都附带交付、服务和终止条件。若延迟或抵扣显著，最终付款会低于标题金额。</li>
+<li>控制权变更那一条，Cloudflare 的摘要没有列出「指定公司」，所以这条触发范围有多宽，本轮无法判断。</li>
+<li>约 111.33 美元是我们用 2,226.60 除以 20 得到的，文件本身没有写这个数；若转换比率因反稀释条款调整，这个折算会变。</li>
+<li>约 23 亿、55 亿和 68 亿美元都是不同范围的未来资本开支估计，不是同口径已付现金。</li>
+<li>收入／资本开支比率没有计入全部成本与股权对价，也没有统一服务组合与收入确认时点。</li>
+<li>本轮只取得卖方笔记的媒体摘编。原报告可能有更多限定和完整模型，因此共识判断只限「CPU 已被讨论」。</li>
+<li>主服务协议签署日、公开日和 CPU 细节公开日不同。如果把 5-07 当成 CPU 已公开，会把起点提前五个月。</li>
+<li>客户方公开材料未找到，不代表客户没有发布在其他渠道。</li>
+</ul><h2>接下来看什么</h2><p>每个复查点到期的结果只分三种：<strong>已披露并达到／已披露但落后或终止／未披露，无法检验</strong>。这里要把事实时点与信息取得时点分开——同一家公司 2026-06-30 那个季度的 10-Q 是 2026-08-06 才报送的，2025 年年报是 2026-02-26 才报送的，所以把复查日定在季末或年末会落空。</p>
+<ul>
+<li><strong>升级条件（合同条款层）</strong>：复查 Cloudflare 2026 年 10-K 是否附上完整 CPU 协议，核对调整、终止、控制权变更指定公司名单和云服务资金池是否另有条款。固定复查日 <strong>2027-02-28</strong>，补查日 <strong>2027-03-15</strong>。取得全文只提升「条款可见性」，不提升广泛 CPU 需求或利润层。</li>
+<li><strong>升级条件（初始交付层）</strong>：复查 Cloudflare 2027 年二季度业绩与 10-Q，固定比较对象是该协议总 CPU 基础设施，验收线为 2027 年二季度末约 45%。预查日 <strong>2027-07-31</strong>，补查日 <strong>2027-08-31</strong>。若公司披露且客户或第二独立方确认交付验收，初始交付可升为信号；只有公司计划重述不算。到期若只是「尚未披露」，记为无法检验，不记为未达成。</li>
+<li><strong>升级条件（全量交付与投资层）</strong>：复查 2027 年全年业绩，固定比较年底全量部署、约 23 亿美元预计资本开支、实际服务抵扣和客户集中。预查日 <strong>2028-01-31</strong>，补查日 <strong>2028-03-15</strong>。</li>
+<li><strong>升级条件（Agent CPU 需求层）</strong>：至少两个不同机构、不同方法或不同利益方，公开可比 workload 下的 CPU 核心时、利用率和任务定义，并给出与加速器的分工或对照。复查日 <strong>2027-12-31</strong>。拿不到统一分母就记「无法检验」。</li>
+<li><strong>升级条件（股权对价层）</strong>：复查权证各档是否归属（首档看 Project Plan 3 的首次付款，其余三档看每新增 30 亿美元合同价值），以及实际稀释比例。复查日随上面两个财报节点。</li>
+<li><strong>证伪条件</strong>：Cloudflare 在 2027 年二季度末没有约 45% 的该协议容量获得交付验收，且公司未给出可核的补救节点，则初始交付计划被证伪；客户行使重大终止权或控制权变更终止权、合同金额显著下调，则相应合同层下修——<strong>但合同曾经签署这一历史事实不因后续终止而变成从未签署，应下修的是存续承诺与兑现预期</strong>。若公开 workload 显示这些 CPU 主要并非服务 Agent，则「Agent 带动」这一解释被证伪，合同存在本身不受影响。</li>
+<li><strong>要盯的材料</strong>：Cloudflare 2026 年 10-K、2027 年季报与实际资本开支，Akamai 的项目服务开始日、权证归属、采购与收入兑现，客户一方的技术材料，CPU 供应商和服务器厂的具体订单，卖方原报告而不是摘编。</li>
+</ul></div></div></section><section class="band sec" id="ledger"><div class="wrap"><h2>来源台账</h2><p class="small">正文里每个原文链接后面的「台账」二字，跳到下表对应那一行，那里有逐字引句、打开日期和这条来源用来证明什么。</p><h3>用到的源（cloudflare-cpu-single-tenant）</h3>
+<p>一行一个：日期 · 链接 · 用来证明什么 · 原文关键一句（逐字）。Kimi 初稿的台账留在 Mac 上（19 KB，含完整的检索与失败入口清单）；这份是终审时我自己打开并逐字核过的部分。</p>
+<h3>本轮打开过的（终审时由 Claude 自核）</h3>
+<ul>
+<li id="s-c2701b92">签署 2026-12-10，公开 2026-12-14 · <a href="https://www.sec.gov/Archives/edgar/data/1477333/000147733326000063/cloud-20261210.htm" target="_blank" rel="noopener">https://www.sec.gov/Archives/edgar/data/1477333/000147733326000063/cloud-20261210.htm</a> · CPU 协议金额、资本开支、两类终止权的范围 · Item 1.01："aggregate payments to the Company over the term of the agreement of approximately $7.9 billion"，受 adjustments、late-delivery discounts、credits 影响 / "incremental capital expenditures of approximately $2.3 billion" / <strong>"Customer may terminate the CPU Compute Infrastructure Agreement without liability upon a change of control of the Company"</strong>，条件为控制权转移给 "certain specified companies"，摘要中<strong>未列出</strong>这些公司 / Item 8.01：某数据中心站点可用性或正常运行时间低于门槛时，"the Customer may terminate the affected services, but not the entire agreement"</li>
+<li id="s-6afb5b21">2026-09-24 · <a href="https://www.sec.gov/Archives/edgar/data/1086222/000119312526401048/d288154dex991.htm" target="_blank" rel="noopener">https://www.sec.gov/Archives/edgar/data/1086222/000119312526401048/d288154dex991.htm</a> · 公司已明写 CPU；金额与权证的比例口径 · 导语前第 1 条项目符号逐字："Anthropic to leverage Akamai Cloud's distributed infrastructure and software to support CPU workload growth at scale" / "$11.6 billion of contractual commitment over seven years" / "The transaction provides for the potential expansion of the relationship by up to an additional $9 billion"，合计潜在约 200 亿美元 / "Akamai has issued a warrant to Anthropic for the purchase of non-voting convertible Series B Preferred Stock" / "A portion of the warrant representing approximately 2% of Akamai's common stock outstanding is expected to vest"</li>
+<li id="s-c5523ed2">2026-09-24 · <a href="https://www.sec.gov/Archives/edgar/data/1086222/000119312526401048/d288154d8k.htm" target="_blank" rel="noopener">https://www.sec.gov/Archives/edgar/data/1086222/000119312526401048/d288154d8k.htm</a> · 权证的股数口径与归属分档；控制权变更终止权在谁手里 · Item 1.01 Warrant Agreement：权证覆盖 387,051 股 Series B Preferred Stock，每股初始可转换为 20 股普通股（即至多 7,741,020 股普通股当量）；行权价为每股 Warrant Share 2,226.60 美元（发行日前 30 日 VWAP × 20）；<strong>8-K 本身没有给出任何百分比</strong> / 归属四档：首档 40% 于 Anthropic 按 Project Plan 3 首次付款时归属，其余三档各 20%，每在主服务协议下新增 30 亿美元合同价值触发一档，各档附条件（含主服务协议仍有效）；行权须以现金支付行权价，已归属部分可在发行日七周年前行使 / Anthropic MSA：<strong>Anthropic</strong> 可在 Akamai 控制权转移给 Anthropic 的直接竞争对手时终止主服务协议；Akamai 自己的终止权为客户未纠正的违约、客户破产或类似程序、以及无任何项目计划有效时</li>
+</ul>
+<h3>Kimi 初稿打开过、终审未重开的</h3>
+<ul>
+<li>Cloudflare 新闻稿附件（2026-12-14）、三季度业绩附件（2026-11-05）、三季度 10-Q：逾 86 亿美元总标题与逾 7.5 亿美元资金池的拆分、指引变化、前九个月现金流。</li>
+<li>Akamai 一季度业绩附件（2026-05-07）、三季度 10-Q（2026-11-06）、主服务协议附件、投资者材料：18 亿美元七年 CIS、约 55 亿与约 68 亿两种资本开支口径、约 10 亿美元不可取消采购承诺、约 17 亿美元内存采购授权、首档权证公允价值已反映在其 116 亿口径内。</li>
+<li>对 Wedbush 与 UBS 笔记的媒体摘编：共识方向的依据，终审未重开。</li>
+</ul>
+<h3>打不开或未打开</h3>
+<ul>
+<li>卖方原报告：未取得，只用可打开的摘编判断舆论方向。</li>
+<li>若干付费或 403 的媒体入口（Bloomberg、WION、Nasdaq、Seeking Alpha 原站、Data Center Dynamics 等）：未读取正文。</li>
+<li>Cloudflare 的完整 CPU 协议：须随 2026 年 10-K 提交，截至本报告日尚未公开。</li>
+<li>客户一方的 workload 或交付材料：未找到。</li>
+</ul></div></section><footer class="band foot" id="notes"><div class="wrap cols2"><div><h3>用到的信息源</h3><ul>
+<li>Cloudflare：12-14 8-K 与新闻稿附件、11-05 三季度业绩附件、三季度 10-Q、SEC 提交记录。</li>
+<li>Akamai：5-07 一季度业绩附件、9-24 8-K 与新闻稿附件、11-06 三季度 10-Q、主服务协议及供应商协议附件、投资者材料。</li>
+<li>媒体与共识：对 Akamai 合同的报道、对 Cloudflare 的报道、对 Wedbush 与 UBS 笔记的摘编。</li>
+<li>完整逐字引句、访问边界和失败入口见同目录 <code>sources.md</code>。</li>
+</ul><h3>没用到的</h3><ul>
+<li>若干付费或 403 的媒体入口（Bloomberg、WION、Nasdaq、Seeking Alpha 原站、Data Center Dynamics 等）：未读取正文。</li>
+<li>卖方原笔记：未取得，报告只引用可打开的摘编并标明。</li>
+<li>Anthropic 新闻索引：本轮未找到 Akamai 条目，但这只是该索引的检索结果，不写成「客户从未确认」。</li>
+<li>完整、统一的股价序列未取得。</li>
+<li>Cloudflare 完整 CPU 协议要随 2026 年 10-K 提交，截至本报告日尚未取得；没有根据摘要补写未公开条款。</li>
+</ul></div><div><h3>看过但没采用</h3><ul>
+<li>若干聚合页与摘要页：主要是公司披露的复述，没有新增独立测量。</li>
+<li>Akamai 5 月可转换债文件：用于检查融资背景，未把融资额等同于合同资本开支或实际已付金额。</li>
+<li>Akamai 二季度 10-Q：全文检索未见客户名称，不能据此证明当时合同不存在；时间线改用公司正式公开日。</li>
+</ul><h3>修订记录</h3><ul>
+<li>2026-12-19 · Kimi · 初稿。拆分 Cloudflare 的 CPU 与云服务金额；回追 Akamai 5 月、9 月和 11 月文件；把合同签署与广泛需求、交付、投资层分开；否定「市场只盯 GPU」的候选共识差距。</li>
+<li>2026-12-19 · Kimi · 自查后修订。把 UBS 分子选择改为「与我的复算相容」；客户 workload 缺口改为「本轮未找到」；补齐 sources.md 的检索和失败入口。</li>
+<li>2026-12-19 · Kimi · 审计后修订。措辞与格式。</li>
+<li>2026-12-19 · Codex（gpt-6.1-sol）复核，结论「改后发布」，5 条必须改；Claude 终审，逐条回原件核，5 条全部采纳，并改正了复核转述中的两处偏差。</li>
+<li><strong>采纳</strong>：共识腿在层级表里改为「不成立」，并写明否定只及于「没人注意 CPU」「没人比较两笔合同」这两个假设；补齐认股权证的量级与归属条件；把控制权变更终止权单列；复查日分出预查与补查，到期结果分三种；外部检验按三档分列并限定范围。</li>
+<li><strong>改正复核转述的偏差（我自己回原件核的）</strong>：其一，8-K <strong>没有</strong>给出任何百分比——它给的是 387,051 股 B 类优先股、每股初始可转 20 股普通股（即至多 774.1 万股普通股当量）与每股 Warrant Share 2,226.60 美元的行权价；「约 5%／2%／3%」出自新闻稿，「约 111.33 美元」是把 2,226.60 除以 20 得到的派生值，文件未写。股数口径优先，比例口径注明出处。其二，Akamai 那条控制权变更终止权<strong>不是 Akamai 的权利</strong>：原文是当 Akamai 控制权转移给 Anthropic 的直接竞争对手时，<strong>Anthropic</strong> 可以终止主服务协议；Akamai 自己的终止权是客户违约、客户破产、无项目计划有效三类。两笔交易的控制权变更终止权都在客户一侧，这一点比「两家各有一条」更值得写。</li>
+<li><strong>我那 5 条预审的处理</strong>：第 1 条（称 Akamai 的 CPU 引句有错）<strong>我自己错了</strong>，已回原件确认——新闻稿导语前第 1 条项目符号逐字即「support CPU workload growth at scale」，该条撤回。第 2、3、4 条成立，已并入上面的修改。第 5 条属排版建议，原稿已覆盖。</li>
+</ul></div></div></footer>
+</main>
+</body></html>

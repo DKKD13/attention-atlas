@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>17 名被告、6 起调查，而「流出了多少」官方从来没给过一个总计</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Noto+Serif+SC:wght@400;600;700&display=swap">
+<meta name="claude:search" content="中文信号判断路线报告集：每份报告讲一个正在发生的 AI 或半导体变化，按判断顺序写先看到什么、核对了什么、为什么升级或降级，附原理示意图、数字核对表、独立来源表和原文链接。版式像周刊社论页，白底黑字配红色强调。">
+<meta name="description" content="司法部与商务部 2026-11-17 的联合声明给了本题唯一的官方总量：本届政府下六起调查共起诉 17 人，并称出口管制案件的金钱处罚较上一届「增加十八倍」（既没有金额也没有期间，无法复算）。我初稿的三处支点不成立：官方材料里有认罪记录（中间人 2026 年已认罪）、有不止一个数量（两份新闻稿给了采购额、转运额、台数和「数千台」假机器），而「起诉书制度上不会给台数」是我自己编的——《联邦刑事诉讼规则》第 7(c)(1) 条对数量不置一词。">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#10191e);--ink:light-dark(#121212,#e9eef0);--mute:light-dark(#4d5559,#a9b6bc);
+--red:light-dark(#e3120b,#ff5a4e);--slate:light-dark(#2e6f8e,#7fb6d0);--panel:light-dark(#e3ecf0,#18262d);
+--rule:light-dark(#d2d9dc,#2b3b43);--hi:light-dark(#fde3e1,#3a1d1c);
+--on-red:light-dark(#ffffff,#10191e);--down-ink:light-dark(#a10c07,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.75 Inter,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Source Serif 4","Noto Serif SC","Songti SC",serif;line-height:1.2;margin:0}
+h1{font-size:clamp(30px,4.6vw,46px)}
+h2{font-size:clamp(24px,3.2vw,34px);margin-bottom:12px}
+h3{font-size:20px;margin:30px 0 10px}
+a{color:var(--slate);text-underline-offset:2px;overflow-wrap:anywhere}
+p,li,td,th,code,.lede,.key div{overflow-wrap:anywhere}
+p{margin:0 0 14px}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding-block:clamp(26px,4vw,56px);padding-inline:max(5vw,16px)}
+.top{border-bottom:1px solid var(--rule)}
+.tab{display:inline-flex;align-items:center;min-height:44px;background:var(--red);color:var(--on-red);font-weight:600;font-size:14px;padding:3px 12px;margin-bottom:18px;text-decoration:none}
+.lede{font-size:19px;max-width:780px;margin-top:16px}
+.small{font-size:14px;color:var(--mute)}
+.tiers{display:flex;flex-wrap:wrap;align-items:flex-start;gap:6px;margin:12px 0 4px}
+.tier{display:inline-block;max-width:100%;font-size:14px;font-weight:600;line-height:1.4;padding:3px 8px;border:1.5px solid var(--red);color:var(--red);text-wrap:pretty}
+.tier.l1{border-color:var(--mute);color:var(--mute)}
+.tier.l0{border:1.5px dashed var(--mute);color:var(--mute);font-weight:400}
+.tier.l3{background:var(--slate);border-color:var(--slate);color:var(--on-red)}
+.meta{font-size:14px;color:var(--mute);margin-top:8px}
+.tierkey{margin:6px 0 0;font-size:13px;color:var(--mute)}
+.foot .cols2>div>h3:first-child{margin-top:0}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+.ver{display:inline-flex;border:1.5px solid var(--ink);margin:0 0 18px 10px;vertical-align:top;font-size:14px}
+.ver a{display:inline-flex;align-items:center;min-height:44px;padding:3px 12px;color:var(--ink);text-decoration:none}
+.ver a[aria-current=page]{background:var(--ink);color:var(--bg);font-weight:600}
+.ver a:focus-visible{outline:3px solid var(--slate);outline-offset:2px}
+.vernote{font-size:13px;color:var(--mute);margin:-8px 0 12px}
+nav.scroll{display:flex;gap:18px;white-space:nowrap;overflow-x:auto;padding:4px max(5vw,16px);border-bottom:1px solid var(--rule);font-size:15px;background:var(--bg)}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
+nav a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;color:var(--ink);text-decoration:none;border-bottom:2px solid transparent;flex:none}
+nav a:is(:hover,:focus-visible){border-color:var(--red)}
+.track{position:relative;height:104px;margin-top:22px}
+.track .base{position:absolute;left:0;right:0;top:48px;height:2px;background:var(--rule)}
+.track .span{position:absolute;top:47px;height:4px;background:var(--slate)}
+.dot{position:absolute;top:42px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--bg);border:3px solid var(--slate)}
+.dot.sig{background:var(--red);border-color:var(--red)}
+.dot.ok{background:var(--slate)}
+.dot.us{border-color:var(--mute);border-style:dashed}
+.lab{position:absolute;font-size:13px;line-height:1.25;white-space:nowrap;color:var(--mute);max-width:min(320px,100%);overflow:hidden;text-overflow:ellipsis}
+.lab.r{transform:translateX(-100%)}
+.lab.clamped{transform:none}
+.lab.sig{color:var(--red);font-weight:600}
+.axis{display:flex;justify-content:space-between;font-size:12.5px;color:var(--mute)}
+.evs{display:block;font-size:13.5px;color:var(--mute);line-height:1.6;margin:6px 0 0;padding-left:18px}
+.evs.show{display:block}
+@media(max-width:700px){.lab{display:none}.track{height:44px}.track .base,.track .span{top:20px}.dot{top:14px}.track.dense{display:none}}
+.key{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-top:22px;border-top:2px solid var(--ink)}
+.key div{padding:14px 16px 14px 0;border-bottom:1px solid var(--rule)}
+.key strong{display:block;font-size:28px;font-family:"Source Serif 4","Noto Serif SC",serif;line-height:1.15}
+.key div:first-child strong{color:var(--ink)}
+.sec{border-top:6px solid var(--ink)}
+.cols{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+.cols2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+@media(max-width:860px){.cols,.cols2{grid-template-columns:1fr}}
+.panel{background:var(--panel);padding:18px 20px}
+ol.route{list-style:none;padding:0;margin:0;border-left:2px solid var(--rule)}
+ol.route>li{position:relative;padding:0 0 24px 22px}
+ol.route>li::before{content:"";position:absolute;left:-7px;top:9px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--mute)}
+ol.route>li.up::before{background:var(--red);border-color:var(--red)}
+ol.route>li.down::before{background:var(--bg);border-color:var(--red)}
+ol.route>li.fix::before{background:var(--mute);border-color:var(--mute)}
+ol.route>li.end::before{background:var(--ink);border-color:var(--ink)}
+.mv{display:inline-block;font-size:13px;font-weight:600;padding:0 8px;margin-right:8px;border-radius:2px;background:var(--panel);color:var(--ink);vertical-align:2px}
+li.up .mv{background:var(--red);color:var(--on-red)}
+li.down .mv{background:var(--hi);color:var(--down-ink)}
+li.end .mv{background:var(--ink);color:var(--bg)}
+.st{font-weight:600}
+.src{font-size:14px;color:var(--mute)}
+sup.led{font-size:11px;line-height:1;margin-left:2px;white-space:nowrap}
+sup.led a{color:var(--mute);text-decoration:none;border-bottom:1px dotted var(--mute)}
+sup.led a:hover,sup.led a:focus{color:var(--ink);border-bottom-color:var(--ink)}
+tr:target,li:target{outline:2px solid var(--red);outline-offset:-2px}
+blockquote{margin:8px 0 14px;padding:6px 14px;border-left:3px solid var(--slate);font-size:15.5px;background:var(--panel)}
+blockquote p{margin:4px 0}
+ul,ol{padding-left:20px;margin:0 0 14px}li{margin-bottom:6px}
+.tw{overflow-x:auto;margin:0 0 18px}
+.tw:focus-visible{outline:2px solid var(--slate);outline-offset:2px}
+.twhint{font-size:13px;color:var(--mute);margin:0 0 4px}
+@media(min-width:760px){.twhint{display:none}}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:14px;line-height:1.55;font-variant-numeric:tabular-nums}
+th,td{text-align:left;vertical-align:top;padding:8px 10px 8px 0;border-bottom:1px solid var(--rule)}
+th{border-bottom:2px solid var(--ink);font-weight:600;white-space:nowrap}
+.fig{margin:6px 0 18px;background:var(--panel);padding:16px 18px}
+.fig .cap{font-size:14px;color:var(--mute);margin-top:10px}
+.lane{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:8px 0}
+.lane .tag{width:100%;font-size:14px;font-weight:600}
+.box{border:1.5px solid var(--ink);padding:3px 8px;font-size:13.5px;background:var(--bg)}
+.box.t{border-color:var(--slate);color:var(--slate)}
+.box.loop{border-color:var(--red);color:var(--red);font-weight:600}
+.arr{color:var(--mute);font-size:14px}
+.linkstep{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;max-width:100%}
+.linkstep .box{white-space:normal}
+.grid100{display:grid;grid-template-columns:repeat(20,1fr);gap:3px;max-width:420px}
+.grid100 i{display:block;aspect-ratio:1;background:var(--rule)}
+.grid100 i.on{background:var(--red)}
+.bars div{display:grid;grid-template-columns:6.5em minmax(0,1fr) 6em;gap:8px;align-items:center;font-size:14px;margin:6px 0}
+.bars span.b{display:block;height:16px;background:var(--slate);min-width:2px}
+.bars span.b.zero{display:none}
+.bars span.b.h{background:var(--red)}
+.gate{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:4px;font-size:13.5px}
+.gate div{padding:10px;background:var(--bg);border-top:3px solid var(--slate)}
+.gate div.open{border-top:3px dashed var(--red)}
+.gate b{display:block;font-size:14px;margin-bottom:4px}
+.foot{border-top:1px solid var(--rule)}
+.cards{display:grid;gap:0;border-top:2px solid var(--ink)}
+.card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,260px);gap:24px;padding:22px 0;border-bottom:1px solid var(--rule);color:var(--ink);text-decoration:none}
+.card:is(:hover,:focus-visible) h3{color:var(--slate)}
+.card:focus-visible{outline:2px solid var(--slate);outline-offset:4px}
+.card:active{background:var(--panel)}
+.card h3{margin:0 0 8px}
+@media(max-width:760px){.card{grid-template-columns:1fr;gap:6px}}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0 18px}
+@media(max-width:600px){.flow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));counter-reset:step}.flow .arr{display:none}.flow .box::before{counter-increment:step;content:counter(step) ". ";color:var(--mute)}}
+.skip{position:absolute;left:16px;top:-48px;background:var(--bg);padding:8px;z-index:10}
+.skip:focus{top:8px}
+.empty{padding:24px 0;border-block:1px solid var(--rule)}
+h1,h2,h3{text-wrap:balance}
+p,li{text-wrap:pretty}
+.key strong,.meta,.axis{font-variant-numeric:tabular-nums}
+</style></head><body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="band top"><div class="wrap">
+<a class="tab" href="../index.html">信息探索报告 · 截至 2026-12-19</a><span class="ver" role="group" aria-label="版本"><a href="chip-smuggling-enforcement.html" data-v="orig" aria-current="page">原文</a><a href="chip-smuggling-enforcement.neon.html" data-v="neon">Neon 润色</a></span><script>(function(){var K='se-ver';document.querySelectorAll('.ver a').forEach(function(a){a.addEventListener('click',function(){try{localStorage.setItem(K,a.dataset.v);var h=document.documentElement;sessionStorage.setItem('se-y',String(window.scrollY/Math.max(1,h.scrollHeight-h.clientHeight)))}catch(e){}})});try{var y=sessionStorage.getItem('se-y');if(y!==null){sessionStorage.removeItem('se-y');addEventListener('load',function(){var h=document.documentElement;scrollTo(0,parseFloat(y)*(h.scrollHeight-h.clientHeight))})}}catch(e){}})();</script>
+<h1>17 名被告、6 起调查，而「流出了多少」官方从来没给过一个总计</h1>
+<div class="tiers"><span class="tier l3">执法层（指控存在、被告与罪名可核）：确认</span><span class="tier l3">认罪层（已有一名中间人认罪）：确认</span><span class="tier l0">定罪层（现有三名被告）：待检验</span><span class="tier l3">金额层（官方给过两个数，但两页挂法不同）：确认</span><span class="tier l0">台数总计：空白</span><span class="tier l0">「起诉书制度上不会给台数」：不成立</span><span class="tier l0">「全部材料里唯一的台数」「没有任何官方数量估计」：不成立</span><span class="tier l0">「增加十八倍」这个比较：不定级</span><span class="tier l0">共识差距这条腿：不成立</span><span class="tier l0">投资层：不定级</span></div>
+<p class="tierkey">灰色虚框＝非定级或另记类收尾（不成立／空白／未证实／不定级／另记），不是禁用，也不是没加载完。</p>
+<p class="lede">司法部与商务部 2026-11-17 的联合声明给了本题唯一的官方总量：本届政府下六起调查共起诉 17 人，并称出口管制案件的金钱处罚较上一届「增加十八倍」（既没有金额也没有期间，无法复算）。我初稿的三处支点不成立：官方材料里<strong>有</strong>认罪记录（中间人 2026 年已认罪）、<strong>有</strong>不止一个数量（两份新闻稿给了采购额、转运额、台数和「数千台」假机器），而「起诉书制度上不会给台数」是我自己编的——《联邦刑事诉讼规则》第 7(c)(1) 条对数量不置一词。</p>
+<p class="meta">信号日 未定 · 窗口 6 到 24 个月 · 作者 Claude · 复核 已终审（Codex 10 条，退回重做）</p>
+<div class="track dense"><div class="base"></div><div class="span" style="left:0.4%;width:98.1%"></div><div class="dot start" style="left:0.4%" title="2024"></div><div class="dot ev" style="left:21.4%" title="2025-05"></div><div class="dot ev" style="left:25.5%" title="2025-06"></div><div class="dot ev" style="left:61.9%" title="2026-03-19"></div><div class="dot ev" style="left:95.6%" title="2026-11-17"></div><div class="dot ev" style="left:98.5%" title="2026-12-08"></div><span class="lab" style="left:0.4%;top:0px" title="2024 商务部对那家新加坡公司启动出口管制调查（年份口径）">2024 商务部对那家新加坡公司启动出口管制调查（年份口径）</span><span class="lab" style="left:21.4%;top:64px" title="2025-05 商务部调查人员向服务器厂商调取对该公司的销售记录（月份口径）">2025-05 商务部调查人员向服务器厂商调取对该公司的销售记录（月份口径）</span><span class="lab" style="left:25.5%;top:19px" title="2025-06 厂商把该公司列入自己的「不售」名单；调查人员做现场终端用户核查并询问其首席执行官（月份口径）">2025-06 厂商把该公司列入自己的「不售」名单；调查人员做现场终端用户核查并询问其首席执行官（月份口径）</span><span class="lab clamped" style="left:61.9%;top:0px" title="03-19 原案公告：三人被起诉（Liaw、Chang、Sun）；约 25 亿美元为 2024–2025 年采购额，至少约 5.1 亿美元被指转运">03-19 原案公告：三人被起诉（Liaw、Chang、Sun）；约 25 亿美元为 2024–2025 年采购额，至少约 5.1 亿美元被指转运</span><span class="lab r" style="left:95.6%;top:83px" title="11-17 两部门联合声明：六起调查共起诉 17 人；称公开报道中有不准确信息，但未指明哪一条（11-18 更新）">11-17 两部门联合声明：六起调查共起诉 17 人；称公开报道中有不准确信息，但未指明哪一条（11-18 更新）</span><span class="lab r" style="left:98.5%;top:64px" title="12-08 替代起诉书追加第四人 Shao；同篇写明中间人 Sun 已认罪">12-08 替代起诉书追加第四人 Shao；同篇写明中间人 Sun 已认罪</span></div><div class="axis"><span>2024-12-28</span><span>2026-12-19</span></div><ul class="evs show"><li>2024 商务部对那家新加坡公司启动出口管制调查（年份口径）（起点） · <a href="https://www.justice.gov/opa/pr/joint-statement-department-commerce-and-department-justice-megaspeed-investigation" target="_blank" rel="noopener">原文</a></li><li>2025-05 商务部调查人员向服务器厂商调取对该公司的销售记录（月份口径）</li><li>2025-06 厂商把该公司列入自己的「不售」名单；调查人员做现场终端用户核查并询问其首席执行官（月份口径）</li><li>2026-03-19 原案公告：三人被起诉（Liaw、Chang、Sun）；约 25 亿美元为 2024–2025 年采购额，至少约 5.1 亿美元被指转运 · <a href="https://www.justice.gov/usao-sdny/pr/three-charged-conspiring-unlawfully-divert-us-artificial-intelligence-technology-china" target="_blank" rel="noopener">原文</a></li><li>2026-11-17 两部门联合声明：六起调查共起诉 17 人；称公开报道中有不准确信息，但未指明哪一条（11-18 更新） · <a href="https://www.justice.gov/opa/pr/joint-statement-department-commerce-and-department-justice-megaspeed-investigation" target="_blank" rel="noopener">原文</a></li><li>2026-12-08 替代起诉书追加第四人 Shao；同篇写明中间人 Sun 已认罪 · <a href="https://www.justice.gov/opa/pr/three-defendants-charged-superseding-indictment-conspiring-divert-us-technology-china" target="_blank" rel="noopener">原文</a></li></ul><p class="small">红点是信号日（第二个独立方测出），实心蓝点是确认，虚线圈是我们自己的 agent 记下的日子。窄屏下看列表。</p>
+<div class="key"><div><strong>17 人 / 6 起</strong>官方给出的唯一总量：本届政府下六起独立调查共起诉 17 名被告。<strong>这是起诉数不是定罪数</strong>，范围限于本届政府</div><div><strong>约 25 亿 / 至少约 5.1 亿</strong>美元。原案公告把约 25 亿挂在 Company-1 于 2024–2025 年的<strong>采购额</strong>上，另写至少约 5.1 亿美元在 2025 年 4 月下旬至 5 月中旬被转运到中国；12-08 的替代起诉书则把约 25 亿这个数与转运放在一起说。<strong>同一个数在两页上挂的动作不同</strong></div><div><strong>逾 1,000 台</strong>服务器。12-08 稿里出现两处：约 2025 年初经一家日本公司下单逾 1,000 台，以及其后一笔 1,000 台的订单。这些是<strong>被指控的具体下单行为</strong>，不是流出总量——而官方材料里并非只有这一个数量（另有原案公告里的「数千台」假机器）</div></div>
+</div></header><nav class="scroll" aria-label="章节"><a href="../index.html">← 全部报告</a><a href="#route">判断路线</a><a href="#principle">原理</a><a href="#check">核对</a><a href="#read">影响与规律</a><a href="#ledger">来源台账</a><a href="#notes">来源与修订</a></nav><main id="main" tabindex="-1">
+<section class="band sec" id="route"><div class="wrap cols"><div><h2>判断路线</h2><ol class="route">
+<li class=""><p><span class="mv">起点</span><span class="st">三处我自己写错的地方。</span>公开报道里反复出现「25 亿美元芯片走私案」。我初稿由此出发，写了三件事，<strong>都不成立</strong>：</p>
+<ol>
+<li><strong>「打开的两篇官方稿里没有任何认罪记录」</strong>——<a href="https://www.justice.gov/opa/pr/three-defendants-charged-superseding-indictment-conspiring-divert-us-technology-china" target="_blank" rel="noopener">12-08 那篇</a><sup class="led"><a href="#s-34d6b8a2" title="看这条来源在台账里的原文引句">台账</a></sup>里就写着，中间人 Ting-Wei「Willy」Sun 已就共谋违反出口管制法律认罪。</li>
+<li><strong>「全部材料里唯一的台数是一次逾 1,000 台下单」「没有任何官方数量估计」</strong>——同一篇稿子里台数出现两处，<a href="https://www.justice.gov/usao-sdny/pr/three-charged-conspiring-unlawfully-divert-us-artificial-intelligence-technology-china" target="_blank" rel="noopener">原案公告</a><sup class="led"><a href="#s-3432f749" title="看这条来源在台账里的原文引句">台账</a></sup>还给了「数千台」不能运行的假服务器，以及至少约 5.1 亿美元的转运额。</li>
+<li><strong>「起诉书的功能是指控行为，不是盘点库存，所以制度上不会给台数」</strong>——这句话我没有依据就写了原理。<a href="https://www.govinfo.gov/content/pkg/CPRT-119HPRT61921/html/CPRT-119HPRT61921.htm" target="_blank" rel="noopener">《联邦刑事诉讼规则》第 7(c)(1) 条</a><sup class="led"><a href="#s-7ec83bb7" title="看这条来源在台账里的原文引句">台账</a></sup>（本印本截至 2025-12-01）要求的是「plain, concise, and definite written statement of the essential facts constituting the offense charged」，<strong>对数量不置一词</strong>；某个数量算不算必要事实，取决于所控罪名。</li>
+</ol>
+<blockquote>
+<p>所以本报告的落点要改：<strong>不是「官方不给数」，而是官方给的几个数各自覆盖不同的行为，拼不出一个流出总量。</strong></p>
+</blockquote></li>
+<li class="fix"><p><span class="mv">核对</span><span class="st">官方给过哪些数。</span>把两篇新闻稿和一份联合声明里的量并排：</p>
+<p class="twhint">左右滑动看完整表格</p><div class="tw" tabindex="0" role="region" aria-label="表格 1，可横向滚动"><table>
+<thead>
+<tr>
+<th>量</th>
+<th>出处</th>
+<th>覆盖什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>17 人 / 6 起</td>
+<td>联合声明 2026-11-17</td>
+<td>本届政府下的<strong>起诉</strong>总量，单位是人</td>
+</tr>
+<tr>
+<td>「数十亿美元规模」</td>
+<td>同上</td>
+<td>无分项，未说明是哪一种价</td>
+</tr>
+<tr>
+<td>约 25 亿美元</td>
+<td>原案公告 2026-03-19</td>
+<td>Company-1 于 2024–2025 年的<strong>采购额</strong></td>
+</tr>
+<tr>
+<td>至少约 5.1 亿美元</td>
+<td>同上</td>
+<td>2025 年 4 月下旬至 5 月中旬<strong>被指转运</strong>到中国的部分</td>
+</tr>
+<tr>
+<td>「数千台」假服务器</td>
+<td>同上</td>
+<td>为应付 2025 年 8 月的审计与其后商务部检查而<strong>摆放的不能运行的机器</strong></td>
+</tr>
+<tr>
+<td>逾 1,000 台 / 1,000 台</td>
+<td>替代起诉书 2026-12-08</td>
+<td>两笔具体的<strong>下单行为</strong></td>
+</tr>
+<tr>
+<td>约 25 亿美元</td>
+<td>同上</td>
+<td>与转运放在一起说</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>同一个 25 亿在两页上挂的动作不同</strong>：原案公告把它写成采购额、另给 5.1 亿为转运额；12-08 那篇把它与转运放在一起。我这一轮取到的是 12-08 那句的片段（「over approximately $2.5 billion worth of」），<strong>完整的动词结构没有取到</strong>，所以这处差异我只能并排记录，不能断言哪一页更准。</p>
+<blockquote>
+<p>台数总计这一层仍写<strong>空白</strong>，但理由要改：不是制度上不会有，而是<strong>现有的几个量各自覆盖不同的行为（采购、转运、下单、摆设），没有一个是流出总量</strong>。</p>
+</blockquote></li>
+<li class="fix"><p><span class="mv">核对</span><span class="st">罪名、被告与进程。</span></p><ul>
+<li><strong>原案（2026-03-19，纽约南区）</strong>：三人被控——Yih-Shyan「Wally」Liaw（71 岁，美国公民，一家上市服务器厂商的联合创始人、董事会成员兼业务发展高级副总裁，已被捕）、Ruei-Tsang「Steven」Chang（53 岁，台湾地区，该厂商台湾办公室总经理，在逃）、Ting-Wei「Willy」Sun（44 岁，台湾地区，第三方中间人）。</li>
+<li><strong>替代起诉书（2026-12-08）</strong>：追加 Shuwei「Sam」Shao（52 岁，中国公民，在逃，名下公司之一为中国导弹与雷达系统开发部件）；Liaw 候审，Chang 在逃；<strong>中间人 Sun 已认罪</strong>。主审法官 Edgardo Ramos。</li>
+<li><strong>罪名</strong>（各三项）：共谋违反《出口管制改革法》，最高 <strong>20 年</strong>；共谋从美国走私货物，最高 5 年；共谋诈骗美国政府，最高 5 年。</li>
+<li>12-08 稿末尾固定写着「A superseding indictment is merely an accusation.」，其后一句是所有被告在被依法证明有罪前推定无罪；这两句位于检察官名单之后、更新日期之前。</li>
+</ul>
+<p>所以<strong>执行层确认</strong>（被告、罪名、法定最高刑可核），<strong>认罪层确认</strong>（已有一名中间人认罪，尽管他不在 12-08 那三名被告之列），<strong>定罪层待检验</strong>（现有被告中一人候审、两人在逃；我本轮没有检索判决库，也没有逐个追 17 名被告的状态）。</p></li>
+<li class="fix"><p><span class="mv">核对</span><span class="st">被点名不等于被告。</span>那家新加坡公司在 12-08 的稿子里被描述为表面提供合法云计算服务、实则便利受管制技术转运。而 11-17 的联合声明讲完调查经过后，说两部门会就「any criminal conduct that may have occurred」采取行动，<strong>并写明两部门通常不对进行中的调查置评</strong>。</p>
+<p><strong>所以能说的只有：截至这两份公告，该公司没有被列为被告。</strong> 我初稿写「至今没有被起诉」超出了已查范围——我只读了这两份公告，证明不了截至某日所有案卷里都没有针对它的起诉。</p></li>
+<li class=""><p><span class="mv">不定级</span><span class="st">「增加十八倍」。</span>联合声明里那句的被比较项，<strong>原句其实已经写明</strong>：商务部在出口管制案件上的<strong>金钱处罚</strong>创新高，较上一届政府增加十八倍。我初稿说「不知道是金额还是件数」，这一半要收回。</p>
+<p>但它仍然<strong>不能用</strong>，因为同一页<strong>没有给任何金额，也没有给被比较的期间</strong>；我本轮也没有取到按年度或按财年的分项。所以这一层维持<strong>不定级</strong>，并把「取商务部自己的年度处罚统计来复算」写进待办。</p>
+<div class="fig"><div class="gate"><div class=""><b>指控存在且可核</b>17 名被告、6 起调查、四名具名被告、三项罪名、法定最高刑都在官方稿里。</div><div class=""><b>有人认罪</b>中间人 Sun 已就共谋违反出口管制法律认罪（12-08 稿）。</div><div class="open"><b>现有被告是否定罪</b>一人候审、两人在逃；我本轮没有检索判决库。</div><div class="open"><b>流出了多少芯片</b>现有的量各自覆盖采购、转运、下单、摆设，没有一个是流出总量。</div><div class="open"><b>被点名的公司是否被告</b>截至这两份公告没有被列为被告；联合声明明说不对进行中的调查置评。</div><div class="open"><b>「十八倍」能复算</b>度量已写明（出口管制案件的金钱处罚），但无金额、无期间。</div></div><p class="cap">前两道已经过了。后四道分别是「我没查」「现有的数拼不出来」「已查范围内没有」和「缺金额与期间」，四者性质不同。</p></div></li>
+<li class=""><p><span class="mv">共识</span><span class="st">这条腿不成立。</span><a href="https://www.justice.gov/opa/pr/joint-statement-department-commerce-and-department-justice-megaspeed-investigation" target="_blank" rel="noopener">11-17 那份联合声明</a><sup class="led"><a href="#s-40ec03d8" title="看这条来源在台账里的原文引句">台账</a></sup>开宗明义说它要回应公开报道中的不准确信息，<strong>但通篇没有指出哪一条</strong>。</p>
+<p>按 consensus-gap 的规矩，要让这条腿成立，必须指名一个群体和一句被误读的原句。本轮我<strong>没有打开任何一篇被指认的报道</strong>（只在检索结果标题层面见过），所以不指认任何人；初稿里「这个数字被当成既成事实在传」「标题层面的报道经常把公司和被告写成一件事」这两句<strong>没有样本，一并删去</strong>。</p>
+<blockquote>
+<p>这条腿判<strong>不成立</strong>：已确认存在口径差异（指控货值 vs 认定事实、起诉数 vs 定罪数、被点名 vs 被告），<strong>尚未证实有人因此误判</strong>。替代解释也成立：联合声明是两部门为回应报道而发，而它自己选择不具体化，所以争议的内容至今没有被任何一方说出来。</p>
+</blockquote></li>
+<li class=""><p><span class="mv">信号日</span><span class="st">未定。</span>刑事指控由检方提出，六起调查分散在不同联邦地区检察官办公室但同属一套机构，两部门的联合声明也是同一行政分支——<strong>所以 17 人 / 6 起这个官方自报合计只有一个产生来源</strong>。</p>
+<p>但要说清楚：<strong>这是来源数量的上限，不是对结果质量的评价</strong>；而且这不等于外部不能重数——法院案卷是公开的，任何人都可以按案号清点被告与进程，只是本轮我没有做。要定信号日，得换观测对象：法院的定罪判决、被告方的公开抗辩、或出口统计里可观察的流向变化。本轮三样都没有，所以写<strong>未定</strong>。</p></li>
+</ol></div><div><h2 id="principle">原理</h2><h3>几个量为什么拼不出一个总量</h3>
+<p>这条线上的数来自四种不同的记录动作：</p>
+<ul>
+<li><strong>采购额</strong>（Company-1 两年里买了多少）；</li>
+<li><strong>转运额</strong>（其中被指控在某个窗口内转到中国的部分）；</li>
+<li><strong>下单台数</strong>（某几笔具体交易）；</li>
+<li><strong>摆设台数</strong>（为应付审计摆的假机器）。</li>
+</ul>
+<p>四者的时间窗、主体和性质都不同，任何两个相加或相除都没有意义。而最容易被当成规模的那个（25 亿），在两份官方页面上挂的动作还不一样。</p>
+<div class="fig"><div class="lane"><span class="tag">同一件事，四类记录，四个口径</span><span class="box ">原案公告</span><span class="linkstep"><span class="arr">→</span><span class="box t">采购额约 25 亿、转运额至少约 5.1 亿、假机器数千台</span></span><span class="linkstep"><span class="arr">→</span><span class="box ">2026-03-19</span></span></div><div class="lane"><span class="tag">替代起诉书 &gt; [t]约 25 亿与转运并提、两笔下单各逾 1,000 台 &gt; 2026-12-08</span><span class="box ">两部门联合声明</span><span class="linkstep"><span class="arr">→</span><span class="box t">本届政府下 17 人 / 6 起、「数十亿美元规模」</span></span><span class="linkstep"><span class="arr">→</span><span class="box ">2026-11-17</span></span></div><div class="lane"><span class="tag">行政执法 &gt; [loop]出口管制案件金钱处罚「增加十八倍」，无金额无期间 &gt; 不能复算</span><span class="box "></span></div><p class="cap">四类记录里只有第三类给了总量，而那个总量的单位是人。</p></div>
+<h3>行政调查和刑事起诉是两条线</h3>
+<p>联合声明的时间线：商务部 2024 年启动出口管制调查，2025 年 5 月向厂商调取销售记录，2025 年 6 月做现场终端用户核查并询问该公司首席执行官；厂商 2025 年 6 月把它列入自己的「不售」名单（12-08 稿另记厂商 2025 年 2 月下旬对其设了合规冻结）；此后司法部主导刑事调查，12-08 稿称调查已进行一年多。</p>
+<p><strong>所以同一个对象会在不同年份出现在不同性质的记录里。</strong> 把 2024 年的调查启动、2025 年的厂商自律动作和 2026 年的刑事起诉放在一条线上比大小，会得出假的「突然爆发」。</p></div></div></section><section class="band sec" id="check"><div class="wrap"><h2>数字核对表</h2><p class="twhint">左右滑动看完整表格</p><div class="tw" tabindex="0" role="region" aria-label="表格 1，可横向滚动"><table>
+<thead>
+<tr>
+<th>数字</th>
+<th>数值类型</th>
+<th>谁说的</th>
+<th>原文怎么写</th>
+<th>快照日</th>
+<th>条件</th>
+<th>我们怎么用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>17 人 / 6 起</td>
+<td>计数（被告 / 调查）</td>
+<td><a href="https://www.justice.gov/opa/pr/joint-statement-department-commerce-and-department-justice-megaspeed-investigation" target="_blank" rel="noopener">联合声明（本轮开过原文）</a><sup class="led"><a href="#s-40ec03d8" title="看这条来源在台账里的原文引句">台账</a></sup></td>
+<td>本届政府下十七名被告、六起独立调查被起诉</td>
+<td>2026-11-17（11-18 更新）</td>
+<td><strong>起诉不是定罪</strong>；未说明其中是否有人与那家公司相关</td>
+<td>采用，作为官方唯一总量</td>
+</tr>
+<tr>
+<td>数十亿美元规模</td>
+<td>金额（无分项）</td>
+<td>同上</td>
+<td>「billions of dollars' worth of semiconductors」</td>
+<td>同上</td>
+<td>无分项、未说明哪一种价</td>
+<td>采用，只作量级</td>
+</tr>
+<tr>
+<td>十八倍</td>
+<td>倍数（金钱处罚）</td>
+<td>同上</td>
+<td>商务部在出口管制案件上的金钱处罚创新高，较上一届增加十八倍</td>
+<td>同上</td>
+<td><strong>度量已写明，但无金额、无期间，本轮也未取到年度分项</strong></td>
+<td>不采用作论据，记进不定级</td>
+</tr>
+<tr>
+<td>约 25 亿美元</td>
+<td>金额（<strong>采购额</strong>）</td>
+<td><a href="https://www.justice.gov/usao-sdny/pr/three-charged-conspiring-unlawfully-divert-us-artificial-intelligence-technology-china" target="_blank" rel="noopener">原案公告（本轮开过原文）</a><sup class="led"><a href="#s-3432f749" title="看这条来源在台账里的原文引句">台账</a></sup></td>
+<td>Company-1 于 2024 与 2025 年购入</td>
+<td>2026-03-19（03-31 更新）</td>
+<td>Company-1 为东南亚公司</td>
+<td>采用</td>
+</tr>
+<tr>
+<td>至少约 5.1 亿美元</td>
+<td>金额（<strong>转运额</strong>）</td>
+<td>同上</td>
+<td>2025 年 4 月下旬至 5 月中旬被转运到中国</td>
+<td>同上</td>
+<td>指控</td>
+<td>采用</td>
+</tr>
+<tr>
+<td>「数千台」</td>
+<td>计数（<strong>假服务器</strong>）</td>
+<td>同上</td>
+<td>为欺骗审计与检查而摆放的不能运行的服务器</td>
+<td>同上</td>
+<td><strong>不是流出的机器</strong></td>
+<td>采用，并写明性质</td>
+</tr>
+<tr>
+<td>约 25 亿美元</td>
+<td>金额（与转运并提）</td>
+<td><a href="https://www.justice.gov/opa/pr/three-defendants-charged-superseding-indictment-conspiring-divert-us-technology-china" target="_blank" rel="noopener">替代起诉书新闻稿（本轮开过原文）</a><sup class="led"><a href="#s-34d6b8a2" title="看这条来源在台账里的原文引句">台账</a></sup></td>
+<td>取到的片段为「over approximately $2.5 billion worth of」</td>
+<td>2026-12-08</td>
+<td><strong>完整动词结构本轮未取到</strong>；同篇写明「A superseding indictment is merely an accusation.」</td>
+<td>采用，并把与原案公告的挂法差异并排记录</td>
+</tr>
+<tr>
+<td>逾 1,000 台 / 1,000 台</td>
+<td>计数（两笔下单）</td>
+<td>同上</td>
+<td>约 2025 年初经一家日本公司下单逾 1,000 台；其后一笔 1,000 台</td>
+<td>同上</td>
+<td>具体行为，不是总量</td>
+<td>采用，并写明不是总量</td>
+</tr>
+<tr>
+<td>一名已认罪</td>
+<td>计数（认罪）</td>
+<td>同上</td>
+<td>中间人 Sun 已就共谋违反出口管制法律认罪</td>
+<td>同上</td>
+<td><strong>他不在 12-08 那三名被告之列</strong></td>
+<td>采用，据此撤回「没有任何认罪记录」</td>
+</tr>
+<tr>
+<td>三项罪名 / 20+5+5 年</td>
+<td>罪名与法定最高刑</td>
+<td>两篇稿</td>
+<td>共谋违反《出口管制改革法》、共谋走私、共谋诈骗美国</td>
+<td>—</td>
+<td>法定最高，不是预期刑期</td>
+<td>采用</td>
+</tr>
+<tr>
+<td>~~「制度上不会给台数」~~</td>
+<td>原理</td>
+<td>~~我自己~~</td>
+<td>Rule 7(c)(1) 对数量不置一词</td>
+<td>本印本截至 2025-12-01</td>
+<td>—</td>
+<td><strong>撤回</strong></td>
+</tr>
+<tr>
+<td>现有被告的定罪数</td>
+<td>计数</td>
+<td>—</td>
+<td>本轮打开的材料里未检出</td>
+<td>—</td>
+<td>未检索判决库</td>
+<td>写「未检出」，不写零</td>
+</tr>
+</tbody>
+</table></div><h2>独立来源</h2><p class="twhint">左右滑动看完整表格</p><div class="tw" tabindex="0" role="region" aria-label="表格 1，可横向滚动"><table>
+<thead>
+<tr>
+<th>来源</th>
+<th>方法</th>
+<th>利益关系</th>
+<th>日期</th>
+<th>证明了什么</th>
+<th>分量</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://www.justice.gov/opa/pr/joint-statement-department-commerce-and-department-justice-megaspeed-investigation" target="_blank" rel="noopener">两部门联合声明（本轮开过原文）</a><sup class="led"><a href="#s-40ec03d8" title="看这条来源在台账里的原文引句">台账</a></sup></td>
+<td>一手，两部门联署</td>
+<td>执法方；为回应公开报道而发</td>
+<td>2026-11-17</td>
+<td>起诉总量、时间线、处罚倍数的说法</td>
+<td>高（对「说了什么」），但是当事方自述</td>
+</tr>
+<tr>
+<td><a href="https://www.justice.gov/usao-sdny/pr/three-charged-conspiring-unlawfully-divert-us-artificial-intelligence-technology-china" target="_blank" rel="noopener">原案公告（本轮开过原文）</a><sup class="led"><a href="#s-3432f749" title="看这条来源在台账里的原文引句">台账</a></sup></td>
+<td>一手</td>
+<td>同上（<strong>同为司法部</strong>）</td>
+<td>2026-03-19</td>
+<td>三名被告、采购额、转运额、假机器</td>
+<td>高，但同源</td>
+</tr>
+<tr>
+<td><a href="https://www.justice.gov/opa/pr/three-defendants-charged-superseding-indictment-conspiring-divert-us-technology-china" target="_blank" rel="noopener">替代起诉书新闻稿（本轮开过原文）</a><sup class="led"><a href="#s-34d6b8a2" title="看这条来源在台账里的原文引句">台账</a></sup></td>
+<td>一手</td>
+<td>同上（<strong>同源</strong>）</td>
+<td>2026-12-08</td>
+<td>追加被告、认罪记录、下单台数</td>
+<td>高，但同源</td>
+</tr>
+<tr>
+<td><a href="https://www.govinfo.gov/content/pkg/CPRT-119HPRT61921/html/CPRT-119HPRT61921.htm" target="_blank" rel="noopener">《联邦刑事诉讼规则》（本轮开过原文）</a><sup class="led"><a href="#s-7ec83bb7" title="看这条来源在台账里的原文引句">台账</a></sup></td>
+<td>法规文本</td>
+<td>—</td>
+<td>本印本截至 2025-12-01</td>
+<td>第 7(c)(1) 条对数量不置一词</td>
+<td>高，用于撤回我自己的原理</td>
+</tr>
+<tr>
+<td>法院案卷与判决</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td><strong>本轮未检索</strong>（公开可查，不是结构性不可得）</td>
+<td>缺口，直接限制定罪层</td>
+</tr>
+<tr>
+<td>被告方材料</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>本轮未找到</td>
+<td>缺口</td>
+</tr>
+<tr>
+<td>媒体报道</td>
+<td>转述官方稿</td>
+<td>媒体</td>
+<td>—</td>
+<td><strong>只见标题，未开原页</strong></td>
+<td>不计入</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>同源提示</strong>：三份新闻稿／声明都出自司法部（其中一份与商务部联署），按机构算<strong>一个来源</strong>。所以 17 人 / 6 起这个官方自报合计只有一个产生来源——<strong>这是来源数量的上限，不是对结果质量的评价</strong>。但它<strong>不意味着外部不能重数</strong>：法院案卷公开，按案号清点被告与进程是可做的，只是本轮没有做。我初稿写「结构上不可能有第二个独立来源」「顶多一个半」，两句都撤回。</p>
+<p>缺口：联邦法院案卷与判决（本轮未检索）；17 名被告的逐案状态；商务部按年度分项的行政处罚统计（用来拆「十八倍」）；12-08 那句关于 25 亿的完整句子；出口统计里的流向数据。</p></div></section><section class="band sec" id="read"><div class="wrap cols2"><div><h2>为什么大家可能没注意到</h2><ul>
+<li>「25 亿美元」可以做标题，「17 名被告」不行；而这两个数覆盖的根本不是同一件事。</li>
+<li>「merely an accusation」固定写在每篇稿子末尾，位置使它天然被略过。</li>
+<li>认罪那一句写在替代起诉书新闻稿的叙事中间，讲的还是一个不在本次被告名单里的人。</li>
+<li>联合声明说公开报道有错却不说哪一条，所以没有任何一方有动力去逐条纠正。</li>
+</ul><h2>可学的规律</h2><ul>
+<li><strong>「官方没给」这种话，必须把同一案件的所有官方稿都读完再说。</strong> 我漏了原案公告，于是把「数千台」「至少约 5.1 亿美元」和一份认罪记录全漏掉了，还据此立了一层空白和一条原理。</li>
+<li><strong>不要替制度编一条它没写的规则。</strong> 「起诉书制度上不会给台数」听上去很顺，但法规原文对数量不置一词；要写制度性结论，必须引出那条规则。</li>
+<li><strong>同一个金额在同一机构的两页上可能挂在不同动作上。</strong> 采购额、转运额、下单台数、摆设台数是四种量，任何两个相加或相除都没有意义。</li>
+<li><strong>「被点名」「被调查」「被起诉」「被定罪」「已认罪」是五件事</strong>，而且认罪的人可能根本不在当前被告名单里。</li>
+<li><strong>一个倍数即使写明了度量，缺金额与期间仍然不能用。</strong></li>
+<li><strong>「只有一个机构能产生这个数」是来源数量的上限，不是外部不能重数。</strong> 法院案卷公开，重数是可做的——没做就写没做。</li>
+<li><strong>发布方自己说「公开报道有不准确信息」却不指明哪一条时，不能替它指认</strong>，这种声明只能证明存在争议。</li>
+</ul><h2>对 Skills 的启示</h2><ul>
+<li>review：<strong>复核意见里的引句也要回原件核。</strong> 这次有一条说认罪记录是某被告的，实际是另一个人（中间人）的——结论（存在认罪记录）成立，归属不对；我按原件写，并在修订记录里记下未照搬的那半句。</li>
+<li>trace-back：<strong>追一个案件，要把原案公告与替代起诉书都打开</strong>；事件日、公开日、更新日要逐项分开记。</li>
+<li>independent-count：<strong>「权威口径唯一」不等于「外部不可重数」</strong>；公开案卷允许第三方清点，没做就写没做，不要写成结构性不可得。</li>
+<li>write-report：<strong>要写一条制度性结论，必须引出规则原文</strong>；一个案件里的不同量要列成一张「各自覆盖什么」的表，而不是挑一个当规模。</li>
+<li>consensus-gap：<strong>发布方自称存在误读但不具体化时，这条腿判不成立</strong>，并写明替代解释。</li>
+</ul></div><div><h2>影响</h2><p><strong>事实层。</strong> 关于「有多少受管制芯片流出」，官方材料给了采购额、转运额、下单台数和摆设台数，<strong>但没有一个是流出总量</strong>，而最常被引用的那个金额在两份官方页面上挂的动作还不一样。任何规模说法都要先说清自己用的是哪一种量。</p>
+<p><strong>往前推（我的判断）。</strong> 会改变这一题的不是又一起起诉，而是第一份认定事实的判决书或量刑备忘录——那是第一次会出现经过对抗检验的数量与金额。已经有一名中间人认罪，所以这一步比我初稿以为的更近。</p>
+<p><strong>投资层（不定级）。</strong> 推不出方向。本轮没有取任何厂商的销售、库存或地区收入数据。</p><h2>可能看错的地方</h2><ul>
+<li>「现有被告的定罪数未检出」只覆盖我本轮打开的三篇官方稿；我没有检索判决库。</li>
+<li>12-08 那句关于 25 亿的完整动词结构没有取到，所以两页之间的挂法差异我只能并排记录。</li>
+<li>17 人 / 6 起的范围是「本届政府下」，之前的案件不在内，所以这不是历史总量。</li>
+<li>联合声明是两部门为回应报道而发，措辞上可能更偏向强调执法力度，「十八倍」尤其需要独立核算。</li>
+<li>那家新加坡公司的处境可能在 12-08 之后已有变化，本轮没有查更晚的文件。</li>
+<li>我没有打开任何一篇被联合声明指为不准确的报道。</li>
+</ul><h2>接下来看什么</h2><p><strong>先写清三段：已经发生的基线 / 仍待我去查的 / 未来才会出现的。</strong></p>
+<ul>
+<li><strong>已经发生的基线（写进本报告，不再作为升级条件）</strong>：中间人 Sun 已认罪；原案三名被告 2026-03-19 已起诉；替代起诉书 2026-12-08 追加第四人。</li>
+<li><strong>仍待我去查（不是等新事件，是我没做）</strong>：检索联邦法院案卷与判决，确认 17 名被告里有多少已定罪、多少在审、多少撤诉——<strong>这一条对准定罪层</strong>。<strong>复查日 2027-06-30。</strong> 到期仍未检出：写明「截至该日、在判决库检索范围内未检出定罪记录」。</li>
+<li><strong>仍待我去查</strong>：取商务部按年度分项的行政处罚统计，按金额复算「十八倍」——<strong>对准那一层的不定级</strong>。<strong>复查日 2027-03-31。</strong></li>
+<li><strong>未来才会出现（升级条件）</strong>：第一份认定事实的判决书或量刑备忘录给出经过对抗检验的数量或金额——<strong>对准台数总计那一层的空白</strong>。<strong>复查日 2027-12-31。</strong> 到期没有：维持空白，并写明「现有的量仍然各自覆盖不同行为」。</li>
+<li><strong>证伪条件（对准台数总计）</strong>：官方公布任何一个流出数量的估计，则「空白」不再成立。</li>
+<li><strong>证伪条件（对准被点名那一节）</strong>：那家新加坡公司被正式列为被告。</li>
+<li><strong>要盯的材料</strong>：联邦法院案件进展；商务部行政处罚公告；司法部后续的替代起诉书。</li>
+</ul></div></div></section><section class="band sec" id="ledger"><div class="wrap"><h2>来源台账</h2><p class="small">正文里每个原文链接后面的「台账」二字，跳到下表对应那一行，那里有逐字引句、打开日期和这条来源用来证明什么。</p><h3>来源台账 · chip-smuggling-enforcement</h3>
+<p>终审版（12-19）。初稿台账里那条「全部材料里唯一的台数」已撤回。</p>
+<h3>本轮打开过原文</h3>
+<ul>
+<li id="s-40ec03d8">
+<p>2026-11-17（11-18 更新）· <a href="https://www.justice.gov/opa/pr/joint-statement-department-commerce-and-department-justice-megaspeed-investigation" target="_blank" rel="noopener">https://www.justice.gov/opa/pr/joint-statement-department-commerce-and-department-justice-megaspeed-investigation</a>
+  商务部与司法部关于该项调查的联合声明。
+  用来证明：官方唯一的总量与时间线。本届政府下<strong>十七名被告、六起独立调查</strong>被起诉；涉及「billions of dollars' worth of semiconductors」；商务部在出口管制案件上的<strong>金钱处罚</strong>创新高，较上一届政府<strong>增加十八倍</strong>——<strong>同页没有给任何金额，也没有给被比较的期间，本轮未取到年度或财年分项</strong>。该页<strong>没有说那家公司已被起诉</strong>，而是说两部门会就「any criminal conduct that may have occurred」采取行动，并写明通常不对进行中的调查置评。该页说它意在回应公开报道中的不准确信息，<strong>但不指明哪一条</strong>。时间线：商务部 2024 年启动调查，2025 年 5 月调取销售记录，2025 年 6 月现场终端用户核查并询问其首席执行官，厂商同月列入「不售」名单。</p>
+</li>
+<li id="s-3432f749">
+<p>2026-03-19（03-31 更新）· <a href="https://www.justice.gov/usao-sdny/pr/three-charged-conspiring-unlawfully-divert-us-artificial-intelligence-technology-china" target="_blank" rel="noopener">https://www.justice.gov/usao-sdny/pr/three-charged-conspiring-unlawfully-divert-us-artificial-intelligence-technology-china</a>
+  纽约南区联邦检察官办公室的原案公告。<strong>初稿没有打开这一篇，三处撤回都由它引起。</strong>
+  用来证明：原案被告与几个量。三人被控——Yih-Shyan「Wally」Liaw（71 岁，加州弗里蒙特，美国公民，一家上市服务器厂商的联合创始人、董事会成员兼业务发展高级副总裁，已被捕）、Ruei-Tsang「Steven」Chang（53 岁，台湾地区，该厂商台湾办公室总经理，在逃）、Ting-Wei「Willy」Sun（44 岁，台湾地区，第三方中间人，已被捕）。量：<strong>约 25 亿美元是 Company-1（东南亚公司）于 2024 与 2025 年的采购额</strong>；<strong>至少约 5.1 亿美元</strong>在 2025 年 4 月下旬至 5 月中旬被转运到中国；为欺骗审计与检查而摆放<strong>「数千台」不能运行的假服务器</strong>（围绕 2025 年 8 月的一次审计与其后一次商务部检查）。<strong>该页不给被转运服务器的台数总计。</strong> 罪名：各三项共谋（ECRA 最高 20 年、走私最高 5 年、诈骗美国最高 5 年）。</p>
+</li>
+<li id="s-34d6b8a2">
+<p>2026-12-08 · <a href="https://www.justice.gov/opa/pr/three-defendants-charged-superseding-indictment-conspiring-divert-us-technology-china" target="_blank" rel="noopener">https://www.justice.gov/opa/pr/three-defendants-charged-superseding-indictment-conspiring-divert-us-technology-china</a>
+  司法部公共事务办公室新闻稿 26-1450。
+  用来证明：追加被告、认罪记录、下单台数。被告：Shuwei「Sam」Shao（52 岁，中国公民，在逃，名下公司之一为中国导弹与雷达系统开发部件）、Liaw（候审）、Chang（在逃）。<strong>同篇写明中间人 Ting-Wei「Willy」Sun 已就共谋违反出口管制法律认罪</strong>——他不在本次三名被告之列。量：约 2025 年初经一家日本公司下单<strong>逾 1,000 台</strong>带 Nvidia GPU 的服务器，其后又有一笔 <strong>1,000 台</strong>的订单；联邦调查局称其为「multibillion-dollar conspiracy」但不给具体数字；约 25 亿美元这个数在本篇与转运放在一起说，<strong>我本轮取到的是片段「over approximately $2.5 billion worth of」，完整动词结构未取到</strong>。日期细节：约 2025 年 1 月 Shao 经人介绍认识 Liaw；2025 年 2 月下旬厂商对该公司设合规冻结；2025-04-01、2025-07-26、2025-10-13 各有一次短信往来；调查已进行一年多。主审法官 Edgardo Ramos。免责句<strong>「A superseding indictment is merely an accusation.」位于检察官名单之后、更新日期之前</strong>，其后一句为所有被告在被依法证明有罪前推定无罪。</p>
+</li>
+<li id="s-7ec83bb7">
+<p>本印本截至 2025-12-01 · <a href="https://www.govinfo.gov/content/pkg/CPRT-119HPRT61921/html/CPRT-119HPRT61921.htm" target="_blank" rel="noopener">https://www.govinfo.gov/content/pkg/CPRT-119HPRT61921/html/CPRT-119HPRT61921.htm</a>
+  《联邦刑事诉讼规则》众议院委员会印本（第 119 届国会第一会期），规则自 1946-03-21 起施行、修正至 2025-12-01。
+  用来撤回我自己的原理。第 <strong>7(c)(1)</strong> 条「Nature and Contents」要求起诉书或告发书为「plain, concise, and definite written statement of the essential facts constituting the offense charged」，并要求载明被违反的法条；<strong>对数量既不要求也不禁止</strong>，某个数量算不算必要事实取决于所控罪名。
+  未读：正文最后约 2 万字符（本轮读到字符 10 万处）。</p>
+</li>
+</ul>
+<h3>检索范围</h3>
+<ul>
+<li>用网页检索定位原案公告与规则印本（关键词为案件名＋原案被告、以及 Rule 7(c)(1) nature and contents），命中后全部回原件。<strong>媒体报道一概未打开</strong>，所以本报告不指认任何具体报道。</li>
+</ul>
+<h3>撤回</h3>
+<ul>
+<li>「打开的两篇官方稿里没有任何认罪记录」：12-08 稿里有。</li>
+<li>「全部材料里唯一的台数是一次逾 1,000 台下单」「没有任何官方数量估计」：原案公告另有「数千台」假机器与至少约 5.1 亿美元转运额，12-08 稿里台数也出现两处。</li>
+<li>「起诉书制度上不会给台数」：Rule 7(c)(1) 对数量不置一词。</li>
+<li>「结构上不可能有第二个独立来源」「顶多一个半」：法院案卷公开，外部可以重数，本轮只是没做。</li>
+<li>「那家公司至今没有被起诉」：收窄为「截至这两份公告没有被列为被告」。</li>
+<li>时间线里「2026-03 两名被告被起诉」：原案是 2026-03-19 三人。</li>
+</ul>
+<h3>未重开 / 未检索</h3>
+<ul>
+<li>联邦法院案卷与判决（<strong>公开可查，本轮未检索</strong>）。</li>
+<li>17 名被告的逐案状态。</li>
+<li>商务部按年度分项的行政处罚统计。</li>
+<li>被告方公开材料；出口统计里的流向数据。</li>
+</ul>
+<h3>打不开</h3>
+<ul>
+<li>本轮无。justice.gov 与 govinfo.gov 都能用 WebFetch 取到正文（长文件用 offset 分段）。</li>
+</ul></div></section><footer class="band foot" id="notes"><div class="wrap cols2"><div><h3>用到的信息源</h3><ul>
+<li>一手（司法部，按机构算一个来源）：<a href="https://www.justice.gov/opa/pr/joint-statement-department-commerce-and-department-justice-megaspeed-investigation" target="_blank" rel="noopener">两部门联合声明</a><sup class="led"><a href="#s-40ec03d8" title="看这条来源在台账里的原文引句">台账</a></sup>；<a href="https://www.justice.gov/usao-sdny/pr/three-charged-conspiring-unlawfully-divert-us-artificial-intelligence-technology-china" target="_blank" rel="noopener">原案公告（纽约南区，2026-03-19）</a><sup class="led"><a href="#s-3432f749" title="看这条来源在台账里的原文引句">台账</a></sup>；<a href="https://www.justice.gov/opa/pr/three-defendants-charged-superseding-indictment-conspiring-divert-us-technology-china" target="_blank" rel="noopener">替代起诉书新闻稿（2026-12-08）</a><sup class="led"><a href="#s-34d6b8a2" title="看这条来源在台账里的原文引句">台账</a></sup>。</li>
+<li>法规：<a href="https://www.govinfo.gov/content/pkg/CPRT-119HPRT61921/html/CPRT-119HPRT61921.htm" target="_blank" rel="noopener">《联邦刑事诉讼规则》众议院委员会印本（截至 2025-12-01）</a><sup class="led"><a href="#s-7ec83bb7" title="看这条来源在台账里的原文引句">台账</a></sup>。</li>
+<li>检索范围：本轮用网页检索定位原案公告与规则印本（关键词为案件名＋原案、以及 Rule 7(c)(1)），命中后全部回原件；媒体报道一概未开。</li>
+</ul><h3>没用到的</h3><ul>
+<li>联邦法院案卷与判决（本轮未检索，<strong>不是不可得</strong>）。</li>
+<li>商务部按年度分项的行政处罚统计。</li>
+<li>被告方的公开材料。</li>
+<li>出口统计里的流向数据。</li>
+</ul></div><div><h3>看过但没采用</h3><ul>
+<li>媒体标题里的台数与金额：只在检索结果标题层面见过，未开原页。</li>
+<li>「十八倍」：度量已写明，但缺金额与期间，不作论据。</li>
+</ul><h3>修订记录</h3><ul>
+<li>12-19 · Claude · 第 34 题，首版。</li>
+<li>12-19 · Codex 复核 10 条必须改，结论「退回重做」；我逐条回原件核过，<strong>全部采纳</strong>，本篇为重写版。主要改动：<strong>撤回「没有任何认罪记录」</strong>（12-08 稿写明中间人 Sun 已认罪）；<strong>撤回「唯一的台数」「没有任何官方数量估计」</strong>（原案公告另有「数千台」假机器与至少约 5.1 亿美元转运额）；<strong>撤回「起诉书制度上不会给台数」这条原理</strong>（Rule 7(c)(1) 对数量不置一词）；<strong>撤回「结构上不可能有第二个独立来源」「顶多一个半」</strong>，改为「权威口径唯一是来源数量的上限，但法院案卷公开、外部可以重数，只是本轮没做」；共识腿 线索→<strong>不成立</strong>，并删去两句没有样本的读者习惯断言；「至今没有被起诉」收窄为「截至这两份公告没有被列为被告」；补入原案三名被告与 2026-03-19 这个日期（初稿误记为「2026-03 两名被告」）；「十八倍」的度量改为「原句已写明是出口管制案件的金钱处罚」，维持不定级的理由改为缺金额与期间；待办拆成「已发生的基线／仍待我去查／未来才会出现」三段并各自点明对准哪一层；引句出处与截断标记按原件修正（「A superseding indictment is merely an accusation.」位于检察官名单之后、更新日期之前）。<strong>未照搬一条</strong>：复核称联合声明以 Furthermore 开头那段「年度分项也已经公开」，我本轮重读该页没有取到任何年度或财年分项，也没有金额与期间，故只采纳「度量已写明」这半句，年度分项仍记为缺口。另记：复核把那句认罪写成某被告的，实际是中间人的，结论成立但归属不同，我按原件写。</li>
+</ul></div></div></footer>
+</main>
+</body></html>
