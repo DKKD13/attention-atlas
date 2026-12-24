@@ -67,7 +67,14 @@ key_numbers:
 > 全篇统一改成：**尚未证实任何具体群体忽略或误判了这个机制。** 按 consensus-gap 的规矩，拿不出被误读的原句，这条腿就不成立，不能用「某个圈子很少讲」顶替。
 
 ### 分开层级 | 事件是确认，推论只是假说
-主流媒体都报了「AI 证明了黎曼猜想」。真正想跟的是往前看的推论：下一批被 AI 拿下的前沿成果，会出在同样有自动检验器的领域。**这个推论现在只是一个待检验的假说**：两项成果都在数论，都用同一套 Lean 生态，排不出跨领域的快慢；而且 RH、GRH、ERH 的覆盖范围本身就有重叠，它们不是三个互不相干的问题。投资层更弱：想不出一条直接受益的上市公司链条。
+主流媒体都报了「AI 证明了黎曼猜想」。真正想跟的是往前看的推论：下一批被 AI 拿下的前沿成果，会出在同样有自动检验器的领域。**这个推论现在只是一个待检验的假说**，但理由要换一个说法。截至 12-20，**数论之外已经有「AI 主导 + 机器检验 + 公开承认的难题」三条都成立的成果**（都由后续深挖查到，执行方打开原件，我未自开）：
+
+- **密码协议、而且是编译后的机器码**：DeepMind 的 AlphaProof Code 在 Lean 里证了 libsignal 编译出的 AArch64 二进制的 23 条主定理（9 条计算模型、14 条符号模型），约 400 万行 Lean、1.5 万行人工审过的 Signal 专用规范，零 `sorry`，只用三条标准公理；论文自称 "These are the first security proofs for the unmodified compiled code of a widely deployed cryptographic implementation"（11-10 公布、12-16 论文）。初版主定理是 5 名研究员指挥 agent 团队四周做出来的。
+- **量子算法与科学模拟**：DeepMind 与 Google Quantum AI 让 Gemini 4 的 agent 在 Lean 里合成量子程序并证其正确性与成本，报告 "improve on prior baselines for parallel search (up to 2.57x), quantum arithmetic (290x), and simulations relevant to fusion, photochemistry and drug-metabolism by 12x, 8x and 2.5x respectively."（11-06 论文、11-23 博客）。
+
+**缺的那一格是第三方完整重放**：没有任何外部操作者公开过「从头重建整份证明、全部通过」的日志（像 Sutherland 的 timeline 或 Molnár 的论文那样）；AlphaProof Code 的 400 万行按它自己的 README 要跑数小时、峰值 15–34 GiB 内存。**而且这些成果仍然全都长在 Lean 生态里**，所以它们不但没有削弱、反而加强了本报告自己列的替代解释 2（Mathlib 与 Lean 的现成脚手架）——「检验器本身起作用」和「Lean 这一套现成的脚手架起作用」，到现在还分不开。
+
+另外，RH、GRH、ERH 的覆盖范围本身就有重叠，它们不是三个互不相干的问题。投资层更弱：想不出一条直接受益的上市公司链条。
 
 ### 结论 | 事件确认，假说线索，共识腿不成立
 **世界真的在变。** RH 的 Lean 证明通过了内核检查和社区的命题对照，ERH 和 abc 通过了第三方在断网环境里的重放——这一层**确认**。
@@ -84,6 +91,8 @@ key_numbers:
 还要分清 **challenge**（待证的题面）和 **solution**（交上来的证明）：检查命题一致性查的是前者，查公理和 sorry 查的是后者。
 
 **sorry** 是 Lean 里「这步先跳过」的占位符，有 sorry 就不算完整证明。**Comparator** 确认证明的结论和事先给定的命题完全一致，并且只用了 propext、Classical.choice、Quot.sound 三条标准公理，没有偷偷加假设。
+
+> **用 Comparator 时的一条工具纪律**：必须确认题面（challenge）与解答（solution)**分开导出**（例如 `--challenge-from-export`）。DeepMind 量子仓库的默认配置把同一个模块同时当作题面和解答，于是命令变成「文件跟自己比」，**任何对命题的改动都会放行**——这是一位外部研究者在 issue #6 里报出来的，同仓库 issue #19 另有 Comparator 匹配不上含 `omega` 证明的规范定义的问题。Signal 机器码那个仓库的 `comparator/run.sh` 则是先在只读沙箱里导出题面、再分别比对，避开了这个坑。
 
 ```fig-gate
 AI 写证明 | 写成 Lean 代码。RH 版 1,737 万总行，ERH 版 199,784 行（含仓库引入）。 | done
@@ -132,7 +141,19 @@ cap: 实线是机器已完成的检查，虚线是还要靠人的一步。四项
 | Anthropic / Alpöge | AI 生成证明 | 当事方 | 11-20 | 第一例 | 中 |
 | OpenAI | AI 生成证明 | 当事方 | 12-12 | 第二例 | 中 |
 
-缺口：ERH、abc 命题是否忠实的人工确认（本轮没有核到全文同行评审的记录；复核提到滑铁卢的 Rubinstein 有一份核验页写了人工阅读形式化命题的记录，**本轮我没有取到这个页面**，所以只写到这里）；数学之外、规模可比的同类成果。
+缺口：ERH、abc 命题是否忠实的人工确认（本轮没有核到全文同行评审的记录；复核提到滑铁卢的 Rubinstein 有一份核验页写了人工阅读形式化命题的记录，**本轮我没有取到这个页面**，所以只写到这里）；数学之外、规模可比的同类成果**的第三方完整重放**。
+
+**数学之外已经出现的，是「局部第三方动作」，都不计为完整重放**（以下由深挖执行方打开原件，我未自开）：
+
+| 成果 | 第三方做了什么 | 为什么不算完整重放 |
+|---|---|---|
+| Signal 机器码证明（AlphaProof Code） | Datadog 的 Alperen Keleş 用自研差分测试库对可信基座里的 Linux 进程模型做测试，报出 `sched_getaffinity` 等分歧；Trail of Bits 的 Kevin Valerio 报出 `exit`/`exit_group` 只暴露低 8 位等语义问题；另一位外部提交者报出 `ElfConstantTime` 对调用非固定匿名 `mmap` 的二进制**不可满足**，作者认了并从 v0.93.0 起退役该谓词 | 审的是可信基座与规范，不是把 23 条主定理重跑一遍；Keleş 自己写明 "I haven't reproduced the results on the Graviton machine" |
+| Lean 验证量子算法 | issue #6 的提交者（帖末署名 Marlon Moenius，斯坦福电子工程；深挖件的台账另一处把该 issue 的 GitHub 账号记作 `doubleMcyber`，但没说明两者是不是同一人，所以这里不把账号和姓名对应起来）在 bubblewrap 沙箱里用 `lake comparator` 跑通并做了两组负对照，还报出上面那个「自己跟自己比」的配置坑 | 他检验的是**自己写的新解**（把 FeMoco 的 `THCFactorization` 规范七个洞填完），不是重放 DeepMind 的 290×／12×／8× 主成果；他也诚实写明这不是资源改进 |
+| CompCert4Lean（MIT，把已验证的 CompCert 从 Rocq 搬到 Lean，六周、4,908 条证明义务、无项目自定义公理） | Lean 生态核心开发者 Kim Morrison 在自己机器上完整构建并扩展（12-11 至 12-19 至少 9 个 PR 合入，含移植 5 个上游编译器 bug 修复、删掉 8.4 万行 Flocq 翻译改用 `lean-hardware-float` 并证 51 条位相等定理） | 他在该仓库已被标为 Collaborator，按本报告标准不算「无利益关系的第三方」；而且这份工作本身是**已验证成果的迁移**，不是该领域公开承认的新难题 |
+
+**独立性另记一条**：Signal Shot（Beneficial AI Foundation / Signal / Lean FRO 2026 年 4 月发起）的合作者名单里有 Samuel Schlesinger（Google），他也是 AlphaProof Code 的作者之一，所以这两者**不能当作彼此独立的两家**。
+
+本轮按原报告第 164 行写死的四条验收标准逐领域查过，软件形式化验证（seL4、Dafny/Verus、Anthropic 10-22 的 123 个库、12-18 的 Rattle）、芯片等价性验证（Voltai Bitlevel、华为 OptiLean）、化学模拟三个方向都**本轮未找到**第三方完整重放的前沿成果——写「本轮未找到」，不写「没有人做过」。化学那一侧还有个口径问题：该领域说的「重放」通常指湿实验复现，和形式检验器不是同一套验收。
 
 ## 为什么大家可能没注意到
 
@@ -204,3 +225,4 @@ cap: 实线是机器已完成的检查，虚线是还要靠人的一步。四项
 - 12-19 · Claude · 从样例页第三节移植；推论单独定信号日（12-12）；新增数字核对表和独立来源表。
 - 12-19 · Codex 复核（11 条必须改）+ Claude 终审。采纳 11 条：共识腿判为不成立并全篇撤干净（Karpathy 的反向材料）；跨领域排名和 RLVR 归因降为待检验假说并补三条替代解释；行数按总行/代码行分开；「七个检查器」改为「七次检查调用」；2,008 改为 ERH 加 abc 的联合重放范围；ERH 人工确认的说法放宽；abc 那次比较失败按当前页面改成「全部通过」；信号日改为未定、11-20 与 11-21 分开、日志注明 UTC；主体接错不再推给中文转述、agent 降级标为作者回忆待补；Lean 检查边界按四项条件重写并区分 challenge 与 solution；等待路径固定领域集合、验收标准和 2027-06-18 / 2027-12-18 两个复查点，并补上 AlphaEvolve 这个已有的同向成果。
 - **复核意见里我没有核到的两条**（按 skills/review「复核意见本身也要核」）：一是滑铁卢 Rubinstein 的核验页，本轮检索没有取到，所以只写「复核提到有这份记录，我没取到」，没有据此改写结论；二是 Karpathy 的原句，复核给的是 "LLMs and reinforcement learning automate what you can verify."，我核到的报道原句是 "LLMs can easily automate what you can verify."，意思一致、措辞不同，正文按我核到的那句写。另外 abc 那次「比较失败已修复」我也没有核到失败时的页面版本，只核到当前版本全部通过，已在「可能看错的地方」如实写明。
+- 12-24 · Claude · 终审（Kimi 深挖第 2 轮，本轮只查「数论之外有没有经第三方重放的前沿成果」）。判定：**部分满足**——假说层维持线索、信号日仍写未定，但理由换掉了。正文改写：原来写「两项成果都在数论」，现改为数论之外已经有三条验收标准都成立的成果（AlphaProof Code 在 Lean 里证 libsignal 编译后 AArch64 二进制的 23 条主定理，约 400 万行、1.5 万行人工审过的规范、零 sorry、三条标准公理，自称首次为广泛部署的密码实现的未修改编译码给出安全证明；DeepMind 与 Google Quantum AI 的 Lean 量子程序把并行搜索、量子算术与三类模拟分别改进 2.57×／290×／12×／8×／2.5×），**缺的是第三方完整重放**，而且这些成果仍然全在 Lean 生态里，反而加强了替代解释 2（Lean 脚手架），「检验器本身」与「Lean 现成脚手架」到现在分不开。独立来源的缺口下新增一张「局部第三方动作」表：Signal 仓库里 Datadog 与 Trail of Bits 的工程师审可信基座并报出真缺陷（`ElfConstantTime` 对调用非固定匿名 mmap 的二进制不可满足，作者从 v0.93.0 起退役该谓词），量子仓库有外部研究者在 bubblewrap 沙箱跑通 Comparator 并做负对照，CompCert4Lean 有 Lean 核心开发者完整构建并扩展——三者都不计为完整重放（第一类审的是基座不是主定理，第二类验的是自己写的新解，第三类已是仓库 Collaborator 且该工作本身是迁移而非新难题）。原理一节新增一条工具纪律：用 Comparator 必须把题面与解答分开导出，否则会出现「文件跟自己比」、任何命题改动都放行（量子仓库 issue #6、#19；Signal 仓库的 run.sh 已避开）。独立性另记：Signal Shot 与 AlphaProof Code 有人员重合（Samuel Schlesinger），不算两家。软件形式化验证、芯片等价性验证、化学模拟三个方向均写「本轮未找到」，不写「没有人做过」；化学那边的「重放」通常指湿实验复现，不是同一套验收。本轮深挖的原件均由执行方打开，我未自开。
