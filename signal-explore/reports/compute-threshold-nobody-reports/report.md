@@ -4,7 +4,7 @@ title: 写进法律的算力门槛：要通知、要备存，但没有一条要�
 asof: 2026-12-19
 author: Claude
 reviewer: Codex（退回重做）→ Claude 终审
-one_line: 欧盟按 10^25 次运算、加州纽约伊利诺伊按 10^26 次运算，把训练算力变成了法律分类。初稿把「向监管报送」和「向公众公开」混成了一件事，这里拆成四件：向委员会通知（欧盟第 52 条第 1 款）、备存技术文件并应要求提供（第 53 条第 1 款 (a)，附件十一）、向公众公开、监管方公布名单（第 52 条第 6 款）。前两件有法定义务；第四件条文规定了，本轮没有找到已公布的名单；第三件在我读过的材料里没有。初稿说「公开的算力数全是第三方估算」，不成立：开发方自己公布过（例如 GPT-3 论文附录 D）。第三方计数里的 4 个与 Epoch 投影的约 10 个，单位不同，差额不能解释成披露缺口。信号日撤回。
+one_line: 欧盟按 10^25 次运算、加州纽约伊利诺伊按 10^26 次运算，把训练算力变成了法律分类。初稿把「向监管报送」和「向公众公开」混成了一件事，这里拆成四件：向委员会通知（欧盟第 52 条第 1 款）、备存技术文件并应要求提供（第 53 条第 1 款 (a)，附件十一）、向公众公开、监管方公布名单（第 52 条第 6 款）。前两件有法定义务；第四件条文规定了，本轮没有找到已公布的名单；第三件在我读过的材料里没有。初稿说「公开的算力数全是第三方估算」，不成立：开发方自己公布过（GPT-3 论文附录 D 的 3.14E+23，以及 Llama 3 论文摘要里高于欧盟门槛的 3.8×10^25，后者是训练预算口径）。第三方计数里的 4 个与 Epoch 投影的约 10 个，单位不同，差额不能解释成披露缺口。信号日撤回。
 levels:
   - {layer: 制度层（算力门槛已成法律分类）, level: 确认}
   - {layer: 向监管方通知、备存并应要求提供, level: 确认（欧盟第 52 条第 1 款、第 53 条第 1 款 (a)）}
@@ -17,7 +17,7 @@ levels:
 window: 6 到 12 个月
 signal_day: 未定
 timeline:
-  - {date: 2025-02-01, label: "Grok-3 成为数据集里第一个被估算超过 10^26 的模型（估算）", kind: start, url: "https://epoch.ai/publications/model-counts-compute-thresholds"}
+  - {date: 2025-02-17, label: "Grok-3 成为数据集里第一个被估算超过 10^26 的模型（Epoch 数据集的发布日；投影报告原文只写 February 2025，没有给日）", kind: start, url: "https://epoch.ai/publications/model-counts-compute-thresholds"}
   - {date: 2025-08-02, label: "欧盟 AI 法第五章适用：通知与技术文件义务开始", kind: ev, url: "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-52"}
   - {date: 2025-09-29, label: "加州 SB 53 签署：前沿模型 = 训练超过 10^26 次运算（含微调、强化学习）", kind: ev, url: "https://legiscan.com/CA/text/SB53/2025"}
   - {date: 2025-12-19, label: "纽约 S6953B 签署（chap.699）", kind: ev, url: "https://kpmg.com/kpmg-us/content/dam/kpmg/pdf/2026/state-ai-safety-laws-ca-ny-and-il-reg-alert.pdf"}
@@ -42,7 +42,7 @@ key_numbers:
 | 动作 | 依据 | 对象 | 本轮状态 |
 |---|---|---|---|
 | 通知 | 欧盟第 52 条第 1 款：满足第 51 条第 1 款 (a) 项后，或一旦知道将会满足，"without delay and in any event within two weeks" 通知委员会 | 欧盟委员会 | 有法定义务 |
-| 备存并应要求提供 | 欧盟第 53 条第 1 款 (a)："draw up and keep up-to-date the technical documentation of the model"，至少含附件十一的信息，应要求提供给 AI 办公室与成员国主管机关 | 监管方 | 有法定义务 |
+| 备存并应要求提供 | 欧盟第 53 条第 1 款 (a)："draw up and keep up-to-date the technical documentation of the model … which shall contain, at a minimum, the information set out in Annex XI"，应要求提供给 AI 办公室与成员国主管机关。**附件十一 Section 1 第 2(d) 项逐字点名了算力**："(d) the computational resources used to train the model (e.g. number of floating point operations), training time, and other relevant details related to the training;"（复核在本机取到，我未自开） | 监管方 | 有法定义务 |
 | 向公众公开 | — | 公众 | 读过的材料里没有这样的义务 |
 | 监管方公布名单 | 欧盟第 52 条第 6 款：委员会须确保公布系统性风险模型名单并保持更新，不妨碍知识产权与商业机密 | 公众 | 条文规定了；本轮没找到已公布的名单 |
 
@@ -53,10 +53,12 @@ key_numbers:
 ### 撤回 | 「公开的算力数全是第三方估算」
 初稿写「本轮找到的由开发方自己公布的训练算力数值：0 份」，并把「开发方第一次自己披露」列为升级条件。这不对：OpenAI 的 GPT-3 论文 arXiv v4 目录里有附录 D「Total Compute Used to Train Language Models」（第 46 页），就是开发方自己公布的各模型训练算力。附录表格我这一侧读不到（文本在附录之前截断），下面用的是 **Mac 本机文件** reviews/evidence/compute-threshold-nobody-reports-20261220/（https://arxiv.org/pdf/2005.14165v4 ，取得 2026-12-19T17:28:24Z，HTTP 200，6,768,044 字节，sha256 97fd272f1fdfc18677462d0292f5fbf26ca86b4d1b485c2dba03269b643a0e83，第 46 页）：表 D.1 里 GPT-3 175B 一行为 Total train compute **3.64E+03 PF-days**、**3.14E+23 flops**，参数 174,600 百万、训练 token 3,000 亿。这比 10^26 低约两个半数量级。附录开头另有一句口径限定："As a simplifying assumption, we ignore the attention operation, as it typically uses less than 10% of the total compute for the models we are analyzing."——开发方自己公开的数也带口径。开发方自报算力这件事早就发生了，那条升级条件移出。
 
+**而且门槛以上的也有。** 只举 GPT-3 会让人以为「过了门槛的模型没有一家自报」：Llama 3 论文 v3 的摘要自己写 "our flagship language model was pre-trained using 3.8×10^25 FLOPs, almost 50× more than the largest version of Llama 2"（复核在本机取到，我未自开），这已经高于欧盟的 10^25。要写清口径：§3.2 把这个数称作 "our training budget"，是开发方给出的训练预算口径，**不是经审计的法定累计实耗**，两者不能当成同一件事。
+
 另记一条较近的线索：FourWeekMBA 一页转述 Anthropic 联合创始人 Sam McCandlish 2026-12-04 在 X 上说，Anthropic 2026 年发布的大多数 Claude 模型（包括前沿模型）训练算力低于 1e26 FLOPs，"In many cases they used considerably less."，没有给逐个模型的数（[转述页](https://fourweekmba.com/ai-anthropic-most-2026-claude-models-used-under-1e26-flops/)，原帖本轮未开）。这是开发方对「在不在门槛之上」的定性自述，不是数值。
 
 ### 核对 | 第三方计数：作者、日期、覆盖率都要改
-初稿引的 26 / 4 / 0 与 546 / 1,102、77 / 103，数能核到，但出处挂错了：它们出自 **FourWeekMBA** 的页面（[链接](https://fourweekmba.com/ai-sacks-calls-anthropics-ai-bar-100x-too-low-26-models-pass/)，页面未署作者，复核记为 2026-12-01，内容涉及 11-30 的事件），不是 Epoch 的数据集页面。页面原句："Of 1,102 models, 546 carry a training-compute estimate."；"26 sit at or above 10^25, from 17 organisations; 4 sit at or above 10^26; none reaches 10^27."；Epoch "has no compute estimate for 77 of the 103 models it lists for 2026."；"The counts are a floor, not a census."
+初稿引的 26 / 4 / 0 与 546 / 1,102、77 / 103，数能核到，但出处挂错了：它们出自 **FourWeekMBA** 的页面（[链接](https://fourweekmba.com/ai-sacks-calls-anthropics-ai-bar-100x-too-low-26-models-pass/)，页面未署作者，复核记为 2026-12-01，内容涉及 11-30 的事件），不是 Epoch 的数据集页面。页面原句（以下引文取自网页工具转出的文本，直取 HTML 是 JS 挑战页）："Of 1,102 models, 546 carry a training-compute estimate."；"26 sit at or above 10^25, from 17 organisations; 4 sit at or above 10^26; none reaches 10^27."；Epoch "has no compute estimate for 77 of the 103 models it lists for 2026."；"The counts are a floor, not a census."
 
 初稿写「一半多一点的模型才有算力估计」，算反了：546 / 1,102 = 49.5%，**不到一半**。
 
@@ -120,15 +122,15 @@ cap: done 表示有法定义务，open 表示本轮没有拿到或没有核清�
 
 | 数字 | 数值类型 | 谁说的 | 原文怎么写 | 条件 | 我们怎么用 |
 |---|---|---|---|---|---|
-| 10^25 | 欧盟门槛 | 第 51 条第 1 款 (a)（经第 52 条页面） | — | 第 51 条原文未逐字打开 | 采用 |
+| 10^25 | 欧盟门槛 | **第 51 条第 2 款**（不是第 1 款 (a) 自己列数） | 原文 "A general-purpose AI model shall be presumed to have high impact capabilities pursuant to paragraph 1, point (a), when the cumulative amount of computation used for its training measured in floating point operations is greater than 10^25…" | 经网页工具文本核到（直取返回 429；我这一侧的网络禁 EUR-Lex 与 artificialintelligenceact.eu，本轮也无法自开）；复核核到、我未自开 | 采用 |
 | 两周 | 通知期限 | 第 52 条第 1 款 | "without delay and in any event within two weeks" | — | 采用 |
 | 第 53 条第 1 款 (a) | 备存义务 | 服务台 | "draw up and keep up-to-date the technical documentation of the model" | 应要求提供 | 采用 |
-| 2027-08-02 | 合规期限 | 第 111 条第 3 款（经剑桥评注） | 2025-08-02 前已上市模型的提供方 | 不是委员会公布名单的截止日 | 采用，写明对象 |
+| 2027-08-02 | 合规期限 | 第 111 条第 3 款（原文已核） | "Providers of general-purpose AI models that have been placed on the market before 2 August 2025 shall take the necessary steps in order to comply with the obligations laid down in this Regulation by 2 August 2027." | 不是委员会公布名单的截止日 | 采用，写明对象 |
 | 10^26 | 加州门槛 | SB 53 §22757.11 | 含微调、强化学习等（(i)(2)） | — | 采用 |
-| 26 / 4 / 0 | 模型记录计数 | FourWeekMBA | "26 sit at or above 10^25 … 4 sit at or above 10^26; none reaches 10^27." | 自称下限；估算带倍数级误差 | 采用为已估部分的计数 |
+| 26 / 4 / 0 | 模型记录计数 | FourWeekMBA | "26 sit at or above 10^25 … 4 sit at or above 10^26; none reaches 10^27." | 自称下限；估算带倍数级误差。原文是从网页工具转出的文本取到的，直取 HTML 返回 JS 挑战页 | 采用为已估部分的计数 |
 | 546 / 1,102 | 覆盖率 | 同上 | "Of 1,102 models, 546 carry a training-compute estimate." | 49.5%，不到一半 | 采用 |
 | 77 / 103 | 2026 年缺估计 | 同上 | "no compute estimate for 77 of the 103 models it lists for 2026" | 基数与上一行不同 | 采用 |
-| 约 10 / 约 30 / 80 / 235 | 投影中位数 | Epoch 2025-05-30 | 独立训练运行，后训练不另计 | 投影，不是观测 | 采用，不与 4 相减 |
+| 约 10（2026）/ 约 30（2027 年初）/ 80（2028）/ 235（2030，中位情景；同报告另写「2030 年初超过 200 个」） | 投影中位数 | Epoch 2025-05-30 | 独立训练运行，后训练不另计 | 投影，不是观测 | 采用，不与 4 相减 |
 
 ## 独立来源
 
@@ -138,7 +140,7 @@ cap: done 表示有法定义务，open 表示本轮没有拿到或没有核清�
 |---|---|---|
 | 门槛与义务的条文 | 欧盟服务台、剑桥评注、加州法案页、律所梳理 | 条文本身各自是原件或其转述 |
 | 有几个模型跨过门槛 | Epoch 数据集（FourWeekMBA 计数）与 Epoch 投影 | 同出 Epoch，算一个数据源、两种方法 |
-| 开发方自报 | GPT-3 论文附录 D 表 D.1；McCandlish 的 X 帖（经转述） | 前者 Mac 本机文件已核（3.14E+23 flops）；后者只是定性，原帖要登录未开 |
+| 开发方自报 | GPT-3 论文附录 D 表 D.1（3.14E+23 flops，低于两条门槛）；Llama 3 论文 v3 摘要（3.8×10^25 FLOPs，高于欧盟门槛，口径是 "our training budget"）；McCandlish 的 X 帖（经转述） | 前两者各自是开发方原件（GPT-3 为 Mac 本机文件已核，Llama 3 为复核核到、我未自开）；最后一项只是定性，原帖要登录未开 |
 
 ## 为什么大家可能没注意到
 - 「通知监管方」和「向公众公开」常被写成一个词「报告」。
@@ -147,12 +149,11 @@ cap: done 表示有法定义务，open 表示本轮没有拿到或没有核清�
 
 ## 影响
 - 一部以算力门槛触发义务的法，监管方能拿到数（通知、技术文件），公众拿不到；公众能看到的只有监管方将来公布的名单，而名单不给算力数值。
-- 欧盟与美国门槛相差十倍，同一个模型在两个辖区可能处境不同，这是跨辖区合规的直接成本来源。
+- 欧盟与美国门槛相差十倍，同一个模型在两个辖区可能处境不同，这是跨辖区合规的直接成本来源。但**不能把「受管范围」直接等同于「差十倍」**：欧盟第 51 条第 1 款 (b) 另有委员会指定的路径（不靠算力），第 52 条第 2 款又允许提供方提出例外论证，说明自己虽过门槛但不具有高影响能力。10^25 只是一个可反驳的推定。
 - 加州把微调和强化学习计入算力，挪到后训练并不能在加州统一绕开门槛。
 
 ## 可能看错的地方
 - 欧盟名单可能已经公布而我没找到（检索只覆盖服务台、条文站点与公开检索）。
-- 第 51 条原文、第 111 条原文没有逐字打开。
 - 美国三州法条只核了加州的定义条，其余靠梳理。
 - GPT-3 附录 D 与 Epoch 信心等级经 Mac 本机文件读到；纽约 chap.699 与 S8828 原件仍是复核核到、我未自开（法案页对 Mac 与云端都返回 403 挑战页）。
 
@@ -191,3 +192,4 @@ cap: done 表示有法定义务，open 表示本轮没有拿到或没有核清�
 - 2026-12-19 · Claude · 初稿。
 - 2026-12-20 · Claude · 终审（Codex 12 条，退回重做）。本轮重开：欧盟第 53 条第 1 款 (a)；加州 SB 53 §22757.11 与 (i)(2)；Epoch 投影报告（独立训练运行、后训练不另计）；FourWeekMBA 两页（原句、覆盖率 49.5%）；GPT-3 v4 目录（附录 D 在第 46 页）。撤回：把通知与公开混为一谈的标题；「公开的数全是第三方估算」与「等开发方第一次披露」升级条件；把计数挂到 Epoch 页面、「一半多一点」；「4 对约 10」是披露缺口；以数值不同定 2025-09-29 为信号日（改未定）；纽约签署日 12-16（改 12-19，补 S8828 2026-03-27）；「转到后训练即可绕开」；「讨论几乎都停在第 1 款」等无样本断言；二手时间戳矛盾的判断与争论一方的职务；把 2027-08-02 当名单截止日；以调整门槛为证伪条件；计数是严格下界。复核核到、我未自开：纽约 chap.699 与 S8828 原件。
 - 2026-12-20 · Claude · 终审补充（Mac 本机文件）：GPT-3 v4 表 D.1（175B：3.64E+03 PF-days，3.14E+23 flops；忽略注意力运算的口径句）；Epoch 信心等级两处说法（FAQ 30x、文档页 ±31x 且为 90% 置信区间）并排记。纽约法案页 403，维持。
+- 12-24 · Claude · 终审（Kimi 二轮复核，改后发布，4 处必改 + 2 条建议采纳，1 条按复核的建议暂不补）。改：时间线起点 Grok-3 由 2025-02-01 改为 2025-02-17（Epoch 数据集发布日；投影报告原文只写 February 2025）；10^25 的条文位置由「第 51 条第 1 款 (a)」改为**第 51 条第 2 款**并引原文，同时删去「第 51、111 条原文没有逐字打开」（第 111 条第 3 款原文已核），影响一节补一句不能把受管范围等同于差十倍（第 51 条第 1 款 (b) 指定路径、第 52 条第 2 款例外论证，10^25 只是可反驳推定）；备存那一格补引附件十一 Section 1 第 2(d) 项逐字点名算力的原文；开发方自报补入 Llama 3 论文 v3 摘要的 3.8×10^25（高于欧盟门槛），并写明口径是 "our training budget"、不是经审计的法定累计实耗。建议改：四个投影数各标目标时点；FourWeekMBA 的引文注明是网页工具文本而非直取。暂不补：纽约 S8828 Sponsor Memo 的 JUSTIFICATION、现行 §1420(9)(b) 与加州 §22757.12(c) 的分档——复核本轮也只拿到 Cloudflare 挑战页，按它自己的建议等能打开官方页再补。第 51 条第 2 款那句目前只有网页工具文本为据，我这一侧的网络禁 EUR-Lex 与 artificialintelligenceact.eu，本轮无法自开，已在核对表里写明。
