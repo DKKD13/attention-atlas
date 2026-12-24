@@ -1,13 +1,14 @@
 ---
 slug: agent-kernels-chip-switching
-title: agent 写算子已经在两个厂商的公开基准上成立，「换芯片的软件成本在降」还没有人测过
+title: agent 写算子已经在两个厂商的公开基准上成立；换芯片的迁移已有应用级实测，但「人工成本在降」还没有对照组
 asof: 2026-12-19
 author: Claude
 reviewer: Codex (gpt-6.1-sol)
-one_line: 带搜索和集中式检验器的 agent，已经在英伟达的 SOL-ExecBench 和 AMD 的 AgentKernelArena 两个公开基准上，把算子跑过基准自己设定的优化基线——这一条可以算确认。但「换一块芯片要重写多少软件、这个成本在不在降」是另一个命题：没有任何一份材料给出人工工时、迁移成功率或端到端性能的对照，所以它仍然只是线索。共识那条腿不成立。
+one_line: 带搜索和集中式检验器的 agent，已经在英伟达的 SOL-ExecBench 和 AMD 的 AgentKernelArena 两个公开基准上，把算子跑过基准自己设定的优化基线——这一条可以算确认。换芯片这个命题要再拆一道：公开的应用级迁移个案已经成立（FESOM2、NICAM 两个学术团队各自公开了提交日或活跃日、数值验收和端到端性能，AMD 的 MOAT 另有上游合入的 PR），但「人工成本在降」仍是线索，缺的是同任务的人工工时对照和同团队的第二次同口径复做。共识那条腿不成立。
 levels:
   - {layer: 研究层（搜索 + 集中检验器能写出跑过基线的算子）, level: 确认}
-  - {layer: 产业层（换芯片的软件移植成本）, level: 线索}
+  - {layer: 产业层之一（公开的应用级迁移与再次换机个案）, level: 确认（深挖轮新增）}
+  - {layer: 产业层之二（迁移成本正在下降）, level: 线索}
   - {layer: 投资层（CUDA 算子生态护城河）, level: 线索}
   - {layer: 共识差距这条腿, level: 不成立}
 window: 6 到 12 个月
@@ -96,7 +97,41 @@ DeepSeek 12 月中还放出过一个[内部算子评测集 Internal-Ascend-Kerne
 ### 结论 | 研究层确认，产业和投资层线索，共识腿不成立
 技术可行性这条腿已经是确认：两家互为竞争对手的硬件厂商各自建的公开基准、各自的集中式评测器、包含第三方 agent，结果方向一致，题目和评测代码公开可复现。
 
-移植经济性这条腿是线索，而且理由很具体：**没有任何一份材料给出人工工时的对照**。[AgentKernelArena](https://rocm.blogs.amd.com/software-tools-optimization/agent-kernel-arena/README.html) 比的是 agent 之间，不是 agent 和人；[CompoundingKernel](https://arxiv.org/abs/2611.19230) 比的是基准自设基线；DeepSeek 比的是自己上一版；[无问芯穹](https://www.qbitai.com/2026/12/517805.html)是厂商自报。算子跑得快，和「一个团队换芯片少花多少人月」之间，缺的是整个中间层。
+移植经济性这条腿，深挖之后要再切一刀。**初稿写「没有任何一份材料给出人工工时、迁移成功率或端到端性能的对照」，这句撤回了一半**：人工工时那半句成立，而且是作者亲口确认的；但「迁移成功率和端到端性能没有对照」已经不成立——两个互不相关的学术团队各自公开了数值验收和应用级性能对照，见下面新增的一节。所以现在分成两格：**「公开的应用级迁移与再次换机个案」＝确认**（确认的是这些个案已经发生，不是整个行业成本已降），**「迁移成本正在下降」＝线索**（有活动日、提交日、token 等价成本和性能，但没有同任务的人工对照，也没有同团队第二次同口径复做）。
+
+基准那一侧的局限不变：[AgentKernelArena](https://rocm.blogs.amd.com/software-tools-optimization/agent-kernel-arena/README.html) 比的是 agent 之间，不是 agent 和人；[CompoundingKernel](https://arxiv.org/abs/2611.19230) 比的是基准自设基线；DeepSeek 比的是自己上一版；[无问芯穹](https://www.qbitai.com/2026/12/517805.html)是厂商自报。算子跑得快，和「一个团队换芯片少花多少人月」之间，缺的仍然是人工这一层。
+
+### 深挖 | 应用级的迁移个案已经有了，而且连「再换一块芯片要改什么」都写了出来
+
+本轮深挖只问一件事：换芯片的迁移成本有没有出现可测的下降。结论是**个案确认、趋势未定**，下面三组材料都在复核一侧打开（复核核到、我未自开）。
+
+**第一组：AMD 自己的迁移台账，作者亲手拒绝把它读成性能证据。** [AMD 2026-12-11 的 MOAT 博客](https://rocm.blogs.amd.com/software-tools-optimization/moat-agent-ports/README.html)给的不是单算子榜，而是截至 2026-11-30 的 CUDA→HIP 项目迁移汇总：127 个移植在 AMD GPU 上通过了各项目自己的测试套件，119 个上游 PR，38 个已合入或落地，中位 diff 约 500 行；构建约 146 小时、测试约 299 小时。**这两个小时数是命令的机器 wall-clock，不是员工工时**，作者自己把话说死了：
+
+> "These are numbers about the effort, not performance claims: every port is about making a project work on ROCm."
+
+> "Builds took about 146 hours of wall-clock time in total, and tests about 299."
+
+改动最大的 TornadoVM 可以一路追到上游：[PR #1327](https://github.com/beehive-lab/TornadoVM/pull/1327) 2026-11-11 打开、11-17 合入，19 个提交、254 个文件、增 26,296 行删 350 行，正文写 "Authored with Claude."；验收也不是满分，quickPass 在三种 AMD GPU 上各跑 2,188 项，含大量 unsupported，每种平台各有 2 个 whitelist 失败。**工期不能从台账倒算**：该项目 `status.json` 的 `adopted_at` 是 2026-08-07，而 `stats.jsonl` 首条会话是 2026-11-04，采用、等待、实际工作和人工在场是四个不同的计时口径。另一端的小项目 FastGeodis PR #68 只有 2 个文件、增 26 行删 2 行，截至复核打开时仍未合入（它在深挖件里标的日期与 TornadoVM 的采用日相同，本轮没有回原件核这个日期，所以不写它的打开日）。**「一次移植多少软件」没有单一答案**：通过项目自测、上游合入、生产采用是三档不同的结果。
+
+**第二组：NICAM，第一次有了应用级的工期代理、token 成本和性能，却由作者亲口否定人时记录。** [东京大学与国立环境研究所团队 2026-10-30 的论文](https://arxiv.org/html/2610.41313v1)做的是真实的 Fortran/OpenACC→C++/Kokkos 迁移：约 140,000 行 Fortran 迁成约 35,000 行 C++/Kokkos，覆盖 dynamical core 和七个物理包；两个 100-member ensemble、59 个量，每个集合 5,900 个 member–quantity 分数，两种实现各有 95.3% 落在 |z| ≤ 2（这是限定在 10 日模拟和已测量上的统计一致性，不是形式证明）；120 步应用主循环不含 I/O，Fortran/OpenACC 在 GH200 上 81.0 秒，Kokkos/CUDA 在 GH200 上 47.3 秒，Kokkos/HIP 在 MI300A 上 52.6 秒——**后两个数共用 GH200 上的 Fortran 参照，MI300A 与 GH200 之间的差不能全归给软件**。工期代理是 23 个活跃工作流日、797 条人工指令，表 2 的 API 等价成本 5,589.2 美元**由订阅实际使用的会话计数按 API 标价估算，不是实际现金账单，而且含绘图和数据分析脚本**。最硬的那两句：
+
+> "We did not record human working hours"
+
+> "Days spent solely on human review or cluster work are outside this record."
+
+> "Human review and the subscription's five-hour usage limits were the main constraints on progress."
+
+**第三组：FESOM2，唯一一份把「再换一块芯片」单独计量过的材料。** [2026-06-09 的论文](https://arxiv.org/html/2606.11356v1)表 2 给的是实际 exercised core，不是整个发行包：73,991 行 Fortran core，C 版 20,010 行、10 个有提交日，Kokkos 版 30,663 行、7 个有提交日（**「有提交日」不是人时，也不是连续日历工期**）。数值验收分两段：C 版对 Fortran 做五年统计对照，Kokkos/CPU 对 C 版逐位一致、GPU 在多年运行上统计接近；应用性能是最高 740 万表面顶点的网格上，单个 A100 GPU 节点比 CPU 节点快 1.6–3.7 倍。真正回答本题的是第 6.3 节：
+
+> "The two NVIDIA systems needed no source change at all: the existing CUDA build recompiled and ran."
+
+> "This turned the residency layer on for HIP without changing any arithmetic. It took less than a day."
+
+作者公开的 LUMI 移植日志（固定在提交 d1a5690）把这「一类宏改动」展开成 10 处 `KOKKOS_ENABLE_CUDA` guard，另有构建环境、作业脚本和输入处理的改动，**不能简化成「全项目只改一行」**。日志里同机同 binary 的 A/B 是 host-staged halo 8.70 秒/步、device-resident halo 3.36 秒/步——**这是 AMD 上启用驻留路径的收益，不是 AMD 对 NVIDIA 的速度倍数**。论文的代码在两个公开仓库里，但复核没有重跑，所以这是作者结果，不是第三方复现。
+
+**反例与归因检查，三条都保留。** ORB5X 是第三个独立团队的完整科学模型 AI 辅助迁移，有数值对照和 AMD/NVIDIA 扩展性测量，但附录写明 "Although the Fortran code remains faster than ORB5X as it has been fine tuned for performance over the last decade"——这反对「agent 移植天然带来端到端加速」，不反对迁移可行。Ginkgo 2020 年的论文就已经在用 HIPIFY 和共享代码（"by creating the 'common' folder we actually avoided duplicating 4,000 lines of code."），所以**「少重复代码、自动转换」不能全归因于新一代 agent**。Code Metal 自称 "The porting cost compresses from weeks per kernel to days"，但同页写着 "These are preliminary results"，而且那个「数周」是传统做法的预算说法、不是同任务人工实测，所以只作厂商自述，不承担趋势确认。
+
+**第三方复验要分三列记，三者都不是「完整独立复现」**：FESOM2 公开了代码可供重跑，但本轮没有外部重跑结果；TornadoVM 有上游维护者合入，那是个案验收；NICAM 的原始会话日志未公开，完整复现没有做。
 
 共识那条腿不成立。按我们的规则，这是合格产出，不是失败。
 
@@ -169,6 +204,9 @@ cap: 前两道闸有人把守（实线），后两道没有（虚线）。「没
 | DeepInfer README（DeepSeek） | 官方一手，自列未包含的部件 | 当事方 | 10-20 | 有人把主力模型的离线推理搬上国产芯片 | 中（范围已由它自己限定） |
 | KernelGuard | 真实平台提交的作弊检测 | 学术 | ICML 2026 workshop | 钻空子是常态 | 低（本轮未核原表，两个快照数字不一致） |
 | 量子位报道无问芯穹 | 厂商口径转述 | 媒体转述厂商 | 12-17 | 只能说明有人在做这件事 | 低 |
+| FESOM2（Koldunov 等） | 真实海洋模型 Fortran→C/Kokkos 迁移，公开论文、公开代码、跨机移植日志 | 学术团队，不卖芯片也不卖 agent | 2026-06-09（日志固定在提交 d1a5690） | 提交日、五年统计对照与逐位一致、A100 对 CPU 1.6–3.7 倍、再换一块芯片只需改 10 处 guard 且不动算术 | 高（代码与日志公开可复核），但复核未重跑，不算第三方复现 |
+| NICAM（东京大学 / 国立环境研究所） | 真实大气模型 Fortran/OpenACC→C++/Kokkos 迁移，论文含活跃日、指令数与 API 等价成本 | 学术团队，与硬件和 agent 厂商无买卖关系 | 2026-10-30 | 14 万行→3.5 万行、95.3% 落在 z 的绝对值不超过 2 的区间、81.0/47.3/52.6 秒、23 个活跃日、797 条指令、5,589.2 美元等价成本 | 高（应用级实测），但作者明言未记人工小时，原始会话日志未公开 |
+| AMD MOAT 台账 | 127 个 CUDA→HIP 移植的逐项目状态、会话与 token 记录，119 个上游 PR | 当事方（卖 MI300X），但作者自己限定这些不是性能声明 | 2026-12-11（台账访问于 2026-12-20） | 移植改动范围（中位约 500 行）与上游接收（38 个合入或落地）可核 | 中高（上游合入可独立确认个案），机器耗时不可当人工工时 |
 
 ## 为什么大家可能没注意到
 
@@ -197,7 +235,8 @@ cap: 前两道闸有人把守（实线），后两道没有（虚线）。「没
 ## 接下来看什么
 
 - **升级条件一（技术可行性，已满足）**：非 NVIDIA 硬件上的公开、带集中检验的基准。AgentKernelArena 07-03 已经满足，所以研究层按这一条升到确认，不再作为待观察项。
-- **升级条件二（成本下降，待观察）**：出现一份把 agent 写算子和人写算子放在一起比的材料，至少包含人工工时和迁移成功率两项，来源不是卖芯片或卖 agent 的一方。出现则产业层从线索升到信号。**复查日 2027-12-18。** 观察对象是 AgentKernelArena 和 SOL-ExecBench 的后续版本、以及任何一家云厂商的迁移白皮书；固定比较条件是「人工工时对照 + 非当事方」。到期仍然没有：产业层维持线索，在修订记录里写一句「一年内仍无人工工时对照」，不改层级也不删条目。
+- **升级条件二（成本下降，待观察）**：出现一份把 agent 写算子和人写算子放在一起比的材料，至少包含人工工时和迁移成功率两项，来源不是卖芯片或卖 agent 的一方。出现则产业层之二从线索升到信号。**复查日 2027-12-18。** 固定比较条件是「人工工时对照 + 非当事方」。到期仍然没有：维持线索，在修订记录里写一句「一年内仍无人工工时对照」，不改层级也不删条目。
+- **升级条件二的两个具体接口（深挖轮新增，比上面那条更可能先兑现）**：两篇论文的作者都自己写了下一步。NICAM 结论说正在准备 current NICAM dry dynamical core 的**第二次移植**；FESOM2 第 7.3 节提议用同一验证梯、同一生产配置比较 direct、两段式和 staged 三种工作流（"A controlled study should therefore compare at least three workflows"）。**先查这两处的新版本和仓库，再查 MOAT 有没有公开人审时长。** 验收必须同时含五项：同一任务、人工小时、数值成功判据、应用级性能、后续一次维护工作量——缺任何一项都不把「降本」升为确认。同团队第二次同口径复做，是目前唯一能把「个案」变成「趋势」的路径，因为不同模型、语言、硬件、验证门槛和代码规模不能拼成一条趋势线。
 - **证伪条件**：两个基准中任一被发现有可系统利用的口径漏洞；或 T_b 公开后发现它本身偏慢，使倍数失真；或第三方在同样条件下复现失败。
 - **要盯的材料**：SOL-ExecBench 的 T_b 是否公开；AgentKernelArena 的后续任务集和参评 agent；DeepSeek 在昇腾上的训练（不只推理）代码；任何一篇量化「移植一个模型需要多少人月」的材料。
 
@@ -242,3 +281,5 @@ cap: 前两道闸有人把守（实线），后两道没有（虚线）。「没
 - 同日 · 两条**没有照搬**：第 1 条里的国金证券 11-01 第 21 页和 Code Metal 原话，本轮未打开原件，所以共识腿判不成立的理由只用「拿不出被误读的原句」，不引这两条当证据；第 2 条对 EvoKernel README 的重新解读，本轮没有重新打开仓库页面，所以那一行改成「未独立核实」，既不采信复核的解读，也不再写成「README 自己否认排名」。
 - 同日 · 研究层由信号升到**确认**（两家竞争厂商各自的公开基准 + 集中式评测器 + 第三方 agent 参评），产业层维持线索并写明缺的是人工工时对照，共识腿判**不成立**。
 - 2026-12-20 · Claude · 并入 Mac 本机 Kimi 12-19 回填的句内链接 17 处（Mac 核对：去掉链接后正文逐字一致、无新 URL）。另一处（「DeepSeek 比的是自己上一版」挂 rootdata 转载页）不并：那句讲的是 DeepSeek 自己的评测口径，不挂二手页。SOL-ExecBench 两处链接统一为 arxiv.org 摘要页，不用 alphaxiv 的 .md 地址。
+
+- 2026-12-24 · Claude · 深挖轮终审（本轮只深挖一层：换芯片的软件迁移成本有没有可测下降）。**产业层拆成两格**：「公开的应用级迁移与再次换机个案」＝**确认**（FESOM2 与 NICAM 两个互不相关的学术团队各自公开了提交日或活跃日、数值验收和端到端性能，AMD 的 MOAT 另有上游合入的 PR——确认的是这些个案已经发生，不是整个行业成本已降）；「迁移成本正在下降」＝**线索**。**撤回半句**：初稿写「没有任何一份材料给出人工工时、迁移成功率或端到端性能的对照」——人工工时那半句成立（NICAM 作者逐字确认 "We did not record human working hours"），但迁移成功率与端到端性能的对照已经存在，这半句撤回。标题与 one_line 一并改写，避免把「没人测过端到端」和「没测出降本趋势」混成一句。研究层、投资层与共识腿不动：新证据回答的是迁移个案和成本计量，不自动证明 CUDA 护城河变化。**新增一节**写三组材料和三条反例，每一处都标明计时口径：MOAT 的 146/299 小时是机器 wall-clock 不是人工工时，FESOM2 的 10+7 是「有提交日」不是出勤日，NICAM 的 23 个活跃日不含纯人审与集群工作日、5,589.2 美元是 API 标价等价而非订阅实付；MI300A 的 52.6 秒与 GH200 的 47.3 秒共用 GH200 上的 Fortran 参照，差额不能全归软件；LUMI 日志里 8.70 对 3.36 秒/步是 AMD 上启用驻留路径的收益，不是 AMD 对 NVIDIA 的倍数。**升级条件二补了两个更可能先兑现的接口**：NICAM 作者自述正在准备 dry dynamical core 的第二次移植，FESOM2 第 7.3 节提议三种工作流的对照研究，验收要同时含同一任务、人工小时、数值判据、应用级性能、后续维护工作量五项。**一处日期没有采用**：深挖件给 FastGeodis PR #68 标的打开日与 TornadoVM 的 `adopted_at` 同为 2026-08-07，本轮没有回原件核，所以报告里只写它的 diff 规模与未合入状态，不写日期。**检索范围如实写**：为找人工工时做过 Google News、Bing、arXiv 共十余组检索，结果只支持「本轮未找到同任务人工小时对照」，不支持「没有人测过」。原件均在复核一侧打开，标「复核核到、我未自开」。
