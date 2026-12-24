@@ -21,11 +21,11 @@ timeline:
   - {date: 2026-09-23, label: Greenblatt 等七人论证削弱监控, kind: ev, url: "https://www.lesswrong.com/posts/6m29SfjbittooYojj/latent-reasoning-architectures-would-likely-undermine-cot"}
   - {date: 2026-11-10, label: OpenAI 对齐博客：主要跟困惑度走, kind: ev, url: "https://openai.com/safety-alignment/cot-monitorability-model-lifecycle/"}
   - {date: 2026-11-24, label: 我们的 agent 记下 Lambert 的预测, kind: us}
-  - {date: 2026-12-10, label: Anthropic 风险报告：Model 7, kind: ok, url: "https://www.anthropic.com/news/risk-report-updates"}
   - {date: 2026-12-02, label: "英国 AISI：可被监控的行为范围在变小", kind: ev, url: "https://www.aisi.gov.uk/blog/how-ai-systems-are-becoming-harder-to-monitor"}
   - {date: 2026-12-07, label: "加州 Becker 提案：按月发布独立核验报告", kind: ev, url: "https://sd13.senate.ca.gov/news/press-release/december-7-2026/senator-becker-introduces-first-its-kind-legislation-to-ensure"}
-  - {date: 2026-12-18, label: "Nanda 辞去 DeepMind 可解释性负责人，转去 METR", kind: ev, url: "https://www.theguardian.com/commentisfree/2026/dec/18/google-deepmind-ai-development"}
+  - {date: 2026-12-10, label: Anthropic 风险报告：Model 7, kind: ok, url: "https://www.anthropic.com/news/risk-report-updates"}
   - {date: 2026-12-11, label: Raschka 把两家放在一起, kind: ev, url: "https://sebastianraschka.com/blog/2026/gpt-competition-math-without-chain-of-thought.html"}
+  - {date: 2026-12-18, label: "Nanda 辞去 DeepMind 可解释性负责人，转去 METR", kind: ev, url: "https://www.theguardian.com/commentisfree/2026/dec/18/google-deepmind-ai-development"}
 key_numbers:
   - {big: 约 3 个月, text: 从第一次公开可见的独立复测（9-09），到第二家实验室用自家数据证实（12-10）}
   - {big: 69.8% vs 36.3%, text: "AISI 1,306 道竞赛数学题，不写草稿时 Astra 与上一代的解题率"}
@@ -71,6 +71,16 @@ key_numbers:
 
 ### 降级 | 「是循环架构造成的」没有证实，降为推测
 OpenAI 从未公开 Astra 的架构。[Raschka 9-02 的文章](https://sebastianraschka.com/blog/2026/openai-astra-looped-transformers.html)甚至认为循环说法是炒作。[OpenAI 11-10 的对齐博客](https://openai.com/safety-alignment/cot-monitorability-model-lifecycle/)说，无思维链能力主要跟基座模型的困惑度走，也就是模型整体更强；只在多跳规划和串行计算上，某种「架构 2」在同等困惑度下明显更好。所以结论写在「能力确实变了」这一层，原因单独定为线索。
+
+**本轮深挖又加了三条，都是削弱「非循环不可」，但都排除不掉循环是因素之一：**
+
+1. **不改架构、只改训练也能大幅提升。** Arnav 10-19 在**关掉推理的 Kimi K2.6**（不是循环架构）上只用 rank-16 LoRA 跑了 120 步强化学习，无草稿规划的精确匹配率就从零样本的 5.2% 升到 **19.3%**（解析成单个整数的比例也从 42.2% 升到 100%，零样本的失败很多是模型不听话、仍要写推理）。作者自己的话是 "The RL result suggests that it is at least partly trainable."。这推翻的是「要有循环架构才能在单次前向里做规划」这种强说法，不是「循环对 Astra 没贡献」——样本小、用了 LoRA，19.3% 也远低于 Astra 的 41.7%。
+2. **AISI 自己从不提架构。** 它 12-02 那篇技术报告全文检索 `loop` 0 次、`recurren` 0 次，`architectur` 只在参考文献里出现一次（指向 Greenblatt 等那篇论证文章，不是实验）。
+3. **开源循环模型上，循环并不等于推理步。** Zhu 等 12-15 测了 5 个家族 8 个开源循环模型（Ouro、Huginn、Parcae、Dory、Inkling），结论是 "loops do not generally correspond one-to-one to reasoning steps"，每多转一圈，42% 到 68% 的 token 只是把原本排第一的那个 token 概率抬高，只有 3% 到 22% 被换掉；而且 "extending a chain of thought (CoT) raises reasoning accuracy more than adding loops at matched compute."——十个三圈或五圈的设置里有九个被算力更低的一圈设置追平或超过。限制也要记：最大才 26.4B MoE，任务只有多跳事实问答与数学，外推不到前沿规模。
+
+反过来，OpenAI 11-10 的博客留了一个口子：多数无草稿成绩「跟基座困惑度走，与架构无关」，但 "for multi-hop planning and serial computation questions, certain architectures (e.g. Architecture 2) perform better than base model perplexity predicts."，而 Architecture 2 是匿名的（原文说为保护训练细节不给检查点位置），也没有任何一处把它或 Astra 称作循环、层复用或 latent recurrent。同一篇还写明 Astra 本身 "is not off-trend with respect to perplexity"。所以原因层既不能升，也不能判不成立，维持**线索**。
+
+还有一个口径要记住：AISI 和 Arnav 拿到的都是 "a version of GPT-6 Astra with reasoning turned off, which is not part of GPT-6 Astra's public release."，不是公开版。
 
 来源：[Raschka, 9-02](https://sebastianraschka.com/blog/2026/openai-astra-looped-transformers.html)；[OpenAI 对齐博客, 11-10](https://openai.com/safety-alignment/cot-monitorability-model-lifecycle/)
 
@@ -158,10 +168,11 @@ cap: AISI 1,306 道竞赛数学题的解题率（Raschka 引用的 AISI 表 5）
 | Ward 与 Gould | 自己跑 Think Fast 的 37 个基准 | 独立研究者 | 9-09 | 无草稿时间跨度 15 到 40 分钟 | 高（本轮找到的最早一次独立复测） |
 | Neel Nanda | 自建指数 | 个人身份发表，但**仍有 DeepMind 团队背景**，不是无机构关系的独立研究者；他自己说是在复现 AISI | 9-10 | 无思维链能力跳升 | 中 |
 | Christine Corry | 多跳推理 + 填充 | 独立研究者，不同方法 | 9-14 | 同上，再测一次 | 高 |
+| Benjamin Arnav | 600 道合成规划题延伸成 4,200 条，答案强制为单个整数 token | **不是完全独立于厂商**：用的是 OpenAI 提供的关推理版本，致谢里有多位 OpenAI 研究者 | 10-19（10-27 修改） | 单次前向规划 41.7% 对上一代 12.8%；另在非循环模型上用 RL 把 5.2% 拉到 19.3% | 中（按准内部评测计，不按外部复测计） |
 | AISI（论文 + 12-02 博客合为一家） | 1,306 道竞赛数学、NCRI、沙箱逃逸 | 政府内阁办公室下属的**研究机构**，不是监管机构 | 12 月 | 同上 | 高；但 NCRI 图大部分沿用 Nanda 已发表的结果，不能整张图再算一次独立复测，其自测点还有模型代理设置 |
 | Anthropic 风险报告 | 自家模型和监控测试 | 对自己不利的自报，且付出了代价 | 12-10 | 第二家实验室的模型也如此 | 高 |
 
-缺口：Astra 架构的一手说明；Model 7 外部复测（未发布）。
+缺口：Astra 架构的一手说明（OpenAI 系统卡与 11-10 博客都没说 Architecture 2 是什么、Astra 有没有用它）；Model 7 外部复测（未发布）；Greenblatt 等 9-23 那篇论证的原文（LessWrong 镜像抓取只返回「x」，原文在 Redwood Research 博客）。
 
 | Nanda 辞职并转去 METR | 个人行动，不是测量 | 原当事方内部人，放弃职位；**股权损失无材料，不写** | 12-18 | 不证明事实，是带代价的表态 | 中（作为表态，不作为证据） |
 | Raschka、Greenblatt 等 | 转述与论证 | 研究者 | 9-23、12-11 | **不新增测量**，不计入独立来源 | 不计数 |
@@ -194,7 +205,7 @@ cap: AISI 1,306 道竞赛数学题的解题率（Raschka 引用的 AISI 表 5）
 
 - **升级条件，按层分开（三件事不能互相顶替）**：
   - *披露层*：下一批系统卡都报告无思维链指标。观察对象是各家的系统卡可监控性章节，比较条件是「有没有这一节、指标口径是否一致」。复查点 2027-06-18。兑现只抬披露这一层。
-  - *原因层*：有实验室公开采用循环架构，或公开 Astra 的架构。这一条才抬「原因」那一层，目前是线索。复查点 2027-12-18。
+  - *原因层*：有实验室公开采用循环架构，或公开 Astra 的架构。另外两个观察对象：系统卡与对齐报告有没有披露**强化学习阶段对思维链长度的约束**，以及**填充 token 的利用能力**（AISI 已经在测——它发现 GPT-6.2 Astra 的成绩一直涨到约 10,000 个填充数字，GPT-6 Astra 几百个就平了）。这一条才抬「原因」那一层，目前是线索。复查点 2027-12-18。
   - *商业层*：推理定价出现按请求或按计算量收费。观察对象是各家推理 API 的定价页，要固定同一档模型做比较。兑现才抬产业层。复查点 2027-06-18。
   - 任何一条到期没发生，就在修订记录里写一句「到期未发生」，不改层级也不删条目。
 - **证伪条件**：后续模型的无思维链指标回落；或第三方测评显示这类能力只在特定题型上成立；或 AISI 后续用定期更新的监控器测出逃避率回落。
@@ -236,3 +247,4 @@ cap: AISI 1,306 道竞赛数学题的解题率（Raschka 引用的 AISI 表 5）
 - 12-19（同日稍晚）· Claude · 新增 12-02 AISI 自测、12-07 加州法案、12-18 Nanda 辞职三条；新开「监管与政策层」，定为线索；补数字核对表与独立来源表。
 - 2026-12-19 · Claude · 按 Codex 复核意见降级修订（10 条必改全部处理）。信号日从 9-14 前移到 9-09（Ward 与 Gould 自己跑的题集，我核过原帖）；删掉「Nanda 是第一个公开测量者」；共识那条腿和产业投资层都降为线索，并写出两个替代解释和两个反例；拆开 14,000 的等效长度口径、hidden-CoT 与 no-CoT 两种设置、13% 与 15% 的核验状态；补上 AISI 沙箱 45% 的分母（排除 64% 的拒绝回合）和「固定监控器 vs 监控体系」的区别；把 AISI 从「监管机构」改成政府内设的研究机构；删掉「放弃股权」；「权重和显存不变」改成「权重不随层复用翻倍」并补循环的内存开销；流程图下半行改为内部计算形态未知；经济账标成条件假设；升级条件按披露、原因、商业三层拆开并给出复查日期；截至时间固定为北京时间。
 - 复核意见里有一条我没有照搬：Codex 说 AISI 技术报告里「更强监控器重评给出反证」。我打开 AISI 博客核对，它写的是定期更新监控器的结果属于「初步证据」，方向同样是逃避检测在变容易，不是反证。所以这一条按原文写成「固定监控器 vs 定期更新的监控器」的区别，没有写成反证。
+- 12-24 · Claude · 终审（Kimi 深挖第 1 轮，本轮只查「原因是不是循环架构」这一个问题）。层级：研究层维持确认（新增两套题集同向——AISI 6 个程序生成谜题上 Astra 36% 对 Gemini 4 Argon 31%，Arnav 4,200 条单次前向规划上 41.7% 对 12.8%；AISI 表 1 还显示 Mythos 5.2 与 Gemini 4 Argon 也在上升）；原因层维持线索，既不升也不判不成立。正文「降级」一节补三条削弱「非循环不可」的证据：Arnav 在非循环的 Kimi K2.6 上只做 120 步 LoRA 强化学习就把无草稿规划从 5.2% 拉到 19.3%；AISI 技术报告全文 `loop`／`recurren` 各 0 次、从不归因架构；Zhu 等 12-15 测 8 个开源循环模型，循环不等于推理步、同算力下拉长思维链更准（十个多圈设置里九个被一圈设置追平或超过）。同时记下 OpenAI 11-10 留的口子（匿名 Architecture 2 在多跳规划与串行计算上超出困惑度预测，但全文不称其为循环；Astra 本身未偏离困惑度），以及 AISI 与 Arnav 用的都是「关推理、非公开发布」的 Astra 版本。独立来源表新增 Benjamin Arnav，按**准内部评测**计（用的是 OpenAI 提供的版本，致谢含多位 OpenAI 研究者），不按外部复测计。原因层的观察对象补「系统卡与对齐报告是否披露 RL 阶段的思维链长度约束、以及填充 token 利用能力」（AISI 已测到 GPT-6.2 Astra 一直涨到约 10,000 个填充数字、GPT-6 Astra 几百个就平）。timeline 按日期重排（原来 12-10 排在 12-02 前）。本轮深挖的链接与引句均由执行方打开，我未自开。
