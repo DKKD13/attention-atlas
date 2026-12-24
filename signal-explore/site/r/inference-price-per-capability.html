@@ -4,7 +4,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Noto+Serif+SC:wght@400;600;700&display=swap">
 <meta name="claude:search" content="中文信号判断路线报告集：每份报告讲一个正在发生的 AI 或半导体变化，按判断顺序写先看到什么、核对了什么、为什么升级或降级，附原理示意图、数字核对表、独立来源表和原文链接。版式像周刊社论页，白底黑字配红色强调。">
-<meta name="description" content="「同等成绩的推理价格在快速下降」有多家各自测过：a16z 2024-11-12（MMLU 固定门槛，每年约 10 倍），Epoch 2025-03-12（9 到 900 倍，视成绩线而定），MIT 一组 2025-11-28（每年约 5 到 10 倍），Epoch 2026-09-22（每季度约 47%，约每年 13 倍）。初稿把四种东西接成了一条线：固定成绩的 token 单价、固定成绩的评测费用、旗舰输入单价的拟合、真实买方账单。拆开以后，「跑前沿模型越来越贵」只有 MIT 一组的估计（每年 3 到 18 倍），武汉大学那篇的 R² = 0.031 说的是旗舰输入单价拟合不出指数下降，不能拿来当第二家确认。每任务费用有人测过（WeirdML），缺的是真实买方账单的完整序列。">
+<meta name="description" content="「同等成绩的推理价格在快速下降」有多家各自测过：a16z 2024-11-12（MMLU 固定门槛，每年约 10 倍），Epoch 2025-03-12（9 到 900 倍，视成绩线而定），MIT 一组 2025-11-28（每年约 5 到 10 倍），Epoch 2026-09-22（每季度约 47%，约每年 13 倍）。初稿把四种东西接成了一条线：固定成绩的 token 单价、固定成绩的评测费用、旗舰输入单价的拟合、真实买方账单。拆开以后，「跑前沿模型越来越贵」只有 MIT 一组的估计（每年 3 到 18 倍），武汉大学那篇的 R² = 0.031 说的是旗舰输入单价拟合不出指数下降，不能拿来当第二家确认。每任务费用有两家测过（WeirdML 的每任务平均花费，口径是 2025 年夏价格回填；Erol 等的 cost-of-pass），缺的是真实买方账单的完整序列。">
 <style>
 :root{color-scheme:light dark;
 --bg:light-dark(#ffffff,#10191e);--ink:light-dark(#121212,#e9eef0);--mute:light-dark(#4d5559,#a9b6bc);
@@ -137,13 +137,13 @@ p,li{text-wrap:pretty}
 </style></head><body>
 <a class="skip" href="#main">跳到正文</a>
 <header class="band top"><div class="wrap">
-<a class="tab" href="../index.html">信息探索报告 · 截至 2026-12-19</a><span class="ver" role="group" aria-label="版本"><a href="inference-price-per-capability.html" data-v="orig" aria-current="page">原文</a><a href="inference-price-per-capability.neon.html" data-v="neon">Neon 润色</a></span><script>(function(){var K='se-ver';document.querySelectorAll('.ver a').forEach(function(a){a.addEventListener('click',function(){try{localStorage.setItem(K,a.dataset.v);var h=document.documentElement;sessionStorage.setItem('se-y',String(window.scrollY/Math.max(1,h.scrollHeight-h.clientHeight)))}catch(e){}})});try{var y=sessionStorage.getItem('se-y');if(y!==null){sessionStorage.removeItem('se-y');addEventListener('load',function(){var h=document.documentElement;scrollTo(0,parseFloat(y)*(h.scrollHeight-h.clientHeight))})}}catch(e){}})();</script>
+<a class="tab" href="../index.html">信息探索报告 · 截至 2026-12-19</a>
 <h1>「推理一年降十三倍」数的是达到同一成绩线的最低价，不是同一个模型，也不是买方账单</h1>
-<div class="tiers"><span class="tier l3">测量层（达到固定成绩线的最低价在下降）：确认（多家各自测过；至少两家共用 Artificial Analysis 的价格或聚合方法）</span><span class="tier l0">倍数层（一年降几倍）：不定级（基准、成绩线、计价口径、平均方法都影响数值）</span><span class="tier l1">前沿层（跑前沿模型的开销在上升）：线索（只有 MIT 一组的估计）</span><span class="tier l0">「旗舰价 R² = 0.031 证明越来越贵」：不成立（那是输入单价的指数下降拟合不出来）</span><span class="tier l3">每任务费用：确认（WeirdML 已报告）</span><span class="tier l0">真实买方账单：空白（没有完整序列）</span><span class="tier l0">共识差距这条腿：不成立</span><span class="tier l0">投资层：不定级</span></div>
+<div class="tiers"><span class="tier l3">测量层（达到固定成绩线的最低价在下降）：确认（多家各自测过；至少两家共用 Artificial Analysis 的价格或聚合方法）</span><span class="tier l0">倍数层（一年降几倍）：不定级（基准、成绩线、计价口径、平均方法都影响数值；MIT v2 表 1 里 SWE-V 的 90% 区间下界 0.680、上界 32.156，连「不变」都排除不掉）</span><span class="tier l1">前沿层（跑前沿模型的开销在上升）：线索（只有 MIT 一组的估计）</span><span class="tier l0">「旗舰价 R² = 0.031 证明越来越贵」：不成立（那是输入单价的指数下降拟合不出来）</span><span class="tier l3">每任务费用：确认（WeirdML 与 cost-of-pass 两种口径各自报告过）</span><span class="tier l0">真实买方账单：空白（没有完整序列）</span><span class="tier l0">共识差距这条腿：不成立</span><span class="tier l0">投资层：不定级</span></div>
 <p class="tierkey">灰色虚框＝非定级或另记类收尾（不成立／空白／未证实／不定级／另记），不是禁用，也不是没加载完。</p>
-<p class="lede">「同等成绩的推理价格在快速下降」有多家各自测过：a16z 2024-11-12（MMLU 固定门槛，每年约 10 倍），Epoch 2025-03-12（9 到 900 倍，视成绩线而定），MIT 一组 2025-11-28（每年约 5 到 10 倍），Epoch 2026-09-22（每季度约 47%，约每年 13 倍）。初稿把四种东西接成了一条线：固定成绩的 token 单价、固定成绩的评测费用、旗舰输入单价的拟合、真实买方账单。拆开以后，「跑前沿模型越来越贵」只有 MIT 一组的估计（每年 3 到 18 倍），武汉大学那篇的 R² = 0.031 说的是旗舰输入单价拟合不出指数下降，不能拿来当第二家确认。每任务费用有人测过（WeirdML），缺的是真实买方账单的完整序列。</p>
+<p class="lede">「同等成绩的推理价格在快速下降」有多家各自测过：a16z 2024-11-12（MMLU 固定门槛，每年约 10 倍），Epoch 2025-03-12（9 到 900 倍，视成绩线而定），MIT 一组 2025-11-28（每年约 5 到 10 倍），Epoch 2026-09-22（每季度约 47%，约每年 13 倍）。初稿把四种东西接成了一条线：固定成绩的 token 单价、固定成绩的评测费用、旗舰输入单价的拟合、真实买方账单。拆开以后，「跑前沿模型越来越贵」只有 MIT 一组的估计（每年 3 到 18 倍），武汉大学那篇的 R² = 0.031 说的是旗舰输入单价拟合不出指数下降，不能拿来当第二家确认。每任务费用有两家测过（WeirdML 的每任务平均花费，口径是 2025 年夏价格回填；Erol 等的 cost-of-pass），缺的是真实买方账单的完整序列。</p>
 <p class="meta">信号日 未定 · 窗口 6 到 12 个月 · 作者 Claude · 复核 Codex（退回重做）→ Claude 终审</p>
-<div class="track dense"><div class="base"></div><div class="span" style="left:0.4%;width:88.2%"></div><div class="dot start" style="left:0.4%" title="2024-11-12"></div><div class="dot ev" style="left:16.0%" title="2025-03-12"></div><div class="dot ev" style="left:40.5%" title="2025-09-17"></div><div class="dot ev" style="left:49.9%" title="2025-11-28"></div><div class="dot ev" style="left:64.8%" title="2026-03-23"></div><div class="dot ev" style="left:65.7%" title="2026-03-30"></div><div class="dot ok" style="left:88.6%" title="2026-09-22"></div><span class="lab" style="left:0.4%;top:0px" title="11-12 a16z：固定 MMLU 门槛（42 与 83），同等性能的成本每年约降 10 倍；价格取自互联网档案">11-12 a16z：固定 MMLU 门槛（42 与 83），同等性能的成本每年约降 10 倍；价格取自互联网档案</span><span class="lab r" style="left:88.6%;top:0px" title="09-22 Epoch 第二版：每季度约 47%、约每年 13 倍">09-22 Epoch 第二版：每季度约 47%、约每年 13 倍</span><span class="lab" style="left:16.0%;top:64px" title="03-12 Epoch 第一版：GPT-4 级 GPQA 成绩每年降 40 倍；跨里程碑 9 到 900 倍">03-12 Epoch 第一版：GPT-4 级 GPQA 成绩每年降 40 倍；跨里程碑 9 到 900 倍</span><span class="lab" style="left:40.5%;top:19px" title="09-17 Ihle：WeirdML 每任务平均费用，两年里常降超过 100 倍">09-17 Ihle：WeirdML 每任务平均费用，两年里常降超过 100 倍</span><span class="lab clamped" style="left:49.9%;top:83px" title="11-28 MIT 一组 v1：固定基准成绩每年约 5 到 10 倍；算法效率约 3 倍；跑前沿模型每年上升 3 到 18 倍">11-28 MIT 一组 v1：固定基准成绩每年约 5 到 10 倍；算法效率约 3 倍；跑前沿模型每年上升 3 到 18 倍</span></div><div class="axis"><span>2024-11-09</span><span>2026-12-19</span></div><ul class="evs show"><li>2024-11-12 a16z：固定 MMLU 门槛（42 与 83），同等性能的成本每年约降 10 倍；价格取自互联网档案（起点） · <a href="https://a16z.com/llmflation-llm-inference-cost/" target="_blank" rel="noopener">原文</a></li><li>2025-03-12 Epoch 第一版：GPT-4 级 GPQA 成绩每年降 40 倍；跨里程碑 9 到 900 倍 · <a href="https://epoch.ai/data-insights/llm-inference-price-trends" target="_blank" rel="noopener">原文</a></li><li>2025-09-17 Ihle：WeirdML 每任务平均费用，两年里常降超过 100 倍 · <a href="https://www.lesswrong.com/posts/ifSBamvobbyB9KWjK/inference-costs-for-hard-coding-tasks-halve-roughly-every" target="_blank" rel="noopener">原文</a></li><li>2025-11-28 MIT 一组 v1：固定基准成绩每年约 5 到 10 倍；算法效率约 3 倍；跑前沿模型每年上升 3 到 18 倍 · <a href="https://arxiv.org/abs/2511.23455v1" target="_blank" rel="noopener">原文</a></li><li>2026-03-23 MIT 一组 v2：历史报价取自 Artificial Analysis；GPQA 年降因子 5.315（90% 区间 2.449–11.534） · <a href="https://arxiv.org/html/2511.23455v2" target="_blank" rel="noopener">原文</a></li><li>2026-03-30 武汉大学 Du：GPT-3 输入价到 Gemini 2.0 Flash 输入价约 600 倍；旗舰输入价指数拟合 R² = 0.031 · <a href="https://arxiv.org/html/2603.28576v1" target="_blank" rel="noopener">原文</a></li><li>2026-09-22 Epoch 第二版：每季度约 47%、约每年 13 倍（确认） · <a href="https://epoch.ai/publications/the-plunging-price-of-thought" target="_blank" rel="noopener">原文</a></li></ul><p class="small">有 2 个时间点在图上放不下标签，完整清单见上方列表。</p><p class="small">红点是信号日（第二个独立方测出），实心蓝点是确认，虚线圈是我们自己的 agent 记下的日子。窄屏下看列表。</p>
+<div class="track dense"><div class="base"></div><div class="span" style="left:0.4%;width:88.2%"></div><div class="dot start" style="left:0.4%" title="2024-11-12"></div><div class="dot ev" style="left:16.0%" title="2025-03-12"></div><div class="dot ev" style="left:40.5%" title="2025-09-17"></div><div class="dot ev" style="left:49.9%" title="2025-11-28"></div><div class="dot ev" style="left:64.8%" title="2026-03-23"></div><div class="dot ev" style="left:65.7%" title="2026-03-30"></div><div class="dot ok" style="left:88.6%" title="2026-09-22"></div><span class="lab" style="left:0.4%;top:0px" title="11-12 a16z：固定 MMLU 门槛（42 与 83），同等性能的成本每年约降 10 倍；价格取自互联网档案">11-12 a16z：固定 MMLU 门槛（42 与 83），同等性能的成本每年约降 10 倍；价格取自互联网档案</span><span class="lab r" style="left:88.6%;top:64px" title="09-22 Epoch 第二版：每季度约 47%、约每年 13 倍（该页 09-23 更新，新引 Demirer, Fradkin &amp; Tadelis 2026，同样估计 AI 降价速度；该文本轮两侧都没打开）">09-22 Epoch 第二版：每季度约 47%、约每年 13 倍（该页 09-23 更新，新引 Demirer, Fradkin &amp; Tadelis 2026，同样估计 AI 降价速度；该文本轮两侧都没打开）</span><span class="lab" style="left:16.0%;top:19px" title="03-12 Epoch 第一版：GPT-4 级 GPQA 成绩每年降 40 倍；跨里程碑 9 到 900 倍">03-12 Epoch 第一版：GPT-4 级 GPQA 成绩每年降 40 倍；跨里程碑 9 到 900 倍</span><span class="lab" style="left:40.5%;top:83px" title="09-17 Ihle：WeirdML 每任务平均费用，两年里常降超过 100 倍">09-17 Ihle：WeirdML 每任务平均费用，两年里常降超过 100 倍</span></div><div class="axis"><span>2024-11-09</span><span>2026-12-19</span></div><ul class="evs show"><li>2024-11-12 a16z：固定 MMLU 门槛（42 与 83），同等性能的成本每年约降 10 倍；价格取自互联网档案（起点） · <a href="https://a16z.com/llmflation-llm-inference-cost/" target="_blank" rel="noopener">原文</a></li><li>2025-03-12 Epoch 第一版：GPT-4 级 GPQA 成绩每年降 40 倍；跨里程碑 9 到 900 倍 · <a href="https://epoch.ai/data-insights/llm-inference-price-trends" target="_blank" rel="noopener">原文</a></li><li>2025-09-17 Ihle：WeirdML 每任务平均费用，两年里常降超过 100 倍 · <a href="https://www.lesswrong.com/posts/ifSBamvobbyB9KWjK/inference-costs-for-hard-coding-tasks-halve-roughly-every" target="_blank" rel="noopener">原文</a></li><li>2025-11-28 MIT 一组 v1：固定基准成绩每年约 5 到 10 倍；算法效率约 3 倍；跑前沿模型每年上升 3 到 18 倍 · <a href="https://arxiv.org/abs/2511.23455v1" target="_blank" rel="noopener">原文</a></li><li>2026-03-23 MIT 一组 v2：历史报价取自 Artificial Analysis；GPQA 年降因子 5.315（90% 区间 2.449–11.534） · <a href="https://arxiv.org/html/2511.23455v2" target="_blank" rel="noopener">原文</a></li><li>2026-03-30 武汉大学 Du：GPT-3 输入价到 Gemini 2.0 Flash 输入价约 600 倍；旗舰输入价指数拟合 R² = 0.031 · <a href="https://arxiv.org/html/2603.28576v1" target="_blank" rel="noopener">原文</a></li><li>2026-09-22 Epoch 第二版：每季度约 47%、约每年 13 倍（该页 09-23 更新，新引 Demirer, Fradkin &amp; Tadelis 2026，同样估计 AI 降价速度；该文本轮两侧都没打开）（确认） · <a href="https://epoch.ai/publications/the-plunging-price-of-thought" target="_blank" rel="noopener">原文</a></li></ul><p class="small">有 3 个时间点在图上放不下标签，完整清单见上方列表。</p><p class="small">红点是信号日（第二个独立方测出），实心蓝点是确认，虚线圈是我们自己的 agent 记下的日子。窄屏下看列表。</p>
 <div class="key"><div><strong>47% / 季度</strong>Epoch 2026-09-22：达到某一成绩水平的成本自 2023 年起每季度约降 47%，约每年 13 倍。换平均方法，GPQA 示例落在 42.9% 到 58.0%</div><div><strong>5.315 倍 / 年</strong>MIT 一组 v2 附录 C 表 1，GPQA 的年降因子，90% 区间 2.449 到 11.534。口径不统一和统计不确定性同时存在</div><div><strong>R² = 0.031</strong>Du 对旗舰档输入单价做指数下降拟合（12 个观测）。说明拟合不出平滑下降，不说明在涨</div></div>
 </div></header><nav class="scroll" aria-label="章节"><a href="../index.html">← 全部报告</a><a href="#route">判断路线</a><a href="#principle">原理</a><a href="#check">核对</a><a href="#read">影响与规律</a><a href="#ledger">来源台账</a><a href="#notes">来源与修订</a></nav><main id="main" tabindex="-1">
 <section class="band sec" id="route"><div class="wrap cols"><div><h2>判断路线</h2><ol class="route">
@@ -225,24 +225,26 @@ p,li{text-wrap:pretty}
 <li>MIT 一组 v2 附录 C 表 1，GPQA-Diamond（Pareto Restricted, All License）的年降因子 <strong>5.315</strong>，90% 置信区间 <strong>[2.449, 11.534]</strong>，n = 53。所以除了口径不统一，统计不确定性本身就很大。</li>
 <li>MIT 一组 v2 §2.1："We collect data on input and output token prices over time by gathering Internet Archive data from Artificial Analysis."</li>
 </ul></li>
-<li class=""><p><span class="mv">改判</span><span class="st">「前沿越来越贵」只有一家，R² = 0.031 不是第二家。</span>初稿把 MIT 的「跑前沿模型每年上升 3 到 18 倍」和 Du 的「旗舰价 R² = 0.031」拼成「两方各自测到」。Du（<a href="https://arxiv.org/html/2603.28576v1" target="_blank" rel="noopener">arXiv 2603.28576v1</a><sup class="led"><a href="#s-959f09c5" title="看这条来源在台账里的原文引句">台账</a></sup>）§3.2 把旗舰档定义为输入价高于每百万 5 美元，§4.2 式 (6) 对旗舰输入价做指数下降拟合 P = 15.79·e^(−0.193t)，表 2 旗舰行 12 个观测（2024.03 至 2026.01），R² = 0.031。作者据此说指数下降对旗舰档基本不适用。<strong>拟合不出下降，不等于在涨。</strong>所以前沿层只剩 MIT 一组的估计，降为<strong>线索</strong>。</p></li>
-<li class=""><p><span class="mv">改正</span><span class="st">600 倍的两个端点。</span>初稿写「名义最低 token 价五年半降约 600 倍」。Du §4.1 的端点是 <strong>GPT-3 输入价每百万 60 美元（2020-06）</strong> 和 <strong>Gemini 2.0 Flash 输入价 0.10 美元（2025-02）</strong>，都是输入价，不是「五年半里的最低价」序列。另记：Du 的引言把 Gemini 2.0 Flash 的时间写成 "By early 2026"，与 §4.1 的 2025-02 不一致。</p></li>
+<li class=""><p><span class="mv">改判</span><span class="st">「前沿越来越贵」只有一家，R² = 0.031 不是第二家。</span>初稿把 MIT 的「跑前沿模型每年上升 3 到 18 倍」和 Du 的「旗舰价 R² = 0.031」拼成「两方各自测到」。Du（<a href="https://arxiv.org/html/2603.28576v1" target="_blank" rel="noopener">arXiv 2603.28576v1</a><sup class="led"><a href="#s-959f09c5" title="看这条来源在台账里的原文引句">台账</a></sup>）§3.2 把旗舰档定义为输入价高于每百万 5 美元，§4.2 式 (6) 对旗舰输入价做指数下降拟合 P = 15.79·e^(−0.193t)，表 2 旗舰行 12 个观测（2024.03 至 2026.01），R² = 0.031。作者据此说指数下降对旗舰档基本不适用。<strong>拟合不出下降，不等于在涨。</strong>所以前沿层只剩 MIT 一组的估计，降为<strong>线索</strong>。还要把这个区间读对：v2 图 9 的 3 到 18 倍是<strong>三个基准各自的整套评测费用拟合速率</strong>（GPQA-D 17.91、SWE-Bench 7.73、AIME 3.01 倍／年，纵轴 "Benchmark Cost (USD)"；同样是读图所得），所以「跑前沿模型越来越贵」说的是「把一整套基准跑完越来越贵」，不是某个模型的单价在涨，也不是谁的账单在涨。</p></li>
+<li class=""><p><span class="mv">改正</span><span class="st">600 倍的两个端点。</span>初稿写「名义最低 token 价五年半降约 600 倍」。Du §4.1 的端点是 <strong>GPT-3 输入价每百万 60 美元（2020-06）</strong> 和 <strong>Gemini 2.0 Flash 输入价 0.10 美元（2025-02）</strong>，都是输入价，不是「五年半里的最低价」序列。两端相隔 <strong>56 个月（4 年 8 个月）</strong>，60 ÷ 0.10 = 600（我的计算）。另记：Du 的引言把 Gemini 2.0 Flash 的时间写成 "By early 2026"，与 §4.1 的 2025-02 不一致。</p></li>
 <li class=""><p><span class="mv">改正</span><span class="st">推理溢价的时间顺序与反弹。</span>初稿写「入场后约两个季度内由 83 倍降至约 0.5 倍」。Du §4.4 表 3 的四行依次是：2024Q3 <strong>83.3</strong>、2024Q4 <strong>18.8</strong>、2025Q1 <strong>0.51</strong>、2025Q2 <strong>23.4</strong>。最后一季反弹回 23.4 倍，初稿漏了。31.5 是这四个比值的<strong>简单平均</strong>，一个只持续一季的 0.51 和其他季度同权。</p></li>
-<li class=""><p><span class="mv">改正</span><span class="st">「每任务费用没人测」与「真实账单缺序列」分开。</span>初稿写「没有任何一方公布每个任务实际花了多少的序列」。Ihle 2025-09-17 的文章（<a href="https://www.lesswrong.com/posts/ifSBamvobbyB9KWjK/inference-costs-for-hard-coding-tasks-halve-roughly-every" target="_blank" rel="noopener">链接</a><sup class="led"><a href="#s-2e46f790" title="看这条来源在台账里的原文引句">台账</a></sup>）在 The WeirdML data 一节给出图表，图注 "the average cost to solve a single task (in 5 iterations/model calls)"，正文说费用 "has dropped dramatically, often by &gt;100x over two years"。所以<strong>每任务费用有人测</strong>；还缺的是<strong>真实买方账单</strong>的完整序列。</p></li>
+<li class=""><p><span class="mv">改正</span><span class="st">「每任务费用没人测」与「真实账单缺序列」分开。</span>初稿写「没有任何一方公布每个任务实际花了多少的序列」。Ihle 2025-09-17 的文章（<a href="https://www.lesswrong.com/posts/ifSBamvobbyB9KWjK/inference-costs-for-hard-coding-tasks-halve-roughly-every" target="_blank" rel="noopener">链接</a><sup class="led"><a href="#s-2e46f790" title="看这条来源在台账里的原文引句">台账</a></sup>）在 The WeirdML data 一节给出图表，图注 "the average cost to solve a single task (in 5 iterations/model calls)"，正文说费用 "has dropped dramatically, often by &gt;100x over two years"。所以<strong>每任务费用有人测</strong>；还缺的是<strong>真实买方账单</strong>的完整序列。</p>
+<p><strong>但这条曲线的口径要写清。</strong> 同一页 "Some caveats" 第 1 项是作者自己写的：“We ran all the models on WeirdML this summer (2025), but attributed those prices to the models back in time.”（复核在本机取到，我未自开）。也就是说，「两年降超 100 倍」是<strong>用 2025 年夏天的价格按模型发布日回填</strong>出来的曲线，不是当年的历史报价，更不是客户账单。</p>
+<p><strong>而且测每任务费用的不止一家。</strong> Erol 等的 cost-of-pass（<a href="https://arxiv.org/abs/2504.13359" target="_blank" rel="noopener">arXiv 2504.13359v1</a>，提交 2025-04-17）附录 C 的 “Table 6: Dollar cost incurred per model per dataset” 已经逐个模型、逐个数据集列了美元费用；附录 D 自己写明这个口径 “neglects indirect or overhead costs … such as subsequent verification costs”（两处均为复核在本机取到，我未自开）。它和 WeirdML 的口径不同（一个是解出一个任务的平均花费，一个是按通过率折算的期望花费），<strong>不能互称复现</strong>，但「只有一家测过每任务费用」这个说法要撤掉。</p></li>
 <li class=""><p><span class="mv">撤回</span><span class="st">信号日 2025-11-28。</span>初稿的判据是「数不同就是独立、数相同就疑似照抄」。这不能当判据：MIT v2 §2.1 写明历史报价取自 Artificial Analysis；Epoch 2025 按 Artificial Analysis 的方法聚合，36 个观察里 9 个（GPT-3、GPT-3.5、Llama 2）由 Epoch 自己补价（同一 Mac 本机文件，Data 第 1 段）；a16z 用互联网档案。至少两家共用 Artificial Analysis 的价格或聚合方法，独立性只到「方法相近、各自重做」。信号日改<strong>未定</strong>。</p></li>
-<li class=""><p><span class="mv">共识腿</span><span class="st">不成立，也不替外界下结论。</span>TechSpot 2026-10-01 的转述（<a href="https://www.techspot.com/news/114055-cost-ai-performance-falling-fast-could-reshape-entire.html" target="_blank" rel="noopener">链接</a><sup class="led"><a href="#s-97c78981" title="看这条来源在台账里的原文引句">台账</a></sup>）第 3 段说分析不看平均价格，而是 "tracks what it costs to get a model to perform at a certain standard"，第 4 段给出 GPQA Diamond 上 "at least 81.25%" 这条线。它自己交代了指标边界。初稿在判了不成立之后，又写「真正把 13 倍当成自己账单会降 13 倍的多半是二手聚合页」「买方其实知道账单在涨」，这两句没有样本，删掉。</p></li>
+<li class=""><p><span class="mv">共识腿</span><span class="st">不成立，也不替外界下结论。</span>TechSpot 2026-10-01 的转述（<a href="https://www.techspot.com/news/114055-cost-ai-performance-falling-fast-could-reshape-entire.html" target="_blank" rel="noopener">链接</a><sup class="led"><a href="#s-97c78981" title="看这条来源在台账里的原文引句">台账</a></sup>）第 3 段说分析不看平均价格，而是 "tracks what it costs to get a model to perform at a certain standard"，第 4 段给出 GPQA Diamond 上 "at least 81.25%" 这条线。它自己交代了指标边界。（这两句引文在直取的页面文本里检索不到，是从网页工具转出的文本里核到的。）初稿在判了不成立之后，又写「真正把 13 倍当成自己账单会降 13 倍的多半是二手聚合页」「买方其实知道账单在涨」，这两句没有样本，删掉。</p></li>
 <li class=""><p><span class="st">分开层级。</span></p><ul>
 <li><strong>测量层</strong>：确认。</li>
 <li><strong>倍数层</strong>：不定级。</li>
 <li><strong>前沿层</strong>：线索。</li>
 <li><strong>「R² = 0.031 证明越来越贵」</strong>：不成立。</li>
-<li><strong>每任务费用</strong>：确认（WeirdML）。</li>
+<li><strong>每任务费用</strong>：确认（WeirdML 与 cost-of-pass，两种口径）。</li>
 <li><strong>真实买方账单</strong>：空白。</li>
 <li><strong>共识腿</strong>：不成立。</li>
 <li><strong>投资层</strong>：不定级。</li>
 </ul></li>
 </ol></div><div><h2 id="principle">原理</h2><h3>四条线各自在动</h3>
-<div class="fig"><div class="lane"><span class="tag">四种东西，四条线</span><span class="box ">固定成绩线的最低单价</span><span class="linkstep"><span class="arr">→</span><span class="box t">更便宜的模型越过成绩线，或已发布模型改价</span></span><span class="linkstep"><span class="arr">→</span><span class="box ">两种通道都算</span></span></div><div class="lane"><span class="tag">固定成绩线的评测费用 &gt; [t]按每题 token 消耗算跑一次分的钱 &gt; Epoch 2026 的 47%／季度</span><span class="box ">某一档的输入单价拟合</span><span class="linkstep"><span class="arr">→</span><span class="box t">旗舰档指数拟合 R² = 0.031</span></span><span class="linkstep"><span class="arr">→</span><span class="box ">拟合不出下降，不等于上涨</span></span></div><div class="lane"><span class="tag">每任务费用与真实账单 &gt; [loop]WeirdML 有每任务费用 &gt; 买方账单缺完整序列</span><span class="box "></span></div><p class="cap">按各来源自己的定义画的示意。四条线回答四个问题，不能接成一条。</p></div>
+<div class="fig"><div class="lane"><span class="tag">四种东西，四条线</span><span class="box ">固定成绩线的最低单价</span><span class="linkstep"><span class="arr">→</span><span class="box t">更便宜的模型越过成绩线，或已发布模型改价</span></span><span class="linkstep"><span class="arr">→</span><span class="box ">两种通道都算</span></span></div><div class="lane"><span class="tag">固定成绩线的评测费用 &gt; [t]按每题 token 消耗算跑一次分的钱 &gt; Epoch 2026 的 47%／季度</span><span class="box ">某一档的输入单价拟合</span><span class="linkstep"><span class="arr">→</span><span class="box t">旗舰档指数拟合 R² = 0.031</span></span><span class="linkstep"><span class="arr">→</span><span class="box ">拟合不出下降，不等于上涨</span></span></div><div class="lane"><span class="tag">每任务费用与真实账单 &gt; [loop]WeirdML 与 cost-of-pass 各有一种每任务费用 &gt; 买方账单缺完整序列</span><span class="box "></span></div><p class="cap">按各来源自己的定义画的示意。四条线回答四个问题，不能接成一条。</p></div>
 <h3>为什么账单可以在单价下降时上涨</h3>
 <p>账单是价格乘用量。推理模型每道题消耗的 token 更多，agent 把一次提问拆成多次调用。所以「每百万 token 更便宜」和「这个月花得更多」可以同时为真；后一半目前没有公开的完整序列。</p></div></div></section><section class="band sec" id="check"><div class="wrap"><h2>数字核对表</h2><p class="twhint">左右滑动看完整表格</p><div class="tw" tabindex="0" role="region" aria-label="表格 1，可横向滚动"><table>
 <thead>
@@ -293,8 +295,16 @@ p,li{text-wrap:pretty}
 <td>跑前沿模型的价格</td>
 <td>MIT v1 摘要</td>
 <td>"rising between 3× to 18× per year"</td>
-<td>只有这一家</td>
+<td>只有这一家；v2 图 9 的图例（复核读图）显示上下端是不同基准各自的整套评测费用速率（GPQA-D 17.91／SWE-Bench 7.73／AIME 3.01 倍每年），不是单个模型</td>
 <td>采用为线索</td>
+</tr>
+<tr>
+<td>5.315 [2.449, 11.534] / 11.664 [5.250, 25.911] / 4.675 [0.680, 32.156]</td>
+<td>每年降幅与 90% 区间</td>
+<td>MIT v2 附录 C 表 1（Pareto Restricted, All License）</td>
+<td>GPQA-Diamond（n=53，R²=0.8304）、AIME（n=42）、SWE-V（n=13）</td>
+<td><strong>SWE-V 的区间含 1</strong>，即在这一个基准上连「不变」都排除不掉</td>
+<td>采用为倍数层不定级的依据</td>
 </tr>
 <tr>
 <td>47% / 季度；约 13 倍 / 年</td>
@@ -349,8 +359,16 @@ p,li{text-wrap:pretty}
 <td>每任务费用</td>
 <td>Ihle 2025-09-17</td>
 <td>"the average cost to solve a single task (in 5 iterations/model calls)"</td>
-<td>WeirdML</td>
-<td>采用</td>
+<td>WeirdML；<strong>价格是 2025 年夏天跑出来后按发布日回填的</strong>，不是历史报价</td>
+<td>采用，条件写全</td>
+</tr>
+<tr>
+<td>每模型每数据集的美元费用</td>
+<td>每任务费用（另一口径）</td>
+<td>Erol 等 2025-04-17 附录 C 表 6</td>
+<td>"Dollar cost incurred per model per dataset"</td>
+<td>cost-of-pass 口径，附录 D 声明不含验证等间接成本</td>
+<td>采用为第二家测过每任务费用的证据，不与 WeirdML 互称复现</td>
 </tr>
 </tbody>
 </table></div><h2>独立来源</h2><p>按命题拆：</p>
@@ -366,7 +384,7 @@ p,li{text-wrap:pretty}
 <tr>
 <td>固定成绩线的最低价在降</td>
 <td>a16z、Epoch 2025、MIT 一组、Epoch 2026</td>
-<td>价格源部分重叠（MIT 用 Artificial Analysis 数据；Epoch 2025 按 Artificial Analysis 方法聚合、自补 9/36；a16z 用互联网档案）；a16z 是价格源最不重叠的一家</td>
+<td>重叠不只在价格侧：MIT v2 §2.1 自己写 "We combine benchmark results from the Epoch AI Benchmark Hub (Epoch AI, 2024) with historical Artificial Analysis price snapshots collected via the Internet Archive"，所以<strong>成绩与消耗量取自 Epoch、价格取自 Artificial Analysis 的档案快照</strong>（2024-04 至 2025-11）；Epoch 2025 按 Artificial Analysis 方法聚合、自补 9/36；a16z 用互联网档案。a16z 是最不重叠的一家</td>
 </tr>
 <tr>
 <td>跑前沿模型越来越贵</td>
@@ -375,8 +393,8 @@ p,li{text-wrap:pretty}
 </tr>
 <tr>
 <td>每任务费用在降</td>
-<td>Ihle（WeirdML）</td>
-<td>一家</td>
+<td>Ihle（WeirdML，2025 年夏价格回填）；Erol 等（cost-of-pass，附录 C 表 6）</td>
+<td>两家，口径不同，不互称复现</td>
 </tr>
 <tr>
 <td>真实买方账单</td>
@@ -402,10 +420,10 @@ p,li{text-wrap:pretty}
 <li><code>write-report</code>：把「单价、评测费用、某档拟合、每任务费用、账单」列成固定的五格。</li>
 <li><code>review</code>：判了共识腿不成立以后，不再在别处替外界下结论。</li>
 </ul></div><div><h2>影响</h2><p><strong>事实层。</strong> 达到固定成绩线的最低价在下降，有多家各自测过；倍数随口径变，从每年约 5 倍到几百倍都有。</p>
-<p><strong>往前推（我的判断）。</strong> 对买方，更有用的不是单价曲线，而是每任务费用与账单。前者已经有人开始测（WeirdML），后者还没有公开的完整序列。</p>
+<p><strong>往前推（我的判断）。</strong> 对买方，更有用的不是单价曲线，而是每任务费用与账单。前者已经有人开始测（WeirdML 与 cost-of-pass 两种口径），后者还没有公开的完整序列。</p>
 <p><strong>投资层：不定级。</strong></p><h2>可能看错的地方</h2><ul>
 <li>Epoch 2025 的 3:1 加权与改价纳入规则，已由 Mac 本机文件核到原句；原句不带「每百万 token」单位。</li>
-<li>MIT 一组 v2 只读到前十万字符；3 到 18 倍的上下端对应哪些模型没核。</li>
+<li>MIT 一组 v2 我自己只读到前十万字符。3 到 18 倍的上下端<strong>不是对应某几个模型</strong>：v2 图 9 的图例是 GPQA-D 17.91 倍／年、SWE-Bench 7.73 倍／年、AIME 3.01 倍／年，纵轴写 "Benchmark Cost (USD)"、横轴 "Release Date"（2024-07 至 2025-07），也就是<strong>不同基准各自的整套评测费用拟合速率</strong>，既不是单个模型的报价，也不是任意用户的账单（这三个倍数是复核<strong>目视读 v2 图 9 的图例</strong>得到的，不是从正文文本里复制的，我也未自开那张图）。</li>
 <li>Du 文中 Gemini 2.0 Flash 的时间前后不一致（2025-02 与 "By early 2026"）。</li>
 <li>Ihle 文中每任务费用的具体美元数没在正文里读到，只有图注与 "&gt;100x over two years"。</li>
 </ul><h2>接下来看什么</h2><ul>
@@ -521,6 +539,7 @@ p,li{text-wrap:pretty}
 </ul><h3>修订记录</h3><ul>
 <li>2026-12-19 · Claude · 初稿。</li>
 <li>2026-12-20 · Claude · 终审（Codex 14 条，退回重做）。本轮重开：Epoch 2026（30% 原句、局限 6 项、42.9–58.0% 属 GPQA 示例图 7、47% 原句）；Epoch 2025（40 倍、9–900 倍原句）；MIT v1 摘要三个数；MIT v2 §2.1（Artificial Analysis）与附录 C 表 1（5.315，[2.449, 11.534]）；Du §3.2、§4.1、§4.2 式 (6)、表 2、§4.4 表 3；a16z 2024-11-12 方法；Ihle 2025-09-17；TechSpot 第 3–4 段。撤回：台账合成引句 "within 30% of API prices for five models that had both"；前沿层两家确认（降为线索）；R² = 0.031 作为越来越贵的证据；600 倍是五年半最低价；推理溢价漏写 2025Q2 反弹与简单平均；最早 2025-03；把 v2 结果倒放到 v1；以数值异同判独立（信号日 2025-11-28 改未定）；「换模型，不是降价」；「每任务费用没人测」；共识腿判定后的两句无样本推断；台账日期混用发布日与访问日。Epoch 2025 的 3:1 加权与改价纳入规则先标复核核到、我未自开，随后由 Mac 本机文件（sha256 d2b24e2f…）核到，并收窄：原句无「每百万 token」单位；补记 Epoch 自补 9/36 个观察、聚合沿用 Artificial Analysis 方法。</li>
+<li>12-24 · Claude · 终审（Kimi 二轮复核，改后发布，3 处必改 + 4 条建议全采纳）。改：「3 到 18 倍的上下端对应哪些模型没核」撤回——v2 图 9 的图例显示上下端是<strong>不同基准各自的整套评测费用拟合速率</strong>（GPQA-D 17.91、SWE-Bench 7.73、AIME 3.01 倍／年，纵轴 "Benchmark Cost (USD)"，横轴 2024-07 至 2025-07），不是单个模型的报价，也不是谁的账单；这三个数是复核目视读图得到的，报告里已照此标注。WeirdML 补入作者自承的限定 “We ran all the models on WeirdML this summer (2025), but attributed those prices to the models back in time.”，所以「两年降超 100 倍」是 2025 年夏价格按发布日回填的曲线；每任务费用补入第二家 Erol 等的 cost-of-pass（附录 C 表 6 逐模型逐数据集美元费用，附录 D 声明不含验证等间接成本），口径不同不互称复现，「只有一家测过」撤回。独立来源表补 MIT v2 §2.1 自述「成绩取自 Epoch AI Benchmark Hub、价格取自 Artificial Analysis 的互联网档案快照」。建议改：补 v2 附录 C 表 1 三行（SWE-V 区间 [0.680, 32.156] 含 1，写进倍数层不定级的理由）；Epoch 页 09-23 更新与 Demirer 等（2026）记为又一家待核；600 倍两端补「相隔 56 个月」；TechSpot 两句注明取自网页工具文本。</li>
 </ul></div></div></footer>
 </main>
 </body></html>

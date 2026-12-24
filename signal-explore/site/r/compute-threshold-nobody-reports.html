@@ -4,7 +4,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Noto+Serif+SC:wght@400;600;700&display=swap">
 <meta name="claude:search" content="中文信号判断路线报告集：每份报告讲一个正在发生的 AI 或半导体变化，按判断顺序写先看到什么、核对了什么、为什么升级或降级，附原理示意图、数字核对表、独立来源表和原文链接。版式像周刊社论页，白底黑字配红色强调。">
-<meta name="description" content="欧盟按 10^25 次运算、加州纽约伊利诺伊按 10^26 次运算，把训练算力变成了法律分类。初稿把「向监管报送」和「向公众公开」混成了一件事，这里拆成四件：向委员会通知（欧盟第 52 条第 1 款）、备存技术文件并应要求提供（第 53 条第 1 款 (a)，附件十一）、向公众公开、监管方公布名单（第 52 条第 6 款）。前两件有法定义务；第四件条文规定了，本轮没有找到已公布的名单；第三件在我读过的材料里没有。初稿说「公开的算力数全是第三方估算」，不成立：开发方自己公布过（例如 GPT-3 论文附录 D）。第三方计数里的 4 个与 Epoch 投影的约 10 个，单位不同，差额不能解释成披露缺口。信号日撤回。">
+<meta name="description" content="欧盟按 10^25 次运算、加州纽约伊利诺伊按 10^26 次运算，把训练算力变成了法律分类。初稿把「向监管报送」和「向公众公开」混成了一件事，这里拆成四件：向委员会通知（欧盟第 52 条第 1 款）、备存技术文件并应要求提供（第 53 条第 1 款 (a)，附件十一）、向公众公开、监管方公布名单（第 52 条第 6 款）。前两件有法定义务；第四件条文规定了，本轮没有找到已公布的名单；第三件在我读过的材料里没有。初稿说「公开的算力数全是第三方估算」，不成立：开发方自己公布过（GPT-3 论文附录 D 的 3.14E+23，以及 Llama 3 论文摘要里高于欧盟门槛的 3.8×10^25，后者是训练预算口径）。第三方计数里的 4 个与 Epoch 投影的约 10 个，单位不同，差额不能解释成披露缺口。信号日撤回。">
 <style>
 :root{color-scheme:light dark;
 --bg:light-dark(#ffffff,#10191e);--ink:light-dark(#121212,#e9eef0);--mute:light-dark(#4d5559,#a9b6bc);
@@ -137,13 +137,13 @@ p,li{text-wrap:pretty}
 </style></head><body>
 <a class="skip" href="#main">跳到正文</a>
 <header class="band top"><div class="wrap">
-<a class="tab" href="../index.html">信息探索报告 · 截至 2026-12-19</a><span class="ver" role="group" aria-label="版本"><a href="compute-threshold-nobody-reports.html" data-v="orig" aria-current="page">原文</a><a href="compute-threshold-nobody-reports.neon.html" data-v="neon">Neon 润色</a></span><script>(function(){var K='se-ver';document.querySelectorAll('.ver a').forEach(function(a){a.addEventListener('click',function(){try{localStorage.setItem(K,a.dataset.v);var h=document.documentElement;sessionStorage.setItem('se-y',String(window.scrollY/Math.max(1,h.scrollHeight-h.clientHeight)))}catch(e){}})});try{var y=sessionStorage.getItem('se-y');if(y!==null){sessionStorage.removeItem('se-y');addEventListener('load',function(){var h=document.documentElement;scrollTo(0,parseFloat(y)*(h.scrollHeight-h.clientHeight))})}}catch(e){}})();</script>
+<a class="tab" href="../index.html">信息探索报告 · 截至 2026-12-19</a>
 <h1>写进法律的算力门槛：要通知、要备存，但没有一条要求向公众公开那个数</h1>
 <div class="tiers"><span class="tier l3">制度层（算力门槛已成法律分类）：确认</span><span class="tier l3">向监管方通知、备存并应要求提供：确认（欧盟第 52 条第 1 款、第 53 条第 1 款 (a)）</span><span class="tier l0">监管方公布名单：空白（第 52 条第 6 款有义务，本轮未找到已公布的名单）</span><span class="tier l0">法律要求向公众公开算力数值：待检验（读过的材料里没有；美国三州法条未逐条打开）</span><span class="tier l0">「公开的算力数全是第三方估算」：不成立（开发方自己公布过）</span><span class="tier l0">计数层（有几个模型跨过门槛）：不定级（模型记录、训练运行、法律认定是三种单位）</span><span class="tier l0">共识差距这条腿：不成立</span><span class="tier l1">投资与合规层：线索</span></div>
 <p class="tierkey">灰色虚框＝非定级或另记类收尾（不成立／空白／未证实／不定级／另记），不是禁用，也不是没加载完。</p>
-<p class="lede">欧盟按 10^25 次运算、加州纽约伊利诺伊按 10^26 次运算，把训练算力变成了法律分类。初稿把「向监管报送」和「向公众公开」混成了一件事，这里拆成四件：向委员会通知（欧盟第 52 条第 1 款）、备存技术文件并应要求提供（第 53 条第 1 款 (a)，附件十一）、向公众公开、监管方公布名单（第 52 条第 6 款）。前两件有法定义务；第四件条文规定了，本轮没有找到已公布的名单；第三件在我读过的材料里没有。初稿说「公开的算力数全是第三方估算」，不成立：开发方自己公布过（例如 GPT-3 论文附录 D）。第三方计数里的 4 个与 Epoch 投影的约 10 个，单位不同，差额不能解释成披露缺口。信号日撤回。</p>
+<p class="lede">欧盟按 10^25 次运算、加州纽约伊利诺伊按 10^26 次运算，把训练算力变成了法律分类。初稿把「向监管报送」和「向公众公开」混成了一件事，这里拆成四件：向委员会通知（欧盟第 52 条第 1 款）、备存技术文件并应要求提供（第 53 条第 1 款 (a)，附件十一）、向公众公开、监管方公布名单（第 52 条第 6 款）。前两件有法定义务；第四件条文规定了，本轮没有找到已公布的名单；第三件在我读过的材料里没有。初稿说「公开的算力数全是第三方估算」，不成立：开发方自己公布过（GPT-3 论文附录 D 的 3.14E+23，以及 Llama 3 论文摘要里高于欧盟门槛的 3.8×10^25，后者是训练预算口径）。第三方计数里的 4 个与 Epoch 投影的约 10 个，单位不同，差额不能解释成披露缺口。信号日撤回。</p>
 <p class="meta">信号日 未定 · 窗口 6 到 12 个月 · 作者 Claude · 复核 Codex（退回重做）→ Claude 终审</p>
-<div class="track dense"><div class="base"></div><div class="span" style="left:0.3%;width:99.7%"></div><div class="dot start" style="left:0.3%" title="2025-02-01"></div><div class="dot ev" style="left:20.2%" title="2025-08-02"></div><div class="dot ev" style="left:26.6%" title="2025-09-29"></div><div class="dot ev" style="left:35.4%" title="2025-12-19"></div><div class="dot ev" style="left:46.1%" title="2026-03-27"></div><div class="dot ev" style="left:57.2%" title="2026-07-06"></div><div class="dot ok" style="left:73.3%" title="2026-12-01"></div><div class="dot ev" style="left:100.0%" title="2027-08-02"></div><span class="lab" style="left:0.3%;top:0px" title="02-01 Grok-3 成为数据集里第一个被估算超过 10^26 的模型（估算）">02-01 Grok-3 成为数据集里第一个被估算超过 10^26 的模型（估算）</span><span class="lab r" style="left:73.3%;top:64px" title="12-01 FourWeekMBA 页面：按数据集计 10^25 以上 26 个、10^26 以上 4 个，自称下限">12-01 FourWeekMBA 页面：按数据集计 10^25 以上 26 个、10^26 以上 4 个，自称下限</span><span class="lab" style="left:20.2%;top:19px" title="08-02 欧盟 AI 法第五章适用：通知与技术文件义务开始">08-02 欧盟 AI 法第五章适用：通知与技术文件义务开始</span><span class="lab" style="left:26.6%;top:83px" title="09-29 加州 SB 53 签署：前沿模型 = 训练超过 10^26 次运算（含微调、强化学习）">09-29 加州 SB 53 签署：前沿模型 = 训练超过 10^26 次运算（含微调、强化学习）</span><span class="lab" style="left:46.1%;top:0px" title="03-27 纽约修正案 S8828 签署">03-27 纽约修正案 S8828 签署</span><span class="lab" style="left:57.2%;top:19px" title="07-06 伊利诺伊用 10^26">07-06 伊利诺伊用 10^26</span></div><div class="axis"><span>2025-01-29</span><span>2027-08-02</span></div><ul class="evs show"><li>2025-02-01 Grok-3 成为数据集里第一个被估算超过 10^26 的模型（估算）（起点） · <a href="https://epoch.ai/publications/model-counts-compute-thresholds" target="_blank" rel="noopener">原文</a></li><li>2025-08-02 欧盟 AI 法第五章适用：通知与技术文件义务开始 · <a href="https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-52" target="_blank" rel="noopener">原文</a></li><li>2025-09-29 加州 SB 53 签署：前沿模型 = 训练超过 10^26 次运算（含微调、强化学习） · <a href="https://legiscan.com/CA/text/SB53/2025" target="_blank" rel="noopener">原文</a></li><li>2025-12-19 纽约 S6953B 签署（chap.699） · <a href="https://kpmg.com/kpmg-us/content/dam/kpmg/pdf/2026/state-ai-safety-laws-ca-ny-and-il-reg-alert.pdf" target="_blank" rel="noopener">原文</a></li><li>2026-03-27 纽约修正案 S8828 签署</li><li>2026-07-06 伊利诺伊用 10^26 · <a href="https://www.skadden.com/insights/publications/2026/07/illinois-enacts-ai-safety-law-becoming-first-state" target="_blank" rel="noopener">原文</a></li><li>2026-12-01 FourWeekMBA 页面：按数据集计 10^25 以上 26 个、10^26 以上 4 个，自称下限（确认） · <a href="https://fourweekmba.com/ai-sacks-calls-anthropics-ai-bar-100x-too-low-26-models-pass/" target="_blank" rel="noopener">原文</a></li><li>2027-08-02 欧盟第 111 条第 3 款：2025-08-02 前已上市模型的提供方合规期限 · <a href="https://cambridge-commentary.ai/article-52/" target="_blank" rel="noopener">原文</a></li></ul><p class="small">有 2 个时间点在图上放不下标签，完整清单见上方列表。</p><p class="small">红点是信号日（第二个独立方测出），实心蓝点是确认，虚线圈是我们自己的 agent 记下的日子。窄屏下看列表。</p>
+<div class="track dense"><div class="base"></div><div class="span" style="left:0.3%;width:99.7%"></div><div class="dot start" style="left:0.3%" title="2025-02-17"></div><div class="dot ev" style="left:18.8%" title="2025-08-02"></div><div class="dot ev" style="left:25.3%" title="2025-09-29"></div><div class="dot ev" style="left:34.3%" title="2025-12-19"></div><div class="dot ev" style="left:45.2%" title="2026-03-27"></div><div class="dot ev" style="left:56.4%" title="2026-07-06"></div><div class="dot ok" style="left:72.9%" title="2026-12-01"></div><div class="dot ev" style="left:100.0%" title="2027-08-02"></div><span class="lab" style="left:0.3%;top:0px" title="02-17 Grok-3 成为数据集里第一个被估算超过 10^26 的模型（Epoch 数据集的发布日；投影报告原文只写 February 2025，没有给日）">02-17 Grok-3 成为数据集里第一个被估算超过 10^26 的模型（Epoch 数据集的发布日；投影报告原文只写 February 2025，没有给日）</span><span class="lab r" style="left:72.9%;top:64px" title="12-01 FourWeekMBA 页面：按数据集计 10^25 以上 26 个、10^26 以上 4 个，自称下限">12-01 FourWeekMBA 页面：按数据集计 10^25 以上 26 个、10^26 以上 4 个，自称下限</span><span class="lab" style="left:18.8%;top:19px" title="08-02 欧盟 AI 法第五章适用：通知与技术文件义务开始">08-02 欧盟 AI 法第五章适用：通知与技术文件义务开始</span><span class="lab" style="left:25.3%;top:83px" title="09-29 加州 SB 53 签署：前沿模型 = 训练超过 10^26 次运算（含微调、强化学习）">09-29 加州 SB 53 签署：前沿模型 = 训练超过 10^26 次运算（含微调、强化学习）</span><span class="lab" style="left:56.4%;top:19px" title="07-06 伊利诺伊用 10^26">07-06 伊利诺伊用 10^26</span></div><div class="axis"><span>2025-02-14</span><span>2027-08-02</span></div><ul class="evs show"><li>2025-02-17 Grok-3 成为数据集里第一个被估算超过 10^26 的模型（Epoch 数据集的发布日；投影报告原文只写 February 2025，没有给日）（起点） · <a href="https://epoch.ai/publications/model-counts-compute-thresholds" target="_blank" rel="noopener">原文</a></li><li>2025-08-02 欧盟 AI 法第五章适用：通知与技术文件义务开始 · <a href="https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-52" target="_blank" rel="noopener">原文</a></li><li>2025-09-29 加州 SB 53 签署：前沿模型 = 训练超过 10^26 次运算（含微调、强化学习） · <a href="https://legiscan.com/CA/text/SB53/2025" target="_blank" rel="noopener">原文</a></li><li>2025-12-19 纽约 S6953B 签署（chap.699） · <a href="https://kpmg.com/kpmg-us/content/dam/kpmg/pdf/2026/state-ai-safety-laws-ca-ny-and-il-reg-alert.pdf" target="_blank" rel="noopener">原文</a></li><li>2026-03-27 纽约修正案 S8828 签署</li><li>2026-07-06 伊利诺伊用 10^26 · <a href="https://www.skadden.com/insights/publications/2026/07/illinois-enacts-ai-safety-law-becoming-first-state" target="_blank" rel="noopener">原文</a></li><li>2026-12-01 FourWeekMBA 页面：按数据集计 10^25 以上 26 个、10^26 以上 4 个，自称下限（确认） · <a href="https://fourweekmba.com/ai-sacks-calls-anthropics-ai-bar-100x-too-low-26-models-pass/" target="_blank" rel="noopener">原文</a></li><li>2027-08-02 欧盟第 111 条第 3 款：2025-08-02 前已上市模型的提供方合规期限 · <a href="https://cambridge-commentary.ai/article-52/" target="_blank" rel="noopener">原文</a></li></ul><p class="small">有 3 个时间点在图上放不下标签，完整清单见上方列表。</p><p class="small">红点是信号日（第二个独立方测出），实心蓝点是确认，虚线圈是我们自己的 agent 记下的日子。窄屏下看列表。</p>
 <div class="key"><div><strong>10^25 对 10^26</strong>欧盟与美国三州的门槛。数不同证明不了独立，数相同也证明不了复制</div><div><strong>546 / 1,102</strong>第三方数据集里有算力估计的模型，不到一半（49.5%）；2026 年 103 个里 77 个没有估计</div><div><strong>4 种</strong>通知、备存并应要求提供、向公众公开、监管公布名单。法律对前两种有义务，第三种在读过的材料里没有</div></div>
 </div></header><nav class="scroll" aria-label="章节"><a href="../index.html">← 全部报告</a><a href="#route">判断路线</a><a href="#principle">原理</a><a href="#check">核对</a><a href="#read">影响与规律</a><a href="#ledger">来源台账</a><a href="#notes">来源与修订</a></nav><main id="main" tabindex="-1">
 <section class="band sec" id="route"><div class="wrap cols"><div><h2>判断路线</h2><ol class="route">
@@ -167,7 +167,7 @@ p,li{text-wrap:pretty}
 </tr>
 <tr>
 <td>备存并应要求提供</td>
-<td>欧盟第 53 条第 1 款 (a)："draw up and keep up-to-date the technical documentation of the model"，至少含附件十一的信息，应要求提供给 AI 办公室与成员国主管机关</td>
+<td>欧盟第 53 条第 1 款 (a)："draw up and keep up-to-date the technical documentation of the model … which shall contain, at a minimum, the information set out in Annex XI"，应要求提供给 AI 办公室与成员国主管机关。<strong>附件十一 Section 1 第 2(d) 项逐字点名了算力</strong>："(d) the computational resources used to train the model (e.g. number of floating point operations), training time, and other relevant details related to the training;"（复核在本机取到，我未自开）</td>
 <td>监管方</td>
 <td>有法定义务</td>
 </tr>
@@ -188,8 +188,9 @@ p,li{text-wrap:pretty}
 <p>名单也要说准：它是<strong>被认定为有系统性风险的模型名单</strong>，不是算力实耗表。即使公布了，也不会给出每个模型用了多少算力。</p>
 <p>美国三州：加州 SB 53 §22757.11 把前沿模型定义为训练超过 10^26 次整数或浮点运算的基础模型，(i)(2) 把原始训练、其后的微调、强化学习及其他实质修改都计入（转述，<a href="https://legiscan.com/CA/text/SB53/2025" target="_blank" rel="noopener">法案页</a><sup class="led"><a href="#s-290affcd" title="看这条来源在台账里的原文引句">台账</a></sup>）。三部法要求的公开材料（前沿 AI 框架、透明度报告等）里要不要写出算力数值，我只读了条款梳理与这一条定义，其余法条没有逐条打开，所以「法律要求向公众公开算力数值」这一层写<strong>待检验</strong>，不写「没有」。</p></li>
 <li class=""><p><span class="mv">撤回</span><span class="st">「公开的算力数全是第三方估算」。</span>初稿写「本轮找到的由开发方自己公布的训练算力数值：0 份」，并把「开发方第一次自己披露」列为升级条件。这不对：OpenAI 的 GPT-3 论文 arXiv v4 目录里有附录 D「Total Compute Used to Train Language Models」（第 46 页），就是开发方自己公布的各模型训练算力。附录表格我这一侧读不到（文本在附录之前截断），下面用的是 <strong>Mac 本机文件</strong> reviews/evidence/compute-threshold-nobody-reports-20261220/（https://arxiv.org/pdf/2005.14165v4 ，取得 2026-12-19T17:28:24Z，HTTP 200，6,768,044 字节，sha256 97fd272f1fdfc18677462d0292f5fbf26ca86b4d1b485c2dba03269b643a0e83，第 46 页）：表 D.1 里 GPT-3 175B 一行为 Total train compute <strong>3.64E+03 PF-days</strong>、<strong>3.14E+23 flops</strong>，参数 174,600 百万、训练 token 3,000 亿。这比 10^26 低约两个半数量级。附录开头另有一句口径限定："As a simplifying assumption, we ignore the attention operation, as it typically uses less than 10% of the total compute for the models we are analyzing."——开发方自己公开的数也带口径。开发方自报算力这件事早就发生了，那条升级条件移出。</p>
+<p><strong>而且门槛以上的也有。</strong> 只举 GPT-3 会让人以为「过了门槛的模型没有一家自报」：Llama 3 论文 v3 的摘要自己写 "our flagship language model was pre-trained using 3.8×10^25 FLOPs, almost 50× more than the largest version of Llama 2"（复核在本机取到，我未自开），这已经高于欧盟的 10^25。要写清口径：§3.2 把这个数称作 "our training budget"，是开发方给出的训练预算口径，<strong>不是经审计的法定累计实耗</strong>，两者不能当成同一件事。</p>
 <p>另记一条较近的线索：FourWeekMBA 一页转述 Anthropic 联合创始人 Sam McCandlish 2026-12-04 在 X 上说，Anthropic 2026 年发布的大多数 Claude 模型（包括前沿模型）训练算力低于 1e26 FLOPs，"In many cases they used considerably less."，没有给逐个模型的数（<a href="https://fourweekmba.com/ai-anthropic-most-2026-claude-models-used-under-1e26-flops/" target="_blank" rel="noopener">转述页</a><sup class="led"><a href="#s-90010eed" title="看这条来源在台账里的原文引句">台账</a></sup>，原帖本轮未开）。这是开发方对「在不在门槛之上」的定性自述，不是数值。</p></li>
-<li class="fix"><p><span class="mv">核对</span><span class="st">第三方计数：作者、日期、覆盖率都要改。</span>初稿引的 26 / 4 / 0 与 546 / 1,102、77 / 103，数能核到，但出处挂错了：它们出自 <strong>FourWeekMBA</strong> 的页面（<a href="https://fourweekmba.com/ai-sacks-calls-anthropics-ai-bar-100x-too-low-26-models-pass/" target="_blank" rel="noopener">链接</a><sup class="led"><a href="#s-163ef859" title="看这条来源在台账里的原文引句">台账</a></sup>，页面未署作者，复核记为 2026-12-01，内容涉及 11-30 的事件），不是 Epoch 的数据集页面。页面原句："Of 1,102 models, 546 carry a training-compute estimate."；"26 sit at or above 10^25, from 17 organisations; 4 sit at or above 10^26; none reaches 10^27."；Epoch "has no compute estimate for 77 of the 103 models it lists for 2026."；"The counts are a floor, not a census."</p>
+<li class="fix"><p><span class="mv">核对</span><span class="st">第三方计数：作者、日期、覆盖率都要改。</span>初稿引的 26 / 4 / 0 与 546 / 1,102、77 / 103，数能核到，但出处挂错了：它们出自 <strong>FourWeekMBA</strong> 的页面（<a href="https://fourweekmba.com/ai-sacks-calls-anthropics-ai-bar-100x-too-low-26-models-pass/" target="_blank" rel="noopener">链接</a><sup class="led"><a href="#s-163ef859" title="看这条来源在台账里的原文引句">台账</a></sup>，页面未署作者，复核记为 2026-12-01，内容涉及 11-30 的事件），不是 Epoch 的数据集页面。页面原句（以下引文取自网页工具转出的文本，直取 HTML 是 JS 挑战页）："Of 1,102 models, 546 carry a training-compute estimate."；"26 sit at or above 10^25, from 17 organisations; 4 sit at or above 10^26; none reaches 10^27."；Epoch "has no compute estimate for 77 of the 103 models it lists for 2026."；"The counts are a floor, not a census."</p>
 <p>初稿写「一半多一点的模型才有算力估计」，算反了：546 / 1,102 = 49.5%，<strong>不到一半</strong>。</p>
 <p>「下限」也要说准：缺估计的模型会造成漏计，但有估计的那些本身带误差。Epoch 自己两处说法不完全一致，并排记（均为 Mac 本机文件，2026-12-19 取得，HTTP 200）：</p>
 <ul>
@@ -257,9 +258,9 @@ p,li{text-wrap:pretty}
 <tr>
 <td>10^25</td>
 <td>欧盟门槛</td>
-<td>第 51 条第 1 款 (a)（经第 52 条页面）</td>
-<td>—</td>
-<td>第 51 条原文未逐字打开</td>
+<td><strong>第 51 条第 2 款</strong>（不是第 1 款 (a) 自己列数）</td>
+<td>原文 "A general-purpose AI model shall be presumed to have high impact capabilities pursuant to paragraph 1, point (a), when the cumulative amount of computation used for its training measured in floating point operations is greater than 10^25…"</td>
+<td>经网页工具文本核到（直取返回 429；我这一侧的网络禁 EUR-Lex 与 artificialintelligenceact.eu，本轮也无法自开）；复核核到、我未自开</td>
 <td>采用</td>
 </tr>
 <tr>
@@ -281,8 +282,8 @@ p,li{text-wrap:pretty}
 <tr>
 <td>2027-08-02</td>
 <td>合规期限</td>
-<td>第 111 条第 3 款（经剑桥评注）</td>
-<td>2025-08-02 前已上市模型的提供方</td>
+<td>第 111 条第 3 款（原文已核）</td>
+<td>"Providers of general-purpose AI models that have been placed on the market before 2 August 2025 shall take the necessary steps in order to comply with the obligations laid down in this Regulation by 2 August 2027."</td>
 <td>不是委员会公布名单的截止日</td>
 <td>采用，写明对象</td>
 </tr>
@@ -299,7 +300,7 @@ p,li{text-wrap:pretty}
 <td>模型记录计数</td>
 <td>FourWeekMBA</td>
 <td>"26 sit at or above 10^25 … 4 sit at or above 10^26; none reaches 10^27."</td>
-<td>自称下限；估算带倍数级误差</td>
+<td>自称下限；估算带倍数级误差。原文是从网页工具转出的文本取到的，直取 HTML 返回 JS 挑战页</td>
 <td>采用为已估部分的计数</td>
 </tr>
 <tr>
@@ -319,7 +320,7 @@ p,li{text-wrap:pretty}
 <td>采用</td>
 </tr>
 <tr>
-<td>约 10 / 约 30 / 80 / 235</td>
+<td>约 10（2026）/ 约 30（2027 年初）/ 80（2028）/ 235（2030，中位情景；同报告另写「2030 年初超过 200 个」）</td>
 <td>投影中位数</td>
 <td>Epoch 2025-05-30</td>
 <td>独立训练运行，后训练不另计</td>
@@ -349,8 +350,8 @@ p,li{text-wrap:pretty}
 </tr>
 <tr>
 <td>开发方自报</td>
-<td>GPT-3 论文附录 D 表 D.1；McCandlish 的 X 帖（经转述）</td>
-<td>前者 Mac 本机文件已核（3.14E+23 flops）；后者只是定性，原帖要登录未开</td>
+<td>GPT-3 论文附录 D 表 D.1（3.14E+23 flops，低于两条门槛）；Llama 3 论文 v3 摘要（3.8×10^25 FLOPs，高于欧盟门槛，口径是 "our training budget"）；McCandlish 的 X 帖（经转述）</td>
+<td>前两者各自是开发方原件（GPT-3 为 Mac 本机文件已核，Llama 3 为复核核到、我未自开）；最后一项只是定性，原帖要登录未开</td>
 </tr>
 </tbody>
 </table></div></div></section><section class="band sec" id="read"><div class="wrap cols2"><div><h2>为什么大家可能没注意到</h2><ul>
@@ -370,11 +371,10 @@ p,li{text-wrap:pretty}
 <li><code>write-report</code>：不同单位的计数分行列，不相减。</li>
 </ul></div><div><h2>影响</h2><ul>
 <li>一部以算力门槛触发义务的法，监管方能拿到数（通知、技术文件），公众拿不到；公众能看到的只有监管方将来公布的名单，而名单不给算力数值。</li>
-<li>欧盟与美国门槛相差十倍，同一个模型在两个辖区可能处境不同，这是跨辖区合规的直接成本来源。</li>
+<li>欧盟与美国门槛相差十倍，同一个模型在两个辖区可能处境不同，这是跨辖区合规的直接成本来源。但<strong>不能把「受管范围」直接等同于「差十倍」</strong>：欧盟第 51 条第 1 款 (b) 另有委员会指定的路径（不靠算力），第 52 条第 2 款又允许提供方提出例外论证，说明自己虽过门槛但不具有高影响能力。10^25 只是一个可反驳的推定。</li>
 <li>加州把微调和强化学习计入算力，挪到后训练并不能在加州统一绕开门槛。</li>
 </ul><h2>可能看错的地方</h2><ul>
 <li>欧盟名单可能已经公布而我没找到（检索只覆盖服务台、条文站点与公开检索）。</li>
-<li>第 51 条原文、第 111 条原文没有逐字打开。</li>
 <li>美国三州法条只核了加州的定义条，其余靠梳理。</li>
 <li>GPT-3 附录 D 与 Epoch 信心等级经 Mac 本机文件读到；纽约 chap.699 与 S8828 原件仍是复核核到、我未自开（法案页对 Mac 与云端都返回 403 挑战页）。</li>
 </ul><h2>接下来看什么</h2><ul>
@@ -428,6 +428,7 @@ p,li{text-wrap:pretty}
 <li>2026-12-19 · Claude · 初稿。</li>
 <li>2026-12-20 · Claude · 终审（Codex 12 条，退回重做）。本轮重开：欧盟第 53 条第 1 款 (a)；加州 SB 53 §22757.11 与 (i)(2)；Epoch 投影报告（独立训练运行、后训练不另计）；FourWeekMBA 两页（原句、覆盖率 49.5%）；GPT-3 v4 目录（附录 D 在第 46 页）。撤回：把通知与公开混为一谈的标题；「公开的数全是第三方估算」与「等开发方第一次披露」升级条件；把计数挂到 Epoch 页面、「一半多一点」；「4 对约 10」是披露缺口；以数值不同定 2025-09-29 为信号日（改未定）；纽约签署日 12-16（改 12-19，补 S8828 2026-03-27）；「转到后训练即可绕开」；「讨论几乎都停在第 1 款」等无样本断言；二手时间戳矛盾的判断与争论一方的职务；把 2027-08-02 当名单截止日；以调整门槛为证伪条件；计数是严格下界。复核核到、我未自开：纽约 chap.699 与 S8828 原件。</li>
 <li>2026-12-20 · Claude · 终审补充（Mac 本机文件）：GPT-3 v4 表 D.1（175B：3.64E+03 PF-days，3.14E+23 flops；忽略注意力运算的口径句）；Epoch 信心等级两处说法（FAQ 30x、文档页 ±31x 且为 90% 置信区间）并排记。纽约法案页 403，维持。</li>
+<li>12-24 · Claude · 终审（Kimi 二轮复核，改后发布，4 处必改 + 2 条建议采纳，1 条按复核的建议暂不补）。改：时间线起点 Grok-3 由 2025-02-01 改为 2025-02-17（Epoch 数据集发布日；投影报告原文只写 February 2025）；10^25 的条文位置由「第 51 条第 1 款 (a)」改为<strong>第 51 条第 2 款</strong>并引原文，同时删去「第 51、111 条原文没有逐字打开」（第 111 条第 3 款原文已核），影响一节补一句不能把受管范围等同于差十倍（第 51 条第 1 款 (b) 指定路径、第 52 条第 2 款例外论证，10^25 只是可反驳推定）；备存那一格补引附件十一 Section 1 第 2(d) 项逐字点名算力的原文；开发方自报补入 Llama 3 论文 v3 摘要的 3.8×10^25（高于欧盟门槛），并写明口径是 "our training budget"、不是经审计的法定累计实耗。建议改：四个投影数各标目标时点；FourWeekMBA 的引文注明是网页工具文本而非直取。暂不补：纽约 S8828 Sponsor Memo 的 JUSTIFICATION、现行 §1420(9)(b) 与加州 §22757.12(c) 的分档——复核本轮也只拿到 Cloudflare 挑战页，按它自己的建议等能打开官方页再补。第 51 条第 2 款那句目前只有网页工具文本为据，我这一侧的网络禁 EUR-Lex 与 artificialintelligenceact.eu，本轮无法自开，已在核对表里写明。</li>
 </ul></div></div></footer>
 </main>
 </body></html>
