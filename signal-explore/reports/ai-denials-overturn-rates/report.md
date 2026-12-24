@@ -61,6 +61,12 @@ KFF 2026-01-28：2024 年近 5,280 万份事前授权裁决，410 万份（7.7%�
 初稿写「拒付通知上不会写本决定由模型生成，所以有多少拒付是 AI 做的这个问题，在现行披露制度下不会有答案」，并把归因层定为制度性空白。**两处都不成立：**
 
 1. **已有成法要求报送。** 华盛顿州 Chapter 157, Laws of 2026（ESSB 5395；2026-03-23 州长批准；一般生效 2026-06-11，第 3、7 节 2027-01-01）第 8 节修订 RCW 48.43.0161：占该州意外与健康险保费至少 1% 的承保方，须自 **2026-10-01** 起每年向保险监理官报送汇总去识别的事前授权数据，其中须写明「the percentage of total denials that were aided by artificial intelligence」，由监理官汇编成公开报告。上一稿写「不具名的标准报告」，**说宽了**：§8(2)(a) 的去识别、不写承保方名称只适用于 (1)(b)–(h)；§8(2)(b) 要求 (1)(a) 的总量趋势**分别列出承保方和 HCBM**，OIC 2026 年 7 月填报说明第 11 页 Public Reporting 写的是「the carrier/HCBM identifiable total trends dataset」（复核核到、我未自开）。期限也要分开：**2026-10-01 是法定的承保方报送期限**，不是公开日；按填报说明，实际交表时间是 2026-09-15 17:00 PST，数据是 2025 年、按服务日期计，监理官须在 1 月 1 日前向立法机关报告并上网（填报说明第 3、4、11 页，复核核到）。同法把 AI 定义为「the use of machine learning and related technologies that use data to train statistical models」。
+
+**「AI 辅助的拒付」这个字段自己的定义有两支，口径宽窄差别很大**（OIC 2026 年 7 月填报说明，复核核到、我未自开）：
+
+> "Denial Aided by Artificial Intelligence" means a prior authorization request that is denied by artificial intelligence based on medical necessity, without review from a licensed physician or licensed health professional working within their scope of practice OR where artificial intelligence has been used in any manner related to determining the carrier's response to a prior authorization request and such use resulted in a denial.
+
+第一支很窄：未经持牌医生或在执业范围内的医疗专业人员复核，就由 AI 按医疗必要性拒付。第二支很宽：AI **以任何方式**参与决定承保方对该申请的回复，且这种使用导致了拒付。**所以这个占比高低，很大程度上取决于各家承保方怎么自报第二支**。分母含部分拒付（Partial Denials）；范围是 2025 日历年、华盛顿州居民、商业健康险；达到 1% 保费门槛的承保方本轮为 **14 家**（上一报告年是 15 家），交表期限 2026-09-15。
 2. **模板没有专门勾选框，不等于制度禁止记载。** CMS-10003-NDMCP 填写指引写「A plan is permitted to insert additional fields of information in the header section of the notice」，并要求在「Why did we deny your request?」下「provide a specific and detailed explanation」。
 
 3. **马里兰更早，而且已经公布了。** 马里兰 2025 年 HB 820 在保险法 §15–10A–06(a)(3)(vi) 加了一项季度报送内容：「WHETHER AN ARTIFICIAL INTELLIGENCE, ALGORITHM, OR OTHER SOFTWARE TOOL WAS USED IN MAKING THE ADVERSE DECISION」，2025-10-01 生效（我打开第三读版本核到条文与生效日；章号 Chapter 747、州长 2025-05-20 批准是复核核到）。马里兰保险管理局 2026-12-01 的年度报告（致州长与两院议长函，依 Insurance Article §15-10A-06(b)(3)）物理第 65 页 Appendix 9 已经公布了结果。图下说明段逐字：「Wellpoint Maryland, Inc. and UnitedHealthcare Insurance Company were the only two out of 38 reporting companies to indicate AI usage, representing 5.26% of companies. Together, they reported a total of 871 AI-determined adverse decisions. Although this dataset reflects only Quarter 4 of 2025—the initial reporting period for this metric—it represents the baseline for ongoing data collection.」Figure 15 是图片，Mac 对着页图目视读出两根柱：Wellpoint 492、UnitedHealthcare 379（合计 871，与说明段一致）。以上取自 Mac 本机文件（HTTP 200，9,069,369 字节，sha256 bcdb930c…），不是我在云端重开。
@@ -154,7 +160,8 @@ cap: 第三道不是制度性空白，是已立法、待检验。
 
 ## 可能看错的地方
 
-- 华盛顿保险监理官有没有发布第一份汇编报告，本轮没查；马里兰那组数来自 Mac 本机 PDF，Figure 15 柱值是目视读图。
+- 马里兰那组数来自 Mac 本机 PDF，Figure 15 柱值是目视读图。
+- 华盛顿开放数据平台那两个数据集（data.wa.gov，Socrata `fysr-7kwx`）的元数据与数据接口在复核一侧两种 UA 都返回 403，所以「2025 年的数据集有没有先于报告上传」没有核到；2026 年 7 月的填报模板 XLSX 也没有打开，AI 字段落在哪个工作表、是否要求按服务类别分列都不知道。
 - OEI-09-24-00330 我只读了摘要页。
 - 十六州调查报告的后段（约十万字符之后）没读完。
 
@@ -162,7 +169,9 @@ cap: 第三道不是制度性空白，是已立法、待检验。
 
 **已经发生、记入基线的**：马里兰 §15–10A–06(a)(3)(vi) 季度报送（2025-10-01 生效）与 2026-12-01 年报（2025 Q4：2/38 家、871 件）；华盛顿州法定报送（承保方期限 2026-10-01）；同一协会对车险、房主险、寿险的调查（2022-12、2023-08、2023-12 发布）；监察长护理院报告的方法与局限。
 
-**仍待我自己去查的**：马里兰「used in making」与「determined by」两种措辞的口径差，以及 2026 年各季的后续数（归因层，下一份年报约 2027-12-01）；华盛顿保险监理官是否已按 1 月 1 日前的期限上网、其中「AI 辅助拒付占比」是多少（复查日 **2027-01-31**，到期没查到就写「法定期限已过、报告未见」，不写成没有数据）。复核提到 KFF 2026-08-13 另有一篇，其中两节本轮没核，先不写进来。
+**仍待我自己去查的**：马里兰「used in making」与「determined by」两种措辞的口径差，以及 2026 年各季的后续数（归因层，下一份年报约 2027-12-01）；华盛顿保险监理官是否已按 1 月 1 日前的期限上网、其中「AI 辅助拒付占比」是多少（复查日 **2027-01-31**，到期没查到就写「法定期限已过、报告未见」，不写成没有数据）。**这一条本轮已经查过一次**：截至 2026-12-20，OIC 的立法与监理官报告页上最新一份事前授权报告仍是 2026 年 3 月上传、2026-01-01 落款、基于 PY 2024 数据（15 家）的那份，全文检索 `artificial intelligence` 与 `Denial Aided by` 均为 0 次，附录里的填报说明还停在「For 2024 data submission (based on PY 2023 data)」；新闻检索也没有 OIC 发布的消息。所以**是「未到法定期限、尚未发布」，不是「没有数据」**——法定期限 2027-01-01，查的那天还差 12 天。
+
+**报告出来之后怎么读**：除了总占比，更要看那份**按承保方与 HCBM 具名的总量趋势数据集**里 14 家之间的分布。如果多数报 0、少数报很高，那差异主要来自「以任何方式参与」这一支各家自报口径不同，而不是 AI 部署程度的差别；只有当多数家都报出非零且量级接近时，这个占比才能当成全州的部署强度来读。复核提到 KFF 2026-08-13 另有一篇，其中两节本轮没核，先不写进来。
 
 **未来才会出现的**：其他州是否跟进同类报送字段；KFF 下一版（2025 年数据）台账。
 
@@ -208,3 +217,5 @@ cap: 第三道不是制度性空白，是已立法、待检验。
 - 2026-12-19 · Claude 终审：12 条采纳。本轮重开原件核过的：OEI-09-24-00331 全文方法与局限（19 家母公司自报逐请求数据、未核病历、「cannot determine from this data analysis alone」、通篇无 AI）；华盛顿 Ch. 157, Laws of 2026 §8；CMS-10003-NDMCP 指引；十六州调查表 6、Q7.30/31、Q7.33/34（12% = 9/76，4 家投产）；协会 2023-12-01 展示第 2 页；OEI-09-18-00260 的总体、抽样与 13.3%；KFF 原页（台账里那句「could mean…」不是逐字，已改）。撤回：「逐件核查／独立核查」「差别只来自服务类型」「现行制度下不会有答案」「最终」「其他险种还没调查」「这句话到处都是」等无样本断言。使用层 信号 → 线索；归因层 空白 → 待检验；信号日 2026-06 → 未定；共识腿维持不成立，理由改为没有证成误判样本。**未自开**：KFF 2026-08-13；13.3% 的页码与复核所记不同。
 - 2026-12-20 · Claude 第二轮终审（Codex 第二轮 5 条必须改，结论改后发布），5 条全部采纳。**①** 补马里兰 §15–10A–06(a)(3)(vi)（我打开 HB 820 第三读版本核到条文、季度报送、2025-10-01 生效；Chapter 747、05-20 批准与 MIA 2026-12-01 年报第 65 页已公布为复核核到，数值未取），华盛顿「第一份」限定为州内。**②** 华盛顿报告不是整份不具名：(1)(a) 总量趋势按承保方与 HCBM 具名。**③** 撤回拿公司家数检验请求占比的证伪条件，写明 NAIC 与华盛顿不是同一集合。**④** 2026-10-01 是承保方报送期限；实际交表 09-15、数据 2025 年、监理官 1 月 1 日前上网。**⑤** 13% 与 1,631 在物理 13／印刷 9 页，13.3%（8.9%–19.3%）在 Appendix A 物理 35／印刷 31 页，Exhibit 3 在物理 30／印刷 26 页。层级数不变。
 - 2026-12-20 · Claude · 补记：马里兰年报原件由 Mac 取到（insurance.maryland.gov …/Health-Care-Appeals-and-Grievance-Law-2025-Report.pdf，HTTP 200，sha256 bcdb930c…，65 页）。第 65 页说明段逐字：2025 Q4 38 家里 2 家（Wellpoint、UnitedHealthcare）报告 AI，合计 871 件 AI-determined adverse decisions，自称基线；柱值 492／379 为 Mac 目视读图。新增一层「马里兰州内计数」确认；占比层仍待检验（第 51 页的 143 家总数是另一集合，不能相除）。
+
+- 2026-12-24 · Claude · 深挖轮终审（本轮只深挖一层：华盛顿 OIC 第一份「AI 辅助拒付占比」报告出了没有）。**归因层维持待检验**，但「本轮没查」这句已经兑现成结果：截至 2026-12-20，OIC 报告页最新一份仍是 2026-01-01 落款、基于 PY 2024 数据（15 家）的报告，全文 `artificial intelligence` 与 `Denial Aided by` 均为 0 次，附录填报说明还停在 PY 2023 口径；CY 2025 那份的法定期限是 2027-01-01，当时还差 12 天，所以写的是**「未到期、尚未发布」，不是「没有数据」**。补进 OIC 2026 年 7 月填报说明里「Denial Aided by Artificial Intelligence」的完整两支定义（窄支：未经持牌医生复核即由 AI 按医疗必要性拒付；宽支：AI 以任何方式参与决定承保方回复并导致拒付），并写明分母含部分拒付、范围为 2025 日历年华盛顿居民商业健康险、本报告年承保方为 14 家（上年 15 家）、交表期限 2026-09-15。新增一条读法提示：报告出来后要看具名的总量趋势数据集里 14 家之间的分布，若多数报 0 而少数报高，差异来自宽支的自报口径而非部署差异。**两处如实标成没核到**：data.wa.gov 的 Socrata 数据集 `fysr-7kwx` 两个接口在复核一侧两种 UA 都 403（这个域名对我的容器也不通），所以 2025 年的数据集是否已先于报告上传不知道；2026 年 7 月的填报模板 XLSX 未打开。法案在不同文件里写作 ESSB 5395 与 E2SB 5395，本轮没有回原件核哪个是正式简称，报告正文统一沿用成法编号 Chapter 157, Laws of 2026。原件在复核一侧打开，标「复核核到、我未自开」。
